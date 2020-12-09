@@ -1,0 +1,29 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <clr-input-container>
+    <input clrInput placeholder="Tax Name" type="text" formControlName="taxName" />
+    <clr-control-error *ngIf="!formGroup.controls['taxName'].valid && formGroup.controls['taxName'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-input-container>
+  <clr-input-container>
+    <input clrInput placeholder="Tax Description" type="text" formControlName="taxDescription" />
+    <clr-control-error *ngIf="!formGroup.controls['taxDescription'].valid && formGroup.controls['taxDescription'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-input-container>
+  <clr-input-container>
+    <input clrInput placeholder="Percentage" type="number" formControlName="percentage" />
+    <clr-control-error *ngIf="!formGroup.controls['percentage'].valid && formGroup.controls['percentage'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-input-container>
+  <clr-checkbox-wrapper>
+    <input type="checkbox" clrCheckbox name="isActive" formControlName="isActive" required [(ngModel)]="isActive" />
+    <label>Is Active</label>
+  </clr-checkbox-wrapper>
+  <button type="reset" class="btn btn-sm btn-outline pull-right">
+    <clr-icon shape="times-circle"></clr-icon>
+    Clear
+  </button>
+  <button type="submit" class="btn btn-sm btn-success pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+</form>

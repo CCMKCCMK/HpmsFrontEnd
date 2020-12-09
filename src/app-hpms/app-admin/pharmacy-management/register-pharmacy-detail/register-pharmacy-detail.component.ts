@@ -1,0 +1,55 @@
+import { Component, OnInit, Input } from '@angular/core';
+import { PharmacyManagementService } from '../services/pharmacy-management.service';
+import { FormGroup } from '@angular/forms';
+import { PharmacyRegistration } from '../model/pharmacy-registration.model';
+import { HpmsFormBuilderService } from 'reusables/form-builder.service';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+
+@Component({
+  selector: 'hpms-register-pharmacy-detail',
+  templateUrl: './register-pharmacy-detail.component.html',
+  styleUrls: ['./register-pharmacy-detail.component.scss'],
+  providers: [PharmacyManagementService]
+})
+export class RegisterPharmacyDetailComponent implements OnInit {
+  formGroup: FormGroup;
+  data: PharmacyRegistration = <PharmacyRegistration>{};
+  @Input() set dataSource(value: any) {
+    this.data = value;
+    this.ngOnInit();
+  }
+  constructor(private hpmsFormBuilderService: HpmsFormBuilderService, private pharmacyManagementService: PharmacyManagementService) {}
+
+  ngOnInit() {
+    this.createForm();
+    this.loadDefaults();
+  }
+  editDataForm() {
+    this.formGroup.controls['name'].setValue(this.data.name ? this.data.name : '');
+    this.formGroup.controls['address'].setValue(this.data.address ? this.data.address : '');
+    this.formGroup.controls['phone'].setValue(this.data.phone ? this.data.phone : '');
+    this.formGroup.controls['email'].setValue(this.data.email ? this.data.email : '');
+  }
+  createForm() {
+    this.formGroup = this.hpmsFormBuilderService.getPharmacyRegistrationForm();
+  }
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
+  }
+  onSubmit(data: PharmacyRegistration) {
+    if (this.data !== undefined && this.data.pmcyId > 0) {
+      data.pmcyId = this.data.pmcyId;
+    }
+    data.stateId = null;
+    data.cityId = null;
+    if (!this.formGroup.valid) {
+      return;
+    }
+    this.pharmacyManagementService.save(data).subscribe();
+  }
+  private loadDefaults() {
+    if (this.data && this.data.pmcyId > 0) {
+      this.editDataForm();
+    }
+  }
+}

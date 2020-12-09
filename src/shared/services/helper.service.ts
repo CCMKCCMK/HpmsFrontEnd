@@ -1,0 +1,127 @@
+import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
+import { BehaviorSubject, of, Observable } from 'rxjs';
+import { SnackBarService } from './snack.bar.service';
+import { DatePipe } from '@angular/common';
+import { environment } from '@environments/environment';
+import { HttpStatusCodes, StorageKey } from 'app-hpms/constants/App.Enums';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
+import { ToastNotificationType } from '@shared/models/toast-notification-type';
+import { RouteData } from 'app-hpms/commons/model/route-data.model';
+
+@Injectable({ providedIn: 'root' })
+export class HelperService {
+  isLoggedIn$ = new BehaviorSubject<boolean>(false);
+  constructor(private router: Router, private snackBarService: SnackBarService) {}
+  // return the global window object
+  get nativeWindow(): any {
+    return window;
+  }
+
+  cloneObject(data: any) {
+    return JSON.stringify(data);
+  }
+  hasActiveToken() {
+    const isValidUser = this.getAccessToken();
+    return Boolean(isValidUser);
+  }
+  deepCloneObject(data: any) {
+    return JSON.parse(JSON.stringify(data));
+  }
+
+  getObjectKeys(object: {}): string[] {
+    if (!object || typeof object !== 'object') {
+      throw new Error('Only objects can be passed to retrieve its own enumerable properties(keys).');
+    }
+    return Object.keys(object);
+  }
+
+  searchInArray(inputArray, lookUpArray): any[] {
+    const result: any[] = [];
+    outer: for (let index = 0; index < inputArray.length; index++) {
+      const item = inputArray[index];
+      for (let i = 0; i < lookUpArray.length; i++) {
+        const lookUpItem = lookUpArray[i];
+        if (item[lookUpItem.key] !== lookUpItem.value) {
+          continue outer;
+        }
+      }
+      result.push(item);
+    }
+    return result;
+  }
+
+  redirectToURL(url: string) {
+    this.router.navigate([url]);
+  }
+
+  setAccessToken(token: string) {
+    this.setLocalStorage(GlobalConstant.accessToken, token);
+  }
+
+  getAccessToken(): string {
+    return this.getLocalStorage(GlobalConstant.accessToken);
+  }
+
+  getBookingStatus(): string[] {
+    const bookingStatusList: string[] = ['confirmed', 'cancelled'];
+    return bookingStatusList;
+  }
+  getApiDomainName(): string[] {
+    const domainName = [];
+    const apiDomainPattern = /http:\/\/(.+?)\/.*?/i;
+    const matches = environment.apiBaseUrl.match(apiDomainPattern);
+    const regexMatchCount = 2;
+    if (matches.length === regexMatchCount) {
+      domainName.push(matches[1]);
+    }
+    return domainName;
+  }
+  getUserMenus(): RouteData[] {
+    const storageItem = this.getLocalStorage(StorageKey.UserMenu);
+    return JSON.parse(storageItem) || undefined;
+  }
+  setLocalStorage(key: string, value: any) {
+    localStorage.setItem(key, value);
+  }
+
+  getLocalStorage(key: string): string {
+    const storageItem = localStorage.getItem(key);
+    return storageItem || '';
+  }
+
+  clearLocalStorage() {
+    localStorage.removeItem(StorageKey.UserRole);
+    localStorage.removeItem(StorageKey.UserMenu);
+    localStorage.removeItem(GlobalConstant.accessToken);
+  }
+
+  isValidEmail(email): boolean {
+    return true;
+    // return AppConstants.emailRegularExpression.test(String(email).toLowerCase());
+  }
+  catchHttpError(error, defaultValue): Observable<any> {
+    let message = '';
+    if (error.status && error.status === HttpStatusCodes.NotFound) {
+      message = defaultValue;
+    } else {
+      const defaultError = 'Error while processing your request, please try again later.';
+      message = error.error && error.error.message ? error.error.message : defaultError;
+    }
+    this.snackBarService.errorNotification('Error', message);
+    return of({});
+  }
+  getGenderList(): string[] {
+    return ['Male', 'Female', 'Transgender'];
+  }
+  getPatientTypes(): string[] {
+    return ['IN', 'OUT'];
+  }
+  parseDate(dateValue: any) {
+    if (!dateValue) {
+      return null;
+    }
+    const datePipe = new DatePipe('en-Us');
+    return datePipe.transform(dateValue, 'MM-dd-yyyy');
+  }
+}

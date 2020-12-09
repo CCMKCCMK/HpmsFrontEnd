@@ -1,0 +1,10 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false" [clrModalSize]="modalSize" [clrModalStaticBackdrop]="true">
+  <h3 class="modal-title">{{ modalTitle }}</h3>
+  <div class="modal-body">
+    <ng-content></ng-content>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="close()">{{ cancelText }}</button>
+    <button type="button" class="btn btn-outline" *ngIf="okText">{{ okText }}</button>
+  </div>
+</clr-modal>

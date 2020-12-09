@@ -1,0 +1,95 @@
+import { Observable, of } from 'rxjs';
+import { HelperService } from '@shared/services/helper.service';
+import { BaseService } from '@shared/services/base.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
+import { map, catchError } from 'rxjs/operators';
+import { Injectable } from '@angular/core';
+import { UserLogin } from 'app-hpms/app-accounts/model/user-login';
+import { LoginResponse } from 'app-hpms/app-accounts/model/LoginResponse';
+import { ApiUrl } from 'app-hpms/constants/api.url.constant';
+import { MenuService } from 'app-hpms/services/menu.service';
+import { environment } from '@environments/environment';
+import { StorageKey } from 'app-hpms/constants/App.Enums';
+import { ToastNotificationType } from '@shared/models/toast-notification-type';
+@Injectable()
+export class LoginService {
+  inValidAttemptCount = 1;
+  alreadyLocked = false;
+  constructor(
+    private helperService: HelperService,
+    private baseService: BaseService,
+    private snackBarService: SnackBarService,
+    private menuService: MenuService
+  ) {}
+  checkPassword(control) {
+    const enteredPassword = control.value;
+    const passwordCheck = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})/;
+    return !passwordCheck.test(enteredPassword) && enteredPassword
+      ? {
+          requirements: true
+        }
+      : null;
+  }
+
+  checkInUseEmail(control) {
+    // mimic http database access
+    const db = ['hpmsadmin@hpms.com'];
+    return new Observable(observer => {
+      setTimeout(() => {
+        const result =
+          db.indexOf(control.value) !== -1
+            ? {
+                alreadyInUse: true
+              }
+            : null;
+        observer.next(result);
+        observer.complete();
+      }, 4000);
+    });
+  }
+
+  authenticate(userLogin: UserLogin) {
+    if (this.alreadyLocked) {
+      this.showLockedMessage();
+      return of({});
+    }
+    if (this.inValidAttemptCount === environment.lockUserOnNNumberOfAttempt) {
+      this.alreadyLocked = true;
+      this.showLockedMessage();
+      return this.baseService.get(ApiUrl.lock + userLogin.username);
+    }
+    return this.baseService
+      .post(ApiUrl.login, userLogin)
+      .pipe(
+        map(res => {
+          const responseData = res as LoginResponse;
+          this.menuService.menus = responseData.menus;
+          this.helperService.setAccessToken(responseData.token);
+          this.helperService.setLocalStorage(StorageKey.UserRole, responseData.role);
+          this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(responseData.menus));
+          setTimeout(() => {
+            this.helperService.redirectToURL(this.menuService.defaultRoute);
+          }, 500);
+        }),
+        catchError(err => {
+          this.inValidAttemptCount++;
+          return this.helperService.catchHttpError(err, '');
+        })
+      )
+      .subscribe();
+  }
+  unLock(userLogin: UserLogin) {
+    return this.baseService.get(ApiUrl.unlock + userLogin.username).pipe(
+      map(() => {
+        this.inValidAttemptCount = 0;
+        this.alreadyLocked = false;
+      })
+    );
+  }
+  private showLockedMessage() {
+    this.snackBarService.errorNotification(
+      'Account Locked',
+      'Your account is locked due to ' + environment.lockUserOnNNumberOfAttempt + ' invalid attempts,please contact administrator.'
+    );
+  }
+}

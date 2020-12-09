@@ -1,0 +1,41 @@
+
+<header class="header-6">
+  <div class="branding">
+    <a href="..." class="nav-link">
+      <span class="title">Hpms</span>
+    </a>
+  </div>
+  <div class="header-actions">
+   <div class="nav-drop-down-color">
+    <ng-container *ngTemplateOutlet="recursiveMenu; context: { $implicit: toolBarItems }"> </ng-container>
+   </div>
+   <div class="right-nav-drop-down-color">
+    <clr-dropdown>
+      <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
+        <clr-icon shape="cog"></clr-icon>
+        <clr-icon shape="caret down"></clr-icon>
+      </button>
+      <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
+        <a href="..." clrDropdownItem ><clr-icon shape="tablet"></clr-icon> About</a>
+        <span clrDropdownItem (click)="logout()" title="Sign Out"><clr-icon shape="logout"></clr-icon> Log out</span>
+      </clr-dropdown-menu>
+    </clr-dropdown>
+   </div>
+  </div>
+</header>
+
+<ng-template #recursiveMenu>
+  <clr-dropdown *ngFor="let menuItem of toolBarItems">
+    <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
+      {{ menuItem.title }}
+      <clr-icon shape="caret down"></clr-icon>
+    </button>
+    <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right" >      
+      <div *ngIf="menuItem.node && menuItem.node.length>0">
+        <a clrDropdownItem  *ngFor="let menu of menuItem.node"  [routerLink]="[menu.path]">  <clr-icon [attr.shape]="menu.icon"></clr-icon> 
+          {{ menu.title }}</a>
+        
+      </div>  
+    </clr-dropdown-menu>
+  </clr-dropdown>
+</ng-template>

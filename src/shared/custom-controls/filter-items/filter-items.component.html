@@ -1,0 +1,33 @@
+<clr-accordion>
+  <clr-accordion-panel>
+    <clr-accordion-title> {{ filterTitle }}</clr-accordion-title>
+    <clr-accordion-content *clrIfExpanded>
+      <div class="clr-row" (keyup.enter)="searchItemClick()">
+        <div class="clr-clr-colmd-4">
+          <clr-select-container>
+            <label>Select Search Criteria</label>
+            <select clrSelect name="options" [(value)]="selectedFilterId" (selectionChange)="selectChange($event)">
+              <option value="-1">None</option>
+              <option *ngFor="let item of filterList" value="{{ item.id }}">{{ item.text }}</option>
+              <option value="three">Three</option>
+            </select>
+          </clr-select-container>
+        </div>
+        <div class="clr-clr-colmd-4">
+          <clr-date-container *ngIf="displayDateBox">
+            <label>Date of Birth</label>
+            <input type="date" clrDate readonly placeholder="Date" [(ngModel)]="selectedFilterDate" />
+          </clr-date-container>
+          <clr-input-container *ngIf="!displayDateBox">
+            <input clrInput placeholder="Search..." [(ngModel)]="filterValue" #filterText />
+          </clr-input-container>
+        </div>
+        <div class="clr-clr-colmd-4">
+          <button (click)="searchItemClick()" class="btn btn-outline btn-sm pull-right">
+            <clr-icon shape="search"></clr-icon>
+          </button>
+        </div>
+      </div>
+    </clr-accordion-content>
+  </clr-accordion-panel>
+</clr-accordion>

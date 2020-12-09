@@ -1,0 +1,67 @@
+<div class="main-content">
+  <div class="container-fluid hpms-conatiner">
+    <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+      <clr-input-container>
+        <input clrInput placeholder="Name" type="text" formControlName="hospitalName" />
+        <clr-control-error *ngIf="!formGroup.controls['hospitalName'].valid && formGroup.controls['hospitalName'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+
+      <clr-input-container>
+        <input clrInput placeholder="Managed By" type="text" formControlName="managedBy" />
+        <clr-control-error *ngIf="!formGroup.controls['managedBy'].valid && formGroup.controls['managedBy'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+      <clr-checkbox-wrapper>
+        <input type="checkbox" clrCheckbox name="isoCertified" formControlName="isoCertified" required [(ngModel)]="isoCertified" />
+        <label>ISO Certified</label>
+      </clr-checkbox-wrapper>
+      <div>
+        <br />
+        <button type="button" (click)="fileInput.click()">Choose Hospital Logo</button>
+        <input hidden accept="image/*" (change)="preview(fileInput.files)" #fileInput type="file" id="file" />
+        <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
+        <br />
+      </div>
+
+      <clr-input-container>
+        <textarea clrInput placeholder="Address" formControlName="hospitalAddress"></textarea>
+        <clr-control-error *ngIf="!formGroup.controls['hospitalAddress'].valid && formGroup.controls['hospitalAddress'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+
+      <clr-input-container>
+        <input clrInput placeholder="Contact" type="text" formControlName="contact" />
+        <clr-control-error *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+
+      <clr-input-container>
+        <input clrInput placeholder="EmailId" type="text" formControlName="emailId" />
+        <clr-control-error *ngIf="!formGroup.controls['emailId'].valid && formGroup.controls['emailId'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+      <clr-input-container>
+        <input clrInput placeholder="Quote" type="text" formControlName="quote1" />
+      </clr-input-container>
+      <clr-input-container>
+        <input clrInput placeholder="Additional Quote " type="text" formControlName="quote2" />
+      </clr-input-container>
+      <clr-checkbox-wrapper>
+        <input type="checkbox" clrCheckbox name="isActive" formControlName="isActive" [(ngModel)]="isActive" />
+        <label>Is Active</label>
+      </clr-checkbox-wrapper>
+      <clr-input-container>
+        <input clrInput placeholder="Certification" type="text" formControlName="certification" />
+      </clr-input-container>
+      <section>
+        <button class="btn btn-primary"><clr-icon shape="floppy"></clr-icon> Save</button>
+      </section>
+    </form>
+  </div>
+</div>

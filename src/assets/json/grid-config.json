@@ -1,0 +1,420 @@
+[
+  {
+    "viewBookings": {
+      "columnConfig": [
+        {
+          "name": "patientName",
+          "displayName": "Patient Name",
+          "disableSorting": false
+        },
+        {
+          "name": "appointmentdate",
+          "displayName": "Appointment Date",
+          "disableSorting": false
+        },
+        {
+          "name": "diseasename",
+          "displayName": "Disease Name",
+          "disableSorting": false
+        },
+        {
+          "name": "doctortoconsult",
+          "displayName": "Consulting Doctor",
+          "disableSorting": false
+        },
+        {
+          "name": "generalinstruction",
+          "displayName": "Instruction",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewPrescriptions": {
+      "columnConfig": [
+        {
+          "name": "patientName",
+          "displayName": "Patient Name",
+          "disableSorting": false
+        },
+        {
+          "name": "doctorName",
+          "displayName": "Doctor Name",
+          "disableSorting": false
+        },
+        {
+          "name": "patientPhone",
+          "displayName": "Phone",
+          "disableSorting": false,
+          "icon": "phone"
+        },
+        {
+          "name": "consultingFee",
+          "displayName": "Consulting Fee",
+          "disableSorting": false,
+          "icon": "dollar"
+        },
+        {
+          "name": "nextVisit",
+          "displayName": "Next Visit",
+          "disableSorting": false
+        },
+        {
+          "name": "generalInstruction",
+          "displayName": "General Instruction",
+          "disableSorting": false,
+          "icon": "update"
+        }
+      ]
+    },
+    "viewPrescriptionTemplate": {
+      "columnConfig": [
+        {
+          "name": "templateName",
+          "displayName": "Template Name",
+          "disableSorting": false
+        },
+        {
+          "name": "isActive",
+          "displayName": "Is Active",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewDrugs": {
+      "columnConfig": [
+        {
+          "name": "drugName",
+          "displayName": "Drug Name",
+          "disableSorting": false
+        },
+        {
+          "name": "manufactureDate",
+          "displayName": "Manufactured Date",
+          "disableSorting": false
+        },
+        {
+          "name": "expiryDate",
+          "displayName": "Expiry Date",
+          "disableSorting": false
+        },
+        {
+          "name": "orderDate",
+          "displayName": "Order  Date",
+          "disableSorting": false
+        },
+        {
+          "name": "isExpired",
+          "displayName": "Is Expired",
+          "disableSorting": false
+        },
+        {
+          "name": "buyingPrice",
+          "displayName": "Buying Price",
+          "disableSorting": false
+        },
+        {
+          "name": "sellingPrice",
+          "displayName": "Selling Price",
+          "disableSorting": false
+        },
+        {
+          "name": "rackNumber",
+          "displayName": "Rack Number",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewRole": {
+      "columnConfig": [
+        {
+          "name": "roleName",
+          "displayName": "Role Name",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewDiseases": {
+      "columnConfig": [
+        {
+          "name": "diseaseName",
+          "displayName": "Diagnostics Name",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewMedicalTest": {
+      "columnConfig": [
+        {
+          "name": "testName",
+          "displayName": "Test Name",
+          "disableSorting": false
+        },
+        {
+          "name": "sellingPrice",
+          "displayName": "Selling Price",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewUsers": {
+      "columnConfig": [
+        {
+          "name": "name",
+          "displayName": "User Name",
+          "disableSorting": false
+        },
+        {
+          "name": "contact",
+          "displayName": "Phone",
+          "disableSorting": false,
+          "icon": "phone"
+        },
+        {
+          "name": "email",
+          "displayName": "Email",
+          "disableSorting": false,
+          "icon": "email"
+        },
+        {
+          "name": "isActive",
+          "displayName": "Is Active",
+          "disableSorting": false
+        },
+        {
+          "name": "roleName",
+          "displayName": "Role Name",
+          "disableSorting": false,
+          "icon": "update"
+        }
+      ]
+    },
+    "viewBill": {
+      "columnConfig": [
+        {
+          "name": "billName",
+          "displayName": "Bill Name",
+          "disableSorting": false
+        },
+        {
+          "name": "contact",
+          "displayName": "Contact",
+          "disableSorting": false
+        },
+        {
+          "name": "billAmount",
+          "displayName": "Bill Amount",
+          "disableSorting": false
+        },
+        {
+          "name": "billDate",
+          "displayName": "Bill Date",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewState": {
+      "columnConfig": [
+        {
+          "name": "name",
+          "displayName": "State Name",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewCity": {
+      "columnConfig": [
+        {
+          "name": "name",
+          "displayName": "City Name",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewDrugFrequency": {
+      "columnConfig": [
+        {
+          "name": "frequency",
+          "displayName": "Frequency",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewDrugDosage": {
+      "columnConfig": [
+        {
+          "name": "dosagePower",
+          "displayName": "Dosage Power",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewTaxMaster": {
+      "columnConfig": [
+        {
+          "name": "taxName",
+          "displayName": "Tax Name",
+          "disableSorting": false
+        },
+        {
+          "name": "taxDescription",
+          "displayName": "Tax Description",
+          "disableSorting": false
+        },
+        {
+          "name": "percentage",
+          "displayName": "Percentage",
+          "disableSorting": false
+        },
+        {
+          "name": "isActive",
+          "displayName": "Is Active",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewPharmacy": {
+      "columnConfig": [
+        {
+          "name": "name",
+          "displayName": "Name",
+          "disableSorting": false
+        },
+        {
+          "name": "address",
+          "displayName": "Address",
+          "disableSorting": false
+        },
+        {
+          "name": "phone",
+          "displayName": "Phone",
+          "disableSorting": false
+        },
+        {
+          "name": "email",
+          "displayName": "Email",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewLab": {
+      "columnConfig": [
+        {
+          "name": "labName",
+          "displayName": "Name",
+          "disableSorting": false
+        },
+        {
+          "name": "labAddress",
+          "displayName": "Address",
+          "disableSorting": false
+        },
+        {
+          "name": "phone",
+          "displayName": "Phone",
+          "disableSorting": false
+        },
+        {
+          "name": "email",
+          "displayName": "Email",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewPatientRegistration": {
+      "columnConfig": [
+        {
+          "name": "patientid",
+          "displayName": "Patient Id",
+          "disableSorting": false
+        },
+        {
+          "name": "customid",
+          "displayName": "Custom Id",
+          "disableSorting": false
+        },
+        {
+          "name": "patientname",
+          "displayName": "Name",
+          "disableSorting": false
+        },
+        {
+          "name": "gender",
+          "displayName": "Gender",
+          "disableSorting": false
+        },
+        {
+          "name": "dob",
+          "displayName": "Dob",
+          "disableSorting": false
+        },
+        {
+          "name": "age",
+          "displayName": "Age",
+          "disableSorting": false
+        },
+        {
+          "name": "contact",
+          "displayName": "Contact",
+          "disableSorting": false
+        },
+        {
+          "name": "patientemailid",
+          "displayName": "Email",
+          "disableSorting": false
+        }
+      ]
+    },
+    "vewDrugTax": {
+      "columnConfig": [
+        {
+          "name": "taxName",
+          "displayName": "Tax Name",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewHospitalReportMaster": {
+      "columnConfig": [
+        {
+          "name": "reportName",
+          "displayName": "Report Name",
+          "disableSorting": false
+        },
+        {
+          "name": "reportDesription",
+          "displayName": "Report Description",
+          "disableSorting": false
+        },
+        {
+          "name": "IsActive",
+          "displayName": "Is Active",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewHospitalReportDetails": {
+      "columnConfig": [
+        {
+          "name": "name",
+          "displayName": "Name",
+          "disableSorting": false
+        },
+        {
+          "name": "title",
+          "displayName": "Title",
+          "disableSorting": false
+        },
+        {
+          "name": "contact",
+          "displayName": "Contact",
+          "disableSorting": false
+        },
+        {
+          "name": "email",
+          "displayName": "Email",
+          "disableSorting": false
+        }
+      ]
+    }
+  }
+]

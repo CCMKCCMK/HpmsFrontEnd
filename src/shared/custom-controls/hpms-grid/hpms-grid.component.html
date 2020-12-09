@@ -1,0 +1,22 @@
+<clr-datagrid>
+  <clr-dg-column *ngFor="let column of columns">
+    <clr-dg-string-filter *ngIf="enableSearch" [(clrFilterValue)]="myFilterValue"> </clr-dg-string-filter>
+    {{ column.displayName }}</clr-dg-column
+  >
+
+  <clr-dg-row *ngFor="let data of dataSource">
+    <clr-dg-action-overflow>
+      <button class="action-item" *ngFor="let menuItem of defaultContextMenus" (click)="rowActionClick(menuItem.id, data)">
+        <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }} 
+      </button>
+    </clr-dg-action-overflow>
+    <clr-dg-cell *ngFor="let column of columns">{{ data[column.name] }}</clr-dg-cell>
+  </clr-dg-row>
+
+  <clr-dg-footer>
+    <clr-dg-pagination #pagination [clrDgPageSize]="10">
+      <clr-dg-page-size [clrPageSizeOptions]="[10, 20, 50, 100]">records per page</clr-dg-page-size>
+      {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of {{ pagination.totalItems }} records
+    </clr-dg-pagination>
+  </clr-dg-footer>
+</clr-datagrid>

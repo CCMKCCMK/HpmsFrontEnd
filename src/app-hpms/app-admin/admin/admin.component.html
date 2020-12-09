@@ -1,0 +1,67 @@
+<div class="clr-row">
+  <div class="clr-colmd-8">
+    <div class="card">
+      <div class="card-header">User Management</div>
+      <div class="card-block">
+        <div class="card-title">
+          <button (click)="openUserDialog(true)" class="btn btn-sm btn-success pull-right">
+            New User
+            <clr-icon shape="plus"></clr-icon>
+          </button>
+        </div>
+        <div class="card-text">
+          <hpms-grid
+            *ngIf="userColumnDefinition.length > 0 && allRegistration && allRegistration.length > 0"
+            (gridRowSelect)="onGridUserRowSelect($event)"
+            [columns]="userColumnDefinition"
+            [dataSource]="allRegistration"
+          >
+          </hpms-grid>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="clr-colmd-4">
+    <div class="card">
+      <div class="card-header">Tax Management</div>
+      <div class="card-block">
+        <div class="card-title">
+          <button (click)="openTaxMasterDialog(true)" class="btn btn-sm btn-success pull-right">
+            New Tax
+            <clr-icon shape="plus"></clr-icon>
+          </button>
+        </div>
+        <div class="card-text">
+          <hpms-grid
+            *ngIf="taxMasterColumnDefinition.length > 0 && allTaxMasterDetails && allTaxMasterDetails.length > 0"
+            (gridRowSelect)="onGridTaxMasterRowSelect($event)"
+            [columns]="taxMasterColumnDefinition"
+            [dataSource]="allTaxMasterDetails"
+          >
+          </hpms-grid>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hpms-sliding-modal
+  [modalId]="'userRegistration'"
+  [displayModal]="modalId === 'userRegistration'"
+  [modalTitle]="'User Registration'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onUserRegModalClose($event)"
+>
+  <hpms-user-registration [dataSource]="userData"></hpms-user-registration>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [modalId]="'taxMaster'"
+  [displayModal]="modalId === 'taxMaster'"
+  [modalTitle]="'Tax Master'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onTaxMasterModalClose($event)"
+>
+  <hpms-tax-master [dataSource]="taxMasterData"></hpms-tax-master>
+</hpms-sliding-modal>

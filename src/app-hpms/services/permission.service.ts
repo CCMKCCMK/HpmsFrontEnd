@@ -1,0 +1,29 @@
+import { Injectable } from '@angular/core';
+import { HelperService } from '../../shared/services/helper.service';
+import { StorageKey, AppRoles } from 'App.Enums';
+
+@Injectable({ providedIn: 'root' })
+export class PermissionService {
+  constructor(private helperservice: HelperService) {}
+  get isDoctor(): boolean {
+    return this.helperservice.getLocalStorage(StorageKey.UserRole).toLowerCase() === AppRoles.Doctor.toLowerCase();
+  }
+  get isAdmin(): boolean {
+    return this.helperservice.getLocalStorage(StorageKey.UserRole).toLowerCase() === AppRoles.Admin.toLowerCase();
+  }
+  get isUser(): boolean {
+    return this.helperservice.getLocalStorage(StorageKey.UserRole).toLowerCase() === AppRoles.User.toLowerCase();
+  }
+  get isStaffNurse(): boolean {
+    return this.helperservice.getLocalStorage(StorageKey.UserRole).toLowerCase() === AppRoles.StaffNurse.toLowerCase();
+  }
+  get isReception(): boolean {
+    return this.helperservice.getLocalStorage(StorageKey.UserRole).toLowerCase() === AppRoles.Reception.toLowerCase();
+  }
+  get isOnlineConsultingUser(): boolean {
+    return this.helperservice.getLocalStorage(StorageKey.UserRole).toLowerCase() === AppRoles.OnlineConsultingUser.toLowerCase();
+  }
+  get isOnlineConsultingDoctor(): boolean {
+    return this.helperservice.getLocalStorage(StorageKey.UserRole).toLowerCase() === AppRoles.OnlineConsultingDoctor.toLowerCase();
+  }
+}

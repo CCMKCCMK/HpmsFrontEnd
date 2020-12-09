@@ -1,0 +1,61 @@
+import { Component, Input, EventEmitter, Output } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+
+@Component({
+  selector: 'hpms-filter-items',
+  templateUrl: './filter-items.component.html',
+  styleUrls: ['./filter-items.component.scss'],
+  providers: [DatePipe]
+})
+export class FilterItemsComponent {
+  @Input() filterList: any[] = []; // Example{id:number,text:'data'}
+  @Input() filterTitle = 'Filter items';
+  @Output() searchClick = new EventEmitter();
+  selectedFilterId: any;
+  selectedFilterDate: any;
+  filterValue: any;
+  queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
+
+  private isDateFilter = false;
+  private dateFilters = [QueryFilterAttribute.createdDate, QueryFilterAttribute.appointmentDate];
+
+  constructor(private datePipe: DatePipe) {}
+  selectChange() {
+    this.filterValue = '';
+    this.isDateFilter = this.hasDateAttribute();
+  }
+  searchItemClick() {
+    if (this.selectedFilterId === '-1' || !this.filterValue) {
+      return;
+    }
+    this.queryFilterAttribute = this.selectedFilterId as QueryFilterAttribute;
+    this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
+    this.resetValues();
+  }
+  searchValueDateChange() {
+    if (this.selectedFilterDate) {
+      const dateValue = this.selectedFilterDate.toDate();
+      this.filterValue = this.datePipe.transform(dateValue, 'MM-dd-yyyy');
+    }
+  }
+  get displayDateBox() {
+    return this.isDateFilter;
+  }
+  private hasDateAttribute() {
+    const selectedId = parseInt(this.selectedFilterId, 10);
+    const filterData = this.filterList.find(x => x.id === selectedId);
+    if (filterData && filterData.id && this.dateFilters.indexOf(selectedId) > -1) {
+      return true;
+    }
+    return false;
+  }
+  private resetValues() {
+    this.filterValue = '';
+    if (this.displayDateBox) {
+      this.selectedFilterDate = undefined;
+    }
+    this.selectedFilterId = '-1';
+    this.isDateFilter = false;
+  }
+}

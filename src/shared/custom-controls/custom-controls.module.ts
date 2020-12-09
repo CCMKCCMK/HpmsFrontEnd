@@ -1,0 +1,37 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { HpmsGridComponent } from './hpms-grid/hpms-grid.component';
+import { AppSelectSearchComponent } from './app-select-search/app-select-search.component';
+import { SlidingModalComponent } from './sliding-modal/sliding-modal.component';
+import { FilterItemsComponent } from './filter-items/filter-items.component';
+import { PrintItemComponent } from './print-item/print-item.component';
+import { HpmsPdfViewerComponent } from './hpms-pdf-viewer/hpms-pdf-viewer.component';
+import { ToastDefaults, SnotifyService, SnotifyModule } from 'ng-snotify';
+import { ClarityModule } from '@clr/angular';
+import { ConfirmationComponent } from './confirmation/confirmation.component';
+@NgModule({
+  declarations: [
+    HpmsGridComponent,
+    AppSelectSearchComponent,
+    SlidingModalComponent,
+    FilterItemsComponent,
+    PrintItemComponent,
+    HpmsPdfViewerComponent,
+    ConfirmationComponent
+  ],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, NgSelectModule, ClarityModule, SnotifyModule],
+  providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],
+  exports: [
+    HpmsGridComponent,
+    AppSelectSearchComponent,
+    SlidingModalComponent,
+    FilterItemsComponent,
+    PrintItemComponent,
+    HpmsPdfViewerComponent,
+    ConfirmationComponent,
+    SnotifyModule
+  ]
+})
+export class CustomControlsModule {}

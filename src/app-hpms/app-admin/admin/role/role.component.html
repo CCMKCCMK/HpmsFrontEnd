@@ -1,0 +1,27 @@
+<!-- <div class="clr-row">
+  <div class="clr-colmd-12">
+    <div class="card">
+      <div class="card-header card-header-info">
+        <h4 class="card-title">Role</h4>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+          <clr-input-container>
+            <input clrInput placeholder="Role Name" type="text" formControlName="roleName" />
+            <clr-control-error *ngIf="!formGroup.controls['roleName'].valid && formGroup.controls['roleName'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-input-container>
+          <button type="submit" class="btn btn-sm btn-success pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+          <button type="reset" class="btn btn-sm btn-outline pull-right">
+            <clr-icon shape="times-circle"></clr-icon>
+            Clear
+          </button>
+          <button btn-outline-button type="button" class="btn btn-sm btn-default pull-right" (click)="onCancelClick(false)">
+            <clr-icon shape="window-close"></clr-icon>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div> -->

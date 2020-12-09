@@ -1,0 +1,14 @@
+:host::ng-deep {
+  .ng-select .ng-select-container {
+    min-height: auto !important;
+    .ng-value-container {
+      .ng-value {
+        background-color: white;
+        color: black;
+        .ng-value-icon {
+          color: black;
+        }
+      }
+    }
+  }
+}

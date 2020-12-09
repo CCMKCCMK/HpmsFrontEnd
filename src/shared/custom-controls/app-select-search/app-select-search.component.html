@@ -1,0 +1,16 @@
+<div *ngIf="dataSource && dataSource.length > 0">
+  <ng-select
+    [items]="dataSource"
+    appendTo="body"
+    bindLabel="{{ optionKeys.textField }}"
+    bindValue="{{ optionKeys.valueField }}"
+    (change)="onChange($event)"
+    [multiple]="allowMultiSelect"
+    [(ngModel)]="selectedItem"
+    [searchable]="true"
+  >
+    <ng-template ng-option-tmp let-item="item">
+      <div [title]="item[optionKeys.textField]">{{ item[optionKeys.textField] }}</div>
+    </ng-template>
+  </ng-select>
+</div>

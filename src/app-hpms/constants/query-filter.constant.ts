@@ -1,0 +1,94 @@
+import { QueryFilterAttribute } from 'App.Enums';
+
+export const SearchListPatinet: any[] = [
+  {
+    id: QueryFilterAttribute.email,
+    text: 'Email'
+  },
+  {
+    id: QueryFilterAttribute.mobileno,
+    text: 'Mobile Number'
+  },
+  {
+    id: QueryFilterAttribute.firstname,
+    text: 'Name'
+  }
+];
+export const CommonSearch: any[] = [
+  {
+    id: QueryFilterAttribute.mobileno,
+    text: 'Mobile Number'
+  },
+  {
+    id: QueryFilterAttribute.firstname,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.createdDate,
+    text: 'Date'
+  }
+];
+export const PrescriptionSearch: any[] = [
+  {
+    id: QueryFilterAttribute.mobileno,
+    text: 'Mobile Number'
+  },
+  {
+    id: QueryFilterAttribute.firstname,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.createdDate,
+    text: 'Date'
+  }
+];
+export const PrescriptionTemplateSearch: any[] = [
+  {
+    id: QueryFilterAttribute.firstname,
+    text: 'Name'
+  }
+];
+export const SearchListDrugs: any[] = [
+  {
+    id: QueryFilterAttribute.drugname,
+    text: 'Medicine Name'
+  },
+  {
+    id: QueryFilterAttribute.racknumber,
+    text: 'Rack Number'
+  },
+  {
+    id: QueryFilterAttribute.loadalldrugs,
+    text: 'Load All Medicines'
+  }
+];
+
+export const SearchListReportDetails: any[] = [
+  {
+    id: QueryFilterAttribute.name,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.mobileno,
+    text: 'Contact'
+  },
+  {
+    id: QueryFilterAttribute.email,
+    text: 'Email'
+  },
+  {
+    id: QueryFilterAttribute.createdDate,
+    text: 'Date'
+  }
+];
+
+export const SearchListReportMaster: any[] = [
+  {
+    id: QueryFilterAttribute.name,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.description,
+    text: 'Description'
+  }
+];

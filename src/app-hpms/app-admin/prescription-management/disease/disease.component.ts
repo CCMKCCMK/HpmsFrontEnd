@@ -1,0 +1,54 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Disease } from './Disease';
+import { AdminService } from 'app-hpms/app-admin/services/admin.service';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+
+@Component({
+  selector: 'hpms-disease',
+  templateUrl: './disease.component.html',
+  styleUrls: ['./disease.component.scss'],
+  providers: [AdminService]
+})
+export class DiseaseComponent implements OnInit {
+  formGroup: FormGroup;
+  data: Disease = {} as Disease;
+  @Input() set dataSource(value: Disease) {
+    this.data = value;
+    this.ngOnInit();
+  }
+  constructor(private formBuilder: FormBuilder, private adminService: AdminService) {}
+
+  ngOnInit() {
+    this.createForm();
+    if (this.data !== undefined && this.data.isEdit) {
+      this.editDiseaseForm();
+    }
+  }
+  editDiseaseForm() {
+    this.formGroup.controls.diseaseName.setValue(this.data.diseaseName !== undefined ? this.data.diseaseName : '');
+  }
+  createForm() {
+    this.formGroup = this.formBuilder.group({
+      diseaseName: ['', [Validators.required]]
+    });
+  }
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
+  }
+  onSubmit(disease: Disease) {
+    if (this.data !== undefined && this.data.isEdit) {
+      disease.isEdit = this.data.isEdit;
+      disease.diseaseId = this.data.diseaseId;
+    }
+    if (!this.formGroup.valid) {
+      return;
+    }
+    this.adminService.saveDisease(disease).subscribe(() => {
+      if (disease.diseaseId === 0) {
+        this.data = {} as Disease;
+        this.createForm();
+      }
+    });
+  }
+}

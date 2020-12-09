@@ -1,0 +1,8 @@
+<clr-modal [(clrModalOpen)]="showPdf" [clrModalClosable]="false" [clrModalStaticBackdrop]="true" [clrModalSize]="'xl'">
+  <div class="modal-body">
+    <iframe width="100%" height="580" [src]="url"></iframe>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary" (click)="showPdf = false">Close</button>
+  </div>
+</clr-modal>

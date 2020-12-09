@@ -1,0 +1,86 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <clr-input-container>
+    <input clrInput placeholder="First Name" type="text" formControlName="firstName" />
+    <clr-control-error *ngIf="!formGroup.controls['firstName'].valid && formGroup.controls['firstName'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-input-container>
+
+  <clr-input-container>
+    <input clrInput placeholder="Last Name" type="text" formControlName="lastName" />
+  </clr-input-container>
+  <clr-date-container>
+    <label>Date of Birth</label>
+    <input
+      type="date"
+      clrDate
+      readonly
+      placeholder="Date of Birth"
+      [(ngModel)]="selectedDob"
+      [min]="dobMinDate"
+      formControlName="dateOfBirth"
+      [max]="dobMaxDate"
+    />
+    <clr-control-error *ngIf="!formGroup.controls['dateOfBirth'].valid && formGroup.controls['dateOfBirth'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-date-container>
+
+  <clr-radio-container>
+    <label>Gender</label>
+    <clr-radio-wrapper>
+      <input type="radio" formControlName="gender" clrRadio required value="1" />
+      <label>Male</label>
+    </clr-radio-wrapper>
+    <clr-radio-wrapper>
+      <input type="radio" formControlName="gender" clrRadio required value="2" />
+      <label>Female</label>
+    </clr-radio-wrapper>
+    <clr-radio-wrapper>
+      <input type="radio" formControlName="gender" clrRadio required value="3" />
+      <label>TransGender</label>
+    </clr-radio-wrapper>
+  </clr-radio-container>
+  <clr-input-container>
+    <input clrInput placeholder="Email" type="text" formControlName="email" />
+    <clr-control-error *ngIf="!formGroup.controls['email'].valid && formGroup.controls['email'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-input-container>
+
+  <clr-input-container>
+    <input clrInput placeholder="Phone Number" type="text" formControlName="phone" [maxLength]="13" />
+    <clr-control-error *ngIf="!formGroup.controls['phone'].valid && formGroup.controls['phone'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-input-container>
+  <clr-select-container>
+    <label>Role</label>
+    <select
+      clrSelect
+      name="roleId"
+      (selectionChange)="selectedRole($event)"
+      [(ngModel)]="selectedRoleValue"
+      required
+      formControlName="roleId"
+    >
+      <option value="-1">None</option>
+      <option *ngFor="let item of allRoles" value="{{ item.roleId }}">{{ item.roleName }}</option>
+    </select>
+  </clr-select-container>
+  <clr-input-container *ngIf="data && !data.isEdit">
+    <input clrInput placeholder="Password" type="password" formControlName="userPassword" />
+    <clr-control-error *ngIf="!formGroup.controls['userPassword'].valid && formGroup.controls['userPassword'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-input-container>
+  <clr-checkbox-wrapper>
+    <input type="checkbox" clrCheckbox name="isActive" formControlName="isActive" required />
+    <label>Is Active</label>
+  </clr-checkbox-wrapper>
+  <button type="reset" class="btn btn-sm btn-outline pull-right">
+    <clr-icon shape="times-circle"></clr-icon>
+    Clear
+  </button>
+  <button type="submit" class="btn btn-sm btn-success pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+</form>

@@ -1,0 +1,6 @@
+export const environment = {
+  production: true,
+  apiBaseUrl: 'http://localhost:50136/api/', // 'http://hpmsapi.sumerakadentalland.in/api/',
+  hpmsChatHub: 'https://hpmscoreapi.vinayagapolyclinic.com/api/hpmsChatHub',
+  lockUserOnNNumberOfAttempt: 5
+};
