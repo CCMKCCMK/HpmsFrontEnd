@@ -1,0 +1,77 @@
+import { UserMappingService } from './../../services/user-mapping.service';
+import { DoctorRegistration } from './../../../app-admin/admin/user-registration/DoctorRegistration';
+import { Component, OnInit } from '@angular/core';
+import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
+import { delay, tap } from 'rxjs/operators';
+import { UserMenuPermission } from './model/user-menu-permission';
+import { RouteData } from 'app-hpms/commons/model/route-data.model';
+import { MenuTreeService } from 'app-hpms/app-permission/services/menu-tree.service';
+import { forkJoin } from 'rxjs';
+
+@Component({
+  selector: 'hpms-user-permission-mapping',
+  templateUrl: './user-permission-mapping.component.html',
+  styleUrls: ['./user-permission-mapping.component.scss'],
+  providers: [MenuTreeService]
+})
+export class UserPermissionMappingComponent implements OnInit {
+  optionKeys: AppSelectOptionKeys = { valueField: 'loginId', textField: 'name' };
+  userList: DoctorRegistration[];
+  selectedMenus: RouteData[] = [];
+  dataSource: RouteData[] = [];
+  private defaultSelectedMenus: UserMenuPermission[] = [];
+  private selectedUser: DoctorRegistration;
+  private loadMenuList = false;
+  constructor(private userMappingService: UserMappingService, private menuTreeService: MenuTreeService) {}
+
+  ngOnInit(): void {
+    this.loadDefaults();
+  }
+  OnSelectedItemChange($event) {
+    this.loadMenuList = false;
+    if (!$event) {
+      setTimeout(() => {
+        this.loadMenuList = true;
+      }, 300);
+      return;
+    }
+    this.selectedUser = $event;
+    this.defaultSelectedMenus = [];
+    this.userMappingService
+      .getMenusByUserId(this.selectedUser.loginId)
+      .pipe(
+        tap(defaultSelectedMenus => {
+          if (defaultSelectedMenus && defaultSelectedMenus.length > 0) {
+            this.defaultSelectedMenus = defaultSelectedMenus.filter(x => x.isSelected);
+          }
+        }),
+        delay(300)
+      )
+      .subscribe(() => (this.loadMenuList = true));
+  }
+  get hasData() {
+    return this.loadMenuList;
+  }
+  get selectedMenusOnLoad() {
+    return this.defaultSelectedMenus;
+  }
+  private loadDefaults() {
+    forkJoin([this.menuTreeService.getMenus(), this.userMappingService.getUsers()]).subscribe(response => {
+      this.dataSource = response[0];
+      this.userList = response[1];
+      this.loadMenuList = true;
+    });
+  }
+  selectedItemChange($event) {
+    this.selectedMenus = $event;
+  }
+  savePermission() {
+    if (this.disableSave) {
+      return;
+    }
+    this.userMappingService.save(this.selectedUser.loginId, this.selectedMenus).subscribe();
+  }
+  get disableSave() {
+    return !this.selectedUser || !this.selectedMenus || this.selectedMenus.length === 0;
+  }
+}

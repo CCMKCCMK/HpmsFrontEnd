@@ -31,7 +31,8 @@ import { ConfirmationComponent } from './confirmation/confirmation.component';
     PrintItemComponent,
     HpmsPdfViewerComponent,
     ConfirmationComponent,
-    SnotifyModule
+    SnotifyModule,
+    ClarityModule
   ]
 })
 export class CustomControlsModule {}

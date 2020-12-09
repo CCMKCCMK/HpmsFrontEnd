@@ -17,13 +17,11 @@ import { LaboratoryManagementComponent } from './laboratory-management/laborator
 import { TaxMasterComponent } from './admin/tax-master/tax-master.component';
 import { LabRegistrationComponent } from './laboratory-management/lab-registration/lab-registration.component';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { ClarityModule } from '@clr/angular';
 
 const modules = [
   CommonModule,
   FormsModule,
   ReactiveFormsModule,
-  ClarityModule,
   CustomControlsModule,
   AppLayoutModule,
   AppAdminRoutingModule

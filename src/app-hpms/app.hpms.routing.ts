@@ -17,6 +17,12 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { preload: true }
   },
+  {
+    path: 'hpmsPermission',
+    loadChildren: () => import('./app-permission/app-permission.module').then(m => m.AppPermissionModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
   // {
   //   path: 'hpmsHospitalHome',
   //   loadChildren: () => import('./app-hospital/app-hospital.module').then(m => m.AppHospitalModule),
@@ -36,12 +42,7 @@ const routes: Routes = [
   //   canActivate: [AuthGuard],
   //   data: { preload: true }
   // },
-  // {
-  //   path: 'hpmsPermission',
-  //   loadChildren: () => import('./app-permission/app-permission.module').then(m => m.AppPermissionModule),
-  //   canActivate: [AuthGuard],
-  //   data: { preload: true }
-  // },
+
   { path: 'notfound', component: PageNotFoundComponent },
   { path: '**', redirectTo: 'notfound' }
 ];

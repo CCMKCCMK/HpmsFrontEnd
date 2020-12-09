@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { HelperService } from '@shared/services/helper.service';
 import { MenuService } from 'app-hpms/services/menu.service';
-import { PerfectScrollbarBase } from '@shared/models/perfect.scroll-bar-base.model';
+import { BaseHpms } from '@shared/models/base-hpms.model';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 
 @Component({
@@ -11,7 +11,7 @@ import { RouteData } from 'app-hpms/commons/model/route-data.model';
   templateUrl: './admin-home.component.html',
   styleUrls: ['./admin-home.component.scss']
 })
-export class AdminHomeComponent extends PerfectScrollbarBase implements OnInit {
+export class AdminHomeComponent extends BaseHpms implements OnInit {
   toolBarItems: RouteData[] = [];
   constructor(location: Location, router: Router, helperService: HelperService, public menuService: MenuService) {
     super(location, router, helperService);

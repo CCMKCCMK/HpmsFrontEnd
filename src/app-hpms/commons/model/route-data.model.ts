@@ -1,6 +1,6 @@
 export interface RouteData {
   path?: string;
-  title: string;
+  title?: string;
   icon?: string;
   visible?: boolean;
   parentPath?: string;
