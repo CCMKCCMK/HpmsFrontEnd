@@ -3,8 +3,8 @@ import { HospitalReportDesignerMaster } from 'app-hpms/app-reports-designer/mode
 import { HospitalReportDesignerMasterService } from 'app-hpms/app-reports-designer/services/hospital-report-designer-master.service';
 import { FormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
-import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { ReportDesignerConstant } from 'app-hpms/app-reports-designer/constants/report-designer-constants';
+import { GridAction } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-hospital-report-designer-master',
@@ -32,11 +32,12 @@ export class HospitalReportDesignerMasterComponent implements OnInit {
       return;
     }
     this._form = undefined;
-    if (actionType === ContextMenuConstants.Ids.EditHospitalReportMasterDesigner) {
+    if (actionType === GridAction.edit) {
       this.setEditFormData();
       setTimeout(() => {
         const data = JSON.parse(this.editData.reportContent);
         this._form = { components: data };
+        this.onModalClose();
       }, 500);
     }
   }
@@ -47,7 +48,7 @@ export class HospitalReportDesignerMasterComponent implements OnInit {
   openExistingReport() {
     this.displayModal = true;
   }
-  onModalClose($event) {
+  onModalClose() {
     this.displayModal = false;
   }
   get masterForm() {

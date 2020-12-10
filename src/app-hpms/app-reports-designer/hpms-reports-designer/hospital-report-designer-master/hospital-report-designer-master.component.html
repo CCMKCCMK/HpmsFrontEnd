@@ -1,7 +1,7 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
     <hpms-sliding-modal [modalId]="'reportModal'"  [modalSize]="'lg'"  [modalTitle]="'Hospital Reports'" [cancelText]="'Close'"
-    [displayModal]="displayModal" (onModalClose)="onModalClose($event)">
+    [displayModal]="displayModal" (onModalClose)="onModalClose()">
       <hpms-allhospital-report-designer-master (selectedRowClick)="selectedRowClick($event)"></hpms-allhospital-report-designer-master>
     </hpms-sliding-modal>
   </div>

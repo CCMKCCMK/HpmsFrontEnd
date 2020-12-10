@@ -12,9 +12,7 @@ export class SlidingModalComponent implements OnInit {
   @Input() cancelText: string;
   @Input() modalSize = '';
   @Input() set displayModal(value: boolean) {
-    if (value) {
-      this.opened = value;
-    }
+    this.opened = value;
   }
   opened = false;
 

@@ -7,6 +7,7 @@ import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants'
 import { ReportDesignerConstant } from 'app-hpms/app-reports-designer/constants/report-designer-constants';
 import { HospitalReportDesignerMaster } from 'app-hpms/app-reports-designer/models/hospital-report-designer-master.model';
 import { ReportPrinterService } from 'app-hpms/app-reports-designer/services/report-printer.service';
+import { GridAction } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-hospital-report-designer-details',
@@ -20,8 +21,7 @@ export class HospitalReportDesignerDetailsComponent implements OnInit {
   formGroup: FormGroup;
   formBuilderOptions = ReportDesignerConstant.disableToolBar;
   openMasterReport = false;
-  _modalId = '';
-  @ViewChild('viewReport') viewReport: ElementRef;
+  _modelId = '';
   private _form: Object = { components: [] };
   private _isViewForm = false;
   constructor(
@@ -41,22 +41,19 @@ export class HospitalReportDesignerDetailsComponent implements OnInit {
       return;
     }
     this._form = undefined;
-    if (actionType === ContextMenuConstants.Ids.EditHospitalReportDesignerMasterDetails) {
+    if (actionType === GridAction.edit) {
       this.setEditFormData();
       setTimeout(() => {
         this.setDynamicFormValues();
       }, 500);
+      this.onModalClose();
       return;
     }
     if (actionType === ContextMenuConstants.Ids.ViewHospitalReportDesignerDetails) {
       this._isViewForm = true;
-      this._modalId = 'viewReportModal';
       this.setDynamicFormData();
       this.setDynamicFormValues();
-      if (this.viewReport && this.viewReport.nativeElement) {
-        let inputElement: HTMLElement = this.viewReport.nativeElement as HTMLElement;
-        inputElement.click();
-      }
+      this._modelId = 'viewReportModal';
       return;
     }
     this.reportPrinterService.generatAndPrintHospitalReport(this.editData);
@@ -65,7 +62,7 @@ export class HospitalReportDesignerDetailsComponent implements OnInit {
     this.openMasterReportList();
   }
   openExistingReport() {
-    this._modalId = 'reportModal';
+    this._modelId = 'reportModal';
   }
   openMasterReportList(): void {
     this.openMasterReport = true;
@@ -76,8 +73,8 @@ export class HospitalReportDesignerDetailsComponent implements OnInit {
     this.renderMasterForm($event);
     this.openMasterReport = false;
   }
-  onModalClose($event) {
-    this._modalId = '';
+  onModalClose() {
+    this._modelId = '';
   }
   get isViewForm() {
     return this._isViewForm;
@@ -86,7 +83,7 @@ export class HospitalReportDesignerDetailsComponent implements OnInit {
     return this._form;
   }
   get modelId(): string {
-    return this._modalId;
+    return this._modelId;
   }
   get hasData() {
     return (

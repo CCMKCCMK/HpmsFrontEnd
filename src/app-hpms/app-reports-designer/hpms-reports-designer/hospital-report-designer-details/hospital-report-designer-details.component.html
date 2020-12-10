@@ -1,7 +1,7 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
     <hpms-sliding-modal [modalId]="'reportModal'" [modalTitle]="'Report'" [cancelText]="'Close'"
-    [displayModal]="modelId==='reportModal'"  [modalSize]="'lg'"  (onModalClose)="onModalClose($event)">
+    [displayModal]="modelId==='reportModal'"  [modalSize]="'lg'"  (onModalClose)="onModalClose()">
       <hpms-all-hospital-report-designer-details (selectedRowClick)="selectedRowClick($event)"></hpms-all-hospital-report-designer-details>
     </hpms-sliding-modal>
   </div>
@@ -9,7 +9,7 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
     <hpms-sliding-modal [modalId]="'viewReportModal'" [modalTitle]="'View Report'" [cancelText]="'Close'" 
-    [modalSize]="'lg'"   [displayModal]="modelId==='viewReportModal'" (onModalClose)="onModalClose($event)">
+    [modalSize]="'lg'"   [displayModal]="modelId==='viewReportModal'" (onModalClose)="onModalClose()">
       <hpms-hospital-report-designer-view
         [formData]="reportForm"
         [viewReportFormSubmission]="formSubmission"
