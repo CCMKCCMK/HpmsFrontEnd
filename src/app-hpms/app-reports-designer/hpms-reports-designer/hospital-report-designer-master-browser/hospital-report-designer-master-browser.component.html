@@ -1,0 +1,10 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false" [clrModalSize]="'sm'" [clrModalStaticBackdrop]="true">
+  <h3 class="modal-title">Select Master Report</h3>
+  <div class="modal-body">
+    <hpms-app-select-search  *ngIf="allDatas && allDatas.length > 0" [dataSource]="allDatas" [optionKeys]="optionKeys" (OnSelectedItemChange)="OnSelectedItemChange($event)">
+    </hpms-app-select-search>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="close()">Close</button>
+  </div>
+</clr-modal>

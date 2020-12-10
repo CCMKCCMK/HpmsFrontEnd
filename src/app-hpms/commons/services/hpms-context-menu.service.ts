@@ -107,12 +107,6 @@ export class HpmsContextMenuService {
         id: ContextMenuConstants.Ids.PrintHospitalReportDesignerDetails
       },
       {
-        icon: 'edit',
-        text: 'Edit Report Details',
-        title: 'Edit Report Details',
-        id: ContextMenuConstants.Ids.EditHospitalReportDesignerMasterDetails
-      },
-      {
         icon: 'view_compact',
         text: 'View Report Details',
         title: 'View Report Details',

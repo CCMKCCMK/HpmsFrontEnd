@@ -22,7 +22,6 @@ export class FilterItemsComponent {
 
   constructor(private datePipe: DatePipe) {}
   selectChange() {
-    this.filterValue = '';
     this.isDateFilter = this.hasDateAttribute();
   }
   searchItemClick() {

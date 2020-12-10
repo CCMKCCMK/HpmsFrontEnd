@@ -1,0 +1,13 @@
+:host::ng-deep {
+  .form-control {
+    background: none !important;
+    background-size: 0 !important;
+  }
+  .col-form-label {
+    color: black !important;
+    font-weight: bold !important;
+  }
+}
+.report-name-alignment {
+  text-align: center;
+}

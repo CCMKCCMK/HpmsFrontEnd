@@ -1,4 +1,4 @@
-import { QueryFilterAttribute } from 'App.Enums';
+import { QueryFilterAttribute } from './App.Enums';
 
 export const SearchListPatinet: any[] = [
   {

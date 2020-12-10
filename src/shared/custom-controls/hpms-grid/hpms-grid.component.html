@@ -6,7 +6,7 @@
 
   <clr-dg-row *ngFor="let data of dataSource">
     <clr-dg-action-overflow>
-      <button class="action-item" *ngFor="let menuItem of defaultContextMenus" (click)="rowActionClick(menuItem.id, data)">
+      <button class="action-item" *ngFor="let menuItem of defaultContextMenus" (click)="clr-rowActionClick(menuItem.id, data)">
         <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }} 
       </button>
     </clr-dg-action-overflow>

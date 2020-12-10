@@ -23,6 +23,12 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { preload: true }
   },
+  {
+    path: 'hpmsReportDesigner',
+    loadChildren: () => import('./app-reports-designer/app-report-designer.module').then(m => m.AppReportDesignerModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
   // {
   //   path: 'hpmsHospitalHome',
   //   loadChildren: () => import('./app-hospital/app-hospital.module').then(m => m.AppHospitalModule),
@@ -33,12 +39,6 @@ const routes: Routes = [
   // {
   //   path: 'hpmsOnlineChat',
   //   loadChildren: () => import('./app-online-consulting/app-online-consulting.module').then(m => m.AppOnlineConsultingModule),
-  //   canActivate: [AuthGuard],
-  //   data: { preload: true }
-  // },
-  // {
-  //   path: 'hpmsReportDesigner',
-  //   loadChildren: () => import('./app-reports-designer/app-report-designer.module').then(m => m.AppReportDesignerModule),
   //   canActivate: [AuthGuard],
   //   data: { preload: true }
   // },
