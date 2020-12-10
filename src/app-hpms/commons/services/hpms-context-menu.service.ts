@@ -6,7 +6,7 @@ import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants'
 export class HpmsContextMenuService {
   get PatientRegistration(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
-      { text: 'New Booking', title: 'Execute New Booking', id: ContextMenuConstants.Ids.PatientBooking, icon: 'book' },
+      { text: 'New Booking', title: 'Execute New Booking', id: ContextMenuConstants.Ids.PatientBooking, icon: 'plus' },
       { text: 'View History', title: 'View Patient History', id: ContextMenuConstants.Ids.PatientHistory, icon: 'history' }
     ];
     return contextMenu;
@@ -16,19 +16,19 @@ export class HpmsContextMenuService {
     const contextMenu: GridContextMenu[] = [
       { icon: 'history', text: 'View History', title: 'View Patient History', id: ContextMenuConstants.Ids.PatientHistory },
       {
-        icon: 'assignment_ind',
+        icon: 'clipboard',
         text: 'Create Prescription',
         title: 'Create new prescription for patient',
         id: ContextMenuConstants.Ids.CreatePatientPrescription
       },
       {
-        icon: 'content_paste',
+        icon: 'plus',
         text: 'Create Medical Bill',
         title: 'Create Medical Bill',
         id: ContextMenuConstants.Ids.CreatePatientMedicalBilling
       },
       {
-        icon: 'bubble_chart',
+        icon: 'plus',
         text: 'Create Laboratory Bill',
         title: 'Create Laboratory Bill',
         id: ContextMenuConstants.Ids.CreatePatientLaboratoryBilling
@@ -40,7 +40,7 @@ export class HpmsContextMenuService {
   get PrescriptionTemplate(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {
-        icon: 'assignment_ind',
+        icon: 'clipboard',
         text: 'Generate Patient Prescription',
         title: 'Generate Patient Prescription',
         id: ContextMenuConstants.Ids.GeneratePrescriptionFromTemplate
@@ -51,7 +51,7 @@ export class HpmsContextMenuService {
   get PatientHistory(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {
-        icon: 'content_paste',
+        icon: 'plus',
         text: 'Create Medical Bill',
         title: 'Create Medical Bill',
         id: ContextMenuConstants.Ids.CreatePatientMedicalBilling
@@ -68,7 +68,7 @@ export class HpmsContextMenuService {
   get MedicalBilling(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {
-        icon: 'view_day',
+        icon: 'eye',
         text: 'View Medical Bill',
         title: 'View Patient Medical Bill',
         id: ContextMenuConstants.Ids.ViewPatientMedicalBilling
@@ -79,21 +79,10 @@ export class HpmsContextMenuService {
   get LaboratoryBilling(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {
-        icon: 'view_headline',
+        icon: 'eye',
         text: 'View Laboratory Bill',
         title: 'View Laboratory Bill',
         id: ContextMenuConstants.Ids.ViewPatientLaboratoryBilling
-      }
-    ];
-    return contextMenu;
-  }
-  get HospitalReportDesignerMaster(): GridContextMenu[] {
-    const contextMenu: GridContextMenu[] = [
-      {
-        icon: 'receipt',
-        text: 'Edit Hospital Report Master',
-        title: 'Edit Hospital Report Master',
-        id: ContextMenuConstants.Ids.EditHospitalReportMasterDesigner
       }
     ];
     return contextMenu;
@@ -107,7 +96,7 @@ export class HpmsContextMenuService {
         id: ContextMenuConstants.Ids.PrintHospitalReportDesignerDetails
       },
       {
-        icon: 'view_compact',
+        icon: 'eye',
         text: 'View Report Details',
         title: 'View Report Details',
         id: ContextMenuConstants.Ids.ViewHospitalReportDesignerDetails
