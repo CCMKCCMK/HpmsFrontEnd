@@ -28,6 +28,7 @@ export class RolePermissionMappingComponent implements OnInit {
   }
   OnSelectedItemChange($event) {
     this.loadMenuList = false;
+    this.defaultSelectedMenus = [];
     if (!$event) {
       setTimeout(() => {
         this.loadMenuList = true;
@@ -35,7 +36,6 @@ export class RolePermissionMappingComponent implements OnInit {
       return;
     }
     this.selectedRole = $event;
-    this.defaultSelectedMenus = [];
     this.userRoleMappingService.getMenusByRoleId(this.selectedRole.roleId).subscribe(defaultSelectedMenus => {
       this.loadMenuList = true;
       if (defaultSelectedMenus && defaultSelectedMenus.length > 0) {

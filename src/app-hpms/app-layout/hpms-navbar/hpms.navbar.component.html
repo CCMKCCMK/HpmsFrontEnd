@@ -32,7 +32,9 @@
     </button>
     <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right" >      
       <div *ngIf="menuItem.node && menuItem.node.length>0">
-        <a clrDropdownItem  *ngFor="let menu of menuItem.node"  [routerLink]="[menu.path]">  <clr-icon [attr.shape]="menu.icon"></clr-icon> 
+        <a clrDropdownItem  *ngFor="let menu of menuItem.node"  [routerLink]="[menu.path]"
+        title="{{ menuItem.title }}"
+        >  <clr-icon [attr.shape]="menu.icon"></clr-icon> 
           {{ menu.title }}</a>
         
       </div>  

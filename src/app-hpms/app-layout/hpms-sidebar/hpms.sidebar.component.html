@@ -5,6 +5,7 @@
     routerLink="menuItem.path"
     routerLinkActive="{{ menuItem.path === activeMenuPath ? active : '' }}"
     (click)="onMenuClick(menuItem.path)"
+    title="{{ menuItem.title }}"
   >
     <clr-icon clrVerticalNavIcon [attr.shape]="menuItem.icon"></clr-icon>
     {{ menuItem.title }}

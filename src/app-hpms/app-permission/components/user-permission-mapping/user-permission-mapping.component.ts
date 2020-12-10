@@ -29,6 +29,7 @@ export class UserPermissionMappingComponent implements OnInit {
   }
   OnSelectedItemChange($event) {
     this.loadMenuList = false;
+    this.defaultSelectedMenus = [];
     if (!$event) {
       setTimeout(() => {
         this.loadMenuList = true;
@@ -36,7 +37,7 @@ export class UserPermissionMappingComponent implements OnInit {
       return;
     }
     this.selectedUser = $event;
-    this.defaultSelectedMenus = [];
+
     this.userMappingService
       .getMenusByUserId(this.selectedUser.loginId)
       .pipe(

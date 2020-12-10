@@ -1,6 +1,6 @@
 <clr-tree >
   <clr-tree-node [clrExpanded]="true" *clrRecursiveFor="let item of treeData; getChildren: getChildren"
-  [clrSelected]="item[selectionKey]" (clrSelectedChange)="selectedNodeChange(item,$event)">
+  [(clrSelected)]="item[selectionKey]" (clrSelectedChange)="selectedNodeChange($event)">
       {{item[displayKey]}}
   </clr-tree-node>
 </clr-tree>
