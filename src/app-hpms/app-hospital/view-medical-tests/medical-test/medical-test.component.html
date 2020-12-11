@@ -1,0 +1,65 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <div class="clr-row">
+    <div class="clr-col-md-7">
+      <fieldset class="form-fs-border">
+        <legend class="form-fs-border">Test Details</legend>
+
+        <clr-input-container>
+          <label>Test Name</label>
+          <input clrInput placeholder="Test Name" type="text" formControlName="testName" />
+          <clr-control-error *ngIf="!formGroup.controls['testName'].valid && formGroup.controls['testName'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-input-container>
+        <clr-input-container>
+          <label>Selling Price</label>
+          <input clrInput placeholder="Selling Price" type="text" formControlName="sellingPrice" />
+          <clr-control-error *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-input-container>
+        <p>
+          Normal Value
+          <ckeditor [(ngModel)]="htmlContent" [editor]="editor" formControlName="normalValue"></ckeditor>
+        </p>
+      </fieldset>
+    </div>
+    <div class="clr-col-md-5 tax-details" *ngIf="displayTax">
+      <fieldset class="form-fs-border">
+        <legend class="form-fs-border">Tax Details</legend>
+        <div class="control-group">
+          <div class="clr-row">
+            <div class="clr-col-md-12">
+              <clr-select-container>
+                <label>Select Tax</label>
+                <select clrSelect name="options" [(ngModel)]="selectedTax">
+                  <option value="-1">None</option>
+                  <option *ngFor="let item of allTaxDetails" value="{{ item.taxId }}">{{ item.taxName }}</option>
+                </select>
+              </clr-select-container>
+              <button type="button" class="btn btn-sm btn-success pull-right" (click)="saveTax()">
+                <clr-icon shape="floppy"></clr-icon>
+              </button>
+            </div>
+          </div>
+          <div class="clr-row" *ngIf="allLabTaxDetails && allLabTaxDetails.length > 0">
+            <div class="clr-col-md-12">
+              <hpms-grid [dataSource]="allLabTaxDetails" (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition">
+              </hpms-grid>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-7">
+      <button type="submit" class="btn btn-sm btn-success"><clr-icon shape="floppy"></clr-icon>Save</button>
+
+      <button type="reset" class="btn btn-sm btn-danger">
+        <clr-icon shape="times-circle"></clr-icon>
+        Clear
+      </button>
+    </div>
+  </div>
+</form>

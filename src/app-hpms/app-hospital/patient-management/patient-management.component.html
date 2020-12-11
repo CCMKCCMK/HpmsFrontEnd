@@ -1,0 +1,56 @@
+<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Patient'" (searchClick)="searchItems($event)"></hpms-filter-items>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-header">Manage Patient Details</div>
+      <div class="card-block">
+        <div class="card-title">
+          <button (click)="openDialog(true)" class="btn btn btn-success pull-right">
+            New Patient
+            <clr-icon shape="plus"></clr-icon>
+          </button>
+        </div>
+        <div class="card-text">
+          <hpms-grid
+            *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
+            [dataSource]="allGridData"
+            (gridRowSelect)="onGridRowSelect($event)"
+            [columns]="columnDefinition"
+            [contextMenuItems]="contextMenuItems"
+          >
+          </hpms-grid>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<hpms-sliding-modal
+  [displayModal]="modalId === 'patientRegister'"
+  [modalId]="'patientRegister'"
+  [modalTitle]="'Patient Registration'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-patient-registration [dataSource]="editPatient"></hpms-patient-registration>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [displayModal]="showBooking"
+  [modalId]="'patientBooking'"
+  [modalTitle]="'Patient Booking'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-online-booking [dataSource]="patientBooking"></hpms-online-booking>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [displayModal]="modalId === 'patientHistory'"
+  [modalId]="'patientHistory'"
+  [modalTitle]="'Patient History'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-view-patient-history [dataSource]="patientId"></hpms-view-patient-history>
+</hpms-sliding-modal>

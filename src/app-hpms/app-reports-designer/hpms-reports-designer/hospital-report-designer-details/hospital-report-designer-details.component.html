@@ -1,5 +1,5 @@
 <div class="clr-row">
-  <div class="clr-col-md-12">
+  <div class="clr-clr-col-md-12">
     <hpms-sliding-modal [modalId]="'reportModal'" [modalTitle]="'Report'" [cancelText]="'Close'"
     [displayModal]="modelId==='reportModal'"  [modalSize]="'lg'"  (onModalClose)="onModalClose()">
       <hpms-all-hospital-report-designer-details (selectedRowClick)="selectedRowClick($event)"></hpms-all-hospital-report-designer-details>
@@ -7,7 +7,7 @@
   </div>
 </div>
 <div class="clr-row">
-  <div class="clr-col-md-12">
+  <div class="clr-clr-col-md-12">
     <hpms-sliding-modal [modalId]="'viewReportModal'" [modalTitle]="'View Report'" [cancelText]="'Close'" 
     [modalSize]="'lg'"   [displayModal]="modelId==='viewReportModal'" (onModalClose)="onModalClose()">
       <hpms-hospital-report-designer-view
@@ -20,7 +20,7 @@
 </div>
 <form [formGroup]="formGroup" class="form-bg" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
-    <div class="clr-col-md-12 pull-right">
+    <div class="clr-clr-col-md-12 pull-right">
       <button  type="submit" class="btn btn-success-outline pull-right">
         <clr-icon shape="floppy"></clr-icon> Save
       </button>
@@ -35,7 +35,7 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
+    <div class="clr-clr-col-md-6">
       <clr-input-container>
         <label> Name</label>
         <input clrInput  placeholder="Name" type="text" formControlName="name" />
@@ -43,7 +43,7 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
+    <div class="clr-clr-col-md-6">
       <clr-input-container>
         <label>Title</label>
         <input clrInput  placeholder="Title" type="text" formControlName="title" />
@@ -51,7 +51,7 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
+    <div class="clr-clr-col-md-6">
       <clr-input-container>
         <label>Contact</label>
         <input clrInput  placeholder="Contact" type="text" formControlName="contact" />
@@ -59,7 +59,7 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
+    <div class="clr-clr-col-md-6">
       <clr-input-container>
         <label>Email</label>
         <input clrInput  placeholder="Email" type="text" formControlName="email" />
@@ -67,7 +67,7 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-12" *ngIf="hasData && !isViewForm">
+    <div class="clr-clr-col-md-12" *ngIf="hasData && !isViewForm">
       <formio [options]="formBuilderOptions" [form]="reportForm" [viewOnly]="true" [submission]="formSubmission"></formio>
     </div>
   </div>

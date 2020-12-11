@@ -29,12 +29,12 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { preload: true }
   },
-  // {
-  //   path: 'hpmsHospitalHome',
-  //   loadChildren: () => import('./app-hospital/app-hospital.module').then(m => m.AppHospitalModule),
-  //   canActivate: [AuthGuard],
-  //   data: { preload: true }
-  // },
+  {
+    path: 'hpmsHospitalHome',
+    loadChildren: () => import('./app-hospital/app-hospital.module').then(m => m.AppHospitalModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
 
   // {
   //   path: 'hpmsOnlineChat',

@@ -1,5 +1,6 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <clr-input-container>
+    <label>Frequency</label>
     <input clrInput placeholder="Frequency" type="text" formControlName="frequency" />
     <clr-control-error *ngIf="!formGroup.controls['frequency'].valid && formGroup.controls['frequency'].touched">
       {{ getErrorMessage() }}

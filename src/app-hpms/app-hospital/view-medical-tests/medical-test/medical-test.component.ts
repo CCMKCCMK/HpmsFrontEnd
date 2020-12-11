@@ -1,0 +1,122 @@
+import { Component, OnInit, Input } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { MedicalTestService } from '../services/medical-test.service';
+import { LabMedicalTests } from '../model/lab-medical-tests';
+import { HpmsFormBuilderService } from 'reusables/form-builder.service';
+import { LabTaxService } from '../services/lab-tax.service';
+import { TaxMasterService } from 'app-hpms/app-admin/admin/tax-master/service/tax-master.service';
+import { LabTax } from '../model/lab-tax.model';
+import { TaxMaster } from 'app-hpms/app-admin/admin/tax-master/model/tax-master.model';
+import { GridColumns } from '@shared/custom-controls/model/GridColumns';
+import { SnackBarService } from '@shared/services/snack.bar.service';
+import { concatMap } from 'rxjs/operators';
+import { Observable, forkJoin, of } from 'rxjs';
+import { MedicalTestConstants } from '../constants/medical-test-constants';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+@Component({
+  selector: 'hpms-medical-test',
+  templateUrl: './medical-test.component.html',
+  styleUrls: ['./medical-test.component.scss'],
+  providers: [LabTaxService, TaxMasterService]
+})
+export class MedicalTestComponent implements OnInit {
+  formGroup: FormGroup;
+  allLabTaxDetails: LabTax[] = [];
+  allTaxDetails: TaxMaster[] = [];
+  selectedTax: any;
+  columnDefinition: GridColumns[] = [];
+  htmlContent = '';
+  editorConfig = HpmsGlobalConstant.editorConfig;
+  editor = ClassicEditor;
+  data: LabMedicalTests = <LabMedicalTests>{};
+  @Input() set dataSource(value: any) {
+    this.data = value;
+    this.loadDefault();
+  }
+  constructor(
+    private formBuilderService: HpmsFormBuilderService,
+    private medicalTestService: MedicalTestService,
+    private labTaxService: LabTaxService,
+    private taxMasterService: TaxMasterService,
+    private snackBarService: SnackBarService
+  ) {}
+
+  ngOnInit() {
+    this.loadDefault();
+  }
+  dataForm() {
+    this.htmlContent = this.data.normalValue ? this.data.normalValue : '';
+    this.formGroup.controls['testName'].setValue(this.data.testName ? this.data.testName : '');
+    this.formGroup.controls['sellingPrice'].setValue(this.data.sellingPrice ? this.data.sellingPrice : '');
+    this.formGroup.controls['normalValue'].setValue(this.htmlContent);
+  }
+  createForm() {
+    this.formGroup = this.formBuilderService.getMedicalTestForm();
+  }
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
+  }
+  onSubmit(labMedicalTest: LabMedicalTests) {
+    if (this.data && this.data.testId > 0) {
+      labMedicalTest.isEdit = true;
+      labMedicalTest.testId = this.data.testId;
+    }
+    labMedicalTest.normalValue = this.htmlContent;
+    if (!this.formGroup.valid) {
+      return;
+    }
+    this.medicalTestService.saveMedicalTest(labMedicalTest).subscribe();
+  }
+  get displayTax() {
+    return this.data && this.data.testId > 0;
+  }
+  onGridRowSelect($event) {
+    const ltaxId = $event.data.ltaxId;
+    this.deleteTax(ltaxId);
+  }
+  saveTax() {
+    if (!this.selectedTax || this.selectedTax === '-1') {
+      this.snackBarService.infoNotification('Tax', MedicalTestConstants.message.error.selectLabTaxError);
+      return;
+    }
+    const isExists = this.allLabTaxDetails.find(x => x.taxId === parseInt(this.selectedTax, 10));
+    if (isExists) {
+      this.snackBarService.infoNotification('Tax', MedicalTestConstants.message.error.alreaydLabTaxMappedError);
+      return;
+    }
+    const taxId = this.selectedTax;
+    this.labTaxService
+      .save({ testId: this.data.testId, taxId: taxId })
+      .pipe(concatMap(() => this.loadLabTax()))
+      .subscribe(response => {
+        this.allLabTaxDetails = response;
+      });
+  }
+
+  private deleteTax(dTaxId) {
+    this.labTaxService
+      .delete(dTaxId)
+      .pipe(concatMap(() => this.loadLabTax()))
+      .subscribe(response => {
+        this.allLabTaxDetails = response;
+      });
+  }
+  private loadLabTax(): Observable<LabTax[]> {
+    if (!this.data || !this.data.testId || this.data.testId === 0) {
+      return of([]);
+    }
+    return this.labTaxService.getAll(this.data.testId);
+  }
+  private loadDefault() {
+    this.createForm();
+    forkJoin([this.taxMasterService.getAll(), this.loadLabTax(), this.labTaxService.getGridSettings()]).subscribe(response => {
+      this.allTaxDetails = response[0];
+      this.allLabTaxDetails = response[1];
+      this.columnDefinition = response[2];
+      if (this.data !== undefined && this.data.testId > 0) {
+        this.dataForm();
+      }
+    });
+  }
+}

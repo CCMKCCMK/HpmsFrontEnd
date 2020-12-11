@@ -1,0 +1,142 @@
+import { Component, OnInit, Input } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { PatientBooking } from './models/patient-booking';
+import { BookingService } from '../services/booking.service';
+import { forkJoin } from 'rxjs';
+import { HpmsFormBuilderService } from 'reusables/form-builder.service';
+import { Disease } from 'app-hpms/app-admin/prescription-management/disease/Disease';
+import { FieldHelperService } from '@shared/services/field-helper.service';
+import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-management/patient-registration/services/patient-registration.service';
+import { PatientRegistration } from 'app-hpms/app-hospital/patient-management/patient-registration/model/patient-registration.model';
+import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
+import { Extension } from '@shared/extensions/extension';
+
+@Component({
+  selector: 'hpms-online-booking',
+  templateUrl: './online-booking.component.html',
+  styleUrls: ['./online-booking.component.scss'],
+  providers: [BookingService, PatientRegistrationService]
+})
+export class OnlineBookingComponent implements OnInit {
+  formGroup: FormGroup;
+  appDateFieldConfig: DateFieldConfig;
+  dischDateFieldConfig: DateFieldConfig;
+  selectedDiseaseValue: string;
+  selectedDoctorValue: string;
+  selectedBookingValue: string;
+  selectedPatientValue: string;
+  allDiagnostics: Disease[] = [];
+  allPatients: PatientRegistration[] = [];
+  allDoctors: DoctorRegistration[] = [];
+  bookingStatusList: string[] = ['', '', ''];
+  selectedAppointmentDate: any;
+  selectedDischargeDate: any;
+  data: PatientBooking = <PatientBooking>{};
+  @Input() set dataSource(value: any) {
+    this.data = value;
+    this.ngOnInit();
+  }
+  constructor(
+    private bookingService: BookingService,
+    private patientRegistrationService: PatientRegistrationService,
+    private formBuilderService: HpmsFormBuilderService,
+    private fieldHelperService: FieldHelperService
+  ) {}
+
+  ngOnInit() {
+    this.appDateFieldConfig = this.fieldHelperService.dateControlConfig;
+    this.appDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
+    this.appDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(5);
+    this.dischDateFieldConfig = this.fieldHelperService.dateControlConfig;
+    this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
+    this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(15);
+    this.createForm();
+    this.loadDropDowns();
+  }
+  loadDropDowns() {
+    forkJoin([
+      this.bookingService.getAllDoctors(),
+      this.bookingService.getAllDiagnostics(),
+      this.patientRegistrationService.getAll()
+    ]).subscribe(response => {
+      this.allDoctors = response[0];
+      this.allDiagnostics = response[1];
+      this.allPatients = Extension.isValidObject(response[2]) ? response[2] : undefined;
+      if (this.data !== undefined && (this.data.bookingid > 0 || this.data.patientid > 0)) {
+        setTimeout(() => {
+          this.editPatientForm();
+        }, 300);
+      }
+    });
+    this.bookingService.getBookingStatus().subscribe(bookingStatus => {
+      this.bookingStatusList = bookingStatus;
+    });
+  }
+  editPatientForm() {
+    this.selectedDiseaseValue = this.data.diseaseid ? this.data.diseaseid.toString() : '-1';
+    this.selectedDoctorValue = this.data.doctortoconsult ? this.data.doctortoconsult : '-1';
+    this.selectedBookingValue = this.data.bookingstatus ? this.data.bookingstatus : 'confirmed';
+    this.selectedPatientValue = this.data.patientid ? this.data.patientid.toString() : '-1';
+
+    this.formGroup.controls['patientid'].setValue(this.selectedPatientValue, { disabled: true });
+    this.formGroup.controls['diseaseid'].setValue(this.selectedDiseaseValue);
+    this.formGroup.controls['doctortoconsult'].setValue(this.selectedDoctorValue);
+    this.formGroup.controls['bookingstatus'].setValue(this.selectedBookingValue);
+    this.formGroup.controls['consultingfee'].setValue(this.data.consultingfee ? this.data.consultingfee : 0);
+    this.formGroup.controls['generalinstruction'].setValue(this.data.generalinstruction ? this.data.generalinstruction : '');
+    this.selectedDischargeDate = this.data.dischargedate ? new Date(this.data.dischargedate) : undefined;
+    this.selectedAppointmentDate = this.data.appointmentdate ? new Date(this.data.appointmentdate) : undefined;
+    this.formGroup.controls['appointmentdate'].setValue(this.selectedAppointmentDate);
+    this.formGroup.controls['dischargedate'].setValue(this.selectedDischargeDate);
+  }
+  createForm() {
+    this.formGroup = this.formBuilderService.getOnlineBookingForm();
+  }
+  get isEditBooking() {
+    return this.data && this.data.patientid && this.data.patientid > 0;
+  }
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
+  }
+  selectedBookingStatus(event) {
+    this.setSelectedItem(this.selectedBookingValue, 'bookingstatus');
+  }
+  selectedDoctor(event) {
+    this.setSelectedItem(this.selectedDoctorValue, 'doctortoconsult');
+  }
+  selectedDisease(event) {
+    this.setSelectedItem(this.selectedDiseaseValue, 'diseaseid');
+  }
+  selectedPatient(event) {
+    this.setSelectedItem(this.selectedPatientValue, 'patientid');
+  }
+  onSubmit(patientBooking: PatientBooking) {
+    if (this.data && this.data.bookingid > 0) {
+      patientBooking.bookingid = this.data.bookingid;
+    }
+    if (!this.formGroup.valid || !this.validateDropDown()) {
+      return;
+    }
+    patientBooking.appointmentdate = this.selectedAppointmentDate;
+    this.bookingService.savePatient(patientBooking).subscribe();
+  }
+  get hasData() {
+    return this.allPatients && this.allPatients.length > 0;
+  }
+  private validateDropDown(): boolean {
+    if (this.formGroup.controls['diseaseid'].value === '-1') {
+      this.formGroup.controls['diseaseid'].setErrors({ incorrect: true });
+      return false;
+    }
+    if (this.formGroup.controls['doctortoconsult'].value === '-1') {
+      this.formGroup.controls['doctortoconsult'].setErrors({ incorrect: true });
+      return false;
+    }
+    return true;
+  }
+  private setSelectedItem(event, key) {
+    this.formGroup.controls[key].setValue(event);
+  }
+}

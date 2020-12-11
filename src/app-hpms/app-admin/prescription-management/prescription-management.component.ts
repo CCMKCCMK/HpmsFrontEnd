@@ -152,19 +152,18 @@ export class PrescriptionManagementComponent implements OnInit {
     this.allDrugFrequency = [];
     forkJoin([this.loadAllDisease(), this.loadAllDrugDosage(), this.loadAllDrugFrequency()]).subscribe();
   }
-  onDiseaseModalClose($event) {
-    if ($event) {
-      this.loadAllDisease();
-    }
-  }
-  onDrugDosageModalClose($event) {
-    if ($event) {
-      this.loadAllDrugDosage();
-    }
-  }
-  onDrugFrequencyModalClose($event) {
-    if ($event) {
-      this.loadAllDrugFrequency();
+  onModalClose($event) {
+    this.modalId = '';
+    switch ($event?.id) {
+      case 'disease':
+        this.loadAllDisease();
+        break;
+      case 'drugDosase':
+        this.loadAllDrugDosage();
+        break;
+      case 'drugFrequency':
+        this.loadAllDrugFrequency();
+        break;
     }
   }
   private defineGridConfig() {

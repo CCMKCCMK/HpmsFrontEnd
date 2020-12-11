@@ -1,0 +1,9 @@
+<hpms-grid
+  *ngIf="hasGridData"
+  [dataSource]="data"
+  [enableEditContextMenu]="enableEditContextMenu"
+  (gridRowSelect)="onGridRowSelect($event)"
+  [columns]="columnConfig"
+  [contextMenuItems]="contextMenuItems"
+>
+</hpms-grid>

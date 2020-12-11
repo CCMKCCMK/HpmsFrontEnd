@@ -1,7 +1,7 @@
 <div class="main-content">
   <div class="container-fluid hpms-conatiner">
     <div class="clr-row" *ngIf="!allGridData || allGridData.length === 0">
-      <div class="clr-colmd-8">
+      <div class="clr-col-md-8">
         <button (click)="openDialog(true)" class="btn btn-sm btn-success pull-right">
           New Laboratory
           <clr-icon shape="plus"></clr-icon>
@@ -9,13 +9,13 @@
       </div>
     </div>
     <div class="clr-row">
-      <div class="clr-colmd-8">
+      <div class="clr-col-md-8">
         <div class="card">
           <div class="card-header">Manage Laboratory Details</div>
           <div class="card-block">
             <div class="card-text">
               <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-                <hpms-grid (gridRowSelect)="gridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
+                <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
               </div>
             </div>
           </div>
@@ -25,7 +25,7 @@
   </div>
 </div>
 <div class="clr-row">
-  <div class="clr-colmd-12">
+  <div class="clr-col-md-12">
     <hpms-sliding-modal
       [modalId]="'labRegistration'"
       [displayModal]="displayModal"

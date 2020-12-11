@@ -1,27 +1,27 @@
 <div *ngIf="reportFormSubmission && reportFormData" id="printElement" class="clr-row">
-  <div class="clr-col-md-12">
+  <div class="clr-clr-col-md-12">
     <div class="clr-row">
-      <div class="clr-col-md-12">
+      <div class="clr-clr-col-md-12">
         <br />
         <br />
         <hpms-hospital-header></hpms-hospital-header>
       </div>
     </div>
     <div class="clr-row">
-      <div class="clr-col-md-12 report-name-alignment">
+      <div class="clr-clr-col-md-12 report-name-alignment">
         <h5>{{ reportName }}</h5>
         <hr />
       </div>
     </div>
     <div class="clr-row">
-      <div class="clr-col-md-12">
+      <div class="clr-clr-col-md-12">
         <formio [options]="formBuilderOptions" [form]="reportFormData" [viewOnly]="true" [submission]="reportFormSubmission"></formio>
       </div>
     </div>
   </div>
 </div>
 <div class="clr-row">
-  <div class="clr-col-md-12 pull-right">
+  <div class="clr-clr-col-md-12 pull-right">
     <hpms-print-item [section]="'printElement'" (sectionChange)="afterPrint()"></hpms-print-item>
   </div>
 </div>

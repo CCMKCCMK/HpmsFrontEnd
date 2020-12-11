@@ -1,0 +1,29 @@
+<ng-container *ngIf="displayHeader">
+  <div class="clr-row">
+    <div class="clr-col-md-11 text-center">
+      <h2>
+        <i class="hpms-txt-underline">{{ laboratoryDetails.labName }}</i>
+      </h2>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-5 text-right hpms-text-weight">
+      Location :
+    </div>
+    <div class="clr-col-md-7 text-left">
+      <p class="no-margin-para">{{ laboratoryDetails.labAddress }}</p>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-5 text-right hpms-text-weight">
+      Contact :
+    </div>
+    <div class="clr-col-md-7 text-left">
+      <p class="no-margin-para">
+        {{ laboratoryDetails.phone }}, <span class="hpms-txt-underline">{{ laboratoryDetails.email }}</span>
+      </p>
+    </div>
+  </div>
+
+  <hr />
+</ng-container>

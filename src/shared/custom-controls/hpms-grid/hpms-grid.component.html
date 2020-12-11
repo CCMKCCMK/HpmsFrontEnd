@@ -1,4 +1,4 @@
-<clr-datagrid>
+<clr-datagrid class="grid-size">
   <clr-dg-column *ngFor="let column of columns">
     <clr-dg-string-filter *ngIf="enableSearch" [(clrFilterValue)]="myFilterValue"> </clr-dg-string-filter>
     {{ column.displayName }}</clr-dg-column
@@ -6,8 +6,8 @@
 
   <clr-dg-row *ngFor="let data of dataSource">
     <clr-dg-action-overflow>
-      <button class="action-item" *ngFor="let menuItem of defaultContextMenus" (click)="clr-rowActionClick(menuItem.id, data)">
-        <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }} 
+      <button class="action-item" *ngFor="let menuItem of defaultContextMenus" (click)="clr - rowActionClick(menuItem.id, data)">
+        <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }}
       </button>
     </clr-dg-action-overflow>
     <clr-dg-cell *ngFor="let column of columns">{{ data[column.name] }}</clr-dg-cell>

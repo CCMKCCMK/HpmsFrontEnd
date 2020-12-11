@@ -1,0 +1,57 @@
+import { PrescriptionConstants } from './../hospital-prescription-management/view-prescriptions/constants/prescription-constants';
+import { Injectable } from '@angular/core';
+import { BaseService } from '@shared/services/base.service';
+import { HelperService } from '@shared/services/helper.service';
+import { ApiUrl } from 'app-hpms/constants/api.url.constant';
+import { catchError, map } from 'rxjs/operators';
+import { Subject, Observable } from 'rxjs';
+@Injectable({ providedIn: 'root' })
+export class PdfHelperService {
+  base64data: any;
+  private _showPdfViewer$ = new Subject<Boolean>();
+  private fileUrl = '';
+  constructor(private baseService: BaseService, private helperService: HelperService) {}
+  showPdfViewer$(): Observable<Boolean> {
+    return this._showPdfViewer$.asObservable();
+  }
+  get fileBlobUrl() {
+    return this.fileUrl;
+  }
+  openMedicalBill(id: number) {
+    return this.baseService.DownloadFile(ApiUrl.Document.PrintPdf.printMedicalBill + id.toString()).pipe(
+      map(data => {
+        this.openPdfFile(data);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PrescriptionConstants.message.error.saveError);
+      })
+    );
+  }
+  openLaboratoryBill(id: number) {
+    return this.baseService.DownloadFile(ApiUrl.Document.PrintPdf.printLaboratoryBill + id.toString()).pipe(
+      map(data => {
+        this.openPdfFile(data);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PrescriptionConstants.message.error.saveError);
+      })
+    );
+  }
+  openPrescription(id: number) {
+    return this.baseService.DownloadFile(ApiUrl.Document.PrintPdf.printPrescription + id.toString()).pipe(
+      map(data => {
+        this.openPdfFile(data);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PrescriptionConstants.message.error.saveError);
+      })
+    );
+  }
+  private openPdfFile(response: any) {
+    const blob = response as Blob;
+
+    this.fileUrl = URL.createObjectURL(blob);
+    this._showPdfViewer$.next(true);
+    // window.open(fileURL, '_self');
+  }
+}

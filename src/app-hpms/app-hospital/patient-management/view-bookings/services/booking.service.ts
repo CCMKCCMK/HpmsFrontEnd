@@ -1,0 +1,93 @@
+import { Injectable } from '@angular/core';
+import { BaseService } from '@shared/services/base.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
+import { ApiUrl } from 'app-hpms/constants/api.url.constant';
+import { catchError, map } from 'rxjs/operators';
+import { HelperService } from '@shared/services/helper.service';
+import { BookingConstants } from '../constants/booking.constants';
+import { Observable, of } from 'rxjs';
+import { PatientBooking } from '../online-booking/models/patient-booking';
+import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
+import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
+import { DrugsService } from 'app-hpms/app-hospital/view-drugs/services/drugs.service';
+import { MedicalTestService } from 'app-hpms/app-hospital/view-medical-tests/services/medical-test.service';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+@Injectable()
+export class BookingService {
+  constructor(
+    private baseService: BaseService,
+    private snackBarService: SnackBarService,
+    private helperService: HelperService,
+    private adminDashboardService: AdminDashboardService,
+    private drugsService: DrugsService,
+    private drugFrequencyService: DrugFrequencyService,
+    private medicalTestService: MedicalTestService
+  ) {}
+  loadPatientList(queryFilter?: QueryFilterAttribute, value?: string) {
+    let url = ApiUrl.PatientManagement.Booking.getAll.replace('{filterBy}', queryFilter.toString());
+    url = url + value;
+    return this.baseService.get<PatientBooking[]>(url).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, BookingConstants.message.error.loadPatientBookingError);
+      })
+    );
+  }
+  savePatient(patientBooking: PatientBooking) {
+    patientBooking.appointmentdate = this.helperService.parseDate(patientBooking.appointmentdate);
+    return this.baseService.post(ApiUrl.PatientManagement.Booking.save, patientBooking).pipe(
+      map(() => {
+        this.snackBarService.successNotification('Patient Booking', BookingConstants.message.success.patientBookingMessage);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, BookingConstants.message.error.savePatientBookingError);
+      })
+    );
+  }
+  getBooking(bookingId) {
+    const url = ApiUrl.PatientManagement.Booking.get.replace('{id}', bookingId);
+    return this.baseService.get<PatientBooking>(url).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, BookingConstants.message.error.loadPatientBookingError);
+      })
+    );
+  }
+  deleteBooking(bookingId) {
+    const url = ApiUrl.PatientManagement.Booking.delete.replace('{id}', bookingId);
+    return this.baseService.delete(url).pipe(
+      map(() => {
+        this.snackBarService.successNotification('Patient Booking', BookingConstants.message.success.deletePatientBookingMessage);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, BookingConstants.message.error.deletePatientBookingError);
+      })
+    );
+  }
+  getGridSettings() {
+    return this.baseService.getJson(ApiUrl.gridSettings).pipe(
+      map(resposne => {
+        return resposne[0].viewBookings.columnConfig;
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, '');
+      })
+    );
+  }
+  getAllDiagnostics() {
+    return this.adminDashboardService.getDiseases();
+  }
+  getAllDoctors() {
+    return this.adminDashboardService.getAllDoctors();
+  }
+  getBookingStatus() {
+    return of(this.helperService.getBookingStatus());
+  }
+  getAllDrugs(): Observable<any[]> {
+    return this.drugsService.loadDrugsDdl();
+  }
+  getAllDrugFrequencies(): Observable<any[]> {
+    return this.drugFrequencyService.getAll();
+  }
+  loadAllMedicalTestDdl(): Observable<any[]> {
+    return this.medicalTestService.loadAllMedicalTestDdl();
+  }
+}

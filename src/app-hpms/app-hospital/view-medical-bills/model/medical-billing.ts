@@ -1,0 +1,23 @@
+export interface MedicalBilling {
+  isEdit?: boolean;
+  billId: number;
+  billName: string | null;
+  contact: string | null;
+  drugId: number;
+  billAmount: number;
+  billBy: string | null;
+  billDate: Date;
+  createdDate: Date;
+  medicalBillingDetails: MedicalBillingDetails[];
+  allDrugs?: any[];
+}
+export interface MedicalBillingDetails {
+  isEdit?: boolean;
+  billDetailId: number;
+  billId: number;
+  drugId: number;
+  drugName: number;
+  quantity: number;
+  itemCost: number;
+  taxValue: string | '';
+}

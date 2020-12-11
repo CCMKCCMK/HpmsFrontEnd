@@ -1,0 +1,163 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <div class="clr-row">
+    <div class="clr-col-md-7">
+      <fieldset class="form-fs-border">
+        <legend class="form-fs-border">Drug Details</legend>
+        <div class="control-group">
+          <clr-input-container>
+            <label>Drug Name</label>
+            <input clrInput placeholder="Drug Name" type="text" formControlName="drugName" />
+            <clr-control-error *ngIf="!formGroup.controls['drugName'].valid && formGroup.controls['drugName'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-input-container>
+          <clr-date-container>
+            <label>Order Date</label>
+            <input type="date" clrDate readonly placeholder="Order Date" [(ngModel)]="selectedOrderDate" formControlName="orderDate" />
+            <clr-control-error *ngIf="!formGroup.controls['orderDate'].valid && formGroup.controls['orderDate'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-date-container>
+          <clr-date-container>
+            <label>Manufactured Date</label>
+            <input
+              type="date"
+              clrDate
+              readonly
+              placeholder="Manufactured Date"
+              [(ngModel)]="selectedManufacturingDate"
+              formControlName="manufactureDate"
+            />
+            <clr-control-error *ngIf="!formGroup.controls['manufactureDate'].valid && formGroup.controls['manufactureDate'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-date-container>
+          <clr-date-container>
+            <label>Exipry Date</label>
+            <input type="date" clrDate readonly placeholder="Exipry Date" [(ngModel)]="selectedExpiryDate" formControlName="expiryDate" />
+            <clr-control-error *ngIf="!formGroup.controls['expiryDate'].valid && formGroup.controls['expiryDate'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-date-container>
+          <clr-input-container>
+            <label>Buying Price</label>
+            <input clrInput placeholder="Buying Price" type="text" formControlName="buyingPrice" />
+            <clr-control-error *ngIf="!formGroup.controls['buyingPrice'].valid && formGroup.controls['buyingPrice'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-input-container>
+          <clr-input-container>
+            <label>Selling Price</label>
+            <input clrInput placeholder="Selling Price" type="text" formControlName="sellingPrice" />
+            <clr-control-error *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-input-container>
+          <clr-input-container>
+            <label>Order Count</label>
+            <input clrInput placeholder="Order Count" type="number" formControlName="orderCount" [readonly]="disableOrder" />
+            <clr-control-error *ngIf="!formGroup.controls['orderCount'].valid && formGroup.controls['orderCount'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-input-container>
+          <clr-input-container *ngIf="data && data.drugId > 0">
+            <label>New Order Count Count</label>
+            <input clrInput placeholder="New Order Count" type="number" formControlName="neworders" />
+          </clr-input-container>
+          <clr-input-container>
+            <label>Rack Number</label>
+            <input clrInput placeholder="Rack Number" type="text" formControlName="rackNumber" />
+            <clr-control-error *ngIf="!formGroup.controls['rackNumber'].valid && formGroup.controls['rackNumber'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-input-container>
+        </div>
+      </fieldset>
+    </div>
+    <div class="clr-col-md-5">
+      <fieldset class="form-fs-border">
+        <legend class="form-fs-border">Drug Dosage & Strength</legend>
+        <div class="control-group">
+          <clr-input-container>
+            <label>Strength</label>
+            <input clrInput placeholder="Strength" type="text" formControlName="strength" />
+            <clr-control-error *ngIf="!formGroup.controls['strength'].valid && formGroup.controls['strength'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-input-container>
+          <clr-select-container>
+            <label>Dosage Power</label>
+            <select
+              clrSelect
+              (selectionChange)="selectedDosage($event)"
+              [(ngModel)]="selectedDrugDosageValue"
+              formControlName="dosagepower"
+            >
+              <option value="-1">None</option>
+              <option *ngFor="let item of allDosages" value="{{ item.dosagePower }}">{{ item.dosagePower }}</option>
+            </select>
+          </clr-select-container>
+        </div>
+      </fieldset>
+      <fieldset class="form-fs-border">
+        <legend class="form-fs-border">Vendor Details</legend>
+        <div class="control-group">
+          <clr-input-container>
+            <label>Vendor Name</label>
+            <input clrInput placeholder="Vendor Name" type="text" formControlName="vendorName" />
+          </clr-input-container>
+          <clr-textarea-container>
+            <label>Vendor Address</label>
+            <clr-textarea-container>
+              <textarea clrInput placeholder="Vendor Address" type="text" formControlName="vendorAddress"></textarea>
+            </clr-textarea-container>
+          </clr-textarea-container>
+          <clr-input-container>
+            <label>Vendor Phone</label>
+            <input clrInput placeholder="Vendor Phone" type="text" formControlName="vendorPhone" />
+          </clr-input-container>
+          <clr-input-container>
+            <label>Vendor Notes</label>
+            <input clrInput placeholder="Vendor Notes" type="text" formControlName="vendorNotes" />
+          </clr-input-container>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-7">
+      <button type="submit" class="btn btn-sm btn-success"><clr-icon shape="floppy"></clr-icon> Save</button>
+      <button type="reset" class="btn btn-sm btn-danger">
+        <clr-icon shape="times-circle"></clr-icon>
+        Clear
+      </button>
+    </div>
+    <div class="clr-col-md-5 tax-details" *ngIf="displayTax">
+      <fieldset class="form-fs-border">
+        <legend class="form-fs-border">Tax Details</legend>
+        <div class="control-group">
+          <div class="clr-row">
+            <div class="clr-col-md-12">
+              <clr-select-container>
+                <label>Select Tax</label>
+                <select clrSelect name="options" [(ngModel)]="selectedTax">
+                  <option value="-1">None</option>
+                  <option *ngFor="let item of allTaxDetails" value="{{ item.taxId }}">{{ item.taxName }}</option>
+                </select>
+              </clr-select-container>
+              <button type="button" class="btn btn-sm btn-success pull-right" (click)="saveTax()">
+                <clr-icon shape="floppy"></clr-icon>
+              </button>
+            </div>
+          </div>
+          <div class="clr-row" *ngIf="allDrugTaxDetails && allDrugTaxDetails.length > 0">
+            <div class="clr-col-md-12">
+              <hpms-grid [dataSource]="allDrugTaxDetails" (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition">
+              </hpms-grid>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</form>

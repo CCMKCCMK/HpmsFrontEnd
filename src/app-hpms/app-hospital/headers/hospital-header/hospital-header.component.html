@@ -1,0 +1,34 @@
+<ng-container *ngIf="displayHeader">
+  <div class="clr-row">
+    <div class="clr-col-md-1 pull-left" *ngIf="hospitalDetails.imageUrl">
+      <img class="logo-preview" [src]="hospitalDetails.imageUrl" />
+    </div>
+    <div class="clr-col-md-11 text-center">
+      <h2>
+        <i class="hpms-txt-underline">{{ hospitalDetails.hospitalName }}</i>
+      </h2>
+      <p class="no-margin-para" *ngIf="hospitalDetails.quote1">{{ hospitalDetails.quote1 }}</p>
+      <p class="no-margin-para" *ngIf="hospitalDetails.quote2">{{ hospitalDetails.quote2 }}</p>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-5 text-right hpms-text-weight">
+      Location :
+    </div>
+    <div class="clr-col-md-7 text-left">
+      <p class="no-margin-para">{{ hospitalDetails.hospitalAddress }}</p>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-5 text-right hpms-text-weight">
+      Contact :
+    </div>
+    <div class="clr-col-md-7 text-left">
+      <p class="no-margin-para">
+        {{ hospitalDetails.contact }}, <span class="hpms-txt-underline">{{ hospitalDetails.emailId }}</span>
+      </p>
+    </div>
+  </div>
+
+  <hr />
+</ng-container>

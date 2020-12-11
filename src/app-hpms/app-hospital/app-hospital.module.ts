@@ -1,0 +1,80 @@
+import { ViewPrescriptionsComponent } from './hospital-prescription-management/view-prescriptions/view-prescriptions.component';
+import { PrescriptionComponent } from './hospital-prescription-management/view-prescriptions/prescription/prescription.component';
+import { PrescriptionTemplateComponent } from './hospital-prescription-management/view-prescription-template/prescription-template/prescription-template.component';
+import { ViewPrescriptionTemplateComponent } from './hospital-prescription-management/view-prescription-template/view-prescription-template.component';
+import { AppAdminModule } from './../app-admin/app-admin.module';
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { DrugsComponent } from './view-drugs/drugs/drugs.component';
+import { MedicalTestComponent } from './view-medical-tests/medical-test/medical-test.component';
+import { AppHpmsRoutingModule } from './app-hospital.routing.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { ViewLaboratoryBillsComponent } from './view-laboratory-bills/view-laboratory-bills.component';
+import { ViewMedicalBillsComponent } from './view-medical-bills/view-medical-bills.component';
+import { HpmsHomeComponent } from './hpms-home.component';
+import { ViewDrugsComponent } from './view-drugs/view-drugs.component';
+import { ViewMedicalTestsComponent } from './view-medical-tests/view-medical-tests.component';
+import { LaboratoryBillComponent } from './view-laboratory-bills/laboratory-bill/laboratory-bill.component';
+import { MedicalBillComponent } from './view-medical-bills/medical-bill/medical-bill.component';
+import { PatientManagementComponent } from './patient-management/patient-management.component';
+import { PatientRegistrationComponent } from './patient-management/patient-registration/patient-registration.component';
+import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
+import { ViewPatientHistoryComponent } from './view-patient-history/view-patient-history.component';
+import { HospitalHeaderComponent } from './headers/hospital-header/hospital-header.component';
+import { LaboratoyHeaderComponent } from './headers/laboratoy-header/laboratoy-header.component';
+import { PharmacyHeaderComponent } from './headers/pharmacy-header/pharmacy-header.component';
+import { AppCkEditorModule } from '@shared/app-ck-editor.module';
+import { FormioModule } from 'angular-formio';
+import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
+import { BookingCalendarComponent } from './patient-management/view-bookings/booking-calendar/booking-calendar.component';
+import { BookingResultsComponent } from './patient-management/view-bookings/booking-results/booking-results.component';
+import { OnlineBookingComponent } from './patient-management/view-bookings/online-booking/online-booking.component';
+import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
+const modules = [
+  CommonModule,
+  AppLayoutModule,
+  CalendarModule.forRoot({
+    provide: DateAdapter,
+    useFactory: adapterFactory
+  }),
+  FormsModule,
+  FormioModule,
+  ReactiveFormsModule,
+  AppCkEditorModule,
+  CustomControlsModule,
+  AppHpmsRoutingModule,
+  AppAdminModule
+];
+const components = [
+  HpmsHomeComponent,
+  DrugsComponent,
+  MedicalTestComponent,
+  LaboratoryBillComponent,
+  MedicalBillComponent,
+  PrescriptionComponent,
+  OnlineBookingComponent,
+  ViewBookingsComponent,
+  ViewLaboratoryBillsComponent,
+  ViewMedicalBillsComponent,
+  ViewPrescriptionsComponent,
+  ViewDrugsComponent,
+  ViewMedicalTestsComponent,
+  HospitalHeaderComponent,
+  LaboratoyHeaderComponent,
+  PharmacyHeaderComponent,
+  BookingCalendarComponent,
+  PatientManagementComponent,
+  PatientRegistrationComponent,
+  ViewPatientHistoryComponent,
+  BookingResultsComponent,
+  ViewPrescriptionTemplateComponent,
+  PrescriptionTemplateComponent
+];
+@NgModule({
+  imports: modules,
+  declarations: components,
+  exports: [HospitalHeaderComponent]
+})
+export class AppHospitalModule {}

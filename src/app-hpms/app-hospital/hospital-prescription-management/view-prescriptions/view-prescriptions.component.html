@@ -1,0 +1,120 @@
+<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Prescription'" (searchClick)="searchClick($event)"></hpms-filter-items>
+<div class="clr-row">
+  <div class="clr-col-md-6">
+    <div class="card">
+      <div class="card-header">Patient Prescription Details</div>
+      <div class="card-block">
+        <div class="card-text">
+          <hpms-grid
+            *ngIf="columnDefinition.length > 0 && allPrescriptionDetails && allPrescriptionDetails.length > 0"
+            [dataSource]="allPrescriptionDetails"
+            (gridRowSelect)="onGridRowSelect($event)"
+            [columns]="columnDefinition"
+            [contextMenuItems]="contextMenuItems"
+          >
+          </hpms-grid>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="clr-col-md-3">
+    <div class="clr-row new-item-margin">
+      <div class="clr-col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <span class="short-cut-font" (click)="openDialog(true)">
+              New Prescription
+              <clr-icon shape="plus"></clr-icon>
+            </span>
+          </div>
+          <div class="card-block">
+            <div class="card-text">
+              <p class="short-cut-font">
+                <i> Allows to create new prescription for patient.</i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="clr-row new-item-margin">
+      <div class="clr-col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <span class="short-cut-font" (click)="openNewDrugDialog()">
+              New Medicine
+              <clr-icon shape="plus"></clr-icon>
+            </span>
+          </div>
+          <div class="card-block">
+            <div class="card-text">
+              <p class="short-cut-font">
+                <i> Add new medicine if not exists in the list to create prescription template</i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="clr-row new-item-margin">
+      <div class="clr-col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <span class="short-cut-font" (click)="openNewDrugFrequency()">
+              New Drug Frequency
+              <clr-icon shape="plus"></clr-icon>
+            </span>
+          </div>
+          <div class="card-block">
+            <div class="card-text">
+              <p class="short-cut-font">
+                <i> Add new frequency to reflect in prescription template</i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<hpms-sliding-modal
+  [displayModal]="modalId === 'drugModel'"
+  [modalId]="'drugModel'"
+  [modalTitle]="'Drug'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-drugs [dataSource]="drug"></hpms-drugs>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [displayModal]="modalId === 'frequencyModal'"
+  [modalId]="'frequencyModal'"
+  [modalTitle]="'Frequency'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-drug-frequency [dataSource]="frequency"></hpms-drug-frequency>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [displayModal]="showMedicalBill"
+  [modalId]="'mbillModel'"
+  [modalTitle]="'Medical Bill'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-medical-bill [dataSource]="medicalBillData" [fromPrescription]="true"></hpms-medical-bill>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [modalId]="'prescriptionModal'"
+  [modalTitle]="'Patient Prescription'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  [displayModal]="prescriptionData && prescriptionData.allDrugs && prescriptionData.allDrugs.length > 0"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-prescription [dataSource]="prescriptionData"></hpms-prescription>
+</hpms-sliding-modal>

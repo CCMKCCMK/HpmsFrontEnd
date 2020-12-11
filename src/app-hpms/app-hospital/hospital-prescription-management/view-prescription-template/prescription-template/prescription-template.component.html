@@ -1,0 +1,146 @@
+<div *ngIf="hasData">
+  <div class="clr-row">
+    <div class="clr-col-md-2">
+      <clr-dropdown>
+        <button class="btn btn-outline-primary" clrDropdownTrigger>
+          Add Prescription Components
+          <clr-icon shape="caret down"></clr-icon>
+        </button>
+        <clr-dropdown-menu clrPosition="top-left" *clrIfOpen>
+          <div clrDropdownItem (click)="openNewDrugDialog()" title="Add new medicine if not exists in the list to create prescription">
+            New Medicine
+          </div>
+          <div clrDropdownItem (click)="openNewDrugFrequency()" title=" Add new frequency to reflect in prescription">
+            New Drug Frequency
+          </div>
+        </clr-dropdown-menu>
+      </clr-dropdown>
+    </div>
+  </div>
+
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <div class="card">
+        <div class="card-header card-header-danger">
+          <h4 class="card-title">Generate Prescription Template</h4>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+            <div class="clr-row">
+              <div class="clr-col-md-6">
+                <clr-input-container>
+                  <label>Template Name</label>
+                  <input clrInput placeholder="Template Name" type="text" formControlName="templateName" />
+                  <clr-control-error *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched">
+                    {{ getErrorMessage() }}
+                  </clr-control-error>
+                </clr-input-container>
+                <clr-checkbox-wrapper>
+                  <input type="checkbox" clrCheckbox name="isActive" formControlName="isActive" required />
+                  <label>Is Active</label>
+                </clr-checkbox-wrapper>
+              </div>
+              <div class="clr-col-md-6">
+                <button type="button" title="Add new Drug" class="btn btn-sm btn-success-outline pull-right" (click)="addDrug()">
+                  <clr-icon shape="plus"></clr-icon>
+                  Add New Drug
+                </button>
+              </div>
+            </div>
+            <div class="clr-row" *ngIf="isDetailsLoaded" id="billHeader">
+              <div class="clr-col-md-1">Action</div>
+              <div class="clr-col-md-5">Drug</div>
+              <div class="clr-col-md-2">Quantity</div>
+              <div class="clr-col-md-2">Frequency</div>
+              <div class="clr-col-md-2">Instructions</div>
+            </div>
+            <div class="clr-row" *ngIf="isDetailsLoaded">
+              <div class="clr-col-md-12">
+                <div class="table-responsive" formArrayName="prescriptionTemplateDetails">
+                  <div
+                    *ngFor="let item of prescriptionTemplateDetails.controls; let pointIndex = index"
+                    [formGroupName]="pointIndex"
+                    class="clr-row"
+                  >
+                    <div class="clr-col-md-1">
+                      <button type="button" title="Remove Drug" class="btn btn-sm btn-danger" (click)="deleteDrug(pointIndex)">
+                        <clr-icon shape="times-circle"></clr-icon>
+                      </button>
+                    </div>
+                    <div class="clr-col-md-5">
+                      <hpms-app-select-search
+                        [dataSource]="allDrugs"
+                        [optionKeys]="optionKeys"
+                        [defaultSelectedItem]="drugsDefaultSelectedItems[pointIndex]"
+                        (OnSelectedItemChange)="OnSelectedItemChange($event, pointIndex)"
+                      >
+                      </hpms-app-select-search>
+                      <input type="hidden" formControlName="drugId" />
+                    </div>
+                    <div class="clr-col-md-2">
+                      <clr-input-container>
+                        <input clrInput placeholder="Quantity" type="number" formControlName="medicineCount" />
+                      </clr-input-container>
+                    </div>
+                    <div class="clr-col-md-2">
+                      <clr-select-container>
+                        <label>Select a Patient</label>
+                        <select clrSelect name="frequency" formControlName="frequency">
+                          <option value="-1">None</option>
+                          <option *ngFor="let item of allFrequency" value="{{ item.frequency }}">{{ item.frequency }}</option>
+                        </select>
+                      </clr-select-container>
+                    </div>
+                    <div class="clr-col-md-2">
+                      <clr-textarea-container>
+                        <textarea clrTextarea placeholder="Instructions" formControlName="instructions"></textarea>
+                      </clr-textarea-container>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="reset" class="btn btn-sm btn-danger pull-right">
+              <clr-icon shape="times-circle"></clr-icon>
+              Clear
+            </button>
+            <button
+              type="button"
+              *ngIf="editPrescription && editPrescription.prescId > 0"
+              class="btn btn-sm btn-info pull-right"
+              (click)="onPrint()"
+            >
+              <clr-icon shape="printer"></clr-icon>
+              Print
+            </button>
+            <button type="submit" class="btn btn-sm btn-success pull-right" [disabled]="allowSave">
+              <clr-icon shape="floppy"></clr-icon> Save
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hpms-sliding-modal
+  [displayModal]="modalId === 'drugModel'"
+  [modalId]="'drugModel'"
+  [modalTitle]="'Drug'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose()"
+>
+  <hpms-drugs [dataSource]="drug"></hpms-drugs>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [displayModal]="modalId === 'frequencyModal'"
+  [modalId]="'frequencyModal'"
+  [modalTitle]="'Frequency'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose()"
+>
+  <hpms-drug-frequency [dataSource]="frequency"></hpms-drug-frequency>
+</hpms-sliding-modal>

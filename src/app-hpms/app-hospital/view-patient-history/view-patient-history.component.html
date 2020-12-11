@@ -1,0 +1,21 @@
+<div class="clr-row" *ngIf="patientName">
+  <div class="clr-col-md-6">
+    <i
+      ><h3>History of {{ patientName }}</h3></i
+    >
+  </div>
+</div>
+<div class="clr-row" *ngIf="hasNoData">
+  <div class="clr-col-md-12">
+    <div class="alert alert-info">No history found.</div>
+  </div>
+</div>
+<hpms-grid
+  *ngIf="columnDefinition.length > 0 && allPrescriptionDetails && allPrescriptionDetails.length > 0"
+  [dataSource]="allPrescriptionDetails"
+  [contextMenuItems]="contextMenuItems"
+  [enableEditContextMenu]="false"
+  (gridRowSelect)="onGridRowSelect($event)"
+  [columns]="columnDefinition"
+>
+</hpms-grid>

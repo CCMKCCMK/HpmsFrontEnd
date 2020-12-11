@@ -22,6 +22,6 @@ export class SlidingModalComponent implements OnInit {
   ngOnInit() {}
   close() {
     this.opened = false;
-    this.onModalClose.emit(true);
+    this.onModalClose.emit({ id: this.modalId, closed: this.opened });
   }
 }

@@ -1,0 +1,114 @@
+<clr-tabs>
+  <clr-tab>
+    <button clrTabLink id="link1">Calender VIew</button>
+    <clr-tab-content id="content1" *clrIfActive>
+      <hpms-booking-calendar
+        *ngIf="allPatientDetails && allPatientDetails.length > 0"
+        [allPatientDetails]="allPatientDetails"
+        [viewDate]="viewDate"
+      ></hpms-booking-calendar>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink>Booking Details</button>
+    <clr-tab-content *clrIfActive="true">
+      <clr-accordion>
+        <clr-accordion-panel>
+          <clr-accordion-title>Filter Patient Bookings </clr-accordion-title>
+          <clr-accordion-content *clrIfExpanded>
+            <div class="clr-row">
+              <div class="clr-col-md-6">
+                <clr-date-container>
+                  <label>Appointment Birth</label>
+                  <input type="date" clrDate readonly placeholder="Appointment Date" [(ngModel)]="selectedAppointmentDate" />
+                </clr-date-container>
+              </div>
+              <div class="clr-col-md-6">
+                <button (click)="searchItems()" class="btn btn-outline pull-right">
+                  <clr-icon shape="search"></clr-icon>
+                </button>
+              </div>
+            </div>
+          </clr-accordion-content>
+        </clr-accordion-panel>
+      </clr-accordion>
+      <div class="clr-row">
+        <div class="clr-col-md-10">
+          <div class="card">
+            <div class="card-header">Patient Bookings</div>
+            <div class="card-block">
+              <div class="card-title">
+                <button (click)="openDialog(true)" class="btn btn-success pull-right">
+                  New Booking
+                  <clr-icon shape="plus"></clr-icon>
+                </button>
+              </div>
+              <div class="card-text">
+                <hpms-booking-results
+                  *ngIf="columnDefinition.length > 0 && allPatientDetails && allPatientDetails.length > 0"
+                  [data]="allPatientDetails"
+                  [columnConfig]="columnDefinition"
+                  [contextMenuItems]="contextMenuItems"
+                  [enableEditContextMenu]="true"
+                  (gridRowClick)="onGridRowSelect($event)"
+                ></hpms-booking-results>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </clr-tab-content>
+  </clr-tab>
+</clr-tabs>
+
+<hpms-sliding-modal
+  [displayModal]="displayBooking"
+  [modalId]="'patientBooking'"
+  [modalTitle]="'Patient Booking'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  [displayModal]="displayBooking"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-online-booking [dataSource]="editPatient"></hpms-online-booking>
+</hpms-sliding-modal>
+
+<hpms-sliding-modal
+  [displayModal]="showPrescription"
+  [modalId]="'prescriptionModal'"
+  [modalTitle]="'Patient Prescription'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+  ><hpms-prescription [dataSource]="prescription"></hpms-prescription>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [displayModal]="showMedicalBill"
+  [modalId]="'mbillModel'"
+  [modalTitle]="'Medical Bill'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-medical-bill [dataSource]="medicalBillData"></hpms-medical-bill>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [displayModal]="showLaboratoryBill"
+  [modalId]="'lbillModel'"
+  [modalTitle]="'Laboratory Bill'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-laboratory-bill [dataSource]="labBillData"></hpms-laboratory-bill>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [displayModal]="displayHistory"
+  [modalId]="'patientHistory'"
+  [modalTitle]="'Patient History'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-view-patient-history [dataSource]="paitentId"></hpms-view-patient-history>
+</hpms-sliding-modal>

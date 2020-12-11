@@ -1,0 +1,112 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
+  <clr-select-container>
+    <label>Select a Patient</label>
+    <select
+      clrSelect
+      name="options"
+      [(ngModel)]="selectedPatientValue"
+      (selectionChange)="selectedPatient($event)"
+      formControlName="patientid"
+      [disabled]="isEditBooking"
+    >
+      <option value="-1">None</option>
+      <option *ngFor="let item of allPatients" value="{{ item.patientid }}">{{ item.patientname }}</option>
+    </select>
+    <clr-control-error *ngIf="!formGroup.controls['patientid'].valid && formGroup.controls['patientid'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-select-container>
+  <clr-date-container>
+    <label>Date of Birth</label>
+    <input
+      type="date"
+      clrDate
+      readonly
+      placeholder="Appointment Date"
+      [(ngModel)]="selectedAppointmentDate"
+      [min]="appDateFieldConfig.fieldMinDate"
+      formControlName="appointmentdate"
+      [max]="appDateFieldConfig.fieldMaxDate"
+    />
+    <clr-control-error *ngIf="!formGroup.controls['appointmentdate'].valid && formGroup.controls['appointmentdate'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-date-container>
+  <clr-select-container>
+    <label>Select a Doctor</label>
+    <select
+      clrSelect
+      name="doctortoconsult"
+      [(ngModel)]="selectedDoctorValue"
+      (selectionChange)="selectedDoctor($event)"
+      formControlName="doctortoconsult"
+    >
+      <option value="-1">None</option>
+      <option *ngFor="let item of allDoctors" value="{{ item.name }}">{{ item.name }}</option>
+    </select>
+    <clr-control-error *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-select-container>
+  <clr-select-container>
+    <label>Select Appointment Status</label>
+    <select
+      clrSelect
+      name="bookingstatus"
+      [(ngModel)]="selectedBookingValue"
+      (selectionChange)="selectedBookingStatus($event)"
+      formControlName="bookingstatus"
+    >
+      <option value="-1">None</option>
+      <option *ngFor="let item of bookingStatusList" value="{{ item }}">{{ item }}</option>
+    </select>
+    <clr-control-error *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-select-container>
+  <clr-input-container>
+    <label>Consulting Fee</label>
+    <input clrInput placeholder="Consulting Fee" type="text" formControlName="consultingfee" />
+  </clr-input-container>
+  <clr-select-container>
+    <label>Select Diagnosis</label>
+    <select
+      clrSelect
+      name="diseaseid"
+      [(ngModel)]="selectedDiseaseValue"
+      (selectionChange)="selectedDisease($event)"
+      formControlName="diseaseid"
+    >
+      <option value="-1">None</option>
+      <option *ngFor="let item of allDiagnostics" value="{{ item.diseaseId }}">{{ item.diseaseName }}</option>
+    </select>
+    <clr-control-error *ngIf="!formGroup.controls['diseaseid'].valid && formGroup.controls['diseaseid'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-select-container>
+  <clr-date-container>
+    <label>Date of Birth</label>
+    <input
+      type="date"
+      clrDate
+      readonly
+      placeholder="Discharge Date"
+      [(ngModel)]="selectedDischargeDate"
+      [min]="dischDateFieldConfig.fieldMinDate"
+      formControlName="dischargedate"
+      [max]="dischDateFieldConfig.fieldMaxDate"
+    />
+  </clr-date-container>
+  <clr-textarea-container>
+    <label>General Instruction</label>
+    <textarea clrTextarea placeholder="General Instruction" formControlName="generalinstruction"></textarea>
+  </clr-textarea-container>
+  <button type="reset" class="btn btn-sm btn-danger pull-right">
+    <clr-icon shape="times-circle"></clr-icon>
+    Clear
+  </button>
+  <button type="submit" class="btn btn-sm btn-success pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+</form>
+<div class="clr-row" *ngIf="!hasData">
+  <div class="clr-col-md-9">Required master details not available for booking.</div>
+</div>

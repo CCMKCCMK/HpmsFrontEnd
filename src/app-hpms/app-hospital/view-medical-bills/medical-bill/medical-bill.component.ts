@@ -1,0 +1,212 @@
+import { Component, OnInit, Input } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
+import { MedicalBilling, MedicalBillingDetails } from '../model/medical-billing';
+import { MedicalBillService } from '../services/medical-bill.service';
+import { HpmsFormBuilderService } from 'reusables/form-builder.service';
+import { Observable, of } from 'rxjs';
+import { SnackBarService } from '@shared/services/snack.bar.service';
+import { MedicalBillConstants } from '../constants/medical-bill-constants';
+import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
+import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
+import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
+
+@Component({
+  selector: 'hpms-medical-bill',
+  templateUrl: './medical-bill.component.html',
+  styleUrls: ['./medical-bill.component.scss'],
+  providers: [MedicalBillService]
+})
+export class MedicalBillComponent implements OnInit {
+  editItem: MedicalBilling = <MedicalBilling>{};
+  allDrugs: any[] = [];
+  drug: Drugs = <Drugs>{};
+  formGroup: FormGroup;
+  dt = new Date();
+  selectedPatientValue: string;
+  drugsDefaultSelectedItems: number[] = [];
+  allPatients: PatientBooking[] = [];
+  optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
+  isDetailsLoaded = false;
+  private _fromPrescription = false;
+  @Input() set fromPrescription(value: boolean) {
+    this._fromPrescription = value;
+  }
+  @Input() set dataSource(value: MedicalBilling) {
+    this.editItem = value;
+    this.allDrugs = value?.allDrugs;
+    this.loadFromPrescription();
+  }
+  constructor(
+    private formBuilder: FormBuilder,
+    private formBuilderService: HpmsFormBuilderService,
+    private medicalBillService: MedicalBillService,
+    private snackBarService: SnackBarService,
+    private pdfHelperService: PdfHelperService
+  ) {}
+
+  ngOnInit() {
+    this.createForm();
+    this.loadDropdowns();
+  }
+  loadDropdowns() {
+    this.isDetailsLoaded = false;
+    this.loadMedicalBillById().subscribe(responses => {
+      const isEdit = this.editItem && this.editItem.hasOwnProperty('billId') && this.editItem.billId > 0;
+      this.isDetailsLoaded = !isEdit;
+      if (isEdit) {
+        this.editItem.medicalBillingDetails = responses ? responses : [];
+        this.editItemForm();
+        this.isDetailsLoaded = true;
+      }
+    });
+  }
+  onPrint() {
+    this.pdfHelperService.openMedicalBill(this.editItem.billId).subscribe();
+  }
+  editItemForm() {
+    this.formGroup.controls['billName'].setValue(this.editItem.billName ? this.editItem.billName.toString() : '');
+    this.formGroup.controls['contact'].setValue(this.editItem.contact ? this.editItem.contact.toString() : '');
+    const medicalBillDetails = this.editItem.medicalBillingDetails;
+    if (medicalBillDetails && medicalBillDetails.length === 0) {
+      return;
+    }
+    for (let index = 0; index < medicalBillDetails.length; index++) {
+      if (index > 0) {
+        this.addNewRow();
+      }
+      if (this.medicalBillingDetails.controls[index]['controls'].drugId) {
+        this.medicalBillingDetails.controls[index]['controls'].drugId.setValue(medicalBillDetails[index].drugId.toString());
+        this.drugsDefaultSelectedItems.push(medicalBillDetails[index].drugId);
+      }
+      if (this.medicalBillingDetails.controls[index]['controls'].quantity) {
+        this.medicalBillingDetails.controls[index]['controls'].quantity.setValue(medicalBillDetails[index].quantity);
+      }
+      if (this.medicalBillingDetails.controls[index]['controls'].itemCost) {
+        this.medicalBillingDetails.controls[index]['controls'].itemCost.setValue(medicalBillDetails[index].itemCost);
+      }
+    }
+  }
+  createForm() {
+    this.formGroup = this.formBuilderService.getMedicalBillForm();
+  }
+  /////// This is new /////////////////
+
+  addRowItem() {
+    this.addNewRow();
+    this.drugsDefaultSelectedItems.push(0);
+  }
+
+  calculatePrice(pointIndex) {
+    const quantityInvalid =
+      !this.medicalBillingDetails.controls[pointIndex].value.quantity ||
+      isNaN(this.medicalBillingDetails.controls[pointIndex].value.quantity);
+
+    if (quantityInvalid) {
+      return;
+    }
+    const selectedDrug = this.medicalBillingDetails.controls[pointIndex].value.drugId;
+    const drugDetail = this.allDrugs.filter(dd => dd.id === parseInt(selectedDrug, 10));
+    if (!drugDetail || drugDetail.length <= 0) {
+      return;
+    }
+
+    const price = drugDetail[0].sellingPrice * parseFloat(this.medicalBillingDetails.controls[pointIndex].value.quantity);
+    this.medicalBillingDetails.controls[pointIndex]['controls'].itemCost.setValue(price);
+  }
+  deleteRowItem(index) {
+    this.medicalBillingDetails.removeAt(index);
+    if (this.drugsDefaultSelectedItems && this.drugsDefaultSelectedItems.length > 0) {
+      this.drugsDefaultSelectedItems.splice(index, 1);
+    }
+  }
+  get medicalBillingDetails() {
+    return this.formGroup.get('medicalBillingDetails') as FormArray;
+  }
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
+  }
+  OnSelectedItemChange(event: { id: number; text: string }, rowIndex: number) {
+    const newDrugId = event.id || 0;
+    if (this.medicalBillingDetails.controls[rowIndex]['controls'].drugId) {
+      const drugId = this.medicalBillingDetails.controls[rowIndex]['controls'].drugId.value;
+      if (newDrugId === drugId) {
+        this.snackBarService.infoNotification('Medicine', MedicalBillConstants.message.error.alreadyAdded);
+        return;
+      }
+    }
+    this.medicalBillingDetails.controls[rowIndex]['controls'].drugId.setValue(newDrugId);
+    this.calculatePrice(rowIndex);
+  }
+  selectedPatient(event) {
+    if (!event.source.selected) {
+      return;
+    }
+    const target = event.source.selected._element.nativeElement;
+    const selectedData = {
+      value: event.value,
+      text: target.innerText.trim()
+    };
+    this.formGroup.controls['patientId'].setValue(selectedData.value);
+  }
+  onSubmit(medicalBill: MedicalBilling) {
+    medicalBill.createdDate = medicalBill.billDate = new Date();
+    if (this.editItem !== undefined && this.editItem.isEdit) {
+      medicalBill.isEdit = this.editItem.isEdit;
+      medicalBill.billId = this.editItem.billId;
+    }
+    if (!this.formGroup.valid) {
+      return;
+    }
+    this.setTotalPrice(medicalBill);
+    this.medicalBillService.save(medicalBill).subscribe(() => {
+      // this.onCancelClick(true);
+    });
+  }
+  get hasData() {
+    return this.allDrugs && this.allDrugs.length > 0;
+  }
+  get allowSave() {
+    const allRows = this.medicalBillingDetails && this.medicalBillingDetails.controls && this.medicalBillingDetails.length > 0;
+    let isValidItem = true;
+    if (allRows) {
+      for (let index = 0; index < this.medicalBillingDetails.controls.length; index++) {
+        if (!this.medicalBillingDetails.controls[index].valid) {
+          isValidItem = false;
+          break;
+        }
+      }
+    }
+    return this.formGroup.valid && allRows && isValidItem ? undefined : 'disabled';
+  }
+  private setTotalPrice(medicalBill: MedicalBilling) {
+    let totlaPrice = 0.0;
+    for (let index = 0; index < medicalBill.medicalBillingDetails.length; index++) {
+      totlaPrice = totlaPrice + medicalBill.medicalBillingDetails[index].itemCost;
+    }
+    medicalBill.billAmount = totlaPrice;
+  }
+  private loadMedicalBillById(): Observable<MedicalBillingDetails[]> {
+    if (!this.editItem.hasOwnProperty('billId') || this.editItem.billId === 0) {
+      return of(undefined);
+    }
+    return this.medicalBillService.loadDetailedItem(this.editItem.billId);
+  }
+  private addNewRow() {
+    this.medicalBillingDetails.push(
+      this.formBuilder.group({
+        drugId: ['', [Validators.required]],
+        quantity: ['', [Validators.required]],
+        itemCost: ['', [Validators.required]]
+      })
+    );
+  }
+  private loadFromPrescription() {
+    if (!this._fromPrescription) {
+      return;
+    }
+    this.editItemForm();
+    this.isDetailsLoaded = true;
+  }
+}
