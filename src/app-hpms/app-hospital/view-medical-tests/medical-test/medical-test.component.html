@@ -34,7 +34,7 @@
                 <label>Select Tax</label>
                 <select clrSelect name="options" [(ngModel)]="selectedTax">
                   <option value="-1">None</option>
-                  <option *ngFor="let item of allTaxDetails" value="{{ item.taxId }}">{{ item.taxName }}</option>
+                  <option *ngFor="let item of allTaxDetails" [ngValue]="item.taxId">{{ item.taxName }}</option>
                 </select>
               </clr-select-container>
               <button type="button" class="btn btn-sm btn-success pull-right" (click)="saveTax()">
@@ -55,11 +55,6 @@
   <div class="clr-row">
     <div class="clr-col-md-7">
       <button type="submit" class="btn btn-sm btn-success"><clr-icon shape="floppy"></clr-icon>Save</button>
-
-      <button type="reset" class="btn btn-sm btn-danger">
-        <clr-icon shape="times-circle"></clr-icon>
-        Clear
-      </button>
     </div>
   </div>
 </form>

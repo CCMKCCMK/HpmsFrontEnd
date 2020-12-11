@@ -79,9 +79,9 @@ export class DrugsComponent implements OnInit {
   createForm() {
     this.formGroup = this.formBuilderService.getDrugForm();
   }
-  selectedDosage(event) {
-    this.formGroup.controls['dosagePower'].setValue(event.value);
-  }
+  // selectedDosage(event) {
+  //   this.formGroup.controls['dosagePower'].setValue(event.value);
+  // }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }

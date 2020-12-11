@@ -14,10 +14,7 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 })
 export class UserRegistrationComponent implements OnInit {
   formGroup: FormGroup;
-  dt = new Date();
-  dobMinDate: string;
-  dobMaxDate: string;
-  selectedRoleValue: string;
+  selectedRoleValue: number;
   selectedDob = '';
   allRoles: Role[] = [];
 
@@ -29,8 +26,6 @@ export class UserRegistrationComponent implements OnInit {
   constructor(private formBuilder: FormBuilder, private adminService: AdminService, private adminDashboardService: AdminDashboardService) {}
 
   ngOnInit() {
-    this.dobMinDate = '01/01/1950';
-    this.dobMaxDate = '01/01' + ( this.dt.getFullYear() - 23).toString();
     this.createForm();
     this.loadDropdowns();
   }
@@ -43,13 +38,12 @@ export class UserRegistrationComponent implements OnInit {
     });
   }
   editUserRegistrationeForm() {
-    this.selectedRoleValue = this.data.roleId ? this.data.roleId.toString() : '';
-
     this.formGroup.controls['firstName'].setValue(this.data.firstName ? this.data.firstName : '');
     this.formGroup.controls['lastName'].setValue(this.data.lastName ? this.data.lastName : '');
     this.formGroup.controls['email'].setValue(this.data.email ? this.data.email : '');
     this.formGroup.controls['gender'].setValue(this.data.gender ? this.data.gender : '1');
     this.formGroup.controls['phone'].setValue(this.data.phone ? this.data.phone : '');
+    this.selectedRoleValue = this.data.roleId || -1;
     this.formGroup.controls['roleId'].setValue(this.selectedRoleValue);
     this.formGroup.controls['isActive'].setValue(this.data.isActive ? this.data.isActive : '');
     this.selectedDob = this.data.dateOfBirth || '';
@@ -74,9 +68,6 @@ export class UserRegistrationComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
-  selectedRole(event) {
-    this.emitDropdownValues(event, 'roleId');
-  }
   onSubmit(doctorRegistration: DoctorRegistration) {
     if (this.data && this.data.loginId > 0) {
       doctorRegistration.isEdit = this.data.isEdit;
@@ -100,16 +91,5 @@ export class UserRegistrationComponent implements OnInit {
       return false;
     }
     return true;
-  }
-  private emitDropdownValues(event, controlName) {
-    if (!event.source.selected) {
-      return;
-    }
-    const target = event.source.selected._element.nativeElement;
-    const selectedData = {
-      value: event.value,
-      text: target.innerText.trim()
-    };
-    this.formGroup.controls[controlName].setValue(selectedData.value);
   }
 }

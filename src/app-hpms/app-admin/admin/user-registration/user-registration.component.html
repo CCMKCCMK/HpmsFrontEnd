@@ -11,16 +11,7 @@
   </clr-input-container>
   <clr-date-container>
     <label>Date of Birth</label>
-    <input
-      type="date"
-      clrDate
-      readonly
-      placeholder="Date of Birth"
-      [(ngModel)]="selectedDob"
-      [min]="dobMinDate"
-      formControlName="dateOfBirth"
-      [max]="dobMaxDate"
-    />
+    <input type="date" clrDate readonly placeholder="Date of Birth" [(ngModel)]="selectedDob" formControlName="dateOfBirth" />
     <clr-control-error *ngIf="!formGroup.controls['dateOfBirth'].valid && formGroup.controls['dateOfBirth'].touched">
       {{ getErrorMessage() }}
     </clr-control-error>
@@ -56,16 +47,11 @@
   </clr-input-container>
   <clr-select-container>
     <label>Role</label>
-    <select
-      clrSelect
-      name="roleId"
-      (selectionChange)="selectedRole($event)"
-      [(ngModel)]="selectedRoleValue"
-      required
-      formControlName="roleId"
-    >
+    <select clrSelect name="roleId" [(ngModel)]="selectedRoleValue" required formControlName="roleId">
       <option value="-1">None</option>
-      <option *ngFor="let item of allRoles" value="{{ item.roleId }}">{{ item.roleName }}</option>
+      <option *ngFor="let item of allRoles" [ngValue]="item.roleId">
+        {{ item.roleName }}
+      </option>
     </select>
   </clr-select-container>
   <clr-input-container *ngIf="data && !data.isEdit">
@@ -78,9 +64,6 @@
     <input type="checkbox" clrCheckbox name="isActive" formControlName="isActive" required />
     <label>Is Active</label>
   </clr-checkbox-wrapper>
-  <button type="reset" class="btn btn-sm btn-outline pull-right">
-    <clr-icon shape="times-circle"></clr-icon>
-    Clear
-  </button>
+
   <button type="submit" class="btn btn-sm btn-success pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
 </form>

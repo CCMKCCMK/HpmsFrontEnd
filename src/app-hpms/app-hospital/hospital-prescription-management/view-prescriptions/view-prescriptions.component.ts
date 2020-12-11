@@ -131,7 +131,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   onModalClose($event) {
     this._modalId = '';
     this._showMedicalBill = false;
-    if ($event?.modalId === 'prescriptionModal') {
+    if ($event?.id === 'prescriptionModal') {
       this.setCurrentDateFilter();
       this.loadPrescription(QueryFilterAttribute.createdDate);
     }

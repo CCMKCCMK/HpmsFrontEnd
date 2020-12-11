@@ -22,10 +22,10 @@ export class AdminComponent implements OnInit {
   actionType = '';
   roleColumnDefinition: GridColumns[] = [];
   allRegistration: DoctorRegistration[] = [];
-  editRegistration: DoctorRegistration =  {} as DoctorRegistration;
+  editRegistration: DoctorRegistration = {} as DoctorRegistration;
   userColumnDefinition: GridColumns[] = [];
   allTaxMasterDetails: TaxMaster[] = [];
-  editTaxMaster: TaxMaster =  {} as TaxMaster;
+  editTaxMaster: TaxMaster = {} as TaxMaster;
   taxMasterColumnDefinition: GridColumns[] = [];
   filterValue: any;
   adminOperation = '';
@@ -95,14 +95,14 @@ export class AdminComponent implements OnInit {
   openTaxMasterDialog(isNew): void {
     this.modalId = '';
     if (isNew) {
-      this.editTaxMaster = ( {} as TaxMaster);
+      this.editTaxMaster = {} as TaxMaster;
     }
     this.openModal('taxMaster');
   }
   openUserDialog(isNew): void {
     this.modalId = '';
     if (isNew) {
-      this.editRegistration = ( {} as DoctorRegistration);
+      this.editRegistration = {} as DoctorRegistration;
     }
     this.openModal('userRegistration');
   }
@@ -123,14 +123,10 @@ export class AdminComponent implements OnInit {
     });
   }
   onUserRegModalClose($event) {
-    if ($event) {
-      this.loadAllUsers();
-    }
+    this.loadAllUsers();
   }
   onTaxMasterModalClose($event) {
-    if ($event) {
-      this.loadAllTaxMaster();
-    }
+    this.loadAllTaxMaster();
   }
   private loadAllTaxMaster() {
     return this.taxMasterService.getAll().pipe(

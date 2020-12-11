@@ -1,16 +1,9 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
   <clr-select-container>
     <label>Select a Patient</label>
-    <select
-      clrSelect
-      name="options"
-      [(ngModel)]="selectedPatientValue"
-      (selectionChange)="selectedPatient($event)"
-      formControlName="patientid"
-      [disabled]="isEditBooking"
-    >
+    <select clrSelect name="options" [(ngModel)]="selectedPatientValue" formControlName="patientid" [disabled]="isEditBooking">
       <option value="-1">None</option>
-      <option *ngFor="let item of allPatients" value="{{ item.patientid }}">{{ item.patientname }}</option>
+      <option *ngFor="let item of allPatients" [ngValue]="item.patientid">{{ item.patientname }}</option>
     </select>
     <clr-control-error *ngIf="!formGroup.controls['patientid'].valid && formGroup.controls['patientid'].touched">
       {{ getErrorMessage() }}
@@ -34,15 +27,9 @@
   </clr-date-container>
   <clr-select-container>
     <label>Select a Doctor</label>
-    <select
-      clrSelect
-      name="doctortoconsult"
-      [(ngModel)]="selectedDoctorValue"
-      (selectionChange)="selectedDoctor($event)"
-      formControlName="doctortoconsult"
-    >
+    <select clrSelect name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult">
       <option value="-1">None</option>
-      <option *ngFor="let item of allDoctors" value="{{ item.name }}">{{ item.name }}</option>
+      <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
     </select>
     <clr-control-error *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
       {{ getErrorMessage() }}
@@ -50,15 +37,9 @@
   </clr-select-container>
   <clr-select-container>
     <label>Select Appointment Status</label>
-    <select
-      clrSelect
-      name="bookingstatus"
-      [(ngModel)]="selectedBookingValue"
-      (selectionChange)="selectedBookingStatus($event)"
-      formControlName="bookingstatus"
-    >
+    <select clrSelect name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
       <option value="-1">None</option>
-      <option *ngFor="let item of bookingStatusList" value="{{ item }}">{{ item }}</option>
+      <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
     </select>
     <clr-control-error *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
       {{ getErrorMessage() }}
@@ -70,15 +51,9 @@
   </clr-input-container>
   <clr-select-container>
     <label>Select Diagnosis</label>
-    <select
-      clrSelect
-      name="diseaseid"
-      [(ngModel)]="selectedDiseaseValue"
-      (selectionChange)="selectedDisease($event)"
-      formControlName="diseaseid"
-    >
+    <select clrSelect name="diseaseid" [(ngModel)]="selectedDiseaseValue" formControlName="diseaseid">
       <option value="-1">None</option>
-      <option *ngFor="let item of allDiagnostics" value="{{ item.diseaseId }}">{{ item.diseaseName }}</option>
+      <option *ngFor="let item of allDiagnostics" [ngValue]="item.diseaseId">{{ item.diseaseName }}</option>
     </select>
     <clr-control-error *ngIf="!formGroup.controls['diseaseid'].valid && formGroup.controls['diseaseid'].touched">
       {{ getErrorMessage() }}
@@ -101,10 +76,7 @@
     <label>General Instruction</label>
     <textarea clrTextarea placeholder="General Instruction" formControlName="generalinstruction"></textarea>
   </clr-textarea-container>
-  <button type="reset" class="btn btn-sm btn-danger pull-right">
-    <clr-icon shape="times-circle"></clr-icon>
-    Clear
-  </button>
+
   <button type="submit" class="btn btn-sm btn-success pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
 </form>
 <div class="clr-row" *ngIf="!hasData">

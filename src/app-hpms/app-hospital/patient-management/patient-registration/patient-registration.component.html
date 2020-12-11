@@ -10,9 +10,9 @@
       </clr-input-container>
       <clr-select-container>
         <label>Select a Gender</label>
-        <select clrSelect name="options" [(ngModel)]="selectedGender" (selectionChange)="onSelectedGender($event)" formControlName="gender">
+        <select clrSelect name="options" [(ngModel)]="selectedGender" formControlName="gender">
           <option value="-1">None</option>
-          <option *ngFor="let item of genderList" value="{{ item }}">{{ item }}</option>
+          <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
         </select>
         <clr-control-error *ngIf="!formGroup.controls['gender'].valid && formGroup.controls['gender'].touched">
           {{ getErrorMessage() }}
@@ -63,10 +63,7 @@
         <label>Custom Id</label>
         <input clrInput placeholder="Custom Id" type="text" formControlName="customid" />
       </clr-input-container>
-      <button type="reset" class="btn btn-sm btn-danger pull-right">
-        <clr-icon shape="times-circle"></clr-icon>
-        Clear
-      </button>
+
       <button type="submit" class="btn btn-sm btn-success pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </form>
   </div>
