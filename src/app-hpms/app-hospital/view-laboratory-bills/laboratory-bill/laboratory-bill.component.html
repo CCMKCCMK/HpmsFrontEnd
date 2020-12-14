@@ -7,6 +7,17 @@
           <div class="card-text">
             <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
               <div class="clr-row">
+                <div class="clr-col-md-12">
+                  <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-sm btn-info pull-right" (click)="onPrint()">
+                    <clr-icon shape="printer"></clr-icon>
+                    Print
+                  </button>
+                  <button type="submit" class="btn btn-sm btn-success pull-right" [disabled]="allowSave">
+                    <clr-icon shape="floppy"></clr-icon> Save
+                  </button>
+                </div>
+              </div>
+              <div class="clr-row">
                 <div class="clr-col-md-6">
                   <clr-input-container>
                     <label>Name</label>
@@ -26,6 +37,7 @@
                   </clr-input-container>
                 </div>
               </div>
+
               <div class="clr-row">
                 <div class="clr-col-md-12">
                   <button type="button" title="Add new Test" class="btn btn-sm btn-success pull-right" (click)="addRowItem()">
@@ -34,57 +46,55 @@
                   </button>
                 </div>
               </div>
-              <div class="clr-row" *ngIf="isDetailsLoaded" id="billHeader">
-                <div class="clr-col-md-1">Action</div>
-                <div class="clr-col-md-3">Test Name</div>
-                <div class="clr-col-md-3">Test Result</div>
-                <div class="clr-col-md-3">Price</div>
-              </div>
+
               <div class="clr-row" *ngIf="isDetailsLoaded">
                 <div class="clr-col-md-12">
-                  <div class="table-responsive table-detail-overflow" formArrayName="laboratoryBillingDetails">
-                    <div
-                      *ngFor="let item of laboratoryBillingDetails.controls; let pointIndex = index"
-                      [formGroupName]="pointIndex"
-                      class="clr-row"
-                    >
-                      <div class="clr-col-md-1">
-                        <button type="button" title="Remove Test" class="btn btn-sm btn-danger" (click)="deleteRowItem(pointIndex)">
-                          <clr-icon shape="times-circle"></clr-icon>
-                        </button>
-                      </div>
-                      <div class="clr-col-md-3">
-                        <hpms-app-select-search
-                          [dataSource]="allTests"
-                          [optionKeys]="optionKeys"
-                          [defaultSelectedItem]="testDefaultSelectedItems[pointIndex]"
-                          (OnSelectedItemChange)="OnSelectedItemChange($event, pointIndex)"
-                        >
-                        </hpms-app-select-search>
-                        <input type="hidden" formControlName="testId" />
-                      </div>
-                      <div class="clr-col-md-3">
-                        <clr-input-container>
-                          <input clrInput placeholder="Test Result" type="text" formControlName="testResult" />
-                        </clr-input-container>
-                      </div>
-                      <div class="clr-col-md-3">
-                        <clr-input-container>
-                          <input clrInput placeholder="Price" type="text" formControlName="itemCost" readonly />
-                        </clr-input-container>
-                      </div>
-                    </div>
-                  </div>
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Action</th>
+                        <th>Test Name</th>
+                        <th>Test Result</th>
+                        <th>Price</th>
+                      </tr>
+                    </thead>
+                    <tbody formArrayName="laboratoryBillingDetails">
+                      <tr *ngFor="let item of laboratoryBillingDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
+                        <td>
+                          <button
+                            type="button"
+                            title="Remove Test"
+                            class="btn btn-icon btn-danger-outline btn-remove-column"
+                            (click)="deleteRowItem(pointIndex)"
+                          >
+                            <clr-icon shape="times-circle"></clr-icon>
+                          </button>
+                        </td>
+                        <td class="drug-column">
+                          <hpms-app-select-search
+                            [dataSource]="allTests"
+                            [optionKeys]="optionKeys"
+                            [defaultSelectedItem]="testDefaultSelectedItems[pointIndex]"
+                            (OnSelectedItemChange)="OnSelectedItemChange($event, pointIndex)"
+                          >
+                          </hpms-app-select-search>
+                          <input type="hidden" formControlName="testId" />
+                        </td>
+                        <td>
+                          <clr-input-container>
+                            <input clrInput class="quantity-column" placeholder="Test Result" type="text" formControlName="testResult" />
+                          </clr-input-container>
+                        </td>
+                        <td>
+                          <clr-input-container>
+                            <input clrInput class="quantity-column" placeholder="Price" type="text" formControlName="itemCost" readonly />
+                          </clr-input-container>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
-
-              <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-sm btn-info pull-right" (click)="onPrint()">
-                <clr-icon shape="printer"></clr-icon>
-                Print
-              </button>
-              <button type="submit" class="btn btn-sm btn-success pull-right" [disabled]="allowSave">
-                <clr-icon shape="floppy"></clr-icon> Save
-              </button>
             </form>
           </div>
         </div>

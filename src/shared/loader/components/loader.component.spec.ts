@@ -14,8 +14,7 @@ describe('LoaderComponent', () => {
       declarations: [LoaderComponent],
       schemas: [NO_ERRORS_SCHEMA],
       providers: [LoaderService]
-    })
-      .compileComponents();
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -32,12 +31,11 @@ describe('LoaderComponent', () => {
   it('should show loader', () => {
     service.loaderState$.next(true);
     component.ngOnInit();
-    expect(component.isVisible).toBeTruthy();
+    expect(component._isVisible).toBeTruthy();
   });
 
   it('should unsubscribe loader', () => {
     component.ngOnDestroy();
     expect(component.loaderSubscription.closed).toBeTruthy();
   });
-
 });

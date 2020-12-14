@@ -1,31 +1,21 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { LoaderService } from '../services/loader.service';
-import { Subscription } from 'rxjs';
-
 @Component({
   selector: 'hpms-loader',
   templateUrl: './loader.component.html',
   styleUrls: ['./loader.component.scss']
 })
-export class LoaderComponent implements OnInit, OnDestroy {
-  loaderSubscription: Subscription;
-  isVisible = false;
+export class LoaderComponent implements OnInit {
+  _isVisible = false;
 
-  constructor(private loaderService: LoaderService) { }
+  constructor(private loaderService: LoaderService) {}
 
   ngOnInit() {
-    this.loaderSubscription = this.loaderService.loaderState$.subscribe(
-      (value: boolean) => {
-        setTimeout(() => {
-          this.isVisible = value;
-        }, 300);
-      }
-    );
+    this.loaderService.displayLoader$.subscribe((value: boolean) => {
+      this._isVisible = value;
+    });
   }
-
-  ngOnDestroy() {
-    if (this.loaderSubscription) {
-      this.loaderSubscription.unsubscribe();
-    }
+  get isVisible(): boolean {
+    return this._isVisible;
   }
 }

@@ -71,7 +71,7 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-medical-bill [dataSource]="editItem"></hpms-medical-bill>
+  <hpms-medical-bill *ngIf="showBill" [dataSource]="editItem"></hpms-medical-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showDrug"
@@ -81,5 +81,5 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-drugs [dataSource]="drug"></hpms-drugs>
+  <hpms-drugs *ngIf="showDrug" [dataSource]="drug"></hpms-drugs>
 </hpms-sliding-modal>

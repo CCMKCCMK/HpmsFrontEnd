@@ -1,25 +1,28 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class LoaderService {
-  loaderState$ = new BehaviorSubject<boolean>(false);
+  private _loaderState$ = new Subject<boolean>();
   httpCallCount = 0;
 
   constructor() {}
+  get displayLoader$(): Observable<boolean> {
+    return this._loaderState$.asObservable();
+  }
 
   show() {
     this.httpCallCount++;
-    this.loaderState$.next(true);
+    this._loaderState$.next(true);
   }
 
   hide() {
     this.httpCallCount--;
     if (this.httpCallCount <= 0) {
       setTimeout(() => {
-        this.loaderState$.next(false);
+        this._loaderState$.next(false);
       }, 1000);
       this.httpCallCount = 0;
     }

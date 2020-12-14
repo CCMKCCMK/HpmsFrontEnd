@@ -31,5 +31,5 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose()"
 >
-  <hpms-drugs [dataSource]="drugsDataSource"></hpms-drugs>
+  <hpms-drugs *ngIf="displayModal" [dataSource]="drugsDataSource"></hpms-drugs>
 </hpms-sliding-modal>

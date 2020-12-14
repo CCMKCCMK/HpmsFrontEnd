@@ -96,7 +96,8 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this._showMedicalBill = false;
     this._showPrescription = false;
     this._showLaboratoryBill = false;
-    switch ($event?.modalId) {
+    this._displayBooking = false;
+    switch ($event?.id) {
       case 'patientBooking':
         this._displayBooking = false;
         this.ngOnInit();

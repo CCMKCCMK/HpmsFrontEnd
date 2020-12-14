@@ -21,6 +21,22 @@
     <div class="clr-col-md-12">
       <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
         <div class="clr-row">
+          <div class="clr-col-md-12">
+            <button
+              type="button"
+              *ngIf="editPrescription && editPrescription.prescId > 0"
+              class="btn btn-sm btn-info pull-right"
+              (click)="onPrint()"
+            >
+              <clr-icon shape="printer"></clr-icon>
+              Print
+            </button>
+            <button type="submit" class="btn btn-sm btn-success pull-right" [disabled]="allowSave">
+              <clr-icon shape="floppy"></clr-icon> Save
+            </button>
+          </div>
+        </div>
+        <div class="clr-row">
           <div class="clr-col-md-6">
             <clr-select-container>
               <label>Select a Doctor</label>
@@ -48,8 +64,8 @@
         </div>
         <div class="clr-row">
           <div class="clr-col-md-6">
-            <clr-date-container *ngIf="displayDateBox" class="filter-value">
-              <label>Date of Birth</label>
+            <clr-date-container class="filter-value">
+              <label>Next Visit</label>
               <input type="date" clrDate readonly formControlName="nextVisit" placeholder="Next Date" [(ngModel)]="nextVisit" />
               <clr-control-error *ngIf="!formGroup.controls['nextVisit'].valid && formGroup.controls['nextVisit'].touched">
                 {{ getErrorMessage() }}
@@ -100,11 +116,16 @@
               <tbody formArrayName="doctorsPrescriptionDetails">
                 <tr *ngFor="let item of doctorsPrescriptionDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
                   <td>
-                    <button type="button" title="Remove Drug" class="btn btn-danger-outline" (click)="deleteDrug(pointIndex)">
+                    <button
+                      type="button"
+                      title="Remove Drug"
+                      class="btn btn-danger-outline btn-remove-column"
+                      (click)="deleteDrug(pointIndex)"
+                    >
                       <clr-icon shape="times-circle"></clr-icon>
                     </button>
                   </td>
-                  <td>
+                  <td class="drug-column">
                     <hpms-app-select-search
                       [dataSource]="allDrugs"
                       [optionKeys]="optionKeys"
@@ -116,11 +137,11 @@
                   </td>
                   <td>
                     <clr-input-container>
-                      <input clrInput placeholder="Quantity" type="number" formControlName="medicineCount" />
+                      <input class="quantity-column" clrInput placeholder="Quantity" type="number" formControlName="medicineCount" />
                     </clr-input-container>
                   </td>
                   <td>
-                    <clr-select-container>
+                    <clr-select-container class="frequncy-column">
                       <label>Select a Patient</label>
                       <select clrSelect name="frequency" formControlName="frequency">
                         <option value="-1">None</option>
@@ -138,19 +159,6 @@
             </table>
           </div>
         </div>
-
-        <button
-          type="button"
-          *ngIf="editPrescription && editPrescription.prescId > 0"
-          class="btn btn-sm btn-info pull-right"
-          (click)="onPrint()"
-        >
-          <clr-icon shape="printer"></clr-icon>
-          Print
-        </button>
-        <button type="submit" class="btn btn-sm btn-success pull-right" [disabled]="allowSave">
-          <clr-icon shape="floppy"></clr-icon> Save
-        </button>
       </form>
     </div>
   </div>

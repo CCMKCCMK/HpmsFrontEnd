@@ -156,9 +156,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   private openNewPrescription(response: any[]) {
     this.editPrescription.allDrugs = response[0];
     this.editPrescription.allFrequency = response[1];
-    setTimeout(() => {
-      this.openModal('btnManulModalToggle');
-    }, 200);
+    this.openModal('prescriptionModal');
   }
 
   private openMedicalBill() {
@@ -176,12 +174,12 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
       .subscribe(response => {
         this.medicalBillData = response;
         this.medicalBillData.allDrugs = drugs;
-        this.openModal('btnMBillModalToggle');
+        this.openModal('mbillModel');
       });
   }
   private openModal(modalId: string) {
     setTimeout(() => {
       this._modalId = modalId;
-    }, 300);
+    }, 800);
   }
 }

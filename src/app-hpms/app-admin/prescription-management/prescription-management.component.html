@@ -73,7 +73,7 @@
   [modalSize]="'sm'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-disease [dataSource]="diseaseData"></hpms-disease>
+  <hpms-disease *ngIf="modalId === 'disease'" [dataSource]="diseaseData"></hpms-disease>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [modalId]="'drugDosase'"
@@ -83,7 +83,7 @@
   [modalSize]="'sm'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-drug-dosage [dataSource]="drugDosageData"></hpms-drug-dosage>
+  <hpms-drug-dosage *ngIf="modalId === 'drugDosase'" [dataSource]="drugDosageData"></hpms-drug-dosage>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [modalId]="'drugFrequency'"
@@ -93,5 +93,5 @@
   [modalSize]="'sm'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-drug-frequency [dataSource]="drugFrequencyData"></hpms-drug-frequency>
+  <hpms-drug-frequency *ngIf="modalId === 'drugFrequency'" [dataSource]="drugFrequencyData"></hpms-drug-frequency>
 </hpms-sliding-modal>
