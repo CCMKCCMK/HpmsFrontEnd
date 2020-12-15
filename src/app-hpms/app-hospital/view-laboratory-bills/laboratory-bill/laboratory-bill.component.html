@@ -8,11 +8,16 @@
             <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
               <div class="clr-row">
                 <div class="clr-col-md-12">
-                  <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-sm btn-info pull-right" (click)="onPrint()">
+                  <button
+                    type="button"
+                    *ngIf="editItem && editItem.billId > 0"
+                    class="btn btn-sm btn-info-outline pull-right"
+                    (click)="onPrint()"
+                  >
                     <clr-icon shape="printer"></clr-icon>
                     Print
                   </button>
-                  <button type="submit" class="btn btn-sm btn-success pull-right" [disabled]="allowSave">
+                  <button type="submit" class="btn btn-sm btn-success-outline pull-right" [disabled]="allowSave">
                     <clr-icon shape="floppy"></clr-icon> Save
                   </button>
                 </div>

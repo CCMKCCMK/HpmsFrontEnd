@@ -1,5 +1,5 @@
 <div class="clr-row">
-  <div class="clr-clr-col-md-12">
+  <div class="clr-col-md-12">
     <hpms-sliding-modal
       [modalId]="'reportModal'"
       [modalSize]="'lg'"
@@ -17,20 +17,20 @@
 </div>
 <form [formGroup]="formGroup" class="form-bg" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
-    <div class="clr-clr-col-md-12 pull-right">
-      <button type="submit" class="btn btn-success-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-      <button type="reset" class="btn btn-info-outline pull-right" (click)="newReportDesign()">
+    <div class="clr-col-md-12 pull-right">
+      <button type="submit" class="btn btn-sm btn-success pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+      <button type="reset" class="btn btn-sm btn-info-outline pull-right" (click)="newReportDesign()">
         <clr-icon shape="plus"></clr-icon>
         New Report Design
       </button>
-      <button type="button" class="btn btn-outline pull-right" (click)="openExistingReport()">
+      <button type="button" class="btn btn-sm btn-outline pull-right" (click)="openExistingReport()">
         <clr-icon shape="pencil"></clr-icon>
         Open Existing Reports
       </button>
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-clr-col-md-6">
+    <div class="clr-col-md-6">
       <clr-input-container>
         <label>Report Name</label>
         <input clrInput placeholder="Report Name" type="text" formControlName="reportName" />
@@ -38,7 +38,7 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-clr-col-md-6">
+    <div class="clr-col-md-6">
       <clr-textarea-container>
         <label>Report Description</label>
         <textarea clrTextarea placeholder="Report Description" formControlName="reportDesription"></textarea>
@@ -46,7 +46,7 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-clr-col-md-6">
+    <div class="clr-col-md-6">
       <clr-checkbox-wrapper>
         <label>Is Active</label>
         <input type="checkbox" clrCheckbox name="isActive" formControlName="isActive" [(ngModel)]="isActive" />
@@ -57,7 +57,7 @@
   <div class="clr-row">
     <strong><i>Generate report by drag & drop controls on report designer below.</i></strong>
     <hr />
-    <div class="clr-clr-col-md-12" *ngIf="masterForm">
+    <div class="clr-col-md-12" *ngIf="masterForm">
       <form-builder [form]="masterForm"></form-builder>
     </div>
   </div>

@@ -31,13 +31,13 @@
                 <button
                   type="button"
                   *ngIf="editPrescription && editPrescription.prescId > 0"
-                  class="btn btn-sm btn-info pull-right"
+                  class="btn btn-sm btn-info-outline pull-right"
                   (click)="onPrint()"
                 >
                   <clr-icon shape="printer"></clr-icon>
                   Print
                 </button>
-                <button type="submit" class="btn btn-sm btn-success pull-right" [disabled]="allowSave">
+                <button type="submit" class="btn btn-sm btn-success-outline pull-right" [disabled]="allowSave">
                   <clr-icon shape="floppy"></clr-icon> Save
                 </button>
               </div>
