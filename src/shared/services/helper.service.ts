@@ -108,7 +108,7 @@ export class HelperService {
       const defaultError = 'Error while processing your request, please try again later.';
       message = error.error && error.error.message ? error.error.message : defaultError;
     }
-    this.snackBarService.errorNotification('Error', message);
+    this.snackBarService.errorNotification('', message);
     return of({});
   }
   getGenderList(): string[] {

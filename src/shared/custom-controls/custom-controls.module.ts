@@ -11,6 +11,8 @@ import { HpmsPdfViewerComponent } from './hpms-pdf-viewer/hpms-pdf-viewer.compon
 import { ToastDefaults, SnotifyService, SnotifyModule } from 'ng-snotify';
 import { ClarityModule } from '@clr/angular';
 import { ConfirmationComponent } from './confirmation/confirmation.component';
+import { GridColumnFilterPipe } from 'reusables/custompipes/grid-column-filter.pipe';
+import { SafePipe } from 'reusables/custompipes/safe.pipe';
 @NgModule({
   declarations: [
     HpmsGridComponent,
@@ -19,7 +21,9 @@ import { ConfirmationComponent } from './confirmation/confirmation.component';
     FilterItemsComponent,
     PrintItemComponent,
     HpmsPdfViewerComponent,
-    ConfirmationComponent
+    ConfirmationComponent,
+    GridColumnFilterPipe,
+    SafePipe
   ],
   imports: [CommonModule, FormsModule, ReactiveFormsModule, NgSelectModule, ClarityModule, SnotifyModule],
   providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],

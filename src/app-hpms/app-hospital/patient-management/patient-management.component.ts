@@ -48,8 +48,8 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   }
 
   searchItems($event) {
-    this.queryFilter = this.selectedSearch.id as QueryFilterAttribute;
-    this.filterValue = $event.target.value;
+    this.queryFilter = $event?.id as QueryFilterAttribute;
+    this.filterValue = $event?.value;
     this.loadPatientRegistration();
   }
   loadPatientRegistration() {

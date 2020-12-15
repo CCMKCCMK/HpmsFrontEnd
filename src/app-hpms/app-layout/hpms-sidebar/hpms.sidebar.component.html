@@ -2,8 +2,7 @@
   <a
     *ngFor="let menuItem of menuItems"
     clrVerticalNavLink
-    routerLink="menuItem.path"
-    routerLinkActive="{{ menuItem.path === activeMenuPath ? active : '' }}"
+    class="{{ menuItem.path === activeMenuPath ? 'active' : '' }}"
     (click)="onMenuClick(menuItem.path)"
     title="{{ menuItem.title }}"
   >

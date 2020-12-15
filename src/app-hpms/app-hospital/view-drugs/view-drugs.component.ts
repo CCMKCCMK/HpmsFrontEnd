@@ -63,8 +63,8 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
     }, 300);
   }
   searchItems($event) {
-    this.queryFilter = this.selectedSearch.id as QueryFilterAttribute;
-    this.filterValue = $event.target.value;
+    this.queryFilter = $event?.id as QueryFilterAttribute;
+    this.filterValue = $event?.value;
     this.loadDrugs();
   }
   get drugsDataSource() {

@@ -1,5 +1,5 @@
 :host::ng-deep {
-  .card {
-    overflow: auto;
+  .modal-body {
+    overflow: auto !important;
   }
 }

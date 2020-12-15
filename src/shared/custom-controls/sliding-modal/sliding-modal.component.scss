@@ -5,4 +5,7 @@
   .modal-title-wrapper {
     width: 100%;
   }
+  .modal-body {
+    overflow: auto !important;
+  }
 }

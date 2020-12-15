@@ -1,6 +1,10 @@
-<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Drugs'" (searchClick)="searchItems($event)"></hpms-filter-items>
 <div class="clr-row">
-  <div class="clr-col-md-11">
+  <div class="clr-col-md-10">
+    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Drugs'" (searchClick)="searchItems($event)"></hpms-filter-items>
+  </div>
+</div>
+<div class="clr-row">
+  <div class="clr-col-md-10">
     <div class="card">
       <div class="card-header">Drug Detail</div>
       <div class="card-block">
