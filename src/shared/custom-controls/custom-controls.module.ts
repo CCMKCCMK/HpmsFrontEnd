@@ -13,6 +13,7 @@ import { ClarityModule } from '@clr/angular';
 import { ConfirmationComponent } from './confirmation/confirmation.component';
 import { GridColumnFilterPipe } from 'reusables/custompipes/grid-column-filter.pipe';
 import { SafePipe } from 'reusables/custompipes/safe.pipe';
+import { TreeListComponent } from './tree-list/tree-list.component';
 @NgModule({
   declarations: [
     HpmsGridComponent,
@@ -22,6 +23,7 @@ import { SafePipe } from 'reusables/custompipes/safe.pipe';
     PrintItemComponent,
     HpmsPdfViewerComponent,
     ConfirmationComponent,
+    TreeListComponent,
     GridColumnFilterPipe,
     SafePipe
   ],
@@ -35,6 +37,7 @@ import { SafePipe } from 'reusables/custompipes/safe.pipe';
     PrintItemComponent,
     HpmsPdfViewerComponent,
     ConfirmationComponent,
+    TreeListComponent,
     SnotifyModule,
     ClarityModule
   ]
