@@ -1,9 +1,9 @@
 <div class="main-container">
-  <hpms-navbar [toolBarItems]="toolBarItems" ></hpms-navbar>
+  <hpms-header [activeMenu]="'hpmsReportDesigner'"></hpms-header>
+  <hpms-navbar [toolBarItems]="toolBarItems"></hpms-navbar>
   <div class="content-container">
     <div class="content-area">
       <router-outlet></router-outlet>
     </div>
-    <hpms-sidebar [mobileViewToolBarItems]="toolBarItems" [activeMenu]="'hpmsReportDesigner'"></hpms-sidebar>
   </div>
 </div>

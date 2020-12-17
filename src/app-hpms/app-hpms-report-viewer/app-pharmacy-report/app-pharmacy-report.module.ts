@@ -1,7 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { PharmacyPeriodicReportComponent } from './components/pharmacy-periodic-report/pharmacy-periodic-report.component';
+import { MedicineExpiryReportComponent } from './components/medicine-expiry-report/medicine-expiry-report.component';
+import { MedicineStockReportComponent } from './components/medicine-stock-report/medicine-stock-report.component';
+import { PharmacyReportHomeComponent } from './pharmacy-report-home/pharmacy-report-home.component';
+import { PharmacyRackReportComponent } from './components/pharmacy-rack-report/pharmacy-rack-report.component';
 @NgModule({
-  declarations: [],
+  declarations: [PharmacyPeriodicReportComponent, MedicineExpiryReportComponent, MedicineStockReportComponent, PharmacyReportHomeComponent, PharmacyRackReportComponent],
   imports: [CommonModule]
 })
 export class AppPharmacyReportModule {}

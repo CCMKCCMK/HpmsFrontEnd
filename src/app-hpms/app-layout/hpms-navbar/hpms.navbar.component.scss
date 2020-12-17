@@ -1,24 +1,7 @@
-.nav-drop-down-color {
-  color: white;
-  position: relative;
-  right: 10%;
-  clr-dropdown {
-    margin: 0 1rem 0 1rem !important;
-    button {
-      color: white !important;
-      clr-icon {
-        position: relative !important;
-        margin-bottom: 2.6rem;
-      }
-    }
-  }
-}
-.right-nav-drop-down-color {
-  color: white;
-  clr-dropdown {
-    button {
-      margin: 0 2rem 0 0rem !important;
-      color: white !important;
-    }
+.nav-margin {
+  margin-left: 8%;
+  cursor: pointer;
+  li {
+    cursor: pointer;
   }
 }

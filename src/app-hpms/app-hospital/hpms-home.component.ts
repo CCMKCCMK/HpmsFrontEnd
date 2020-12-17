@@ -1,5 +1,5 @@
 import { HelperService } from '@shared/services/helper.service';
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import 'rxjs/add/operator/filter';
 import { MenuService } from 'app-hpms/services/menu.service';

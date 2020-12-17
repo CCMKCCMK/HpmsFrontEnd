@@ -1,0 +1,30 @@
+<header class="header-6">
+  <div class="branding">
+    <a href="..." class="nav-link">
+      <span class="title">Hpms</span>
+    </a>
+  </div>
+  <div class="header-nav">
+    <a
+      *ngFor="let menuItem of menuItems"
+      class="nav-link nav-text {{ menuItem.path === activeMenuPath ? 'active' : '' }}"
+      (click)="onMenuClick(menuItem.path)"
+      title="{{ menuItem.title }}"
+    >
+      <!-- <clr-icon [attr.shape]="menuItem.icon"></clr-icon> -->
+      {{ menuItem.title }}
+    </a>
+  </div>
+  <div class="header-actions">
+    <clr-dropdown>
+      <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
+        <clr-icon shape="cog"></clr-icon>
+        <clr-icon shape="caret down"></clr-icon>
+      </button>
+      <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
+        <a href="..." clrDropdownItem><clr-icon shape="tablet"></clr-icon> About</a>
+        <span clrDropdownItem (click)="logout()" title="Sign Out"><clr-icon shape="logout"></clr-icon> Log out</span>
+      </clr-dropdown-menu>
+    </clr-dropdown>
+  </div>
+</header>

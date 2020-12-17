@@ -36,7 +36,16 @@ export enum QueryFilterAttribute {
   loadalldrugs = 15,
   name = 16,
   title = 17,
-  description = 18
+  description = 18,
+  templateName = 19,
+  daily = 20,
+  weekly = 21,
+  monthly = 22,
+  diagnosis = 23,
+  consultingDoctor = 24,
+  expiryDate = 25,
+  vendorName = 26,
+  stock = 27
 }
 export enum ConfirmDialogResponse {
   ok = 'ok',

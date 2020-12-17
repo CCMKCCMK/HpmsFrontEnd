@@ -35,13 +35,12 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { preload: true }
   },
-
-  // {
-  //   path: 'hpmsOnlineChat',
-  //   loadChildren: () => import('./app-online-consulting/app-online-consulting.module').then(m => m.AppOnlineConsultingModule),
-  //   canActivate: [AuthGuard],
-  //   data: { preload: true }
-  // },
+  {
+    path: 'hpmsReports',
+    loadChildren: () => import('./app-hpms-report-viewer/app-hpms-report-viewer.module').then(m => m.AppHpmsReportViewerModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
 
   { path: 'notfound', component: PageNotFoundComponent },
   { path: '**', redirectTo: 'notfound' }

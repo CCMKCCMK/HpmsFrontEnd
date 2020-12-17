@@ -1,18 +1,16 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { MenuService } from 'app-hpms/services/menu.service';
 import { HelperService } from '@shared/services/helper.service';
-import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
-  selector: 'hpms-sidebar',
-  templateUrl: './hpms.sidebar.component.html',
-  styleUrls: ['./hpms.sidebar.component.scss']
+  selector: 'hpms-header',
+  templateUrl: './hpms-header.component.html',
+  styleUrls: ['./hpms-header.component.scss']
 })
-export class HpmsSidebarComponent implements OnInit {
+export class HpmsHeaderComponent implements OnInit {
   menuItems: any[];
   _activeMenuPath = '';
   collapsed = false;
-  @Input() mobileViewToolBarItems: RouteData[] = [];
   @Input() set activeMenu(value: string) {
     this._activeMenuPath = value;
   }

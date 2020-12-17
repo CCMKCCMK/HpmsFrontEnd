@@ -4,9 +4,9 @@ import { RouterModule } from '@angular/router';
 
 import { HpmsFooterComponent } from './hpms-footer/hpms.footer.component';
 import { HpmsNavbarComponent } from './hpms-navbar/hpms.navbar.component';
-import { HpmsSidebarComponent } from './hpms-sidebar/hpms.sidebar.component';
 import { ClarityModule } from '@clr/angular';
-const components = [HpmsFooterComponent, HpmsNavbarComponent, HpmsSidebarComponent];
+import { HpmsHeaderComponent } from './hpms-header/hpms-header.component';
+const components = [HpmsFooterComponent, HpmsNavbarComponent, HpmsHeaderComponent];
 @NgModule({
   imports: [CommonModule, RouterModule, ClarityModule],
   declarations: components,
