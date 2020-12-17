@@ -1,4 +1,4 @@
-<nav class="subnav">
+<nav class="subnav" [clr-nav-level]="2" style="widows: 100vw">
   <ul class="nav nav-margin">
     <ng-container *ngTemplateOutlet="recursiveMenu; context: { $implicit: toolBarItems }"> </ng-container>
   </ul>

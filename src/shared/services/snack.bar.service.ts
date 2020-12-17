@@ -41,7 +41,7 @@ export class SnackBarService {
 
   errorNotification(head: string, body: string): void {
     const toastConfig = this.getNotificationConfig();
-    toastConfig.timeout = 200000;
+    toastConfig.timeout = 2000;
     toastConfig.bodyMaxLength = (body || '').length;
     const snotObject = this.snotifyService.error(body, head, toastConfig);
 
