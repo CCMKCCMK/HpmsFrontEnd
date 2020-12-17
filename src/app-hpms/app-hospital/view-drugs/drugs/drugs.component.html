@@ -121,7 +121,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-7">
-      <button type="submit" class="btn btn-sm btn-success-outline"><clr-icon shape="floppy"></clr-icon> Save</button>
+      <button type="submit" class="btn btn-sm btn-primary-outline"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
     <div class="clr-col-md-5 tax-details" *ngIf="displayTax">
       <fieldset class="form-fs-border">
@@ -136,7 +136,7 @@
                   <option *ngFor="let item of allTaxDetails" [ngValue]="item.taxId">{{ item.taxName }}</option>
                 </select>
               </clr-select-container>
-              <button type="button" class="btn btn-sm btn-success-outline pull-right" (click)="saveTax()">
+              <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="saveTax()">
                 <clr-icon shape="floppy"></clr-icon>
               </button>
             </div>

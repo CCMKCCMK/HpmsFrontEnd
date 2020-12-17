@@ -25,4 +25,4 @@ export const ReportviewerRouting: Routes = [
   imports: [RouterModule.forChild(ReportviewerRouting)],
   exports: [RouterModule]
 })
-export class AppHpmsRoutingModule {}
+export class AppHpmsReportViewerRoutingModule {}

@@ -4,10 +4,10 @@ import { ReportViewerHomeComponent } from './report-viewer-home/report-viewer-ho
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { FormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { AppHpmsRoutingModule } from 'app-hpms/app-hospital/app-hospital.routing.module';
+import { AppHpmsReportViewerRoutingModule } from './app-hpms-report-viewer.routing.module';
 
 @NgModule({
   declarations: [ReportViewerHomeComponent],
-  imports: [CommonModule, AppLayoutModule, FormsModule, CustomControlsModule, AppHpmsRoutingModule]
+  imports: [CommonModule, AppLayoutModule, FormsModule, CustomControlsModule, AppHpmsReportViewerRoutingModule]
 })
 export class AppHpmsReportViewerModule {}
