@@ -14,11 +14,13 @@ import { ClarityModule } from '@clr/angular';
 import { BrowserModule } from '@angular/platform-browser';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { TokenInterceptor } from './services/token-interceptor ';
+import { FormsModule } from '@angular/forms';
 @NgModule({
   imports: [
     BrowserModule,
     CommonModule,
     BrowserAnimationsModule,
+    FormsModule,
     LoaderModule,
     HttpClientModule,
     RouterModule,

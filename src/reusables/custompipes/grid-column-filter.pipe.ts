@@ -9,7 +9,7 @@ export class GridColumnFilterPipe implements PipeTransform {
     if (!data) return data;
     const timestamp = Date.parse(data);
 
-    if (!isNaN(timestamp)) {
+    if (!isNaN(timestamp) && timestamp > 0) {
       const dateValue = new Date(timestamp);
       const datePipe = new DatePipe('en-Us');
       return datePipe.transform(dateValue, 'MM-dd-yyyy');

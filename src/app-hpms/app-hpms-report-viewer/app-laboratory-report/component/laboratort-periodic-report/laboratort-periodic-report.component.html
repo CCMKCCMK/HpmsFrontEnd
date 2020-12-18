@@ -1,1 +1,27 @@
-<p>laboratort-periodic-report works!</p>
+<div class="clr-row">
+  <div class="clr-col-md-4">
+    <clr-date-container>
+      <input type="date" clrDate readonly placeholder="Start Date" [(ngModel)]="startDate" />
+    </clr-date-container>
+  </div>
+  <div class="clr-col-md-4">
+    <clr-date-container>
+      <input type="date" clrDate readonly placeholder="End Date" [(ngModel)]="endDate" />
+    </clr-date-container>
+  </div>
+  <div class="clr-col-md-4">
+    <button class="btn btn-sm btn-primary search-button-margin" (click)="searchClick()"><clr-icon shape="search"></clr-icon> Search</button>
+  </div>
+</div>
+
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <hpms-grid
+      *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
+      [enableEditContextMenu]="false"
+      [dataSource]="gridData"
+      [columns]="columnDefinition"
+    >
+    </hpms-grid>
+  </div>
+</div>

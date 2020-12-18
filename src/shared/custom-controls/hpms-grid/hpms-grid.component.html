@@ -1,11 +1,8 @@
 <clr-datagrid class="grid-size">
-  <clr-dg-column *ngFor="let column of columns">
-    <clr-dg-string-filter *ngIf="enableSearch" [(clrFilterValue)]="myFilterValue"> </clr-dg-string-filter>
-    {{ column.displayName }}</clr-dg-column
-  >
+  <clr-dg-column *ngFor="let column of columns" [clrDgField]="column.name"> {{ column.displayName }}</clr-dg-column>
 
-  <clr-dg-row *ngFor="let data of dataSource">
-    <clr-dg-action-overflow>
+  <clr-dg-row *clrDgItems="let data of dataSource">
+    <clr-dg-action-overflow *ngIf="defaultContextMenus && defaultContextMenus.length > 0">
       <button class="action-item" *ngFor="let menuItem of defaultContextMenus" (click)="clr - rowActionClick(menuItem.id, data)">
         <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }}
       </button>

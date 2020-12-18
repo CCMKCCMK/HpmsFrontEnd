@@ -1,0 +1,19 @@
+{
+    "reportGrid": [
+        {
+          "name": "name",
+          "displayName": "Name",
+          "disableSorting": false
+        },
+        {
+          "name": "price",
+          "displayName": "Price",
+          "disableSorting": false
+        },
+        {
+          "name": "date",
+          "displayName": "Date",
+          "disableSorting": false
+        }
+      ]
+}

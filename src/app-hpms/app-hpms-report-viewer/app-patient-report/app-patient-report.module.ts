@@ -5,13 +5,17 @@ import { PatientPeriodicReportComponent } from './component/patient-periodic-rep
 import { PatientReportByIdNameComponent } from './component/patient-report-by-id-name/patient-report-by-id-name.component';
 import { PatientReportByConsultingDoctorComponent } from './component/patient-report-by-consulting-doctor/patient-report-by-consulting-doctor.component';
 import { PatientReportHomeComponent } from './patient-report-home/patient-report-home.component';
-
-
+import { ClarityModule } from '@clr/angular';
+import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 
 @NgModule({
-  declarations: [PatientReportbydiagnosisComponent, PatientPeriodicReportComponent, PatientReportByIdNameComponent, PatientReportByConsultingDoctorComponent, PatientReportHomeComponent],
-  imports: [
-    CommonModule
-  ]
+  declarations: [
+    PatientReportbydiagnosisComponent,
+    PatientPeriodicReportComponent,
+    PatientReportByIdNameComponent,
+    PatientReportByConsultingDoctorComponent,
+    PatientReportHomeComponent
+  ],
+  imports: [CommonModule, CustomControlsModule, ClarityModule]
 })
-export class AppPatientReportModule { }
+export class AppPatientReportModule {}

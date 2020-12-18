@@ -1,1 +1,22 @@
-<p>medical-test-report works!</p>
+<div class="clr-row">
+  <div class="clr-col-md-8">
+    <clr-input-container>
+      <input clrInput placeholder="Enter Test Name" name="testName" [(ngModel)]="testName" />
+    </clr-input-container>
+  </div>
+  <div class="clr-col-md-4">
+    <button class="btn btn-sm btn-primary search-button-margin" (click)="searchClick()"><clr-icon shape="search"></clr-icon> Search</button>
+  </div>
+</div>
+
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <hpms-grid
+      *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
+      [enableEditContextMenu]="false"
+      [dataSource]="gridData"
+      [columns]="columnDefinition"
+    >
+    </hpms-grid>
+  </div>
+</div>

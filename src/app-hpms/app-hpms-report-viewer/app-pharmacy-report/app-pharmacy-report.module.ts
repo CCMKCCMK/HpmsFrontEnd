@@ -5,8 +5,16 @@ import { MedicineExpiryReportComponent } from './components/medicine-expiry-repo
 import { MedicineStockReportComponent } from './components/medicine-stock-report/medicine-stock-report.component';
 import { PharmacyReportHomeComponent } from './pharmacy-report-home/pharmacy-report-home.component';
 import { PharmacyRackReportComponent } from './components/pharmacy-rack-report/pharmacy-rack-report.component';
+import { ClarityModule } from '@clr/angular';
+import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 @NgModule({
-  declarations: [PharmacyPeriodicReportComponent, MedicineExpiryReportComponent, MedicineStockReportComponent, PharmacyReportHomeComponent, PharmacyRackReportComponent],
-  imports: [CommonModule]
+  declarations: [
+    PharmacyPeriodicReportComponent,
+    MedicineExpiryReportComponent,
+    MedicineStockReportComponent,
+    PharmacyReportHomeComponent,
+    PharmacyRackReportComponent
+  ],
+  imports: [CommonModule, CustomControlsModule, ClarityModule]
 })
 export class AppPharmacyReportModule {}

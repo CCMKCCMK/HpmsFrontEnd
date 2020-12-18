@@ -1,15 +1,42 @@
 import { Component, OnInit } from '@angular/core';
+import { PeriodicReport } from 'app-hpms/app-hpms-report-viewer/model/periodic-report.model';
+import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { of } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { LaboratoryReportService } from '../../services/laboratory-report.service';
 
 @Component({
   selector: 'hpms-medical-test-report',
   templateUrl: './medical-test-report.component.html',
-  styleUrls: ['./medical-test-report.component.scss']
+  styleUrls: ['./medical-test-report.component.scss'],
+  providers: [LaboratoryReportService]
 })
-export class MedicalTestReportComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
+export class MedicalTestReportComponent extends BaseFields implements OnInit {
+  gridData: PeriodicReport[];
+  testName: any = '';
+  constructor(private laboratoryReportService: LaboratoryReportService) {
+    super();
   }
 
+  ngOnInit(): void {
+    this.loadColumnConfig().subscribe(columns => {
+      this.columnDefinition = columns;
+    });
+  }
+  searchClick() {
+    this.loadGrid().subscribe();
+  }
+  private loadGrid() {
+    if (!this.testName) {
+      return of([]);
+    }
+    return this.laboratoryReportService.getReportsByTestName(this.testName).pipe(
+      tap(response => {
+        this.gridData = response;
+      })
+    );
+  }
+  private loadColumnConfig() {
+    return this.laboratoryReportService.getGridSettings();
+  }
 }

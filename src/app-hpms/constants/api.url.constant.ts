@@ -1,5 +1,6 @@
 export const ApiUrl = {
   gridSettings: './assets/json/grid-config.json',
+  reportGridSettings: './assets/json/report-grid-config.json',
   headerSettings: './assets/json/header.json',
   login: 'authentication/login',
   lock: 'authentication/lock?userName=',
@@ -194,6 +195,22 @@ export const ApiUrl = {
       save: 'prescriptionTemplateDetail/save',
       get: 'prescriptionTemplateDetail/get/',
       delete: 'prescriptionTemplateDetail/delete/'
+    }
+  },
+  Reports: {
+    LaboratoryReport: {
+      GetReports: 'LaboratoryReport/GetReports/'
+    },
+    PatientReport: {
+      GetPatientReportBy: 'PatientReport/GetPharmacyStockReport?queryFilterAttribute={queryFilterAttribute}&value=',
+      GetReports: 'PatientReport/GetReports/'
+    },
+    PharmacyReport: {
+      GetMedicineExpiryReports: 'PharmacyReport/GetMedicineExpiryReports?date={date}&expiresInDays=',
+      GetPharmacyStockReport: 'PharmacyReport/GetPharmacyStockReport',
+      GetMedicineReportByVendor: 'PharmacyReport/GetMedicineReportByVendor?vendorName=vendorName',
+      GetPharmacyRackReport: 'PharmacyReport/GetPharmacyRackReport?rackNumber=',
+      GetReports: 'PharmacyReport/GetReports'
     }
   }
 };
