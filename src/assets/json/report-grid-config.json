@@ -64,5 +64,101 @@
           "displayName": "General Instruction",
           "disableSorting": false
         }
+      ],
+      "drugExpiryReport": [
+        {
+          "name": "drugName",
+          "displayName": "Drug Name",
+          "disableSorting": false
+        },
+        {
+          "name": "manufactureDate",
+          "displayName": "Manufacture Date",
+          "disableSorting": false
+        },
+        {
+          "name": "expiryDate",
+          "displayName": "Expiry Date",
+          "disableSorting": false
+        },
+        {
+          "name": "rackNumber",
+          "displayName": "Rack Number",
+          "disableSorting": false
+        }
+      ],
+      "pharmacyStockReport": [
+        {
+          "name": "drugName",
+          "displayName": "Drug Name",
+          "disableSorting": false
+        },
+        {
+          "name": "manufactureDate",
+          "displayName": "Manufacture Date",
+          "disableSorting": false
+        },
+        {
+          "name": "expiryDate",
+          "displayName": "Expiry Date",
+          "disableSorting": false
+        },
+        {
+          "name": "rackNumber",
+          "displayName": "Rack Number",
+          "disableSorting": false
+        },
+        {
+          "name": "availableOrder",
+          "displayName": "Available Order",
+          "disableSorting": false
+        },
+        {
+          "name": "vendorName",
+          "displayName": "Vendor Name",
+          "disableSorting": false
+        },
+        {
+          "name": "soldorders",
+          "displayName": "Sold Orders",
+          "disableSorting": false
+        }
+      ],
+      "pharmacyRackReport": [
+        {
+          "name": "drugName",
+          "displayName": "Drug Name",
+          "disableSorting": false
+        },
+        {
+          "name": "manufactureDate",
+          "displayName": "Manufacture Date",
+          "disableSorting": false
+        },
+        {
+          "name": "expiryDate",
+          "displayName": "Expiry Date",
+          "disableSorting": false
+        },
+        {
+          "name": "availableOrder",
+          "displayName": "Available Order",
+          "disableSorting": false
+        },
+        {
+          "name": "vendorName",
+          "displayName": "Vendor Name",
+          "disableSorting": false
+        },
+        {
+          "name": "vendorPhone",
+          "displayName": "Vendor Phone",
+          "disableSorting": false
+        },
+        {
+          "name": "vendorAddress",
+          "displayName": "Vendor Address",
+          "disableSorting": false
+        }
       ]
 }

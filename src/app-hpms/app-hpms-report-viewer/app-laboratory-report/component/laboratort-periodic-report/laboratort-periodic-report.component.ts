@@ -25,6 +25,7 @@ export class LaboratortPeriodicReportComponent extends BaseFields implements OnI
     });
   }
   searchClick() {
+    this.gridData = [];
     this.loadGrid().subscribe();
   }
 

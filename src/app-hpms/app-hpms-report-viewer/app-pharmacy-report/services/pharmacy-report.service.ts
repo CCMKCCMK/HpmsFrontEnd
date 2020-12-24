@@ -1,0 +1,85 @@
+import { Injectable } from '@angular/core';
+import { BaseService } from '@shared/services/base.service';
+import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
+import { PeriodicReport } from 'app-hpms/app-hpms-report-viewer/model/periodic-report.model';
+import { ReportRequest } from 'app-hpms/app-hpms-report-viewer/model/report-request.model';
+import { ApiUrl } from 'app-hpms/constants/api.url.constant';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { of } from 'rxjs';
+import { Observable } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+
+@Injectable()
+export class PharmacyReportService {
+  constructor(private baseService: BaseService) {}
+  getMedicineExpiryReport(date: string, expiryInDays: number): Observable<Drugs[]> {
+    const url = ApiUrl.Reports.PharmacyReport.GetMedicineExpiryReports.replace('{date}', date);
+    return this.baseService.get<Drugs[]>(url + expiryInDays.toString()).pipe(
+      catchError(() => {
+        return of([]);
+      })
+    );
+  }
+  getPharmacyStockReport(): Observable<Drugs[]> {
+    const url = ApiUrl.Reports.PharmacyReport.GetPharmacyStockReport;
+    return this.baseService.get<Drugs[]>(url).pipe(
+      catchError(() => {
+        return of([]);
+      })
+    );
+  }
+  getMedicineReportByVendor(vendorName: string): Observable<Drugs[]> {
+    const url = ApiUrl.Reports.PharmacyReport.GetMedicineReportByVendor + vendorName;
+    return this.baseService.get<Drugs[]>(url).pipe(
+      catchError(() => {
+        return of([]);
+      })
+    );
+  }
+  getPharmacyRackReport(rackNumber: string): Observable<Drugs[]> {
+    const url = ApiUrl.Reports.PharmacyReport.GetPharmacyRackReport + rackNumber;
+    return this.baseService.get<Drugs[]>(url).pipe(
+      catchError(() => {
+        return of([]);
+      })
+    );
+  }
+  getPeriodicReport(startDate: string, endDate: string): Observable<PeriodicReport[]> {
+    const reportRequest: ReportRequest = {
+      queryFilterAttribute1: QueryFilterAttribute.appointmentDate,
+      value1: startDate,
+      queryFilterAttribute2: QueryFilterAttribute.appointmentDate,
+      hasTwoFilters: true,
+      value2: endDate
+    };
+    return this.getReports(reportRequest);
+  }
+  getReportGridSettings(): Observable<any> {
+    return this.baseService.getJson<any>(ApiUrl.reportGridSettings).pipe(
+      map(response => {
+        return response && response?.reportGrid ? response?.reportGrid : [];
+      }),
+      catchError(() => {
+        return of([]);
+      })
+    );
+  }
+  getPharmacyReportGridSettings(gridKey: string): Observable<any> {
+    return this.baseService.getJson<any>(ApiUrl.reportGridSettings).pipe(
+      map(response => {
+        return response && response[gridKey] ? response[gridKey] : [];
+      }),
+      catchError(() => {
+        return of([]);
+      })
+    );
+  }
+  private getReports(reportRequest: ReportRequest): Observable<PeriodicReport[]> {
+    const url = ApiUrl.Reports.PharmacyReport.GetReports;
+    return this.baseService.post(url, reportRequest).pipe(
+      catchError(() => {
+        return of([]);
+      })
+    );
+  }
+}

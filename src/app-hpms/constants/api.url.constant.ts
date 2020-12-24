@@ -202,13 +202,13 @@ export const ApiUrl = {
       GetReports: 'LaboratoryReport/GetReports/'
     },
     PatientReport: {
-      GetPatientReportBy: 'PatientReport/GetPharmacyStockReport?queryFilterAttribute={queryFilterAttribute}&value=',
+      GetPatientReportBy: 'PatientReport/GetPatientReportBy?queryFilterAttribute={queryFilterAttribute}&value=',
       GetReports: 'PatientReport/GetReports/'
     },
     PharmacyReport: {
       GetMedicineExpiryReports: 'PharmacyReport/GetMedicineExpiryReports?date={date}&expiresInDays=',
       GetPharmacyStockReport: 'PharmacyReport/GetPharmacyStockReport',
-      GetMedicineReportByVendor: 'PharmacyReport/GetMedicineReportByVendor?vendorName=vendorName',
+      GetMedicineReportByVendor: 'PharmacyReport/GetMedicineReportByVendor?vendorName=',
       GetPharmacyRackReport: 'PharmacyReport/GetPharmacyRackReport?rackNumber=',
       GetReports: 'PharmacyReport/GetReports'
     }

@@ -24,6 +24,7 @@ export class MedicalTestReportComponent extends BaseFields implements OnInit {
     });
   }
   searchClick() {
+    this.gridData = [];
     this.loadGrid().subscribe();
   }
   private loadGrid() {

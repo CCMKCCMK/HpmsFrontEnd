@@ -23,6 +23,7 @@ export class PatientReportByFilterComponent extends BaseFields implements OnInit
     this.loadReportColumnConfig();
   }
   searchItems($event) {
+    this.gridData = [];
     this.queryFilter = $event?.id as QueryFilterAttribute;
     this.filterValue = $event?.value;
     this.loadReport().subscribe(response => {

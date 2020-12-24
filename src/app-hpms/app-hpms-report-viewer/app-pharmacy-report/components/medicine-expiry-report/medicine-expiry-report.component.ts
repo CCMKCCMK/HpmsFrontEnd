@@ -1,15 +1,44 @@
 import { Component, OnInit } from '@angular/core';
+import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
+import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { of } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { PharmacyReportService } from '../../services/pharmacy-report.service';
 
 @Component({
   selector: 'hpms-medicine-expiry-report',
   templateUrl: './medicine-expiry-report.component.html',
-  styleUrls: ['./medicine-expiry-report.component.scss']
+  styleUrls: ['./medicine-expiry-report.component.scss'],
+  providers: [PharmacyReportService]
 })
-export class MedicineExpiryReportComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
+export class MedicineExpiryReportComponent extends BaseFields implements OnInit {
+  expiryDate: string;
+  expiryDays: number = 5;
+  gridData: Drugs[];
+  constructor(private pharmacyReportService: PharmacyReportService) {
+    super();
   }
 
+  ngOnInit(): void {
+    this.loadColumnConfig().subscribe(columns => {
+      this.columnDefinition = columns;
+    });
+  }
+  searchClick() {
+    this.gridData = [];
+    this.loadGrid().subscribe();
+  }
+  private loadGrid() {
+    if (!this.expiryDate || !this.expiryDays) {
+      return of([]);
+    }
+    return this.pharmacyReportService.getMedicineExpiryReport(this.expiryDate, this.expiryDays).pipe(
+      tap(response => {
+        this.gridData = response;
+      })
+    );
+  }
+  private loadColumnConfig() {
+    return this.pharmacyReportService.getPharmacyReportGridSettings('drugExpiryReport');
+  }
 }

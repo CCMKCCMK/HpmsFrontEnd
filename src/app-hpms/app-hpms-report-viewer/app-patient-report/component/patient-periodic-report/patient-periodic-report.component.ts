@@ -20,6 +20,7 @@ export class PatientPeriodicReportComponent extends BaseFields implements OnInit
     this.loadReportColumnConfig();
   }
   searchClick() {
+    this.gridData = [];
     this.loadReport().subscribe(response => {
       this.gridData = response;
     });
