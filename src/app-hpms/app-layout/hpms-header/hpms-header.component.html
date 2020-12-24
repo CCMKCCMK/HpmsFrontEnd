@@ -24,9 +24,10 @@
         <clr-icon shape="caret down"></clr-icon>
       </button>
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
-        <a href="..." clrDropdownItem><clr-icon shape="tablet"></clr-icon> About</a>
+        <span clrDropdownItem (click)="about()" title="About"><clr-icon shape="tablet"></clr-icon> About</span>
         <span clrDropdownItem (click)="logout()" title="Sign Out"><clr-icon shape="logout"></clr-icon> Log out</span>
       </clr-dropdown-menu>
     </clr-dropdown>
   </div>
 </clr-header>
+<hpms-about [showAbout]="showAbout"></hpms-about>

@@ -11,6 +11,7 @@ export class HpmsHeaderComponent implements OnInit {
   menuItems: any[];
   _activeMenuPath = '';
   collapsed = false;
+  _showAbout = false;
   @Input() set activeMenu(value: string) {
     this._activeMenuPath = value;
   }
@@ -27,7 +28,16 @@ export class HpmsHeaderComponent implements OnInit {
     this.helperService.clearLocalStorage();
     this.helperService.redirectToURL(GlobalConstant.loginRoute);
   }
+  about() {
+    this._showAbout = false;
+    setTimeout(() => {
+      this._showAbout = true;
+    }, 500);
+  }
   get activeMenuPath() {
     return this._activeMenuPath;
+  }
+  get showAbout() {
+    return this._showAbout;
   }
 }
