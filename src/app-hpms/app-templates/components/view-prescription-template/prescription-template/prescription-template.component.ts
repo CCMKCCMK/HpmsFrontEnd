@@ -1,4 +1,4 @@
-import { HpmsFormBuilderService } from './../../../../../reusables/form-builder.service';
+import { HpmsFormBuilderService } from '../../../../../reusables/form-builder.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';

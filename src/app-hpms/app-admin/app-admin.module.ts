@@ -18,14 +18,7 @@ import { TaxMasterComponent } from './admin/tax-master/tax-master.component';
 import { LabRegistrationComponent } from './laboratory-management/lab-registration/lab-registration.component';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 
-const modules = [
-  CommonModule,
-  FormsModule,
-  ReactiveFormsModule,
-  CustomControlsModule,
-  AppLayoutModule,
-  AppAdminRoutingModule
-];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppAdminRoutingModule];
 const components = [
   AdminComponent,
   AdminHomeComponent,
@@ -44,6 +37,6 @@ const components = [
 @NgModule({
   imports: modules,
   declarations: components,
-  exports: [DrugFrequencyComponent]
+  exports: [DrugFrequencyComponent, DrugDosageComponent]
 })
 export class AppAdminModule {}

@@ -7,6 +7,7 @@ import { PharmacyReportHomeComponent } from './pharmacy-report-home/pharmacy-rep
 import { PharmacyRackReportComponent } from './components/pharmacy-rack-report/pharmacy-rack-report.component';
 import { ClarityModule } from '@clr/angular';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
+import { FormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     PharmacyPeriodicReportComponent,
@@ -15,6 +16,6 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
     PharmacyReportHomeComponent,
     PharmacyRackReportComponent
   ],
-  imports: [CommonModule, CustomControlsModule, ClarityModule]
+  imports: [CommonModule, FormsModule, ClarityModule, CustomControlsModule]
 })
 export class AppPharmacyReportModule {}

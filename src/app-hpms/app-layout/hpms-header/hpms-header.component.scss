@@ -1,3 +1,11 @@
-header {
-  cursor: pointer;
+:host::ng-deep {
+  .header {
+    cursor: pointer !important;
+    .header-nav {
+      .nav-link {
+        padding-right: 0.5rem !important;
+        padding-left: 0.5rem !important;
+      }
+    }
+  }
 }

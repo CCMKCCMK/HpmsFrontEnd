@@ -6,7 +6,6 @@ import { ViewDrugsComponent } from './view-drugs/view-drugs.component';
 import { ViewMedicalTestsComponent } from './view-medical-tests/view-medical-tests.component';
 import { PatientManagementComponent } from './patient-management/patient-management.component';
 import { ViewPrescriptionsComponent } from './hospital-prescription-management/view-prescriptions/view-prescriptions.component';
-import { ViewPrescriptionTemplateComponent } from './hospital-prescription-management/view-prescription-template/view-prescription-template.component';
 import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
 import { ViewMedicalBillsComponent } from './view-medical-bills/view-medical-bills.component';
 export const HospitalRouting: Routes = [
@@ -25,8 +24,7 @@ export const HospitalRouting: Routes = [
       { path: 'prescription', component: ViewPrescriptionsComponent },
       { path: 'laboratoryBill', component: ViewLaboratoryBillsComponent },
       { path: 'drugs', component: ViewDrugsComponent },
-      { path: 'medicalTest', component: ViewMedicalTestsComponent },
-      { path: 'prescriptionTemplate', component: ViewPrescriptionTemplateComponent }
+      { path: 'medicalTest', component: ViewMedicalTestsComponent }
     ]
   }
 ];

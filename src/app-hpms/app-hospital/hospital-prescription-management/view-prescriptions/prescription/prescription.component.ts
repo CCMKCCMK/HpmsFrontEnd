@@ -15,7 +15,7 @@ import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-op
 import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 import { Extension } from '@shared/extensions/extension';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
-import { PrescriptionTemplate } from '../../view-prescription-template/prescription-template/model/prescription-template';
+import { PrescriptionTemplate } from '../../../../app-templates/components/view-prescription-template/prescription-template/model/prescription-template';
 
 @Component({
   selector: 'hpms-prescription',

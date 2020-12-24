@@ -92,3 +92,26 @@ export const SearchListReportMaster: any[] = [
     text: 'Description'
   }
 ];
+
+export const SearchListPatinetReport: any[] = [
+  {
+    id: QueryFilterAttribute.email,
+    text: 'Email'
+  },
+  {
+    id: QueryFilterAttribute.mobileno,
+    text: 'Mobile Number'
+  },
+  {
+    id: QueryFilterAttribute.firstname,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.diagnosis,
+    text: 'Diagnosis'
+  },
+  {
+    id: QueryFilterAttribute.consultingDoctor,
+    text: 'Consulting Doctor'
+  }
+];

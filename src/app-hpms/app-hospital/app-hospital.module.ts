@@ -1,7 +1,5 @@
 import { ViewPrescriptionsComponent } from './hospital-prescription-management/view-prescriptions/view-prescriptions.component';
 import { PrescriptionComponent } from './hospital-prescription-management/view-prescriptions/prescription/prescription.component';
-import { PrescriptionTemplateComponent } from './hospital-prescription-management/view-prescription-template/prescription-template/prescription-template.component';
-import { ViewPrescriptionTemplateComponent } from './hospital-prescription-management/view-prescription-template/view-prescription-template.component';
 import { AppAdminModule } from './../app-admin/app-admin.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -68,13 +66,11 @@ const components = [
   PatientManagementComponent,
   PatientRegistrationComponent,
   ViewPatientHistoryComponent,
-  BookingResultsComponent,
-  ViewPrescriptionTemplateComponent,
-  PrescriptionTemplateComponent
+  BookingResultsComponent
 ];
 @NgModule({
   imports: modules,
   declarations: components,
-  exports: [HospitalHeaderComponent]
+  exports: [HospitalHeaderComponent, DrugsComponent]
 })
 export class AppHospitalModule {}

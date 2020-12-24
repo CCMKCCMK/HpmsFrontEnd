@@ -41,7 +41,12 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { preload: true }
   },
-
+  {
+    path: 'hpmsTemplates',
+    loadChildren: () => import('./app-templates/app-templates.module').then(m => m.AppTemplatesModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
   { path: 'notfound', component: PageNotFoundComponent },
   { path: '**', redirectTo: 'notfound' }
 ];

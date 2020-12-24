@@ -1,0 +1,40 @@
+import { Component, OnInit } from '@angular/core';
+import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
+import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { SearchListPatinetReport } from 'app-hpms/constants/query-filter.constant';
+import { PatientReportService } from '../../services/patient-report.service';
+
+@Component({
+  selector: 'hpms-patient-report-by-filter',
+  templateUrl: './patient-report-by-filter.component.html',
+  styleUrls: ['./patient-report-by-filter.component.scss'],
+  providers: [PatientReportService]
+})
+export class PatientReportByFilterComponent extends BaseFields implements OnInit {
+  queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;
+  gridData: PatientBooking[] = [];
+  constructor(private patientReportService: PatientReportService) {
+    super();
+  }
+
+  ngOnInit(): void {
+    this.searchList = SearchListPatinetReport;
+    this.loadReportColumnConfig();
+  }
+  searchItems($event) {
+    this.queryFilter = $event?.id as QueryFilterAttribute;
+    this.filterValue = $event?.value;
+    this.loadReport().subscribe(response => {
+      this.gridData = response;
+    });
+  }
+  private loadReportColumnConfig() {
+    this.patientReportService.getPatientReport2GridSettings().subscribe(columns => {
+      this.columnDefinition = columns;
+    });
+  }
+  private loadReport() {
+    return this.patientReportService.getReportsByFilters(this.queryFilter, this.filterValue);
+  }
+}

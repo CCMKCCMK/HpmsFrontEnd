@@ -1,9 +1,6 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Location } from '@angular/common';
-import { HelperService } from '@shared/services/helper.service';
 import { MenuService } from 'app-hpms/services/menu.service';
-import { BaseHpms } from '@shared/models/base-hpms.model';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 
 @Component({
@@ -11,13 +8,11 @@ import { RouteData } from 'app-hpms/commons/model/route-data.model';
   templateUrl: './admin-home.component.html',
   styleUrls: ['./admin-home.component.scss']
 })
-export class AdminHomeComponent extends BaseHpms implements OnInit {
+export class AdminHomeComponent implements OnInit {
   toolBarItems: RouteData[] = [];
-  constructor(location: Location, router: Router, helperService: HelperService, public menuService: MenuService) {
-    super(location, router, helperService);
-  }
+  constructor(private router: Router, public menuService: MenuService) {}
 
   ngOnInit() {
-    this.toolBarItems = this.menuService.getModuleMenus(this.router.url);  
+    this.toolBarItems = this.menuService.getModuleMenus(this.router.url);
   }
 }

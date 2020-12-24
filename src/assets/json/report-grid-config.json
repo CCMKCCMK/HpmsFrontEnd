@@ -15,5 +15,54 @@
           "displayName": "Date",
           "disableSorting": false
         }
+      ],
+      "patientReportByDate": [
+        {
+          "name": "patientName",
+          "displayName": "Patient Name",
+          "disableSorting": false
+        },
+        {
+          "name": "appointmentdate",
+          "displayName": "Appointment Date",
+          "disableSorting": false
+        },
+        {
+          "name": "diseasename",
+          "displayName": "Disease Name",
+          "disableSorting": false
+        },
+        {
+          "name": "Doctortoconsult",
+          "displayName": "Consulting Doctor",
+          "disableSorting": false
+        },
+        {
+          "name": "generalinstruction",
+          "displayName": "General Instruction",
+          "disableSorting": false
+        }
+      ],
+      "patientReport": [
+        {
+          "name": "patientName",
+          "displayName": "Patient Name",
+          "disableSorting": false
+        },
+        {
+          "name": "appointmentdate",
+          "displayName": "Appointment Date",
+          "disableSorting": false
+        },
+        {
+          "name": "diseasename",
+          "displayName": "Diagnosis",
+          "disableSorting": false
+        },
+        {
+          "name": "generalinstruction",
+          "displayName": "General Instruction",
+          "disableSorting": false
+        }
       ]
 }
