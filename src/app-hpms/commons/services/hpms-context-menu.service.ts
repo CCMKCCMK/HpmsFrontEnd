@@ -57,7 +57,7 @@ export class HpmsContextMenuService {
         id: ContextMenuConstants.Ids.CreatePatientMedicalBilling
       },
       {
-        icon: 'print',
+        icon: 'printer',
         text: 'View & Print Prescription',
         title: 'View patient prescription',
         id: ContextMenuConstants.Ids.ViewPatientPrescription
@@ -90,7 +90,7 @@ export class HpmsContextMenuService {
   get HospitalReportDesignerDetails(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {
-        icon: 'print',
+        icon: 'printer',
         text: 'Print Report Details',
         title: 'Print Report Details',
         id: ContextMenuConstants.Ids.PrintHospitalReportDesignerDetails

@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 import { tap, delay } from 'rxjs/operators';
-import { PdfHelperService } from 'app-hpms/services/pdf-helper.service';
 @Component({
   selector: 'hpms-pdf-viewer',
   templateUrl: './hpms-pdf-viewer.component.html',
@@ -8,7 +8,7 @@ import { PdfHelperService } from 'app-hpms/services/pdf-helper.service';
 })
 export class HpmsPdfViewerComponent implements OnInit {
   @ViewChild('iFrameResult') iFrameResult: ElementRef;
-  showPdf = false;
+  _showPdf = false;
   url: any;
   constructor(private pdfHelperService: PdfHelperService) {}
 
@@ -23,6 +23,14 @@ export class HpmsPdfViewerComponent implements OnInit {
         }),
         delay(500)
       )
-      .subscribe(() => (this.showPdf = true));
+      .subscribe(() => {
+        this._showPdf = true;
+      });
+  }
+  get showPdf() {
+    return this._showPdf;
+  }
+  close() {
+    this._showPdf = false;
   }
 }

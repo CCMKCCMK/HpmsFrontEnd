@@ -52,6 +52,5 @@ export class PdfHelperService {
 
     this.fileUrl = URL.createObjectURL(blob);
     this._showPdfViewer$.next(true);
-    // window.open(fileURL, '_self');
   }
 }
