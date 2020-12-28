@@ -24,7 +24,7 @@
             "tsConfig": "tsconfig.app.json",
             "aot": true,
             "assets": ["src/favicon.ico", "src/assets"],
-            "styles": ["src/styles.scss", "node_modules/@clr/icons/clr-icons.min.css", "node_modules/@clr/ui/clr-ui.min.css"],
+            "styles": ["src/styles.scss", "node_modules/angular-calendar/css/angular-calendar.css", "node_modules/@clr/icons/clr-icons.min.css", "node_modules/@clr/ui/clr-ui.min.css"],
             "scripts": [
               "node_modules/jquery/dist/jquery.min.js",
               "node_modules/html2canvas/dist/html2canvas.min.js",

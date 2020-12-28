@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
   <clr-select-container>
     <label>Select a Patient</label>
-    <select clrSelect name="options" [(ngModel)]="selectedPatientValue" formControlName="patientid" [disabled]="isEditBooking">
+    <select clrSelect name="patientid" [(ngModel)]="selectedPatientValue" formControlName="patientid" [disabled]="isEditBooking">
       <option value="-1">None</option>
       <option *ngFor="let item of allPatients" [ngValue]="item.patientid">{{ item.patientname }}</option>
     </select>

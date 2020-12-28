@@ -11,6 +11,6 @@ export class FieldHelperService {
     const dateValue = new Date();
     dateValue.setDate(dateValue.getDate() + days);
     const datePipe = new DatePipe('en-Us');
-    return datePipe.transform(dateValue, 'MM-dd-yyyy');
+    return datePipe.transform(dateValue, 'yyyy-MM-dd');
   }
 }

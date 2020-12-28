@@ -26,7 +26,7 @@ export class OnlineBookingComponent implements OnInit {
   selectedDiseaseValue: string;
   selectedDoctorValue: string;
   selectedBookingValue: string;
-  selectedPatientValue: string;
+  selectedPatientValue: number;
   allDiagnostics: Disease[] = [];
   allPatients: PatientRegistration[] = [];
   allDoctors: DoctorRegistration[] = [];
@@ -78,8 +78,7 @@ export class OnlineBookingComponent implements OnInit {
     this.selectedDiseaseValue = this.data.diseaseid ? this.data.diseaseid.toString() : '-1';
     this.selectedDoctorValue = this.data.doctortoconsult ? this.data.doctortoconsult : '-1';
     this.selectedBookingValue = this.data.bookingstatus ? this.data.bookingstatus : 'confirmed';
-    this.selectedPatientValue = this.data.patientid ? this.data.patientid.toString() : '-1';
-
+    this.selectedPatientValue = this.data.patientid || -1;
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue, { disabled: true });
     this.formGroup.controls['diseaseid'].setValue(this.selectedDiseaseValue);
     this.formGroup.controls['doctortoconsult'].setValue(this.selectedDoctorValue);
@@ -100,18 +99,6 @@ export class OnlineBookingComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
-  // selectedBookingStatus(event) {
-  //   this.setSelectedItem(this.selectedBookingValue, 'bookingstatus');
-  // }
-  // selectedDoctor(event) {
-  //   this.setSelectedItem(this.selectedDoctorValue, 'doctortoconsult');
-  // }
-  // selectedDisease(event) {
-  //   this.setSelectedItem(this.selectedDiseaseValue, 'diseaseid');
-  // }
-  // selectedPatient(event) {
-  //   this.setSelectedItem(this.selectedPatientValue, 'patientid');
-  // }
   onSubmit(patientBooking: PatientBooking) {
     if (this.data && this.data.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
