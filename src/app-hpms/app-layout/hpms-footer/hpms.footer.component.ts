@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { environment } from '@environments/environment';
 
 @Component({
   selector: 'hpms-footer',
@@ -6,11 +7,9 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./hpms.footer.component.css']
 })
 export class HpmsFooterComponent implements OnInit {
-  Hpms : Date = new Date();
-  
-  constructor() { }
+  copyRightDate: Date = new Date();
+  productName = environment.productName;
+  constructor() {}
 
-  ngOnInit() {
-  }
-
+  ngOnInit() {}
 }

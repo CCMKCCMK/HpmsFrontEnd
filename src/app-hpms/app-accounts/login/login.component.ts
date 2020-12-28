@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { environment } from '@environments/environment';
 import { emailregex } from 'app-hpms/constants/App.Constants';
 import { UserLogin } from '../model/user-login';
 import { LoginService } from './services/login.service';
@@ -14,6 +15,7 @@ export class LoginComponent implements OnInit {
   formGroup: FormGroup;
   titleAlert = '';
   userLogin: UserLogin;
+  productName = environment.productName;
   constructor(private formBuilder: FormBuilder, private loginService: LoginService) {}
 
   ngOnInit() {
