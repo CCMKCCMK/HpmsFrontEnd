@@ -116,3 +116,6 @@ legend.form-fs-border {
 .btn-remove-column {
   margin-top: 1.2rem !important;
 }
+body > div > div > div.formio-dialog-content > div.component-edit-container > div:nth-child(1) > div:nth-child(2) > div > a {
+  display: none !important;
+}

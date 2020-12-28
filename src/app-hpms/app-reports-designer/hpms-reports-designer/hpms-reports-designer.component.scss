@@ -1,17 +1,7 @@
+div.formio-dialog-content > div.component-edit-container > div:nth-child(1) > div:nth-child(2) > div > a {
+  display: none !important;
+}
 :host::ng-deep {
-  .formio-dialog {
-    .formio-dialog-content {
-      .component-edit-container {
-        .row {
-          .col {
-            .float-right {
-              display: none !important;
-            }
-          }
-        }
-      }
-    }
-  }
   div {
     .formio {
       .formcomponents {
