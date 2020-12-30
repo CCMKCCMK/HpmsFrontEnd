@@ -24,7 +24,7 @@ export class MedicalTestComponent implements OnInit {
   formGroup: FormGroup;
   allLabTaxDetails: LabTax[] = [];
   allTaxDetails: TaxMaster[] = [];
-  selectedTax: any;
+  selectedTax: number = -1;
   columnDefinition: GridColumns[] = [];
   htmlContent = '';
   editorConfig = HpmsGlobalConstant.editorConfig;
@@ -76,12 +76,15 @@ export class MedicalTestComponent implements OnInit {
     const ltaxId = $event.data.ltaxId;
     this.deleteTax(ltaxId);
   }
+  onTaxChange($event) {
+    this.selectedTax = $event;
+  }
   saveTax() {
-    if (!this.selectedTax || this.selectedTax === '-1') {
+    if (!this.selectedTax || this.selectedTax === -1) {
       this.snackBarService.infoNotification('Tax', MedicalTestConstants.message.error.selectLabTaxError);
       return;
     }
-    const isExists = this.allLabTaxDetails.find(x => x.taxId === parseInt(this.selectedTax, 10));
+    const isExists = this.allLabTaxDetails.find(x => x.taxId === this.selectedTax);
     if (isExists) {
       this.snackBarService.infoNotification('Tax', MedicalTestConstants.message.error.alreaydLabTaxMappedError);
       return;

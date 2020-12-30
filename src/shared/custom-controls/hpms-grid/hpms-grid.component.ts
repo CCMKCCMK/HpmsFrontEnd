@@ -18,15 +18,26 @@ export class HpmsGridComponent implements OnInit {
   @Input() dataSource: any[];
   @Input() contextMenuItems: GridContextMenu[];
   @Input() enableEditContextMenu = true;
+  @Input() showOnlyDeleteMenu = false;
   @Output() gridRowSelect = new EventEmitter();
   selectedRowIndex = -1;
   myFilterValue: any;
 
   columnNames: string[] = [];
-  defaultContextMenus: GridContextMenu[] = [
-    { text: 'Edit', title: 'Edit', icon: 'pencil', id: 'Edit' },
-    { text: 'Delete', title: 'Delete', icon: 'trash', id: 'Delete' }
-  ];
+  defaultContextMenus: GridContextMenu[] = [];
+  ngOnInit(): void {
+    this.defineDefaultMenus();
+    this.appendCustomContextMenu();
+  }
+  rowActionClick(action: string, item: any): void {
+    const contextAction = action.toLowerCase();
+    if (contextAction === GridAction.edit || contextAction === GridAction.delete) {
+      this.actionSelect(contextAction, item);
+      return;
+    }
+    this.actionSelect(action, item);
+  }
+
   rowClick($event: any): void {
     this.gridRowSelect.emit($event);
   }
@@ -37,16 +48,15 @@ export class HpmsGridComponent implements OnInit {
     };
     this.gridRowSelect.emit(actionData);
   }
-  ngOnInit(): void {
-    this.appendCustomContextMenu();
-  }
-rowActionClick(action: string, item: any): void {
-    const contextAction = action.toLowerCase();
-    if (contextAction === GridAction.edit || contextAction === GridAction.delete) {
-      this.actionSelect(contextAction, item);
+  private defineDefaultMenus() {
+    if (this.showOnlyDeleteMenu) {
+      this.defaultContextMenus = [{ text: 'Delete', title: 'Delete', icon: 'trash', id: 'Delete' }];
       return;
     }
-    this.actionSelect(action, item);
+    this.defaultContextMenus = [
+      { text: 'Edit', title: 'Edit', icon: 'pencil', id: 'Edit' },
+      { text: 'Delete', title: 'Delete', icon: 'trash', id: 'Delete' }
+    ];
   }
   private appendCustomContextMenu(): void {
     if (!this.enableEditContextMenu) {

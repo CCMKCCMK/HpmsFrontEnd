@@ -131,9 +131,9 @@
             <div class="clr-col-md-12">
               <clr-select-container>
                 <label>Select Tax</label>
-                <select clrSelect name="options" [(ngModel)]="selectedTax">
+                <select clrSelect name="tax" (change)="onTaxChange($event.target.value)">
                   <option value="-1">None</option>
-                  <option *ngFor="let item of allTaxDetails" [ngValue]="item.taxId">{{ item.taxName }}</option>
+                  <option *ngFor="let item of allTaxDetails" [value]="item.taxId">{{ item.taxName }}</option>
                 </select>
               </clr-select-container>
               <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="saveTax()">
@@ -143,7 +143,12 @@
           </div>
           <div class="clr-row" *ngIf="allDrugTaxDetails && allDrugTaxDetails.length > 0">
             <div class="clr-col-md-12">
-              <hpms-grid [dataSource]="allDrugTaxDetails" (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition">
+              <hpms-grid
+                [dataSource]="allDrugTaxDetails"
+                [showOnlyDeleteMenu]="true"
+                (gridRowSelect)="onGridRowSelect($event)"
+                [columns]="columnDefinition"
+              >
               </hpms-grid>
             </div>
           </div>

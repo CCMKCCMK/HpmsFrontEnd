@@ -125,6 +125,9 @@ export class DrugsComponent implements OnInit {
       }
     );
   }
+  onTaxChange($event) {
+    this.selectedTax = $event;
+  }
   saveTax() {
     if (!this.selectedTax || this.selectedTax === '-1') {
       this.snackBarService.infoNotification('Tax', DrugsConstants.message.error.selectDrugTaxError);
