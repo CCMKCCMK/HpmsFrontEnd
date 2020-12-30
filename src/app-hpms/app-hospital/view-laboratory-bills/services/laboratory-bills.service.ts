@@ -36,6 +36,13 @@ export class LaboratoryBillsService {
       })
     );
   }
+  loadLaboratoryBillByTemplateId(templateId) {
+    return this.baseService.get<LaboratoryBilling>(ApiUrl.getLaboratoryBillFromBillTemplate + templateId).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, LaboratoryBillsConstants.message.error.noRecordsFound);
+      })
+    );
+  }
   loadLaboratoryBills(queryFilterAttribute: QueryFilterAttribute, filterValue: any): Observable<LaboratoryBilling[]> {
     return this.baseService.get<LaboratoryBilling[]>(ApiUrl.getAllLaborotaryBill + queryFilterAttribute + '/' + filterValue).pipe(
       catchError(err => {

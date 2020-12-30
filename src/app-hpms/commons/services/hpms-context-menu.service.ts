@@ -48,6 +48,28 @@ export class HpmsContextMenuService {
     ];
     return contextMenu;
   }
+  get MedicalBillTemplate(): GridContextMenu[] {
+    const contextMenu: GridContextMenu[] = [
+      {
+        icon: 'plus',
+        text: 'Create Medical Bill',
+        title: 'Create Medical Bill',
+        id: ContextMenuConstants.Ids.GenerateMedicalBillTemplate
+      }
+    ];
+    return contextMenu;
+  }
+  get LaboratoryBillTemplate(): GridContextMenu[] {
+    const contextMenu: GridContextMenu[] = [
+      {
+        icon: 'plus',
+        text: 'Create Laboratory Bill',
+        title: 'Create Laboratory Bill',
+        id: ContextMenuConstants.Ids.GenerateLaboratoryBillTemplate
+      }
+    ];
+    return contextMenu;
+  }
   get PatientHistory(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {

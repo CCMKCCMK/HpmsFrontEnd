@@ -13,6 +13,8 @@ export const ContextMenuConstants = {
     PrintHospitalReportDesignerDetails: 'PrintHospitalReportDesignerDetails',
     EditHospitalReportDesignerMasterDetails: 'EditHospitalReportDesignerMasterDetails',
     ViewHospitalReportDesignerDetails: 'ViewHospitalReportDesignerDetails',
-    GeneratePrescriptionFromTemplate: 'GeneratePrescriptionFromTemplate'
+    GeneratePrescriptionFromTemplate: 'GeneratePrescriptionFromTemplate',
+    GenerateMedicalBillTemplate: 'GenerateMedicalBillTemplate',
+    GenerateLaboratoryBillTemplate: 'GenerateLaboratoryBillTemplate'
   }
 };

@@ -12,6 +12,13 @@
           </clr-control-error>
         </clr-input-container>
         <clr-input-container>
+          <label>Display Name</label>
+          <input clrInput placeholder="Display Name" type="text" formControlName="displayName" />
+          <clr-control-error *ngIf="!formGroup.controls['displayName'].valid && formGroup.controls['displayName'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-input-container>
+        <clr-input-container>
           <label>Selling Price</label>
           <input clrInput placeholder="Selling Price" type="text" formControlName="sellingPrice" />
           <clr-control-error *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">

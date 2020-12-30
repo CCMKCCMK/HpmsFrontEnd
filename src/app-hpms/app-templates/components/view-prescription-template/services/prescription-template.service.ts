@@ -25,7 +25,6 @@ export class PrescriptionTemplateService {
     private adminDashboardService: AdminDashboardService
   ) {}
   save(data: PrescriptionTemplate) {
-    this._drugFrequencies = [];
     return this.baseService.post(ApiUrl.PrescriptionTemplateManagement.PrecriptionTemplate.save, data).pipe(
       map(() => {
         this.snackBarService.successNotification('Prescription Template', PrescriptionTemplateConstants.message.success.savedMessage);
@@ -70,10 +69,10 @@ export class PrescriptionTemplateService {
     );
   }
 
-  getGridSettings() {
-    return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewPrescriptionTemplate.columnConfig;
+  getGridSettings(): Observable<any> {
+    return this.baseService.getJson<any>(ApiUrl.templateGridSettings).pipe(
+      map(response => {
+        return response && response.viewPrescriptionTemplate ? response.viewPrescriptionTemplate?.columnConfig : [];
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

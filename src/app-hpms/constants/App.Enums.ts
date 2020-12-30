@@ -46,7 +46,8 @@ export enum QueryFilterAttribute {
   expiryDate = 25,
   vendorName = 26,
   stock = 27,
-  testId = 28
+  testId = 28,
+  id = 29
 }
 export enum ConfirmDialogResponse {
   ok = 'ok',

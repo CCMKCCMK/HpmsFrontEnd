@@ -1,0 +1,26 @@
+{
+   
+    "viewPrescriptionTemplate": {
+        "columnConfig": [
+          {
+            "name": "templateName",
+            "displayName": "Template Name",
+            "disableSorting": false
+          },
+          {
+            "name": "isActive",
+            "displayName": "Is Active",
+            "disableSorting": false
+          }
+        ]
+      },
+      "labAndMedicalBillTemplate": {
+        "columnConfig": [
+          {
+            "name": "templateName",
+            "displayName": "Template Name",
+            "disableSorting": false
+          }
+        ]
+      }
+}

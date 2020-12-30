@@ -48,6 +48,7 @@ export class MedicalTestComponent implements OnInit {
   dataForm() {
     this.htmlContent = this.data.normalValue ? this.data.normalValue : '';
     this.formGroup.controls['testName'].setValue(this.data.testName ? this.data.testName : '');
+    this.formGroup.controls['displayName'].setValue(this.data.displayName ? this.data.displayName : '');
     this.formGroup.controls['sellingPrice'].setValue(this.data.sellingPrice ? this.data.sellingPrice : '');
     this.formGroup.controls['normalValue'].setValue(this.htmlContent);
   }

@@ -71,6 +71,13 @@ const components = [
 @NgModule({
   imports: modules,
   declarations: components,
-  exports: [HospitalHeaderComponent, DrugsComponent, PrescriptionComponent]
+  exports: [
+    HospitalHeaderComponent,
+    DrugsComponent,
+    PrescriptionComponent,
+    MedicalBillComponent,
+    LaboratoryBillComponent,
+    MedicalTestComponent
+  ]
 })
 export class AppHospitalModule {}

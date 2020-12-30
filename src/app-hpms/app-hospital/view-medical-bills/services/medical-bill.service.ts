@@ -47,6 +47,13 @@ export class MedicalBillService {
       })
     );
   }
+  loadMedicalBillByTemplateId(templateId) {
+    return this.baseService.get<MedicalBilling>(ApiUrl.getMedicalBillFromBillTemplate + templateId).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, MedicalBillConstants.message.error.noRecordsFound);
+      })
+    );
+  }
   private updateDrugOrder(medicalBillingDetails: MedicalBillingDetails[]) {
     return this.baseService.post(ApiUrl.updateDrugOrder, medicalBillingDetails);
   }

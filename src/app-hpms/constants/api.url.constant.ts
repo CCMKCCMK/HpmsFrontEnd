@@ -1,6 +1,7 @@
 export const ApiUrl = {
   gridSettings: './assets/json/grid-config.json',
   reportGridSettings: './assets/json/report-grid-config.json',
+  templateGridSettings: './assets/json/template-grid-config.json',
   headerSettings: './assets/json/header.json',
   login: 'authentication/login',
   lock: 'authentication/lock?userName=',
@@ -38,6 +39,7 @@ export const ApiUrl = {
   saveMedicalBill: 'medicalBilling/saveMedicalBill',
   getMedicalBill: 'medicalBilling/medicalBill/',
   getMedicalBillByPrescription: 'medicalBilling/medicalBillByPrescription/',
+  getMedicalBillFromBillTemplate: 'medicalBilling/medicalBillFromBillTemplate/',
   deleteMedicalBill: 'medicalBilling/deleteMedicalBill/',
   getAllMedicalBillDetail: 'medicalBillDetails/allMedicalBillDetails/',
   updateDrugOrder: 'medicalBillDetails/updateDrugOrder',
@@ -45,6 +47,7 @@ export const ApiUrl = {
   getAllLaborotaryBill: 'laboratoryBilling/allLaboratoryBill/',
   saveLaboratoryBill: 'laboratoryBilling/saveLaboratoryBill',
   getLaborotaryBill: 'laboratoryBilling/laboratoryBill/',
+  getLaboratoryBillFromBillTemplate: 'laboratoryBilling/laboratoryBillFromBillTemplate/',
   deleteLaborotaryBill: 'laboratoryBilling/deleteLaboratoryBill/',
   getAllLaborotaryBillDetails: 'laboratoryBillDetails/allLaboratoryBillDetails/',
   getAllMedicalTest: 'labMedicalTest/allTest/',
@@ -195,6 +198,34 @@ export const ApiUrl = {
       save: 'prescriptionTemplateDetail/save',
       get: 'prescriptionTemplateDetail/get/',
       delete: 'prescriptionTemplateDetail/delete/'
+    }
+  },
+  MedicalBillTemplateManagement: {
+    MedicalBillTemplate: {
+      all: 'medicalBillTemplate/all/',
+      save: 'medicalBillTemplate/save',
+      get: 'medicalBillTemplate/get/',
+      delete: 'medicalBillTemplate/delete/'
+    },
+    MedicalBillTemplateDetails: {
+      all: 'medicalBillDetailTemplate/all/',
+      save: 'medicalBillDetailTemplate/save',
+      get: 'medicalBillDetailTemplate/get/',
+      delete: 'medicalBillDetailTemplate/delete/'
+    }
+  },
+  LaboratoryBillTemplateManagement: {
+    LaboratoryBillTemplate: {
+      all: 'laboratoryBillTemplate/all/',
+      save: 'laboratoryBillTemplate/save',
+      get: 'laboratoryBillTemplate/get/',
+      delete: 'laboratoryBillTemplate/delete/'
+    },
+    LaboratoryBillTemplateDetails: {
+      all: 'laboratoryBillDetailTemplate/all/',
+      save: 'laboratoryBillDetailTemplate/save',
+      get: 'laboratoryBillDetailTemplate/get/',
+      delete: 'laboratoryBillDetailTemplate/delete/'
     }
   },
   Reports: {

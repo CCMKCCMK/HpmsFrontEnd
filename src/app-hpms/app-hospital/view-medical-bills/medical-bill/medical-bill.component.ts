@@ -11,6 +11,7 @@ import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.ser
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
+import { MedicalBillTemplate } from 'app-hpms/app-templates/components/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -37,6 +38,11 @@ export class MedicalBillComponent implements OnInit {
     this.editItem = value;
     this.allDrugs = value?.allDrugs;
     this.loadFromPrescription();
+  }
+  @Input() set templateDataSource(value: MedicalBillTemplate) {
+    this._fromPrescription = true;
+    this.allDrugs = value?.allDrugs;
+    this.createMedicalBillFromTemplate(value.templateId);
   }
   constructor(
     private formBuilder: FormBuilder,
@@ -208,5 +214,12 @@ export class MedicalBillComponent implements OnInit {
     }
     this.editItemForm();
     this.isDetailsLoaded = true;
+  }
+  private createMedicalBillFromTemplate(templateId) {
+    this.medicalBillService.loadMedicalBillByTemplateId(templateId).subscribe(res => {
+      this.editItem = res;
+      this.editItemForm();
+      this.isDetailsLoaded = true;
+    });
   }
 }

@@ -129,3 +129,9 @@ export const SearchMedicineByAndVendorRack: any[] = [
     text: 'Vendor Name'
   }
 ];
+export const SearchMedicineAndLabTemplate: any[] = [
+  {
+    id: QueryFilterAttribute.name,
+    text: 'Name'
+  }
+];

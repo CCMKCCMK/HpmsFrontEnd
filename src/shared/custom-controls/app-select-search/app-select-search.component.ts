@@ -9,23 +9,30 @@ import { AppSelectOptionKeys } from '../model/app-select-option-keys';
 export class AppSelectSearchComponent implements OnInit {
   @Input() placeHolder = 'Select';
   @Input() dataSource: any[] = [];
-  @Input() defaultSelectedItem: any;
+  @Input() set defaultSelectedItem(value: any) {
+    this._defaultSelectedItem = value;
+    this.setSelectedItems();
+  }
   @Input() allowMultiSelect: boolean;
   @Input() optionKeys: AppSelectOptionKeys;
 
   @Output() OnSelectedItemChange = new EventEmitter();
   selectedItem: any;
+  _defaultSelectedItem: any;
   constructor() {}
 
-  ngOnInit() {
+  ngOnInit() {}
+  private setSelectedItems() {
     if (this.allowMultiSelect) {
       this.selectedItem = [];
-      if (this.defaultSelectedItem) {
-        this.selectedItem.push(this.defaultSelectedItem);
+      if (this._defaultSelectedItem) {
+        this.selectedItem.push(this._defaultSelectedItem);
       }
       return;
     }
-    this.selectedItem = this.defaultSelectedItem;
+    if (this._defaultSelectedItem) {
+      this.selectedItem = this._defaultSelectedItem;
+    }
   }
   onChange($event: any[]) {
     if ($event) {

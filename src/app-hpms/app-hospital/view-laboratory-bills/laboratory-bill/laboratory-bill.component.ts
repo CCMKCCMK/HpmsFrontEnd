@@ -11,6 +11,7 @@ import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-op
 import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 import { LabMedicalTests } from 'app-hpms/app-hospital/view-medical-tests/model/lab-medical-tests';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
+import { LaboratoryBillTemplate } from 'app-hpms/app-templates/components/view-laboratory-bill-template/laboratory-bill-template/model/laboratory-bill-template';
 @Component({
   selector: 'hpms-laboratory-bill',
   templateUrl: './laboratory-bill.component.html',
@@ -33,6 +34,12 @@ export class LaboratoryBillComponent implements OnInit {
     this.editItem = value;
     this.allTests = value?.allTests;
   }
+
+  @Input() set templateDataSource(value: LaboratoryBillTemplate) {
+    this.allTests = value?.allTests;
+    this.createLaboratoryBillFromTemplate(value?.templateId);
+  }
+
   constructor(
     private formBuilder: FormBuilder,
     private laboratoryBillsService: LaboratoryBillsService,
@@ -171,5 +178,12 @@ export class LaboratoryBillComponent implements OnInit {
         itemCost: ['', [Validators.required]]
       })
     );
+  }
+  private createLaboratoryBillFromTemplate(templateId) {
+    this.laboratoryBillsService.loadLaboratoryBillByTemplateId(templateId).subscribe(res => {
+      this.editItem = res;
+      this.editItemForm();
+      this.isDetailsLoaded = true;
+    });
   }
 }

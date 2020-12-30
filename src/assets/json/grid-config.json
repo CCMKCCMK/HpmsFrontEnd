@@ -66,20 +66,6 @@
         }
       ]
     },
-    "viewPrescriptionTemplate": {
-      "columnConfig": [
-        {
-          "name": "templateName",
-          "displayName": "Template Name",
-          "disableSorting": false
-        },
-        {
-          "name": "isActive",
-          "displayName": "Is Active",
-          "disableSorting": false
-        }
-      ]
-    },
     "viewDrugs": {
       "columnConfig": [
         {
@@ -147,6 +133,11 @@
         {
           "name": "testName",
           "displayName": "Test Name",
+          "disableSorting": false
+        },
+        {
+          "name": "displayName",
+          "displayName": "Display Name",
           "disableSorting": false
         },
         {
