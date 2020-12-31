@@ -6,12 +6,27 @@
 
 <ng-template #recursiveMenu>
   <li class="nav-item" *ngFor="let menuItem of toolBarItems">
-    <a class="nav-link" [routerLink]="[menuItem.path]" title="{{ menuItem.title }}" *ngIf="!menuItem.node || menuItem.node.length === 0">
+    <a
+      class="nav-link"
+      [ngClass]="{
+        active: isActiveTab(menuItem)
+      }"
+      [routerLink]="[menuItem.path]"
+      title="{{ menuItem.title }}"
+      *ngIf="!menuItem.node || menuItem.node.length === 0"
+      (click)="setSelecteMenu(menuItem)"
+    >
       <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}</a
     >
     <ng-container *ngIf="menuItem.node && menuItem.node.length > 0">
       <clr-dropdown>
-        <a clrDropdownTrigger class="nav-link" title="{{ menuItem.title }}">
+        <a
+          clrDropdownTrigger
+          class="nav-link"
+          [class.active]="isActiveTab(menuItem)"
+          title="{{ menuItem.title }}"
+          (click)="setSelecteMenu(menuItem)"
+        >
           <clr-icon *ngIf="menuItem.icon" [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}</a
         >
         <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
