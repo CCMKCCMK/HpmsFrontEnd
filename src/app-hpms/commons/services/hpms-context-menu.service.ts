@@ -105,6 +105,12 @@ export class HpmsContextMenuService {
         text: 'View Laboratory Bill',
         title: 'View Laboratory Bill',
         id: ContextMenuConstants.Ids.ViewPatientLaboratoryBilling
+      },
+      {
+        icon: 'printer',
+        text: 'Print Laboratory Report',
+        title: 'Print Laboratory Report',
+        id: ContextMenuConstants.Ids.PrintPatientLaboratoryReport
       }
     ];
     return contextMenu;

@@ -161,6 +161,7 @@ export const ApiUrl = {
     PrintPdf: {
       printMedicalBill: 'PDF/printMedicalBill/',
       printLaboratoryBill: 'PDF/printLaboratoryBill/',
+      printLaboratoryReport: 'PDF/printLaboratoryReport/',
       printPrescription: 'PDF/printPrescription/'
     }
   },

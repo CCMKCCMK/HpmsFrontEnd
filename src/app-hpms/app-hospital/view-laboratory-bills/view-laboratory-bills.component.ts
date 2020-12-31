@@ -75,7 +75,11 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
       return;
     }
     if (selectedRow.action === ContextMenuConstants.Ids.ViewPatientLaboratoryBilling) {
-      this.openPrintDialog();
+      this.openBillPrintDialog();
+      return;
+    }
+    if (selectedRow.action === ContextMenuConstants.Ids.PrintPatientLaboratoryReport) {
+      this.openReportPrintDialog();
       return;
     }
     this.openDialog(false);
@@ -95,9 +99,15 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
       this.setGrandTotal();
     });
   }
-  openPrintDialog() {
+  openBillPrintDialog() {
     if (this.editItem.billId && this.editItem.billId > 0) {
       this.pdfHelperService.openLaboratoryBill(this.editItem.billId).subscribe();
+      return;
+    }
+  }
+  openReportPrintDialog() {
+    if (this.editItem.billId && this.editItem.billId > 0) {
+      this.pdfHelperService.openLaboratoryReport(this.editItem.billId).subscribe();
       return;
     }
   }
@@ -115,9 +125,7 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
         }),
         delay(300)
       )
-      .subscribe(() => {
-        this._showMedicalTest = true;
-      });
+      .subscribe();
   }
   OpenNewTest() {
     this._showMedicalTest = true;
@@ -134,7 +142,7 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
     return this.editItem;
   }
   onModalClose($event) {
-    this._showMedicalTest = true;
+    this._showMedicalTest = false;
     this._showBill = false;
     if ($event?.id === 'billModel') {
       this.loadByDate();

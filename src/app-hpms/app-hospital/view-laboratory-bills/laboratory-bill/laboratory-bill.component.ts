@@ -85,6 +85,9 @@ export class LaboratoryBillComponent implements OnInit {
       if (this.laboratoryBillingDetails.controls[index]['controls'].itemCost) {
         this.laboratoryBillingDetails.controls[index]['controls'].itemCost.setValue(billDetails[index].itemCost);
       }
+      if (this.laboratoryBillingDetails.controls[index]['controls'].testResult) {
+        this.laboratoryBillingDetails.controls[index]['controls'].testResult.setValue(billDetails[index].testResult);
+      }
     }
   }
   createForm() {
@@ -129,8 +132,7 @@ export class LaboratoryBillComponent implements OnInit {
   }
   onSubmit(laboratoryBilling: LaboratoryBilling) {
     laboratoryBilling.createdDate = laboratoryBilling.billDate = new Date();
-    if (this.editItem !== undefined && this.editItem.isEdit) {
-      laboratoryBilling.isEdit = this.editItem.isEdit;
+    if (this.editItem && this.editItem.billId > 0) {
       laboratoryBilling.billId = this.editItem.billId;
     }
     if (!this.formGroup.valid) {
@@ -160,7 +162,6 @@ export class LaboratoryBillComponent implements OnInit {
     let totalPrice = 0.0;
     for (let index = 0; index < laboratoryBilling.laboratoryBillingDetails.length; index++) {
       totalPrice = totalPrice + laboratoryBilling.laboratoryBillingDetails[index].itemCost;
-      laboratoryBilling.laboratoryBillingDetails[index].testResult = '';
     }
     laboratoryBilling.billAmount = totalPrice;
   }

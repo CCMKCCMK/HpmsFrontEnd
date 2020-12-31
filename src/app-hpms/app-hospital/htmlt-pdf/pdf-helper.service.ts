@@ -37,6 +37,16 @@ export class PdfHelperService {
       })
     );
   }
+  openLaboratoryReport(id: number) {
+    return this.baseService.DownloadFile(ApiUrl.Document.PrintPdf.printLaboratoryReport + id.toString()).pipe(
+      map(data => {
+        this.openPdfFile(data);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PrescriptionConstants.message.error.saveError);
+      })
+    );
+  }
   openPrescription(id: number) {
     return this.baseService.DownloadFile(ApiUrl.Document.PrintPdf.printPrescription + id.toString()).pipe(
       map(data => {

@@ -8,6 +8,7 @@ export const ContextMenuConstants = {
     ViewPatientPrescription: 'ViewPatientPrescription',
     ViewPatientMedicalBilling: 'ViewPatientMedicalBilling',
     ViewPatientLaboratoryBilling: 'ViewPatientLaboratoryBilling',
+    PrintPatientLaboratoryReport: 'PrintPatientLaboratoryReport',
     ViewHospitalReportMasterDesigner: 'ViewHospitalReportMasterDesigner',
     EditHospitalReportMasterDesigner: 'EditHospitalReportMasterDesigner',
     PrintHospitalReportDesignerDetails: 'PrintHospitalReportDesignerDetails',
