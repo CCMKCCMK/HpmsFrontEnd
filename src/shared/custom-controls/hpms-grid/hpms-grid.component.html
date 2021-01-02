@@ -7,7 +7,7 @@
         <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }}
       </button>
     </clr-dg-action-overflow>
-    <clr-dg-cell *ngFor="let column of columns">{{ data[column.name] | hpmsGridColumnFilter }}</clr-dg-cell>
+    <clr-dg-cell *ngFor="let column of columns">{{ data[column.name] | hpmsGridColumnFilter: column.type }}</clr-dg-cell>
   </clr-dg-row>
 
   <clr-dg-footer>

@@ -5,12 +5,10 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'hpmsGridColumnFilter'
 })
 export class GridColumnFilterPipe implements PipeTransform {
-  transform(data: any): any {
+  transform(data: any, columnType: string): any {
     if (!data) return data;
-    const timestamp = Date.parse(data);
-
-    if (!isNaN(timestamp) && timestamp > 0) {
-      const dateValue = new Date(timestamp);
+    if (columnType && columnType.toLowerCase() === 'date') {
+      const dateValue = new Date(data);
       const datePipe = new DatePipe('en-Us');
       return datePipe.transform(dateValue, 'MM-dd-yyyy');
     }
