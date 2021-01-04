@@ -4,16 +4,18 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { PharmacyManagementConstant } from '../constants/pharmacy-management.constant';
 import { PharmacyRegistration } from '../model/pharmacy-registration.model';
 
 @Injectable()
 export class PharmacyManagementService {
+  private _data: PharmacyRegistration;
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: PharmacyRegistration) {
     return this.baseService.post(ApiUrl.Pharmacy.save, data).pipe(
       map(() => {
+        this._data = data;
         this.snackBarService.successNotification('Pharmacy', PharmacyManagementConstant.message.success.savePharmacyDetails);
       }),
       catchError(err => {
@@ -29,8 +31,12 @@ export class PharmacyManagementService {
     );
   }
   get(id): Observable<PharmacyRegistration> {
+    if (this._data) {
+      return of(this._data);
+    }
     const url = ApiUrl.Pharmacy.get.replace('{id}', id);
     return this.baseService.get<PharmacyRegistration>(url).pipe(
+      tap(response => (this._data = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, PharmacyManagementConstant.message.error.allPharmacyFetchError);
       })

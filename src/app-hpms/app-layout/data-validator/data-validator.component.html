@@ -1,0 +1,15 @@
+<clr-modal [clrModalOpen]="opened" [clrModalClosable]="false" [clrModalStaticBackdrop]="true" [clrModalSize]="'lg'">
+  <div class="modal-body">
+    <h4 class="modal-title">Add master data to proceed further</h4>
+    <div class="clr-row" *ngIf="requiredDatas && requiredDatas.length > 0">
+      <div class="clr-col-12">
+        <div class="card" *ngFor="let item of requiredDatas">
+          <div class="card-header">{{ item.name }}</div>
+          <div class="card-block">
+            <div class="card-text">{{ item.description }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</clr-modal>

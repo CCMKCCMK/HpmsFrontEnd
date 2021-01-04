@@ -1,0 +1,52 @@
+import { Component, OnInit } from '@angular/core';
+import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
+import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
+import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
+import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
+import { forkJoin } from 'rxjs';
+
+@Component({
+  selector: 'hpms-data-validator',
+  templateUrl: './data-validator.component.html',
+  styleUrls: ['./data-validator.component.scss'],
+  providers: [PharmacyManagementService, LabManagementService, DrugDosageService]
+})
+export class DataValidatorComponent implements OnInit {
+  private predefinedData = [
+    { name: 'Hospital Details', hasData: true, id: 'hm', description: 'Required to display hospital details on prescription' },
+    { name: 'Pharmacy Details', hasData: true, id: 'pd', description: 'Required to display pharmacy details on medical bill' },
+    { name: 'Laboratory Details', hasData: true, id: 'ld', description: 'Required to display laboratory details on laboratory bill' },
+    { name: 'Drug Dosage', hasData: true, id: 'dd', description: 'Required to create new drug' }
+  ];
+  private _opened = false;
+  constructor(
+    private hospitalManagementService: HospitalManagementService,
+    private pharmacyManagementService: PharmacyManagementService,
+    private labManagementService: LabManagementService,
+    private drugDosageService: DrugDosageService
+  ) {}
+
+  ngOnInit(): void {
+    forkJoin([
+      this.hospitalManagementService.get(0),
+      this.pharmacyManagementService.getAll(),
+      this.labManagementService.getAll(),
+      this.drugDosageService.getAll()
+    ]).subscribe(datas => {
+      if (datas) {
+        this.predefinedData[0].hasData = datas[0] !== undefined;
+        this.predefinedData[1].hasData = datas[1] && datas[1].length > 0;
+        this.predefinedData[2].hasData = datas[2] && datas[2].length > 0;
+        this.predefinedData[3].hasData = datas[3] && datas[3].length > 0;
+      }
+    });
+  }
+  get requiredDatas() {
+    const hasData = this.predefinedData.filter(x => !x.hasData);
+    return hasData && hasData.length > 0 ? this.predefinedData : [];
+  }
+  get opened() {
+    this._opened = this.predefinedData.some(x => !x.hasData);
+    return this._opened;
+  }
+}

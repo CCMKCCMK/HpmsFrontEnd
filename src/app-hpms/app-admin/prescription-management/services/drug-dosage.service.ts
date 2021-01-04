@@ -5,15 +5,17 @@ import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
 
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { PrescriptionManagementConstants } from '../constants/prescription-management.constant';
 import { DrugDosage } from '../model/drug-dosage.model';
 @Injectable()
 export class DrugDosageService {
+  private datas: DrugDosage[];
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: DrugDosage) {
     return this.baseService.post(ApiUrl.PrescriptionMasterManagement.drugDosage.save, data).pipe(
       map(() => {
+        this.datas = undefined;
         this.snackBarService.successNotification('Drug Dosage', PrescriptionManagementConstants.message.success.saveDrugDosage);
       }),
       catchError(err => {
@@ -22,7 +24,11 @@ export class DrugDosageService {
     );
   }
   getAll(): Observable<DrugDosage[]> {
+    if (this.datas) {
+      return of(this.datas);
+    }
     return this.baseService.get<DrugDosage[]>(ApiUrl.PrescriptionMasterManagement.drugDosage.getAll).pipe(
+      tap(response => (this.datas = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, PrescriptionManagementConstants.message.error.allDrugDosagesFetchError);
       })
