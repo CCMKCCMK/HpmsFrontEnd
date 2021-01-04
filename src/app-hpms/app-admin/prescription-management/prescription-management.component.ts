@@ -156,13 +156,13 @@ export class PrescriptionManagementComponent implements OnInit {
     this.modalId = '';
     switch ($event?.id) {
       case 'disease':
-        this.loadAllDisease();
+        this.loadAllDisease().subscribe();
         break;
       case 'drugDosase':
-        this.loadAllDrugDosage();
+        this.loadAllDrugDosage().subscribe();
         break;
       case 'drugFrequency':
-        this.loadAllDrugFrequency();
+        this.loadAllDrugFrequency().subscribe();
         break;
     }
   }
