@@ -12,6 +12,8 @@ import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-manage
 import { PatientRegistration } from 'app-hpms/app-hospital/patient-management/patient-registration/model/patient-registration.model';
 import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
 import { Extension } from '@shared/extensions/extension';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-online-booking',
@@ -42,8 +44,11 @@ export class OnlineBookingComponent implements OnInit {
     private bookingService: BookingService,
     private patientRegistrationService: PatientRegistrationService,
     private formBuilderService: HpmsFormBuilderService,
-    private fieldHelperService: FieldHelperService
-  ) {}
+    private fieldHelperService: FieldHelperService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
+  }
 
   ngOnInit() {
     this.appDateFieldConfig = this.fieldHelperService.dateControlConfig;

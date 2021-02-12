@@ -1,0 +1,18 @@
+<clr-modal
+  [(clrModalOpen)]="open"
+  [clrModalClosable]="false"
+  [clrModalSize]="'lg'"
+  [clrModalStaticBackdrop]="true"
+  class="permission-error"
+>
+  <h4 class="modal-title">
+    <button aria-label="Close" class="close close-button" type="button" (click)="close()">
+      <clr-icon aria-hidden="true" shape="close"></clr-icon>
+    </button>
+    Access Denied
+  </h4>
+  <div class="modal-body">You do not have access to execute this operation.</div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline" (click)="close()">Ok</button>
+  </div>
+</clr-modal>

@@ -6,6 +6,8 @@ import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { UserRoleMenuPermission } from './model/user-role-menu-permission.model';
 import { MenuTreeService } from 'app-hpms/app-permission/services/menu-tree.service';
 import { forkJoin } from 'rxjs';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-role-permission-mapping',
@@ -21,7 +23,13 @@ export class RolePermissionMappingComponent implements OnInit {
   selectedMenus: RouteData[] = [];
   dataSource: RouteData[] = [];
   private loadMenuList = false;
-  constructor(private userRoleMappingService: UserRoleMappingService, private menuTreeService: MenuTreeService) {}
+  constructor(
+    private userRoleMappingService: UserRoleMappingService,
+    private menuTreeService: MenuTreeService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.rpermissionHome);
+  }
 
   ngOnInit(): void {
     this.loadDefaults();

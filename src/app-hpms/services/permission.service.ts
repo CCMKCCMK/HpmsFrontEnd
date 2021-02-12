@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
+import { AppRoles, StorageKey } from 'app-hpms/constants/App.Enums';
 import { HelperService } from '../../shared/services/helper.service';
-import { StorageKey, AppRoles } from 'App.Enums';
 
 @Injectable({ providedIn: 'root' })
 export class PermissionService {

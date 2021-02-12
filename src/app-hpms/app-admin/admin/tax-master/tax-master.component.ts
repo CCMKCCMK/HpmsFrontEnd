@@ -4,6 +4,8 @@ import { TaxMaster } from './model/tax-master.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { TaxMasterService } from './service/tax-master.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-tax-master',
@@ -19,7 +21,13 @@ export class TaxMasterComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
-  constructor(private hpmsFormBuilderService: HpmsFormBuilderService, private taxMasterService: TaxMasterService) {}
+  constructor(
+    private hpmsFormBuilderService: HpmsFormBuilderService,
+    private taxMasterService: TaxMasterService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.adminHome);
+  }
 
   ngOnInit() {
     this.createForm();

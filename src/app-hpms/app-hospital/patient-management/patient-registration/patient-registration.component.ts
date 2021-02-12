@@ -6,6 +6,8 @@ import { PatientRegistrationService } from './services/patient-registration.serv
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-patient-registration',
@@ -27,8 +29,11 @@ export class PatientRegistrationComponent implements OnInit {
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private patientRegistrationService: PatientRegistrationService,
-    private fieldHelperService: FieldHelperService
-  ) {}
+    private fieldHelperService: FieldHelperService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientRegistration);
+  }
 
   ngOnInit() {
     this.loadDefaults();

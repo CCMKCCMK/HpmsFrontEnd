@@ -15,6 +15,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { TokenInterceptor } from './services/token-interceptor ';
 import { FormsModule } from '@angular/forms';
+import { ScreenPermissionModalComponent } from './screen-permission-modal/screen-permission-modal.component';
 @NgModule({
   imports: [
     BrowserModule,
@@ -28,7 +29,7 @@ import { FormsModule } from '@angular/forms';
     CustomControlsModule,
     AppHpmsRoutingModule
   ],
-  declarations: [AppComponent, PageNotFoundComponent],
+  declarations: [AppComponent, PageNotFoundComponent, ScreenPermissionModalComponent],
   providers: [
     { provide: API_BASE_URL, useFactory: getRemoteServiceBaseUrl },
     {

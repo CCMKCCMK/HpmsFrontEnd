@@ -5,6 +5,8 @@ import { Role } from '../role/Role';
 import { AdminService } from 'app-hpms/app-admin/services/admin.service';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-user-registration',
@@ -23,7 +25,14 @@ export class UserRegistrationComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
-  constructor(private formBuilder: FormBuilder, private adminService: AdminService, private adminDashboardService: AdminDashboardService) {}
+  constructor(
+    private formBuilder: FormBuilder,
+    private adminService: AdminService,
+    private adminDashboardService: AdminDashboardService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.adminHome);
+  }
 
   ngOnInit() {
     this.createForm();

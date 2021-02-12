@@ -1,0 +1,9 @@
+:host ::ng-deep {
+  .permission-error {
+    .modal-body {
+      overflow: hidden;
+      height: calc(100vh - 25px) !important;
+      width: 90% !important;
+    }
+  }
+}

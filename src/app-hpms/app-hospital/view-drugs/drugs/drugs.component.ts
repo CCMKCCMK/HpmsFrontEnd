@@ -15,6 +15,8 @@ import { DrugsConstants } from '../constants/drugs-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DrugDosage } from 'app-hpms/app-admin/prescription-management/model/drug-dosage.model';
 import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-drugs',
@@ -49,8 +51,11 @@ export class DrugsComponent implements OnInit {
     private drugTaxService: DrugTaxService,
     private drugDosageService: DrugDosageService,
     private taxMasterService: TaxMasterService,
-    private snackBarService: SnackBarService
-  ) {}
+    private snackBarService: SnackBarService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.drugs);
+  }
 
   ngOnInit() {
     this.loadDefaults();

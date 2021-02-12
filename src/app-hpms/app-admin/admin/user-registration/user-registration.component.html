@@ -54,7 +54,7 @@
       </option>
     </select>
   </clr-select-container>
-  <clr-input-container *ngIf="data && !data.isEdit">
+  <clr-input-container>
     <input clrInput placeholder="Password" type="password" formControlName="userPassword" />
     <clr-control-error *ngIf="!formGroup.controls['userPassword'].valid && formGroup.controls['userPassword'].touched">
       {{ getErrorMessage() }}

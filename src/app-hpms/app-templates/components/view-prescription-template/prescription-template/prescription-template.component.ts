@@ -10,6 +10,8 @@ import { PrescriptionTemplate } from './model/prescription-template';
 import { PrescriptionTemplateDetail } from './model/prescription-template-detail';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { PrescriptionTemplateConstants } from '../constants/prescription-template-constants';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-prescription-template',
@@ -42,8 +44,11 @@ export class PrescriptionTemplateComponent implements OnInit {
     private formBuilder: FormBuilder,
     private formBuilderService: HpmsFormBuilderService,
     private prescriptionTemplateService: PrescriptionTemplateService,
-    private snackBarService: SnackBarService
-  ) {}
+    private snackBarService: SnackBarService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.prescriptionTemplate);
+  }
   ngOnInit() {
     this.isDetailsLoaded = false;
     this.appMinDate = new Date(this.dt.setDate(this.dt.getDate() + 1));

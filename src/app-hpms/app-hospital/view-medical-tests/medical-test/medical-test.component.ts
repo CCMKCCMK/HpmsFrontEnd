@@ -14,6 +14,8 @@ import { Observable, forkJoin, of } from 'rxjs';
 import { MedicalTestConstants } from '../constants/medical-test-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 @Component({
   selector: 'hpms-medical-test',
   templateUrl: './medical-test.component.html',
@@ -39,8 +41,11 @@ export class MedicalTestComponent implements OnInit {
     private medicalTestService: MedicalTestService,
     private labTaxService: LabTaxService,
     private taxMasterService: TaxMasterService,
-    private snackBarService: SnackBarService
-  ) {}
+    private snackBarService: SnackBarService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalTest);
+  }
 
   ngOnInit() {
     this.loadDefault();

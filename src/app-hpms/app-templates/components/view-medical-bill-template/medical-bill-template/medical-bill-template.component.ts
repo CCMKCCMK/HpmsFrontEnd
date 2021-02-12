@@ -10,6 +10,8 @@ import { Observable, of } from 'rxjs';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { MedicalBillTemplateDetail } from './model/medical-bill-template-detail';
 import { MedicalBillTemplateConstants } from '../constants/medical-bill-template-constants';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-medical-bill-template',
@@ -34,8 +36,11 @@ export class MedicalBillTemplateComponent implements OnInit {
     private formBuilder: FormBuilder,
     private formBuilderService: HpmsFormBuilderService,
     private medicalBillTemplateService: MedicalBillTemplateService,
-    private snackBarService: SnackBarService
-  ) {}
+    private snackBarService: SnackBarService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.mBillTemplate);
+  }
 
   ngOnInit(): void {
     this.createForm();

@@ -11,6 +11,8 @@ import { LaboratoryBillTemplateConstants } from '../constants/laboratory-bill-te
 import { LaboratoryTemplateBillsService } from '../services/laboratory-template-bills.service';
 import { LaboratoryBillTemplate } from './model/laboratory-bill-template';
 import { LaboratoryBillTemplateDetail } from './model/laboratory-bill-template-detail';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-laboratory-bill-template',
@@ -38,8 +40,11 @@ export class LaboratoryBillTemplateComponent implements OnInit {
     private formBuilder: FormBuilder,
     private laboratoryBillsService: LaboratoryTemplateBillsService,
     private formBuilderService: HpmsFormBuilderService,
-    private snackBarService: SnackBarService
-  ) {}
+    private snackBarService: SnackBarService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.lBillTemplate);
+  }
 
   ngOnInit(): void {
     this.createForm();

@@ -4,6 +4,8 @@ import { FormGroup } from '@angular/forms';
 import { LabRegistration } from '../model/lab-registration.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-lab-registration',
@@ -18,7 +20,13 @@ export class LabRegistrationComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
-  constructor(private hpmsFormBuilderService: HpmsFormBuilderService, private labManagementService: LabManagementService) {}
+  constructor(
+    private hpmsFormBuilderService: HpmsFormBuilderService,
+    private labManagementService: LabManagementService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.laboratoryDetail);
+  }
   ngOnInit() {
     this.createForm();
     this.loadDefaults();

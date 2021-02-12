@@ -7,6 +7,8 @@ import { UserMenuPermission } from './model/user-menu-permission';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { MenuTreeService } from 'app-hpms/app-permission/services/menu-tree.service';
 import { forkJoin } from 'rxjs';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-user-permission-mapping',
@@ -22,7 +24,13 @@ export class UserPermissionMappingComponent implements OnInit {
   private defaultSelectedMenus: UserMenuPermission[] = [];
   private selectedUser: DoctorRegistration;
   private loadMenuList = false;
-  constructor(private userMappingService: UserMappingService, private menuTreeService: MenuTreeService) {}
+  constructor(
+    private userMappingService: UserMappingService,
+    private menuTreeService: MenuTreeService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.upermissionHome);
+  }
 
   ngOnInit(): void {
     this.loadDefaults();

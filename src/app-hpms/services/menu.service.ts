@@ -23,6 +23,27 @@ export class MenuService {
   }
   get defaultRoute() {
     const rootMenu = this.getRootMenus();
-    return rootMenu.length > 0 ? rootMenu[0]?.path : GlobalConstant.loginRoute;
+    const routeData = rootMenu[0];
+    let defaultRouteFromPermissionedItem = '';
+    const rootModelPath = routeData.path;
+    defaultRouteFromPermissionedItem = this.getDefaultPath(routeData);
+    if (defaultRouteFromPermissionedItem) {
+      defaultRouteFromPermissionedItem = rootModelPath + '/' + defaultRouteFromPermissionedItem;
+    } else {
+      defaultRouteFromPermissionedItem = GlobalConstant.loginRoute;
+    }
+
+    return defaultRouteFromPermissionedItem;
+  }
+  private getDefaultPath(routeData: RouteData) {
+    for (let index = 0; index < routeData.node.length; index++) {
+      if (!(routeData?.node[index]?.path.toLowerCase().indexOf('fake') > -1)) {
+        return routeData?.node[index]?.path;
+      }
+      if (routeData.node[index]?.node) {
+        return this.getDefaultPath(routeData.node[index]);
+      }
+    }
+    return '';
   }
 }

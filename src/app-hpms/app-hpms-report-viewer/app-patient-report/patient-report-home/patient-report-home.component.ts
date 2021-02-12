@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-patient-report-home',
@@ -6,10 +8,9 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./patient-report-home.component.scss']
 })
 export class PatientReportHomeComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
+  constructor(private routeAccessPermissionService: RouteAccessPermissionService) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientReport);
   }
 
+  ngOnInit(): void {}
 }

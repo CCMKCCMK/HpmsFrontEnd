@@ -12,6 +12,8 @@ import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.ser
 import { LabMedicalTests } from 'app-hpms/app-hospital/view-medical-tests/model/lab-medical-tests';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
 import { LaboratoryBillTemplate } from 'app-hpms/app-templates/components/view-laboratory-bill-template/laboratory-bill-template/model/laboratory-bill-template';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 @Component({
   selector: 'hpms-laboratory-bill',
   templateUrl: './laboratory-bill.component.html',
@@ -45,8 +47,11 @@ export class LaboratoryBillComponent implements OnInit {
     private laboratoryBillsService: LaboratoryBillsService,
     private formBuilderService: HpmsFormBuilderService,
     private snackBarService: SnackBarService,
-    private pdfHelperService: PdfHelperService
-  ) {}
+    private pdfHelperService: PdfHelperService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.laboratoryBill);
+  }
 
   ngOnInit() {
     this.createForm();

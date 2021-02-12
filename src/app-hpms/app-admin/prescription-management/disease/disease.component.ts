@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Disease } from './Disease';
 import { AdminService } from 'app-hpms/app-admin/services/admin.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-disease',
@@ -17,7 +19,13 @@ export class DiseaseComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
-  constructor(private formBuilder: FormBuilder, private adminService: AdminService) {}
+  constructor(
+    private formBuilder: FormBuilder,
+    private adminService: AdminService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.prescriptionManagement);
+  }
 
   ngOnInit() {
     this.createForm();

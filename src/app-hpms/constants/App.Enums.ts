@@ -56,3 +56,27 @@ export enum ConfirmDialogResponse {
 export enum HttpStatusCodes {
   NotFound = 404
 }
+export enum RoutePaths {
+  medicalBilling = 'medicalBilling',
+  laboratoryBill = 'laboratoryBill',
+  patientRegistration = 'patientRegistration',
+  patientBooking = 'patientBooking',
+  adminHome = 'adminHome',
+  hospitalDetail = 'hospitalDetail',
+  pharmacyDetail = 'pharmacyDetail',
+  laboratoryDetail = 'laboratoryDetail',
+  prescriptionManagement = 'prescriptionManagement',
+  prescription = 'prescription',
+  drugs = 'drugs',
+  medicalTest = 'medicalTest',
+  reportDesignerMaster = 'reportDesignerMaster',
+  reportDesignerDetails = 'reportDesignerDetails',
+  upermissionHome = 'upermissionHome',
+  rpermissionHome = 'rpermissionHome',
+  pharmacyReport = 'pharmacyReport',
+  laboratoryReport = 'laboratoryReport',
+  patientReport = 'patientReport',
+  prescriptionTemplate = 'prescriptionTemplate',
+  mBillTemplate = 'mBillTemplate',
+  lBillTemplate = 'lBillTemplate'
+}

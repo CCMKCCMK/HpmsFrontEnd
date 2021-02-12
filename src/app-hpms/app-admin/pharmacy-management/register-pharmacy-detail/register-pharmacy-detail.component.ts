@@ -4,6 +4,8 @@ import { FormGroup } from '@angular/forms';
 import { PharmacyRegistration } from '../model/pharmacy-registration.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-register-pharmacy-detail',
@@ -18,7 +20,13 @@ export class RegisterPharmacyDetailComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
-  constructor(private hpmsFormBuilderService: HpmsFormBuilderService, private pharmacyManagementService: PharmacyManagementService) {}
+  constructor(
+    private hpmsFormBuilderService: HpmsFormBuilderService,
+    private pharmacyManagementService: PharmacyManagementService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.pharmacyDetail);
+  }
 
   ngOnInit() {
     this.createForm();

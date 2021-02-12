@@ -7,7 +7,8 @@ import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants'
 import { ReportDesignerConstant } from 'app-hpms/app-reports-designer/constants/report-designer-constants';
 import { HospitalReportDesignerMaster } from 'app-hpms/app-reports-designer/models/hospital-report-designer-master.model';
 import { ReportPrinterService } from 'app-hpms/app-reports-designer/services/report-printer.service';
-import { GridAction } from 'app-hpms/constants/App.Enums';
+import { GridAction, RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-hospital-report-designer-details',
@@ -27,8 +28,11 @@ export class HospitalReportDesignerDetailsComponent implements OnInit {
   constructor(
     private hospitalReportDesignerDetailsService: HospitalReportDesignerDetailsService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
-    private reportPrinterService: ReportPrinterService
-  ) {}
+    private reportPrinterService: ReportPrinterService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.reportDesignerDetails);
+  }
 
   ngOnInit() {
     this.newReportFormFields();

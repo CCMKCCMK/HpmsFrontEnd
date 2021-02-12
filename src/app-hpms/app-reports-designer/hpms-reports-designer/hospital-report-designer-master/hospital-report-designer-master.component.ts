@@ -4,7 +4,8 @@ import { HospitalReportDesignerMasterService } from 'app-hpms/app-reports-design
 import { FormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { ReportDesignerConstant } from 'app-hpms/app-reports-designer/constants/report-designer-constants';
-import { GridAction } from 'app-hpms/constants/App.Enums';
+import { GridAction, RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 
 @Component({
   selector: 'hpms-hospital-report-designer-master',
@@ -19,8 +20,11 @@ export class HospitalReportDesignerMasterComponent implements OnInit {
   displayModal = false;
   constructor(
     private hospitalReportDesignerMasterService: HospitalReportDesignerMasterService,
-    private hpmsFormBuilderService: HpmsFormBuilderService
-  ) {}
+    private hpmsFormBuilderService: HpmsFormBuilderService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.reportDesignerMaster);
+  }
 
   ngOnInit() {
     this.newReportForm();

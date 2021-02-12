@@ -12,6 +12,8 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
 import { MedicalBillTemplate } from 'app-hpms/app-templates/components/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -49,8 +51,11 @@ export class MedicalBillComponent implements OnInit {
     private formBuilderService: HpmsFormBuilderService,
     private medicalBillService: MedicalBillService,
     private snackBarService: SnackBarService,
-    private pdfHelperService: PdfHelperService
-  ) {}
+    private pdfHelperService: PdfHelperService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
+  }
 
   ngOnInit() {
     this.createForm();
