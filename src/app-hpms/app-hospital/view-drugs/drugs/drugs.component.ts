@@ -9,7 +9,7 @@ import { TaxMasterService } from 'app-hpms/app-admin/admin/tax-master/service/ta
 import { TaxMaster } from 'app-hpms/app-admin/admin/tax-master/model/tax-master.model';
 import { forkJoin, Observable, of } from 'rxjs';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
-import { concatMap, map } from 'rxjs/operators';
+import { concatMap, map, tap } from 'rxjs/operators';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { DrugsConstants } from '../constants/drugs-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -17,12 +17,15 @@ import { DrugDosage } from 'app-hpms/app-admin/prescription-management/model/dru
 import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/services/vendor-management.service';
+import { VendorDetails } from 'app-hpms/app-admin/vendor-management/model/vendor-details.model';
+import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 
 @Component({
   selector: 'hpms-drugs',
   templateUrl: './drugs.component.html',
   styleUrls: ['./drugs.component.scss'],
-  providers: [DrugsService, DrugTaxService, TaxMasterService, DrugDosageService]
+  providers: [DrugsService, DrugTaxService, TaxMasterService, DrugDosageService, VendorManagementService]
 })
 export class DrugsComponent implements OnInit {
   formGroup: FormGroup;
@@ -41,6 +44,9 @@ export class DrugsComponent implements OnInit {
   columnDefinition: GridColumns[] = [];
   selectedDrugDosageValue: string;
   data: Drugs;
+  allVendors: VendorDetails[] = [];
+  selectedVendor: number;
+  vendorKeys: AppSelectOptionKeys = { textField: 'vendorname', valueField: 'vendorid' };
   @Input() set dataSource(value: any) {
     this.data = value;
     this.loadDefaults();
@@ -52,7 +58,8 @@ export class DrugsComponent implements OnInit {
     private drugDosageService: DrugDosageService,
     private taxMasterService: TaxMasterService,
     private snackBarService: SnackBarService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private vendorManagementService: VendorManagementService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.drugs);
   }
@@ -74,10 +81,8 @@ export class DrugsComponent implements OnInit {
     this.formGroup.controls['sellingPrice'].setValue(this.data.sellingPrice ? this.data.sellingPrice.toString() : '');
     this.formGroup.controls['orderCount'].setValue(this.data.orderCount ? this.data.orderCount.toString() : '');
     this.formGroup.controls['rackNumber'].setValue(this.data.rackNumber ? this.data.rackNumber.toString() : '');
-    this.formGroup.controls['vendorName'].setValue(this.data.vendorName ? this.data.vendorName : '');
-    this.formGroup.controls['vendorAddress'].setValue(this.data.vendorAddress ? this.data.vendorAddress : '');
-    this.formGroup.controls['vendorPhone'].setValue(this.data.vendorPhone ? this.data.vendorPhone : '');
-    this.formGroup.controls['vendorNotes'].setValue(this.data.vendorNotes ? this.data.vendorNotes : '');
+    this.selectedVendor = this.data.vendorId ? this.data.vendorId : -1;
+    this.formGroup.controls['vendorId'].setValue(this.selectedVendor);
     this.formGroup.controls['neworders'].setValue(this.data.neworders ? this.data.neworders : '');
     this.formGroup.controls['strength'].setValue(this.data.strength ? this.data.strength : '');
   }
@@ -98,11 +103,17 @@ export class DrugsComponent implements OnInit {
       drug.drugId = this.data.drugId;
       drug.availableOrder = this.data.availableOrder;
     }
+    drug.vendorId = this.selectedVendor || null;
     const isValidDrug = this.validateDrugDosage();
     if (!this.formGroup.valid || !isValidDrug) {
       return;
     }
     this.drugsService.saveDrugs(drug).subscribe();
+  }
+  OnSelectedVendorChange($event: VendorDetails) {
+    if ($event) {
+      this.selectedVendor = $event.vendorid;
+    }
   }
   onGridRowSelect($event) {
     const dTaxId = $event.data.dtaxid;
@@ -119,16 +130,20 @@ export class DrugsComponent implements OnInit {
     this.expiryMaxDate = new Date(expMxDate);
 
     this.createForm();
-    forkJoin([this.taxMasterService.getAll(), this.loadDrugTax(), this.drugTaxService.getGridSettings(), this.loadDrugDosage()]).subscribe(
-      response => {
-        this.allTaxDetails = response[0];
-        this.allDrugTaxDetails = response[1];
-        this.columnDefinition = response[2];
-        if (this.data?.drugId > 0) {
-          this.dataForm();
-        }
+    forkJoin([
+      this.taxMasterService.getAll(),
+      this.loadDrugTax(),
+      this.drugTaxService.getGridSettings(),
+      this.loadDrugDosage(),
+      this.loadVendors()
+    ]).subscribe(response => {
+      this.allTaxDetails = response[0];
+      this.allDrugTaxDetails = response[1];
+      this.columnDefinition = response[2];
+      if (this.data?.drugId > 0) {
+        this.dataForm();
       }
-    );
+    });
   }
   onTaxChange($event) {
     this.selectedTax = $event;
@@ -186,5 +201,12 @@ export class DrugsComponent implements OnInit {
       return false;
     }
     return true;
+  }
+  private loadVendors() {
+    return this.vendorManagementService.getAll().pipe(
+      tap(vendors => {
+        this.allVendors = vendors;
+      })
+    );
   }
 }

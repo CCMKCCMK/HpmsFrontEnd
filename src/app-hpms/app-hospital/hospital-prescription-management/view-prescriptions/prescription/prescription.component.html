@@ -37,7 +37,7 @@
           </div>
         </div>
         <div class="clr-row">
-          <div class="clr-col-md-6">
+          <div class="clr-col-md-4">
             <clr-select-container>
               <label>Select a Doctor</label>
               <select clrSelect name="doctorName" formControlName="doctorName" [(ngModel)]="selectedDoctorValue">
@@ -49,7 +49,7 @@
               </clr-control-error>
             </clr-select-container>
           </div>
-          <div class="clr-col-md-6">
+          <div class="clr-col-md-4">
             <clr-select-container>
               <label>Select a Patient</label>
               <select clrSelect name="patientId" formControlName="patientId" [(ngModel)]="selectedPatientValue">
@@ -61,9 +61,54 @@
               </clr-control-error>
             </clr-select-container>
           </div>
+          <div class="clr-col-md-2">
+            <clr-input-container>
+              <label>PR</label>
+              <input type="text" formControlName="pr" placeholder="pr" />
+              <clr-control-error *ngIf="!formGroup.controls['pr'].valid && formGroup.controls['pr'].touched">
+                {{ getErrorMessage() }}
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+          <div class="clr-col-md-2">
+            <clr-input-container>
+              <label>Temprature</label>
+              <input type="text" formControlName="temprature" placeholder="temprature" />
+              <clr-control-error *ngIf="!formGroup.controls['temprature'].valid && formGroup.controls['temprature'].touched">
+                {{ getErrorMessage() }}
+              </clr-control-error>
+            </clr-input-container>
+          </div>
         </div>
         <div class="clr-row">
-          <div class="clr-col-md-6">
+          <div class="clr-col-md-2">
+            <clr-input-container>
+              <label>BP</label>
+              <input type="text" formControlName="bp" placeholder="bp" />
+              <clr-control-error *ngIf="!formGroup.controls['bp'].valid && formGroup.controls['bp'].touched">
+                {{ getErrorMessage() }}
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+          <div class="clr-col-md-2">
+            <clr-input-container>
+              <label>SPO2</label>
+              <input type="text" formControlName="spo2" placeholder="spo2" />
+              <clr-control-error *ngIf="!formGroup.controls['spo2'].valid && formGroup.controls['spo2'].touched">
+                {{ getErrorMessage() }}
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+          <div class="clr-col-md-2">
+            <clr-date-container class="filter-value">
+              <label>Next Visit</label>
+              <input type="date" clrDate readonly formControlName="nextVisit" placeholder="Next Date" [(ngModel)]="nextVisit" />
+              <clr-control-error *ngIf="!formGroup.controls['nextVisit'].valid && formGroup.controls['nextVisit'].touched">
+                {{ getErrorMessage() }}
+              </clr-control-error>
+            </clr-date-container>
+          </div>
+          <div class="clr-col-md-2">
             <clr-date-container class="filter-value">
               <label>Next Visit</label>
               <input type="date" clrDate readonly formControlName="nextVisit" placeholder="Next Date" [(ngModel)]="nextVisit" />

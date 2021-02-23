@@ -6,6 +6,7 @@ import { PharmacyManagementComponent } from './pharmacy-management/pharmacy-mana
 import { PrescriptionManagementComponent } from './prescription-management/prescription-management.component';
 import { AdminComponent } from './admin/admin.component';
 import { LaboratoryManagementComponent } from './laboratory-management/laboratory-management.component';
+import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 export const AdminRouting: Routes = [
   {
     path: '',
@@ -20,7 +21,8 @@ export const AdminRouting: Routes = [
       { path: 'hospitalDetail', component: HospitalManagementComponent },
       { path: 'pharmacyDetail', component: PharmacyManagementComponent },
       { path: 'laboratoryDetail', component: LaboratoryManagementComponent },
-      { path: 'prescriptionManagement', component: PrescriptionManagementComponent }
+      { path: 'prescriptionManagement', component: PrescriptionManagementComponent },
+      { path: 'vendorManagement', component: VendorManagementComponent }
     ]
   }
 ];

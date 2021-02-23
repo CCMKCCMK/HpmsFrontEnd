@@ -97,24 +97,13 @@
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Vendor Details</legend>
         <div class="control-group">
-          <clr-input-container>
-            <label>Vendor Name</label>
-            <input clrInput placeholder="Vendor Name" type="text" formControlName="vendorName" />
-          </clr-input-container>
-          <clr-textarea-container>
-            <label>Vendor Address</label>
-            <clr-textarea-container>
-              <textarea clrInput placeholder="Vendor Address" type="text" formControlName="vendorAddress"></textarea>
-            </clr-textarea-container>
-          </clr-textarea-container>
-          <clr-input-container>
-            <label>Vendor Phone</label>
-            <input clrInput placeholder="Vendor Phone" type="text" formControlName="vendorPhone" />
-          </clr-input-container>
-          <clr-input-container>
-            <label>Vendor Notes</label>
-            <input clrInput placeholder="Vendor Notes" type="text" formControlName="vendorNotes" />
-          </clr-input-container>
+          <hpms-app-select-search
+            [dataSource]="allVendors"
+            [optionKeys]="vendorKeys"
+            [defaultSelectedItem]="selectedVendor"
+            (OnSelectedItemChange)="OnSelectedVendorChange($event)"
+          >
+          </hpms-app-select-search>
         </div>
       </fieldset>
     </div>

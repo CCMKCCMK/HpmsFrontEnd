@@ -104,6 +104,11 @@ export class OnlineBookingComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
+  OnSelectedPatientChange($event: PatientRegistration) {
+    if ($event) {
+      this.selectedPatientValue = $event.patientid;
+    }
+  }
   onSubmit(patientBooking: PatientBooking) {
     if (this.data && this.data.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
@@ -111,6 +116,7 @@ export class OnlineBookingComponent implements OnInit {
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }
+    patientBooking.patientid = this.selectedPatientValue || null;
     patientBooking.appointmentdate = this.selectedAppointmentDate;
     this.bookingService.savePatient(patientBooking).subscribe();
   }

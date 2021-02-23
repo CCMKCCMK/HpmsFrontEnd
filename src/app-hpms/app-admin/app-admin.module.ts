@@ -17,6 +17,8 @@ import { LaboratoryManagementComponent } from './laboratory-management/laborator
 import { TaxMasterComponent } from './admin/tax-master/tax-master.component';
 import { LabRegistrationComponent } from './laboratory-management/lab-registration/lab-registration.component';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
+import { VendorManagementComponent } from './vendor-management/vendor-management.component';
+import { VendorDetailsComponent } from './vendor-management/vendor-details/vendor-details.component';
 
 const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppAdminRoutingModule];
 const components = [
@@ -32,7 +34,9 @@ const components = [
   PrescriptionManagementComponent,
   PharmacyManagementComponent,
   LaboratoryManagementComponent,
-  TaxMasterComponent
+  TaxMasterComponent,
+  VendorManagementComponent,
+  VendorDetailsComponent
 ];
 @NgModule({
   imports: modules,

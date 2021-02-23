@@ -105,6 +105,10 @@ export class PrescriptionComponent implements OnInit {
     this.formGroup.controls['generalInstruction'].setValue(
       this.editPrescription.generalInstruction ? this.editPrescription.generalInstruction : ''
     );
+    this.formGroup.controls['pr'].setValue(this.editPrescription.pr ? this.editPrescription.pr : '');
+    this.formGroup.controls['temprature'].setValue(this.editPrescription.temprature ? this.editPrescription.temprature : '');
+    this.formGroup.controls['bp'].setValue(this.editPrescription.bp ? this.editPrescription.bp : '');
+    this.formGroup.controls['spo2'].setValue(this.editPrescription.spo2 ? this.editPrescription.spo2 : '');
     for (let index = 0; index < this.doctorsPresDetails.length; index++) {
       if (index > 0) {
         this.addNewRow();
@@ -179,8 +183,7 @@ export class PrescriptionComponent implements OnInit {
     this.doctorsPrescriptionDetails.controls[rowIndex]['controls'].drugId.setValue(newDrugId);
   }
   onSubmit(prescription: DoctorsPrescription) {
-    if (this.editPrescription !== undefined && this.editPrescription.isEdit) {
-      prescription.isEdit = this.editPrescription.isEdit;
+    if (this.editPrescription && this.editPrescription.prescId > 0) {
       prescription.prescId = this.editPrescription.prescId;
     }
     if (!this.formGroup.valid || !this.validateDropDown()) {

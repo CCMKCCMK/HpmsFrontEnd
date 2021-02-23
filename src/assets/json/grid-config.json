@@ -316,6 +316,35 @@
         }
       ]
     },
+    "viewVendor": {
+      "columnConfig": [
+        {
+          "name": "vendorname",
+          "displayName": "Name",
+          "disableSorting": false
+        },
+        {
+          "name": "isactive",
+          "displayName": "Is active",
+          "disableSorting": false
+        },
+        {
+          "name": "vendorphone",
+          "displayName": "Phone",
+          "disableSorting": false
+        },
+        {
+          "name": "vendoraddress",
+          "displayName": "Address",
+          "disableSorting": false
+        },
+        {
+          "name": "vendornotes",
+          "displayName": "Notes",
+          "disableSorting": false
+        }
+      ]
+    },
     "viewPatientRegistration": {
       "columnConfig": [
         {

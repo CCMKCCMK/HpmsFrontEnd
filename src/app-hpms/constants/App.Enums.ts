@@ -66,6 +66,7 @@ export enum RoutePaths {
   pharmacyDetail = 'pharmacyDetail',
   laboratoryDetail = 'laboratoryDetail',
   prescriptionManagement = 'prescriptionManagement',
+  vendorManagement = 'vendorManagement',
   prescription = 'prescription',
   drugs = 'drugs',
   medicalTest = 'medicalTest',

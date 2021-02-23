@@ -1,10 +1,13 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
   <clr-select-container>
-    <label>Select a Patient</label>
-    <select clrSelect name="patientid" [(ngModel)]="selectedPatientValue" formControlName="patientid" [disabled]="isEditBooking">
-      <option value="-1">None</option>
-      <option *ngFor="let item of allPatients" [ngValue]="item.patientid">{{ item.patientname }}</option>
-    </select>
+    <hpms-app-select-search
+      [disabled]="isEditBooking"
+      [dataSource]="allPatients"
+      [optionKeys]="{ textField: 'patientname', valueField: 'patientid' }"
+      [defaultSelectedItem]="selectedPatientValue"
+      (OnSelectedItemChange)="OnSelectedPatientChange($event)"
+    >
+    </hpms-app-select-search>
     <clr-control-error *ngIf="!formGroup.controls['patientid'].valid && formGroup.controls['patientid'].touched">
       {{ getErrorMessage() }}
     </clr-control-error>

@@ -58,7 +58,6 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     }
     this.actionType = selectedRow.action;
     this.editPrescription = selectedRow.data as DoctorsPrescription;
-    this.editPrescription.isEdit = true;
     if (selectedRow.action === PrescriptionConstants.action.delete) {
       this.confirmDialogService
         .confirmDialog(PrescriptionConstants.message.confirmation.deleteHeader, PrescriptionConstants.message.confirmation.deleteMessage)

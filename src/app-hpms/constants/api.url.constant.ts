@@ -124,6 +124,12 @@ export const ApiUrl = {
     getAll: 'pharmacy/all',
     delete: 'pharmacy/delete/{id}'
   },
+  Vendor: {
+    save: 'vendor/save',
+    get: 'vendor/get/{id}',
+    getAll: 'vendor/all',
+    delete: 'vendor/delete/{id}'
+  },
   PrescriptionMasterManagement: {
     drugDosage: {
       save: 'drugDosage/save',
