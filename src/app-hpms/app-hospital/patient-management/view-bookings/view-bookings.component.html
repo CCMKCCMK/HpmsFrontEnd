@@ -91,7 +91,7 @@
   [cancelText]="'Close'"
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
-  ><hpms-prescription [dataSource]="prescription"></hpms-prescription>
+  ><hpms-prescription *ngIf="showPrescription" [dataSource]="prescription"></hpms-prescription>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showMedicalBill"
@@ -101,7 +101,7 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-medical-bill [dataSource]="medicalBillData"></hpms-medical-bill>
+  <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData"></hpms-medical-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showLaboratoryBill"
@@ -111,7 +111,7 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-laboratory-bill [dataSource]="labBillData"></hpms-laboratory-bill>
+  <hpms-laboratory-bill *ngIf="showLaboratoryBill" [dataSource]="labBillData"></hpms-laboratory-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="displayHistory"
@@ -121,5 +121,5 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-view-patient-history [dataSource]="paitentId"></hpms-view-patient-history>
+  <hpms-view-patient-history *ngIf="displayHistory" [dataSource]="paitentId"></hpms-view-patient-history>
 </hpms-sliding-modal>

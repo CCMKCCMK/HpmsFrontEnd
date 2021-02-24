@@ -161,6 +161,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
           if (response && response.length === 2) {
             this.prescription.allDrugs = response[0];
             this.prescription.allFrequency = response[1];
+            this.prescription.patientId = this.editPatient?.patientid;
             this._showPrescription = true;
           }
         }),

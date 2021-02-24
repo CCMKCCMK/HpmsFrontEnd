@@ -1,17 +1,12 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
-  <clr-select-container>
-    <hpms-app-select-search
-      [disabled]="isEditBooking"
-      [dataSource]="allPatients"
-      [optionKeys]="{ textField: 'patientname', valueField: 'patientid' }"
-      [defaultSelectedItem]="selectedPatientValue"
-      (OnSelectedItemChange)="OnSelectedPatientChange($event)"
-    >
-    </hpms-app-select-search>
-    <clr-control-error *ngIf="!formGroup.controls['patientid'].valid && formGroup.controls['patientid'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-select-container>
+  <hpms-app-select-search
+    [disabled]="isEditBooking"
+    [dataSource]="allPatients"
+    [optionKeys]="{ textField: 'patientname', valueField: 'patientid' }"
+    [defaultSelectedItem]="selectedPatientValue"
+    (OnSelectedItemChange)="OnSelectedPatientChange($event)"
+  >
+  </hpms-app-select-search>
   <clr-date-container>
     <label>Appointment Date</label>
     <input

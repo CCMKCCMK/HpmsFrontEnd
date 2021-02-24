@@ -6,15 +6,13 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { Drugs } from '../drugs/model/drugs';
 import { catchError, map } from 'rxjs/operators';
 import { DrugsConstants } from '../constants/drugs-constants';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 @Injectable({ providedIn: 'root' })
 export class DrugsService {
-  private _drugsDdl: any[] = [];
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   saveDrugs(drug: Drugs) {
-    this._drugsDdl = [];
     return this.baseService.post(ApiUrl.saveDrugs, drug).pipe(
       map(() => {
         this.snackBarService.successNotification('Drug', DrugsConstants.message.success.drugsSavedMessage);
@@ -35,9 +33,6 @@ export class DrugsService {
     );
   }
   loadDrugsDdl(): Observable<any> {
-    if (this._drugsDdl && this._drugsDdl.length > 0) {
-      return of(this._drugsDdl);
-    }
     const datepipe: DatePipe = new DatePipe('en-US');
     return this.baseService.get<Drugs[]>(ApiUrl.getAllDrugs + QueryFilterAttribute.loadalldrugs + '?value=').pipe(
       map(response => {
@@ -52,7 +47,6 @@ export class DrugsService {
             element.drugName + '- Rack # ' + element.rackNumber + '- Expires On ' + datepipe.transform(element.expiryDate, 'dd-MMM-yyyy');
           drugsList.push(drugItem);
         });
-        this._drugsDdl = drugsList;
         return drugsList;
       }),
       catchError(err => {

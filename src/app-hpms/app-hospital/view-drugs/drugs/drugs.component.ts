@@ -81,17 +81,14 @@ export class DrugsComponent implements OnInit {
     this.formGroup.controls['sellingPrice'].setValue(this.data.sellingPrice ? this.data.sellingPrice.toString() : '');
     this.formGroup.controls['orderCount'].setValue(this.data.orderCount ? this.data.orderCount.toString() : '');
     this.formGroup.controls['rackNumber'].setValue(this.data.rackNumber ? this.data.rackNumber.toString() : '');
-    this.selectedVendor = this.data.vendorId ? this.data.vendorId : -1;
-    this.formGroup.controls['vendorId'].setValue(this.selectedVendor);
+    this.selectedVendor = this.data.vendorid ? this.data.vendorid : -1;
+    this.formGroup.controls['vendorid'].setValue(this.selectedVendor);
     this.formGroup.controls['neworders'].setValue(this.data.neworders ? this.data.neworders : '');
     this.formGroup.controls['strength'].setValue(this.data.strength ? this.data.strength : '');
   }
   createForm() {
     this.formGroup = this.formBuilderService.getDrugForm();
   }
-  // selectedDosage(event) {
-  //   this.formGroup.controls['dosagePower'].setValue(event.value);
-  // }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
@@ -103,7 +100,7 @@ export class DrugsComponent implements OnInit {
       drug.drugId = this.data.drugId;
       drug.availableOrder = this.data.availableOrder;
     }
-    drug.vendorId = this.selectedVendor || null;
+    drug.vendorid = this.selectedVendor || null;
     const isValidDrug = this.validateDrugDosage();
     if (!this.formGroup.valid || !isValidDrug) {
       return;

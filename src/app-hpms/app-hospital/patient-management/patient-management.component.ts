@@ -24,7 +24,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   patientBooking: PatientBooking = <PatientBooking>{};
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;
   contextMenuItems = [];
-  patientId: number;
+  private _patientId: number;
   private _showBooking = false;
   private _modalId = '';
   constructor(
@@ -74,7 +74,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     }, 300);
   }
   openHistoryDialog() {
-    this.patientId = this.editPatient.patientid;
+    this._patientId = this.editPatient.patientid;
     this.openModal('patientHistory');
   }
   onModalClose($event) {
@@ -87,6 +87,9 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
 
   get showBooking() {
     return this._showBooking;
+  }
+  get patientId() {
+    return this._patientId;
   }
   private defineGridConfig() {
     this.patientRegistrationService.getGridSettings().subscribe(columnConfig => {

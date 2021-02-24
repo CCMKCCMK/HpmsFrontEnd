@@ -11,7 +11,7 @@ export interface Drugs {
   orderCount?: number;
   availableOrder?: number;
   rackNumber?: string | null;
-  vendorId?: number;
+  vendorid?: number;
   soldorders?: number;
   neworders?: number;
   strength?: string | null;

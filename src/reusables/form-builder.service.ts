@@ -14,7 +14,7 @@ export class HpmsFormBuilderService {
       sellingPrice: ['', [Validators.required]],
       orderCount: [0, [Validators.required]],
       rackNumber: ['', [Validators.required]],
-      vendorId: [''],
+      vendorid: [''],
       neworders: [0],
       strength: ['', [Validators.required]],
       dosagepower: ['', [Validators.required]]
@@ -30,7 +30,7 @@ export class HpmsFormBuilderService {
       diseaseid: ['', [Validators.required]],
       doctortoconsult: ['', [Validators.required]],
       dischargedate: [''],
-      generalinstruction: ['', [Validators.required]]
+      generalinstruction: ['']
     });
     return formGroup;
   }
@@ -79,10 +79,10 @@ export class HpmsFormBuilderService {
       consultingFee: ['', [Validators.required]],
       nextVisit: [''],
       generalInstruction: [''],
-      pr: ['', [Validators.required]],
-      temprature: ['', [Validators.required]],
-      bp: ['', [Validators.required]],
-      spo2: ['', [Validators.required]],
+      pr: [''],
+      temprature: [''],
+      bp: [''],
+      spo2: [''],
       doctorsPrescriptionDetails: this.formBuilder.array([
         this.formBuilder.group({
           drugId: ['', [Validators.required]],
@@ -250,10 +250,10 @@ export class HpmsFormBuilderService {
   getVendorForm(): FormGroup {
     const formGroup = this.formBuilder.group({
       vendorname: ['', [Validators.required]],
-      isactive: ['', [Validators.required]],
+      isactive: [''],
       vendorphone: ['', [Validators.required]],
       vendoraddress: ['', [Validators.required]],
-      vendornotes: ['', [Validators.required]]
+      vendornotes: ['']
     });
     return formGroup;
   }

@@ -26,7 +26,7 @@ import { PrescriptionTemplate } from '../../../../app-templates/components/view-
 export class PrescriptionComponent implements OnInit {
   formGroup: FormGroup;
   editPrescription: DoctorsPrescription = <DoctorsPrescription>{};
-  selectedPatientValue: string;
+  selectedPatientValue: number;
   selectedDoctorValue: string;
   selectedDrugValue: string;
   allDrugs: any[] = [];
@@ -45,6 +45,7 @@ export class PrescriptionComponent implements OnInit {
     this.editPrescription = value;
     this.allDrugs = value?.allDrugs;
     this.allFrequency = value?.allFrequency;
+    this.selectedPatientValue = this.editPrescription?.patientId;
   }
   @Input() set templateDataSource(value: PrescriptionTemplate) {
     this.allDrugs = value?.allDrugs;
@@ -96,7 +97,7 @@ export class PrescriptionComponent implements OnInit {
   }
   editDetails() {
     const nextVisit = this.editPrescription.nextVisit ? new Date(this.editPrescription.nextVisit) : new Date();
-    this.selectedPatientValue = this.editPrescription.patientId ? this.editPrescription.patientId.toString() : '';
+    this.selectedPatientValue = this.editPrescription.patientId ? this.editPrescription.patientId : -1;
     this.selectedDoctorValue = this.editPrescription.doctorName ? this.editPrescription.doctorName.toString() : '';
     this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
     this.formGroup.controls['doctorName'].setValue(this.selectedDoctorValue);
@@ -158,13 +159,6 @@ export class PrescriptionComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
-  selectedDoctor() {
-    this.setSelectedItem(this.selectedDoctorValue, 'doctorName');
-  }
-  selectedPatient() {
-    this.setSelectedItem(this.selectedPatientValue, 'patientId');
-  }
-
   get modalId() {
     return this._modalId;
   }
@@ -181,6 +175,12 @@ export class PrescriptionComponent implements OnInit {
       }
     }
     this.doctorsPrescriptionDetails.controls[rowIndex]['controls'].drugId.setValue(newDrugId);
+  }
+  OnSelectedPatientChange($event: PatientRegistration) {
+    if ($event) {
+      this.selectedPatientValue = $event.patientid;
+      this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
+    }
   }
   onSubmit(prescription: DoctorsPrescription) {
     if (this.editPrescription && this.editPrescription.prescId > 0) {

@@ -113,10 +113,10 @@ export class OnlineBookingComponent implements OnInit {
     if (this.data && this.data.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
     }
+    patientBooking.patientid = this.selectedPatientValue || null;
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }
-    patientBooking.patientid = this.selectedPatientValue || null;
     patientBooking.appointmentdate = this.selectedAppointmentDate;
     this.bookingService.savePatient(patientBooking).subscribe();
   }

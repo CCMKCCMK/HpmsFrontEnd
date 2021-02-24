@@ -1,5 +1,10 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-7">
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Drug Details</legend>
@@ -106,14 +111,7 @@
           </hpms-app-select-search>
         </div>
       </fieldset>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-7">
-      <button type="submit" class="btn btn-sm btn-primary-outline"><clr-icon shape="floppy"></clr-icon> Save</button>
-    </div>
-    <div class="clr-col-md-5 tax-details" *ngIf="displayTax">
-      <fieldset class="form-fs-border">
+      <fieldset class="form-fs-border tax-details" *ngIf="displayTax">
         <legend class="form-fs-border">Tax Details</legend>
         <div class="control-group">
           <div class="clr-row">
