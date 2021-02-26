@@ -8,6 +8,7 @@ import { Observable, of } from 'rxjs';
 import { PatientRegistration } from '../model/patient-registration.model';
 import { PatientRegistrationConstants } from '../constant/patient-registration.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { SelectModel } from 'app-hpms/commons/model/select.model';
 
 @Injectable({ providedIn: 'root' })
 export class PatientRegistrationService {
@@ -21,6 +22,13 @@ export class PatientRegistrationService {
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.savePatientRegistrationError);
+      })
+    );
+  }
+  getPatientList(): Observable<SelectModel[]> {
+    return this.baseService.get<SelectModel[]>(ApiUrl.PatientManagement.Registration.getPatientList).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.loadPatientRegistrationError);
       })
     );
   }

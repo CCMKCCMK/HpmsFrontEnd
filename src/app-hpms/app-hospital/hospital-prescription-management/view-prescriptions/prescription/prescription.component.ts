@@ -16,6 +16,7 @@ import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.ser
 import { Extension } from '@shared/extensions/extension';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PrescriptionTemplate } from '../../../../app-templates/components/view-prescription-template/prescription-template/model/prescription-template';
+import { SelectModel } from 'app-hpms/commons/model/select.model';
 
 @Component({
   selector: 'hpms-prescription',
@@ -32,7 +33,7 @@ export class PrescriptionComponent implements OnInit {
   allDrugs: any[] = [];
   drugsDefaultSelectedItems: number[] = [];
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
-  allPatients: PatientRegistration[] = [];
+  allPatients: SelectModel[] = [];
   allDoctors: DoctorRegistration[] = [];
   allFrequency: DrugFrequency[] = [];
   doctorsPresDetails: DoctorsPrescriptionDetail[];
@@ -176,9 +177,9 @@ export class PrescriptionComponent implements OnInit {
     }
     this.doctorsPrescriptionDetails.controls[rowIndex]['controls'].drugId.setValue(newDrugId);
   }
-  OnSelectedPatientChange($event: PatientRegistration) {
+  OnSelectedPatientChange($event: SelectModel) {
     if ($event) {
-      this.selectedPatientValue = $event.patientid;
+      this.selectedPatientValue = $event.value;
       this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
     }
   }
@@ -193,8 +194,8 @@ export class PrescriptionComponent implements OnInit {
     this.prescriptionService.save(prescription).subscribe();
   }
   private setPatientInfo(prescription: DoctorsPrescription) {
-    const patientDetail = this.allPatients.filter(x => x.patientid.toString() === prescription.patientId.toString());
-    prescription.patientPhone = patientDetail[0].contact;
+    const patientDetail = this.allPatients.filter(x => x.value.toString() === prescription.patientId.toString());
+    prescription.patientPhone = '';
     prescription.patientId = prescription.patientId;
     prescription.createdDate = new Date();
   }

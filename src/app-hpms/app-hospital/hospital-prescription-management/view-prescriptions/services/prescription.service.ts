@@ -38,7 +38,7 @@ export class PrescriptionService {
     );
   }
   loadAllPatients() {
-    return this.patientRegistrationService.getAll();
+    return this.patientRegistrationService.getPatientList();
   }
   loadAllDrugs() {
     return this.drugsService.loadDrugsDdl();

@@ -53,7 +53,7 @@
             <label><strong>Select a Patient</strong></label>
             <hpms-app-select-search
               [dataSource]="allPatients"
-              [optionKeys]="{ textField: 'patientname', valueField: 'patientid' }"
+              [optionKeys]="{ textField: 'text', valueField: 'value' }"
               [defaultSelectedItem]="selectedPatientValue"
               (OnSelectedItemChange)="OnSelectedPatientChange($event)"
             >

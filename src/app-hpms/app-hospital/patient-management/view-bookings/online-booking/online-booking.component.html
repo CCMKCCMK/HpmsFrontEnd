@@ -2,7 +2,7 @@
   <hpms-app-select-search
     [disabled]="isEditBooking"
     [dataSource]="allPatients"
-    [optionKeys]="{ textField: 'patientname', valueField: 'patientid' }"
+    [optionKeys]="{ textField: 'text', valueField: 'value' }"
     [defaultSelectedItem]="selectedPatientValue"
     (OnSelectedItemChange)="OnSelectedPatientChange($event)"
   >

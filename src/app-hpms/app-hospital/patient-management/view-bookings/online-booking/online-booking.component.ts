@@ -9,11 +9,11 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-management/patient-registration/services/patient-registration.service';
-import { PatientRegistration } from 'app-hpms/app-hospital/patient-management/patient-registration/model/patient-registration.model';
 import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
 import { Extension } from '@shared/extensions/extension';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { SelectModel } from 'app-hpms/commons/model/select.model';
 
 @Component({
   selector: 'hpms-online-booking',
@@ -30,7 +30,7 @@ export class OnlineBookingComponent implements OnInit {
   selectedBookingValue: string;
   selectedPatientValue: number;
   allDiagnostics: Disease[] = [];
-  allPatients: PatientRegistration[] = [];
+  allPatients: SelectModel[] = [];
   allDoctors: DoctorRegistration[] = [];
   bookingStatusList: string[] = ['', '', ''];
   selectedAppointmentDate: any;
@@ -64,7 +64,7 @@ export class OnlineBookingComponent implements OnInit {
     forkJoin([
       this.bookingService.getAllDoctors(),
       this.bookingService.getAllDiagnostics(),
-      this.patientRegistrationService.getAll()
+      this.patientRegistrationService.getPatientList()
     ]).subscribe(response => {
       this.allDoctors = response[0];
       this.allDiagnostics = response[1];
@@ -104,9 +104,9 @@ export class OnlineBookingComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
-  OnSelectedPatientChange($event: PatientRegistration) {
+  OnSelectedPatientChange($event: SelectModel) {
     if ($event) {
-      this.selectedPatientValue = $event.patientid;
+      this.selectedPatientValue = $event.value;
     }
   }
   onSubmit(patientBooking: PatientBooking) {
