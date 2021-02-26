@@ -8,6 +8,8 @@
     [multiple]="allowMultiSelect"
     [(ngModel)]="selectedItem"
     [searchable]="true"
+    [virtualScroll]="true"
+    [clearable]="true"
   >
     <ng-template ng-option-tmp let-item="item">
       <div [title]="item[optionKeys.textField]">{{ item[optionKeys.textField] }}</div>

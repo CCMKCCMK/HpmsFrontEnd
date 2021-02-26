@@ -20,10 +20,8 @@ export class LoaderService {
 
   hide() {
     this.httpCallCount--;
+    this._loaderState$.next(false);
     if (this.httpCallCount <= 0) {
-      setTimeout(() => {
-        this._loaderState$.next(false);
-      }, 1000);
       this.httpCallCount = 0;
     }
   }
