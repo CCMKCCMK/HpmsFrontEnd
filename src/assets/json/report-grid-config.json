@@ -35,8 +35,13 @@
           "disableSorting": false
         },
         {
-          "name": "Doctortoconsult",
+          "name": "doctortoconsult",
           "displayName": "Consulting Doctor",
+          "disableSorting": false
+        },
+        {
+          "name": "consultingfee",
+          "displayName": "Consulting Fee",
           "disableSorting": false
         },
         {
@@ -60,6 +65,11 @@
         {
           "name": "diseasename",
           "displayName": "Diagnosis",
+          "disableSorting": false
+        },
+        {
+          "name": "consultingfee",
+          "displayName": "Consulting Fee",
           "disableSorting": false
         },
         {

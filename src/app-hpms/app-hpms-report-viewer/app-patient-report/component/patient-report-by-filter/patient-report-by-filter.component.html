@@ -1,6 +1,8 @@
 <clr-accordion>
   <clr-accordion-panel>
-    <clr-accordion-title> Expand/Collapse</clr-accordion-title>
+    <clr-accordion-title>
+      Expand/Collapse <clr-icon shape="export" *ngIf="allowExport" title="Export Report to Excel" (click)="exportToExcel()"></clr-icon
+    ></clr-accordion-title>
     <clr-accordion-content *clrIfExpanded>
       <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search'" (searchClick)="searchItems($event)"></hpms-filter-items>
       <hpms-grid

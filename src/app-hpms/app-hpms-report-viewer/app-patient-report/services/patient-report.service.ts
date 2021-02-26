@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { GridColumns } from '@shared/custom-controls/model/GridColumns';
+import { ExcelConfig } from '@shared/models/excel.config.model';
 import { BaseService } from '@shared/services/base.service';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
 import { ReportRequest } from 'app-hpms/app-hpms-report-viewer/model/report-request.model';
@@ -56,5 +58,24 @@ export class PatientReportService {
         return of([]);
       })
     );
+  }
+  getExcelConfig(columns: GridColumns[], data: PatientBooking[]): ExcelConfig {
+    const excelConfig: ExcelConfig = <ExcelConfig>{};
+    const displayHeaders = columns.map(a => a.displayName);
+    const headerKeys = columns.map(a => a.name);
+    const excelRows = [];
+    data.forEach(item => {
+      const excelData = [];
+      headerKeys.forEach(hdr => {
+        excelData.push(item[hdr]);
+      });
+      excelRows.push(excelData);
+    });
+    excelConfig.header = displayHeaders;
+    excelConfig.data = excelRows;
+    excelConfig.title = 'View List of Patient ';
+    excelConfig.fileNameWithoutExtension = 'Patient Report';
+    excelConfig.sheetName = 'Sheet Patient Report';
+    return excelConfig;
   }
 }
