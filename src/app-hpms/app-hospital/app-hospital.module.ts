@@ -30,6 +30,7 @@ import { BookingCalendarComponent } from './patient-management/view-bookings/boo
 import { BookingResultsComponent } from './patient-management/view-bookings/booking-results/booking-results.component';
 import { OnlineBookingComponent } from './patient-management/view-bookings/online-booking/online-booking.component';
 import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
+import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -43,7 +44,8 @@ const modules = [
   AppCkEditorModule,
   CustomControlsModule,
   AppHpmsRoutingModule,
-  AppAdminModule
+  AppAdminModule,
+  AppHpmsQrCodeModule
 ];
 const components = [
   HpmsHomeComponent,

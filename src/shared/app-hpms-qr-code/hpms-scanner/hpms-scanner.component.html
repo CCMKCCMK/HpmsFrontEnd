@@ -1,0 +1,10 @@
+<zxing-scanner
+  [enable]="scannerEnabled"
+  (camerasFound)="camerasFoundHandler($event)"
+  (camerasNotFound)="camerasNotFoundHandler($event)"
+  (scanSuccess)="scanSuccessHandler($event)"
+  (scanError)="scanErrorHandler($event)"
+  (scanFailure)="scanFailureHandler($event)"
+  (scanComplete)="scanCompleteHandler($event)"
+  [formats]="allowedFormats"
+></zxing-scanner>
