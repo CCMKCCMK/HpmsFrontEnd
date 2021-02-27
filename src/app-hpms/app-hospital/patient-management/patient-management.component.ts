@@ -27,6 +27,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   private _patientId: number;
   private _showBooking = false;
   private _modalId = '';
+  private _openScanner = false;
   constructor(
     private patientRegistrationService: PatientRegistrationService,
     private hpmsContextMenuService: HpmsContextMenuService,
@@ -90,6 +91,15 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   }
   get patientId() {
     return this._patientId;
+  }
+  get openScanner() {
+    return this._openScanner;
+  }
+  OpenScanner() {
+    this._openScanner = false;
+    setTimeout(() => {
+      this._openScanner = true;
+    }, 500);
   }
   private defineGridConfig() {
     this.patientRegistrationService.getGridSettings().subscribe(columnConfig => {

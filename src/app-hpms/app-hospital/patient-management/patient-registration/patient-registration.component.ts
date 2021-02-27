@@ -7,7 +7,8 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
-import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { QrCodeConfig, RoutePaths } from 'app-hpms/constants/App.Enums';
+import { QrCodeHelperService } from '@shared/app-hpms-qr-code/services/qr-code-helper.service';
 
 @Component({
   selector: 'hpms-patient-registration',
@@ -30,7 +31,8 @@ export class PatientRegistrationComponent implements OnInit {
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private patientRegistrationService: PatientRegistrationService,
     private fieldHelperService: FieldHelperService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private qrCodeHelperService: QrCodeHelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientRegistration);
   }
@@ -40,7 +42,8 @@ export class PatientRegistrationComponent implements OnInit {
   }
   dataForm() {
     this.selectedGender = this.data.gender ? this.data.gender : '-1';
-    this.selectedDob = this.data.dob ? this.data.dob : '';
+    const selectedDob = this.data.dob ? this.data.dob : '';
+    this.selectedDob = this.fieldHelperService.displayDateFormat(selectedDob);
     this.formGroup.controls['gender'].setValue(this.selectedGender);
     this.formGroup.controls['patientname'].setValue(this.data.patientname ? this.data.patientname : '');
     this.formGroup.controls['age'].setValue(this.data.age ? this.data.age.toString() : '0');
@@ -74,14 +77,23 @@ export class PatientRegistrationComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.patientRegistrationService.save(data).subscribe(() => {
-      if (data.patientid === 0) {
-        this.data = <PatientRegistration>{};
-        this.createForm();
-      }
+    this.patientRegistrationService.save(data).subscribe(patientId => {
+      data['patientid'] = patientId;
+      this.data = data;
     });
   }
-  // private setSelectedItem(event, key) {
-  //   this.formGroup.controls[key].setValue(event);
-  // }
+  get qrCodeContent() {
+    if (!this.data?.patientid || this.data?.patientid <= 0) {
+      return '';
+    }
+    const patientId = this.data?.patientid;
+    const qrContentArray = [];
+    for (let index = 0; index < QrCodeConfig.dataOccurance; index++) {
+      qrContentArray.push(patientId);
+    }
+    return qrContentArray.join(',');
+  }
+  downloadQrCode() {
+    this.qrCodeHelperService.downloadQrCode(this.qrCodeContent);
+  }
 }

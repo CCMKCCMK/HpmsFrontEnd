@@ -105,7 +105,10 @@ export class DrugsComponent implements OnInit {
     if (!this.formGroup.valid || !isValidDrug) {
       return;
     }
-    this.drugsService.saveDrugs(drug).subscribe();
+    this.drugsService.saveDrugs(drug).subscribe(drugId => {
+      drug['drugId'] = drugId;
+      this.data = drug;
+    });
   }
   OnSelectedVendorChange($event: VendorDetails) {
     if ($event) {

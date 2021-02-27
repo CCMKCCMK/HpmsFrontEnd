@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { environment } from '@environments/environment';
 
 @Component({
   selector: 'hpms-qr-code-generator',
@@ -28,15 +29,12 @@ export class HpmsQrCodeGeneratorComponent implements AfterViewInit {
   @Input() fill = '#333333'; //sets color for QR Code
   @Input() back = '#ffffff'; //QRCode back ground color
   @Input() mode = 'label';
-  @Input() label = 'VIGO';
+  @Input() label = environment.QRLabel;
   @Input() fontcolor = '#333333'; //Sets Color label inside QR
   constructor() {}
 
-  @ViewChild('imgBuffer')
-  imageElement: ElementRef;
-
   ngAfterViewInit(): void {
-    setTimeout(() => (this.imgNativeElement = this.imageElement.nativeElement), 500);
+    //  setTimeout(() => (this.imgNativeElement = this.imageElement.nativeElement), 500);
   }
 
   /**
@@ -49,17 +47,9 @@ export class HpmsQrCodeGeneratorComponent implements AfterViewInit {
       reader.readAsDataURL(event.target.files[0]); // read file as data url
       reader.onload = (event2: any) => {
         // called once readAsDataURL is completed
-        this.imageElement.nativeElement.src = event2.target.result;
-        this.imgNativeElement = this.imageElement.nativeElement;
+        //  this.imageElement.nativeElement.src = event2.target.result;
+        // this.imgNativeElement = this.imageElement.nativeElement;
       };
-    }
-  }
-
-  get image() {
-    if (!!this.imageText && this.imageText.length > 0) {
-      return this.imageText;
-    } else {
-      return this.imgNativeElement;
     }
   }
 }

@@ -8,5 +8,6 @@ export const environment = {
   apiBaseUrl: 'http://localhost:50136/api/', // 'http://hpmsapi.sumerakadentalland.in/api/',
   hpmsChatHub: 'https://hpmscoreapi.vinayagapolyclinic.com/api/hpmsChatHub',
   lockUserOnNNumberOfAttempt: 5,
-  productName: 'VIGO Health Care'
+  productName: 'VIGO Health Care',
+  QRLabel: 'VIGO'
 };

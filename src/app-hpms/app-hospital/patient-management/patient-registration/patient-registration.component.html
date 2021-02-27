@@ -1,6 +1,7 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
     <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+      <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
       <clr-input-container>
         <label>Name</label>
         <input clrInput placeholder="Name" type="text" formControlName="patientname" />
@@ -20,16 +21,7 @@
       </clr-select-container>
       <clr-date-container>
         <label>Date of Birth</label>
-        <input
-          type="date"
-          clrDate
-          readonly
-          placeholder="Date of Birth"
-          [(ngModel)]="selectedDob"
-          [min]="dateFieldConfig.fieldMinDate"
-          formControlName="dob"
-          [max]="dateFieldConfig.fieldMaxDate"
-        />
+        <input type="date" clrDate readonly placeholder="Date of Birth" [(ngModel)]="selectedDob" formControlName="dob" />
         <clr-control-error *ngIf="!formGroup.controls['dob'].valid && formGroup.controls['dob'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
@@ -63,8 +55,13 @@
         <label>Custom Id</label>
         <input clrInput placeholder="Custom Id" type="text" formControlName="customid" />
       </clr-input-container>
-
-      <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+      <p *ngIf="qrCodeContent">
+        <span class="btn btn-sm btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
+          <clr-icon shape="download"></clr-icon>
+        </span>
+        <br />
+        <hpms-qr-code-generator [text]="qrCodeContent"></hpms-qr-code-generator>
+      </p>
     </form>
   </div>
 </div>

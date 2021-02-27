@@ -4,7 +4,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { Drugs } from '../drugs/model/drugs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError, map, tap } from 'rxjs/operators';
 import { DrugsConstants } from '../constants/drugs-constants';
 import { Observable } from 'rxjs';
 import { DatePipe } from '@angular/common';
@@ -14,7 +14,7 @@ export class DrugsService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   saveDrugs(drug: Drugs) {
     return this.baseService.post(ApiUrl.saveDrugs, drug).pipe(
-      map(() => {
+      tap(() => {
         this.snackBarService.successNotification('Drug', DrugsConstants.message.success.drugsSavedMessage);
       }),
       catchError(err => {

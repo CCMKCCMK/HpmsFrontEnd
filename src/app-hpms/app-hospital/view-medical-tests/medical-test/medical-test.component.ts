@@ -72,7 +72,10 @@ export class MedicalTestComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.medicalTestService.saveMedicalTest(labMedicalTest).subscribe();
+    this.medicalTestService.saveMedicalTest(labMedicalTest).subscribe(testId => {
+      labMedicalTest['testId'] = testId;
+      this.data = labMedicalTest;
+    });
   }
   get displayTax() {
     return this.data && this.data.testId > 0;

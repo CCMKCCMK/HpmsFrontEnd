@@ -3,7 +3,7 @@ import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { catchError, map } from 'rxjs/operators';
+import { catchError, map, tap } from 'rxjs/operators';
 
 import { LabMedicalTests } from '../model/lab-medical-tests';
 import { MedicalTestConstants } from '../constants/medical-test-constants';
@@ -15,7 +15,7 @@ export class MedicalTestService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   saveMedicalTest(data: LabMedicalTests) {
     return this.baseService.post(ApiUrl.saveMedicalTest, data).pipe(
-      map(() => {
+      tap(() => {
         this.snackBarService.successNotification('Medical Test', MedicalTestConstants.message.success.savedMessage);
       }),
       catchError(err => {

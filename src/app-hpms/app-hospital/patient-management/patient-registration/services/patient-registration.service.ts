@@ -17,7 +17,7 @@ export class PatientRegistrationService {
   save(data: PatientRegistration) {
     this._patients = [];
     return this.baseService.post(ApiUrl.PatientManagement.Registration.save, data).pipe(
-      map(() => {
+      tap(() => {
         this.snackBarService.successNotification('Patient', PatientRegistrationConstants.message.success.PatientRegistrationMessage);
       }),
       catchError(err => {

@@ -81,3 +81,7 @@ export enum RoutePaths {
   mBillTemplate = 'mBillTemplate',
   lBillTemplate = 'lBillTemplate'
 }
+export enum QrCodeConfig {
+  dataOccurance = 100,
+  qrCodeFileName = 'VIGO-QR-Codes.pdf'
+}
