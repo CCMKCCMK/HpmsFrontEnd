@@ -20,6 +20,7 @@ export class RouteAccessPermissionService {
         tap(menus => {
           let menusString = JSON.stringify(menus);
           menusString = menusString.toLowerCase();
+          routeName = '"' + 'path' + '":"' + +routeName + '"';
           if (!(menusString.indexOf(routeName.toLowerCase()) > -1)) {
             this._hasPermission$.next(false);
           }
