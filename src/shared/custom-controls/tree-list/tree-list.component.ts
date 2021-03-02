@@ -31,10 +31,10 @@ export class TreeListComponent {
   }
   private setDefaultItem() {
     this.treeData.forEach(treeItem => {
-      this.setSelectedMenuItems(treeItem);
+      this.setSelectedDefaultMenuItems(treeItem);
     });
   }
-  private setSelectedMenuItems(treeItem: any) {
+  private setSelectedDefaultMenuItems(treeItem: any) {
     const hasItem = this._defaultSelection.find(x => x[this.defaultMatchKey] === treeItem[this.sourceMatchKey]);
     treeItem[this.selectionKey] = hasItem ? 1 : 0;
     const children = treeItem.node;
@@ -44,7 +44,7 @@ export class TreeListComponent {
     for (let index = 0; index < children.length; index++) {
       const hasItem = this._defaultSelection.find(x => x[this.defaultMatchKey] === children[index][this.sourceMatchKey]);
       children[index][this.selectionKey] = hasItem ? 1 : 0;
-      this.setSelectedMenuItems(children[index]);
+      this.setSelectedDefaultMenuItems(children[index]);
     }
   }
   private EmitSelectedItems() {
