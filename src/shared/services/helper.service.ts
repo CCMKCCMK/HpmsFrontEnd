@@ -79,7 +79,7 @@ export class HelperService {
   }
   getUserMenus(): RouteData[] {
     const storageItem = this.getLocalStorage(StorageKey.UserMenu);
-    return JSON.parse(storageItem) || undefined;
+    return storageItem ? JSON.parse(storageItem) : undefined;
   }
   setLocalStorage(key: string, value: any) {
     localStorage.setItem(key, value);

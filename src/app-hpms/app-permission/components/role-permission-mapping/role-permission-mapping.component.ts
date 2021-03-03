@@ -8,6 +8,7 @@ import { MenuTreeService } from 'app-hpms/app-permission/services/menu-tree.serv
 import { forkJoin } from 'rxjs';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-permission-helper.service';
 
 @Component({
   selector: 'hpms-role-permission-mapping',
@@ -15,7 +16,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
   styleUrls: ['./role-permission-mapping.component.scss'],
   providers: [MenuTreeService]
 })
-export class RolePermissionMappingComponent implements OnInit {
+export class RolePermissionMappingComponent extends RoutePermissionHelper implements OnInit {
   optionKeys: AppSelectOptionKeys = { valueField: 'roleId', textField: 'roleName' };
   roleList: Role[];
   private defaultSelectedMenus: UserRoleMenuPermission[] = [];
@@ -23,11 +24,14 @@ export class RolePermissionMappingComponent implements OnInit {
   selectedMenus: RouteData[] = [];
   dataSource: RouteData[] = [];
   private loadMenuList = false;
+
+  private maxHierarchyDepth = 4;
   constructor(
     private userRoleMappingService: UserRoleMappingService,
     private menuTreeService: MenuTreeService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
+    super();
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.rpermissionHome);
   }
 
@@ -60,13 +64,7 @@ export class RolePermissionMappingComponent implements OnInit {
   get selectedMenusOnLoad() {
     return this.defaultSelectedMenus;
   }
-  private loadDefaults() {
-    forkJoin([this.menuTreeService.getMenus(), this.userRoleMappingService.getRoles()]).subscribe(response => {
-      this.dataSource = response[0];
-      this.roleList = response[1];
-      this.loadMenuList = true;
-    });
-  }
+
   selectedItemChange($event) {
     this.selectedMenus = $event;
   }
@@ -74,9 +72,37 @@ export class RolePermissionMappingComponent implements OnInit {
     if (this.disableSave) {
       return;
     }
+    this.updateSelectedMenusBeforeSave();
     this.userRoleMappingService.save(this.selectedRole.roleId, this.selectedMenus).subscribe();
   }
   get disableSave() {
     return !this.selectedRole || !this.selectedMenus || this.selectedMenus.length === 0;
+  }
+  private loadDefaults() {
+    forkJoin([this.menuTreeService.getMenus(), this.userRoleMappingService.getRoles()]).subscribe(response => {
+      this.dataSource = response[0];
+      this.roleList = response[1];
+      this.loadMenuList = true;
+    });
+  }
+  private updateSelectedMenusBeforeSave() {
+    for (let index = 0; index < this.maxHierarchyDepth; index++) {
+      this.updateSelectedMenus();
+    }
+  }
+  private updateSelectedMenus() {
+    if (!this.selectedMenus || this.selectedMenus.length === 0) {
+      return;
+    }
+    this.selectedMenus.forEach(selectedMenu => {
+      const parentNode = this.flatRouteItems.find(x => x?.path === selectedMenu?.path);
+      const parentExists = this.selectedMenus.some(x => x.path === parentNode?.parentPath);
+      if (!parentExists) {
+        this.selectedMenus.push({
+          path: parentNode?.parentPath,
+          isSelected: false
+        });
+      }
+    });
   }
 }
