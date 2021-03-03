@@ -29,8 +29,8 @@ export class HpmsQrCodeGeneratorComponent implements AfterViewInit {
   @Input() fill = '#333333'; //sets color for QR Code
   @Input() back = '#ffffff'; //QRCode back ground color
   @Input() mode = 'label';
-  @Input() label = environment.QRLabel;
-  @Input() fontcolor = '#333333'; //Sets Color label inside QR
+  @Input() label = '';//environment.QRLabel;
+  @Input() fontcolor = '#d91212'; //Sets Color label inside QR
   constructor() {}
 
   ngAfterViewInit(): void {
