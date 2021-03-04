@@ -1,6 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
-import { environment } from '@environments/environment';
-
+import { AfterViewInit, Component, Input } from '@angular/core';
 @Component({
   selector: 'hpms-qr-code-generator',
   templateUrl: './hpms-qr-code-generator.component.html',
@@ -29,7 +27,7 @@ export class HpmsQrCodeGeneratorComponent implements AfterViewInit {
   @Input() fill = '#333333'; //sets color for QR Code
   @Input() back = '#ffffff'; //QRCode back ground color
   @Input() mode = 'label';
-  @Input() label = '';//environment.QRLabel;
+  @Input() label = ''; //environment.QRLabel;
   @Input() fontcolor = '#d91212'; //Sets Color label inside QR
   constructor() {}
 
