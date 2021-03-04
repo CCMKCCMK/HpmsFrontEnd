@@ -13,8 +13,12 @@
             New Patient
             <clr-icon shape="plus"></clr-icon>
           </button>
-          <button (click)="OpenScanner()" class="btn btn-sm btn-success-outline pull-right">
-            Scan Qr Code
+          <button (click)="OpenScanner('PatientBooking')" class="btn btn-sm btn-success-outline pull-right">
+            New Booking
+            <clr-icon shape="video-camera"></clr-icon>
+          </button>
+          <button (click)="OpenScanner('PatientHistory')" class="btn btn-sm btn-success-outline pull-right">
+            View History
             <clr-icon shape="video-camera"></clr-icon>
           </button>
         </div>
@@ -62,4 +66,4 @@
 >
   <hpms-view-patient-history *ngIf="modalId === 'patientHistory'" [dataSource]="patientId"></hpms-view-patient-history>
 </hpms-sliding-modal>
-<hpms-scanner *ngIf="openScanner" [OpenScannerWindow]="openScanner"></hpms-scanner>
+<hpms-scanner *ngIf="openScanner" [OpenScannerWindow]="openScanner" (scannedText)="scannedText($event)"></hpms-scanner>

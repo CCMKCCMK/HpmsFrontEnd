@@ -85,3 +85,7 @@ export enum QrCodeConfig {
   dataOccurance = 100,
   qrCodeFileName = 'VIGO-QR-Codes.pdf'
 }
+export enum QrCodeScannerSearchType {
+  PatientBooking = 'PatientBooking',
+  PatientHistory = 'PatientHistory'
+}

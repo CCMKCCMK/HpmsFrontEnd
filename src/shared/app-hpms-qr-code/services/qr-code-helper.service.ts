@@ -31,8 +31,7 @@ export class QrCodeHelperService {
       text: qrCodeContent,
       rounded: 10,
       quiet: 2,
-      mode: 'label',
-      label: environment.QRLabel
+      mode: 'plain'
     });
     this.generatePDF(qrCodeConfig);
   }

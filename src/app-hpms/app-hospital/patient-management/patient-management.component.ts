@@ -8,7 +8,7 @@ import { PatientRegistrationConstants } from './patient-registration/constant/pa
 import { SearchListPatinet } from 'app-hpms/constants/query-filter.constant';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
-import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { QrCodeScannerSearchType, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { PatientBooking } from './view-bookings/online-booking/models/patient-booking';
 
 @Component({
@@ -28,6 +28,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   private _showBooking = false;
   private _modalId = '';
   private _openScanner = false;
+  private qrCodeScannerSearchType: QrCodeScannerSearchType = QrCodeScannerSearchType.PatientBooking;
   constructor(
     private patientRegistrationService: PatientRegistrationService,
     private hpmsContextMenuService: HpmsContextMenuService,
@@ -95,11 +96,31 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   get openScanner() {
     return this._openScanner;
   }
-  OpenScanner() {
+  OpenScanner($event: string) {
     this._openScanner = false;
+    this.qrCodeScannerSearchType = QrCodeScannerSearchType[$event];
     setTimeout(() => {
       this._openScanner = true;
     }, 500);
+  }
+  scannedText($event) {
+    if ($event) {
+      const patientIds = $event.split(',');
+      const patientId = patientIds.length > 0 ? parseInt(patientIds[0], 10) : -1;
+      if (patientId > 0) {
+        this.editPatient['patientid'] = patientId;
+        this.scannerSearchOperation();
+      }
+    }
+  }
+  private scannerSearchOperation() {
+    if (this.qrCodeScannerSearchType === QrCodeScannerSearchType.PatientBooking) {
+      this.openBookingDialog();
+      return;
+    }
+    if (this.qrCodeScannerSearchType === QrCodeScannerSearchType.PatientHistory) {
+      this.openHistoryDialog();
+    }
   }
   private defineGridConfig() {
     this.patientRegistrationService.getGridSettings().subscribe(columnConfig => {

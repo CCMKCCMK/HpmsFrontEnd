@@ -20,15 +20,12 @@ export class HpmsScannerComponent implements AfterViewInit {
   @ViewChild('scanner', { static: false })
   scanner: ZXingScannerComponent;
 
-  ngAfterViewInit(){
+  ngAfterViewInit() {
     this.initScanner();
   }
 
   scanSuccessHandler($event) {
-    this.scannerEnabled = false
-    this.opened = false;
-    this.scanner.scanStop();
-    this.resetScanner();
+    this.close();
     this.scannedText.emit($event);
   }
 

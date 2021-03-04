@@ -22,8 +22,11 @@ export class HpmsQrCodeGeneratorComponent implements AfterViewInit {
   imageAsCode = false;
   imageText = '';
   imgNativeElement = undefined;
+  qrCodeText = '';
   @Input() size = 400;
-  @Input() text = 'testdata';
+  @Input() set text(value: string) {
+    this.qrCodeText = value;
+  }
   @Input() fill = '#333333'; //sets color for QR Code
   @Input() back = '#ffffff'; //QRCode back ground color
   @Input() mode = 'label';
