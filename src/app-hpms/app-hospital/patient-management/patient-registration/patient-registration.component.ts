@@ -87,7 +87,7 @@ export class PatientRegistrationComponent implements OnInit {
       return '';
     }
     const patientId = this.data?.patientid;
-    const qrContentArray = [];
+    const qrContentArray = [QrCodeConfig.qrCodePatientPrefix];
     for (let index = 0; index < QrCodeConfig.dataOccurance; index++) {
       qrContentArray.push(patientId);
     }

@@ -7,9 +7,10 @@ import { ClarityModule } from '@clr/angular';
 import { HpmsHeaderComponent } from './hpms-header/hpms-header.component';
 import { AboutComponent } from './about/about.component';
 import { DataValidatorComponent } from './data-validator/data-validator.component';
+import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
 const components = [HpmsFooterComponent, HpmsNavbarComponent, HpmsHeaderComponent, AboutComponent, DataValidatorComponent];
 @NgModule({
-  imports: [CommonModule, RouterModule, ClarityModule],
+  imports: [CommonModule, RouterModule, ClarityModule, AppHpmsQrCodeModule],
   declarations: components,
   exports: components
 })

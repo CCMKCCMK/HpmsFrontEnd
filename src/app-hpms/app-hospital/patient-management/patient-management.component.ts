@@ -8,8 +8,10 @@ import { PatientRegistrationConstants } from './patient-registration/constant/pa
 import { SearchListPatinet } from 'app-hpms/constants/query-filter.constant';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
-import { QrCodeScannerSearchType, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { QrCodeConfig, QrCodeScannerType, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { PatientBooking } from './view-bookings/online-booking/models/patient-booking';
+import { QrScannerService } from '@shared/app-hpms-qr-code/services/qr-scanner.service';
+import { QrScannerResult } from '@shared/app-hpms-qr-code/model/qr-scanner-result.model';
 
 @Component({
   selector: 'hpms-patient-management',
@@ -28,17 +30,19 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   private _showBooking = false;
   private _modalId = '';
   private _openScanner = false;
-  private qrCodeScannerSearchType: QrCodeScannerSearchType = QrCodeScannerSearchType.PatientBooking;
+  private qrCodeScannerSearchType: QrCodeScannerType = QrCodeScannerType.PatientBooking;
   constructor(
     private patientRegistrationService: PatientRegistrationService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private qrScannerService: QrScannerService
   ) {
     super();
   }
 
   ngOnInit() {
     this.loadDefaults();
+    this.subscribeQrScannerResult();
   }
   onGridRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
@@ -98,7 +102,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   }
   OpenScanner($event: string) {
     this._openScanner = false;
-    this.qrCodeScannerSearchType = QrCodeScannerSearchType[$event];
+    this.qrCodeScannerSearchType = QrCodeScannerType[$event];
     setTimeout(() => {
       this._openScanner = true;
     }, 500);
@@ -106,7 +110,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   scannedText($event) {
     if ($event) {
       const patientIds = $event.split(',');
-      const patientId = patientIds.length > 0 ? parseInt(patientIds[0], 10) : -1;
+      const patientId = patientIds.length > 0 ? parseInt(patientIds[1], 10) : -1;
       if (patientId > 0) {
         this.editPatient['patientid'] = patientId;
         this.scannerSearchOperation();
@@ -114,11 +118,11 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     }
   }
   private scannerSearchOperation() {
-    if (this.qrCodeScannerSearchType === QrCodeScannerSearchType.PatientBooking) {
+    if (this.qrCodeScannerSearchType === QrCodeScannerType.PatientBooking) {
       this.openBookingDialog();
       return;
     }
-    if (this.qrCodeScannerSearchType === QrCodeScannerSearchType.PatientHistory) {
+    if (this.qrCodeScannerSearchType === QrCodeScannerType.PatientHistory) {
       this.openHistoryDialog();
     }
   }
@@ -165,5 +169,16 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     setTimeout(() => {
       this._modalId = modalId;
     }, 300);
+  }
+  private subscribeQrScannerResult() {
+    this.qrScannerService
+      .qrScannerResult()
+      .pipe(filter((result: QrScannerResult) => result && result?.scannedText.indexOf(QrCodeConfig.qrCodePatientPrefix) > -1))
+      .subscribe((result: QrScannerResult) => {
+        if (result?.scannerType) {
+          this.qrCodeScannerSearchType = QrCodeScannerType[result?.scannerType];
+          this.scannedText(result?.scannedText);
+        }
+      });
   }
 }

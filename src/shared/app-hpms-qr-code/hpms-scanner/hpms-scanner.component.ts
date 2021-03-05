@@ -1,5 +1,8 @@
 import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { ZXingScannerComponent } from '@zxing/ngx-scanner';
+import { delay, tap } from 'rxjs/operators';
+import { filter } from 'rxjs/operators';
+import { QrScannerService } from '../services/qr-scanner.service';
 @Component({
   selector: 'hpms-scanner',
   templateUrl: './hpms-scanner.component.html',
@@ -15,17 +18,19 @@ export class HpmsScannerComponent implements AfterViewInit {
   }
   @Output() scannedText: EventEmitter<any> = new EventEmitter();
 
-  //allowedFormats = [BarcodeFormat.QR_CODE, BarcodeFormat.EAN_13, BarcodeFormat.CODE_128, BarcodeFormat.DATA_MATRIX /*, ...*/];
-
   @ViewChild('scanner', { static: false })
   scanner: ZXingScannerComponent;
 
+  constructor(private qrScannerService: QrScannerService) {
+    this.subscribeScanner();
+  }
   ngAfterViewInit() {
     this.initScanner();
   }
 
   scanSuccessHandler($event) {
     this.close();
+    this.qrScannerService.setQrScannerResult($event);
     this.scannedText.emit($event);
   }
 
@@ -44,7 +49,7 @@ export class HpmsScannerComponent implements AfterViewInit {
   close() {
     this.opened = false;
     this.scannerEnabled = false;
-    this.scanner.scanStop();
+    this.scanner?.scanStop();
     this.resetScanner();
   }
 
@@ -55,5 +60,20 @@ export class HpmsScannerComponent implements AfterViewInit {
   }
   private resetScanner() {
     this.scanner?.reset();
+  }
+  private subscribeScanner() {
+    this.qrScannerService
+      .qrScannerOpenResult()
+      .pipe(
+        filter(x => x),
+        tap(() => {
+          this.scannerEnabled = true;
+          this.opened = true;
+        }),
+        delay(200)
+      )
+      .subscribe(() => {
+        this.initScanner();
+      });
   }
 }

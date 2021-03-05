@@ -83,9 +83,10 @@ export enum RoutePaths {
 }
 export enum QrCodeConfig {
   dataOccurance = 100,
+  qrCodePatientPrefix = 'HPMSPTQR',
   qrCodeFileName = 'VIGO-QR-Codes.pdf'
 }
-export enum QrCodeScannerSearchType {
+export enum QrCodeScannerType {
   PatientBooking = 'PatientBooking',
   PatientHistory = 'PatientHistory'
 }

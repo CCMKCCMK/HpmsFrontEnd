@@ -24,6 +24,12 @@
         <clr-icon shape="caret down"></clr-icon>
       </button>
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
+        <span clrDropdownItem (click)="OpenScanner('PatientBooking')" title="Patient Booking"
+          ><clr-icon shape="video-camera"></clr-icon> New Patient Booking</span
+        >
+        <span clrDropdownItem (click)="OpenScanner('PatientHistory')" title="Patient History"
+          ><clr-icon shape="video-camera"></clr-icon> View Patient History</span
+        >
         <span clrDropdownItem (click)="about()" title="About"><clr-icon shape="tablet"></clr-icon> About</span>
         <span clrDropdownItem (click)="logout()" title="Sign Out"><clr-icon shape="logout"></clr-icon> Log out</span>
       </clr-dropdown-menu>
@@ -32,3 +38,4 @@
 </clr-header>
 <hpms-about [showAbout]="showAbout"></hpms-about>
 <hpms-data-validator *ngIf="activeMenuPath !== 'hpmsAdmin'"></hpms-data-validator>
+<hpms-scanner></hpms-scanner>
