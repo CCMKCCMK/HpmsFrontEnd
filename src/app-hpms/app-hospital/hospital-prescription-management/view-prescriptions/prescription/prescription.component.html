@@ -58,7 +58,6 @@
               (OnSelectedItemChange)="OnSelectedPatientChange($event)"
             >
             </hpms-app-select-search>
-            
           </div>
           <div class="clr-col-md-3">
             <clr-input-container>
@@ -110,7 +109,7 @@
             </clr-input-container>
           </div>
           <div class="clr-col-md-6">
-            <button type="button" title="Add new Drug" class="btn btn-sm btn-primary-outline pull-right" (click)="addDrug()">
+            <button type="button" title="Add new Drug" class="btn btn-sm btn-primary pull-right" (click)="addDrug()">
               <clr-icon shape="plus"></clr-icon>
               Add New Drug
             </button>
@@ -118,7 +117,7 @@
         </div>
         <div class="clr-row" *ngIf="isDetailsLoaded" id="billHeader">
           <div class="clr-col-md-12">
-            <table class="table">
+            <table class="table" id="detailsTable">
               <thead>
                 <tr>
                   <th>Action</th>
@@ -130,17 +129,12 @@
               </thead>
               <tbody formArrayName="doctorsPrescriptionDetails">
                 <tr *ngFor="let item of doctorsPrescriptionDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
-                  <td>
-                    <button
-                      type="button"
-                      title="Remove Drug"
-                      class="btn btn-danger-outline btn-remove-column"
-                      (click)="deleteDrug(pointIndex)"
-                    >
+                  <td class="btn-remove-column">
+                    <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline" (click)="deleteDrug(pointIndex)">
                       <clr-icon shape="times-circle"></clr-icon>
                     </button>
                   </td>
-                  <td class="drug-column">
+                  <td class="item-Select-column">
                     <hpms-app-select-search
                       [dataSource]="allDrugs"
                       [optionKeys]="optionKeys"
@@ -150,22 +144,27 @@
                     </hpms-app-select-search>
                     <input type="hidden" formControlName="drugId" />
                   </td>
-                  <td>
+                  <td class="details-input-column-one">
                     <clr-input-container>
-                      <input class="quantity-column" clrInput placeholder="Quantity" type="number" formControlName="medicineCount" />
+                      <input
+                        class="details-input-value-one"
+                        clrInput
+                        placeholder="Quantity"
+                        type="number"
+                        formControlName="medicineCount"
+                      />
                     </clr-input-container>
                   </td>
-                  <td>
-                    <clr-select-container class="frequncy-column">
-                      <label>Select a Frequency</label>
+                  <td class="presc-column">
+                    <clr-select-container class="frequency-margin">
                       <select clrSelect name="frequency" formControlName="frequency">
                         <option value="-1">None</option>
                         <option *ngFor="let item of allFrequency" [ngValue]="item.frequency">{{ item.frequency }}</option>
                       </select>
                     </clr-select-container>
                   </td>
-                  <td>
-                    <clr-textarea-container>
+                  <td class="presc-column">
+                    <clr-textarea-container class="instruction-margin">
                       <textarea clrTextarea placeholder="Instructions" formControlName="instructions"></textarea>
                     </clr-textarea-container>
                   </td>

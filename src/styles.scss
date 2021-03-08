@@ -2,6 +2,10 @@
 @import '~@ng-select/ng-select/themes/material.theme.css';
 $fa-font-path: '~font-awesome/fonts';
 @import '~font-awesome/scss/font-awesome';
+@mixin quantity-price-input {
+  width: 4rem;
+  margin-top: -0.4rem !important;
+}
 ::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
   border-radius: 10px;
@@ -101,21 +105,39 @@ legend.form-fs-border {
 .card-block {
   min-height: 3rem !important;
 }
-.drug-column {
-  width: 18rem !important;
+#detailsTable {
+  tbody {
+    td {
+      border: none;
+      padding: 0;
+    }
+  }
+}
+
+.item-Select-column {
+  width: 90%;
   display: inline-block;
-  margin-top: 1.6rem;
 }
-.quantity-column {
-  width: 4rem !important;
-  margin-top: 0.8rem;
+.details-input-value-one {
+  @include quantity-price-input();
 }
-.frequncy-column {
-  margin-top: 0.3rem;
+.details-input-value-two {
+  width: 3rem;
+}
+
+.details-input-column-one {
+  width: 1%;
+}
+.details-input-column-two {
+  width: 2%;
+}
+.details-input-column-three {
+  width: 3%;
 }
 .btn-remove-column {
-  margin-top: 1.2rem !important;
+  width: 1%;
 }
+
 body > div > div > div.formio-dialog-content > div.component-edit-container > div:nth-child(1) > div:nth-child(2) > div > a {
   display: none !important;
 }
