@@ -9,6 +9,7 @@ import { environment } from '@environments/environment';
 export class AboutComponent implements OnInit {
   opened = false;
   productName = environment.productName;
+  version = environment.version;
   @Input() set showAbout(value: boolean) {
     this.opened = value;
   }
