@@ -53,7 +53,11 @@
   [modalSize]="'lg'"
   (onModalClose)="onUserRegModalClose($event)"
 >
-  <hpms-user-registration *ngIf="modalId === 'userRegistration'" [dataSource]="userData"></hpms-user-registration>
+  <hpms-user-registration
+    *ngIf="modalId === 'userRegistration'"
+    [dataSource]="userData"
+    (closeEdit)="onUserRegModalClose($event)"
+  ></hpms-user-registration>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [modalId]="'taxMaster'"
@@ -63,5 +67,9 @@
   [modalSize]="'lg'"
   (onModalClose)="onTaxMasterModalClose($event)"
 >
-  <hpms-tax-master *ngIf="modalId === 'taxMaster'" [dataSource]="taxMasterData"></hpms-tax-master>
+  <hpms-tax-master
+    *ngIf="modalId === 'taxMaster'"
+    [dataSource]="taxMasterData"
+    (closeEdit)="onTaxMasterModalClose($event)"
+  ></hpms-tax-master>
 </hpms-sliding-modal>

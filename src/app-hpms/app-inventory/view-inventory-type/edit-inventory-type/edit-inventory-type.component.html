@@ -1,0 +1,10 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <clr-input-container>
+    <label>Name</label>
+    <input clrInput placeholder="Name" type="text" formControlName="name" />
+    <clr-control-error *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+      {{ getErrorMessage() }}
+    </clr-control-error>
+  </clr-input-container>
+</form>

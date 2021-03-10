@@ -1,5 +1,5 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <h2>Edit Pharmacy Details</h2>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
   <clr-input-container>
     <label>Name</label>
     <input clrInput placeholder="Name" type="text" formControlName="name" />
@@ -28,6 +28,4 @@
       {{ getErrorMessage() }}
     </clr-control-error>
   </clr-input-container>
-
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
 </form>

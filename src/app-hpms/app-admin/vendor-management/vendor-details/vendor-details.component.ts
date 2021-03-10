@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
@@ -21,6 +21,7 @@ export class VendorDetailsComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private vendorManagementService: VendorManagementService,
@@ -56,11 +57,6 @@ export class VendorDetailsComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.vendorManagementService.save(data).subscribe(() => {
-      if (data.vendorid === 0) {
-        this.data = <VendorDetails>{};
-        this.createForm();
-      }
-    });
+    this.vendorManagementService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
 }

@@ -10,7 +10,7 @@ import { DrugDosageComponent } from './prescription-management/drug-dosage/drug-
 import { DrugFrequencyComponent } from './prescription-management/drug-frequency/drug-frequency.component';
 import { HospitalManagementComponent } from './hospital-management/hospital-management.component';
 import { PrescriptionManagementComponent } from './prescription-management/prescription-management.component';
-import { AppAdminRoutingModule } from './app-admin.routing.module';
+import { ApprouteConfigModule } from './app-admin.routing.module';
 import { RegisterPharmacyDetailComponent } from './pharmacy-management/register-pharmacy-detail/register-pharmacy-detail.component';
 import { PharmacyManagementComponent } from './pharmacy-management/pharmacy-management.component';
 import { LaboratoryManagementComponent } from './laboratory-management/laboratory-management.component';
@@ -20,7 +20,7 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 import { VendorDetailsComponent } from './vendor-management/vendor-details/vendor-details.component';
 
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppAdminRoutingModule];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, ApprouteConfigModule];
 const components = [
   AdminComponent,
   AdminHomeComponent,

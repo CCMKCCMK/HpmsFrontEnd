@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { LabManagementService } from '../services/laboratory-management.service';
 import { FormGroup } from '@angular/forms';
 import { LabRegistration } from '../model/lab-registration.model';
@@ -20,6 +20,7 @@ export class LabRegistrationComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private labManagementService: LabManagementService,
@@ -52,7 +53,7 @@ export class LabRegistrationComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.labManagementService.save(data).subscribe();
+    this.labManagementService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
   private loadDefaults() {
     if (this.data !== undefined && this.data.labId > 0) {

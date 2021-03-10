@@ -4,5 +4,6 @@ export const environment = {
   hpmsChatHub: 'https://hpmscoreapi.vinayagapolyclinic.com/api/hpmsChatHub',
   lockUserOnNNumberOfAttempt: 5,
   productName: 'VIGO Health Care',
-  QRLabel: 'VIGO'
+  QRLabel: 'VIGO',
+  version: '1.0.0'
 };

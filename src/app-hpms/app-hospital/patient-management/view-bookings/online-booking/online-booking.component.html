@@ -1,4 +1,5 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
   <hpms-app-select-search
     [disabled]="isEditBooking"
     [dataSource]="allPatients"
@@ -74,8 +75,6 @@
     <label>General Instruction</label>
     <textarea clrTextarea placeholder="General Instruction" formControlName="generalinstruction"></textarea>
   </clr-textarea-container>
-
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
 </form>
 <div class="clr-row" *ngIf="!hasData">
   <div class="clr-col-md-9">Required master details not available for booking.</div>

@@ -80,7 +80,7 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-laboratory-bill *ngIf="showBill" [dataSource]="labBillData"></hpms-laboratory-bill>
+  <hpms-laboratory-bill *ngIf="showBill" [dataSource]="labBillData" (closeEdit)="onModalClose($event)"></hpms-laboratory-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showMedicalTest"
@@ -90,5 +90,5 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-medical-test *ngIf="showMedicalTest" [dataSource]="test"></hpms-medical-test>
+  <hpms-medical-test *ngIf="showMedicalTest" [dataSource]="test" (closeEdit)="onModalClose($event)"></hpms-medical-test>
 </hpms-sliding-modal>

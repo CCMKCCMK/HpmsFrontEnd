@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { PatientRegistration } from './model/patient-registration.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
@@ -27,6 +27,7 @@ export class PatientRegistrationComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private patientRegistrationService: PatientRegistrationService,
@@ -77,10 +78,7 @@ export class PatientRegistrationComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.patientRegistrationService.save(data).subscribe(patientId => {
-      data['patientid'] = patientId;
-      this.data = data;
-    });
+    this.patientRegistrationService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
   get qrCodeContent() {
     if (!this.data?.patientid || this.data?.patientid <= 0) {

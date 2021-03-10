@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { PatientBooking } from './models/patient-booking';
 import { BookingService } from '../services/booking.service';
@@ -40,6 +40,7 @@ export class OnlineBookingComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private bookingService: BookingService,
     private patientRegistrationService: PatientRegistrationService,
@@ -118,7 +119,7 @@ export class OnlineBookingComponent implements OnInit {
       return;
     }
     patientBooking.appointmentdate = this.selectedAppointmentDate;
-    this.bookingService.savePatient(patientBooking).subscribe();
+    this.bookingService.savePatient(patientBooking).subscribe(() => this.closeEdit.emit(true));
   }
   get hasData() {
     return this.allPatients && this.allPatients.length > 0;

@@ -1,5 +1,5 @@
 import { HpmsFormBuilderService } from '../../../../../reusables/form-builder.service';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { SnackBarService } from '@shared/services/snack.bar.service';
@@ -40,6 +40,7 @@ export class PrescriptionTemplateComponent implements OnInit {
     this.allDrugs = value?.allDrugs;
     this.allFrequency = value?.allFrequency;
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilder: FormBuilder,
     private formBuilderService: HpmsFormBuilderService,
@@ -148,7 +149,7 @@ export class PrescriptionTemplateComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.prescriptionTemplateService.save(prescription).subscribe();
+    this.prescriptionTemplateService.save(prescription).subscribe(() => this.closeEdit.emit(true));
   }
 
   private addNewRow() {

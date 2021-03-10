@@ -2,6 +2,7 @@ export const ApiUrl = {
   gridSettings: './assets/json/grid-config.json',
   reportGridSettings: './assets/json/report-grid-config.json',
   templateGridSettings: './assets/json/template-grid-config.json',
+  inventoryGridSettings: './assets/json/inventory-grid-config.json',
   headerSettings: './assets/json/header.json',
   login: 'authentication/login',
   lock: 'authentication/lock?userName=',
@@ -60,7 +61,7 @@ export const ApiUrl = {
       get: 'patientRegistration/get/{id}',
       getAll: 'patientRegistration/all/{filterBy}?value=',
       delete: 'patientRegistration/delete/{id}',
-      getPatientList:'patientRegistration/getPatientList'
+      getPatientList: 'patientRegistration/getPatientList'
     },
     Booking: {
       save: 'patientBooking/save',
@@ -129,6 +130,7 @@ export const ApiUrl = {
     save: 'vendor/save',
     get: 'vendor/get/{id}',
     getAll: 'vendor/all',
+    selectList: 'vendor/selectList',
     delete: 'vendor/delete/{id}'
   },
   PrescriptionMasterManagement: {
@@ -234,6 +236,20 @@ export const ApiUrl = {
       save: 'laboratoryBillDetailTemplate/save',
       get: 'laboratoryBillDetailTemplate/get/',
       delete: 'laboratoryBillDetailTemplate/delete/'
+    }
+  },
+  Inventory: {
+    InventoryType: {
+      all: 'inventoryType/all/',
+      save: 'inventoryType/save',
+      get: 'inventoryType/get/',
+      delete: 'inventoryType/delete/'
+    },
+    Inventory: {
+      all: 'inventory/all/',
+      save: 'inventory/save',
+      get: 'inventory/get/',
+      delete: 'inventory/delete/'
     }
   },
   Reports: {

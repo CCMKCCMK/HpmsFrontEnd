@@ -72,6 +72,7 @@ export class LaboratoryManagementComponent extends BaseFields implements OnInit 
   }
   onModalClose($event) {
     if ($event) {
+      this.displayModal = false;
       this.loadAllLabDetails();
     }
   }

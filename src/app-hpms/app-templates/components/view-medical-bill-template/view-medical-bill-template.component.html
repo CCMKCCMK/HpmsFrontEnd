@@ -74,7 +74,11 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-medical-bill *ngIf="displayId === 'mbillModel'" [templateDataSource]="editItem"></hpms-medical-bill>
+  <hpms-medical-bill
+    *ngIf="displayId === 'mbillModel'"
+    [templateDataSource]="editItem"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-medical-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="displayId === 'mbillTemplateModel'"
@@ -84,7 +88,11 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-medical-bill-template *ngIf="displayId === 'mbillTemplateModel'" [dataSource]="editItem"></hpms-medical-bill-template>
+  <hpms-medical-bill-template
+    *ngIf="displayId === 'mbillTemplateModel'"
+    [dataSource]="editItem"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-medical-bill-template>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showDrug"
@@ -94,5 +102,5 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-drugs *ngIf="showDrug" [dataSource]="drug"></hpms-drugs>
+  <hpms-drugs *ngIf="showDrug" [dataSource]="drug" (closeEdit)="onModalClose($event)"></hpms-drugs>
 </hpms-sliding-modal>

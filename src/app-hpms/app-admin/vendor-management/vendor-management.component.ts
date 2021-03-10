@@ -73,6 +73,7 @@ export class VendorManagementComponent extends BaseFields implements OnInit {
   }
   onModalClose($event) {
     if ($event) {
+      this.displayModal = false;
       this.loadAllVendorDetails();
     }
   }

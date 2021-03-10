@@ -1,5 +1,6 @@
 <div *ngIf="dataSource && dataSource.length > 0">
   <ng-select
+    class="app-select-position"
     [items]="dataSource"
     appendTo="body"
     bindLabel="{{ optionKeys.textField }}"

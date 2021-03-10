@@ -1,0 +1,33 @@
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+      New Inventory Type
+      <clr-icon shape="plus"></clr-icon>
+    </button>
+  </div>
+</div>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-header">Manage Inventory Type</div>
+      <div class="card-block">
+        <div class="card-text">
+          <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
+            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'inventoryType'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Inventory Type'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-edit-inventory-type [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-edit-inventory-type>
+</hpms-sliding-modal>

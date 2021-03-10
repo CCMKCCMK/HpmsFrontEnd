@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { LaboratoryBillsService } from '../services/laboratory-bills.service';
@@ -41,7 +41,7 @@ export class LaboratoryBillComponent implements OnInit {
     this.allTests = value?.allTests;
     this.createLaboratoryBillFromTemplate(value?.templateId);
   }
-
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilder: FormBuilder,
     private laboratoryBillsService: LaboratoryBillsService,
@@ -144,7 +144,7 @@ export class LaboratoryBillComponent implements OnInit {
       return;
     }
     this.setTotalPrice(laboratoryBilling);
-    this.laboratoryBillsService.save(laboratoryBilling).subscribe();
+    this.laboratoryBillsService.save(laboratoryBilling).subscribe(() => this.closeEdit.emit(true));
   }
   get allowSave() {
     const allRows = this.laboratoryBillingDetails && this.laboratoryBillingDetails.controls && this.laboratoryBillingDetails.length > 0;

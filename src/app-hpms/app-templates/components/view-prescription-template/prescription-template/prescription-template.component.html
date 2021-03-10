@@ -138,7 +138,7 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose()"
 >
-  <hpms-drugs [dataSource]="drug" *ngIf="modalId === 'drugModel'"></hpms-drugs>
+  <hpms-drugs [dataSource]="drug" *ngIf="modalId === 'drugModel'" (closeEdit)="onModalClose($event)"></hpms-drugs>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="modalId === 'frequencyModal'"

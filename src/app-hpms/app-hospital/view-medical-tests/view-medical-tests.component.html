@@ -30,5 +30,5 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose()"
 >
-  <hpms-medical-test *ngIf="displayModal" [dataSource]="editItem"></hpms-medical-test>
+  <hpms-medical-test *ngIf="displayModal" [dataSource]="editItem" (closeEdit)="onModalClose($event)"></hpms-medical-test>
 </hpms-sliding-modal>

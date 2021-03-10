@@ -257,4 +257,27 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getInventoryTypeForm() {
+    const formGroup = this.formBuilder.group({
+      name: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
+  getInventoryForm() {
+    const formGroup = this.formBuilder.group({
+      itemname: ['', [Validators.required]],
+      ivytypeid: [''],
+      buyingprice: [''],
+      manufacturigdate: [''],
+      warrentyperiod: [''],
+      guarretyperiod: [''],
+      vendorid: [''],
+      isfaulted: [''],
+      faulteddate: [''],
+      repairsolution: [''],
+      description: [''],
+      invoicepath: ['']
+    });
+    return formGroup;
+  }
 }

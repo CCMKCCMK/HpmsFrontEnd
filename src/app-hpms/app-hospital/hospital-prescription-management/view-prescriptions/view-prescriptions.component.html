@@ -94,7 +94,7 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-drugs [dataSource]="drug" *ngIf="modalId === 'drugModel'" ></hpms-drugs>
+  <hpms-drugs [dataSource]="drug" *ngIf="modalId === 'drugModel'" (closeEdit)="onModalClose($event)"></hpms-drugs>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="modalId === 'frequencyModal'"
@@ -114,7 +114,12 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" [fromPrescription]="true"></hpms-medical-bill>
+  <hpms-medical-bill
+    *ngIf="showMedicalBill"
+    [dataSource]="medicalBillData"
+    [fromPrescription]="true"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-medical-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [modalId]="'prescriptionModal'"
@@ -124,5 +129,9 @@
   [displayModal]="modalId === 'prescriptionModal'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-prescription *ngIf="modalId === 'prescriptionModal'" [dataSource]="prescriptionData"></hpms-prescription>
+  <hpms-prescription
+    *ngIf="modalId === 'prescriptionModal'"
+    (closeEdit)="onModalClose($event)"
+    [dataSource]="prescriptionData"
+  ></hpms-prescription>
 </hpms-sliding-modal>

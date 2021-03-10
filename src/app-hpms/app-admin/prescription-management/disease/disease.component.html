@@ -1,11 +1,10 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <clr-input-container>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button
+  ><clr-input-container>
     <label>Diagnostic Name</label>
     <input clrInput placeholder="Diagnostic Name" type="text" formControlName="diseaseName" />
     <clr-control-error *ngIf="!formGroup.controls['diseaseName'].valid && formGroup.controls['diseaseName'].touched">
       {{ getErrorMessage() }}
     </clr-control-error>
   </clr-input-container>
-
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
 </form>

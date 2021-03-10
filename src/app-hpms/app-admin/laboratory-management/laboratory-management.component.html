@@ -34,7 +34,7 @@
       [modalSize]="'xl'"
       (onModalClose)="onModalClose($event)"
     >
-      <hpms-lab-registration *ngIf="displayModal" [dataSource]="editData"></hpms-lab-registration>
+      <hpms-lab-registration *ngIf="displayModal" [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-lab-registration>
     </hpms-sliding-modal>
   </div>
 </div>

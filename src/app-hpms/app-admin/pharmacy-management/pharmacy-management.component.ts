@@ -72,6 +72,7 @@ export class PharmacyManagementComponent extends BaseFields implements OnInit {
   }
   onModalClose($event) {
     if ($event) {
+      this.displayModal = false;
       this.loadAllPharmacyDetails();
     }
   }

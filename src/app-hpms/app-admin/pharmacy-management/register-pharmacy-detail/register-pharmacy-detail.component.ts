@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { PharmacyManagementService } from '../services/pharmacy-management.service';
 import { FormGroup } from '@angular/forms';
 import { PharmacyRegistration } from '../model/pharmacy-registration.model';
@@ -20,6 +20,7 @@ export class RegisterPharmacyDetailComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private pharmacyManagementService: PharmacyManagementService,
@@ -53,7 +54,7 @@ export class RegisterPharmacyDetailComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.pharmacyManagementService.save(data).subscribe();
+    this.pharmacyManagementService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
   private loadDefaults() {
     if (this.data && this.data.pmcyId > 0) {

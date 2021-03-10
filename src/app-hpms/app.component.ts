@@ -14,8 +14,6 @@ export class AppComponent implements OnInit {
     if (!this.helperService.hasActiveToken()) {
       this.helperService.clearLocalStorage();
       this.helperService.redirectToURL(GlobalConstant.loginRoute);
-    } else {
-      this.helperService.redirectToURL(this.menuService.defaultRoute);
     }
   }
 }

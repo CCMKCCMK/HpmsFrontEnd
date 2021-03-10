@@ -1,0 +1,101 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Name</label>
+        <input clrInput placeholder="Name" type="text" formControlName="itemname" />
+        <clr-control-error *ngIf="!formGroup.controls['itemname'].valid && formGroup.controls['itemname'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4 ivy-select">
+      <hpms-app-select-search
+        *ngIf="inventoryTypeList && inventoryTypeList.length > 0"
+        [dataSource]="inventoryTypeList"
+        [optionKeys]="{ textField: 'name', valueField: 'ivytypeid' }"
+        [defaultSelectedItem]="selectedInventoryType"
+        (OnSelectedItemChange)="onSelectedInventoryType($event)"
+      >
+      </hpms-app-select-search>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Price</label>
+        <input clrInput placeholder="Price" type="text" formControlName="buyingprice" />
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-date-container>
+        <label>Purchase Date</label>
+        <input type="date" clrDate placeholder="Purchase Date" [(ngModel)]="purchaseDate" formControlName="manufacturigdate" />
+      </clr-date-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Warrenty In No. of Months</label>
+        <input clrInput placeholder="Warrenty In Year" type="number" formControlName="warrentyperiod" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Guarrenty In No. of Months</label>
+        <input clrInput placeholder="Guarrenty In Year" type="number" formControlName="guarretyperiod" />
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4 ivy-select">
+      <hpms-app-select-search
+        *ngIf="vendorList && vendorList.length > 0"
+        [dataSource]="vendorList"
+        [optionKeys]="{ textField: 'text', valueField: 'value' }"
+        [defaultSelectedItem]="selectedVendor"
+        (OnSelectedItemChange)="onSelectedVendor($event)"
+      >
+      </hpms-app-select-search>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-checkbox-wrapper class="ivy-checkbox">
+        <input type="checkbox" clrCheckbox name="isfaulted" formControlName="isfaulted" [(ngModel)]="isFaulted" />
+        <label>Is Faulted</label>
+      </clr-checkbox-wrapper>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-date-container>
+        <label>Faulted On</label>
+        <input
+          type="date"
+          clrDate
+          placeholder="Faulted On"
+          [disabled]="disableFaultDate"
+          [(ngModel)]="faultedDate"
+          formControlName="faulteddate"
+        />
+      </clr-date-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-textarea-container>
+        <label>Repair Solution</label>
+        <textarea clrTextarea placeholder="Repair Solution" formControlName="repairsolution"></textarea>
+      </clr-textarea-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-textarea-container>
+        <label>Notes</label>
+        <textarea clrTextarea placeholder="Notes" formControlName="description"></textarea>
+      </clr-textarea-container>
+    </div>
+    <div class="clr-col-md-4">
+      <!-- <clr-input-container>
+        <label>Invoice</label>
+        <input clrInput placeholder="Price" type="text" formControlName="invoicepath" />
+      </clr-input-container> -->
+    </div>
+  </div>
+</form>

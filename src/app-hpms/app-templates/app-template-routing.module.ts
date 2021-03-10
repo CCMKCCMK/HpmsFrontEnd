@@ -5,7 +5,7 @@ import { ViewLaboratoryBillTemplateComponent } from './components/view-laborator
 import { ViewMedicalBillTemplateComponent } from './components/view-medical-bill-template/view-medical-bill-template.component';
 import { ViewPrescriptionTemplateComponent } from './components/view-prescription-template/view-prescription-template.component';
 
-export const AdminRouting: Routes = [
+export const routeConfig: Routes = [
   {
     path: '',
     component: TemplateHomeComponent,
@@ -22,7 +22,7 @@ export const AdminRouting: Routes = [
   }
 ];
 @NgModule({
-  imports: [RouterModule.forChild(AdminRouting)],
+  imports: [RouterModule.forChild(routeConfig)],
   exports: [RouterModule]
 })
 export class AppTemplatesRoutingModule {}

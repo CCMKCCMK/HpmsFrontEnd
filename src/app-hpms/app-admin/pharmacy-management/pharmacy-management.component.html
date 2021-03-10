@@ -32,5 +32,9 @@
   [modalSize]="'xl'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-register-pharmacy-detail *ngIf="displayModal" [dataSource]="editData"></hpms-register-pharmacy-detail>
+  <hpms-register-pharmacy-detail
+    *ngIf="displayModal"
+    [dataSource]="editData"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-register-pharmacy-detail>
 </hpms-sliding-modal>

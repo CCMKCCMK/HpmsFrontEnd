@@ -47,6 +47,12 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { preload: true }
   },
+  {
+    path: 'hpmsInventory',
+    loadChildren: () => import('./app-inventory/app-inventory.module').then(m => m.AppInventoryModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
   { path: 'notfound', component: PageNotFoundComponent },
   { path: '**', redirectTo: 'notfound' }
 ];

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { MedicalTestService } from '../services/medical-test.service';
 import { LabMedicalTests } from '../model/lab-medical-tests';
@@ -36,6 +36,7 @@ export class MedicalTestComponent implements OnInit {
     this.data = value;
     this.loadDefault();
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilderService: HpmsFormBuilderService,
     private medicalTestService: MedicalTestService,
@@ -72,10 +73,7 @@ export class MedicalTestComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.medicalTestService.saveMedicalTest(labMedicalTest).subscribe(testId => {
-      labMedicalTest['testId'] = testId;
-      this.data = labMedicalTest;
-    });
+    this.medicalTestService.saveMedicalTest(labMedicalTest).subscribe(() => this.closeEdit.emit(true));
   }
   get displayTax() {
     return this.data && this.data.testId > 0;

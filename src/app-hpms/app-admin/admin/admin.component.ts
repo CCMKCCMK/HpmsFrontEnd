@@ -123,10 +123,16 @@ export class AdminComponent implements OnInit {
     });
   }
   onUserRegModalClose($event) {
-    this.loadAllUsers();
+    if ($event) {
+      this.modalId = '';
+      this.loadAllUsers().subscribe();
+    }
   }
   onTaxMasterModalClose($event) {
-    this.loadAllTaxMaster();
+    if ($event) {
+      this.modalId = '';
+      this.loadAllTaxMaster().subscribe();
+    }
   }
   private loadAllTaxMaster() {
     return this.taxMasterService.getAll().pipe(

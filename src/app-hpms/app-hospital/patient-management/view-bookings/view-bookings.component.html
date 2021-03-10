@@ -81,7 +81,7 @@
   [displayModal]="displayBooking"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient"></hpms-online-booking>
+  <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient" (closeEdit)="onModalClose($event)"></hpms-online-booking>
 </hpms-sliding-modal>
 
 <hpms-sliding-modal
@@ -91,7 +91,7 @@
   [cancelText]="'Close'"
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
-  ><hpms-prescription *ngIf="showPrescription" [dataSource]="prescription"></hpms-prescription>
+  ><hpms-prescription *ngIf="showPrescription" [dataSource]="prescription" (closeEdit)="onModalClose($event)"></hpms-prescription>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showMedicalBill"
@@ -101,7 +101,7 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData"></hpms-medical-bill>
+  <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" (closeEdit)="onModalClose($event)"></hpms-medical-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showLaboratoryBill"
@@ -111,7 +111,7 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-laboratory-bill *ngIf="showLaboratoryBill" [dataSource]="labBillData"></hpms-laboratory-bill>
+  <hpms-laboratory-bill *ngIf="showLaboratoryBill" [dataSource]="labBillData" (closeEdit)="onModalClose($event)"></hpms-laboratory-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="displayHistory"

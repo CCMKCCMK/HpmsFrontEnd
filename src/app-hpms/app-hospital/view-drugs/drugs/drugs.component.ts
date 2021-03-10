@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Drugs } from './model/drugs';
 import { DrugsService } from '../services/drugs.service';
@@ -18,8 +18,8 @@ import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/se
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/services/vendor-management.service';
-import { VendorDetails } from 'app-hpms/app-admin/vendor-management/model/vendor-details.model';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
+import { SelectModel } from 'app-hpms/commons/model/select.model';
 
 @Component({
   selector: 'hpms-drugs',
@@ -44,13 +44,14 @@ export class DrugsComponent implements OnInit {
   columnDefinition: GridColumns[] = [];
   selectedDrugDosageValue: string;
   data: Drugs;
-  allVendors: VendorDetails[] = [];
+  allVendors: SelectModel[] = [];
   selectedVendor: number;
-  vendorKeys: AppSelectOptionKeys = { textField: 'vendorname', valueField: 'vendorid' };
+  vendorKeys: AppSelectOptionKeys = { textField: 'text', valueField: 'value' };
   @Input() set dataSource(value: any) {
     this.data = value;
     this.loadDefaults();
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private drugsService: DrugsService,
     private formBuilderService: HpmsFormBuilderService,
@@ -105,14 +106,11 @@ export class DrugsComponent implements OnInit {
     if (!this.formGroup.valid || !isValidDrug) {
       return;
     }
-    this.drugsService.saveDrugs(drug).subscribe(drugId => {
-      drug['drugId'] = drugId;
-      this.data = drug;
-    });
+    this.drugsService.saveDrugs(drug).subscribe(() => this.closeEdit.emit(true));
   }
-  OnSelectedVendorChange($event: VendorDetails) {
+  OnSelectedVendorChange($event: SelectModel) {
     if ($event) {
-      this.selectedVendor = $event.vendorid;
+      this.selectedVendor = $event.value;
     }
   }
   onGridRowSelect($event) {
@@ -203,7 +201,7 @@ export class DrugsComponent implements OnInit {
     return true;
   }
   private loadVendors() {
-    return this.vendorManagementService.getAll().pipe(
+    return this.vendorManagementService.getVendorList().pipe(
       tap(vendors => {
         this.allVendors = vendors;
       })

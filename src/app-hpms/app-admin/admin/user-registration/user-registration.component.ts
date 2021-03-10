@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DoctorRegistration } from './DoctorRegistration';
 import { Role } from '../role/Role';
@@ -25,6 +25,7 @@ export class UserRegistrationComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilder: FormBuilder,
     private adminService: AdminService,
@@ -87,12 +88,7 @@ export class UserRegistrationComponent implements OnInit {
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }
-    this.adminService.saveUser(doctorRegistration).subscribe(() => {
-      if (doctorRegistration.loginId === 0) {
-        this.data = <DoctorRegistration>{};
-        this.createForm();
-      }
-    });
+    this.adminService.saveUser(doctorRegistration).subscribe(() => this.closeEdit.emit(true));
   }
   private validateDropDown(): boolean {
     if (this.formGroup.controls['roleId'].value === '-1') {

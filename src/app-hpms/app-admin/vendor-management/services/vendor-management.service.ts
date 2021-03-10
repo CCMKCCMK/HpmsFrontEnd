@@ -7,6 +7,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { VendorDetails } from '../model/vendor-details.model';
 import { VendorManagementConstant } from '../constants/vendor-management.constant';
+import { SelectModel } from 'app-hpms/commons/model/select.model';
 
 @Injectable()
 export class VendorManagementService {
@@ -25,6 +26,13 @@ export class VendorManagementService {
   }
   getAll(): Observable<VendorDetails[]> {
     return this.baseService.get<VendorDetails[]>(ApiUrl.Vendor.getAll).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, VendorManagementConstant.message.error.allVendorFetchError);
+      })
+    );
+  }
+  getVendorList(): Observable<SelectModel[]> {
+    return this.baseService.get<SelectModel[]>(ApiUrl.Vendor.selectList).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, VendorManagementConstant.message.error.allVendorFetchError);
       })

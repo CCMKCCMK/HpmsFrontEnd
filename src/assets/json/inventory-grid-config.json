@@ -1,0 +1,62 @@
+{
+   
+    "viewInventoryType": {
+        "columnConfig": [
+          {
+            "name": "name",
+            "displayName": "Name",
+            "disableSorting": false
+          }
+        ]
+      },
+      "viewInventory": {
+        "columnConfig": [
+          {
+            "name": "itemname",
+            "displayName": "Name"            
+          },
+          {
+            "name": "buyingprice",
+            "displayName": "Price"            
+          },
+          {
+            "name": "manufacturigdate",
+            "displayName": "Purchase Date",
+            "type"    :"date"            
+          },
+          {
+            "name": "warrentyperiod",
+            "displayName": "Warrenty Year"            
+          },
+          {
+            "name": "guarretyperiod",
+            "displayName": "Guarrenty Year"            
+          },
+          {
+            "name": "isfaulted",
+            "displayName": "Is Faulted"            
+          },
+          {
+            "name": "faulteddate",
+            "displayName": "Faulted Date",
+            "type"    :"date"                    
+          },
+          {
+            "name": "repairsolution",
+            "displayName": "Repair Solution"            
+          },
+          {
+            "name": "description",
+            "displayName": "Notes"            
+          },
+          {
+            "name": "inventoryType",
+            "displayName": "Inventory Type"            
+          },
+          {
+            "name": "vendorName",
+            "displayName": "Vendor Name"            
+          }
+        ]
+      }
+}

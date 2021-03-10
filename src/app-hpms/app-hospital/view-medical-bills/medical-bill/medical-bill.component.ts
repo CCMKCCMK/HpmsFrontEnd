@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { MedicalBilling, MedicalBillingDetails } from '../model/medical-billing';
 import { MedicalBillService } from '../services/medical-bill.service';
@@ -46,6 +46,7 @@ export class MedicalBillComponent implements OnInit {
     this.allDrugs = value?.allDrugs;
     this.createMedicalBillFromTemplate(value.templateId);
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilder: FormBuilder,
     private formBuilderService: HpmsFormBuilderService,
@@ -171,9 +172,7 @@ export class MedicalBillComponent implements OnInit {
       return;
     }
     this.setTotalPrice(medicalBill);
-    this.medicalBillService.save(medicalBill).subscribe(() => {
-      // this.onCancelClick(true);
-    });
+    this.medicalBillService.save(medicalBill).subscribe(() => this.closeEdit.emit(true));
   }
   get hasData() {
     return this.allDrugs && this.allDrugs.length > 0;

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TaxMaster } from './model/tax-master.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
@@ -21,6 +21,7 @@ export class TaxMasterComponent implements OnInit {
     this.data = value;
     this.ngOnInit();
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private taxMasterService: TaxMasterService,
@@ -55,11 +56,6 @@ export class TaxMasterComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.taxMasterService.save(data).subscribe(() => {
-      if (data.taxId === 0) {
-        this.data = <TaxMaster>{};
-        this.createForm();
-      }
-    });
+    this.taxMasterService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
 }

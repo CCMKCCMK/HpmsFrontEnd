@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { DoctorsPrescription } from './model/doctor-prescription';
 import { DoctorsPrescriptionDetail } from './model/doctors-prescription-detail';
@@ -6,7 +6,6 @@ import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { PrescriptionService } from '../services/prescription.service';
 import { forkJoin } from 'rxjs';
 import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
-import { PatientRegistration } from 'app-hpms/app-hospital/patient-management/patient-registration/model/patient-registration.model';
 import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PrescriptionConstants } from '../constants/prescription-constants';
@@ -53,6 +52,7 @@ export class PrescriptionComponent implements OnInit {
     this.allFrequency = value?.allFrequency;
     this.createPrescriptionFromTemplate(value.prescTempId);
   }
+  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilder: FormBuilder,
     private formBuilderService: HpmsFormBuilderService,
@@ -191,7 +191,7 @@ export class PrescriptionComponent implements OnInit {
       return;
     }
     this.setPatientInfo(prescription);
-    this.prescriptionService.save(prescription).subscribe();
+    this.prescriptionService.save(prescription).subscribe(() => this.closeEdit.emit(true));
   }
   private setPatientInfo(prescription: DoctorsPrescription) {
     const patientDetail = this.allPatients.filter(x => x.value.toString() === prescription.patientId.toString());

@@ -44,7 +44,11 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-patient-registration *ngIf="modalId === 'patientRegister'" [dataSource]="editPatient"></hpms-patient-registration>
+  <hpms-patient-registration
+    *ngIf="modalId === 'patientRegister'"
+    [dataSource]="editPatient"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-patient-registration>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showBooking"
@@ -54,7 +58,7 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-online-booking *ngIf="showBooking" [dataSource]="patientBooking"></hpms-online-booking>
+  <hpms-online-booking *ngIf="showBooking" [dataSource]="patientBooking" (closeEdit)="onModalClose($event)"></hpms-online-booking>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="modalId === 'patientHistory'"

@@ -1,4 +1,5 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
   <clr-input-container>
     <input clrInput placeholder="First Name" type="text" formControlName="firstName" />
     <clr-control-error *ngIf="!formGroup.controls['firstName'].valid && formGroup.controls['firstName'].touched">
@@ -64,6 +65,4 @@
     <input type="checkbox" clrCheckbox name="isActive" formControlName="isActive" required />
     <label>Is Active</label>
   </clr-checkbox-wrapper>
-
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
 </form>

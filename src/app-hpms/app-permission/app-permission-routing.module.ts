@@ -3,7 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { PermissionHomeComponent } from './components/permission-home/permission-home.component';
 import { RolePermissionMappingComponent } from './components/role-permission-mapping/role-permission-mapping.component';
 import { UserPermissionMappingComponent } from './components/user-permission-mapping/user-permission-mapping.component';
-export const AdminRouting: Routes = [
+export const routeConfig: Routes = [
   {
     path: '',
     component: PermissionHomeComponent,
@@ -19,7 +19,7 @@ export const AdminRouting: Routes = [
   }
 ];
 @NgModule({
-  imports: [RouterModule.forChild(AdminRouting)],
+  imports: [RouterModule.forChild(routeConfig)],
   exports: [RouterModule]
 })
 export class AppPermissionRoutingModule {}

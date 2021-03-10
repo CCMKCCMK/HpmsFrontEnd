@@ -7,7 +7,7 @@ import { PrescriptionManagementComponent } from './prescription-management/presc
 import { AdminComponent } from './admin/admin.component';
 import { LaboratoryManagementComponent } from './laboratory-management/laboratory-management.component';
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
-export const AdminRouting: Routes = [
+export const routeConfig: Routes = [
   {
     path: '',
     component: AdminHomeComponent,
@@ -27,7 +27,7 @@ export const AdminRouting: Routes = [
   }
 ];
 @NgModule({
-  imports: [RouterModule.forChild(AdminRouting)],
+  imports: [RouterModule.forChild(routeConfig)],
   exports: [RouterModule]
 })
-export class AppAdminRoutingModule {}
+export class ApprouteConfigModule {}
