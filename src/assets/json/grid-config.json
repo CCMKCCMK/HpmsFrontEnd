@@ -13,15 +13,23 @@
           "type":"date",
           "disableSorting": false
         },
+        { "name": "consultingfee",
+          "displayName": "Consulting Fee"          
+        },
         {
           "name": "diseasename",
-          "displayName": "Disease Name",
+          "displayName": "Diagnosis",
           "disableSorting": false
         },
         {
           "name": "doctortoconsult",
           "displayName": "Consulting Doctor",
           "disableSorting": false
+        },
+        {
+          "name": "dischargedate",
+          "displayName": "Discharge Date",
+          "type":"date"
         },
         {
           "name": "generalinstruction",
@@ -56,7 +64,8 @@
         },
         {
           "name": "nextVisit",
-          "displayName": "Next Visit",
+          "displayName": "Next Visit",          
+          "type":"date",
           "disableSorting": false
         },
         {

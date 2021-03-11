@@ -31,7 +31,7 @@
         },
         {
           "name": "diseasename",
-          "displayName": "Disease Name",
+          "displayName": "Diagnosis",
           "disableSorting": false
         },
         {
@@ -45,8 +45,13 @@
           "disableSorting": false
         },
         {
+          "name": "dischargedate",
+          "displayName": "Discharge Date",
+          "type":"date"
+        },
+        {
           "name": "generalinstruction",
-          "displayName": "General Instruction",
+          "displayName": "Instruction",
           "disableSorting": false
         }
       ],
@@ -73,8 +78,13 @@
           "disableSorting": false
         },
         {
+          "name": "dischargedate",
+          "displayName": "Discharge Date",
+          "type":"date"
+        },
+        {
           "name": "generalinstruction",
-          "displayName": "General Instruction",
+          "displayName": "Instruction",
           "disableSorting": false
         }
       ],

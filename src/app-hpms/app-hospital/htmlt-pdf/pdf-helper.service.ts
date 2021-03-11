@@ -10,6 +10,7 @@ export class PdfHelperService {
   base64data: any;
   private _showPdfViewer$ = new Subject<Boolean>();
   private fileUrl = '';
+  private _fileName: string;
   constructor(private baseService: BaseService, private helperService: HelperService) {}
   showPdfViewer$(): Observable<Boolean> {
     return this._showPdfViewer$.asObservable();
@@ -18,6 +19,7 @@ export class PdfHelperService {
     return this.fileUrl;
   }
   openMedicalBill(id: number) {
+    this._fileName = 'Hpms_mbill_' + id;
     return this.baseService.DownloadFile(ApiUrl.Document.PrintPdf.printMedicalBill + id.toString()).pipe(
       map(data => {
         this.openPdfFile(data);
@@ -28,6 +30,7 @@ export class PdfHelperService {
     );
   }
   openLaboratoryBill(id: number) {
+    this._fileName = 'Hpms_lbill_' + id;
     return this.baseService.DownloadFile(ApiUrl.Document.PrintPdf.printLaboratoryBill + id.toString()).pipe(
       map(data => {
         this.openPdfFile(data);
@@ -38,6 +41,7 @@ export class PdfHelperService {
     );
   }
   openLaboratoryReport(id: number) {
+    this._fileName = 'Hpms_lreport_' + id;
     return this.baseService.DownloadFile(ApiUrl.Document.PrintPdf.printLaboratoryReport + id.toString()).pipe(
       map(data => {
         this.openPdfFile(data);
@@ -48,6 +52,7 @@ export class PdfHelperService {
     );
   }
   openPrescription(id: number) {
+    this._fileName = 'Hpms_presc_' + id;
     return this.baseService.DownloadFile(ApiUrl.Document.PrintPdf.printPrescription + id.toString()).pipe(
       map(data => {
         this.openPdfFile(data);
@@ -56,6 +61,9 @@ export class PdfHelperService {
         return this.helperService.catchHttpError(err, PrescriptionConstants.message.error.saveError);
       })
     );
+  }
+  get saveFileName(): string {
+    return this._fileName;
   }
   private openPdfFile(response: any) {
     const blob = response as Blob;
