@@ -1,0 +1,23 @@
+<div id="app" *ngIf="showVideo">
+  <div><video #video id="video" width="500" height="550" autoplay></video></div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button id="snap" (click)="capture()" class="btn btn-sm btn-primary-outline">Snap Photo</button>
+      <button class="btn btn-sm btn-primary-outline" (click)="upload()" *ngIf="captures && captures.length > 0">
+        <clr-icon shape="upload"></clr-icon>
+      </button>
+    </div>
+  </div>
+  <canvas #canvas id="canvas" width="640" height="480"></canvas>
+  <div class="clr-row">
+    <div class="clr-col-md-12 img-preview">
+      <ul>
+        <li *ngFor="let c of captures">
+          <div class="img-wrapper">
+            <img class="inner-img" src="{{ c }}" height="50" />
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

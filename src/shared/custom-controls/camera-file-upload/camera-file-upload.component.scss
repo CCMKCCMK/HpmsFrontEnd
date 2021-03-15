@@ -1,0 +1,44 @@
+#app {
+  text-align: center;
+  color: #2c3e50;
+  margin-top: 2rem;
+}
+#video {
+  background-color: #000000;
+}
+#canvas {
+  display: none;
+}
+li {
+  display: inline;
+  padding: 5px;
+}
+.img-wrapper {
+  width: 10rem;
+  height: 15rem;
+  overflow: hidden;
+}
+
+.inner-img {
+  transition: 0.3s;
+  width: 9rem;
+  height: 12rem;
+}
+
+.inner-img:hover {
+  transform: scale(2.1);
+}
+
+/* Other styling elements, that are not necessary for the example */
+
+.img-wrapper {
+  display: inline-block;
+  box-sizing: border-box;
+  //border: 1px solid #000;
+}
+.img-preview {
+  max-width: 40rem;
+  height: 25rem;
+  overflow: auto;
+  margin-left: 20%;
+}

@@ -57,7 +57,7 @@
                   <table class="table" id="detailsTable">
                     <thead>
                       <tr>
-                        <th>Action</th>
+                        <th *ngIf="allowBillRowDelete">Action</th>
                         <th>Test Name</th>
                         <th>Test Result</th>
                         <th>Price</th>
@@ -65,7 +65,7 @@
                     </thead>
                     <tbody formArrayName="laboratoryBillingDetails">
                       <tr *ngFor="let item of laboratoryBillingDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
-                        <td class="btn-remove-column">
+                        <td *ngIf="allowBillRowDelete" class="btn-remove-column">
                           <button
                             type="button"
                             title="Remove Test"

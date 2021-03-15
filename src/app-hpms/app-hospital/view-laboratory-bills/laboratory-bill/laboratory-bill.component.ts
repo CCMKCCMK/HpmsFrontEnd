@@ -32,13 +32,16 @@ export class LaboratoryBillComponent implements OnInit {
   allPatients: PatientBooking[] = [];
   billDetails: LaboratoryBillingDetails[];
   isDetailsLoaded = false;
+  private _fromTemplate = false;
   @Input() set dataSource(value: LaboratoryBilling) {
     this.editItem = value;
     this.allTests = value?.allTests;
+    this._fromTemplate = false;
   }
 
   @Input() set templateDataSource(value: LaboratoryBillTemplate) {
     this.allTests = value?.allTests;
+    this._fromTemplate = true;
     this.createLaboratoryBillFromTemplate(value?.templateId);
   }
   @Output() closeEdit = new EventEmitter<boolean>();
@@ -162,6 +165,9 @@ export class LaboratoryBillComponent implements OnInit {
 
   get hasData() {
     return this.allTests && this.allTests.length > 0;
+  }
+  get allowBillRowDelete(): boolean {
+    return !this._fromTemplate;
   }
   private setTotalPrice(laboratoryBilling: LaboratoryBilling) {
     let totalPrice = 0.0;

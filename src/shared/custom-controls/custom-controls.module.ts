@@ -14,6 +14,7 @@ import { ConfirmationComponent } from './confirmation/confirmation.component';
 import { GridColumnFilterPipe } from 'reusables/custompipes/grid-column-filter.pipe';
 import { SafePipe } from 'reusables/custompipes/safe.pipe';
 import { TreeListComponent } from './tree-list/tree-list.component';
+import { CameraFileUploadComponent } from './camera-file-upload/camera-file-upload.component';
 @NgModule({
   declarations: [
     HpmsGridComponent,
@@ -25,7 +26,8 @@ import { TreeListComponent } from './tree-list/tree-list.component';
     ConfirmationComponent,
     TreeListComponent,
     GridColumnFilterPipe,
-    SafePipe
+    SafePipe,
+    CameraFileUploadComponent
   ],
   imports: [CommonModule, FormsModule, ReactiveFormsModule, NgSelectModule, ClarityModule, SnotifyModule],
   providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],
@@ -39,7 +41,8 @@ import { TreeListComponent } from './tree-list/tree-list.component';
     ConfirmationComponent,
     TreeListComponent,
     SnotifyModule,
-    ClarityModule
+    ClarityModule,
+    CameraFileUploadComponent
   ]
 })
 export class CustomControlsModule {}

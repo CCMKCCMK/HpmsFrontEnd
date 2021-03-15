@@ -8,6 +8,7 @@ import { PatientManagementComponent } from './patient-management/patient-managem
 import { ViewPrescriptionsComponent } from './hospital-prescription-management/view-prescriptions/view-prescriptions.component';
 import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
 import { ViewMedicalBillsComponent } from './view-medical-bills/view-medical-bills.component';
+import { PageNotFoundComponent } from 'app-hpms/page-not-found/page-not-found.component';
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -24,7 +25,10 @@ export const HospitalRouting: Routes = [
       { path: 'prescription', component: ViewPrescriptionsComponent },
       { path: 'laboratoryBill', component: ViewLaboratoryBillsComponent },
       { path: 'drugs', component: ViewDrugsComponent },
-      { path: 'medicalTest', component: ViewMedicalTestsComponent }
+      { path: 'medicalTest', component: ViewMedicalTestsComponent },
+      { path: 'caseSheets', loadChildren: () => import('../app-case-sheets/app-case-sheets.module').then(m => m.AppCaseSheetsModule) },
+      { path: 'notfound', component: PageNotFoundComponent },
+      { path: '**', redirectTo: 'notfound' }
     ]
   }
 ];

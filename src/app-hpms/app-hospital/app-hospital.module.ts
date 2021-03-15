@@ -31,6 +31,8 @@ import { BookingResultsComponent } from './patient-management/view-bookings/book
 import { OnlineBookingComponent } from './patient-management/view-bookings/online-booking/online-booking.component';
 import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
 import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
+import { MultipleDrugEntryComponent } from './view-drugs/multiple-drug-entry/multiple-drug-entry.component';
+import { AppCaseSheetsModule } from 'app-hpms/app-case-sheets/app-case-sheets.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -45,7 +47,8 @@ const modules = [
   CustomControlsModule,
   AppHpmsRoutingModule,
   AppAdminModule,
-  AppHpmsQrCodeModule
+  AppHpmsQrCodeModule,
+  AppCaseSheetsModule
 ];
 const components = [
   HpmsHomeComponent,
@@ -68,7 +71,8 @@ const components = [
   PatientManagementComponent,
   PatientRegistrationComponent,
   ViewPatientHistoryComponent,
-  BookingResultsComponent
+  BookingResultsComponent,
+  MultipleDrugEntryComponent
 ];
 @NgModule({
   imports: modules,

@@ -37,6 +37,7 @@ export class MedicalBillComponent implements OnInit {
     this._fromPrescription = value;
   }
   @Input() set dataSource(value: MedicalBilling) {
+    this._fromPrescription = false;
     this.editItem = value;
     this.allDrugs = value?.allDrugs;
     this.loadFromPrescription();
@@ -176,6 +177,9 @@ export class MedicalBillComponent implements OnInit {
   }
   get hasData() {
     return this.allDrugs && this.allDrugs.length > 0;
+  }
+  get allowBillRowDelete(): boolean {
+    return !this._fromPrescription;
   }
   get allowSave() {
     const allRows = this.medicalBillingDetails && this.medicalBillingDetails.controls && this.medicalBillingDetails.length > 0;

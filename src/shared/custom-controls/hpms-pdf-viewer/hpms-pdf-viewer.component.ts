@@ -24,7 +24,8 @@ export class HpmsPdfViewerComponent implements OnInit {
         delay(500)
       )
       .subscribe(() => {
-        this._showPdf = true;
+        const printWindow = window.open(this.url);
+        printWindow.print();
       });
   }
   get showPdf() {
