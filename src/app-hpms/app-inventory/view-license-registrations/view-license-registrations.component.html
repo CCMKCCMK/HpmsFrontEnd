@@ -1,1 +1,33 @@
-<p>view-license-registrations works!</p>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+      New Entry
+      <clr-icon shape="plus"></clr-icon>
+    </button>
+  </div>
+</div>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-header">Manage License Details</div>
+      <div class="card-block">
+        <div class="card-text">
+          <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
+            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'license'"
+  [displayModal]="displayModal"
+  [modalTitle]="'License Management'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-license-entries [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-license-entries>
+</hpms-sliding-modal>

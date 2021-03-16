@@ -1,15 +1,75 @@
 import { Component, OnInit } from '@angular/core';
+import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
+import { Extension } from '@shared/extensions/extension';
+import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { concatMap, filter } from 'rxjs/operators';
+import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
+import { PatientCaseSheet } from '../models/patient-case-sheet.model';
+import { PatientCaseSheetService } from '../services/patient-case-sheet.service';
 
 @Component({
   selector: 'hpms-view-case-sheets',
   templateUrl: './view-case-sheets.component.html',
-  styleUrls: ['./view-case-sheets.component.scss']
+  styleUrls: ['./view-case-sheets.component.scss'],
+  providers: [PatientCaseSheetService]
 })
-export class ViewCaseSheetsComponent implements OnInit {
-  constructor() {}
+export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
+  allGridData: PatientCaseSheet[] = [];
+  editData: PatientCaseSheet = <PatientCaseSheet>{};
+  displayModal = false;
+  constructor(private patientCaseSheetService: PatientCaseSheetService, private confirmDialogService: ConfirmDialogService) {
+    super();
+  }
 
-  ngOnInit(): void {}
-  selectedItems($event) {
-    const items = $event;
+  ngOnInit() {
+    this.defineGridConfig();
+    this.loadGrid();
+  }
+
+  onGridRowSelect(selectedRow: any) {
+    if (!selectedRow.action) {
+      return;
+    }
+    this.actionType = selectedRow.action;
+    this.editData = selectedRow.data as PatientCaseSheet;
+    if (selectedRow.action === PatientCaseSheetConstant.action.delete) {
+      this.confirmDialogService
+        .confirmDialog(
+          PatientCaseSheetConstant.message.confirmation.caseSheeteDeleteHeader,
+          PatientCaseSheetConstant.message.confirmation.caseSheetMessage
+        )
+        .pipe(
+          filter(value => value),
+          concatMap(() => this.patientCaseSheetService.delete(this.editData.csid))
+        )
+        .subscribe(() => this.loadGrid());
+      return;
+    }
+    this.openDialog(false);
+  }
+  private defineGridConfig() {
+    this.patientCaseSheetService.getGridSettings().subscribe(columnConfig => {
+      this.columnDefinition = columnConfig;
+    });
+  }
+  private loadGrid() {
+    this.patientCaseSheetService.getAll().subscribe(response => {
+      this.allGridData = Extension.isValidObject(response) ? response : undefined;
+    });
+  }
+  openDialog(isNew): void {
+    this.displayModal = false;
+    if (isNew) {
+      this.editData = <PatientCaseSheet>{};
+    }
+    setTimeout(() => {
+      this.displayModal = true;
+    }, 300);
+  }
+  onModalClose($event) {
+    if ($event) {
+      this.displayModal = false;
+      this.loadGrid();
+    }
   }
 }

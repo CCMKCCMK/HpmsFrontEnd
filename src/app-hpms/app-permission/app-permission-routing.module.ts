@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { PermissionHomeComponent } from './components/permission-home/permission-home.component';
 import { RolePermissionMappingComponent } from './components/role-permission-mapping/role-permission-mapping.component';
 import { UserPermissionMappingComponent } from './components/user-permission-mapping/user-permission-mapping.component';
+import { UserScreenPermissionComponent } from './components/user-screen-permission/user-screen-permission.component';
 export const routeConfig: Routes = [
   {
     path: '',
@@ -14,7 +15,8 @@ export const routeConfig: Routes = [
         pathMatch: 'full'
       },
       { path: 'upermissionHome', component: UserPermissionMappingComponent },
-      { path: 'rpermissionHome', component: RolePermissionMappingComponent }
+      { path: 'rpermissionHome', component: RolePermissionMappingComponent },
+      { path: 'userScreenPermission', component: UserScreenPermissionComponent }
     ]
   }
 ];

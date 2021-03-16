@@ -16,16 +16,15 @@ export class UserRoleMappingService {
     private baseService: BaseService,
     private snackBarService: SnackBarService,
     private helperService: HelperService
-  ) {
-  }
+  ) {}
   getRoles() {
     return this.adminDashboardService.getRoles();
   }
   save(roleId: number, selectedMenus: RouteData[]) {
     const data = this.getSavePermissionMap(roleId, selectedMenus);
-    return this.baseService.post(ApiUrl.UserRoleMenuPermission.save, data).pipe(
+    return this.baseService.post(ApiUrl.Permission.UserRoleMenuPermission.save, data).pipe(
       map(() => {
-        this.snackBarService.successNotification('Permission',UserRolePermissionConstants.message.success.savedMessage);
+        this.snackBarService.successNotification('Permission', UserRolePermissionConstants.message.success.savedMessage);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, UserRolePermissionConstants.message.error.saveError);
@@ -33,7 +32,7 @@ export class UserRoleMappingService {
     );
   }
   getMenusByRoleId(roleId): Observable<UserRoleMenuPermission[]> {
-    return this.baseService.get<UserRoleMenuPermission[]>(ApiUrl.UserRoleMenuPermission.getAll + roleId).pipe(
+    return this.baseService.get<UserRoleMenuPermission[]>(ApiUrl.Permission.UserRoleMenuPermission.getAll + roleId).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, UserRolePermissionConstants.message.error.fetchError);
       })

@@ -3,6 +3,7 @@ export const ApiUrl = {
   reportGridSettings: './assets/json/report-grid-config.json',
   templateGridSettings: './assets/json/template-grid-config.json',
   inventoryGridSettings: './assets/json/inventory-grid-config.json',
+  patientGridSettings: './assets/json/patient-grid-config.json',
   headerSettings: './assets/json/header.json',
   login: 'authentication/login',
   lock: 'authentication/lock?userName=',
@@ -69,6 +70,12 @@ export const ApiUrl = {
       getAll: 'patientBooking/all/{filterBy}?value=',
       getAllHistory: 'patientBooking/allPatientHistory/{patientId}',
       delete: 'patientBooking/delete/{id}'
+    },
+    CaseSheet: {
+      save: 'patientCase/save',
+      get: 'patientCase/get/{id}',
+      all: 'patientCase/all',
+      delete: 'patientCase/delete/{id}'
     }
   },
   TaxMaster: {
@@ -188,13 +195,19 @@ export const ApiUrl = {
       delete: 'hospitalReportDetails/delete/{id}'
     }
   },
-  UserMenuPermission: {
-    save: 'userMenuPermission/save',
-    getAll: 'userMenuPermission/all/'
-  },
-  UserRoleMenuPermission: {
-    save: 'userRoleMenuPermission/save',
-    getAll: 'userRoleMenuPermission/all/'
+  Permission: {
+    UserMenuPermission: {
+      save: 'userMenuPermission/save',
+      getAll: 'userMenuPermission/all/'
+    },
+    UserRoleMenuPermission: {
+      save: 'userRoleMenuPermission/save',
+      getAll: 'userRoleMenuPermission/all/'
+    },
+    UserScreenPermission: {
+      save: 'userScreenPermission/save',
+      all: 'userScreenPermission/all/'
+    }
   },
   PrescriptionTemplateManagement: {
     PrecriptionTemplate: {
@@ -250,6 +263,12 @@ export const ApiUrl = {
       save: 'inventory/save',
       get: 'inventory/get/',
       delete: 'inventory/delete/'
+    },
+    LicenseRegistration: {
+      all: 'hospitalLicense/all/',
+      save: 'hospitalLicense/save',
+      get: 'hospitalLicense/get/',
+      delete: 'hospitalLicense/delete/'
     }
   },
   Reports: {

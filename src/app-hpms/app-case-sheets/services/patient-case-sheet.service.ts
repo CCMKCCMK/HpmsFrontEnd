@@ -1,0 +1,66 @@
+import { Injectable } from '@angular/core';
+import { BaseService } from '@shared/services/base.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
+import { HelperService } from '@shared/services/helper.service';
+import { ApiUrl } from 'app-hpms/constants/api.url.constant';
+import { catchError, map, tap } from 'rxjs/operators';
+import { Observable, of } from 'rxjs';
+import { PatientCaseSheet } from '../models/patient-case-sheet.model';
+import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
+@Injectable()
+export class PatientCaseSheetService {
+  private _data: PatientCaseSheet;
+  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+  save(data: PatientCaseSheet) {
+    return this.baseService.post(ApiUrl.PatientManagement.CaseSheet.save, data).pipe(
+      map(() => {
+        this._data = data;
+        this.snackBarService.successNotification('Case Sheet', PatientCaseSheetConstant.message.success.saveCaseSheet);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.saveCaseSheetError);
+      })
+    );
+  }
+  getAll(): Observable<PatientCaseSheet[]> {
+    return this.baseService.get<PatientCaseSheet[]>(ApiUrl.PatientManagement.CaseSheet.all).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.allCaseSheetFetchError);
+      })
+    );
+  }
+  get(id): Observable<PatientCaseSheet> {
+    if (this._data) {
+      return of(this._data);
+    }
+    const url = ApiUrl.PatientManagement.CaseSheet.get + id;
+    return this.baseService.get<PatientCaseSheet>(url).pipe(
+      tap(response => (this._data = response)),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.allCaseSheetFetchError);
+      })
+    );
+  }
+  delete(id) {
+    const url = ApiUrl.PatientManagement.CaseSheet.delete + id;
+    return this.baseService.delete(url).pipe(
+      map(() => {
+        this.snackBarService.successNotification('Case Sheet', PatientCaseSheetConstant.message.success.caseSheetDeleteSuccessFull);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.caseSheetDeleteError);
+      })
+    );
+  }
+
+  getGridSettings() {
+    return this.baseService.getJson(ApiUrl.patientGridSettings).pipe(
+      map((resposne: any) => {
+        return resposne?.viewCaseSheet.columnConfig;
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, '');
+      })
+    );
+  }
+}

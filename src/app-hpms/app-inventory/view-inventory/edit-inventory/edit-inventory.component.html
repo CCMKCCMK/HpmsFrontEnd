@@ -79,23 +79,27 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-4">
+    <div class="clr-col-md-3">
       <clr-textarea-container>
         <label>Repair Solution</label>
         <textarea clrTextarea placeholder="Repair Solution" formControlName="repairsolution"></textarea>
       </clr-textarea-container>
     </div>
-    <div class="clr-col-md-4">
+    <div class="clr-col-md-3">
       <clr-textarea-container>
         <label>Notes</label>
         <textarea clrTextarea placeholder="Notes" formControlName="description"></textarea>
       </clr-textarea-container>
     </div>
-    <div class="clr-col-md-4">
-      <!-- <clr-input-container>
-        <label>Invoice</label>
-        <input clrInput placeholder="Price" type="text" formControlName="invoicepath" />
-      </clr-input-container> -->
+    <div class="clr-col-md-6">
+      <button type="button" class="btn btn-sm btn-primary-outline" *ngIf="!allowCamera" (click)="openCamera()">
+        <clr-icon shape="video-camera"></clr-icon>Capture Files
+      </button>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <hpms-camera-file-upload [displayVideo]="allowCamera" (selectedItems)="onCaptureItems($event)"></hpms-camera-file-upload>
     </div>
   </div>
 </form>

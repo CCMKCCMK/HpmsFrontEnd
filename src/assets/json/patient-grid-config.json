@@ -1,0 +1,19 @@
+{
+    
+      "viewCaseSheet":{
+        "columnConfig": [
+         {
+            "name": "name",
+            "displayName": "Name"            
+          },
+          {
+            "name": "contact",
+            "displayName": "Contact"            
+          },               
+          {
+            "name": "description",
+            "displayName": "Description"                 
+          }
+        ]
+      }
+}

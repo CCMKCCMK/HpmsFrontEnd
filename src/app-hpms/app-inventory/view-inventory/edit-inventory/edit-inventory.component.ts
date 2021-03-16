@@ -34,6 +34,8 @@ export class EditInventoryComponent implements OnInit {
   faultedDate: Date;
   purchaseDate: Date;
   isFaulted: any;
+  private capturedImages: any[];
+  private _allowCamera = false;
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private inventoryManagementService: InventoryManagementService,
@@ -84,6 +86,7 @@ export class EditInventoryComponent implements OnInit {
     if (!this.isFaulted) {
       data.faulteddate = null;
     }
+    data.capturedImages = this.capturedImages || null;
     this.inventoryManagementService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
   onSelectedVendor($event: SelectModel) {
@@ -96,8 +99,18 @@ export class EditInventoryComponent implements OnInit {
       this.selectedInventoryType = $event?.ivytypeid;
     }
   }
+  onCaptureItems($event) {
+    this.capturedImages = $event;
+    this._allowCamera = false;
+  }
+  openCamera() {
+    this._allowCamera = true;
+  }
   get disableFaultDate() {
     return !this.isFaulted ? 'disabled' : undefined;
+  }
+  get allowCamera() {
+    return this._allowCamera;
   }
   private loadDefaults() {
     forkJoin([this.inventoryTypeService.getAll(), this.vendorManagementService.getVendorList()]).subscribe(response => {

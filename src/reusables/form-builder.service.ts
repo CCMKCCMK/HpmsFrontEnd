@@ -280,4 +280,27 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+
+  getLicenseRegistrationForm() {
+    const formGroup = this.formBuilder.group({
+      licensename: ['', [Validators.required]],
+      hpmlid: [''],
+      issuingauthority: [''],
+      renewaldate: [''],
+      remainderdays: [''],
+      isrenewed: [''],
+      scanimagepath: ['']
+    });
+    return formGroup;
+  }
+  getPatientCaseSheetForm() {
+    const formGroup = this.formBuilder.group({
+      name: ['', [Validators.required]],
+      csid: [''],
+      patientid: [''],
+      contact: [''],
+      description: ['']
+    });
+    return formGroup;
+  }
 }

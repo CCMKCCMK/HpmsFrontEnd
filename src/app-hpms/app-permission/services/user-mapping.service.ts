@@ -16,16 +16,15 @@ export class UserMappingService {
     private baseService: BaseService,
     private snackBarService: SnackBarService,
     private helperService: HelperService
-  ) {
-  }
+  ) {}
   getUsers() {
     return this.adminDashboardService.getUsers();
   }
   save(userId: number, selectedMenus: RouteData[]) {
     const data = this.getSavePermissionMap(userId, selectedMenus);
-    return this.baseService.post(ApiUrl.UserMenuPermission.save, data).pipe(
+    return this.baseService.post(ApiUrl.Permission.UserMenuPermission.save, data).pipe(
       map(() => {
-        this.snackBarService.successNotification('Permission',UserPermissionConstants.message.success.savedMessage);
+        this.snackBarService.successNotification('Permission', UserPermissionConstants.message.success.savedMessage);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, UserPermissionConstants.message.error.saveError);
@@ -33,7 +32,7 @@ export class UserMappingService {
     );
   }
   getMenusByUserId(userId): Observable<UserMenuPermission[]> {
-    return this.baseService.get<UserMenuPermission[]>(ApiUrl.UserMenuPermission.getAll + userId).pipe(
+    return this.baseService.get<UserMenuPermission[]>(ApiUrl.Permission.UserMenuPermission.getAll + userId).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, UserPermissionConstants.message.error.fetchError);
       })

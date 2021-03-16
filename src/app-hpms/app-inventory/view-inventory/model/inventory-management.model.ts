@@ -15,4 +15,5 @@ export interface InventoryManagement {
   createddate?: string;
   inventoryType?: string;
   vendorName?: string;
+  capturedImages?: any[];
 }

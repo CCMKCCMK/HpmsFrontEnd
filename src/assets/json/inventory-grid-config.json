@@ -58,5 +58,34 @@
             "displayName": "Vendor Name"            
           }
         ]
+      },
+      "viewLicense":{
+        "columnConfig": [
+          {
+            "name": "licensename",
+            "displayName": "Name"            
+          },
+          {
+            "name": "issuingauthority",
+            "displayName": "Issuing Authority"            
+          },               
+          {
+            "name": "renewaldate",
+            "displayName": "Renewal Date",
+            "type"    :"date"                    
+          },     
+          {
+            "name": "remainderdays",
+            "displayName": "Remainder Days"            
+          },
+          {
+            "name": "guarretyperiod",
+            "displayName": "Guarrenty Year"            
+          },
+          {
+            "name": "isrenewed",
+            "displayName": "Is Renewed"            
+          }
+        ]
       }
 }

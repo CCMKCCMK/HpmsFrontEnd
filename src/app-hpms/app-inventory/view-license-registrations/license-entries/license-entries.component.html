@@ -1,1 +1,45 @@
-<p>license-entries works!</p>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Name</label>
+        <input clrInput placeholder="Name" type="text" formControlName="licensename" />
+        <clr-control-error *ngIf="!formGroup.controls['licensename'].valid && formGroup.controls['licensename'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Issuing Authority</label>
+        <input clrInput placeholder="Issuing Authority" type="text" formControlName="issuingauthority" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Remainder Days</label>
+        <input clrInput placeholder="Remainder Days" type="number" formControlName="remainderdays" />
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-date-container>
+        <label>Renewal Date</label>
+        <input type="date" clrDate placeholder="Renewal Date" [(ngModel)]="renewalDate" formControlName="renewaldate" />
+      </clr-date-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-checkbox-wrapper class="lr-checkbox">
+        <input type="checkbox" clrCheckbox name="isrenewed" formControlName="isrenewed" [(ngModel)]="isRenewed" />
+        <label>Is Renewed</label>
+      </clr-checkbox-wrapper>
+    </div>
+    <div class="clr-col-md-4">
+      <button type="button" (click)="fileInput.click()">Choose Scanned File</button>
+      <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
+      <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
+    </div>
+  </div>
+</form>

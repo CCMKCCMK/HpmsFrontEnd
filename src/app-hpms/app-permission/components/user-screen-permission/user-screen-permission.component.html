@@ -1,1 +1,37 @@
-<p>user-screen-permission works!</p>
+<div class="clr-row">
+  <div class="clr-col-md-8">
+    <hpms-app-select-search [dataSource]="userList" [optionKeys]="optionKeys" (OnSelectedItemChange)="OnSelectedItemChange($event)">
+    </hpms-app-select-search>
+  </div>
+  <div class="clr-col-md-4">
+    <button type="button" class="btn btn-sm btn-primary-outline" (click)="savePermission()" [disabled]="disableSave">
+      <clr-icon shape="floppy"></clr-icon> Save
+    </button>
+  </div>
+</div>
+<div class="clr-row" *ngFor="let item of dataSource">
+  <div class="clr-col-md-3">
+    <clr-checkbox-wrapper>
+      <input type="checkbox" clrCheckbox name="read" [(ngModel)]="item.read" />
+      <label>Read</label>
+    </clr-checkbox-wrapper>
+  </div>
+  <div class="clr-col-md-3">
+    <clr-checkbox-wrapper>
+      <input type="checkbox" clrCheckbox name="write" [(ngModel)]="item.write" />
+      <label>Write</label>
+    </clr-checkbox-wrapper>
+  </div>
+  <div class="clr-col-md-3">
+    <clr-checkbox-wrapper>
+      <input type="checkbox" clrCheckbox name="delete" [(ngModel)]="item.delete" />
+      <label>Delete</label>
+    </clr-checkbox-wrapper>
+  </div>
+  <div class="clr-col-md-3">
+    <clr-checkbox-wrapper>
+      <input type="checkbox" clrCheckbox name="edit" [(ngModel)]="item.edit" />
+      <label>Edit</label>
+    </clr-checkbox-wrapper>
+  </div>
+</div>

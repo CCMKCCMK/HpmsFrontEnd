@@ -1,1 +1,46 @@
-<p>case-sheet-entry works!</p>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Name</label>
+        <input clrInput placeholder="Name" type="text" formControlName="name" />
+        <clr-control-error *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Patient Id</label>
+        <input clrInput placeholder="Patient Id" type="text" formControlName="patientid" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Contact</label>
+        <input clrInput placeholder="Contact" type="text" formControlName="contact" />
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-checkbox-wrapper class="cs-checkbox">
+        <input type="checkbox" clrCheckbox name="useCameraUpload" [(ngModel)]="useCameraUpload" />
+        <label>Use Camera Upload</label>
+      </clr-checkbox-wrapper>
+      <hpms-camera-file-upload [displayVideo]="useCameraUpload" (selectedItems)="capturedItems($event)"></hpms-camera-file-upload>
+    </div>
+    <div class="clr-col-md-2" *ngIf="!useCameraUpload">
+      <button type="button" (click)="fileInput.click()">Choose Scanned File</button>
+      <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
+      <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
+    </div>
+    <div class="clr-col-md-4">
+      <clr-textarea-container>
+        <label>Description</label>
+        <textarea clrTextarea placeholder="Description" formControlName="description"></textarea>
+      </clr-textarea-container>
+    </div>
+  </div>
+</form>
