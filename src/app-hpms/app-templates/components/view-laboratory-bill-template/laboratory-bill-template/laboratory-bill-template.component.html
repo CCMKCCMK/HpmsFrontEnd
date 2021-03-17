@@ -47,17 +47,17 @@
                     </thead>
                     <tbody formArrayName="laboratoryBillDetailTemplates">
                       <tr *ngFor="let item of laboratoryBillDetailTemplates.controls; let pointIndex = index" [formGroupName]="pointIndex">
-                        <td>
+                        <td class="btn-remove-column">
                           <button
                             type="button"
                             title="Remove Test"
-                            class="btn btn-icon btn-danger-outline btn-remove-column"
+                            class="btn btn-icon btn-danger-outline"
                             (click)="deleteRowItem(pointIndex)"
                           >
                             <clr-icon shape="times-circle"></clr-icon>
                           </button>
                         </td>
-                        <td class="drug-column">
+                        <td class="item-Select-column">
                           <hpms-app-select-search
                             [dataSource]="allTests"
                             [optionKeys]="optionKeys"
@@ -67,14 +67,27 @@
                           </hpms-app-select-search>
                           <input type="hidden" formControlName="testId" />
                         </td>
-                        <td>
+                        <td class="details-input-column-one">
                           <clr-input-container>
-                            <input clrInput class="quantity-column" placeholder="Test Result" type="text" formControlName="testResult" />
+                            <input
+                              clrInput
+                              class="details-input-value-one"
+                              placeholder="Test Result"
+                              type="text"
+                              formControlName="testResult"
+                            />
                           </clr-input-container>
                         </td>
-                        <td>
+                        <td class="details-input-column-one">
                           <clr-input-container>
-                            <input clrInput class="quantity-column" placeholder="Price" type="text" formControlName="itemCost" readonly />
+                            <input
+                              clrInput
+                              class="details-input-value-one"
+                              placeholder="Price"
+                              type="text"
+                              formControlName="itemCost"
+                              readonly
+                            />
                           </clr-input-container>
                         </td>
                       </tr>

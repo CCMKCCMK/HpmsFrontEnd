@@ -6,3 +6,24 @@
     }
   }
 }
+.presc-column {
+  width: 20%;
+}
+.details-input-column-one {
+  .details-input-value-one {
+    width: 95%;
+  }
+}
+.frequency-margin {
+  margin-top: 0.6rem;
+  select {
+    width: 99%;
+  }
+}
+.instruction-margin {
+  margin-top: 0 !important;
+  textarea {
+    width: 95%;
+    height: 2rem;
+  }
+}
