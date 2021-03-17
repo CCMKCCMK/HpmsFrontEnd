@@ -44,10 +44,10 @@ export class UserScreenPermissionService {
       userScreenPermissions.push({
         hpspid: 0,
         routepath: item,
+        userid: 0,
         delete: false,
         edit: false,
         read: false,
-        userid: 0,
         write: false
       });
     }

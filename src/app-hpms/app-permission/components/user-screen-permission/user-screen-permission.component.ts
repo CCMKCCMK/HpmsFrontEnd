@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
+import { Extension } from '@shared/extensions/extension';
 import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
 import { UserScreenPermission } from 'app-hpms/app-permission/models/user-screen-permission.model';
 import { UserScreenPermissionService } from 'app-hpms/app-permission/services/user-screen-permission.service';
@@ -22,8 +23,11 @@ export class UserScreenPermissionComponent implements OnInit {
   }
   OnSelectedItemChange($event) {
     this.selectedUser = $event;
+    this.dataSource = this.userScreenPermissionService.getUserScreenRoutePaths();
     this.userScreenPermissionService.getMenusByUserId(this.selectedUser.loginId).subscribe(userScreenPermissions => {
-      this.dataSource = userScreenPermissions;
+      if (Extension.isValidObject(userScreenPermissions)) {
+        this.dataSource = userScreenPermissions;
+      }
     });
   }
   savePermission() {
@@ -33,13 +37,12 @@ export class UserScreenPermissionComponent implements OnInit {
     this.userScreenPermissionService.save(this.dataSource);
   }
   get disableSave() {
-    const hasAnyPermission = this.dataSource.some(x => x.edit || x.read || x.write || x.delete);
+    const hasAnyPermission = this.dataSource && this.dataSource.some(x => x.edit || x.read || x.write || x.delete);
     return !this.selectedUser || !hasAnyPermission;
   }
   private loadDefaults() {
     this.userScreenPermissionService.getUsers().subscribe(response => {
       this.userList = response;
-      this.dataSource = this.userScreenPermissionService.getUserScreenRoutePaths();
     });
   }
 }

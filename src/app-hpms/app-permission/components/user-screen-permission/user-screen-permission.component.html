@@ -3,35 +3,51 @@
     <hpms-app-select-search [dataSource]="userList" [optionKeys]="optionKeys" (OnSelectedItemChange)="OnSelectedItemChange($event)">
     </hpms-app-select-search>
   </div>
-  <div class="clr-col-md-4">
+  <div class="clr-col-md-4" *ngIf="dataSource && dataSource.length > 0">
     <button type="button" class="btn btn-sm btn-primary-outline" (click)="savePermission()" [disabled]="disableSave">
       <clr-icon shape="floppy"></clr-icon> Save
     </button>
   </div>
 </div>
+<div class="clr-row" *ngIf="dataSource && dataSource.length > 0">
+  <div class="clr-col-md-2">
+    <strong><clr-icon shape="tablet"></clr-icon>Screen</strong>
+  </div>
+  <div class="clr-col-md-2">
+    <strong><clr-icon shape="eye"></clr-icon>Read</strong>
+  </div>
+  <div class="clr-col-md-2">
+    <strong><clr-icon shape="pencil"></clr-icon>Write</strong>
+  </div>
+  <div class="clr-col-md-2">
+    <strong><clr-icon shape="trash"></clr-icon>Delete</strong>
+  </div>
+  <div class="clr-col-md-2">
+    <strong><clr-icon shape="note"></clr-icon>Edit</strong>
+  </div>
+</div>
 <div class="clr-row" *ngFor="let item of dataSource">
-  <div class="clr-col-md-3">
+  <div class="clr-col-md-2">
+    <label>{{ item.routepath }}</label>
+  </div>
+  <div class="clr-col-md-2">
     <clr-checkbox-wrapper>
       <input type="checkbox" clrCheckbox name="read" [(ngModel)]="item.read" />
-      <label>Read</label>
     </clr-checkbox-wrapper>
   </div>
-  <div class="clr-col-md-3">
+  <div class="clr-col-md-2">
     <clr-checkbox-wrapper>
       <input type="checkbox" clrCheckbox name="write" [(ngModel)]="item.write" />
-      <label>Write</label>
     </clr-checkbox-wrapper>
   </div>
-  <div class="clr-col-md-3">
+  <div class="clr-col-md-2">
     <clr-checkbox-wrapper>
       <input type="checkbox" clrCheckbox name="delete" [(ngModel)]="item.delete" />
-      <label>Delete</label>
     </clr-checkbox-wrapper>
   </div>
-  <div class="clr-col-md-3">
+  <div class="clr-col-md-2">
     <clr-checkbox-wrapper>
       <input type="checkbox" clrCheckbox name="edit" [(ngModel)]="item.edit" />
-      <label>Edit</label>
     </clr-checkbox-wrapper>
   </div>
 </div>
