@@ -8,12 +8,15 @@ export interface Drugs {
   isExpired?: boolean;
   buyingPrice?: number;
   sellingPrice?: number;
+  baseorder?: number;
   orderCount?: number;
-  availableOrder?: number;
   rackNumber?: string | null;
   vendorid?: number;
-  soldorders?: number;
-  neworders?: number;
+  conversionfactor?: number;
   strength?: string | null;
+  freecount?: number;
+  newFreecount?: number;
+  discountpercent?: number;
+  discountvalue?: number;
   dosagepower?: string | null;
 }
