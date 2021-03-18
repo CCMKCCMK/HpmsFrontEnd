@@ -59,7 +59,7 @@ export class PrescriptionTemplateService {
       );
   }
   delete(id) {
-    return this.baseService.delete(ApiUrl.PrescriptionTemplateManagement.PrecriptionTemplateDetails.delete + id).pipe(
+    return this.baseService.delete(ApiUrl.PrescriptionTemplateManagement.PrecriptionTemplate.delete + id).pipe(
       map(() => {
         this.snackBarService.successNotification('Prescription Template', PrescriptionTemplateConstants.message.success.deleteMessage);
       }),
