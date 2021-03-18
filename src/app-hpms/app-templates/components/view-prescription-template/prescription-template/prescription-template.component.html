@@ -114,13 +114,13 @@
                 </table>
               </div>
             </div>
-            <div class="clr-row" *ngIf="displayPrescriptionList" id="billHeader">
+            <div class="clr-row" *ngIf="displayRowList" id="billHeader">
               <div class="clr-col-md-12">
                 <table class="table">
                   <thead>
                     <tr>
                       <th class="btn-remove-column">Action</th>
-                      <th class="medicine-column">Drug</th>
+                      <th class="item-column">Medicine Name</th>
                       <th class="details-input-column-one">Quantity</th>
                       <th class="presc-column">Frequency</th>
                       <th class="presc-column">Instructions</th>
@@ -133,7 +133,7 @@
                           <clr-icon shape="times-circle"></clr-icon>
                         </button>
                       </td>
-                      <td class="medicine-column">
+                      <td class="item-column">
                         {{ getMedicineNameById(item) }}
                       </td>
                       <td class="details-input-column-one">

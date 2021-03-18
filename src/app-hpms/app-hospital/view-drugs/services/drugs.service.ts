@@ -8,16 +8,10 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { DrugsConstants } from '../constants/drugs-constants';
 import { Observable } from 'rxjs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
-import { DrugsDropDown } from '../drugs/model/drugs-drop-down-model';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 @Injectable({ providedIn: 'root' })
 export class DrugsService {
-  constructor(
-    private baseService: BaseService,
-    private snackBarService: SnackBarService,
-    private helperService: HelperService,
-    private fieldHelperService: FieldHelperService
-  ) {}
+  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   saveDrugs(drug: Drugs) {
     return this.baseService.post(ApiUrl.saveDrugs, drug).pipe(
       tap(() => {
@@ -38,8 +32,8 @@ export class DrugsService {
       })
     );
   }
-  loadDrugsDdl(): Observable<DrugsDropDown[]> {
-    return this.baseService.get<Drugs[]>(ApiUrl.getDrugsDropDown).pipe(
+  loadDrugsDdl(): Observable<InvoiceDropDown[]> {
+    return this.baseService.get<InvoiceDropDown[]>(ApiUrl.getDrugsDropDown).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);
       })

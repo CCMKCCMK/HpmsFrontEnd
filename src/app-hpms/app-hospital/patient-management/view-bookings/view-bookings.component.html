@@ -89,7 +89,7 @@
   [modalId]="'prescriptionModal'"
   [modalTitle]="'Patient Prescription'"
   [cancelText]="'Close'"
-  [modalSize]="'lg'"
+  [modalSize]="'xl'"
   (onModalClose)="onModalClose($event)"
   ><hpms-prescription *ngIf="showPrescription" [dataSource]="prescription" (closeEdit)="onModalClose($event)"></hpms-prescription>
 </hpms-sliding-modal>
@@ -98,7 +98,7 @@
   [modalId]="'mbillModel'"
   [modalTitle]="'Medical Bill'"
   [cancelText]="'Close'"
-  [modalSize]="'lg'"
+  [modalSize]="'xl'"
   (onModalClose)="onModalClose($event)"
 >
   <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" (closeEdit)="onModalClose($event)"></hpms-medical-bill>
@@ -108,7 +108,7 @@
   [modalId]="'lbillModel'"
   [modalTitle]="'Laboratory Bill'"
   [cancelText]="'Close'"
-  [modalSize]="'lg'"
+  [modalSize]="'xl'"
   (onModalClose)="onModalClose($event)"
 >
   <hpms-laboratory-bill *ngIf="showLaboratoryBill" [dataSource]="labBillData" (closeEdit)="onModalClose($event)"></hpms-laboratory-bill>

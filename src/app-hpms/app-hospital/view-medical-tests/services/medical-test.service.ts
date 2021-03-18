@@ -8,6 +8,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { LabMedicalTests } from '../model/lab-medical-tests';
 import { MedicalTestConstants } from '../constants/medical-test-constants';
 import { Observable, of } from 'rxjs';
+import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 
 @Injectable({ providedIn: 'root' })
 export class MedicalTestService {
@@ -31,24 +32,8 @@ export class MedicalTestService {
     );
   }
 
-  loadAllMedicalTestDdl() {
-    if (this._allTests && this._allTests.length > 0) {
-      return of(this._allTests);
-    }
-    return this.loadAllMedicalTest().pipe(
-      map(response => {
-        const tests = response;
-        const testList = [];
-        tests.forEach(element => {
-          const drugItem = { id: 0, text: '', sellingPrice: 0 };
-          drugItem['id'] = element.testId;
-          drugItem['sellingPrice'] = element.sellingPrice;
-          drugItem['text'] = element.testName;
-          testList.push(drugItem);
-        });
-        this._allTests = testList;
-        return testList;
-      }),
+  loadAllMedicalTestDdl(): Observable<InvoiceDropDown[]> {
+    return this.baseService.get<InvoiceDropDown[]>(ApiUrl.getTestDropDowns).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, MedicalTestConstants.message.error.listError);
       })

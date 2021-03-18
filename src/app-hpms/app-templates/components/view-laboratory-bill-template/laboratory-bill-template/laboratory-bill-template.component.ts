@@ -1,10 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
-import { LabMedicalTests } from 'app-hpms/app-hospital/view-medical-tests/model/lab-medical-tests';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { Observable, of } from 'rxjs';
 import { LaboratoryBillTemplateConstants } from '../constants/laboratory-bill-template-constants';
@@ -13,6 +12,7 @@ import { LaboratoryBillTemplate } from './model/laboratory-bill-template';
 import { LaboratoryBillTemplateDetail } from './model/laboratory-bill-template-detail';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 
 @Component({
   selector: 'hpms-laboratory-bill-template',
@@ -21,17 +21,16 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
   providers: [LaboratoryTemplateBillsService]
 })
 export class LaboratoryBillTemplateComponent implements OnInit {
-  test: LabMedicalTests = <LabMedicalTests>{};
   editItem: LaboratoryBillTemplate = <LaboratoryBillTemplate>{};
-  allTests: any[] = [];
+  allTests: InvoiceDropDown[] = [];
   formGroup: FormGroup;
-  dt = new Date();
-  selectedPatientValue: string;
-  testDefaultSelectedItems: number[] = [];
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   allPatients: PatientBooking[] = [];
   billDetails: LaboratoryBillTemplateDetail[];
   isDetailsLoaded = false;
+  itemCost: number = 0;
+  testResult: number = 0;
+  private selectedTest: InvoiceDropDown;
   @Input() set dataSource(value: LaboratoryBillTemplate) {
     this.editItem = value;
     this.allTests = value?.allTests;
@@ -70,12 +69,9 @@ export class LaboratoryBillTemplateComponent implements OnInit {
       return;
     }
     for (let index = 0; index < billDetails.length; index++) {
-      if (index > 0) {
-        this.addNewRow();
-      }
+      this.addNewRow();
       if (this.laboratoryBillDetailTemplates.controls[index]['controls'].testId) {
         this.laboratoryBillDetailTemplates.controls[index]['controls'].testId.setValue(billDetails[index].testId.toString());
-        this.testDefaultSelectedItems.push(billDetails[index].testId);
       }
       if (this.laboratoryBillDetailTemplates.controls[index]['controls'].itemCost) {
         this.laboratoryBillDetailTemplates.controls[index]['controls'].itemCost.setValue(billDetails[index].itemCost);
@@ -86,33 +82,35 @@ export class LaboratoryBillTemplateComponent implements OnInit {
     this.formGroup = this.formBuilderService.getLaboratoryBillTemplateForm();
   }
   /////// This is new /////////////////
-
-  addRowItem() {
-    this.addNewRow();
-    this.testDefaultSelectedItems.push(0);
-  }
-  OnSelectedItemChange(event: { id: number; text: string }, rowIndex: number) {
-    const newTestId = event.id || 0;
-    if (this.laboratoryBillDetailTemplates.controls[rowIndex]['controls'].testId) {
-      const drugId = this.laboratoryBillDetailTemplates.controls[rowIndex]['controls'].testId.value;
-      if (newTestId === drugId) {
-        this.snackBarService.infoNotification('Test', LaboratoryBillTemplateConstants.message.error.alreadyAdded);
-        return;
-      }
+  getTestNameById(control: AbstractControl) {
+    if (this.allTests && this.allTests.length > 0) {
+      const id = control?.value['testId'] ? parseInt(control?.value['testId']) : 0;
+      const medicine = this.allTests.find(x => x.id === id);
+      return medicine ? medicine.text : '';
     }
-    this.laboratoryBillDetailTemplates.controls[rowIndex]['controls'].testId.setValue(newTestId);
-    const detail = this.allTests.filter(dd => dd.id === newTestId);
-    if (!detail || detail.length <= 0) {
+    return '';
+  }
+  addRowItem() {
+    if (!this.allowNewTest) {
       return;
     }
-    const price = detail[0].sellingPrice;
-    this.laboratoryBillDetailTemplates.controls[rowIndex]['controls'].itemCost.setValue(price);
+    if (!this.selectedTest || this.selectedTest?.id <= 0) {
+      return;
+    }
+    this.addNewRow();
+    this.testResult = 0;
+  }
+  OnSelectedTestItemChange($event) {
+    this.selectedTest = $event;
+    this.calculateTestPrice();
+  }
+  calculateTestPrice() {
+    if (this.selectedTest?.sellingPrice) {
+      this.itemCost = this.selectedTest?.sellingPrice;
+    }
   }
   deleteRowItem(index) {
     this.laboratoryBillDetailTemplates.removeAt(index);
-    if (this.testDefaultSelectedItems && this.testDefaultSelectedItems.length > 0) {
-      this.testDefaultSelectedItems.splice(index, 1);
-    }
   }
   ///////// This is new ////////
   get laboratoryBillDetailTemplates() {
@@ -132,6 +130,13 @@ export class LaboratoryBillTemplateComponent implements OnInit {
     this.setTotalPrice(laboratoryBilling);
     this.laboratoryBillsService.save(laboratoryBilling).subscribe(() => this.closeEdit.emit(true));
   }
+  get displayRowList(): boolean {
+    return (
+      this.laboratoryBillDetailTemplates &&
+      this.laboratoryBillDetailTemplates.controls &&
+      this.laboratoryBillDetailTemplates.controls.length > 0
+    );
+  }
   get allowSave() {
     const allRows =
       this.laboratoryBillDetailTemplates && this.laboratoryBillDetailTemplates.controls && this.laboratoryBillDetailTemplates.length > 0;
@@ -150,6 +155,17 @@ export class LaboratoryBillTemplateComponent implements OnInit {
   get hasData() {
     return this.allTests && this.allTests.length > 0;
   }
+  private get allowNewTest(): boolean {
+    const newTestId = this.selectedTest.id || 0;
+    for (let index = 0; index < this.laboratoryBillDetailTemplates.controls.length; index++) {
+      const control = this.laboratoryBillDetailTemplates.controls[index]['controls'].testId;
+      if (newTestId === control?.value) {
+        this.snackBarService.infoNotification('Lab', LaboratoryBillTemplateConstants.message.error.alreadyAdded);
+        return false;
+      }
+    }
+    return true;
+  }
   private setTotalPrice(laboratoryBilling: LaboratoryBillTemplate) {
     let totalPrice = 0.0;
     for (let index = 0; index < laboratoryBilling.laboratoryBillDetailTemplates.length; index++) {
@@ -166,9 +182,9 @@ export class LaboratoryBillTemplateComponent implements OnInit {
   private addNewRow() {
     this.laboratoryBillDetailTemplates.push(
       this.formBuilder.group({
-        testId: ['', [Validators.required]],
-        testResult: ['', [Validators.required]],
-        itemCost: ['', [Validators.required]]
+        testId: [this.selectedTest?.id, [Validators.required]],
+        testResult: [this.testResult, [Validators.required]],
+        itemCost: [this.itemCost, [Validators.required]]
       })
     );
   }

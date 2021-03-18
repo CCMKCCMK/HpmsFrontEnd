@@ -42,24 +42,52 @@
                   </clr-input-container>
                 </div>
               </div>
-              <div class="clr-row">
+              <div class="clr-row" *ngIf="isDetailsLoaded">
+                <br />
+                <br />
                 <div class="clr-col-md-12">
-                  <button type="button" title="Add new Drug" class="btn btn-sm btn-primary pull-right" (click)="addRowItem()">
-                    <clr-icon shape="plus"></clr-icon>
-                    Add New Drug
-                  </button>
+                  <table class="table">
+                    <tbody>
+                      <td class="item-Select-column">
+                        <hpms-app-select-search
+                          [dataSource]="allDrugs"
+                          [optionKeys]="optionKeys"
+                          (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
+                        >
+                        </hpms-app-select-search>
+                      </td>
+                      <td class="details-input-column-one">
+                        <clr-input-container>
+                          <input
+                            clrInput
+                            class="details-input-value-one"
+                            placeholder="Quantity"
+                            type="number"
+                            (input)="calculateMedicinePrice()"
+                            [(ngModel)]="quantity"
+                            [ngModelOptions]="{ standalone: true }"
+                          />
+                        </clr-input-container>
+                      </td>
+                      <td class="btn-remove-column">
+                        <button type="button" title="Add new Drug" class="btn btn-sm btn-primary pull-right" (click)="addRowItem()">
+                          <clr-icon shape="plus"></clr-icon>
+                          Add New Drug
+                        </button>
+                      </td>
+                    </tbody>
+                  </table>
                 </div>
               </div>
-
-              <div class="clr-row" *ngIf="isDetailsLoaded">
+              <div class="clr-row" *ngIf="displayRowList">
                 <div class="clr-col-md-12">
                   <table class="table" id="detailsTable">
                     <thead>
                       <tr>
-                        <th *ngIf="allowBillRowDelete">Action</th>
-                        <th>Drug</th>
-                        <th>Quantity</th>
-                        <th>Price</th>
+                        <th class="btn-remove-column" *ngIf="allowBillRowDelete">Action</th>
+                        <th class="item-column">Medicine Name</th>
+                        <th class="details-input-column-one">Quantity</th>
+                        <th class="details-input-column-one">Price</th>
                       </tr>
                     </thead>
                     <tbody formArrayName="medicalBillingDetails">
@@ -74,15 +102,8 @@
                             <clr-icon shape="times-circle"></clr-icon>
                           </button>
                         </td>
-                        <td class="item-Select-column">
-                          <hpms-app-select-search
-                            [dataSource]="allDrugs"
-                            [optionKeys]="optionKeys"
-                            [defaultSelectedItem]="drugsDefaultSelectedItems[pointIndex]"
-                            (OnSelectedItemChange)="OnSelectedItemChange($event, pointIndex)"
-                          >
-                          </hpms-app-select-search>
-                          <input type="hidden" formControlName="drugId" />
+                        <td class="item-column">
+                          {{ getMedicineNameById(item) }}
                         </td>
                         <td class="details-input-column-one">
                           <clr-input-container>
@@ -97,16 +118,7 @@
                           </clr-input-container>
                         </td>
                         <td class="details-input-column-one">
-                          <clr-input-container>
-                            <input
-                              clrInput
-                              class="details-input-value-one"
-                              placeholder="Price"
-                              type="text"
-                              formControlName="itemCost"
-                              readonly
-                            />
-                          </clr-input-container>
+                          {{ item?.value['itemCost'] }}
                         </td>
                       </tr>
                     </tbody>

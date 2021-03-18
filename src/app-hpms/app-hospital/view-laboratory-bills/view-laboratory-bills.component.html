@@ -77,7 +77,7 @@
   [modalId]="'billModel'"
   [modalTitle]="'Laboratory Bill'"
   [cancelText]="'Close'"
-  [modalSize]="'lg'"
+  [modalSize]="'xl'"
   (onModalClose)="onModalClose($event)"
 >
   <hpms-laboratory-bill *ngIf="showBill" [dataSource]="labBillData" (closeEdit)="onModalClose($event)"></hpms-laboratory-bill>

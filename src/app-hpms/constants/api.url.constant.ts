@@ -54,6 +54,7 @@ export const ApiUrl = {
   deleteLaborotaryBill: 'laboratoryBilling/deleteLaboratoryBill/',
   getAllLaborotaryBillDetails: 'laboratoryBillDetails/allLaboratoryBillDetails/',
   getAllMedicalTest: 'labMedicalTest/allTest/',
+  getTestDropDowns: 'labMedicalTest/testDropDowns',
   saveMedicalTest: 'labMedicalTest/saveTest',
   getMedicalTest: 'labMedicalTest/test/',
   deleteMedicalTest: 'labMedicalTest/deleteTest/',

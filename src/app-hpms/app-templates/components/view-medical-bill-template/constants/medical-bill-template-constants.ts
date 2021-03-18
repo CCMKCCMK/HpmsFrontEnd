@@ -19,7 +19,8 @@ export const MedicalBillTemplateConstants = {
       deleteError: 'Unable to delete medical bill template',
       allDrugsError: 'No drug details found',
       noRecordsFound: 'No records found',
-      alreadyAdded: 'Medicine Already Added in the Bill Template.'
+      alreadyAdded: 'Medicine Already Added in the Bill Template.',
+      inValidQuantity: 'Invalid quantity,please add at leat one medicine.'
     }
   }
 };

@@ -43,13 +43,7 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       billName: ['', [Validators.required]],
       contact: ['', [Validators.required]],
-      laboratoryBillingDetails: this.formBuilder.array([
-        this.formBuilder.group({
-          testId: ['', [Validators.required]],
-          testResult: ['', [Validators.required, Validators.min(1)]],
-          itemCost: ['', [Validators.required]]
-        })
-      ])
+      laboratoryBillingDetails: this.formBuilder.array([])
     });
     return formGroup;
   }
@@ -58,13 +52,7 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       billName: ['', [Validators.required]],
       contact: ['', [Validators.required]],
-      medicalBillingDetails: this.formBuilder.array([
-        this.formBuilder.group({
-          drugId: ['', [Validators.required]],
-          quantity: ['', [Validators.required, Validators.min(1)]],
-          itemCost: ['', [Validators.required]]
-        })
-      ])
+      medicalBillingDetails: this.formBuilder.array([])
     });
     return formGroup;
   }
@@ -88,14 +76,7 @@ export class HpmsFormBuilderService {
       temprature: [''],
       bp: [''],
       spo2: [''],
-      doctorsPrescriptionDetails: this.formBuilder.array([
-        this.formBuilder.group({
-          drugId: ['', [Validators.required]],
-          medicineCount: ['', [Validators.required, Validators.min(1)]],
-          frequency: ['', [Validators.required]],
-          instructions: ['']
-        })
-      ])
+      doctorsPrescriptionDetails: this.formBuilder.array([])
     });
     return formGroup;
   }
@@ -222,26 +203,14 @@ export class HpmsFormBuilderService {
   getMedicalBillTemplateForm(): FormGroup {
     const formGroup = this.formBuilder.group({
       templateName: ['', [Validators.required]],
-      medicallBillDetailTemplates: this.formBuilder.array([
-        this.formBuilder.group({
-          drugId: ['', [Validators.required]],
-          quantity: ['', [Validators.required, Validators.min(1)]],
-          itemCost: ['', [Validators.required]]
-        })
-      ])
+      medicallBillDetailTemplates: this.formBuilder.array([])
     });
     return formGroup;
   }
   getLaboratoryBillTemplateForm(): FormGroup {
     const formGroup = this.formBuilder.group({
       templateName: ['', [Validators.required]],
-      laboratoryBillDetailTemplates: this.formBuilder.array([
-        this.formBuilder.group({
-          testId: ['', [Validators.required]],
-          testResult: ['', [Validators.required, Validators.min(1)]],
-          itemCost: ['', [Validators.required]]
-        })
-      ])
+      laboratoryBillDetailTemplates: this.formBuilder.array([])
     });
     return formGroup;
   }

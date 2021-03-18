@@ -10,7 +10,7 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { PrescriptionTemplateConstants } from '../constants/prescription-template-constants';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
-import { DrugsDropDown } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs-drop-down-model';
+import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 
 @Component({
   selector: 'hpms-prescription-template',
@@ -20,10 +20,9 @@ import { DrugsDropDown } from 'app-hpms/app-hospital/view-drugs/drugs/model/drug
 })
 export class PrescriptionTemplateComponent implements OnInit {
   formGroup: FormGroup;
-  dt = new Date();
   editPrescription: PrescriptionTemplate = <PrescriptionTemplate>{};
   selectedDrugValue: string;
-  allDrugs: DrugsDropDown[] = [];
+  allDrugs: InvoiceDropDown[] = [];
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   allFrequency: string[] = [];
   prescTemplateDetails: PrescriptionTemplateDetail[];
@@ -31,7 +30,7 @@ export class PrescriptionTemplateComponent implements OnInit {
   selectedFrequency: string;
   quantity: number = 0;
   instructions: string;
-  private selectedDrug: DrugsDropDown;
+  private selectedDrug: InvoiceDropDown;
   private _modalId = '';
   @Input() set dataSource(value: PrescriptionTemplate) {
     this.editPrescription = value;
@@ -123,11 +122,11 @@ export class PrescriptionTemplateComponent implements OnInit {
     if (this.allDrugs && this.allDrugs.length > 0) {
       const id = control?.value['drugId'] ? parseInt(control?.value['drugId']) : 0;
       const medicine = this.allDrugs.find(x => x.id === id);
-      return medicine ? medicine.medicineName : '';
+      return medicine ? medicine.displayName : '';
     }
     return '';
   }
-  get displayPrescriptionList(): boolean {
+  get displayRowList(): boolean {
     return (
       this.prescriptionTemplateDetails && this.prescriptionTemplateDetails.controls && this.prescriptionTemplateDetails.controls.length > 0
     );
