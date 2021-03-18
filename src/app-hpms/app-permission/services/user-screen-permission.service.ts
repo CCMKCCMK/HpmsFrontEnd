@@ -42,13 +42,13 @@ export class UserScreenPermissionService {
     const userScreenPermissions: UserScreenPermission[] = [];
     for (let item in RoutePaths) {
       userScreenPermissions.push({
-        hpspid: 0,
-        routepath: item,
-        userid: 0,
-        delete: false,
-        edit: false,
-        read: false,
-        write: false
+        hpspId: 0,
+        routePath: item,
+        userId: 0,
+        deleteAccess: false,
+        editAccess: false,
+        readAccess: false,
+        writeAccess: false
       });
     }
     return userScreenPermissions;

@@ -8,4 +8,9 @@
   .modal-body {
     overflow: auto !important;
   }
+  div.xlg {
+    .modal-dialog.modal-lg {
+      width: 65rem;
+    }
+  }
 }

@@ -25,6 +25,7 @@ export const ApiUrl = {
   saveUser: 'authentication/registerNewUser',
   deleteUser: 'authentication/deleteUser/',
   getAllDrugs: 'drugs/allDrugs/',
+  getDrugsDropDown: 'drugs/drugsDropDown',
   getDrug: 'drugs/drugs/',
   saveDrugs: 'drugs/saveDrugs',
   deleteDrug: 'drugs/deleteDrugs/',

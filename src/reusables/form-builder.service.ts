@@ -12,13 +12,13 @@ export class HpmsFormBuilderService {
       orderDate: ['', [Validators.required]],
       buyingPrice: ['', [Validators.required]],
       sellingPrice: ['', [Validators.required]],
-      orderCount: [0, [Validators.required]],
+      orderCount: [0, [Validators.required, Validators.min(1)]],
       rackNumber: ['', [Validators.required]],
       vendorid: [''],
-      baseorder: [0, [Validators.required]],
+      baseorder: [0, [Validators.required, Validators.min(1)]],
       strength: ['', [Validators.required]],
       dosagepower: ['', [Validators.required]],
-      conversionfactor: ['', [Validators.required]],
+      conversionfactor: ['', [Validators.required, Validators.min(1)]],
       freecount: ['', [Validators.required]],
       newFreecount: ['', [Validators.required]],
       discountpercent: ['', [Validators.required]],
@@ -31,7 +31,7 @@ export class HpmsFormBuilderService {
       patientid: ['', [Validators.required]],
       bookingstatus: ['', [Validators.required]],
       appointmentdate: ['', [Validators.required]],
-      consultingfee: [''],
+      consultingfee: ['', Validators.min(10)],
       diseaseid: ['', [Validators.required]],
       doctortoconsult: ['', [Validators.required]],
       dischargedate: [''],
@@ -46,7 +46,7 @@ export class HpmsFormBuilderService {
       laboratoryBillingDetails: this.formBuilder.array([
         this.formBuilder.group({
           testId: ['', [Validators.required]],
-          testResult: ['', [Validators.required]],
+          testResult: ['', [Validators.required, Validators.min(1)]],
           itemCost: ['', [Validators.required]]
         })
       ])
@@ -61,7 +61,7 @@ export class HpmsFormBuilderService {
       medicalBillingDetails: this.formBuilder.array([
         this.formBuilder.group({
           drugId: ['', [Validators.required]],
-          quantity: ['', [Validators.required]],
+          quantity: ['', [Validators.required, Validators.min(1)]],
           itemCost: ['', [Validators.required]]
         })
       ])
@@ -91,7 +91,7 @@ export class HpmsFormBuilderService {
       doctorsPrescriptionDetails: this.formBuilder.array([
         this.formBuilder.group({
           drugId: ['', [Validators.required]],
-          medicineCount: ['', [Validators.required]],
+          medicineCount: ['', [Validators.required, Validators.min(1)]],
           frequency: ['', [Validators.required]],
           instructions: ['']
         })
@@ -103,14 +103,7 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       templateName: ['', [Validators.required]],
       isActive: ['', [Validators.required]],
-      prescriptionTemplateDetails: this.formBuilder.array([
-        this.formBuilder.group({
-          drugId: ['', [Validators.required]],
-          medicineCount: ['', [Validators.required]],
-          frequency: ['', [Validators.required]],
-          instructions: ['']
-        })
-      ])
+      prescriptionTemplateDetails: this.formBuilder.array([])
     });
     return formGroup;
   }
@@ -232,7 +225,7 @@ export class HpmsFormBuilderService {
       medicallBillDetailTemplates: this.formBuilder.array([
         this.formBuilder.group({
           drugId: ['', [Validators.required]],
-          quantity: ['', [Validators.required]],
+          quantity: ['', [Validators.required, Validators.min(1)]],
           itemCost: ['', [Validators.required]]
         })
       ])
@@ -245,7 +238,7 @@ export class HpmsFormBuilderService {
       laboratoryBillDetailTemplates: this.formBuilder.array([
         this.formBuilder.group({
           testId: ['', [Validators.required]],
-          testResult: ['', [Validators.required]],
+          testResult: ['', [Validators.required, Validators.min(1)]],
           itemCost: ['', [Validators.required]]
         })
       ])

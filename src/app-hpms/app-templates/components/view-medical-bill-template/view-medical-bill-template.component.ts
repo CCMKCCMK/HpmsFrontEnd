@@ -87,7 +87,7 @@ export class ViewMedicalBillTemplateComponent extends BaseFields implements OnIn
     }
     this.loadDrugs()
       .pipe(
-        filter(response => response),
+        filter(response => response && response.length > 0),
         tap(response => {
           this.editItem.allDrugs = response;
           this._displayId = isTemplate ? 'mbillTemplateModel' : 'mbillModel';

@@ -11,43 +11,43 @@
 </div>
 <div class="clr-row" *ngIf="dataSource && dataSource.length > 0">
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="tablet"></clr-icon>Screen</strong>
+    <strong><clr-icon shape="tablet"></clr-icon> Screen</strong>
   </div>
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="eye"></clr-icon>Read</strong>
+    <strong><clr-icon shape="eye"></clr-icon> Read</strong>
   </div>
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="pencil"></clr-icon>Write</strong>
+    <strong><clr-icon shape="pencil"></clr-icon> Write</strong>
   </div>
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="trash"></clr-icon>Delete</strong>
+    <strong><clr-icon shape="trash"></clr-icon> Delete</strong>
   </div>
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="note"></clr-icon>Edit</strong>
+    <strong><clr-icon shape="note"></clr-icon> Edit</strong>
   </div>
 </div>
 <div class="clr-row" *ngFor="let item of dataSource">
   <div class="clr-col-md-2">
-    <label>{{ item.routepath }}</label>
+    <label>{{ item.routePath }}</label>
   </div>
   <div class="clr-col-md-2">
     <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="read" [(ngModel)]="item.read" />
+      <input type="checkbox" clrCheckbox name="readAccess" [(ngModel)]="item.readAccess" />
     </clr-checkbox-wrapper>
   </div>
   <div class="clr-col-md-2">
     <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="write" [(ngModel)]="item.write" />
+      <input type="checkbox" clrCheckbox name="writeAccess" [(ngModel)]="item.writeAccess" />
     </clr-checkbox-wrapper>
   </div>
   <div class="clr-col-md-2">
     <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="delete" [(ngModel)]="item.delete" />
+      <input type="checkbox" clrCheckbox name="deleteAccess" [(ngModel)]="item.deleteAccess" />
     </clr-checkbox-wrapper>
   </div>
   <div class="clr-col-md-2">
     <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="edit" [(ngModel)]="item.edit" />
+      <input type="checkbox" clrCheckbox name="editAccess" [(ngModel)]="item.editAccess" />
     </clr-checkbox-wrapper>
   </div>
 </div>

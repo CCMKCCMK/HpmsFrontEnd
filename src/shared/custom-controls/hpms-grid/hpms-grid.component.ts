@@ -1,14 +1,12 @@
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { GridColumns } from '../model/GridColumns';
 import { GridContextMenu } from '../model/grid-contex-menu.model';
-import { DatePipe } from '@angular/common';
 import { GridAction } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-grid',
   templateUrl: './hpms-grid.component.html',
-  styleUrls: ['./hpms-grid.component.scss'],
-  providers: [DatePipe]
+  styleUrls: ['./hpms-grid.component.scss']
 })
 export class HpmsGridComponent implements OnInit {
   @Input() enableCheckbox: boolean;

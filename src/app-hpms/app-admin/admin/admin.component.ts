@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { forkJoin } from 'rxjs';
-import { DatePipe } from '@angular/common';
 import { AdminConstants } from './constants/admin.constants';
 import { AdminDashboardService } from '../services/admin-dashboard.service';
 import { concatMap, filter, map } from 'rxjs/operators';
@@ -10,12 +9,13 @@ import { DoctorRegistration } from './user-registration/DoctorRegistration';
 import { TaxMasterService } from './tax-master/service/tax-master.service';
 import { TaxMaster } from './tax-master/model/tax-master.model';
 import { TaxMasterConstant } from './tax-master/constants/tax-master.constant';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 
 @Component({
   selector: 'hpms-admin',
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.scss'],
-  providers: [DatePipe, TaxMasterService]
+  providers: [TaxMasterService]
 })
 export class AdminComponent implements OnInit {
   name: string;
@@ -33,7 +33,7 @@ export class AdminComponent implements OnInit {
   constructor(
     private adminDashboardService: AdminDashboardService,
     private taxMasterService: TaxMasterService,
-    private datePipe: DatePipe,
+    private fieldHelperService: FieldHelperService,
     private confirmDialogService: ConfirmDialogService
   ) {}
 
@@ -83,7 +83,7 @@ export class AdminComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.filterValue = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+    this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.defineGridConfig();
     this.loadDefaults();
   }
