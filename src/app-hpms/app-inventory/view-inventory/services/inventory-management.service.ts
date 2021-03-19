@@ -7,11 +7,17 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { InventoryConstant } from '../constants/inventory.constant';
 import { InventoryManagement } from '../model/inventory-management.model';
+import { FileHelperService } from '@shared/services/file-helper.service';
 
 @Injectable()
 export class InventoryManagementService {
   private _data: InventoryManagement;
-  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+  constructor(
+    private baseService: BaseService,
+    private snackBarService: SnackBarService,
+    private helperService: HelperService,
+    private fileHelperService: FileHelperService
+  ) {}
   save(data: InventoryManagement) {
     return this.baseService.post(ApiUrl.Inventory.Inventory.save, data).pipe(
       map(() => {
@@ -63,5 +69,8 @@ export class InventoryManagementService {
         return this.helperService.catchHttpError(err, '');
       })
     );
+  }
+  download(filePath: string) {
+    this.fileHelperService.downloadFile(ApiUrl.Files.Download, filePath);
   }
 }

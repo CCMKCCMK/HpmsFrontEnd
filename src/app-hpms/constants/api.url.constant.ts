@@ -288,5 +288,8 @@ export const ApiUrl = {
       GetPharmacyRackReport: 'PharmacyReport/GetPharmacyRackReport?rackNumber=',
       GetReports: 'PharmacyReport/GetReports'
     }
+  },
+  Files: {
+    Download: 'Files/download'
   }
 };

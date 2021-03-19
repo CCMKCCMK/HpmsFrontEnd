@@ -251,11 +251,11 @@ export class HpmsFormBuilderService {
   getLicenseRegistrationForm() {
     const formGroup = this.formBuilder.group({
       licensename: ['', [Validators.required]],
-      hpmlid: [''],
+      hpmlid: [0],
       issuingauthority: [''],
       renewaldate: [''],
       remainderdays: [''],
-      isrenewed: [''],
+      isrenewed: [false],
       scanimagepath: ['']
     });
     return formGroup;
@@ -263,7 +263,7 @@ export class HpmsFormBuilderService {
   getPatientCaseSheetForm() {
     const formGroup = this.formBuilder.group({
       name: ['', [Validators.required]],
-      csid: [''],
+      csid: [0],
       patientid: [''],
       contact: [''],
       description: ['']

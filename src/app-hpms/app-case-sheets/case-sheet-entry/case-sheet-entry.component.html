@@ -34,7 +34,7 @@
     <div class="clr-col-md-2" *ngIf="!useCameraUpload">
       <button type="button" (click)="fileInput.click()">Choose Scanned File</button>
       <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
-      <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
+      <img class="logo-preview logo-margin" [src]="urlData" *ngIf="urlData" />
     </div>
     <div class="clr-col-md-4">
       <clr-textarea-container>

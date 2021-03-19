@@ -7,6 +7,7 @@ export interface HospitalLicense {
   isrenewed?: boolean;
   scanimagepath?: string;
   isdeleted?: boolean;
-  imageData?: string;
-  imageUrl?: string;
+  fileData?: any;
+  urlData?: string;
+  fileName: string;
 }

@@ -6,7 +6,8 @@ export interface PatientCaseSheet {
   description?: string;
   filestorepath?: string;
   isdeleted?: boolean;
-  imageData?: string;
-  imageUrl?: string;
+  fileData?: any;
+  urlData?: string;
   capturedImages?: any[];
+  fileName: string;
 }

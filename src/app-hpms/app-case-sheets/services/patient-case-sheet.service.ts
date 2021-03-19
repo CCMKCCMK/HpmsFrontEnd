@@ -7,10 +7,16 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
 import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
+import { FileHelperService } from '@shared/services/file-helper.service';
 @Injectable()
 export class PatientCaseSheetService {
   private _data: PatientCaseSheet;
-  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+  constructor(
+    private baseService: BaseService,
+    private snackBarService: SnackBarService,
+    private helperService: HelperService,
+    private fileHelperService: FileHelperService
+  ) {}
   save(data: PatientCaseSheet) {
     return this.baseService.post(ApiUrl.PatientManagement.CaseSheet.save, data).pipe(
       map(() => {
@@ -62,5 +68,8 @@ export class PatientCaseSheetService {
         return this.helperService.catchHttpError(err, '');
       })
     );
+  }
+  download(filePath: string) {
+    this.fileHelperService.downloadFile(ApiUrl.Files.Download, filePath);
   }
 }
