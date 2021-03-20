@@ -270,4 +270,32 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getSchedulerConfigForm() {
+    const formGroup = this.formBuilder.group({
+      shid: [''],
+      schedulername: ['', [Validators.required]],
+      tomailid: ['', [Validators.required]],
+      ccmailid: [''],
+      bccmailid: [''],
+      mailsubject: ['', [Validators.required]],
+      isenabled: ['']
+    });
+    return formGroup;
+  }
+  getNotificationConfigForm() {
+    const formGroup = this.formBuilder.group({
+      ncid: [''],
+      notificationname: ['', [Validators.required]],
+      notes: ['']
+    });
+    return formGroup;
+  }
+  getUserNotificationMapForm() {
+    const formGroup = this.formBuilder.group({
+      mapid: [''],
+      userid: ['', [Validators.required]],
+      ncid: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
 }

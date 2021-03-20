@@ -4,6 +4,7 @@ export const ApiUrl = {
   templateGridSettings: './assets/json/template-grid-config.json',
   inventoryGridSettings: './assets/json/inventory-grid-config.json',
   patientGridSettings: './assets/json/patient-grid-config.json',
+  adminGridSettings: './assets/json/admin-grid-config.json',
   headerSettings: './assets/json/header.json',
   login: 'authentication/login',
   lock: 'authentication/lock?userName=',
@@ -291,5 +292,25 @@ export const ApiUrl = {
   },
   Files: {
     Download: 'Files/download'
+  },
+  Admin: {
+    SchedulerConfig: {
+      all: 'schedulerConfig/all/',
+      save: 'schedulerConfig/save',
+      get: 'schedulerConfig/get/',
+      delete: 'schedulerConfig/delete/'
+    },
+    NotificationConfig: {
+      all: 'notificationConfig/all/',
+      save: 'notificationConfig/save',
+      get: 'notificationConfig/get/',
+      delete: 'notificationConfig/delete/'
+    },
+    NotificationMapConfig: {
+      all: 'userNotificationMap/all/',
+      save: 'userNotificationMap/save',
+      get: 'userNotificationMap/get/',
+      delete: 'userNotificationMap/delete/'
+    }
   }
 };

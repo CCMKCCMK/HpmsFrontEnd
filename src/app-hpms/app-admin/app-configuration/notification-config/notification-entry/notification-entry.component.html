@@ -1,1 +1,20 @@
-<p>notification-entry works!</p>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label>Notification Name</label>
+        <input clrInput placeholder="Notification Name" type="text" formControlName="notificationname" />
+        <clr-control-error *ngIf="!formGroup.controls['notificationname'].valid && formGroup.controls['notificationname'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-6">
+      <clr-textarea-container>
+        <label>Notes</label>
+        <textarea clrTextarea placeholder="Notes" formControlName="notes"></textarea>
+      </clr-textarea-container>
+    </div>
+  </div>
+</form>
