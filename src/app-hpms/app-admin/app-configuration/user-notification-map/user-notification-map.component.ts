@@ -6,12 +6,13 @@ import { Extension } from '@shared/extensions/extension';
 import { UserNotificationMap } from './model/user-notification-map.model';
 import { UserNotificationMapService } from './services/user-notification-map.service';
 import { UserNotificationMapConstant } from './constants/user-notification-map.constant';
+import { NotificationConfigService } from '../notification-config/services/notification-config.service';
 
 @Component({
   selector: 'hpms-user-notification-map',
   templateUrl: './user-notification-map.component.html',
   styleUrls: ['./user-notification-map.component.scss'],
-  providers: [UserNotificationMapService]
+  providers: [UserNotificationMapService, NotificationConfigService]
 })
 export class UserNotificationMapComponent extends BaseFields implements OnInit {
   allGridData: UserNotificationMap[] = [];

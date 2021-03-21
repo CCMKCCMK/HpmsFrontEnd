@@ -272,7 +272,7 @@ export class HpmsFormBuilderService {
   }
   getSchedulerConfigForm() {
     const formGroup = this.formBuilder.group({
-      shid: [''],
+      shid: [0],
       schedulername: ['', [Validators.required]],
       tomailid: ['', [Validators.required]],
       ccmailid: [''],
@@ -284,7 +284,7 @@ export class HpmsFormBuilderService {
   }
   getNotificationConfigForm() {
     const formGroup = this.formBuilder.group({
-      ncid: [''],
+      ncid: [0],
       notificationname: ['', [Validators.required]],
       notes: ['']
     });
@@ -292,9 +292,9 @@ export class HpmsFormBuilderService {
   }
   getUserNotificationMapForm() {
     const formGroup = this.formBuilder.group({
-      mapid: [''],
-      userid: ['', [Validators.required]],
-      ncid: ['', [Validators.required]]
+      mapid: [0],
+      userid: [0, [Validators.required]],
+      ncid: [0, [Validators.required]]
     });
     return formGroup;
   }

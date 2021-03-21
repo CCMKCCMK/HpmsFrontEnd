@@ -1,1 +1,25 @@
-<p>configuration-home works!</p>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <clr-tabs>
+      <clr-tab>
+        <button clrTabLink>Scheduler Config</button>
+        <clr-tab-content *clrIfActive>
+          <hpms-scheduler-config></hpms-scheduler-config>
+        </clr-tab-content>
+      </clr-tab>
+
+      <clr-tab>
+        <button clrTabLink>Notification</button>
+        <clr-tab-content *clrIfActive>
+          <hpms-notification-config></hpms-notification-config>
+        </clr-tab-content>
+      </clr-tab>
+      <clr-tab>
+        <button clrTabLink>User Notification Map</button>
+        <clr-tab-content *clrIfActive>
+          <hpms-user-notification-map></hpms-user-notification-map>
+        </clr-tab-content>
+      </clr-tab>
+    </clr-tabs>
+  </div>
+</div>

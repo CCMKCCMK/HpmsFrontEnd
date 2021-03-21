@@ -21,7 +21,7 @@ export class UserNotificationMapService {
     private notificationConfigService: NotificationConfigService
   ) {}
   save(data: UserNotificationMap) {
-    return this.baseService.post(ApiUrl.Admin.SchedulerConfig.save, data).pipe(
+    return this.baseService.post(ApiUrl.Admin.NotificationMapConfig.save, data).pipe(
       map(() => {
         this._data = data;
         this.snackBarService.successNotification('Notification Map', UserNotificationMapConstant.message.success.save);
@@ -32,7 +32,7 @@ export class UserNotificationMapService {
     );
   }
   getAll(): Observable<UserNotificationMap[]> {
-    return this.baseService.get<UserNotificationMap[]>(ApiUrl.Admin.SchedulerConfig.all).pipe(
+    return this.baseService.get<UserNotificationMap[]>(ApiUrl.Admin.NotificationMapConfig.all).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, UserNotificationMapConstant.message.error.allFetchError);
       })
@@ -42,7 +42,7 @@ export class UserNotificationMapService {
     if (this._data) {
       return of(this._data);
     }
-    const url = ApiUrl.Admin.SchedulerConfig.get + id;
+    const url = ApiUrl.Admin.NotificationMapConfig.get + id;
     return this.baseService.get<UserNotificationMap>(url).pipe(
       tap(response => (this._data = response)),
       catchError(err => {
@@ -51,7 +51,7 @@ export class UserNotificationMapService {
     );
   }
   delete(id) {
-    const url = ApiUrl.Admin.SchedulerConfig.delete + id;
+    const url = ApiUrl.Admin.NotificationMapConfig.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
         this.snackBarService.successNotification('Notification Map', UserNotificationMapConstant.message.success.deleteSuccessFull);
