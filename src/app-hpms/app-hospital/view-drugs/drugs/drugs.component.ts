@@ -88,9 +88,10 @@ export class DrugsComponent implements OnInit {
     this.formGroup.controls['strength'].setValue(this.data.strength ? this.data.strength : '');
     this.formGroup.controls['conversionfactor'].setValue(this.data.conversionfactor ? this.data.conversionfactor : '');
     this.formGroup.controls['freecount'].setValue(this.data.freecount ? this.data.freecount : '');
-    this.formGroup.controls['newFreecount'].setValue(this.data?.newFreecount );
+    this.formGroup.controls['newFreecount'].setValue(this.data?.newFreecount);
     this.formGroup.controls['discountpercent'].setValue(this.data.discountpercent ? this.data.discountpercent : '');
     this.formGroup.controls['discountvalue'].setValue(this.data.discountvalue ? this.data.discountvalue : '');
+    this.formGroup.controls['batchno'].setValue(this.data?.batchno);
   }
   createForm() {
     this.formGroup = this.formBuilderService.getDrugForm();

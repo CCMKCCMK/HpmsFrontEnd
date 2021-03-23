@@ -165,6 +165,15 @@
               </clr-control-error>
             </clr-input-container>
           </div>
+          <div class="clr-col-md-4">
+            <clr-input-container>
+              <label>Batch Number</label>
+              <input clrInput placeholder="Batch Number" type="text" formControlName="batchno" />
+              <clr-control-error *ngIf="!formGroup.controls['batchno'].valid && formGroup.controls['batchno'].touched">
+                {{ getErrorMessage() }}
+              </clr-control-error>
+            </clr-input-container>
+          </div>
         </div>
       </fieldset>
     </div>

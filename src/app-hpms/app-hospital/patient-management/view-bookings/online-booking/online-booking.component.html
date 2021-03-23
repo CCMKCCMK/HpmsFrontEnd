@@ -11,6 +11,7 @@
         [dataSource]="allPatients"
         [optionKeys]="{ textField: 'text', valueField: 'value' }"
         [defaultSelectedItem]="selectedPatientValue"
+        [placeHolder]="'Select Patient'"
         (OnSelectedItemChange)="OnSelectedPatientChange($event)"
       >
       </hpms-app-select-search>
@@ -66,18 +67,19 @@
         <label>Consulting Fee</label>
         <input clrInput placeholder="Consulting Fee" type="number" min="10" formControlName="consultingfee" />
       </clr-input-container>
+      <clr-control-error *ngIf="!formGroup.controls['consultingfee'].valid && formGroup.controls['consultingfee'].touched">
+        {{ getErrorMessage() }}
+      </clr-control-error>
     </div>
     <div class="clr-col-md-6">
-      <clr-select-container>
-        <label>Select Diagnosis</label>
-        <select clrSelect name="diseaseid" [(ngModel)]="selectedDiseaseValue" formControlName="diseaseid">
-          <option value="-1">None</option>
-          <option *ngFor="let item of allDiagnostics" [ngValue]="item.diseaseId">{{ item.diseaseName }}</option>
-        </select>
-        <clr-control-error *ngIf="!formGroup.controls['diseaseid'].valid && formGroup.controls['diseaseid'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-select-container>
+      <hpms-app-select-search
+        [dataSource]="allDiagnostics"
+        [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
+        [defaultSelectedItem]="selectedDiseaseValue"
+        [placeHolder]="'Select Diagnosis'"
+        (OnSelectedItemChange)="OnSelectedDiseaseChange($event)"
+      >
+      </hpms-app-select-search>
     </div>
   </div>
   <div class="clr-row">

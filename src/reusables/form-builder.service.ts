@@ -22,13 +22,14 @@ export class HpmsFormBuilderService {
       freecount: ['', [Validators.required]],
       newFreecount: ['', [Validators.required]],
       discountpercent: ['', [Validators.required]],
-      discountvalue: ['', [Validators.required]]
+      discountvalue: ['', [Validators.required]],
+      batchno: ['', [Validators.required]]
     });
     return formGroup;
   }
   getOnlineBookingForm(): FormGroup {
     const formGroup = this.formBuilder.group({
-      patientid: ['', [Validators.required]],
+      patientid: [''],
       bookingstatus: ['', [Validators.required]],
       appointmentdate: ['', [Validators.required]],
       consultingfee: ['', Validators.min(10)],

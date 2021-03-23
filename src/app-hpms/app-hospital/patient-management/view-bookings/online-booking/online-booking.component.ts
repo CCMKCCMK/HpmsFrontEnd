@@ -25,7 +25,7 @@ export class OnlineBookingComponent implements OnInit {
   formGroup: FormGroup;
   appDateFieldConfig: DateFieldConfig;
   dischDateFieldConfig: DateFieldConfig;
-  selectedDiseaseValue: string;
+  selectedDiseaseValue: number;
   selectedDoctorValue: string;
   selectedBookingValue: string;
   selectedPatientValue: number;
@@ -81,7 +81,7 @@ export class OnlineBookingComponent implements OnInit {
     });
   }
   editPatientForm() {
-    this.selectedDiseaseValue = this.data.diseaseid ? this.data.diseaseid.toString() : '-1';
+    this.selectedDiseaseValue = this.data?.diseaseid;
     this.selectedDoctorValue = this.data.doctortoconsult ? this.data.doctortoconsult : '-1';
     this.selectedBookingValue = this.data.bookingstatus ? this.data.bookingstatus : 'confirmed';
     this.selectedPatientValue = this.data.patientid || -1;
@@ -107,35 +107,40 @@ export class OnlineBookingComponent implements OnInit {
   }
   OnSelectedPatientChange($event: SelectModel) {
     if ($event) {
-      this.selectedPatientValue = $event.value;
+      this.formGroup.controls['patientid'].setValue($event.value);
+    }
+  }
+  OnSelectedDiseaseChange($event) {
+    if ($event) {
+      this.formGroup.controls['diseaseid'].setValue($event?.diseaseId);
     }
   }
   onSubmit(patientBooking: PatientBooking) {
     if (this.data && this.data.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
     }
-    patientBooking.patientid = this.selectedPatientValue || null;
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }
-    patientBooking.appointmentdate = this.selectedAppointmentDate;
     this.bookingService.savePatient(patientBooking).subscribe(() => this.closeEdit.emit(true));
   }
   get hasData() {
     return this.allPatients && this.allPatients.length > 0;
   }
   private validateDropDown(): boolean {
-    if (this.formGroup.controls['diseaseid'].value === '-1') {
+    if (!this.formGroup.controls['diseaseid']?.value || this.formGroup.controls['diseaseid'].value === '-1') {
       this.formGroup.controls['diseaseid'].setErrors({ incorrect: true });
       return false;
     }
-    if (this.formGroup.controls['doctortoconsult'].value === '-1') {
+    if (!this.formGroup.controls['doctortoconsult']?.value || this.formGroup.controls['doctortoconsult'].value === '-1') {
       this.formGroup.controls['doctortoconsult'].setErrors({ incorrect: true });
       return false;
     }
+    if (!this.formGroup.controls['patientid']?.value || this.formGroup.controls['patientid'].value === '-1') {
+      this.formGroup.controls['patientid'].setErrors({ incorrect: true });
+      return false;
+    }
+
     return true;
   }
-  // private setSelectedItem(event, key) {
-  //   this.formGroup.controls[key].setValue(event);
-  // }
 }

@@ -11,6 +11,7 @@
     [searchable]="true"
     [virtualScroll]="true"
     [clearable]="true"
+    placeholder="{{ placeHolder }}"
   >
     <ng-template ng-option-tmp let-item="item">
       <div [title]="item[optionKeys.textField]">{{ item[optionKeys.textField] }}</div>
