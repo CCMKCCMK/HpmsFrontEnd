@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -22,15 +23,17 @@ export class LicenseEntriesComponent implements OnInit {
     this.ngOnInit();
   }
   @Output() closeEdit = new EventEmitter<boolean>();
-  renewalDate: Date;
+  renewalDate: any;
   isRenewed: any;
-  imageData: any;
-  imgURL: any;
+  fileData: any;
+  urlData: any;
+  private fileName: string;
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private licenseRegistrationService: LicenseRegistrationService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private snackBarService: SnackBarService
+    private snackBarService: SnackBarService,
+    private fieldHelperServiced: FieldHelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.licenseHome);
   }
@@ -44,10 +47,11 @@ export class LicenseEntriesComponent implements OnInit {
     this.formGroup.controls['issuingauthority'].setValue(this.data.issuingauthority ? this.data.issuingauthority : '');
     this.formGroup.controls['remainderdays'].setValue(this.data.remainderdays ? this.data.remainderdays : '');
     this.formGroup.controls['scanimagepath'].setValue(this.data.scanimagepath ? this.data.scanimagepath : '');
-    this.renewalDate = this.data.renewaldate ? new Date(this.data.renewaldate) : undefined;
+    this.renewalDate = this.data.renewaldate ? new Date(this.data.renewaldate) : new Date();
+    this.renewalDate = this.fieldHelperServiced.formatDateValue(this.renewalDate);
     this.formGroup.controls['renewaldate'].setValue(this.renewalDate);
     this.formGroup.controls['isrenewed'].setValue(this.data.isrenewed ? this.data.isrenewed : '');
-    this.imgURL = this.data.imageUrl && this.data.imageUrl !== null ? this.data.imageUrl : '';
+    this.urlData = this.data.urlData && this.data.urlData !== null ? this.data.urlData : '';
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getLicenseRegistrationForm();
@@ -62,7 +66,8 @@ export class LicenseEntriesComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    data.imageUrl = this.imgURL;
+    data.urlData = this.urlData;
+    data.fileName = this.fileName;
     this.licenseRegistrationService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
   private loadDefaults() {
@@ -75,17 +80,20 @@ export class LicenseEntriesComponent implements OnInit {
       return;
     }
 
-    const mimeType = files[0].type;
-    if (mimeType.match(/pdf\/*/) == null || mimeType.match(/image\/*/) == null) {
+    const mimeType = files[0]?.type;
+    this.fileName = files[0]?.name;
+    const supportedFileTypes = ['image', 'pdf'];
+    const hasSupportedFile = supportedFileTypes.find(x => mimeType.indexOf(x) > -1);
+    if (!hasSupportedFile) {
       this.snackBarService.errorNotification('License', 'Only images & pdfs are supported.');
       return;
     }
 
     const reader = new FileReader();
-    this.imageData = files;
+    this.fileData = files;
     reader.readAsDataURL(files[0]);
     reader.onload = _event => {
-      this.imgURL = reader.result;
+      this.urlData = reader.result;
     };
   }
 }

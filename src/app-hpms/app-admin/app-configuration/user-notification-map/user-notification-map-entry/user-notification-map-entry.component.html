@@ -1,0 +1,29 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-select-container>
+        <label>Select User</label>
+        <select clrSelect name="userid" formControlName="userid" [(ngModel)]="selectedUserId">
+          <option value="-1">None</option>
+          <option *ngFor="let item of applicationUsers" [ngValue]="item.loginId">{{ item.firstName }} {{ item.lastName }}</option>
+        </select>
+        <clr-control-error *ngIf="!formGroup.controls['userid'].valid && formGroup.controls['userid'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-select-container>
+    </div>
+    <div class="clr-col-md-6">
+      <clr-select-container>
+        <label>Select Notification</label>
+        <select clrSelect name="ncid" formControlName="ncid" [(ngModel)]="selectedNotificationId">
+          <option value="-1">None</option>
+          <option *ngFor="let item of allNotifications" [ngValue]="item.ncid">{{ item.notificationname }}</option>
+        </select>
+        <clr-control-error *ngIf="!formGroup.controls['ncid'].valid && formGroup.controls['ncid'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-select-container>
+    </div>
+  </div>
+</form>

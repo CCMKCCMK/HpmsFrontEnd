@@ -1,0 +1,65 @@
+{
+       "viewSchedulerConfig": {
+        "columnConfig": [
+          {
+            "name": "schedulername",
+            "displayName": "Scheduler Name",
+            "disableSorting": false
+          },
+          {
+            "name": "tomailid",
+            "displayName": "Mail To",
+            "disableSorting": false
+          },
+          {
+            "name": "ccmailid",
+            "displayName": "Mail CC",
+            "disableSorting": false
+          },
+          {
+            "name": "bccmailid",
+            "displayName": "Mail BCC",
+            "disableSorting": false
+          },
+          {
+            "name": "mailsubject",
+            "displayName": "MailSubject",
+            "disableSorting": false
+          },
+          {
+            "name": "isenabled",
+            "displayName": "Is Enabled",
+            "disableSorting": false
+          }
+          
+        ]
+      },
+      "viewNotificationConfig": {
+        "columnConfig": [
+          {
+            "name": "notificationname",
+            "displayName": "Notification Name",
+            "disableSorting": false
+          },
+          {
+            "name": "notes",
+            "displayName": "Notes",
+            "disableSorting": false
+          }
+        ]
+      },
+      "viewUserNotificationMap": {
+        "columnConfig": [
+          {
+            "name": "userName",
+            "displayName": "User Name",
+            "disableSorting": false
+          },
+          {
+            "name": "notificationName",
+            "displayName": "Notification Name",
+            "disableSorting": false
+          }
+        ]
+      }
+}

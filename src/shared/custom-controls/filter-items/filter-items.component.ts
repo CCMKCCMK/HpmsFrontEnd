@@ -1,12 +1,11 @@
 import { Component, Input, EventEmitter, Output } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 
 @Component({
   selector: 'hpms-filter-items',
   templateUrl: './filter-items.component.html',
-  styleUrls: ['./filter-items.component.scss'],
-  providers: [DatePipe]
+  styleUrls: ['./filter-items.component.scss']
 })
 export class FilterItemsComponent {
   @Input() filterList: any[] = []; // Example{id:number,text:'data'}
@@ -20,7 +19,7 @@ export class FilterItemsComponent {
   private isDateFilter = false;
   private dateFilters = [QueryFilterAttribute.createdDate, QueryFilterAttribute.appointmentDate];
 
-  constructor(private datePipe: DatePipe) {}
+  constructor(private fieldHelperService: FieldHelperService) {}
   selectChange() {
     this.isDateFilter = this.hasDateAttribute();
   }
@@ -35,7 +34,7 @@ export class FilterItemsComponent {
   searchValueDateChange() {
     if (this.selectedFilterDate) {
       const dateValue = this.selectedFilterDate.toDate();
-      this.filterValue = this.datePipe.transform(dateValue, 'MM-dd-yyyy');
+      this.filterValue = this.fieldHelperService.formatDateValue(dateValue);
     }
   }
   get displayDateBox() {

@@ -15,7 +15,8 @@ export const InventoryConstant = {
     error: {
       saveInventoryError: 'Unable to save inventory',
       InventoryDeleteError: 'Unable to delete inventory',
-      allInventoryFetchError: 'No inventory found'
+      allInventoryFetchError: 'No inventory found',
+      fileNotFound: 'File Not Found'
     }
   }
 };

@@ -1,9 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { MedicalBillTemplateService } from '../services/medical-bill-template.service';
 import { MedicalBillTemplate } from './model/medical-bill-template';
 import { Observable, of } from 'rxjs';
@@ -12,6 +11,7 @@ import { MedicalBillTemplateDetail } from './model/medical-bill-template-detail'
 import { MedicalBillTemplateConstants } from '../constants/medical-bill-template-constants';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 
 @Component({
   selector: 'hpms-medical-bill-template',
@@ -21,13 +21,13 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 })
 export class MedicalBillTemplateComponent implements OnInit {
   editItem: MedicalBillTemplate = <MedicalBillTemplate>{};
-  allDrugs: any[] = [];
-  drug: Drugs = <Drugs>{};
+  allDrugs: InvoiceDropDown[] = [];
   formGroup: FormGroup;
-  dt = new Date();
-  drugsDefaultSelectedItems: number[] = [];
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   isDetailsLoaded = false;
+  quantity: number = 0;
+  itemCost: number = 0;
+  private selectedDrug: InvoiceDropDown;
   @Input() set dataSource(value: MedicalBillTemplate) {
     this.editItem = value;
     this.allDrugs = value?.allDrugs;
@@ -66,12 +66,9 @@ export class MedicalBillTemplateComponent implements OnInit {
       return;
     }
     for (let index = 0; index < medicalBillDetails.length; index++) {
-      if (index > 0) {
-        this.addNewRow();
-      }
+      this.addNewRow();
       if (this.medicallBillDetailTemplates.controls[index]['controls'].drugId) {
         this.medicallBillDetailTemplates.controls[index]['controls'].drugId.setValue(medicalBillDetails[index].drugId.toString());
-        this.drugsDefaultSelectedItems.push(medicalBillDetails[index].drugId);
       }
       if (this.medicallBillDetailTemplates.controls[index]['controls'].quantity) {
         this.medicallBillDetailTemplates.controls[index]['controls'].quantity.setValue(medicalBillDetails[index].quantity);
@@ -84,11 +81,37 @@ export class MedicalBillTemplateComponent implements OnInit {
   createForm() {
     this.formGroup = this.formBuilderService.getMedicalBillTemplateForm();
   }
-  addRowItem() {
-    this.addNewRow();
-    this.drugsDefaultSelectedItems.push(0);
+  OnSelectedItemMedicineChange($event) {
+    this.selectedDrug = $event;
+    this.calculateMedicinePrice();
   }
-
+  getMedicineNameById(control: AbstractControl) {
+    if (this.allDrugs && this.allDrugs.length > 0) {
+      const id = control?.value['drugId'] ? parseInt(control?.value['drugId']) : 0;
+      const medicine = this.allDrugs.find(x => x.id === id);
+      return medicine ? medicine.displayName : '';
+    }
+    return '';
+  }
+  addRowItem() {
+    if (!this.allowNewDrug) {
+      return;
+    }
+    if (!this.selectedDrug || this.selectedDrug?.id <= 0) {
+      return;
+    }
+    if (this.quantity <= 0) {
+      this.snackBarService.infoNotification('Medicine', MedicalBillTemplateConstants.message.error.inValidQuantity);
+      return;
+    }
+    this.addNewRow();
+    this.quantity = 0;
+  }
+  calculateMedicinePrice() {
+    if (this.selectedDrug?.sellingPrice && this.quantity > 0) {
+      this.itemCost = this.selectedDrug?.sellingPrice * this.quantity;
+    }
+  }
   calculatePrice(pointIndex) {
     const quantityInvalid =
       !this.medicallBillDetailTemplates.controls[pointIndex].value.quantity ||
@@ -97,38 +120,28 @@ export class MedicalBillTemplateComponent implements OnInit {
     if (quantityInvalid) {
       return;
     }
+    const quantityValue = parseFloat(this.medicallBillDetailTemplates.controls[pointIndex].value.quantity);
+    if (quantityValue <= 0) {
+      //  this.snackBarService.infoNotification('Medicine', MedicalBillTemplateConstants.message.error.inValidQuantity);
+      return;
+    }
     const selectedDrug = this.medicallBillDetailTemplates.controls[pointIndex].value.drugId;
     const drugDetail = this.allDrugs.filter(dd => dd.id === parseInt(selectedDrug, 10));
     if (!drugDetail || drugDetail.length <= 0) {
       return;
     }
 
-    const price = drugDetail[0].sellingPrice * parseFloat(this.medicallBillDetailTemplates.controls[pointIndex].value.quantity);
+    const price = drugDetail[0].sellingPrice * quantityValue;
     this.medicallBillDetailTemplates.controls[pointIndex]['controls'].itemCost.setValue(price);
   }
   deleteRowItem(index) {
     this.medicallBillDetailTemplates.removeAt(index);
-    if (this.drugsDefaultSelectedItems && this.drugsDefaultSelectedItems.length > 0) {
-      this.drugsDefaultSelectedItems.splice(index, 1);
-    }
   }
   get medicallBillDetailTemplates() {
     return this.formGroup.get('medicallBillDetailTemplates') as FormArray;
   }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
-  }
-  OnSelectedItemChange(event: { id: number; text: string }, rowIndex: number) {
-    const newDrugId = event.id || 0;
-    if (this.medicallBillDetailTemplates.controls[rowIndex]['controls'].drugId) {
-      const drugId = this.medicallBillDetailTemplates.controls[rowIndex]['controls'].drugId.value;
-      if (newDrugId === drugId) {
-        this.snackBarService.infoNotification('Medicine', MedicalBillTemplateConstants.message.error.alreadyAdded);
-        return;
-      }
-    }
-    this.medicallBillDetailTemplates.controls[rowIndex]['controls'].drugId.setValue(newDrugId);
-    this.calculatePrice(rowIndex);
   }
   onSubmit(data: MedicalBillTemplate) {
     if (this.editItem !== undefined && this.editItem.templateId > 0) {
@@ -143,11 +156,14 @@ export class MedicalBillTemplateComponent implements OnInit {
   get hasData() {
     return this.allDrugs && this.allDrugs.length > 0;
   }
+  get displayRowList(): boolean {
+    return (
+      this.medicallBillDetailTemplates && this.medicallBillDetailTemplates.controls && this.medicallBillDetailTemplates.controls.length > 0
+    );
+  }
   get allowSave() {
-    const allRows =
-      this.medicallBillDetailTemplates && this.medicallBillDetailTemplates.controls && this.medicallBillDetailTemplates.length > 0;
     let isValidItem = true;
-    if (allRows) {
+    if (this.displayRowList) {
       for (let index = 0; index < this.medicallBillDetailTemplates.controls.length; index++) {
         if (!this.medicallBillDetailTemplates.controls[index].valid) {
           isValidItem = false;
@@ -155,7 +171,7 @@ export class MedicalBillTemplateComponent implements OnInit {
         }
       }
     }
-    return this.formGroup.valid && allRows && isValidItem ? undefined : 'disabled';
+    return this.formGroup.valid && this.displayRowList && isValidItem ? undefined : 'disabled';
   }
   private setTotalPrice(medicalBill: MedicalBillTemplate) {
     let totlaPrice = 0.0;
@@ -169,12 +185,23 @@ export class MedicalBillTemplateComponent implements OnInit {
     }
     return this.medicalBillTemplateService.loadDetailedItem(this.editItem.templateId);
   }
+  private get allowNewDrug(): boolean {
+    const newDrugId = this.selectedDrug.id || 0;
+    for (let index = 0; index < this.medicallBillDetailTemplates.controls.length; index++) {
+      const control = this.medicallBillDetailTemplates.controls[index]['controls'].drugId;
+      if (newDrugId === control?.value) {
+        this.snackBarService.infoNotification('Medicine', MedicalBillTemplateConstants.message.error.alreadyAdded);
+        return false;
+      }
+    }
+    return true;
+  }
   private addNewRow() {
     this.medicallBillDetailTemplates.push(
       this.formBuilder.group({
-        drugId: ['', [Validators.required]],
-        quantity: ['', [Validators.required]],
-        itemCost: ['', [Validators.required]]
+        drugId: [this.selectedDrug?.id, [Validators.required]],
+        quantity: [this.quantity, [Validators.required, Validators.min(1)]],
+        itemCost: [this.itemCost, [Validators.required]]
       })
     );
   }

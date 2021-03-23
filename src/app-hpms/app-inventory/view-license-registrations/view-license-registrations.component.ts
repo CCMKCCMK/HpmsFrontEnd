@@ -1,7 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { Extension } from '@shared/extensions/extension';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
+import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
+import { SnotifyService } from 'ng-snotify';
 import { concatMap, filter } from 'rxjs/operators';
 import { LicenseRegistrationConstant } from './constants/license-registration.constant';
 import { HospitalLicense } from './models/hospital-license.model';
@@ -17,11 +21,18 @@ export class ViewLicenseRegistrationsComponent extends BaseFields implements OnI
   allGridData: HospitalLicense[] = [];
   editData: HospitalLicense = <HospitalLicense>{};
   displayModal = false;
-  constructor(private licenseRegistrationService: LicenseRegistrationService, private confirmDialogService: ConfirmDialogService) {
+  contextMenuItems = [];
+  constructor(
+    private licenseRegistrationService: LicenseRegistrationService,
+    private confirmDialogService: ConfirmDialogService,
+    private hpmsContextMenuService: HpmsContextMenuService,
+    private snackBarService: SnackBarService
+  ) {
     super();
   }
 
   ngOnInit() {
+    this.contextMenuItems = this.hpmsContextMenuService.FileManager;
     this.defineGridConfig();
     this.loadGrid();
   }
@@ -45,17 +56,11 @@ export class ViewLicenseRegistrationsComponent extends BaseFields implements OnI
         .subscribe(() => this.loadGrid());
       return;
     }
+    if (selectedRow.action === ContextMenuConstants.Ids.DownloadFile) {
+      this.downloadFile();
+      return;
+    }
     this.openDialog(false);
-  }
-  private defineGridConfig() {
-    this.licenseRegistrationService.getGridSettings().subscribe(columnConfig => {
-      this.columnDefinition = columnConfig;
-    });
-  }
-  private loadGrid() {
-    this.licenseRegistrationService.getAll().subscribe(response => {
-      this.allGridData = Extension.isValidObject(response) ? response : undefined;
-    });
   }
   openDialog(isNew): void {
     this.displayModal = false;
@@ -71,5 +76,23 @@ export class ViewLicenseRegistrationsComponent extends BaseFields implements OnI
       this.displayModal = false;
       this.loadGrid();
     }
+  }
+
+  private defineGridConfig() {
+    this.licenseRegistrationService.getGridSettings().subscribe(columnConfig => {
+      this.columnDefinition = columnConfig;
+    });
+  }
+  private loadGrid() {
+    this.licenseRegistrationService.getAll().subscribe(response => {
+      this.allGridData = Extension.isValidObject(response) ? response : undefined;
+    });
+  }
+  private downloadFile() {
+    if (!this.editData.scanimagepath) {
+      this.snackBarService.errorNotification('', LicenseRegistrationConstant.message.error.fileNotFound);
+      return;
+    }
+    this.licenseRegistrationService.download(this.editData.scanimagepath);
   }
 }

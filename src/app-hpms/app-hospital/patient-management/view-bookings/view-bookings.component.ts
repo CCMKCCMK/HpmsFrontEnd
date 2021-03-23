@@ -1,11 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PatientBooking } from './online-booking/models/patient-booking';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { DatePipe } from '@angular/common';
 import { BookingService } from './services/booking.service';
 import { BookingConstants } from './constants/booking.constants';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { concatMap, delay, filter, first, tap } from 'rxjs/operators';
+import { concatMap, delay, filter, tap } from 'rxjs/operators';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { forkJoin } from 'rxjs';
@@ -13,11 +12,12 @@ import { DoctorsPrescription } from 'app-hpms/app-hospital/hospital-prescription
 import { LaboratoryBilling } from 'app-hpms/app-hospital/view-laboratory-bills/model/laboratory-billing';
 import { MedicalBilling } from 'app-hpms/app-hospital/view-medical-bills/model/medical-billing';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
   styleUrls: ['./view-bookings.component.scss'],
-  providers: [DatePipe, BookingService]
+  providers: [BookingService]
 })
 export class ViewBookingsComponent extends BaseFields implements OnInit {
   allPatientDetails: PatientBooking[] = [];
@@ -36,7 +36,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   private _displayHistory = false;
   constructor(
     private bookingService: BookingService,
-    private datePipe: DatePipe,
+    private fieldHelperService: FieldHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService
   ) {
@@ -44,7 +44,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    const defaultValue = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+    const defaultValue = this.fieldHelperService.formatDateValue(new Date());
     this.loadDefaults(defaultValue);
   }
   onGridRowSelect(selectedRow: any) {
@@ -56,7 +56,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.OpenEvents();
   }
   searchItems() {
-    this.selectedAppointmentDate = this.datePipe.transform(new Date(this.selectedAppointmentDate), 'yyyy-MM-dd');
+    this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date(this.selectedAppointmentDate));
     this.loadPatientBooking();
   }
   loadPatientBooking() {

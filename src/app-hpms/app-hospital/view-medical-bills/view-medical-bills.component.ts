@@ -1,11 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { DatePipe } from '@angular/common';
 import { MedicalBillService } from './services/medical-bill.service';
 import { MedicalBillConstants } from './constants/medical-bill-constants';
 import { MedicalBilling } from './model/medical-billing';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { concatMap, delay, filter, map, tap } from 'rxjs/operators';
+import { concatMap, delay, filter, tap } from 'rxjs/operators';
 import { CommonSearch } from 'app-hpms/constants/query-filter.constant';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
@@ -13,12 +12,13 @@ import { PdfHelperService } from '../htmlt-pdf/pdf-helper.service';
 import { DrugsService } from '../view-drugs/services/drugs.service';
 import { Drugs } from '../view-drugs/drugs/model/drugs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 
 @Component({
   selector: 'hpms-view-medical-bills',
   templateUrl: './view-medical-bills.component.html',
   styleUrls: ['./view-medical-bills.component.scss'],
-  providers: [DatePipe, MedicalBillService]
+  providers: [MedicalBillService]
 })
 export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   allGridData: MedicalBilling[] = [];
@@ -31,7 +31,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   private _showDrug = false;
   constructor(
     private medicalBillService: MedicalBillService,
-    private datePipe: DatePipe,
+    private fieldHelperService: FieldHelperService,
     private confirmDialogService: ConfirmDialogService,
     private drugsService: DrugsService,
     private hpmsContextMenuService: HpmsContextMenuService,
@@ -98,7 +98,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     }
     this.loadDrugs()
       .pipe(
-        filter(response => response),
+        filter(response => response && response.length > 0),
         tap(response => {
           this.editItem.allDrugs = response;
           this._showBill = true;
@@ -138,7 +138,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
 
   private loadByDate() {
-    this.filterValue = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+    this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.queryFilterAttribute = QueryFilterAttribute.createdDate;
     this.loadMedicalBill();
   }

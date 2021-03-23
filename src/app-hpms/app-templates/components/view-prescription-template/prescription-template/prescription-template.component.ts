@@ -1,10 +1,8 @@
 import { HpmsFormBuilderService } from '../../../../../reusables/form-builder.service';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PrescriptionTemplateService } from '../services/prescription-template.service';
 import { PrescriptionTemplate } from './model/prescription-template';
 import { PrescriptionTemplateDetail } from './model/prescription-template-detail';
@@ -12,6 +10,7 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { PrescriptionTemplateConstants } from '../constants/prescription-template-constants';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 
 @Component({
   selector: 'hpms-prescription-template',
@@ -21,19 +20,17 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 })
 export class PrescriptionTemplateComponent implements OnInit {
   formGroup: FormGroup;
-  dt = new Date();
   editPrescription: PrescriptionTemplate = <PrescriptionTemplate>{};
   selectedDrugValue: string;
-  allDrugs: any[] = [];
-  drugsDefaultSelectedItems: number[] = [];
+  allDrugs: InvoiceDropDown[] = [];
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
-  allFrequency: DrugFrequency[] = [];
+  allFrequency: string[] = [];
   prescTemplateDetails: PrescriptionTemplateDetail[];
-  appMinDate: Date;
-  appMaxDate: Date;
   isDetailsLoaded = false;
-  drug: Drugs = <Drugs>{};
-  frequency: DrugFrequency = <DrugFrequency>{};
+  selectedFrequency: string;
+  quantity: number = 0;
+  instructions: string;
+  private selectedDrug: InvoiceDropDown;
   private _modalId = '';
   @Input() set dataSource(value: PrescriptionTemplate) {
     this.editPrescription = value;
@@ -52,8 +49,6 @@ export class PrescriptionTemplateComponent implements OnInit {
   }
   ngOnInit() {
     this.isDetailsLoaded = false;
-    this.appMinDate = new Date(this.dt.setDate(this.dt.getDate() + 1));
-    this.appMaxDate = new Date(this.dt.setDate(this.dt.getDate() + 40));
     this.createForm();
     this.loadDropdowns();
   }
@@ -76,13 +71,9 @@ export class PrescriptionTemplateComponent implements OnInit {
     this.formGroup.controls['templateName'].setValue(this.editPrescription.templateName ? this.editPrescription.templateName : '');
     this.formGroup.controls['isActive'].setValue(this.editPrescription.isActive ? this.editPrescription.isActive : '');
     for (let index = 0; index < this.prescTemplateDetails.length; index++) {
-      if (index > 0) {
-        this.addNewRow();
-      }
-
+      this.addNewRow();
       if (this.prescTemplateDetails[index].drugId) {
         this.prescriptionTemplateDetails.controls[index]['controls'].drugId.setValue(this.prescTemplateDetails[index].drugId.toString());
-        this.drugsDefaultSelectedItems.push(this.prescTemplateDetails[index].drugId);
       }
       if (this.prescTemplateDetails[index].medicineCount) {
         this.prescriptionTemplateDetails.controls[index]['controls'].medicineCount.setValue(this.prescTemplateDetails[index].medicineCount);
@@ -99,15 +90,27 @@ export class PrescriptionTemplateComponent implements OnInit {
     this.formGroup = this.formBuilderService.getPrescriptionTemplateForm();
   }
   /////// This is new /////////////////
-  getSelectedDrug(index) {
-    if (this.drugsDefaultSelectedItems && this.drugsDefaultSelectedItems.length > 0) {
-      return this.drugsDefaultSelectedItems[index];
-    }
-    return -1;
+
+  OnSelectedItemMedicineChange($event) {
+    this.selectedDrug = $event;
   }
   addDrug() {
+    if (!this.allowNewDrug) {
+      return;
+    }
+    if (!this.selectedDrug || this.selectedDrug?.id <= 0) {
+      return;
+    }
+    if (!this.selectedFrequency || this.selectedFrequency.toLowerCase() === 'none') {
+      this.snackBarService.infoNotification('Medicine', PrescriptionTemplateConstants.message.error.inValidFrequency);
+      return;
+    }
+    if (this.quantity <= 0) {
+      this.snackBarService.infoNotification('Medicine', PrescriptionTemplateConstants.message.error.inValidQuantity);
+      return;
+    }
     this.addNewRow();
-    this.drugsDefaultSelectedItems.push(0);
+    this.resetEntryAfterAdd();
   }
   get modalId() {
     return this._modalId;
@@ -115,12 +118,22 @@ export class PrescriptionTemplateComponent implements OnInit {
   onModalClose() {
     this._modalId = '';
   }
+  getMedicineNameById(control: AbstractControl) {
+    if (this.allDrugs && this.allDrugs.length > 0) {
+      const id = control?.value['drugId'] ? parseInt(control?.value['drugId']) : 0;
+      const medicine = this.allDrugs.find(x => x.id === id);
+      return medicine ? medicine.displayName : '';
+    }
+    return '';
+  }
+  get displayRowList(): boolean {
+    return (
+      this.prescriptionTemplateDetails && this.prescriptionTemplateDetails.controls && this.prescriptionTemplateDetails.controls.length > 0
+    );
+  }
 
   deleteDrug(index) {
     this.prescriptionTemplateDetails.removeAt(index);
-    if (this.drugsDefaultSelectedItems && this.drugsDefaultSelectedItems.length > 0) {
-      this.drugsDefaultSelectedItems.splice(index, 1);
-    }
   }
   ///////// This is new ////////
   get prescriptionTemplateDetails() {
@@ -131,17 +144,6 @@ export class PrescriptionTemplateComponent implements OnInit {
     return HpmsGlobalConstant.requiredAlert;
   }
 
-  OnSelectedItemChange(event: { id: number; text: string }, rowIndex: number) {
-    const newDrugId = event.id || 0;
-    if (this.prescriptionTemplateDetails.controls[rowIndex]['controls'].drugId) {
-      const drugId = this.prescriptionTemplateDetails.controls[rowIndex]['controls'].drugId.value;
-      if (newDrugId === drugId) {
-        this.snackBarService.infoNotification('Medicine', PrescriptionTemplateConstants.message.error.alreadyAdded);
-        return;
-      }
-    }
-    this.prescriptionTemplateDetails.controls[rowIndex]['controls'].drugId.setValue(newDrugId);
-  }
   onSubmit(prescription: PrescriptionTemplate) {
     if (this.editPrescription && this.editPrescription.prescTempId > 0) {
       prescription.prescTempId = this.editPrescription.prescTempId;
@@ -151,14 +153,25 @@ export class PrescriptionTemplateComponent implements OnInit {
     }
     this.prescriptionTemplateService.save(prescription).subscribe(() => this.closeEdit.emit(true));
   }
+  private get allowNewDrug(): boolean {
+    const newDrugId = this.selectedDrug.id || 0;
+    for (let index = 0; index < this.prescriptionTemplateDetails.controls.length; index++) {
+      const control = this.prescriptionTemplateDetails.controls[index]['controls'].drugId;
+      if (newDrugId === control?.value) {
+        this.snackBarService.infoNotification('Medicine', PrescriptionTemplateConstants.message.error.alreadyAdded);
+        return false;
+      }
+    }
+    return true;
+  }
 
   private addNewRow() {
     this.prescriptionTemplateDetails.push(
       this.formBuilder.group({
-        drugId: ['', [Validators.required]],
-        medicineCount: ['', [Validators.required]],
-        frequency: ['', [Validators.required]],
-        instructions: ['']
+        drugId: [this.selectedDrug?.id, [Validators.required]],
+        medicineCount: [this.quantity, [Validators.required, Validators.min(1)]],
+        frequency: [this.selectedFrequency, [Validators.required]],
+        instructions: [this.instructions]
       })
     );
   }
@@ -192,5 +205,10 @@ export class PrescriptionTemplateComponent implements OnInit {
     setTimeout(() => {
       this._modalId = modalId;
     }, 300);
+  }
+  private resetEntryAfterAdd() {
+    this.quantity = 0;
+    this.instructions = '';
+    this.selectedFrequency = undefined;
   }
 }

@@ -37,9 +37,11 @@
       </clr-checkbox-wrapper>
     </div>
     <div class="clr-col-md-4">
-      <button type="button" (click)="fileInput.click()">Choose Scanned File</button>
+      <button type="button" class="btn btn-sm btn-primary-outline file-upload-margin" (click)="fileInput.click()">
+        Choose Scanned File
+      </button>
       <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
-      <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
+      <img class="logo-preview logo-margin" [src]="urlData" *ngIf="urlData" />
     </div>
   </div>
 </form>

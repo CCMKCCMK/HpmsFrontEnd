@@ -22,7 +22,11 @@ export const routeConfig: Routes = [
       { path: 'pharmacyDetail', component: PharmacyManagementComponent },
       { path: 'laboratoryDetail', component: LaboratoryManagementComponent },
       { path: 'prescriptionManagement', component: PrescriptionManagementComponent },
-      { path: 'vendorManagement', component: VendorManagementComponent }
+      { path: 'vendorManagement', component: VendorManagementComponent },
+      {
+        path: 'configSettings',
+        loadChildren: () => import('./app-configuration/app-configuration.module').then(m => m.AppConfigurationModule)
+      }
     ]
   }
 ];

@@ -32,12 +32,12 @@ export class UserScreenPermissionComponent implements OnInit {
   }
   savePermission() {
     this.dataSource.forEach(item => {
-      item.userid = this.selectedUser?.loginId;
+      item.userId = this.selectedUser?.loginId;
     });
-    this.userScreenPermissionService.save(this.dataSource);
+    this.userScreenPermissionService.save(this.dataSource).subscribe();
   }
   get disableSave() {
-    const hasAnyPermission = this.dataSource && this.dataSource.some(x => x.edit || x.read || x.write || x.delete);
+    const hasAnyPermission = this.dataSource && this.dataSource.some(x => x.editAccess || x.readAccess || x.writeAccess || x.deleteAccess);
     return !this.selectedUser || !hasAnyPermission;
   }
   private loadDefaults() {

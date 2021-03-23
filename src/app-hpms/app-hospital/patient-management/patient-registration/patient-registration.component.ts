@@ -44,7 +44,7 @@ export class PatientRegistrationComponent implements OnInit {
   dataForm() {
     this.selectedGender = this.data.gender ? this.data.gender : '-1';
     const selectedDob = this.data.dob ? this.data.dob : '';
-    this.selectedDob = this.fieldHelperService.displayDateFormat(selectedDob);
+    this.selectedDob = this.fieldHelperService.formatDateValue(selectedDob);
     this.formGroup.controls['gender'].setValue(this.selectedGender);
     this.formGroup.controls['patientname'].setValue(this.data.patientname ? this.data.patientname : '');
     this.formGroup.controls['age'].setValue(this.data.age ? this.data.age.toString() : '0');

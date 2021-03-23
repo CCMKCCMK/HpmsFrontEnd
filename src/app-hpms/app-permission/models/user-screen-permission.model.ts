@@ -1,9 +1,9 @@
 export interface UserScreenPermission {
-  hpspid: number;
-  routepath: string;
-  userid?: number;
-  read?: boolean;
-  write?: boolean;
-  delete?: boolean;
-  edit?: boolean;
+  hpspId: number;
+  routePath: string;
+  userId?: number;
+  readAccess?: boolean;
+  writeAccess?: boolean;
+  deleteAccess?: boolean;
+  editAccess?: boolean;
 }

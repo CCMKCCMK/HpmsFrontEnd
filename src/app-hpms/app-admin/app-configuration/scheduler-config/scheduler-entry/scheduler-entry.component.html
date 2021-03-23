@@ -1,0 +1,57 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label>Scheduler Name</label>
+        <input clrInput placeholder="Name" type="text" formControlName="schedulername" />
+        <clr-control-error *ngIf="!formGroup.controls['schedulername'].valid && formGroup.controls['schedulername'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label>Email To</label>
+        <input clrInput placeholder="Email To" type="text" formControlName="tomailid" />
+        <clr-control-error *ngIf="!formGroup.controls['tomailid'].valid && formGroup.controls['tomailid'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label>Mail CC</label>
+        <input clrInput placeholder="Mail CC" type="text" formControlName="ccmailid" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label>Email BCC</label>
+        <input clrInput placeholder="Email BCC" type="text" formControlName="bccmailid" />
+        <clr-control-error *ngIf="!formGroup.controls['bccmailid'].valid && formGroup.controls['bccmailid'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label>Mail Subject</label>
+        <input clrInput placeholder="Mail Subject" type="text" formControlName="mailsubject" />
+        <clr-control-error *ngIf="!formGroup.controls['mailsubject'].valid && formGroup.controls['mailsubject'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-6">
+      <clr-checkbox-wrapper class="lr-checkbox">
+        <input type="checkbox" clrCheckbox name="isenabled" formControlName="isenabled" [(ngModel)]="isenabled" />
+        <label>Is Enabled</label>
+      </clr-checkbox-wrapper>
+    </div>
+  </div>
+</form>

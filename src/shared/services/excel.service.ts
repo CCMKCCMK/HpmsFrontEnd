@@ -1,16 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
-import { DatePipe } from '@angular/common';
 import { ExcelConfig } from '@shared/models/excel.config.model';
+import { FieldHelperService } from './field-helper.service';
 @Injectable({
   providedIn: 'root'
 })
 export class ExcelService {
-  datePipe: DatePipe;
-  constructor() {
-    this.datePipe = new DatePipe('en-US');
-  }
+  constructor(private fieldHelperService: FieldHelperService) {}
 
   generateExcel(excelConfig: ExcelConfig) {
     // Create workbook and worksheet
@@ -21,7 +18,7 @@ export class ExcelService {
     const titleRow = worksheet.addRow([excelConfig.title]);
     titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true };
     worksheet.addRow([]);
-    const subTitleRow = worksheet.addRow(['Date : ' + this.datePipe.transform(new Date(), 'medium')]);
+    const subTitleRow = worksheet.addRow(['Date : ' + this.fieldHelperService.formatDateValue(new Date())]);
     // Add Header Row
     const headerRow = worksheet.addRow(excelConfig.header);
 

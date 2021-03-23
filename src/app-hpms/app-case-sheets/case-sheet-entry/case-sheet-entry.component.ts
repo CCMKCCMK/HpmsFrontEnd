@@ -22,10 +22,11 @@ export class CaseSheetEntryComponent implements OnInit {
     this.ngOnInit();
   }
   @Output() closeEdit = new EventEmitter<boolean>();
-  imageData: any;
-  imgURL: any;
+  fileData: any;
+  urlData: any;
   useCameraUpload: boolean = true;
   private cameraCapturedImages: any = [];
+  private fileName = '';
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private patientCaseSheetService: PatientCaseSheetService,
@@ -60,11 +61,13 @@ export class CaseSheetEntryComponent implements OnInit {
       return;
     }
     if (this.useCameraUpload) {
-      data.imageUrl = null;
+      data.urlData = null;
       data.capturedImages = this.cameraCapturedImages;
+      data.fileName = data.name + '.png';
     } else {
-      data.imageUrl = this.imgURL;
+      data.urlData = this.urlData;
       data.capturedImages = null;
+      data.fileName = this.fileName;
     }
     this.patientCaseSheetService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
@@ -78,15 +81,18 @@ export class CaseSheetEntryComponent implements OnInit {
       return;
     }
     const mimeType = files[0].type;
-    if (mimeType.match(/pdf\/*/) == null || mimeType.match(/image\/*/) == null) {
+    this.fileName = files[0]?.name;
+    const supportedFileTypes = ['image', 'pdf'];
+    const hasSupportedFile = supportedFileTypes.find(x => mimeType.indexOf(x) > -1);
+    if (!hasSupportedFile) {
       this.snackBarService.errorNotification('Case Sheet', 'Only images & pdfs are supported.');
       return;
     }
     const reader = new FileReader();
-    this.imageData = files;
+    this.fileData = files;
     reader.readAsDataURL(files[0]);
     reader.onload = _event => {
-      this.imgURL = reader.result;
+      this.urlData = reader.result;
     };
   }
   capturedItems($event) {

@@ -7,10 +7,16 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { HospitalLicense } from '../models/hospital-license.model';
 import { LicenseRegistrationConstant } from '../constants/license-registration.constant';
+import { FileHelperService } from '@shared/services/file-helper.service';
 @Injectable()
 export class LicenseRegistrationService {
   private _data: HospitalLicense;
-  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+  constructor(
+    private baseService: BaseService,
+    private snackBarService: SnackBarService,
+    private helperService: HelperService,
+    private fileHelperService: FileHelperService
+  ) {}
   save(data: HospitalLicense) {
     return this.baseService.post(ApiUrl.Inventory.LicenseRegistration.save, data).pipe(
       map(() => {
@@ -51,6 +57,9 @@ export class LicenseRegistrationService {
         return this.helperService.catchHttpError(err, LicenseRegistrationConstant.message.error.licenseDeleteError);
       })
     );
+  }
+  download(filePath: string) {
+    this.fileHelperService.downloadFile(ApiUrl.Files.Download, filePath);
   }
 
   getGridSettings() {

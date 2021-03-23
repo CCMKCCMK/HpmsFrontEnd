@@ -15,7 +15,8 @@ export const LicenseRegistrationConstant = {
     error: {
       saveLicenseError: 'Unable to save license',
       licenseDeleteError: 'Unable to delete license',
-      allLicenseFetchError: 'No license found'
+      allLicenseFetchError: 'No license found',
+      fileNotFound: 'File Not Found'
     }
   }
 };

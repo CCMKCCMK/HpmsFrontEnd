@@ -39,6 +39,17 @@ export class BaseService {
       responseType: 'blob'
     });
   }
+  DownloadFilePostData(url: string, postBody: any): Observable<any> {
+    const headers = new HttpHeaders();
+    headers.append('Content-type', 'application/json');
+    headers.append('Accept-Language', 'pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3');
+    headers.append('Accept-Encoding', 'gzip, deflate');
+
+    return this.http.post(this.apiUrl + url, postBody, {
+      headers: headers,
+      responseType: 'blob'
+    });
+  }
   postData(url: string) {
     return this.http.post(this.apiUrl + url, {}).pipe(
       map((res: Response) => {

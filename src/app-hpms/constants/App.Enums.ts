@@ -82,7 +82,8 @@ export enum RoutePaths {
   lBillTemplate = 'lBillTemplate',
   inventoryHome = 'inventoryhome',
   licenseHome = 'licenseHome',
-  caseSheets = 'caseSheets'
+  caseSheets = 'caseSheets',
+  configSettings = 'configSettings'
 }
 export enum QrCodeConfig {
   dataOccurance = 100,

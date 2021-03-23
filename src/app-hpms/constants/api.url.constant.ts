@@ -4,6 +4,7 @@ export const ApiUrl = {
   templateGridSettings: './assets/json/template-grid-config.json',
   inventoryGridSettings: './assets/json/inventory-grid-config.json',
   patientGridSettings: './assets/json/patient-grid-config.json',
+  adminGridSettings: './assets/json/admin-grid-config.json',
   headerSettings: './assets/json/header.json',
   login: 'authentication/login',
   lock: 'authentication/lock?userName=',
@@ -25,6 +26,7 @@ export const ApiUrl = {
   saveUser: 'authentication/registerNewUser',
   deleteUser: 'authentication/deleteUser/',
   getAllDrugs: 'drugs/allDrugs/',
+  getDrugsDropDown: 'drugs/drugsDropDown',
   getDrug: 'drugs/drugs/',
   saveDrugs: 'drugs/saveDrugs',
   deleteDrug: 'drugs/deleteDrugs/',
@@ -53,6 +55,7 @@ export const ApiUrl = {
   deleteLaborotaryBill: 'laboratoryBilling/deleteLaboratoryBill/',
   getAllLaborotaryBillDetails: 'laboratoryBillDetails/allLaboratoryBillDetails/',
   getAllMedicalTest: 'labMedicalTest/allTest/',
+  getTestDropDowns: 'labMedicalTest/testDropDowns',
   saveMedicalTest: 'labMedicalTest/saveTest',
   getMedicalTest: 'labMedicalTest/test/',
   deleteMedicalTest: 'labMedicalTest/deleteTest/',
@@ -285,6 +288,29 @@ export const ApiUrl = {
       GetMedicineReportByVendor: 'PharmacyReport/GetMedicineReportByVendor?vendorName=',
       GetPharmacyRackReport: 'PharmacyReport/GetPharmacyRackReport?rackNumber=',
       GetReports: 'PharmacyReport/GetReports'
+    }
+  },
+  Files: {
+    Download: 'Files/download'
+  },
+  Admin: {
+    SchedulerConfig: {
+      all: 'schedulerConfig/all/',
+      save: 'schedulerConfig/save',
+      get: 'schedulerConfig/get/',
+      delete: 'schedulerConfig/delete/'
+    },
+    NotificationConfig: {
+      all: 'notificationConfig/all/',
+      save: 'notificationConfig/save',
+      get: 'notificationConfig/get/',
+      delete: 'notificationConfig/delete/'
+    },
+    NotificationMapConfig: {
+      all: 'userNotificationMap/all/',
+      save: 'userNotificationMap/save',
+      get: 'userNotificationMap/get/',
+      delete: 'userNotificationMap/delete/'
     }
   }
 };

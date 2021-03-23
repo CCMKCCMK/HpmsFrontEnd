@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { Extension } from '@shared/extensions/extension';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { concatMap, filter } from 'rxjs/operators';
 import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
@@ -17,11 +19,18 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
   allGridData: PatientCaseSheet[] = [];
   editData: PatientCaseSheet = <PatientCaseSheet>{};
   displayModal = false;
-  constructor(private patientCaseSheetService: PatientCaseSheetService, private confirmDialogService: ConfirmDialogService) {
+  contextMenuItems = [];
+  constructor(
+    private patientCaseSheetService: PatientCaseSheetService,
+    private confirmDialogService: ConfirmDialogService,
+    private hpmsContextMenuService: HpmsContextMenuService,
+    private snackBarService: SnackBarService
+  ) {
     super();
   }
 
   ngOnInit() {
+    this.contextMenuItems = this.hpmsContextMenuService.FileManager;
     this.defineGridConfig();
     this.loadGrid();
   }
@@ -47,16 +56,6 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
     }
     this.openDialog(false);
   }
-  private defineGridConfig() {
-    this.patientCaseSheetService.getGridSettings().subscribe(columnConfig => {
-      this.columnDefinition = columnConfig;
-    });
-  }
-  private loadGrid() {
-    this.patientCaseSheetService.getAll().subscribe(response => {
-      this.allGridData = Extension.isValidObject(response) ? response : undefined;
-    });
-  }
   openDialog(isNew): void {
     this.displayModal = false;
     if (isNew) {
@@ -71,5 +70,35 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
       this.displayModal = false;
       this.loadGrid();
     }
+  }
+  private downloadFile() {
+    const fileCsvPaths = this.editData?.filestorepath;
+    if (!fileCsvPaths) {
+      this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.fileNotFound);
+      return;
+    }
+    if (!(splitPath.indexOf(',') > -1)) {
+      this.patientCaseSheetService.download(fileCsvPaths);
+      return;
+    }
+    var splitPath = fileCsvPaths.split(',');
+    if (splitPath.length > 0) {
+      splitPath.forEach(filePath => {
+        if (filePath && filePath.length > 5) {
+          this.patientCaseSheetService.download(filePath);
+        }
+      });
+    }
+  }
+
+  private defineGridConfig() {
+    this.patientCaseSheetService.getGridSettings().subscribe(columnConfig => {
+      this.columnDefinition = columnConfig;
+    });
+  }
+  private loadGrid() {
+    this.patientCaseSheetService.getAll().subscribe(response => {
+      this.allGridData = Extension.isValidObject(response) ? response : undefined;
+    });
   }
 }

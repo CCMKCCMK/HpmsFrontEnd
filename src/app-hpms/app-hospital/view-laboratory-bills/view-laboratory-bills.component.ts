@@ -1,11 +1,10 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { DatePipe } from '@angular/common';
 import { LaboratoryBillsConstants } from './constants/laboratory-bills-constants';
 import { LaboratoryBillsService } from './services/laboratory-bills.service';
 import { LaboratoryBilling } from './model/laboratory-billing';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { concatMap, delay, filter, map, tap } from 'rxjs/operators';
+import { concatMap, delay, filter, tap } from 'rxjs/operators';
 import { CommonSearch } from 'app-hpms/constants/query-filter.constant';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
@@ -13,12 +12,13 @@ import { PdfHelperService } from '../htmlt-pdf/pdf-helper.service';
 import { Extension } from '@shared/extensions/extension';
 import { LabMedicalTests } from '../view-medical-tests/model/lab-medical-tests';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 
 @Component({
   selector: 'hpms-view-laboratory-bills',
   templateUrl: './view-laboratory-bills.component.html',
   styleUrls: ['./view-laboratory-bills.component.scss'],
-  providers: [DatePipe, LaboratoryBillsService]
+  providers: [LaboratoryBillsService]
 })
 export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   allGridData: LaboratoryBilling[] = [];
@@ -31,7 +31,7 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   private _showMedicalTest = false;
   constructor(
     private laboratoryBillsService: LaboratoryBillsService,
-    private datePipe: DatePipe,
+    private fieldHelperService: FieldHelperService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private pdfHelperService: PdfHelperService
@@ -153,7 +153,7 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   }
   private loadByDate() {
     this.queryFilterAttribute = QueryFilterAttribute.createdDate;
-    this.filterValue = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+    this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.loadLaboratoryBill();
   }
   private setGrandTotal() {

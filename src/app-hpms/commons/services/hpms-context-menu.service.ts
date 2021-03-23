@@ -132,4 +132,15 @@ export class HpmsContextMenuService {
     ];
     return contextMenu;
   }
+  get FileManager(): GridContextMenu[] {
+    const contextMenu: GridContextMenu[] = [
+      {
+        icon: 'download',
+        text: 'Download File',
+        title: 'Download File',
+        id: ContextMenuConstants.Ids.DownloadFile
+      }
+    ];
+    return contextMenu;
+  }
 }

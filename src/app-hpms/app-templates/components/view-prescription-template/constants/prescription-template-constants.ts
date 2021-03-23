@@ -19,7 +19,9 @@ export const PrescriptionTemplateConstants = {
       deleteError: 'Unable to delete prescription template',
       noRecords: 'No Records Found',
       allDrugsError: 'unable to fetch drop down list',
-      alreadyAdded: 'Medicine Already Added in the Prescription Template.'
+      alreadyAdded: 'Medicine Already Added in the Prescription Template.',
+      inValidQuantity: 'Invalid quantity,please add at leat one medicine.',
+      inValidFrequency: 'Invalid frequency,please choose frequency.'
     }
   }
 };

@@ -19,7 +19,8 @@ export const MedicalBillConstants = {
       deleteError: 'Unable to delete medical bill',
       allDrugsError: 'No drug details found',
       noRecordsFound: 'No records found',
-      alreadyAdded: 'Medicine Already Added in the Bill.'
+      alreadyAdded: 'Medicine Already Added in the Bill.',
+      inValidQuantity: 'Invalid quantity,please add at leat one medicine.'
     }
   }
 };
