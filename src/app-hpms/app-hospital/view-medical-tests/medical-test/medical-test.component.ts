@@ -9,8 +9,8 @@ import { LabTax } from '../model/lab-tax.model';
 import { TaxMaster } from 'app-hpms/app-admin/admin/tax-master/model/tax-master.model';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { concatMap } from 'rxjs/operators';
-import { Observable, forkJoin, of } from 'rxjs';
+import { concatMap, concatMapTo, mergeMap } from 'rxjs/operators';
+import { Observable, forkJoin, of, from, of } from 'rxjs';
 import { MedicalTestConstants } from '../constants/medical-test-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -73,7 +73,22 @@ export class MedicalTestComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.medicalTestService.saveMedicalTest(labMedicalTest).subscribe(() => this.closeEdit.emit(true));
+    this.medicalTestService
+      .saveMedicalTest(labMedicalTest)
+      .pipe(
+        concatMapTo(testId => {
+          return this.saveLabTaxMap(testId);
+        })
+      )
+      .subscribe(() => {
+        if (this.data?.testId > 0) {
+          this.closeEdit.emit(true);
+          return;
+        }
+        this.data = <LabMedicalTests>{};
+        this.createForm();
+        this.closeEdit.emit(false);
+      });
   }
   get displayTax() {
     return this.data && this.data.testId > 0;
@@ -85,7 +100,7 @@ export class MedicalTestComponent implements OnInit {
   onTaxChange($event) {
     this.selectedTax = $event;
   }
-  saveTax() {
+  addLabTax() {
     if (!this.selectedTax || this.selectedTax === -1) {
       this.snackBarService.infoNotification('Tax', MedicalTestConstants.message.error.selectLabTaxError);
       return;
@@ -95,13 +110,7 @@ export class MedicalTestComponent implements OnInit {
       this.snackBarService.infoNotification('Tax', MedicalTestConstants.message.error.alreaydLabTaxMappedError);
       return;
     }
-    const taxId = this.selectedTax;
-    this.labTaxService
-      .save({ testId: this.data.testId, taxId: taxId })
-      .pipe(concatMap(() => this.loadLabTax()))
-      .subscribe(response => {
-        this.allLabTaxDetails = response;
-      });
+    this.allLabTaxDetails.push({ testId: this.data.testId, taxId: this.selectedTax });
   }
 
   private deleteTax(dTaxId) {
@@ -128,5 +137,11 @@ export class MedicalTestComponent implements OnInit {
         this.dataForm();
       }
     });
+  }
+  private saveLabTaxMap(testId) {
+    if (!this.allLabTaxDetails || this.allLabTaxDetails.length === 0) {
+      return of({});
+    }
+    return from(this.allLabTaxDetails).pipe(mergeMap(labTax => this.labTaxService.save({ testId: testId, taxId: labTax?.taxId })));
   }
 }

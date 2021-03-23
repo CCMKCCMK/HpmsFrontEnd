@@ -7,9 +7,9 @@ import { DrugTax } from './model/drug-tax.model';
 import { DrugTaxService } from '../services/drug-tax.service';
 import { TaxMasterService } from 'app-hpms/app-admin/admin/tax-master/service/tax-master.service';
 import { TaxMaster } from 'app-hpms/app-admin/admin/tax-master/model/tax-master.model';
-import { forkJoin, Observable, of } from 'rxjs';
+import { forkJoin, from, Observable, of } from 'rxjs';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
-import { concatMap, map, tap } from 'rxjs/operators';
+import { concatMap, concatMapTo, map, mergeMap, tap } from 'rxjs/operators';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { DrugsConstants } from '../constants/drugs-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -99,9 +99,6 @@ export class DrugsComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
-  get displayTax() {
-    return this.data && this.data.drugId > 0;
-  }
   onSubmit(drug: Drugs) {
     if (this.data && this.data.drugId > 0) {
       drug.drugId = this.data.drugId;
@@ -112,11 +109,22 @@ export class DrugsComponent implements OnInit {
     if (!this.formGroup.valid || !isValidDrug) {
       return;
     }
-    this.drugsService.saveDrugs(drug).subscribe(() => {
-      this.data = <Drugs>{};
-      this.formGroup = this.formBuilderService.getDrugForm();
-      this.closeEdit.emit(false);
-    });
+    this.drugsService
+      .saveDrugs(drug)
+      .pipe(
+        concatMapTo(drugId => {
+          return this.saveDrugTaxMap(drugId);
+        })
+      )
+      .subscribe(() => {
+        if (this.data?.drugId > 0) {
+          this.closeEdit.emit(true);
+          return;
+        }
+        this.data = <Drugs>{};
+        this.createForm();
+        this.closeEdit.emit(false);
+      });
   }
   OnSelectedVendorChange($event: SelectModel) {
     if ($event) {
@@ -156,7 +164,7 @@ export class DrugsComponent implements OnInit {
   onTaxChange($event) {
     this.selectedTax = $event;
   }
-  saveTax() {
+  addDrugTax() {
     if (!this.selectedTax || this.selectedTax === '-1') {
       this.snackBarService.infoNotification('Tax', DrugsConstants.message.error.selectDrugTaxError);
       return;
@@ -166,13 +174,8 @@ export class DrugsComponent implements OnInit {
       this.snackBarService.infoNotification('Tax', DrugsConstants.message.error.alreaydDrugTaxMappedError);
       return;
     }
-    const taxId = this.selectedTax;
-    this.drugTaxService
-      .save({ drugId: this.data.drugId, taxId: taxId })
-      .pipe(concatMap(() => this.loadDrugTax()))
-      .subscribe(response => {
-        this.allDrugTaxDetails = response;
-      });
+    const drugId = this.data?.drugId ? this.data?.drugId : 0;
+    this.allDrugTaxDetails.push({ drugId: drugId, taxId: this.selectedTax });
   }
   private deleteTax(dTaxId) {
     this.drugTaxService
@@ -216,5 +219,11 @@ export class DrugsComponent implements OnInit {
         this.allVendors = vendors;
       })
     );
+  }
+  private saveDrugTaxMap(drugId) {
+    if (!this.allDrugTaxDetails || this.allDrugTaxDetails.length === 0) {
+      return of({});
+    }
+    return from(this.allDrugTaxDetails).pipe(mergeMap(drugTax => this.drugTaxService.save({ drugId: drugId, taxId: drugTax?.taxId })));
   }
 }

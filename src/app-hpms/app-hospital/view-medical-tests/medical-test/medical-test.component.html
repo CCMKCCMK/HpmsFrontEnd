@@ -31,12 +31,12 @@
         </p>
       </fieldset>
     </div>
-    <div class="clr-col-md-5 tax-details" *ngIf="displayTax">
+    <div class="clr-col-md-5 tax-details">
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Tax Details</legend>
         <div class="control-group">
           <div class="clr-row">
-            <div class="clr-col-md-12">
+            <div class="clr-col-md-9">
               <clr-select-container>
                 <label>Select Tax</label>
                 <select clrSelect name="tax" (change)="onTaxChange($event.target.value)">
@@ -44,7 +44,9 @@
                   <option *ngFor="let item of allTaxDetails" [value]="item.taxId">{{ item.taxName }}</option>
                 </select>
               </clr-select-container>
-              <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="saveTax()">
+            </div>
+            <div class="clr-col-md-3">
+              <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="addLabTax()">
                 <clr-icon shape="floppy"></clr-icon>
               </button>
             </div>
