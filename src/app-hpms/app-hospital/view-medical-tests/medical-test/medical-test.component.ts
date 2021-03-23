@@ -10,7 +10,7 @@ import { TaxMaster } from 'app-hpms/app-admin/admin/tax-master/model/tax-master.
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { concatMap, concatMapTo, mergeMap } from 'rxjs/operators';
-import { Observable, forkJoin, of, from, of } from 'rxjs';
+import { Observable, forkJoin, of, from } from 'rxjs';
 import { MedicalTestConstants } from '../constants/medical-test-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
