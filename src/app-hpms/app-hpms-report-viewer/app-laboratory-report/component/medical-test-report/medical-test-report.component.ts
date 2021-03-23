@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ExcelService } from '@shared/services/excel.service';
 import { PeriodicReport } from 'app-hpms/app-hpms-report-viewer/model/periodic-report.model';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { of } from 'rxjs';
@@ -14,7 +15,7 @@ import { LaboratoryReportService } from '../../services/laboratory-report.servic
 export class MedicalTestReportComponent extends BaseFields implements OnInit {
   gridData: PeriodicReport[];
   testName: any = '';
-  constructor(private laboratoryReportService: LaboratoryReportService) {
+  constructor(private laboratoryReportService: LaboratoryReportService, private excelService:ExcelService) {
     super();
   }
 
@@ -26,6 +27,13 @@ export class MedicalTestReportComponent extends BaseFields implements OnInit {
   searchClick() {
     this.gridData = [];
     this.loadGrid().subscribe();
+  }
+  get allowExport(): boolean {
+    return this.columnDefinition?.length > 0 && this.gridData?.length > 0;
+  }
+  exportToExcel() {
+    const execlConfig = this.laboratoryReportService.getExcelConfig(this.columnDefinition, this.gridData);
+    this.excelService.generateExcel(execlConfig);
   }
   private loadGrid() {
     if (!this.testName) {

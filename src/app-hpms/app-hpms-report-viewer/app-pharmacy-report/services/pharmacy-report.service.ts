@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { GridColumns } from '@shared/custom-controls/model/GridColumns';
+import { ExcelConfig } from '@shared/models/excel.config.model';
 import { BaseService } from '@shared/services/base.service';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PeriodicReport } from 'app-hpms/app-hpms-report-viewer/model/periodic-report.model';
@@ -73,6 +75,25 @@ export class PharmacyReportService {
         return of([]);
       })
     );
+  }
+  getExcelConfig(columns: GridColumns[], data: Drugs[]): ExcelConfig {
+    const excelConfig: ExcelConfig = <ExcelConfig>{};
+    const displayHeaders = columns.map(a => a.displayName);
+    const headerKeys = columns.map(a => a.name);
+    const excelRows = [];
+    data.forEach(item => {
+      const excelData = [];
+      headerKeys.forEach(hdr => {
+        excelData.push(item[hdr]);
+      });
+      excelRows.push(excelData);
+    });
+    excelConfig.header = displayHeaders;
+    excelConfig.data = excelRows;
+    excelConfig.title = 'View List of Drugs';
+    excelConfig.fileNameWithoutExtension = 'Drug Stock Details';
+    excelConfig.sheetName = 'Sheet Drugs';
+    return excelConfig;
   }
   private getReports(reportRequest: ReportRequest): Observable<PeriodicReport[]> {
     const url = ApiUrl.Reports.PharmacyReport.GetReports;
