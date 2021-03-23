@@ -26,7 +26,7 @@ export class MedicalTestComponent implements OnInit {
   formGroup: FormGroup;
   allLabTaxDetails: LabTax[] = [];
   allTaxDetails: TaxMaster[] = [];
-  selectedTax: number = -1;
+  selectedTax: TaxMaster;
   columnDefinition: GridColumns[] = [];
   htmlContent = '';
   editorConfig = HpmsGlobalConstant.editorConfig;
@@ -94,26 +94,32 @@ export class MedicalTestComponent implements OnInit {
     return this.data && this.data.testId > 0;
   }
   onGridRowSelect($event) {
-    const ltaxId = $event.data.ltaxId;
+    const ltaxId = $event.data?.ltaxId || $event.data?.taxId;
     this.deleteTax(ltaxId);
   }
   onTaxChange($event) {
-    this.selectedTax = $event;
+    const selectedTax = this.allTaxDetails.find(x => x?.taxId === parseInt($event));
+    this.selectedTax = selectedTax;
   }
   addLabTax() {
-    if (!this.selectedTax || this.selectedTax === -1) {
+    if (!this.selectedTax || this.selectedTax?.taxId === -1) {
       this.snackBarService.infoNotification('Tax', MedicalTestConstants.message.error.selectLabTaxError);
       return;
     }
-    const isExists = this.allLabTaxDetails.find(x => x.taxId === this.selectedTax);
+    const isExists = this.allLabTaxDetails.find(x => x.taxId === this.selectedTax?.taxId);
     if (isExists) {
       this.snackBarService.infoNotification('Tax', MedicalTestConstants.message.error.alreaydLabTaxMappedError);
       return;
     }
-    this.allLabTaxDetails.push({ testId: this.data.testId, taxId: this.selectedTax });
+    this.allLabTaxDetails.push({ testId: this.data.testId, taxId: this.selectedTax?.taxId, taxName: this.selectedTax?.taxName });
   }
 
   private deleteTax(dTaxId) {
+    if (!this.data || this.data?.testId === 0) {
+      const dataSource = this.allLabTaxDetails.filter(x => x.taxId !== dTaxId);
+      this.allLabTaxDetails = dataSource;
+      return;
+    }
     this.labTaxService
       .delete(dTaxId)
       .pipe(concatMap(() => this.loadLabTax()))

@@ -1,6 +1,11 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-7">
+      <button type="submit" class="btn btn-sm btn-primary-outline"><clr-icon shape="floppy"></clr-icon>Save</button>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-7">
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Test Details</legend>
 
@@ -47,7 +52,7 @@
             </div>
             <div class="clr-col-md-3">
               <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="addLabTax()">
-                <clr-icon shape="floppy"></clr-icon>
+                <clr-icon shape="plus"></clr-icon>
               </button>
             </div>
           </div>
@@ -64,11 +69,6 @@
           </div>
         </div>
       </fieldset>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-7">
-      <button type="submit" class="btn btn-sm btn-primary-outline"><clr-icon shape="floppy"></clr-icon>Save</button>
     </div>
   </div>
 </form>

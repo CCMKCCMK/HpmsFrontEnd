@@ -40,7 +40,7 @@ export class DrugsComponent implements OnInit {
   allDrugTaxDetails: DrugTax[] = [];
   allTaxDetails: TaxMaster[] = [];
   allDosages: DrugDosage[] = [];
-  selectedTax: any;
+  selectedTax: TaxMaster;
   columnDefinition: GridColumns[] = [];
   selectedDrugDosageValue: string;
   data: Drugs;
@@ -132,7 +132,7 @@ export class DrugsComponent implements OnInit {
     }
   }
   onGridRowSelect($event) {
-    const dTaxId = $event.data.dtaxid;
+    const dTaxId = $event.data?.dtaxid || $event.data?.taxId;
     this.deleteTax(dTaxId);
   }
   get disableOrder() {
@@ -162,22 +162,28 @@ export class DrugsComponent implements OnInit {
     });
   }
   onTaxChange($event) {
-    this.selectedTax = $event;
+    const selectedTax = this.allTaxDetails.find(x => x?.taxId === parseInt($event));
+    this.selectedTax = selectedTax;
   }
   addDrugTax() {
-    if (!this.selectedTax || this.selectedTax === '-1') {
+    if (!this.selectedTax || this.selectedTax?.taxId === -1) {
       this.snackBarService.infoNotification('Tax', DrugsConstants.message.error.selectDrugTaxError);
       return;
     }
-    const isExists = this.allDrugTaxDetails.find(x => x.taxId === parseInt(this.selectedTax, 10));
+    const isExists = this.allDrugTaxDetails.find(x => x.taxId === this.selectedTax?.taxId);
     if (isExists) {
       this.snackBarService.infoNotification('Tax', DrugsConstants.message.error.alreaydDrugTaxMappedError);
       return;
     }
     const drugId = this.data?.drugId ? this.data?.drugId : 0;
-    this.allDrugTaxDetails.push({ drugId: drugId, taxId: this.selectedTax });
+    this.allDrugTaxDetails.push({ drugId: drugId, taxId: this.selectedTax?.taxId, taxName: this.selectedTax?.taxName });
   }
   private deleteTax(dTaxId) {
+    if (!this.data || this.data?.drugId === 0) {
+      const dataSource = this.allDrugTaxDetails.filter(x => x.taxId !== dTaxId);
+      this.allDrugTaxDetails = dataSource;
+      return;
+    }
     this.drugTaxService
       .delete(dTaxId)
       .pipe(concatMap(() => this.loadDrugTax()))
