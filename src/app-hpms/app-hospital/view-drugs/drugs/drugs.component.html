@@ -204,30 +204,16 @@
         <legend class="form-fs-border">Tax Details</legend>
         <div class="control-group">
           <div class="clr-row">
-            <div class="clr-col-md-8">
-              <clr-select-container>
-                <label>Select Tax</label>
-                <select clrSelect name="tax" (change)="onTaxChange($event.target.value)">
-                  <option value="-1">None</option>
-                  <option *ngFor="let item of allTaxDetails" [value]="item.taxId">{{ item.taxName }}</option>
-                </select>
-              </clr-select-container>
-            </div>
-            <div class="clr-col-md-4">
-              <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="addDrugTax()">
-                <clr-icon shape="plus"></clr-icon>
-              </button>
-            </div>
-          </div>
-          <div class="clr-row" *ngIf="allDrugTaxDetails && allDrugTaxDetails.length > 0">
             <div class="clr-col-md-12">
-              <hpms-grid
-                [dataSource]="allDrugTaxDetails"
-                [showOnlyDeleteMenu]="true"
-                (gridRowSelect)="onGridRowSelect($event)"
-                [columns]="columnDefinition"
+              <hpms-app-select-search
+                [dataSource]="allTaxDetails"
+                [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }"
+                [defaultSelectedItem]="selectedTax"
+                [allowMultiSelect]="true"
+                [placeHolder]="'Select Tax'"
+                (OnSelectedItemChange)="onTaxChange($event)"
               >
-              </hpms-grid>
+              </hpms-app-select-search>
             </div>
           </div>
         </div>

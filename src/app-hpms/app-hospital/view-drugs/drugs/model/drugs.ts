@@ -20,4 +20,5 @@ export interface Drugs {
   discountvalue?: number;
   dosagepower?: string | null;
   batchno?: string;
+  taxIds?: number[];
 }

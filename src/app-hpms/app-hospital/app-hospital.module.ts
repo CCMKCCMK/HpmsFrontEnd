@@ -23,7 +23,7 @@ import { ViewPatientHistoryComponent } from './view-patient-history/view-patient
 import { HospitalHeaderComponent } from './headers/hospital-header/hospital-header.component';
 import { LaboratoyHeaderComponent } from './headers/laboratoy-header/laboratoy-header.component';
 import { PharmacyHeaderComponent } from './headers/pharmacy-header/pharmacy-header.component';
-import { AppCkEditorModule } from '@shared/app-ck-editor.module';
+import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { FormioModule } from 'angular-formio';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { BookingCalendarComponent } from './patient-management/view-bookings/booking-calendar/booking-calendar.component';
@@ -43,7 +43,7 @@ const modules = [
   FormsModule,
   FormioModule,
   ReactiveFormsModule,
-  AppCkEditorModule,
+  AppRichTextEditorModule,
   CustomControlsModule,
   AppHpmsRoutingModule,
   AppAdminModule,

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FormioModule } from 'angular-formio';
-import { AppCkEditorModule } from '@shared/app-ck-editor.module';
+import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { HpmsReportsDesignerComponent } from './hpms-reports-designer/hpms-reports-designer.component';
 import { AllhospitalReportDesignerMasterComponent } from './hpms-reports-designer/allhospital-report-designer-master/allhospital-report-designer-master.component';
@@ -19,7 +19,7 @@ const modules = [
   FormsModule,
   FormioModule,
   ReactiveFormsModule,
-  AppCkEditorModule,
+  AppRichTextEditorModule,
   CustomControlsModule,
   AppReportDesignerRoutingModule
 ];
