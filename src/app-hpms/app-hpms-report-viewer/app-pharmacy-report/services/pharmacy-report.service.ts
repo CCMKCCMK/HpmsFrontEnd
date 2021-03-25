@@ -76,7 +76,7 @@ export class PharmacyReportService {
       })
     );
   }
-  getExcelConfig(columns: GridColumns[], data: Drugs[]): ExcelConfig {
+  getExcelConfig(columns: GridColumns[], data: any[], title = ""): ExcelConfig {
     const excelConfig: ExcelConfig = <ExcelConfig>{};
     const displayHeaders = columns.map(a => a.displayName);
     const headerKeys = columns.map(a => a.name);
@@ -90,8 +90,8 @@ export class PharmacyReportService {
     });
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
-    excelConfig.title = 'View List of Drugs';
-    excelConfig.fileNameWithoutExtension = 'Drug Stock Details';
+    excelConfig.title = title || 'View List of Drugs';
+    excelConfig.fileNameWithoutExtension = 'Drug Details';
     excelConfig.sheetName = 'Sheet Drugs';
     return excelConfig;
   }

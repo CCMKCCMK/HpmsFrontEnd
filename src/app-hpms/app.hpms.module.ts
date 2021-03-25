@@ -1,5 +1,5 @@
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgModule } from '@angular/core';
+import { NgModule, LOCALE_ID } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AppHpmsRoutingModule } from './app.hpms.routing';
 import { AppComponent } from './app.component';
@@ -16,6 +16,11 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { TokenInterceptor } from './services/token-interceptor ';
 import { FormsModule } from '@angular/forms';
 import { ScreenPermissionModalComponent } from './screen-permission-modal/screen-permission-modal.component';
+import { registerLocaleData } from '@angular/common';
+import locale from '@angular/common/locales/en';
+
+registerLocaleData(locale);
+
 @NgModule({
   imports: [
     BrowserModule,
@@ -32,6 +37,7 @@ import { ScreenPermissionModalComponent } from './screen-permission-modal/screen
   declarations: [AppComponent, PageNotFoundComponent, ScreenPermissionModalComponent],
   providers: [
     { provide: API_BASE_URL, useFactory: getRemoteServiceBaseUrl },
+    { provide: LOCALE_ID, useValue: 'en_IN' },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,

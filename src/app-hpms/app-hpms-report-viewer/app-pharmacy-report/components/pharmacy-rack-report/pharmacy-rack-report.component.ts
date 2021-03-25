@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ExcelService } from '@shared/services/excel.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
@@ -16,7 +18,7 @@ import { PharmacyReportService } from '../../services/pharmacy-report.service';
 export class PharmacyRackReportComponent extends BaseFields implements OnInit {
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;
   gridData: Drugs[];
-  constructor(private pharmacyReportService: PharmacyReportService) {
+  constructor(private pharmacyReportService: PharmacyReportService, private excelService: ExcelService, private snackBarService: SnackBarService) {
     super();
   }
 
@@ -31,6 +33,17 @@ export class PharmacyRackReportComponent extends BaseFields implements OnInit {
     this.queryFilter = parseInt($event?.id) as QueryFilterAttribute;
     this.filterValue = $event?.value;
     this.loadGrid().subscribe();
+  }
+  exportToExcel() {
+    if (this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0) {
+      const execlConfig = this.pharmacyReportService.getExcelConfig(this.columnDefinition, this.gridData, "Drug details by " + this.excelTitle + " - " + this.filterValue);
+      this.excelService.generateExcel(execlConfig);
+    } else {
+      this.snackBarService.errorNotification("No Data", "There is no records to export.")
+    }
+  }
+  private get excelTitle() {
+    return this.queryFilter === QueryFilterAttribute.racknumber ? "rack number" : "vendor name";
   }
   private loadGrid() {
     if (!this.filterValue) {

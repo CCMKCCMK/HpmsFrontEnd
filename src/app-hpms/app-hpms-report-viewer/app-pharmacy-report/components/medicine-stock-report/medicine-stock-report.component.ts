@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ExcelService } from '@shared/services/excel.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { of } from 'rxjs';
@@ -14,7 +15,7 @@ import { PharmacyReportService } from '../../services/pharmacy-report.service';
 })
 export class MedicineStockReportComponent extends BaseFields implements OnInit {
   gridData: Drugs[];
-  constructor(private pharmacyReportService: PharmacyReportService, private excelService:ExcelService) {
+  constructor(private pharmacyReportService: PharmacyReportService, private excelService: ExcelService, private snackBarService: SnackBarService) {
     super();
   }
 
@@ -27,12 +28,13 @@ export class MedicineStockReportComponent extends BaseFields implements OnInit {
     this.gridData = [];
     this.loadGrid().subscribe();
   }
-  get allowExport(): boolean {
-    return this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0;
-  }
   exportToExcel() {
-    const execlConfig = this.pharmacyReportService.getExcelConfig(this.columnDefinition, this.gridData);
-    this.excelService.generateExcel(execlConfig);
+    if (this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0) {
+      const execlConfig = this.pharmacyReportService.getExcelConfig(this.columnDefinition, this.gridData);
+      this.excelService.generateExcel(execlConfig);
+    } else {
+      this.snackBarService.errorNotification("No Data", "There is no records to export.")
+    }
   }
   private loadGrid() {
     if (this.gridData && this.gridData.length > 0) {

@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ExcelService } from '@shared/services/excel.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { of } from 'rxjs';
@@ -15,7 +17,7 @@ export class MedicineExpiryReportComponent extends BaseFields implements OnInit 
   expiryDate: string;
   expiryDays: number = 5;
   gridData: Drugs[];
-  constructor(private pharmacyReportService: PharmacyReportService) {
+  constructor(private pharmacyReportService: PharmacyReportService, private snackBarService:SnackBarService, private excelService:ExcelService) {
     super();
   }
 
@@ -27,6 +29,14 @@ export class MedicineExpiryReportComponent extends BaseFields implements OnInit 
   searchClick() {
     this.gridData = [];
     this.loadGrid().subscribe();
+  }
+  exportToExcel() {
+    if (this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0) {
+      const execlConfig = this.pharmacyReportService.getExcelConfig(this.columnDefinition, this.gridData, "Drugs about to expire or expired");
+      this.excelService.generateExcel(execlConfig);
+    } else {
+      this.snackBarService.errorNotification("No Data", "There is no records to export.")
+    }
   }
   private loadGrid() {
     if (!this.expiryDate || !this.expiryDays) {
