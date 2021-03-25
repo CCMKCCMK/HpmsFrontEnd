@@ -23,12 +23,14 @@ export class CameraFileUploadComponent implements AfterViewInit {
   }
 
   public ngAfterViewInit() {
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
-        this.video.nativeElement.srcObject = stream;
-        this.video.nativeElement.play();
-      });
-    }
+    setTimeout(() => {
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+          this.video.nativeElement.srcObject = stream;
+          this.video.nativeElement.play();
+        });
+      }
+    }, 800);
   }
 
   public capture() {

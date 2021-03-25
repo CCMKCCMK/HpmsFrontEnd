@@ -10,7 +10,7 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { MenuService } from 'app-hpms/services/menu.service';
 import { environment } from '@environments/environment';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
-import { ToastNotificationType } from '@shared/models/toast-notification-type';
+import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
 @Injectable()
 export class LoginService {
   inValidAttemptCount = 1;
@@ -19,7 +19,8 @@ export class LoginService {
     private helperService: HelperService,
     private baseService: BaseService,
     private snackBarService: SnackBarService,
-    private menuService: MenuService
+    private menuService: MenuService,
+    private instantNotificationSignalRService: InstantNotificationSignalRService
   ) {}
   checkPassword(control) {
     const enteredPassword = control.value;
@@ -63,10 +64,7 @@ export class LoginService {
       .pipe(
         map(res => {
           const responseData = res as LoginResponse;
-          this.menuService.menus = responseData.menus;
-          this.helperService.setAccessToken(responseData.token);
-          this.helperService.setLocalStorage(StorageKey.UserRole, responseData.role);
-          this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(responseData.menus));
+          this.setLoginData(responseData);
           setTimeout(() => {
             this.helperService.redirectToURL(this.menuService.defaultRoute);
           }, 500);
@@ -85,6 +83,16 @@ export class LoginService {
         this.alreadyLocked = false;
       })
     );
+  }
+  private setLoginData(responseData: LoginResponse) {
+    this.menuService.menus = responseData?.menus;
+    this.helperService.setAccessToken(responseData?.token);
+    this.helperService.setLocalStorage(StorageKey.UserRole, responseData?.role);
+    this.helperService.setLocalStorage(StorageKey.UserId, responseData?.userId);
+    this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(responseData?.menus));
+    setTimeout(() => {
+      this.instantNotificationSignalRService.initialize();
+    }, 500);
   }
   private showLockedMessage() {
     this.snackBarService.errorNotification(

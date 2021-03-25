@@ -1,6 +1,11 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
-    <div class="clr-col-md-7">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>Save</button>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-9">
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Test Details</legend>
 
@@ -27,46 +32,29 @@
         </clr-input-container>
         <p>
           Normal Value
-          <ckeditor [(ngModel)]="htmlContent" [editor]="editor" formControlName="normalValue"></ckeditor>
+          <hpms-rich-texteditor [htmlContent]="htmlContent" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
         </p>
       </fieldset>
     </div>
-    <div class="clr-col-md-5 tax-details" *ngIf="displayTax">
+    <div class="clr-col-md-3 tax-details">
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Tax Details</legend>
         <div class="control-group">
           <div class="clr-row">
-            <div class="clr-col-md-12">
-              <clr-select-container>
-                <label>Select Tax</label>
-                <select clrSelect name="tax" (change)="onTaxChange($event.target.value)">
-                  <option value="-1">None</option>
-                  <option *ngFor="let item of allTaxDetails" [value]="item.taxId">{{ item.taxName }}</option>
-                </select>
-              </clr-select-container>
-              <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="saveTax()">
-                <clr-icon shape="floppy"></clr-icon>
-              </button>
-            </div>
-          </div>
-          <div class="clr-row" *ngIf="allLabTaxDetails && allLabTaxDetails.length > 0">
-            <div class="clr-col-md-12">
-              <hpms-grid
-                [dataSource]="allLabTaxDetails"
-                [showOnlyDeleteMenu]="true"
-                (gridRowSelect)="onGridRowSelect($event)"
-                [columns]="columnDefinition"
+            <div class="clr-col-md-12" *ngIf="allTaxDetails && allTaxDetails.length > 0">
+              <hpms-app-select-search
+                [allowMultiSelect]="'true'"
+                [dataSource]="allTaxDetails"
+                [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }"
+                [defaultSelectedItem]="selectedTax"
+                [placeHolder]="'Select Tax'"
+                (OnSelectedItemChange)="onTaxChange($event)"
               >
-              </hpms-grid>
+              </hpms-app-select-search>
             </div>
           </div>
         </div>
       </fieldset>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-7">
-      <button type="submit" class="btn btn-sm btn-primary-outline"><clr-icon shape="floppy"></clr-icon>Save</button>
     </div>
   </div>
 </form>

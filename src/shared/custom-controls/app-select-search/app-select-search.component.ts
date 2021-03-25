@@ -9,9 +9,13 @@ import { AppSelectOptionKeys } from '../model/app-select-option-keys';
 export class AppSelectSearchComponent implements OnInit {
   @Input() placeHolder = 'Select';
   @Input() dataSource: any[] = [];
+  private count = 0;
   @Input() set defaultSelectedItem(value: any) {
-    this._defaultSelectedItem = value;
-    this.setSelectedItems();
+    if (this.count === 0) {
+      this.count++;
+      this._defaultSelectedItem = value;
+      this.setSelectedItems();
+    }
   }
   @Input() allowMultiSelect: boolean;
   @Input() optionKeys: AppSelectOptionKeys;
@@ -23,7 +27,7 @@ export class AppSelectSearchComponent implements OnInit {
 
   ngOnInit() {}
   private setSelectedItems() {
-    if (this.allowMultiSelect) {
+    if (Boolean(this.allowMultiSelect)) {
       this.selectedItem = [];
       if (this._defaultSelectedItem) {
         this.selectedItem.push(this._defaultSelectedItem);

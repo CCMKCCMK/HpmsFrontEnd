@@ -5,4 +5,5 @@ export interface LabMedicalTests {
   displayName: string | null;
   sellingPrice: number;
   normalValue: string;
+  taxIds?: number[];
 }

@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { HelperService } from '@shared/services/helper.service';
+import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
@@ -18,7 +19,7 @@ export class HpmsNavbarComponent {
   selectedMenuPath: any;
   _toolBarItems: RouteData[];
   menuItems: RouteData[] = [];
-  constructor(private helperService: HelperService) {}
+  constructor(private helperService: HelperService, private instantNotificationSignalRService: InstantNotificationSignalRService) {}
   get toolBarItems() {
     return this._toolBarItems;
   }
@@ -30,6 +31,7 @@ export class HpmsNavbarComponent {
   }
   logout() {
     this.helperService.clearLocalStorage();
+    this.instantNotificationSignalRService.stop();
     this.helperService.redirectToURL(GlobalConstant.loginRoute);
   }
 }

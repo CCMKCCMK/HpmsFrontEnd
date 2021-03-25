@@ -5,7 +5,8 @@ export enum GridAction {
 }
 export enum StorageKey {
   UserRole = 'UserRole',
-  UserMenu = 'UserMenu'
+  UserMenu = 'UserMenu',
+  UserId = 'UserId'
 }
 export enum AppRoles {
   Admin = 'Admin',
