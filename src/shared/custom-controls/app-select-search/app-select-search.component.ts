@@ -11,7 +11,7 @@ export class AppSelectSearchComponent implements OnInit {
   @Input() dataSource: any[] = [];
   private count = 0;
   @Input() set defaultSelectedItem(value: any) {
-    if (value && this.count === 0) {
+    if (this.count === 0) {
       this.count++;
       this._defaultSelectedItem = value;
       this.setSelectedItems();
