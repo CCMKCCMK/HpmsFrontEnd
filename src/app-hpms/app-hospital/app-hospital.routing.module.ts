@@ -27,6 +27,10 @@ export const HospitalRouting: Routes = [
       { path: 'drugs', component: ViewDrugsComponent },
       { path: 'medicalTest', component: ViewMedicalTestsComponent },
       { path: 'caseSheets', loadChildren: () => import('../app-case-sheets/app-case-sheets.module').then(m => m.AppCaseSheetsModule) },
+      {
+        path: 'purchaseOrder',
+        loadChildren: () => import('./app-purchase-order/app-purchase-order.module').then(m => m.AppPurchaseOrderModule)
+      },
       { path: 'notfound', component: PageNotFoundComponent },
       { path: '**', redirectTo: 'notfound' }
     ]

@@ -1,0 +1,121 @@
+<div [formGroup]="formGroup">
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="button" title="Add Row" class="btn btn-sm btn-primary pull-right" (click)="addRow()">
+        <clr-icon shape="plus"></clr-icon>
+        Add Row
+      </button>
+    </div>
+  </div>
+  <div class="clr-row" formArrayName="purchaseOrderDetails">
+    <div class="clr-col-md-12">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="left">Name</th>
+            <th class="left">Batch #</th>
+            <th class="left">Manufacturing Date</th>
+            <th class="left">Expiry Date</th>
+            <th class="left">Quantity</th>
+            <th class="left">Unit Price</th>
+            <th class="left">Conversion Factor</th>
+            <th class="left">Breakup Price</th>
+            <th class="left">Mrp</th>
+            <th class="left">Rack Number</th>
+            <th class="left">Strength</th>
+            <th class="left">Dosage Power</th>
+            <th class="left">Free Count</th>
+            <th class="left">Discount Percent</th>
+            <th class="left">Discount Value</th>
+          </tr>
+        </thead>
+        <tbody *ngIf="loadDetails">
+          <tr *ngFor="let item of purchaseOrderDetailFormArray.controls; let pointIndex = index" [formGroupName]="pointIndex">
+            <td class="left medicine-col-size">
+              <hpms-app-select-search
+                [dataSource]="allMedicines"
+                [optionKeys]="{ textField: 'medicinename', valueField: 'mid' }"
+                [defaultSelectedItem]="getSelectedItem('medicineId', pointIndex)"
+                (OnSelectedItemChange)="OnSelectedMedicineChange($event, pointIndex)"
+              >
+              </hpms-app-select-search>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput size="7" placeholder="Batch No" type="text" formControlName="batchno" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-date-container>
+                <input type="date" clrDate placeholder="Manufacturing Date" formControlName="manufacturedate" />
+              </clr-date-container>
+            </td>
+            <td class="left">
+              <clr-date-container>
+                <input type="date" clrDate placeholder="Expiry Date" formControlName="expirydate" />
+              </clr-date-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="Quantity" type="number" formControlName="quantity" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="Unit Price" type="number" formControlName="unitprice" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="Conversion Factor" type="number" formControlName="conversionfactor" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="MRP" type="number" formControlName="mrp" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="Rack Number" type="text" formControlName="rackNumber" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="Strength" type="text" formControlName="strength" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-select-container>
+                <select clrSelect formControlName="dosagepower">
+                  <option value="-1">None</option>
+                  <option *ngFor="let item of allDosages" [ngValue]="item.dosagePower">{{ item.dosagePower }}</option>
+                </select>
+              </clr-select-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="Free Count" type="number" formControlName="freecount" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="Discount Percent" type="number" formControlName="discountpercent" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="Discount Value" type="number" formControlName="discountvalue" />
+              </clr-input-container>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

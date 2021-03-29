@@ -84,7 +84,8 @@ export enum RoutePaths {
   inventoryHome = 'inventoryhome',
   licenseHome = 'licenseHome',
   caseSheets = 'caseSheets',
-  configSettings = 'configSettings'
+  configSettings = 'configSettings',
+  purchaseOrder = 'purchaseOrder'
 }
 export enum QrCodeConfig {
   dataOccurance = 100,

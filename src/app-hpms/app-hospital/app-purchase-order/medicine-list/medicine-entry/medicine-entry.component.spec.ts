@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MultipleDrugEntryComponent } from './multiple-drug-entry.component';
+import { MedicineEntryComponent } from './medicine-entry.component';
 
-describe('MultipleDrugEntryComponent', () => {
-  let component: MultipleDrugEntryComponent;
-  let fixture: ComponentFixture<MultipleDrugEntryComponent>;
+describe('MedicineEntryComponent', () => {
+  let component: MedicineEntryComponent;
+  let fixture: ComponentFixture<MedicineEntryComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MultipleDrugEntryComponent ]
+      declarations: [ MedicineEntryComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(MultipleDrugEntryComponent);
+    fixture = TestBed.createComponent(MedicineEntryComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

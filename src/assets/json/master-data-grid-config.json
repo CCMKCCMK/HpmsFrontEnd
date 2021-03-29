@@ -1,0 +1,51 @@
+{
+   
+    "viewMedicineMaster": {
+        "columnConfig": [
+          {
+            "name": "medicinename",
+            "displayName": "Name",
+            "disableSorting": false
+          },
+           {
+            "name": "comments",
+            "displayName": "Comments",
+            "disableSorting": false
+          },
+          {
+            "name": "isactive",
+            "displayName": "Is Active",
+            "disableSorting": false
+          }
+        ]
+      },
+      "viewPoMaster": {
+        "columnConfig": [
+          {
+            "name": "Orderid",
+            "displayName": "Order Id"
+          },
+          {
+            "name": "orderdate",
+            "displayName": "Order Date",
+            "type":"date"
+          },
+          {
+            "name": "item",
+            "displayName": "Name"
+          },
+          {
+            "name": "Comments",
+            "displayName": "comments"
+          },
+          {
+            "name": "totalquantity",
+            "displayName": "Order Quantity"
+          },
+          {
+            "name": "subtotal",
+            "displayName": "Total Price"
+          }
+        ]
+      }
+}

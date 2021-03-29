@@ -299,4 +299,32 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getMedicineMasterForm() {
+    const formGroup = this.formBuilder.group({
+      mid: [0],
+      medicinename: ['', [Validators.required]],
+      comments: [''],
+      isactive: [true]
+    });
+    return formGroup;
+  }
+  getPurchaseOrderMaster() {
+    const formGroup = this.formBuilder.group({
+      poid: [0, [Validators.required]],
+      orderid: ['', [Validators.required]],
+      vendorid: [0, [Validators.required]],
+      orderdate: ['', [Validators.required]],
+      comments: ['', [Validators.required]],
+      totalquantity: [0, [Validators.required]],
+      subtotal: [0, [Validators.required]],
+      tax: [0],
+      shippingcharge: [0],
+      othercharges: [0],
+      freecount: [0],
+      discountpercent: [0],
+      discountvalue: [0],
+      purchaseOrderDetails: this.formBuilder.array([])
+    });
+    return formGroup;
+  }
 }

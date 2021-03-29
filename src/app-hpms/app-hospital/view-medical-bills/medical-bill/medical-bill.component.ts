@@ -9,7 +9,6 @@ import { MedicalBillConstants } from '../constants/medical-bill-constants';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
 import { MedicalBillTemplate } from 'app-hpms/app-templates/components/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';

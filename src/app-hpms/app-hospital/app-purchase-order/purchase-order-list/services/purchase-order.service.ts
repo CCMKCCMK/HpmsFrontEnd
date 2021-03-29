@@ -1,0 +1,114 @@
+import { Injectable } from '@angular/core';
+import { BaseService } from '@shared/services/base.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
+import { HelperService } from '@shared/services/helper.service';
+import { ApiUrl } from 'app-hpms/constants/api.url.constant';
+import { catchError, map, tap } from 'rxjs/operators';
+import { Observable, of } from 'rxjs';
+import { PurchaseOrderMasterConstant } from '../constants/purchase-order-master.constant';
+import { PurchaseOrderMaster } from '../model/purchase-order-master.model';
+import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
+import { FormArray, FormBuilder, Validators } from '@angular/forms';
+@Injectable()
+export class PurchaseOrderService {
+  private _data: PurchaseOrderMaster;
+  constructor(
+    private formBuilder: FormBuilder,
+    private baseService: BaseService,
+    private snackBarService: SnackBarService,
+    private helperService: HelperService
+  ) {}
+  save(data: PurchaseOrderMaster) {
+    return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderMaster.save, data).pipe(
+      map(() => {
+        this._data = data;
+        this.snackBarService.successNotification('Purchase Order', PurchaseOrderMasterConstant.message.success.save);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.saveError);
+      })
+    );
+  }
+  getAll(vendorId: number): Observable<PurchaseOrderMaster[]> {
+    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.all + vendorId;
+    return this.baseService.get<PurchaseOrderMaster[]>(uri).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
+      })
+    );
+  }
+  getAllDetails(poId: number): Observable<PurchaseOrderDetails[]> {
+    const uri = ApiUrl.PurchaseOrder.PurchaseOrderDetails.all + poId;
+    return this.baseService.get<PurchaseOrderDetails[]>(uri).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
+      })
+    );
+  }
+  get(id): Observable<PurchaseOrderMaster> {
+    if (this._data) {
+      return of(this._data);
+    }
+    const url = ApiUrl.PurchaseOrder.PurchaseOrderMaster.get + id;
+    return this.baseService.get<PurchaseOrderMaster>(url).pipe(
+      tap(response => (this._data = response)),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
+      })
+    );
+  }
+  delete(id) {
+    const url = ApiUrl.PurchaseOrder.PurchaseOrderMaster.delete + id;
+    return this.baseService.delete(url).pipe(
+      map(() => {
+        this.snackBarService.successNotification('Purchase Order', PurchaseOrderMasterConstant.message.success.deleteSuccessFull);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.deleteError);
+      })
+    );
+  }
+
+  getPurchaseOrderMasterGridSettings() {
+    return this.baseService.getJson(ApiUrl.masterDataGridSettings).pipe(
+      map((resposne: any) => {
+        return resposne?.viewPoMaster.columnConfig;
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, '');
+      })
+    );
+  }
+  getPurchaseOrderDetailsGridSettings() {
+    return this.baseService.getJson(ApiUrl.adminGridSettings).pipe(
+      map((resposne: any) => {
+        return resposne?.viewPoDetails.columnConfig;
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, '');
+      })
+    );
+  }
+  addPoDetailsRow(purchaseOrderDetailFormArray: FormArray) {
+    purchaseOrderDetailFormArray.push(
+      this.formBuilder.group({
+        drugId: [0, [Validators.required]],
+        batchno: ['', [Validators.required]],
+        orderdate: [''],
+        manufacturedate: [0, [Validators.required]],
+        expirydate: ['', [Validators.required]],
+        quantity: [0, [Validators.required]],
+        unitprice: [0, [Validators.required]],
+        conversionfactor: [0, [Validators.required]],
+        breakupprice: [0],
+        mrp: [0, [Validators.required]],
+        rackNumber: ['', [Validators.required]],
+        strength: [''],
+        dosagepower: [''],
+        freecount: [0],
+        discountpercent: [0],
+        discountvalue: [0]
+      })
+    );
+  }
+}

@@ -4,9 +4,8 @@ import { ViewCaseSheetsComponent } from './view-case-sheets/view-case-sheets.com
 import { CaseSheetEntryComponent } from './case-sheet-entry/case-sheet-entry.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { AppCaseSheetsRoutingModule } from './app-case-sheets-routing.module';
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppCaseSheetsRoutingModule];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppCaseSheetsRoutingModule];
 @NgModule({
   declarations: [ViewCaseSheetsComponent, CaseSheetEntryComponent],
   imports: modules

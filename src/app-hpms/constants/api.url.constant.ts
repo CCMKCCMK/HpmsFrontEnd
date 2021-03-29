@@ -5,6 +5,7 @@ export const ApiUrl = {
   inventoryGridSettings: './assets/json/inventory-grid-config.json',
   patientGridSettings: './assets/json/patient-grid-config.json',
   adminGridSettings: './assets/json/admin-grid-config.json',
+  masterDataGridSettings: './assets/json/master-data-grid-config.json',
   headerSettings: './assets/json/header.json',
   login: 'authentication/login',
   lock: 'authentication/lock?userName=',
@@ -311,6 +312,26 @@ export const ApiUrl = {
       save: 'userNotificationMap/save',
       get: 'userNotificationMap/get/',
       delete: 'userNotificationMap/delete/'
+    }
+  },
+  PurchaseOrder: {
+    MedicineMaster: {
+      all: 'medicineMaster/all/',
+      save: 'medicineMaster/save',
+      get: 'medicineMaster/get/',
+      delete: 'medicineMaster/delete/'
+    },
+    PurchaseOrderMaster: {
+      all: 'purchaseOrderMaster/all/',
+      save: 'purchaseOrderMaster/save',
+      get: 'purchaseOrderMaster/get/',
+      delete: 'purchaseOrderMaster/delete/'
+    },
+    PurchaseOrderDetails: {
+      all: 'purchaseOrderDetails/all/',
+      save: 'purchaseOrderDetails/save',
+      get: 'purchaseOrderDetails/get/',
+      delete: 'purchaseOrderDetails/delete/'
     }
   }
 };
