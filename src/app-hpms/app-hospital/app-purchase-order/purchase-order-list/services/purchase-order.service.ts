@@ -92,8 +92,9 @@ export class PurchaseOrderService {
   addPoDetailsRow(purchaseOrderDetailFormArray: FormArray) {
     purchaseOrderDetailFormArray.push(
       this.formBuilder.group({
-        drugId: [0, [Validators.required]],
+        drugid: [0, [Validators.required]],
         batchno: ['', [Validators.required]],
+        drugname: [''],
         orderdate: [''],
         manufacturedate: [0, [Validators.required]],
         expirydate: ['', [Validators.required]],
@@ -107,7 +108,8 @@ export class PurchaseOrderService {
         dosagepower: [''],
         freecount: [0],
         discountpercent: [0],
-        discountvalue: [0]
+        discountvalue: [0],
+        totalPrice: [0]
       })
     );
   }

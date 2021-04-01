@@ -15,7 +15,8 @@ export const PurchaseOrderMasterConstant = {
     error: {
       saveError: 'Unable to purchase order',
       deleteError: 'Unable to delete purchase order',
-      allFetchError: 'No purchase order found'
+      allFetchError: 'No purchase order found',
+      alreadyAdded: 'Medicine Already Added.'
     }
   }
 };

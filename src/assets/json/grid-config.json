@@ -84,9 +84,8 @@
           "disableSorting": false
         },
         {
-          "name": "manufactureDate",
-          "displayName": "Manufactured Date",
-          "type":"date",
+          "name": "availableOrder",
+          "displayName": "Available Order",
           "disableSorting": false
         },
         {
@@ -96,19 +95,8 @@
           "disableSorting": false
         },
         {
-          "name": "orderDate",
-          "displayName": "Order  Date",
-          "type":"date",
-          "disableSorting": false
-        },
-        {
           "name": "isExpired",
           "displayName": "Is Expired",
-          "disableSorting": false
-        },
-        {
-          "name": "buyingPrice",
-          "displayName": "Buying Price",
           "disableSorting": false
         },
         {

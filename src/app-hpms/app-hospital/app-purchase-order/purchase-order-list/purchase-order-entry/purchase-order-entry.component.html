@@ -20,7 +20,7 @@
         </clr-control-error>
       </clr-input-container>
     </div>
-   
+
     <div class="clr-col-md-4">
       <clr-date-container>
         <label>Order Date</label>
@@ -31,7 +31,7 @@
       </clr-control-error>
     </div>
   </div>
-  <div class="clr-row">
+  <div class="clr-row" *ngIf="displayDetails">
     <div class="clr-col-md-12">
       <hpms-purchase-order-details
         [formGroup]="formGroup"

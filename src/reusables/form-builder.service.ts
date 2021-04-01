@@ -318,6 +318,7 @@ export class HpmsFormBuilderService {
       totalquantity: [0, [Validators.required]],
       subtotal: [0, [Validators.required]],
       tax: [0],
+      grandTotal: [0],
       shippingcharge: [0],
       othercharges: [0],
       freecount: [0],

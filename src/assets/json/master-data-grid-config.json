@@ -22,7 +22,7 @@
       "viewPoMaster": {
         "columnConfig": [
           {
-            "name": "Orderid",
+            "name": "orderid",
             "displayName": "Order Id"
           },
           {
@@ -31,12 +31,8 @@
             "type":"date"
           },
           {
-            "name": "item",
-            "displayName": "Name"
-          },
-          {
-            "name": "Comments",
-            "displayName": "comments"
+            "name": "comments",
+            "displayName": "Comments"
           },
           {
             "name": "totalquantity",
