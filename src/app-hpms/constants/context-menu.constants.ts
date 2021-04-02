@@ -17,6 +17,7 @@ export const ContextMenuConstants = {
     GeneratePrescriptionFromTemplate: 'GeneratePrescriptionFromTemplate',
     GenerateMedicalBillTemplate: 'GenerateMedicalBillTemplate',
     GenerateLaboratoryBillTemplate: 'GenerateLaboratoryBillTemplate',
-    DownloadFile: 'DownloadFile'
+    DownloadFile: 'DownloadFile',
+    MoveMedicineToPharmacy: 'MoveMedicineToPharmacy'
   }
 };

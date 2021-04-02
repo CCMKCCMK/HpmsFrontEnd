@@ -58,7 +58,9 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
   getSelectedItem(key: string, rowIndex: number) {
     return this.selectedRowItems.length > 0 && rowIndex < this.selectedRowItems.length ? this.selectedRowItems[rowIndex][key] : null;
   }
-  moveMedicineToPharmacy(rowControl) {}
+  moveMedicineToPharmacy(rowControl) {
+    const drugId = rowControl?.controls?.drugid?.value;
+  }
   updateTotal(rowControl) {
     const unitPrice = rowControl?.controls?.unitprice?.value;
     const quantity = rowControl?.controls?.quantity?.value;
@@ -112,9 +114,9 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
       const control = this.purchaseOrderDetailFormArray.controls[index]['controls'].drugid;
       if (newDrugId === control?.value) {
         this.snackBarService.infoNotification('Purchase Order', PurchaseOrderMasterConstant.message.error.alreadyAdded);
-        setTimeout(() => {
-          this.removeRow(rowIndex);
-        }, 300);
+        // setTimeout(() => {
+        //   this.removeRow(rowIndex);
+        // }, 300);
         return false;
       }
     }

@@ -9,5 +9,6 @@ export interface Drugs {
   strength?: string | null;
   dosagepower?: string | null;
   batchno: string;
+  movedMedicine?: number;
   taxIds?: number[];
 }

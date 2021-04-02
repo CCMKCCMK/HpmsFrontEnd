@@ -58,10 +58,6 @@ export const SearchListDrugs: any[] = [
     text: 'Rack Number'
   },
   {
-    id: QueryFilterAttribute.vendorName,
-    text: 'Vendor Name'
-  },
-  {
     id: QueryFilterAttribute.loadalldrugs,
     text: 'Load All Medicines'
   }

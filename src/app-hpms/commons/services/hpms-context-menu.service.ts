@@ -143,4 +143,15 @@ export class HpmsContextMenuService {
     ];
     return contextMenu;
   }
+  get PurchaseOrderMoveMedicine(): GridContextMenu[] {
+    const contextMenu: GridContextMenu[] = [
+      {
+        text: 'Move Medicine To Pharmacy',
+        title: 'Moves Medicine To Pharmacy',
+        id: ContextMenuConstants.Ids.MoveMedicineToPharmacy,
+        icon: 'switch'
+      }
+    ];
+    return contextMenu;
+  }
 }

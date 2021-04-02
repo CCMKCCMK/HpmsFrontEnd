@@ -329,9 +329,11 @@ export const ApiUrl = {
     },
     PurchaseOrderDetails: {
       all: 'purchaseOrderDetails/all/',
+      allByMedicineName: 'purchaseOrderDetails/all?medicineName=',
       save: 'purchaseOrderDetails/save',
       get: 'purchaseOrderDetails/get/',
-      delete: 'purchaseOrderDetails/delete/'
+      delete: 'purchaseOrderDetails/delete/',
+      moveMedicineToPharmacy: 'purchaseOrderDetails/moveMedicineToPharmacy'
     }
   }
 };

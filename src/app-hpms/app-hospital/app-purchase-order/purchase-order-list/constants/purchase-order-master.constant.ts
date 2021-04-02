@@ -10,13 +10,18 @@ export const PurchaseOrderMasterConstant = {
     },
     success: {
       save: 'Purchase Order saved successfully',
-      deleteSuccessFull: 'Purchase Order deleted successfully'
+      deleteSuccessFull: 'Purchase Order deleted successfully',
+      moveMedicine: 'Medicine moved from Purchase Order to pharmacy'
     },
     error: {
-      saveError: 'Unable to purchase order',
+      saveError: 'Unable to save purchase order',
       deleteError: 'Unable to delete purchase order',
       allFetchError: 'No purchase order found',
-      alreadyAdded: 'Medicine Already Added.'
+      allDetailsFetchError: 'No purchase order details found',
+      alreadyAdded: 'Medicine Already Added.',
+      errorMoveMedicine: 'Unable to move medicine to pharmacy,please try again later',
+      invalidMovedQuantity: 'Medicine quantity must be greater than 0',
+      invalidRackNumber: 'Please enter rack number'
     }
   }
 };

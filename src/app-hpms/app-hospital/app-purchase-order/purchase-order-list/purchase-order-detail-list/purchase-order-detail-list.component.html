@@ -1,0 +1,93 @@
+<br />
+<br />
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <clr-accordion>
+      <clr-accordion-panel>
+        <clr-accordion-title>Filter By Medicine Name</clr-accordion-title>
+        <clr-accordion-content *clrIfExpanded>
+          <div class="clr-row">
+            <div class="clr-col-md-8">
+              <clr-input-container>
+                <input clrInput placeholder="Medicine Name" type="text" (input)="selectedItem($event.target)" />
+              </clr-input-container>
+            </div>
+            <div class="clr-col-md-4">
+              <button (click)="searchItems()" class="btn btn-sm btn-outline pull-right">
+                <clr-icon shape="search"></clr-icon>
+              </button>
+            </div>
+          </div>
+        </clr-accordion-content>
+      </clr-accordion-panel>
+    </clr-accordion>
+  </div>
+</div>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-header">Manage Purchase Order</div>
+      <div class="card-block">
+        <div class="card-text">
+          <div *ngIf="columnDefinition.length > 0 && purchaseOrderDetailList && purchaseOrderDetailList.length > 0">
+            <hpms-grid
+              (gridRowSelect)="onGridRowSelect($event)"
+              [dataSource]="purchaseOrderDetailList"
+              [columns]="columnDefinition"
+              [contextMenuItems]="contextMenuItems"
+              [enableEditContextMenu]="false"
+            >
+            </hpms-grid>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'moveMedicine'"
+  [displayModal]="displayModal"
+  [modalTitle]="modalTitle"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <div class="clr-row">
+    <br />
+    <br />
+    <br />
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Quantity</label>
+        <input
+          clrInput
+          [(ngModel)]="medicineToMove.movedMedicine"
+          [ngModelOptions]="{ standalone: true }"
+          placeholder="Quantity"
+          type="number"
+        />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Rack Number</label>
+        <input
+          clrInput
+          [(ngModel)]="medicineToMove.rackNumber"
+          [ngModelOptions]="{ standalone: true }"
+          placeholder="Rack Number"
+          type="text"
+        />
+      </clr-input-container>
+    </div>
+
+    <div class="clr-col-md-4">
+      <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="moveMedicine()">
+        <clr-icon shape="switch"></clr-icon> Move
+      </button>
+    </div>
+    <br />
+    <br />
+  </div>
+</hpms-sliding-modal>

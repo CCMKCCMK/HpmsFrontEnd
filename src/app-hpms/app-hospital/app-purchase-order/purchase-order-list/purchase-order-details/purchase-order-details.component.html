@@ -34,14 +34,6 @@
         <tbody *ngIf="loadDetails">
           <tr *ngFor="let item of purchaseOrderDetailFormArray.controls; let pointIndex = index" [formGroupName]="pointIndex">
             <td class="btn-remove-column">
-              <button
-                type="button"
-                title="Move Medicine To Pharmacy"
-                class="btn btn-sm btn-icon btn-primary-outline"
-                (click)="moveMedicineToPharmacy(item)"
-              >
-                <clr-icon shape="times-circle"></clr-icon>
-              </button>
               <button type="button" title="Remove Row" class="btn btn-sm btn-icon btn-danger-outline" (click)="removeRow(pointIndex)">
                 <clr-icon shape="times-circle"></clr-icon>
               </button>

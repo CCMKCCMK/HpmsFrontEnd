@@ -9,6 +9,7 @@ import { PurchaseOrderMasterConstant } from '../constants/purchase-order-master.
 import { PurchaseOrderMaster } from '../model/purchase-order-master.model';
 import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
 import { FormArray, FormBuilder, Validators } from '@angular/forms';
+import { MedicineToPharmacy } from '../model/medicine-to-pharmacy.model';
 @Injectable()
 export class PurchaseOrderService {
   private _data: PurchaseOrderMaster;
@@ -29,6 +30,16 @@ export class PurchaseOrderService {
       })
     );
   }
+  moveMedicineToPharmacy(data: MedicineToPharmacy) {
+    return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderDetails.moveMedicineToPharmacy, data).pipe(
+      map(() => {
+        this.snackBarService.successNotification('Purchase Order', PurchaseOrderMasterConstant.message.success.moveMedicine);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.errorMoveMedicine);
+      })
+    );
+  }
   getAll(vendorId: number): Observable<PurchaseOrderMaster[]> {
     const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.all + vendorId;
     return this.baseService.get<PurchaseOrderMaster[]>(uri).pipe(
@@ -41,7 +52,7 @@ export class PurchaseOrderService {
     const uri = ApiUrl.PurchaseOrder.PurchaseOrderDetails.all + poId;
     return this.baseService.get<PurchaseOrderDetails[]>(uri).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allDetailsFetchError);
       })
     );
   }
@@ -54,6 +65,14 @@ export class PurchaseOrderService {
       tap(response => (this._data = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
+      })
+    );
+  }
+  getDetailsByMedicineName(medicineName: string): Observable<PurchaseOrderDetails[]> {
+    const uri = ApiUrl.PurchaseOrder.PurchaseOrderDetails.allByMedicineName + medicineName;
+    return this.baseService.get<PurchaseOrderDetails[]>(uri).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allDetailsFetchError);
       })
     );
   }
@@ -80,7 +99,7 @@ export class PurchaseOrderService {
     );
   }
   getPurchaseOrderDetailsGridSettings() {
-    return this.baseService.getJson(ApiUrl.adminGridSettings).pipe(
+    return this.baseService.getJson(ApiUrl.masterDataGridSettings).pipe(
       map((resposne: any) => {
         return resposne?.viewPoDetails.columnConfig;
       }),
