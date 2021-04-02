@@ -151,5 +151,23 @@
           "displayName": "Available Order",
           "disableSorting": false
         }
+      ],
+      "textEditorReportTemplate": [
+        {
+          "name": "templatename",
+          "displayName": "Name",
+          "disableSorting": false
+        }
+      ],
+      "textEditorReport": [
+        {
+          "name": "reportname",
+          "displayName": "Name",
+          "disableSorting": false
+        },
+        {
+          "name": "contact",
+          "displayName": "Contact"
+        }
       ]
 }
