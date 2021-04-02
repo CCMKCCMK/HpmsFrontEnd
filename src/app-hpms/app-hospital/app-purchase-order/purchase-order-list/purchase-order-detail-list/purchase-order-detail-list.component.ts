@@ -4,6 +4,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
+import { concatMap, tap } from 'rxjs/operators';
 import { PurchaseOrderMasterConstant } from '../constants/purchase-order-master.constant';
 import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
 import { PurchaseOrderService } from '../services/purchase-order.service';
@@ -38,7 +39,7 @@ export class PurchaseOrderDetailListComponent extends BaseFields implements OnIn
     this.filterValue = $event?.value;
   }
   searchItems() {
-    this.loadMedicineFromPurchaseOrderDetails();
+    this.loadMedicineFromPurchaseOrderDetails().subscribe();
   }
   onGridRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
@@ -57,9 +58,7 @@ export class PurchaseOrderDetailListComponent extends BaseFields implements OnIn
     this._displayModal = false;
   }
   private loadMedicineFromPurchaseOrderDetails() {
-    this.purchaseOrderService.getDetailsByMedicineName(this.filterValue).subscribe(data => {
-      this.purchaseOrderDetailList = data;
-    });
+    return this.purchaseOrderService.getDetailsByMedicineName(this.filterValue).pipe(tap(data => (this.purchaseOrderDetailList = data)));
   }
   private defineGridConfig() {
     this.purchaseOrderService.getPurchaseOrderDetailsGridSettings().subscribe(columnConfig => {
@@ -71,7 +70,12 @@ export class PurchaseOrderDetailListComponent extends BaseFields implements OnIn
       return;
     }
     const postData = { drugs: [this.medicineToMove], purchaseOrderDetails: [this.purchaseOrderDetail] };
-    this.purchaseOrderService.moveMedicineToPharmacy(postData).subscribe(() => (this._displayModal = false));
+    this.purchaseOrderService
+      .moveMedicineToPharmacy(postData)
+      .pipe(concatMap(() => this.loadMedicineFromPurchaseOrderDetails()))
+      .subscribe(() => {
+        this._displayModal = false;
+      });
   }
   private setModalTitle(medicineName: string) {
     this.modalTitle = 'Medicine ' + medicineName + ' will be moved to pharmacy';
