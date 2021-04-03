@@ -197,6 +197,19 @@ export const ApiUrl = {
       get: 'hospitalReportDetails/get/{id}',
       getAll: 'hospitalReportDetails/all/',
       delete: 'hospitalReportDetails/delete/{id}'
+    },
+    RichTextReportTemplate: {
+      save: 'richTextReportTemplate/save',
+      get: 'richTextReportTemplate/get/{id}',
+      getReportHtmlString: 'richTextReportTemplate/getReportHtmlString/',
+      getAll: 'richTextReportTemplate/all/',
+      delete: 'richTextReportTemplate/delete/{id}'
+    },
+    RichTextReport: {
+      save: 'richTextReport/save',
+      get: 'richTextReport/get/{id}',
+      getAll: 'richTextReport/all/',
+      delete: 'richTextReport/delete/{id}'
     }
   },
   Permission: {

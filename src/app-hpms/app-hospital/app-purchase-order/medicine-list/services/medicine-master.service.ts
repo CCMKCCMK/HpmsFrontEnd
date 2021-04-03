@@ -56,8 +56,8 @@ export class MedicineMasterService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.masterDataGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewMedicineMaster.columnConfig;
+      map((response: any) => {
+        return response?.viewMedicineMaster.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

@@ -70,8 +70,8 @@ export class UserNotificationMapService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.adminGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewUserNotificationMap.columnConfig;
+      map((response: any) => {
+        return response?.viewUserNotificationMap.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

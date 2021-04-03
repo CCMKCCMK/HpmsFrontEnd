@@ -64,8 +64,8 @@ export class LicenseRegistrationService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.inventoryGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewLicense.columnConfig;
+      map((response: any) => {
+        return response?.viewLicense.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

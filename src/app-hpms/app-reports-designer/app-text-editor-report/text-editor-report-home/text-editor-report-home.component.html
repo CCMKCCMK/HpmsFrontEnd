@@ -1,1 +1,19 @@
-<p>text-editor-report-home works!</p>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <clr-tabs>
+      <clr-tab>
+        <button clrTabLink>Text Editor Template</button>
+        <clr-tab-content *clrIfActive>
+          <hpms-text-editor-report-template></hpms-text-editor-report-template>
+        </clr-tab-content>
+      </clr-tab>
+
+      <clr-tab>
+        <button clrTabLink>Text Editor Report</button>
+        <clr-tab-content *clrIfActive>
+          <hpms-text-editor-report-list></hpms-text-editor-report-list>
+        </clr-tab-content>
+      </clr-tab>
+    </clr-tabs>
+  </div>
+</div>

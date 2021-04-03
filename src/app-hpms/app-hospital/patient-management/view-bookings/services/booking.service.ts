@@ -64,8 +64,8 @@ export class BookingService {
   }
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewBookings.columnConfig;
+      map(response => {
+        return response[0].viewBookings.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

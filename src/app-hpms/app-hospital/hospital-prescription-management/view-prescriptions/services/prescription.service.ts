@@ -80,8 +80,8 @@ export class PrescriptionService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewPrescriptions.columnConfig;
+      map(response => {
+        return response[0].viewPrescriptions.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

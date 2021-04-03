@@ -55,8 +55,8 @@ export class LabManagementService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewLab.columnConfig;
+      map(response => {
+        return response[0].viewLab.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

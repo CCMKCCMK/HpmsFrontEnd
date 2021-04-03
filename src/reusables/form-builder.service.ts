@@ -328,4 +328,21 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getRichTextReportTemplateForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      rtid: [0],
+      templatename: ['', [Validators.required]],
+      htmlstring: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
+  getRichTextReportForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      rtid: [0],
+      reportname: ['', [Validators.required]],
+      contact: ['', [Validators.required]],
+      htmlstring: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
 }

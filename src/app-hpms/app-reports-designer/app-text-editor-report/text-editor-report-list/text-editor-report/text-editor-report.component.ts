@@ -1,0 +1,90 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { HpmsFormBuilderService } from 'reusables/form-builder.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { TextEditorReportService } from '../../services/text-editor-report.service';
+import { TextEditorReportTemplateService } from '../../services/text-editor-report-template.service';
+import { RichTextReport } from '../../model/rich-text-report.model';
+import { RichTextReportTemplate } from '../../model/rich-text-report-template.model';
+@Component({
+  selector: 'hpms-text-editor-report',
+  templateUrl: './text-editor-report.component.html',
+  styleUrls: ['./text-editor-report.component.scss'],
+  providers: [TextEditorReportService, TextEditorReportTemplateService]
+})
+export class TextEditorReportComponent implements OnInit {
+  formGroup: FormGroup;
+  data: RichTextReport = <RichTextReport>{};
+  allTemplates: RichTextReportTemplate[] = [];
+  isenabled: boolean;
+  htmlString: string;
+  @Input() set dataSource(value: any) {
+    this.data = value;
+    this.ngOnInit();
+  }
+  @Output() closeEdit = new EventEmitter<boolean>();
+  constructor(
+    private hpmsFormBuilderService: HpmsFormBuilderService,
+    private textEditorReportService: TextEditorReportService,
+    private textEditorReportTemplateService: TextEditorReportTemplateService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.configSettings);
+  }
+
+  ngOnInit() {
+    this.createForm();
+    this.loadDefaults();
+  }
+  editDataForm() {
+    this.formGroup.controls['reportname'].setValue(this.data?.reportname);
+    this.formGroup.controls['contact'].setValue(this.data?.contact);
+    this.htmlString = this.data?.htmlstring;
+    this.formGroup.controls['htmlstring'].setValue(this.htmlString);
+  }
+  createForm() {
+    this.formGroup = this.hpmsFormBuilderService.getRichTextReportForm();
+  }
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
+  }
+  OnSelectedTemplateChange($event: RichTextReportTemplate) {
+    if ($event && $event.rtid > 0) {
+      this.textEditorReportTemplateService.getHtmlStringById($event.rtid).subscribe(htmlString => {
+        this.htmlString = htmlString;
+        this.formGroup.controls['htmlstring'].setValue(this.htmlString);
+      });
+    }
+  }
+  onHtmlOutput($event) {
+    if ($event) {
+      this.formGroup.controls['htmlstring'].setValue($event);
+    }
+  }
+  onSubmit(data: RichTextReport) {
+    if (this.data && this.data.rtid > 0) {
+      data.rtid = this.data.rtid;
+    }
+    if (!this.formGroup.valid) {
+      return;
+    }
+    this.textEditorReportService.save(data).subscribe(() => {
+      if (data?.rtid > 0) {
+        this.closeEdit.emit(true);
+        return;
+      }
+      this.data = <RichTextReport>{};
+      this.createForm();
+    });
+  }
+  private loadDefaults() {
+    this.textEditorReportTemplateService.all().subscribe(data => {
+      this.allTemplates = data;
+    });
+    if (this.data && this.data.rtid > 0) {
+      this.editDataForm();
+    }
+  }
+}

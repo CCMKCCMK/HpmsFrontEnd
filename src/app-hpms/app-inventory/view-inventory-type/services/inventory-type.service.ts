@@ -56,8 +56,8 @@ export class InventoryTypeService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.inventoryGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewInventoryType.columnConfig;
+      map((response: any) => {
+        return response?.viewInventoryType.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

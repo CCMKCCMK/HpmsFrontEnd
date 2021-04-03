@@ -56,8 +56,8 @@ export class PharmacyManagementService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewPharmacy.columnConfig;
+      map(response => {
+        return response[0].viewPharmacy.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

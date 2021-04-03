@@ -131,3 +131,13 @@ export const SearchMedicineAndLabTemplate: any[] = [
     text: 'Name'
   }
 ];
+export const SearchRichTextReport: any[] = [
+  {
+    id: QueryFilterAttribute.name,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.mobileno,
+    text: 'Contact'
+  }
+];

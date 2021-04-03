@@ -61,8 +61,8 @@ export class PatientCaseSheetService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.patientGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewCaseSheet.columnConfig;
+      map((response: any) => {
+        return response?.viewCaseSheet.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

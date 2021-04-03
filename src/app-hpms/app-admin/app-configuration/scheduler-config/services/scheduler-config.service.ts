@@ -56,8 +56,8 @@ export class SchedulerConfigService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.adminGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewSchedulerConfig.columnConfig;
+      map((response: any) => {
+        return response?.viewSchedulerConfig.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

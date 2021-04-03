@@ -72,8 +72,8 @@ export class PatientRegistrationService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewPatientRegistration.columnConfig;
+      map(response => {
+        return response[0].viewPatientRegistration.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

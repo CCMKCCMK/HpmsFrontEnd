@@ -90,8 +90,8 @@ export class PurchaseOrderService {
 
   getPurchaseOrderMasterGridSettings() {
     return this.baseService.getJson(ApiUrl.masterDataGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewPoMaster.columnConfig;
+      map((response: any) => {
+        return response?.viewPoMaster.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');
@@ -100,8 +100,8 @@ export class PurchaseOrderService {
   }
   getPurchaseOrderDetailsGridSettings() {
     return this.baseService.getJson(ApiUrl.masterDataGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewPoDetails.columnConfig;
+      map((response: any) => {
+        return response?.viewPoDetails.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');
