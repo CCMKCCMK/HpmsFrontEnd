@@ -7,8 +7,7 @@ import { ChangePasswordService } from 'app-hpms/app-accounts/change-password/ser
 @Component({
   selector: 'hpms-header',
   templateUrl: './hpms-header.component.html',
-  styleUrls: ['./hpms-header.component.scss'],
-  providers: [ChangePasswordService]
+  styleUrls: ['./hpms-header.component.scss']
 })
 export class HpmsHeaderComponent implements OnInit {
   menuItems: any[];

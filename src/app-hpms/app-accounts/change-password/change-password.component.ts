@@ -9,8 +9,7 @@ import { ChangePasswordService } from './services/change-password.service';
 @Component({
   selector: 'hpms-change-password',
   templateUrl: './change-password.component.html',
-  styleUrls: ['./change-password.component.scss'],
-  providers: [ChangePasswordService]
+  styleUrls: ['./change-password.component.scss']
 })
 export class ChangePasswordComponent implements OnInit {
   _opened = false;
@@ -32,11 +31,11 @@ export class ChangePasswordComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    if (changePassword?.currentPassword.toLowerCase() === changePassword?.newPassword.toLowerCase()) {
+    if (changePassword?.password === changePassword?.newPassword) {
       this.snackBarService.errorNotification('Change Password', 'New password could not same as current password');
       return;
     }
-    if (changePassword?.newPassword.toLowerCase() !== changePassword?.confirmPassword.toLowerCase()) {
+    if (changePassword?.newPassword !== changePassword?.confirmPassword) {
       this.snackBarService.errorNotification('Change Password', 'Confirm password must me same as new password');
       return;
     }

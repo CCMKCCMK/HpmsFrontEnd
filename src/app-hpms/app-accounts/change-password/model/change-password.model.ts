@@ -1,6 +1,6 @@
 export interface ChangePassword {
   loginId: number;
-  currentPassword: string;
+  password: string;
   newPassword: string;
   confirmPassword: string;
 }
