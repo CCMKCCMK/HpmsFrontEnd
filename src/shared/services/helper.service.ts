@@ -12,12 +12,18 @@ import { RouteData } from 'app-hpms/commons/model/route-data.model';
 @Injectable({ providedIn: 'root' })
 export class HelperService {
   isLoggedIn$ = new BehaviorSubject<boolean>(false);
+  private _userName: string;
   constructor(private router: Router, private snackBarService: SnackBarService) {}
   // return the global window object
   get nativeWindow(): any {
     return window;
   }
-
+  get userName(): string {
+    return this._userName;
+  }
+  set userName(value: string) {
+    this._userName = value;
+  }
   cloneObject(data: any) {
     return JSON.stringify(data);
   }

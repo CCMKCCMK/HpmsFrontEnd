@@ -345,4 +345,12 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getChangePasswordForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      password: ['', [Validators.required]],
+      newPassword: ['', [Validators.required]],
+      confirmPassword: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
 }

@@ -10,6 +10,7 @@ export const ApiUrl = {
   login: 'authentication/login',
   lock: 'authentication/lock?userName=',
   unlock: 'authentication/unlock?userName=',
+  changePassword: 'authentication/changePassword',
   menus: 'menu/get',
   onlineBooking: 'onlineBooking/bookAppointment',
   getAllPatients: 'onlineBooking/allBooking/',

@@ -3,10 +3,12 @@ import { MenuService } from 'app-hpms/services/menu.service';
 import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { QrScannerService } from '@shared/app-hpms-qr-code/services/qr-scanner.service';
+import { ChangePasswordService } from 'app-hpms/app-accounts/change-password/services/change-password.service';
 @Component({
   selector: 'hpms-header',
   templateUrl: './hpms-header.component.html',
-  styleUrls: ['./hpms-header.component.scss']
+  styleUrls: ['./hpms-header.component.scss'],
+  providers: [ChangePasswordService]
 })
 export class HpmsHeaderComponent implements OnInit {
   menuItems: any[];
@@ -16,7 +18,12 @@ export class HpmsHeaderComponent implements OnInit {
   @Input() set activeMenu(value: string) {
     this._activeMenuPath = value;
   }
-  constructor(private menuService: MenuService, private helperService: HelperService, private qrScannerService: QrScannerService) {}
+  constructor(
+    private menuService: MenuService,
+    private helperService: HelperService,
+    private qrScannerService: QrScannerService,
+    private changePasswordService: ChangePasswordService
+  ) {}
 
   ngOnInit() {
     this.menuItems = this.menuService.getRootMenus();
@@ -35,6 +42,13 @@ export class HpmsHeaderComponent implements OnInit {
       this._showAbout = true;
     }, 500);
   }
+  changePassword() {
+    this.changePasswordService.displayChangePassword(true);
+  }
+  get userName(): string {
+    return this.helperService?.userName;
+  }
+
   get activeMenuPath() {
     return this._activeMenuPath;
   }

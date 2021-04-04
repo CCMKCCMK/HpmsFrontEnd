@@ -87,6 +87,7 @@ export class LoginService {
   private setLoginData(responseData: LoginResponse) {
     this.menuService.menus = responseData?.menus;
     this.helperService.setAccessToken(responseData?.token);
+    this.helperService.userName = responseData?.userName;
     this.helperService.setLocalStorage(StorageKey.UserRole, responseData?.role);
     this.helperService.setLocalStorage(StorageKey.UserId, responseData?.userId);
     this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(responseData?.menus));

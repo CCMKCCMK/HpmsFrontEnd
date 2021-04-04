@@ -31,7 +31,7 @@ export class TextEditorReportComponent implements OnInit {
     private textEditorReportTemplateService: TextEditorReportTemplateService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.configSettings);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.textEditorReport);
   }
 
   ngOnInit() {

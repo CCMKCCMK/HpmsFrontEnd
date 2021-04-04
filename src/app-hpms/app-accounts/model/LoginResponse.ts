@@ -4,5 +4,6 @@ export interface LoginResponse {
   token: string;
   role: string;
   userId: string;
+  userName: string;
   menus: RouteData[];
 }
