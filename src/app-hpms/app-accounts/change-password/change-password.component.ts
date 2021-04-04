@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
+import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { filter } from 'rxjs/operators';
 import { ChangePassword } from './model/change-password.model';
 import { ChangePasswordService } from './services/change-password.service';
@@ -17,7 +19,8 @@ export class ChangePasswordComponent implements OnInit {
   constructor(
     private changePasswordService: ChangePasswordService,
     private snackBarService: SnackBarService,
-    private hpmsFormBuilderService: HpmsFormBuilderService
+    private hpmsFormBuilderService: HpmsFormBuilderService,
+    private helperService: HelperService
   ) {}
 
   ngOnInit(): void {
@@ -40,7 +43,11 @@ export class ChangePasswordComponent implements OnInit {
       return;
     }
     changePassword['loginId'] = this.changePasswordService?.loginId;
-    this.changePasswordService.changePassword(changePassword).subscribe(() => this.close());
+    this.changePasswordService.changePassword(changePassword).subscribe(() => {
+      this.close();
+      this.helperService.clearLocalStorage();
+      this.helperService.redirectToURL(GlobalConstant.loginRoute);
+    });
   }
   close() {
     this._opened = false;

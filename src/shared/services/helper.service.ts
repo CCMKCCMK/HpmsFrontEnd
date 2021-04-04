@@ -99,7 +99,9 @@ export class HelperService {
   clearLocalStorage() {
     localStorage.removeItem(StorageKey.UserRole);
     localStorage.removeItem(StorageKey.UserMenu);
+    localStorage.removeItem(StorageKey.UserId);
     localStorage.removeItem(GlobalConstant.accessToken);
+    this._userName = '';
   }
 
   isValidEmail(email): boolean {
