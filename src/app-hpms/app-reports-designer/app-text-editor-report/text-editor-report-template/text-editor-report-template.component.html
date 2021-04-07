@@ -17,7 +17,7 @@
         <div class="clr-col-md-6">
           <clr-input-container>
             <label>Template Name</label>
-            <input clrInput placeholder="Template Name" type="text" formControlName="templatename" />
+            <input clrInput size="40" placeholder="Template Name" type="text" formControlName="templatename" />
             <clr-control-error *ngIf="!formGroup.controls['templatename'].valid && formGroup.controls['templatename'].touched">
               {{ getErrorMessage() }}
             </clr-control-error>
@@ -26,6 +26,7 @@
       </div>
       <div class="clr-row">
         <div class="clr-col-md-12">
+          <br /><br />
           <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
         </div>
       </div>

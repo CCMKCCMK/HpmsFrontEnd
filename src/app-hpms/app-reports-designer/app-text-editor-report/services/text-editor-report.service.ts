@@ -26,7 +26,7 @@ export class TextEditorReportService {
     if (!filterValue) {
       filterValue = '';
     }
-    const url = ApiUrl.getAllDrugs + queryFilterAttribute + '?value=' + filterValue;
+    const url = ApiUrl.HospitalReports.RichTextReport.getAll + queryFilterAttribute + '?value=' + filterValue;
     return this.baseService.get<RichTextReport[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, TextEditorReportConstants.message.error.allFetchError);
@@ -46,7 +46,7 @@ export class TextEditorReportService {
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.reportGridSettings).pipe(
       map((response: any) => {
-        return response?.textEditorReport.columnConfig;
+        return response?.textEditorReport;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

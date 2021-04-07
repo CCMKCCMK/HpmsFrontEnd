@@ -152,13 +152,6 @@
           "disableSorting": false
         }
       ],
-      "textEditorReportTemplate": [
-        {
-          "name": "templatename",
-          "displayName": "Name",
-          "disableSorting": false
-        }
-      ],
       "textEditorReport": [
         {
           "name": "reportname",

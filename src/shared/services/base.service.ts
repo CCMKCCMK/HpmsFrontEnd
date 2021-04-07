@@ -15,7 +15,10 @@ export class BaseService {
     this.http = http;
     this.apiUrl = apiUrl ? apiUrl : '';
   }
-
+  getHtml<T>(url: string): Observable<any> {
+    const headers: HttpHeaders = new HttpHeaders({ Accept: 'text/html' });
+    return this.http.get(this.apiUrl + url, { headers: headers, responseType: 'text' });
+  }
   get<T>(url: string): Observable<T> {
     return this.http.get<T>(this.apiUrl + url, { observe: 'body' });
   }

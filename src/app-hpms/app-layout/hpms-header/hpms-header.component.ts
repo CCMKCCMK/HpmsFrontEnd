@@ -28,8 +28,9 @@ export class HpmsHeaderComponent implements OnInit {
     this.menuItems = this.menuService.getRootMenus();
   }
   onMenuClick(path: string) {
-    this._activeMenuPath = path;
-    this.helperService.redirectToURL(path);
+    const childRoute = this.menuService.getDefaultChildRoute(path);
+    this._activeMenuPath = childRoute;
+    this.helperService.redirectToURL(childRoute);
   }
   logout() {
     this.helperService.clearLocalStorage();

@@ -1,0 +1,11 @@
+:host::ng-deep {
+  .report-select {
+    hpms-app-select-search {
+      div {
+        .app-select-position {
+          margin-top: 2rem !important;
+        }
+      }
+    }
+  }
+}

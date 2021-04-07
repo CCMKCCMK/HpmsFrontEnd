@@ -35,6 +35,18 @@ export class MenuService {
 
     return defaultRouteFromPermissionedItem;
   }
+  getDefaultChildRoute(rootModulePath: string) {
+    const childMenus = this.getModuleMenus(rootModulePath);
+    let defaultRouteFromPermissionedItem = '';
+    defaultRouteFromPermissionedItem = childMenus[0]?.path;
+    if (defaultRouteFromPermissionedItem) {
+      defaultRouteFromPermissionedItem = rootModulePath + '/' + defaultRouteFromPermissionedItem;
+    } else {
+      defaultRouteFromPermissionedItem = GlobalConstant.loginRoute;
+    }
+
+    return defaultRouteFromPermissionedItem;
+  }
   private getDefaultPath(routeData: RouteData) {
     for (let index = 0; index < routeData.node.length; index++) {
       if (!(routeData?.node[index]?.path.toLowerCase().indexOf('fake') > -1)) {

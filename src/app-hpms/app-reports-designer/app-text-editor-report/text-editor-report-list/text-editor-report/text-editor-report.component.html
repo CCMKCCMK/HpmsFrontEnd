@@ -19,7 +19,7 @@
         </clr-control-error>
       </clr-input-container>
     </div>
-    <div class="clr-col-md-6">
+    <div class="clr-col-md-6 report-select" *ngIf="!isEdit">
       <hpms-app-select-search
         [dataSource]="allTemplates"
         [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
@@ -31,6 +31,8 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-12">
+      <br />
+      <br />
       <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
     </div>
   </div>

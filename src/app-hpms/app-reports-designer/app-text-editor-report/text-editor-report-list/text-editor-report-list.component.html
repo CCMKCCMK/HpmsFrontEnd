@@ -17,7 +17,7 @@
       <div class="card-header">Manage Text Editor Report</div>
       <div class="card-block">
         <div class="card-text">
-          <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
+          <div *ngIf="columnDefinition && columnDefinition.length > 0 && allGridData && allGridData.length > 0">
             <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
           </div>
         </div>

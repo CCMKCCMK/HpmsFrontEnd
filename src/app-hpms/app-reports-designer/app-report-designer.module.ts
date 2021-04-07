@@ -13,7 +13,6 @@ import { HospitalReportDesignerMasterBrowserComponent } from './hpms-reports-des
 import { AllHospitalReportDesignerDetailsComponent } from './hpms-reports-designer/all-hospital-report-designer-details/all-hospital-report-designer-details.component';
 import { HospitalReportDesignerViewComponent } from './hpms-reports-designer/hospital-report-designer-view/hospital-report-designer-view.component';
 import { AppReportDesignerRoutingModule } from './app-report-designer.routing.module';
-import { AppTextEditorReportModule } from './app-text-editor-report/app-text-editor-report.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -22,8 +21,7 @@ const modules = [
   ReactiveFormsModule,
   AppRichTextEditorModule,
   CustomControlsModule,
-  AppReportDesignerRoutingModule,
-  AppTextEditorReportModule
+  AppReportDesignerRoutingModule
 ];
 const components = [
   HpmsReportsDesignerComponent,

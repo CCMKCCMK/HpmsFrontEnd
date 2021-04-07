@@ -5,7 +5,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DrugsComponent } from './view-drugs/drugs/drugs.component';
 import { MedicalTestComponent } from './view-medical-tests/medical-test/medical-test.component';
-import { AppHpmsRoutingModule } from './app-hospital.routing.module';
+import { AppHospitalRoutingModule } from './app-hospital.routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
@@ -44,7 +44,7 @@ const modules = [
   ReactiveFormsModule,
   AppRichTextEditorModule,
   CustomControlsModule,
-  AppHpmsRoutingModule,
+  AppHospitalRoutingModule,
   AppAdminModule,
   AppHpmsQrCodeModule
 ];

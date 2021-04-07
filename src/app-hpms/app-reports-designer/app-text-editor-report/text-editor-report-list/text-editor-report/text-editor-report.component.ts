@@ -76,8 +76,13 @@ export class TextEditorReportComponent implements OnInit {
         return;
       }
       this.data = <RichTextReport>{};
+      this.htmlString = '';
       this.createForm();
     });
+  }
+
+  get isEdit() {
+    return this.data && this.data?.rtid > 0;
   }
   private loadDefaults() {
     this.textEditorReportTemplateService.all().subscribe(data => {

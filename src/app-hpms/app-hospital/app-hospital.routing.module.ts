@@ -40,4 +40,4 @@ export const HospitalRouting: Routes = [
   imports: [RouterModule.forChild(HospitalRouting)],
   exports: [RouterModule]
 })
-export class AppHpmsRoutingModule {}
+export class AppHospitalRoutingModule {}

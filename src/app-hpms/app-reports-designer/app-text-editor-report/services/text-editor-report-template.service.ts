@@ -31,7 +31,7 @@ export class TextEditorReportTemplateService {
   }
   getHtmlStringById(id: number) {
     const url = ApiUrl.HospitalReports.RichTextReportTemplate.getReportHtmlString + id;
-    return this.baseService.get<string>(url).pipe(
+    return this.baseService.getHtml<string>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, TextEditorReportTemplateConstants.message.error.allFetchError);
       })
