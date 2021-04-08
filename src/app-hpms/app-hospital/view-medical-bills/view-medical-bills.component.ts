@@ -8,17 +8,19 @@ import { concatMap, delay, filter, tap } from 'rxjs/operators';
 import { CommonSearch } from 'app-hpms/constants/query-filter.constant';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
-import { PdfHelperService } from '../htmlt-pdf/pdf-helper.service';
 import { DrugsService } from '../view-drugs/services/drugs.service';
 import { Drugs } from '../view-drugs/drugs/model/drugs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
+import { MedicalBillPrintHelperService } from './services/medical-bill-print-helper.service';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-view-medical-bills',
   templateUrl: './view-medical-bills.component.html',
   styleUrls: ['./view-medical-bills.component.scss'],
-  providers: [MedicalBillService]
+  providers: [MedicalBillService, PharmacyManagementService, MedicalBillPrintHelperService]
 })
 export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   allGridData: MedicalBilling[] = [];
@@ -35,7 +37,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     private confirmDialogService: ConfirmDialogService,
     private drugsService: DrugsService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private pdfHelperService: PdfHelperService
+    private medicalBillPrintHelperService: MedicalBillPrintHelperService
   ) {
     super();
   }
@@ -88,8 +90,10 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
   openPrintDialog() {
     if (this.editItem.billId && this.editItem.billId > 0) {
-      this.pdfHelperService.openMedicalBill(this.editItem.billId).subscribe();
-      return;
+      this.loadMedicalBillDetailById().subscribe(details => {
+        this.editItem.medicalBillingDetails = details;
+        this.medicalBillPrintHelperService.print(this.editItem, PrintAction.open);
+      });
     }
   }
   openDialog(isNew: boolean): void {
@@ -136,7 +140,9 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
       this.loadByDate();
     }
   }
-
+  private loadMedicalBillDetailById() {
+    return this.medicalBillService.loadDetailedItem(this.editItem.billId);
+  }
   private loadByDate() {
     this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.queryFilterAttribute = QueryFilterAttribute.createdDate;

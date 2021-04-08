@@ -16,7 +16,8 @@ export interface MedicalBillingDetails {
   billDetailId: number;
   billId: number;
   drugId: number;
-  drugName: number;
+  drugName: string;
+  batchNo?: string;
   quantity: number;
   itemCost: number;
   taxValue: string | '';

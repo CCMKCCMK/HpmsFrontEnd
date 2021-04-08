@@ -1,4 +1,4 @@
-import jspdf from 'jspdf';
+// import jspdf from 'jspdf';
 import * as _html2canvas from 'html2canvas';
 export class HtmltPdfConverter {
   public captureScreen(elementId) {
@@ -10,9 +10,9 @@ export class HtmltPdfConverter {
       const imgHeight = (canvas.height * imgWidth) / canvas.width;
 
       const contentDataURL = canvas.toDataURL('image/png');
-      const pdf = new jspdf('p', 'mm', 'a4'); // A4 size page of PDF
-      const position = 0;
-      pdf.addImage(contentDataURL, 'PNG', 0, position, imgWidth, imgHeight);
+      // const pdf = new jspdf('p', 'mm', 'a4'); // A4 size page of PDF
+      // const position = 0;
+      // pdf.addImage(contentDataURL, 'PNG', 0, position, imgWidth, imgHeight);
       window.open(contentDataURL);
     });
   }

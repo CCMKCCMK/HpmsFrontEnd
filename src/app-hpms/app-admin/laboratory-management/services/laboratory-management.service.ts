@@ -11,6 +11,7 @@ import { LaboratoryManagementConstant } from '../constants/laboratory-management
 @Injectable()
 export class LabManagementService {
   private _data: LabRegistration;
+  private labRegistrations: LabRegistration[] = [];
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: LabRegistration) {
     return this.baseService.post(ApiUrl.Laboratory.save, data).pipe(
@@ -24,7 +25,11 @@ export class LabManagementService {
     );
   }
   getAll(): Observable<LabRegistration[]> {
+    if (this.labRegistrations && this.labRegistrations.length > 0) {
+      return of(this.labRegistrations);
+    }
     return this.baseService.get<LabRegistration[]>(ApiUrl.Laboratory.getAll).pipe(
+      tap(data => (this.labRegistrations = data)),
       catchError(err => {
         return this.helperService.catchHttpError(err, LaboratoryManagementConstant.message.error.allLabFetchError);
       })
