@@ -105,9 +105,19 @@ export class PrescriptionPrintHelperService {
         { text: 'Doctor Name :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
         { text: 'Dr.' + this.data?.doctorName, width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] },
         { text: 'Consulting Fee :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
-        { text: this.data?.consultingFee.toString(), width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] },
+        {
+          text: this.data?.consultingFee ? this.data?.consultingFee.toString() : 'N/A',
+          width: 'auto',
+          alignment: 'left',
+          margin: [0, 0, 15, 0]
+        },
         { text: 'Notes :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
-        { text: this.data?.generalInstruction, width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] }
+        {
+          text: this.data?.generalInstruction ? this.data?.generalInstruction : 'N/A',
+          width: 'auto',
+          alignment: 'left',
+          margin: [0, 0, 15, 0]
+        }
       ]
     });
     const measurementColumn = [];

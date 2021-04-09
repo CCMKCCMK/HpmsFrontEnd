@@ -100,7 +100,6 @@ export class PrescriptionComponent implements OnInit {
     });
   }
   editDetails() {
-    const nextVisit = this.editPrescription.nextVisit ? new Date(this.editPrescription.nextVisit) : new Date();
     this.selectedPatientValue = this.editPrescription?.patientId;
     this.selectedDoctorValue = this.editPrescription?.doctorName;
     this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
@@ -205,13 +204,14 @@ export class PrescriptionComponent implements OnInit {
     );
   }
   private setPatientInfo(prescription: DoctorsPrescription) {
-    prescription.patientId = this.editPrescription.patientId;
-    prescription['pr'] = this.editPrescription.pr;
-    prescription['bp'] = this.editPrescription.bp;
-    prescription['temprature'] = this.editPrescription.temprature;
-    prescription['spo2'] = this.editPrescription.spo2;
-    prescription['consultingFee'] = this.editPrescription.consultingFee;
-    prescription['generalInstruction'] = this.editPrescription.generalInstruction;
+    prescription.patientId = this.editPrescription?.patientId;
+    prescription['bookingid'] = this.editPrescription?.bookingid;
+    prescription['pr'] = this.editPrescription?.pr;
+    prescription['bp'] = this.editPrescription?.bp;
+    prescription['temprature'] = this.editPrescription?.temprature;
+    prescription['spo2'] = this.editPrescription?.spo2;
+    prescription['consultingFee'] = this.editPrescription?.consultingFee;
+    prescription['generalInstruction'] = this.editPrescription?.generalInstruction;
     prescription.createdDate = new Date();
   }
   private validateDropDown(): boolean {
