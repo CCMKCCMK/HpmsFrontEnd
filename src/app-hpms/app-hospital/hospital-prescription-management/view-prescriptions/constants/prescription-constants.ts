@@ -22,7 +22,8 @@ export const PrescriptionConstants = {
       allDrugsError: 'unable to fetch drop down list',
       alreadyAdded: 'Medicine Already Added in the Prescription.',
       inValidQuantity: 'Invalid quantity,please add at leat one medicine.',
-      inValidFrequency: 'Invalid frequency,please choose frequency.'
+      inValidFrequency: 'Invalid frequency,please choose frequency.',
+      selectDoctor: 'Please select doctor'
     }
   }
 };

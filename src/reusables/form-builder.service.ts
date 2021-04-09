@@ -30,13 +30,17 @@ export class HpmsFormBuilderService {
   getOnlineBookingForm(): FormGroup {
     const formGroup = this.formBuilder.group({
       patientid: [''],
+      patientPhone: [''],
       bookingstatus: ['', [Validators.required]],
       appointmentdate: ['', [Validators.required]],
-      consultingfee: ['', Validators.min(10)],
+      consultingfee: [50, Validators.min(10)],
       diseaseid: ['', [Validators.required]],
       doctortoconsult: ['', [Validators.required]],
-      dischargedate: [''],
-      generalinstruction: ['']
+      generalinstruction: [''],
+      pr: [''],
+      temprature: [''],
+      bp: [''],
+      spo2: ['']
     });
     return formGroup;
   }
@@ -70,13 +74,7 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       patientId: ['', [Validators.required]],
       doctorName: [''],
-      consultingFee: ['', [Validators.required]],
-      nextVisit: [''],
-      generalInstruction: [''],
-      pr: [''],
-      temprature: [''],
-      bp: [''],
-      spo2: [''],
+      patientPhone: [''],
       doctorsPrescriptionDetails: this.formBuilder.array([])
     });
     return formGroup;

@@ -13,6 +13,8 @@ import { HospitalReportDesignerMasterBrowserComponent } from './hpms-reports-des
 import { AllHospitalReportDesignerDetailsComponent } from './hpms-reports-designer/all-hospital-report-designer-details/all-hospital-report-designer-details.component';
 import { HospitalReportDesignerViewComponent } from './hpms-reports-designer/hospital-report-designer-view/hospital-report-designer-view.component';
 import { AppReportDesignerRoutingModule } from './app-report-designer.routing.module';
+import { FormPdfExportComponent } from './hpms-reports-designer/form-pdf-export/form-pdf-export.component';
+import { AngularFormioPdfModule } from 'angular-formio-pdf';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -20,6 +22,7 @@ const modules = [
   FormioModule,
   ReactiveFormsModule,
   AppRichTextEditorModule,
+  AngularFormioPdfModule,
   CustomControlsModule,
   AppReportDesignerRoutingModule
 ];
@@ -30,7 +33,8 @@ const components = [
   HospitalReportDesignerMasterComponent,
   HospitalReportDesignerDetailsComponent,
   HospitalReportDesignerMasterBrowserComponent,
-  HospitalReportDesignerViewComponent
+  HospitalReportDesignerViewComponent,
+  FormPdfExportComponent
 ];
 @NgModule({
   declarations: components,

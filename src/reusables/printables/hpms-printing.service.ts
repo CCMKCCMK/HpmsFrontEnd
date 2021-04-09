@@ -43,28 +43,6 @@ export class HpmsPrintingService {
     };
   }
   private setDocumentDetail() {
-    const detail = {
-      columns: [
-        [
-          {
-            text: this._printData.details?.name,
-            bold: true
-          },
-          { text: this._printData?.details?.contact }
-        ],
-        [
-          {
-            text: `Date: ${this._printData?.details?.date}`,
-            alignment: 'right'
-          },
-          {
-            text: `${this._printData?.details?.invoiceLabel} : ${this._printData?.details?.invoiceNo}`,
-            alignment: 'right'
-          }
-        ]
-      ]
-    };
-    this.docDefinition.content.push(detail);
     this.addAdditionalDetailRows();
   }
   private setFooter() {
@@ -88,7 +66,8 @@ export class HpmsPrintingService {
         });
         if (newColumns.length > 0) {
           this.docDefinition.content.push({
-            columns: newColumns
+            columns: newColumns,
+            margin: [0, 8, 0, 8]
           });
         }
       });
@@ -149,6 +128,7 @@ export class HpmsPrintingService {
         style: 'sectionHeader'
       },
       {
+        layout: 'lightHorizontalLines',
         table: {
           headerRows: 1,
           widths: this._printData.detailsWidth,
@@ -161,7 +141,7 @@ export class HpmsPrintingService {
     });
   }
   private setQrCode() {
-    const qrContent = `${this._printData?.details?.name} -${this._printData?.details?.invoiceNo}`;
+    const qrContent = this._printData?.details?.qrContent;
     const additionalDetail = [
       {
         text: 'Hope you feel better soon',

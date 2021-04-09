@@ -38,7 +38,11 @@ export class MenuService {
   getDefaultChildRoute(rootModulePath: string) {
     const childMenus = this.getModuleMenus(rootModulePath);
     let defaultRouteFromPermissionedItem = '';
-    defaultRouteFromPermissionedItem = childMenus[0]?.path;
+    childMenus.forEach(menu => {
+      if (!defaultRouteFromPermissionedItem) {
+        defaultRouteFromPermissionedItem = this.getDefaultPath(menu);
+      }
+    });
     if (defaultRouteFromPermissionedItem) {
       defaultRouteFromPermissionedItem = rootModulePath + '/' + defaultRouteFromPermissionedItem;
     } else {
@@ -48,6 +52,9 @@ export class MenuService {
     return defaultRouteFromPermissionedItem;
   }
   private getDefaultPath(routeData: RouteData) {
+    if (!routeData.node) {
+      return routeData.path;
+    }
     for (let index = 0; index < routeData.node.length; index++) {
       if (!(routeData?.node[index]?.path.toLowerCase().indexOf('fake') > -1)) {
         return routeData?.node[index]?.path;

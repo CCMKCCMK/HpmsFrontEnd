@@ -18,3 +18,14 @@
     </div>
   </div>
 </div>
+<hpms-sliding-modal
+  *ngIf="displayPrint"
+  [modalId]="'printModal'"
+  [modalTitle]="'Print Report'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  [displayModal]="displayPrint"
+  (onModalClose)="onModalClose()"
+>
+  <hpms-form-pdf-export [component]="reportContent" [submission]="reportFormSubmission"></hpms-form-pdf-export>
+</hpms-sliding-modal>

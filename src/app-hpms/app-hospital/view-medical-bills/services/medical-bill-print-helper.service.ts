@@ -3,6 +3,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
 import { HpmsPrintingService } from '@reusables/printables/hpms-printing.service';
 import { PrintColumn } from '@reusables/printables/models/print-column.model';
 import { PrintData } from '@reusables/printables/models/print-data.model';
+import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-detail-additional-rows.model';
 import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
@@ -79,14 +80,24 @@ export class MedicalBillPrintHelperService {
   }
   private mapDetails() {
     const details: PrintDetail = <PrintDetail>{};
-    details.name = this.data?.billName;
-    details.contact = this.data?.contact;
-    details.invoiceSectionHeader = 'Invoice Details';
-    details.invoiceLabel = 'Bill #';
-    details.invoiceNo = 'MBILL' + this.data?.billId.toString();
     details.addTotalRow = true;
+    details.invoiceSectionHeader = 'Invoice Details';
+    details.qrContent = `${this.data?.billId}-${this.data?.billName}`;
     details.invoiceTotal = this.data?.billAmount;
-    details.date = this.fieldHelperService.formatDateValue(this.data?.billDate);
     this.printData.details = details;
+    const detailColumn1 = [
+      { text: 'Bill # :', width: '*', bold: true, alignment: 'left' },
+      { text: 'MBILL' + this.data?.billId.toString(), width: '*', alignment: 'left' },
+      { text: 'Name :', width: '*', bold: true, alignment: 'left' },
+      { text: this.data?.billName, width: '*', alignment: 'left' }
+    ];
+    const detailColumn2 = [
+      { text: 'Contact :', width: '*', bold: true, alignment: 'left' },
+      { text: this.data?.contact, width: '*', alignment: 'left' },
+      { text: 'Date :', width: '*', bold: true, alignment: 'left' },
+      { text: this.fieldHelperService.formatDateValue(this.data?.billDate), width: '*', alignment: 'left' }
+    ];
+    const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [{ columns: detailColumn1 }, { columns: detailColumn2 }];
+    this.printData.details.printDetailAdditionalRows = printDetailAdditionalRows;
   }
 }

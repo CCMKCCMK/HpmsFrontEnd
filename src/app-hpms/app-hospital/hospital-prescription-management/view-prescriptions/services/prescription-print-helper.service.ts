@@ -80,37 +80,52 @@ export class PrescriptionPrintHelperService {
   private mapDetails() {
     const details: PrintDetail = <PrintDetail>{};
     details.invoiceSectionHeader = 'Prescription';
-    details.name = `Patient Name : ${this.data?.patientName}`;
-    details.contact = this.data?.patientPhone;
-    details.invoiceLabel = 'Patient #';
-    details.invoiceNo = 'PTID' + this.data?.patientId.toString();
+    details.qrContent = `${this.data?.patientId}-${this.data?.patientName}`;
     details.addTotalRow = false;
-    details.date = this.fieldHelperService.formatDateValue(this.data?.createdDate);
     this.printData.details = details;
     this.mapAdditonalDetailRows();
   }
   private mapAdditonalDetailRows() {
     const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [];
+    const detailColumn1 = [
+      { text: 'Patient # :', width: '*', bold: true, alignment: 'left' },
+      { text: 'PTID' + this.data?.patientId.toString(), width: '*', alignment: 'left' },
+      { text: 'Patient Name :', width: '*', bold: true, alignment: 'left' },
+      { text: this.data?.patientName, width: '*', alignment: 'left' }
+    ];
+    const detailColumn2 = [
+      { text: 'Contact :', width: '*', bold: true, alignment: 'left' },
+      { text: this.data?.patientPhone, width: '*', alignment: 'left' },
+      { text: 'Date :', width: '*', bold: true, alignment: 'left' },
+      { text: this.fieldHelperService.formatDateValue(this.data?.createdDate), width: '*', alignment: 'left' }
+    ];
+    printDetailAdditionalRows.push({ columns: detailColumn1 }, { columns: detailColumn2 });
     printDetailAdditionalRows.push({
       columns: [
-        { text: `Dr.${this.data?.doctorName}`, bold: true, alignment: 'left' },
-        { text: `Consulting Fee : ${this.data?.consultingFee}`, bold: true, alignment: 'left' },
-        { text: `Notes : ${this.data?.generalInstruction}`, bold: true, alignment: 'left' },
-        { text: '', bold: true, alignment: 'left' }
+        { text: 'Doctor Name :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
+        { text: 'Dr.' + this.data?.doctorName, width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] },
+        { text: 'Consulting Fee :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
+        { text: this.data?.consultingFee.toString(), width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] },
+        { text: 'Notes :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
+        { text: this.data?.generalInstruction, width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] }
       ]
     });
     const measurementColumn = [];
     if (this.data?.temprature) {
-      measurementColumn.push({ text: `Temprature : ${this.data?.temprature}`, bold: true, alignment: 'left' });
+      measurementColumn.push({ text: 'Temprature :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] });
+      measurementColumn.push({ text: this.data?.temprature, width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] });
     }
     if (this.data?.spo2) {
-      measurementColumn.push({ text: `SPO2 : ${this.data?.spo2}`, bold: true, alignment: 'left' });
+      measurementColumn.push({ text: 'SPO2 :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] });
+      measurementColumn.push({ text: this.data?.spo2, width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] });
     }
     if (this.data?.bp) {
-      measurementColumn.push({ text: `BP : ${this.data?.bp}`, bold: true, alignment: 'left' });
+      measurementColumn.push({ text: 'BP :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] });
+      measurementColumn.push({ text: this.data?.bp, width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] });
     }
     if (this.data?.pr) {
-      measurementColumn.push({ text: `PR : ${this.data?.pr}`, bold: true, alignment: 'left' });
+      measurementColumn.push({ text: 'PR :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 10, 0] });
+      measurementColumn.push({ text: this.data?.pr, width: 'auto', alignment: 'left', margin: [0, 0, 10, 0] });
     }
     printDetailAdditionalRows.push({
       columns: measurementColumn

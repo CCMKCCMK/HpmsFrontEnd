@@ -15,8 +15,8 @@ import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.ser
 import { Extension } from '@shared/extensions/extension';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PrescriptionTemplate } from '../../../../app-templates/components/view-prescription-template/prescription-template/model/prescription-template';
-import { SelectModel } from 'app-hpms/commons/model/select.model';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
+import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 
 @Component({
   selector: 'hpms-prescription',
@@ -31,7 +31,7 @@ export class PrescriptionComponent implements OnInit {
   selectedDoctorValue: string;
   allDrugs: InvoiceDropDown[] = [];
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
-  allPatients: SelectModel[] = [];
+  allPatients: PatientDropdown[] = [];
   allDoctors: DoctorRegistration[] = [];
   allFrequency: DrugFrequency[] = [];
   doctorsPresDetails: DoctorsPrescriptionDetail[];
@@ -101,19 +101,11 @@ export class PrescriptionComponent implements OnInit {
   }
   editDetails() {
     const nextVisit = this.editPrescription.nextVisit ? new Date(this.editPrescription.nextVisit) : new Date();
-    this.selectedPatientValue = this.editPrescription.patientId ? this.editPrescription.patientId : -1;
-    this.selectedDoctorValue = this.editPrescription.doctorName ? this.editPrescription.doctorName.toString() : '';
+    this.selectedPatientValue = this.editPrescription?.patientId;
+    this.selectedDoctorValue = this.editPrescription?.doctorName;
     this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
+    this.formGroup.controls['patientPhone'].setValue(this.editPrescription?.patientPhone);
     this.formGroup.controls['doctorName'].setValue(this.selectedDoctorValue);
-    this.formGroup.controls['nextVisit'].setValue(nextVisit);
-    this.formGroup.controls['consultingFee'].setValue(this.editPrescription.consultingFee ? this.editPrescription.consultingFee : '');
-    this.formGroup.controls['generalInstruction'].setValue(
-      this.editPrescription.generalInstruction ? this.editPrescription.generalInstruction : ''
-    );
-    this.formGroup.controls['pr'].setValue(this.editPrescription.pr ? this.editPrescription.pr : '');
-    this.formGroup.controls['temprature'].setValue(this.editPrescription.temprature ? this.editPrescription.temprature : '');
-    this.formGroup.controls['bp'].setValue(this.editPrescription.bp ? this.editPrescription.bp : '');
-    this.formGroup.controls['spo2'].setValue(this.editPrescription.spo2 ? this.editPrescription.spo2 : '');
     for (let index = 0; index < this.doctorsPresDetails.length; index++) {
       this.addNewRow();
       if (this.doctorsPresDetails[index].drugId) {
@@ -190,10 +182,11 @@ export class PrescriptionComponent implements OnInit {
     this._modalId = '';
     this.openModal('frequencyModal');
   }
-  OnSelectedPatientChange($event: SelectModel) {
+  OnSelectedPatientChange($event: PatientDropdown) {
     if ($event) {
       this.selectedPatientValue = $event.value;
       this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
+      this.formGroup.controls['patientPhone'].setValue($event?.contact);
     }
   }
   onSubmit(prescription: DoctorsPrescription) {
@@ -212,9 +205,13 @@ export class PrescriptionComponent implements OnInit {
     );
   }
   private setPatientInfo(prescription: DoctorsPrescription) {
-    const patientDetail = this.allPatients.filter(x => x.value.toString() === prescription.patientId.toString());
-    prescription.patientPhone = '';
-    prescription.patientId = prescription.patientId;
+    prescription.patientId = this.editPrescription.patientId;
+    prescription['pr'] = this.editPrescription.pr;
+    prescription['bp'] = this.editPrescription.bp;
+    prescription['temprature'] = this.editPrescription.temprature;
+    prescription['spo2'] = this.editPrescription.spo2;
+    prescription['consultingFee'] = this.editPrescription.consultingFee;
+    prescription['generalInstruction'] = this.editPrescription.generalInstruction;
     prescription.createdDate = new Date();
   }
   private validateDropDown(): boolean {
@@ -225,6 +222,7 @@ export class PrescriptionComponent implements OnInit {
     let hasDocName = isNaN(this.formGroup.controls['doctorName'].value);
     if (!hasDocName) {
       this.formGroup.controls['doctorName'].setErrors({ incorrect: true });
+      this.snackBarService.errorNotification('Prescription', PrescriptionConstants.message.error.selectDoctor);
       return false;
     }
     return true;
