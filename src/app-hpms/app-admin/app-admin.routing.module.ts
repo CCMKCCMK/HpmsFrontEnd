@@ -34,4 +34,4 @@ export const routeConfig: Routes = [
   imports: [RouterModule.forChild(routeConfig)],
   exports: [RouterModule]
 })
-export class AppAdminRouteConfigModule {}
+export class ApprouteConfigModule {}
