@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { HelperService } from '@shared/services/helper.service';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
+import { RootROUTES } from 'app-hpms/constants/route.constant';
 import { forkJoin } from 'rxjs';
 
 @Component({
@@ -12,18 +14,38 @@ import { forkJoin } from 'rxjs';
   providers: [PharmacyManagementService, LabManagementService, DrugDosageService]
 })
 export class DataValidatorComponent implements OnInit {
+  private masterDataRoute = RootROUTES[1]?.path;
   private predefinedData = [
-    { name: 'Hospital Details', hasData: true, id: 'hm', description: 'Required to display hospital details on prescription' },
-    { name: 'Pharmacy Details', hasData: true, id: 'pd', description: 'Required to display pharmacy details on medical bill' },
-    { name: 'Laboratory Details', hasData: true, id: 'ld', description: 'Required to display laboratory details on laboratory bill' },
-    { name: 'Drug Dosage', hasData: true, id: 'dd', description: 'Required to create new drug' }
+    {
+      name: 'Hospital Details',
+      hasData: true,
+      id: 'hm',
+      description: 'Required to display hospital details on prescription',
+      path: 'hospitalDetail'
+    },
+    {
+      name: 'Pharmacy Details',
+      hasData: true,
+      id: 'pd',
+      description: 'Required to display pharmacy details on medical bill',
+      path: 'pharmacyDetail'
+    },
+    {
+      name: 'Laboratory Details',
+      hasData: true,
+      id: 'ld',
+      description: 'Required to display laboratory details on laboratory bill',
+      path: 'laboratoryDetail'
+    },
+    { name: 'Drug Dosage', hasData: true, id: 'dd', description: 'Required to create new drug', path: 'prescriptionManagement' }
   ];
   private _opened = false;
   constructor(
     private hospitalManagementService: HospitalManagementService,
     private pharmacyManagementService: PharmacyManagementService,
     private labManagementService: LabManagementService,
-    private drugDosageService: DrugDosageService
+    private drugDosageService: DrugDosageService,
+    private helperService: HelperService
   ) {}
 
   ngOnInit(): void {
@@ -48,5 +70,9 @@ export class DataValidatorComponent implements OnInit {
   get opened() {
     this._opened = this.predefinedData.some(x => !x.hasData);
     return this._opened;
+  }
+  close() {
+    this._opened = false;
+    this.helperService.redirectToURL(this.masterDataRoute + '/adminHome');
   }
 }

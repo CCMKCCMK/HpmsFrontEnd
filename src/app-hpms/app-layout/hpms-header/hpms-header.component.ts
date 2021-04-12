@@ -4,6 +4,7 @@ import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { QrScannerService } from '@shared/app-hpms-qr-code/services/qr-scanner.service';
 import { ChangePasswordService } from 'app-hpms/app-accounts/change-password/services/change-password.service';
+import { RootROUTES } from 'app-hpms/constants/route.constant';
 @Component({
   selector: 'hpms-header',
   templateUrl: './hpms-header.component.html',
@@ -14,6 +15,7 @@ export class HpmsHeaderComponent implements OnInit {
   _activeMenuPath = '';
   collapsed = false;
   _showAbout = false;
+  private masterDataRoute = RootROUTES[1]?.path;
   @Input() set activeMenu(value: string) {
     this._activeMenuPath = value;
   }
@@ -44,6 +46,9 @@ export class HpmsHeaderComponent implements OnInit {
   }
   changePassword() {
     this.changePasswordService.displayChangePassword(true);
+  }
+  get hasMasterRoute(): boolean {
+    return this._activeMenuPath?.indexOf(this.masterDataRoute) > -1;
   }
   get userName(): string {
     return this.helperService?.userName;

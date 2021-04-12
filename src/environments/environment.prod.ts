@@ -1,9 +1,10 @@
 export const environment = {
   production: true,
-  apiBaseUrl: 'http://localhost:50136/api/', // 'http://hpmsapi.sumerakadentalland.in/api/',
-  hpmsNotificationHub: 'http://localhost:50136/api/hpmsNotificationHub',
+  apiBaseUrl: 'https://hpmscoreapi.vinayagapolyclinic.com/api/',
+  hpmsNotificationHub: 'https://hpmscoreapi.vinayagapolyclinic.com/api/hpmsNotificationHub',
   lockUserOnNNumberOfAttempt: 5,
   productName: 'VIGO Health Care',
   QRLabel: 'VIGO',
-  version: '1.0.0'
+  version: '1.0.0',
+  serverTimeoutInMilliseconds: 5000
 };

@@ -40,6 +40,6 @@
   </div>
 </clr-header>
 <hpms-about [showAbout]="showAbout"></hpms-about>
-<hpms-data-validator *ngIf="activeMenuPath !== 'hpmsAdmin'"></hpms-data-validator>
+<hpms-data-validator *ngIf="!hasMasterRoute"></hpms-data-validator>
 <hpms-change-password></hpms-change-password>
 <hpms-scanner></hpms-scanner>
