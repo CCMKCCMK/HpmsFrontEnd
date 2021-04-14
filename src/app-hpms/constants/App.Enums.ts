@@ -97,3 +97,8 @@ export enum QrCodeScannerType {
   PatientBooking = 'PatientBooking',
   PatientHistory = 'PatientHistory'
 }
+export enum AppointmentStatus {
+  Confirmed = 'confirmed',
+  Cancelled = 'cancelled',
+  Completed = 'completed'
+}

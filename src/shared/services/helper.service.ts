@@ -70,7 +70,7 @@ export class HelperService {
   }
 
   getBookingStatus(): string[] {
-    const bookingStatusList: string[] = ['confirmed', 'cancelled'];
+    const bookingStatusList: string[] = ['confirmed', 'cancelled','completed'];
     return bookingStatusList;
   }
   getApiDomainName(): string[] {

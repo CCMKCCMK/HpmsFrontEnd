@@ -7,7 +7,8 @@ export class HpmsContextMenuService {
   get PatientRegistration(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       { text: 'New Booking', title: 'Execute New Booking', id: ContextMenuConstants.Ids.PatientBooking, icon: 'plus' },
-      { text: 'View History', title: 'View Patient History', id: ContextMenuConstants.Ids.PatientHistory, icon: 'history' }
+      { text: 'View History', title: 'View Patient History', id: ContextMenuConstants.Ids.PatientHistory, icon: 'history' },
+      { text: 'Download Card', title: 'Download Card', id: ContextMenuConstants.Ids.PatientCard, icon: 'download' }
     ];
     return contextMenu;
     //assignment_ind
@@ -32,6 +33,12 @@ export class HpmsContextMenuService {
         text: 'Create Laboratory Bill',
         title: 'Create Laboratory Bill',
         id: ContextMenuConstants.Ids.CreatePatientLaboratoryBilling
+      },
+      {
+        icon: 'repeat',
+        text: 'Update Patient Booking Status',
+        title: 'Update Patient Booking Status',
+        id: ContextMenuConstants.Ids.UpdatePatientBookingStatus
       }
     ];
     return contextMenu;

@@ -1,0 +1,8 @@
+<hpms-booking-results
+  *ngIf="columnDefinition.length > 0 && allPatientDetails && allPatientDetails.length > 0"
+  [data]="allPatientDetails"
+  [columnConfig]="columnDefinition"
+  [contextMenuItems]="contextMenuItems"
+  [enableEditContextMenu]="true"
+  (gridRowClick)="onGridRowSelect($event)"
+></hpms-booking-results>

@@ -51,6 +51,18 @@ export class BookingService {
       })
     );
   }
+  updateBooking(bookingId, status: string, patientName: string) {
+    let url = ApiUrl.PatientManagement.Booking.updateBookingStatus.replace('{bookingId}', bookingId) + status;
+    url = url + '&patientName=' + patientName;
+    return this.baseService.post(url, {}).pipe(
+      map(() => {
+        this.snackBarService.successNotification('Patient Booking', BookingConstants.message.success.patientBookingStatusMessage);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, BookingConstants.message.error.savePatientBookingError);
+      })
+    );
+  }
   deleteBooking(bookingId) {
     const url = ApiUrl.PatientManagement.Booking.delete.replace('{id}', bookingId);
     return this.baseService.delete(url).pipe(
@@ -79,7 +91,7 @@ export class BookingService {
     return this.adminDashboardService.getAllDoctors();
   }
   getBookingStatus() {
-    return of(this.helperService.getBookingStatus());
+    return this.helperService.getBookingStatus();
   }
   getAllDrugs(): Observable<any[]> {
     return this.drugsService.loadDrugsDdl();

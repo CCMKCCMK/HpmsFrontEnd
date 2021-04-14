@@ -77,9 +77,7 @@ export class OnlineBookingComponent implements OnInit {
         }, 300);
       }
     });
-    this.bookingService.getBookingStatus().subscribe(bookingStatus => {
-      this.bookingStatusList = bookingStatus;
-    });
+    this.bookingStatusList = this.bookingService.getBookingStatus();
   }
   editPatientForm() {
     this.selectedDiseaseValue = this.data?.diseaseid;

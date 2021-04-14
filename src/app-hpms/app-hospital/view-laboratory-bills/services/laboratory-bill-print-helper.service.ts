@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { PrintAction } from '@reusables/printables/constants/print-action';
-import { HpmsPrintingService } from '@reusables/printables/hpms-printing.service';
+import { HpmsInvoicePrintingService } from '@reusables/printables/hpms-invoice-printing.service';
 import { PrintColumn } from '@reusables/printables/models/print-column.model';
 import { PrintData } from '@reusables/printables/models/print-data.model';
 import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-detail-additional-rows.model';
@@ -18,7 +18,7 @@ export class LaboratoryBillPrintHelperService {
   private action: PrintAction;
   private data: LaboratoryBilling;
   constructor(
-    private hpmsPrintingService: HpmsPrintingService,
+    private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private labManagementService: LabManagementService,
     private fieldHelperService: FieldHelperService
   ) {}
@@ -43,8 +43,8 @@ export class LaboratoryBillPrintHelperService {
     this.mapHeaderRows();
     this.mapDetailRows();
     this.mapDetails();
-    this.hpmsPrintingService.defineDocument(this.printData);
-    this.hpmsPrintingService.print(this.action, `lab_invoice_${this.data?.billId}_${this.data?.billName}.pdf`);
+    this.hpmsInvoicePrintingService.defineDocument(this.printData);
+    this.hpmsInvoicePrintingService.print(this.action, `lab_invoice_${this.data?.billId}_${this.data?.billName}.pdf`);
   }
   private mapHeaderRows() {
     const headerRows: PrintColumn[] = [{ content: 'Test Name' }, { content: 'Price' }, { content: 'Tax' }];

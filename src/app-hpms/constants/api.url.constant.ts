@@ -74,7 +74,8 @@ export const ApiUrl = {
       get: 'patientBooking/get/{id}',
       getAll: 'patientBooking/all/{filterBy}?value=',
       getAllHistory: 'patientBooking/allPatientHistory/{patientId}',
-      delete: 'patientBooking/delete/{id}'
+      delete: 'patientBooking/delete/{id}',
+      updateBookingStatus: 'patientBooking/updateBookingStatus/{bookingId}?status='
     },
     CaseSheet: {
       save: 'patientCase/save',
