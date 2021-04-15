@@ -11,8 +11,9 @@ import { forkJoin } from 'rxjs';
 import { DoctorsPrescription } from 'app-hpms/app-hospital/hospital-prescription-management/view-prescriptions/prescription/model/doctor-prescription';
 import { LaboratoryBilling } from 'app-hpms/app-hospital/view-laboratory-bills/model/laboratory-billing';
 import { MedicalBilling } from 'app-hpms/app-hospital/view-medical-bills/model/medical-billing';
-import { AppointmentStatus, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { AppointmentStatus, FilterInterval, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { HpmsCalendar } from './booking-calendar/model/hpms-calendar.model';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
@@ -23,7 +24,6 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   allPatientDetails: PatientBooking[] = [];
   editPatient: PatientBooking = <PatientBooking>{};
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
-  viewDate: Date;
   contextMenuItems = [];
   prescription: DoctorsPrescription = <DoctorsPrescription>{};
   medicalBillData: MedicalBilling = <MedicalBilling>{};
@@ -65,7 +65,6 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   loadPatientBooking() {
     this.allPatientDetails = [];
-    this.viewDate = this.selectedAppointmentDate ? new Date(this.selectedAppointmentDate) : new Date();
     this.bookingService.loadPatientList(this.queryFilter, this.selectedAppointmentDate).subscribe(response => {
       if (response) {
         this.allPatientDetails = response as PatientBooking[];
@@ -77,6 +76,21 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
       this.editPatient = <PatientBooking>{};
     }
     this.openModal();
+  }
+  bookingClick($event: HpmsCalendar) {
+    this.selectedAppointmentDate = $event?.selectedDate;
+    switch ($event.view) {
+      case FilterInterval.Month:
+        this.queryFilter = QueryFilterAttribute.monthly;
+        break;
+      case FilterInterval.Week:
+        this.queryFilter = QueryFilterAttribute.weekly;
+        break;
+      case FilterInterval.Day:
+        this.queryFilter = QueryFilterAttribute.appointmentDate;
+        break;
+    }
+    this.loadPatientBooking();
   }
   get showPrescription() {
     return this._showPrescription;

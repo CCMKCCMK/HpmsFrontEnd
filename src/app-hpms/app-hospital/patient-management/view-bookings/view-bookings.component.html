@@ -6,9 +6,9 @@
         <div class="clr-col-md-12">
           <br />
           <hpms-booking-calendar
-            *ngIf="allPatientDetails && allPatientDetails.length > 0"
+            [viewDate]="selectedAppointmentDate"
             [allPatientDetails]="allPatientDetails"
-            [viewDate]="viewDate"
+            (bookingClick)="bookingClick($event)"
           ></hpms-booking-calendar>
         </div>
       </div>

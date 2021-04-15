@@ -3,7 +3,8 @@ import { startOfDay, isSameDay, isSameMonth } from 'date-fns';
 import { Subject } from 'rxjs';
 import { CalendarEvent, CalendarEventAction, CalendarEventTimesChangedEvent, CalendarView } from 'angular-calendar';
 import { PatientBooking } from '../online-booking/models/patient-booking';
-import { formatDate } from '@angular/common';
+import { FieldHelperService } from '@shared/services/field-helper.service';
+import { HpmsCalendar } from './model/hpms-calendar.model';
 
 const colors: any = {
   red: {
@@ -26,15 +27,16 @@ const colors: any = {
   templateUrl: './booking-calendar.component.html',
   styleUrls: ['./booking-calendar.component.scss']
 })
-export class BookingCalendarComponent implements OnInit {
-  view: CalendarView = CalendarView.Month;
-  @Input()
-  allPatientDetails: PatientBooking[];
-  @Input()
-  viewDate: Date;
-  @Output() bookingClick: EventEmitter<any> = new EventEmitter();
+export class BookingCalendarComponent {
+  calendarView: CalendarView = CalendarView.Month;
+  @Input() viewDate: Date;
+  @Input() set allPatientDetails(value: PatientBooking[]) {
+    this._allPatientDetails = value;
+    this.loadCalenderDetailsOnLoad();
+  }
+  @Output() bookingClick: EventEmitter<HpmsCalendar> = new EventEmitter();
   CalendarView = CalendarView;
-  refresh: Subject<any> = new Subject();
+  refreshCalendar: Subject<any> = new Subject();
   actions: CalendarEventAction[] = [
     {
       label: '',
@@ -46,12 +48,13 @@ export class BookingCalendarComponent implements OnInit {
   events: CalendarEvent[] = [];
 
   activeDayIsOpen = false;
-  ngOnInit(): void {
-    this.parsePatientDetails();
+  private selectedDate: any;
+  private _allPatientDetails: PatientBooking[];
+
+  constructor(private fieldHelperService: FieldHelperService) {}
+  get allPatientDetails(): PatientBooking[] {
+    return this._allPatientDetails || [];
   }
-
-  constructor() {}
-
   dayClicked({ date, events }: { date: Date; events: CalendarEvent[] }): void {
     if (isSameMonth(date, this.viewDate)) {
       this.viewDate = date;
@@ -65,13 +68,12 @@ export class BookingCalendarComponent implements OnInit {
   parsePatientDetails() {
     if (this.allPatientDetails && this.allPatientDetails.length > 0) {
       for (let index = 0; index < this.allPatientDetails.length; index++) {
-        const appDate = new Date(Date.parse(this.allPatientDetails[index].appointmentdate));
-        const title = this.allPatientDetails[index].patientName + ' booked appointment on ' + this.allPatientDetails[index].appointmentdate;
-        const formatedDateValue = formatDate(appDate, 'dd/MM/yyyy', 'en-US');
+        const appointmentDate = this.fieldHelperService.formatDateValue(this.allPatientDetails[index].appointmentdate);
+        const title = this.allPatientDetails[index].patientName + ' booked appointment on ' + appointmentDate;
         this.events.push({
           id: this.allPatientDetails[index].bookingid,
-          start: startOfDay(formatedDateValue),
-          end: appDate,
+          start: startOfDay(appointmentDate),
+          end: appointmentDate,
           title: title,
           color: colors.blue,
           actions: this.actions
@@ -92,14 +94,20 @@ export class BookingCalendarComponent implements OnInit {
     });
   }
 
-  handleEvent(action: string, event: CalendarEvent): void {
-    this.bookingClick.emit(event.id);
-  }
+  handleEvent(action: string, event: CalendarEvent): void {}
+  //Fires during Month/Week/Day Click
   setView(view: CalendarView) {
-    this.view = view;
+    this.calendarView = view;
+    this.bookingClick.emit({ view: this.calendarView, selectedDate: this.selectedDate });
   }
-
-  closeOpenMonthViewDay() {
+  //Fires during Previous/Today/ Next click
+  closeOpenMonthViewDay($event) {
+    this.selectedDate = this.fieldHelperService.formatDateValue(new Date($event));
     this.activeDayIsOpen = false;
+    this.bookingClick.emit({ view: this.calendarView, selectedDate: this.selectedDate });
+  }
+  private loadCalenderDetailsOnLoad(): void {
+    this.selectedDate = this.viewDate;
+    this.parsePatientDetails();
   }
 }

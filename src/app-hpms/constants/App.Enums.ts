@@ -102,3 +102,8 @@ export enum AppointmentStatus {
   Cancelled = 'cancelled',
   Completed = 'completed'
 }
+export enum FilterInterval {
+  Month = 'month',
+  Week = 'week',
+  Day = 'day'
+}
