@@ -32,6 +32,7 @@ import { OnlineBookingComponent } from './patient-management/view-bookings/onlin
 import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
 import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
 import { PatientBookingQueueComponent } from './patient-management/view-bookings/patient-booking-queue/patient-booking-queue.component';
+import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
 
 const modules = [
   CommonModule,
@@ -71,7 +72,8 @@ const components = [
   PatientRegistrationComponent,
   ViewPatientHistoryComponent,
   BookingResultsComponent,
-  PatientBookingQueueComponent
+  PatientBookingQueueComponent,
+  HpmsDatePipe
 ];
 @NgModule({
   imports: modules,

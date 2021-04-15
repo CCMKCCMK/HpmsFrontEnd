@@ -10,6 +10,7 @@ import { HtmltPdfConverter } from '../htmlt-pdf/htmlt-pdf.converter';
 export class PrintItemComponent implements OnChanges {
   // tslint:disable-next-line: no-input-rename
   @Input('section') section: string;
+  @Input('fileNameWithExt') fileNameWithExt: string;
   @Output() sectionChange = new EventEmitter<any>();
 
   constructor(private ele: ElementRef) {
@@ -31,6 +32,6 @@ export class PrintItemComponent implements OnChanges {
 
   exportPrint() {
     const htmlConverter = new HtmltPdfConverter();
-    htmlConverter.captureScreen(this.section);
+    htmlConverter.captureScreen(this.section, this.fileNameWithExt);
   }
 }

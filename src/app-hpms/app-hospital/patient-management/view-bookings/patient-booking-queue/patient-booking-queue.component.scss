@@ -1,0 +1,27 @@
+:host::ng-deep {
+  #bookingQueue {
+    .modal-title-wrapper {
+      width: 100%;
+    }
+    .modal-body {
+      max-height: 85vh !important;
+      height: 82vh;
+      overflow-y: auto !important;
+      overflow-x: hidden;
+    }
+    div.xl {
+      .modal-dialog.modal-lg {
+        width: 65rem;
+      }
+    }
+  }
+}
+.booking-hr {
+  width: 100%;
+}
+.text-underline {
+  text-decoration: underline;
+}
+.row-detail > div:nth-of-type(1) {
+  background: #89c4f4;
+}

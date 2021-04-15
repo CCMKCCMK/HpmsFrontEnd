@@ -13,12 +13,11 @@ import { LaboratoryBilling } from 'app-hpms/app-hospital/view-laboratory-bills/m
 import { MedicalBilling } from 'app-hpms/app-hospital/view-medical-bills/model/medical-billing';
 import { AppointmentStatus, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { FieldHelperService } from '@shared/services/field-helper.service';
-import { PatientBookinQueueService } from './services/patient-booking-queue.service';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
   styleUrls: ['./view-bookings.component.scss'],
-  providers: [BookingService, PatientBookinQueueService]
+  providers: [BookingService]
 })
 export class ViewBookingsComponent extends BaseFields implements OnInit {
   allPatientDetails: PatientBooking[] = [];
@@ -42,14 +41,14 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     private bookingService: BookingService,
     private fieldHelperService: FieldHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private confirmDialogService: ConfirmDialogService,
-    private patientBookinQueueService: PatientBookinQueueService
+    private confirmDialogService: ConfirmDialogService
   ) {
     super();
   }
 
   ngOnInit() {
     const defaultValue = this.fieldHelperService.formatDateValue(new Date());
+    this.bookingStatusList = this.bookingService.getBookingStatus();
     this.loadDefaults(defaultValue);
   }
   onGridRowSelect(selectedRow: any) {
@@ -67,11 +66,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   loadPatientBooking() {
     this.allPatientDetails = [];
     this.viewDate = this.selectedAppointmentDate ? new Date(this.selectedAppointmentDate) : new Date();
-    this.bookingStatusList = this.bookingService.getBookingStatus();
     this.bookingService.loadPatientList(this.queryFilter, this.selectedAppointmentDate).subscribe(response => {
       if (response) {
         this.allPatientDetails = response as PatientBooking[];
-        this.invokeBookingQueue();
       }
     });
   }
@@ -106,11 +103,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this._showMedicalBill = false;
     this._showPrescription = false;
     this._showLaboratoryBill = false;
-    this._displayBooking = false;
     switch ($event?.id) {
       case 'patientBooking':
-        this._displayBooking = false;
-        this.ngOnInit();
+        this.refreshBookingOnModalClose();
         break;
       case 'mbillModel':
         this._showMedicalBill = false;
@@ -125,6 +120,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
         this._displayHistory = false;
         break;
     }
+  }
+  onBookingModalClose($event) {
+    this.refreshBookingOnModalClose();
   }
   private loadDefaults(filterVaule) {
     this.contextMenuItems = this.hpmsContextMenuService.PatientBooking;
@@ -233,17 +231,17 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.editPatient.bookingstatus = this.selectedBookingValue;
     const itemIndex = this.allPatientDetails.findIndex(item => item.bookingid === this.editPatient?.bookingid);
     this.allPatientDetails[itemIndex] = this.editPatient;
-    this.invokeBookingQueue();
     this.selectedBookingValue = AppointmentStatus.Confirmed;
-  }
-  private invokeBookingQueue() {
-    this.patientBookinQueueService.patientBookingList = this.allPatientDetails;
-    this.patientBookinQueueService.updatePatientQueue();
   }
   private openModal() {
     setTimeout(() => {
       this._displayBooking = true;
     }, 300);
+  }
+  private refreshBookingOnModalClose() {
+    this._displayBooking = false;
+    this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date());
+    this.loadPatientBooking();
   }
 
   private defineGridConfig() {

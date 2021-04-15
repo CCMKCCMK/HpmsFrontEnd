@@ -81,7 +81,7 @@
   [displayModal]="displayBooking"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient" (closeEdit)="onModalClose($event)"></hpms-online-booking>
+  <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient" (closeEdit)="onBookingModalClose($event)"></hpms-online-booking>
 </hpms-sliding-modal>
 
 <hpms-sliding-modal

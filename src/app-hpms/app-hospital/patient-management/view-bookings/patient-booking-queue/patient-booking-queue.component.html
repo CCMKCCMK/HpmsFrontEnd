@@ -1,8 +1,24 @@
-<hpms-booking-results
-  *ngIf="columnDefinition.length > 0 && allPatientDetails && allPatientDetails.length > 0"
-  [data]="allPatientDetails"
-  [columnConfig]="columnDefinition"
-  [contextMenuItems]="contextMenuItems"
-  [enableEditContextMenu]="true"
-  (gridRowClick)="onGridRowSelect($event)"
-></hpms-booking-results>
+<div id="bookingQueue">
+  <clr-modal [clrModalOpen]="true" [clrModalClosable]="true" [clrModalStaticBackdrop]="true" [clrModalSize]="'xl'">
+    <h2 class="modal-title text-underline">Patient Appointment Status</h2>
+    <div class="modal-body">
+      <div *ngIf="allPatientDetails && allPatientDetails.length > 0">
+        <div class="clr-row">
+          <div class="clr-col-md-3"><strong>Name</strong></div>
+          <div class="clr-col-md-3"><strong>Date</strong></div>
+          <div class="clr-col-md-3"><strong>Status</strong></div>
+          <div class="clr-col-md-3"><strong>Consulting Doctor</strong></div>
+          <hr class="booking-hr" />
+        </div>
+        <div class="row-detail">
+          <div class="clr-row" *ngFor="let patient of allPatientDetails">
+            <div class="clr-col-md-3">{{ patient.patientName }}</div>
+            <div class="clr-col-md-3">{{ patient.appointmentdate | hpmsDatePipe }}</div>
+            <div class="clr-col-md-3">{{ patient.bookingstatus }}</div>
+            <div class="clr-col-md-3">{{ patient.doctortoconsult }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </clr-modal>
+</div>
