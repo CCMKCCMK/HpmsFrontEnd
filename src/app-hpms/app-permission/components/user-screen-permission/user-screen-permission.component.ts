@@ -8,8 +8,7 @@ import { UserScreenPermissionService } from 'app-hpms/app-permission/services/us
 @Component({
   selector: 'hpms-user-screen-permission',
   templateUrl: './user-screen-permission.component.html',
-  styleUrls: ['./user-screen-permission.component.scss'],
-  providers: [UserScreenPermissionService]
+  styleUrls: ['./user-screen-permission.component.scss']
 })
 export class UserScreenPermissionComponent implements OnInit {
   optionKeys: AppSelectOptionKeys = { valueField: 'loginId', textField: 'name' };

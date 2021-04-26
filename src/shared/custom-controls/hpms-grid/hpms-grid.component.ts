@@ -2,6 +2,7 @@ import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { GridColumns } from '../model/GridColumns';
 import { GridContextMenu } from '../model/grid-contex-menu.model';
 import { GridAction } from 'app-hpms/constants/App.Enums';
+import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
 
 @Component({
   selector: 'hpms-grid',
@@ -23,6 +24,7 @@ export class HpmsGridComponent implements OnInit {
 
   columnNames: string[] = [];
   defaultContextMenus: GridContextMenu[] = [];
+  constructor(private screenPermissionValidatorService: ScreenPermissionValidatorService) {}
   ngOnInit(): void {
     this.defineDefaultMenus();
     this.appendCustomContextMenu();
@@ -47,14 +49,23 @@ export class HpmsGridComponent implements OnInit {
     this.gridRowSelect.emit(actionData);
   }
   private defineDefaultMenus() {
+    this.defaultContextMenus = [];
     if (this.showOnlyDeleteMenu) {
-      this.defaultContextMenus = [{ text: 'Delete', title: 'Delete', icon: 'trash', id: 'Delete' }];
+      this.validateDeletePermission();
       return;
     }
-    this.defaultContextMenus = [
-      { text: 'Edit', title: 'Edit', icon: 'pencil', id: 'Edit' },
-      { text: 'Delete', title: 'Delete', icon: 'trash', id: 'Delete' }
-    ];
+    this.validateEditPermission();
+    this.validateDeletePermission();
+  }
+  private validateEditPermission() {
+    if (this.screenPermissionValidatorService.hasEditAccess) {
+      this.defaultContextMenus.push({ text: 'Edit', title: 'Edit', icon: 'pencil', id: 'Edit' });
+    }
+  }
+  private validateDeletePermission() {
+    if (this.screenPermissionValidatorService.hasDeleteAccess) {
+      this.defaultContextMenus.push(  { text: 'Delete', title: 'Delete', icon: 'trash', id: 'Delete' });
+    }
   }
   private appendCustomContextMenu(): void {
     if (!this.enableEditContextMenu) {

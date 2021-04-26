@@ -2,7 +2,7 @@ import { Observable, of } from 'rxjs';
 import { HelperService } from '@shared/services/helper.service';
 import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { map, catchError } from 'rxjs/operators';
+import { map, catchError, concatMap } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { UserLogin } from 'app-hpms/app-accounts/model/user-login';
 import { LoginResponse } from 'app-hpms/app-accounts/model/LoginResponse';
@@ -11,6 +11,7 @@ import { MenuService } from 'app-hpms/services/menu.service';
 import { environment } from '@environments/environment';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
+import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
 @Injectable()
 export class LoginService {
   inValidAttemptCount = 1;
@@ -20,7 +21,8 @@ export class LoginService {
     private baseService: BaseService,
     private snackBarService: SnackBarService,
     private menuService: MenuService,
-    private instantNotificationSignalRService: InstantNotificationSignalRService
+    private instantNotificationSignalRService: InstantNotificationSignalRService,
+    private screenPermissionValidatorService: ScreenPermissionValidatorService
   ) {}
   checkPassword(control) {
     const enteredPassword = control.value;
@@ -69,6 +71,7 @@ export class LoginService {
             this.helperService.redirectToURL(this.menuService.defaultRoute);
           }, 500);
         }),
+        concatMap(() => this.screenPermissionValidatorService.initOnLoad()),
         catchError(err => {
           this.inValidAttemptCount++;
           return this.helperService.catchHttpError(err, '');

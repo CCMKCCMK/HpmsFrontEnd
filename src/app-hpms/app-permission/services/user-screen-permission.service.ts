@@ -10,7 +10,7 @@ import { catchError, map } from 'rxjs/operators';
 import { UserPermissionConstants } from '../components/user-permission-mapping/constants/user-permission.constants';
 import { UserScreenPermission } from '../models/user-screen-permission.model';
 
-@Injectable()
+@Injectable({providedIn:'root'})
 export class UserScreenPermissionService {
   constructor(
     private adminDashboardService: AdminDashboardService,
