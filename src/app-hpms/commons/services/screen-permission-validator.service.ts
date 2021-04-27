@@ -24,28 +24,28 @@ export class ScreenPermissionValidatorService {
 
   get hasEditAccess(): boolean {
     if (this.userScreenPermissions) {
-      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) && x?.editAccess);
+      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.editAccess);
       return hasPermission;
     }
     return false;
   }
   get hasDeleteAccess(): boolean {
     if (this.userScreenPermissions) {
-      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) && x?.deleteAccess);
+      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.deleteAccess);
       return hasPermission;
     }
     return false;
   }
   get hasReadAccess(): boolean {
     if (this.userScreenPermissions) {
-      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) && x?.readAccess);
+      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.readAccess);
       return hasPermission;
     }
     return false;
   }
   get hasWriteAccess(): boolean {
     if (this.userScreenPermissions) {
-      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) && x?.writeAccess);
+      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.writeAccess);
       return hasPermission;
     }
     return false;
