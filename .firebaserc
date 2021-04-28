@@ -1,6 +1,8 @@
 {
   "projects": {
     "default": "nanomighthyhc",
-    "vinayaga": "vinayahapolyclinic"
+    "vinayaga": "vinayahapolyclinic",
+    "shyamhospital": "shyam-hospital",
+    "ushanurshinghome": "usha-nursing-home"
   }
 }

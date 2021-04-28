@@ -5,5 +5,12 @@
   <ng-snotify></ng-snotify>
   <hpms-pdf-viewer></hpms-pdf-viewer>
   <hpms-screen-permission-modal></hpms-screen-permission-modal>
-  <ng-chat *ngIf="chatEnabled" [adapter]="adapter" [userId]="userId" [isViewportOnMobileEnabled]= "true" viewportWidthCalculationEnabled="true"></ng-chat>
+  <ng-chat
+    *ngIf="chatEnabled"
+    [adapter]="adapter"
+    [userId]="userId"
+    [title]="'Users'"
+    [isViewportOnMobileEnabled]="true"
+    viewportWidthCalculationEnabled="true"
+  ></ng-chat>
 </clr-main-container>
