@@ -333,5 +333,9 @@ export const ApiUrl = {
       get: 'purchaseOrderDetails/get/',
       delete: 'purchaseOrderDetails/delete/'
     }
+  },
+  Chat:{
+    ItemsList:'Chat/Items/{userId}',
+    ChatHub:'ChatHub'
   }
 };

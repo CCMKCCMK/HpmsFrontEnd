@@ -1,0 +1,91 @@
+import { ChatService } from '@shared/services/chat.service';
+import { ChatAdapter, IChatGroupAdapter, User, Group, Message, ChatParticipantStatus, ParticipantResponse, ParticipantMetadata, ChatParticipantType, IChatParticipant } from 'ng-chat';
+import { Observable, of } from 'rxjs';
+import * as signalR from "@Microsoft/signalr";
+import { catchError, map, tap } from 'rxjs/operators';
+import { StorageKey } from 'app-hpms/constants/App.Enums';
+
+export class HpmsChatAdapter extends ChatAdapter implements IChatGroupAdapter {
+
+  private friendList: ParticipantResponse[];
+  constructor(private chatService: ChatService) {
+    super();
+    this.initializeConnection();
+  }
+
+  private get userId() {
+    return localStorage.getItem(StorageKey.UserId);
+  };
+
+  private get userName() {
+    return localStorage.getItem(StorageKey.UserName);
+  };
+
+  get hubConnection(): signalR.HubConnection {
+    return this.chatService.chatHub;
+  }
+
+  private initializeConnection(): void {
+    this.chatService.createChatHub();
+
+    this.hubConnection
+      .start()
+      .then(() => {
+        this.joinRoom();
+
+        this.initializeListeners();
+      })
+      .catch(err => console.log(`Error while starting Chat connection: ${err}`));
+  }
+
+  private initializeListeners(): void {
+    this.hubConnection.on("messageReceived", (participant, message) => {
+      // Handle the received message to ng-chat
+      this.onMessageReceived(participant, message);
+    });
+
+    this.hubConnection.on("friendsListChanged", (participantsResponse: Array<ParticipantResponse>) => {
+
+      // Use polling for the friends list for this simple group example
+      // If you want to use push notifications you will have to send filtered messages through your hub instead of using the "All" broadcast channel
+      participantsResponse.forEach(item => {
+        const userIndex = this.friendList.findIndex(fl => fl.participant.id == item.participant.id && item.participant.id != this.userId);
+        if (userIndex >= 0) {
+          this.friendList[userIndex] = item;
+        }
+      });
+      this.onFriendsListChanged(this.friendList);
+    });
+  }
+
+  joinRoom(): void {
+    if (this.hubConnection && this.hubConnection.state == signalR.HubConnectionState.Connected) {
+      this.hubConnection.send("join", this.userName, this.userId);
+    }
+  }
+
+  listFriends(): Observable<ParticipantResponse[]> {
+    // List connected users to show in the friends list
+    // Sending the userId from the request body as this is just a demo 
+    return this.chatService.loadChatUsers(this.userId)
+      .pipe(
+        tap((res: any) => this.friendList = res),
+        catchError((error: any) => Observable.throw(error.error || 'Server error'))
+      );
+  }
+
+  getMessageHistory(destinataryId: any): Observable<Message[]> {
+    // This could be an API call to your web application that would go to the database
+    // and retrieve a N amount of history messages between the users.
+    return of([]);
+  }
+
+  sendMessage(message: Message): void {
+    if (this.hubConnection && this.hubConnection.state == signalR.HubConnectionState.Connected)
+      this.hubConnection.send("sendMessage", message);
+  }
+
+  groupCreated(group: Group): void {
+    this.hubConnection.send("groupCreated", group);
+  }
+}

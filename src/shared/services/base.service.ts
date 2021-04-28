@@ -16,6 +16,10 @@ export class BaseService {
     this.apiUrl = apiUrl ? apiUrl : '';
   }
 
+  get baseURL(){
+    return this.apiUrl;
+  }
+
   get<T>(url: string): Observable<T> {
     return this.http.get<T>(this.apiUrl + url, { observe: 'body' });
   }

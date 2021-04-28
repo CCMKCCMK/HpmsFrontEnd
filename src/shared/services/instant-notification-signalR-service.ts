@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HubConnection, HubConnectionBuilder } from '@aspnet/signalr';
+import { HubConnection, HubConnectionBuilder } from '@Microsoft/signalr';
 import { environment } from '@environments/environment';
 import { HelperService } from './helper.service';
 import { SignalRNotificationResponse } from '@shared/models/signalR-notification-reponse.model';

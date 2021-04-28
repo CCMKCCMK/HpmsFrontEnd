@@ -11,6 +11,7 @@ import { MenuService } from 'app-hpms/services/menu.service';
 import { environment } from '@environments/environment';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Injectable()
 export class LoginService {
   inValidAttemptCount = 1;
@@ -67,10 +68,16 @@ export class LoginService {
           this.setLoginData(responseData);
           setTimeout(() => {
             this.helperService.redirectToURL(this.menuService.defaultRoute);
+            if(this.menuService.defaultRoute == GlobalConstant.loginRoute){
+              this.helperService.disableChatWindow();
+            } else {
+              this.helperService.enableChatWindow();
+            }
           }, 500);
         }),
         catchError(err => {
           this.inValidAttemptCount++;
+          this.helperService.disableChatWindow();
           return this.helperService.catchHttpError(err, '');
         })
       )
@@ -89,6 +96,7 @@ export class LoginService {
     this.helperService.setAccessToken(responseData?.token);
     this.helperService.setLocalStorage(StorageKey.UserRole, responseData?.role);
     this.helperService.setLocalStorage(StorageKey.UserId, responseData?.userId);
+    this.helperService.setLocalStorage(StorageKey.UserName, responseData?.userName);
     this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(responseData?.menus));
     setTimeout(() => {
       this.instantNotificationSignalRService.initialize();
