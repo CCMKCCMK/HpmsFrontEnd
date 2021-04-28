@@ -1,0 +1,66 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { HpmsFormBuilderService } from 'reusables/form-builder.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { RichTextReportTemplate } from '../model/rich-text-report-template.model';
+import { TextEditorReportTemplateService } from '../services/text-editor-report-template.service';
+
+@Component({
+  selector: 'hpms-text-editor-report-template',
+  templateUrl: './text-editor-report-template.component.html',
+  styleUrls: ['./text-editor-report-template.component.scss'],
+  providers: [TextEditorReportTemplateService]
+})
+export class TextEditorReportTemplateComponent implements OnInit {
+  formGroup: FormGroup;
+  allTemplates: RichTextReportTemplate[] = [];
+  isenabled: boolean;
+  htmlString: string;
+  constructor(
+    private hpmsFormBuilderService: HpmsFormBuilderService,
+    private textEditorReportTemplateService: TextEditorReportTemplateService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.textEditorReport);
+  }
+
+  ngOnInit() {
+    this.createForm();
+    this.loadDefaults();
+  }
+  editDataForm() {}
+  onHtmlOutput($event) {
+    if ($event) {
+      this.formGroup.controls['htmlstring'].setValue($event);
+    }
+  }
+  createForm() {
+    this.formGroup = this.hpmsFormBuilderService.getRichTextReportTemplateForm();
+  }
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
+  }
+  OnSelectedTemplateChange($event: RichTextReportTemplate) {
+    if ($event && $event.rtid > 0) {
+      this.textEditorReportTemplateService.getHtmlStringById($event.rtid).subscribe(htmlString => {
+        this.formGroup.controls['rtid'].setValue($event.rtid);
+        this.formGroup.controls['templatename'].setValue($event.templatename);
+        this.htmlString = htmlString;
+        this.formGroup.controls['htmlstring'].setValue(this.htmlString);
+      });
+    }
+  }
+  onSubmit(data: RichTextReportTemplate) {
+    if (!this.formGroup.valid) {
+      return;
+    }
+    this.textEditorReportTemplateService.save(data).subscribe();
+  }
+  private loadDefaults() {
+    this.textEditorReportTemplateService.all().subscribe(data => {
+      this.allTemplates = data;
+    });
+  }
+}

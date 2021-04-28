@@ -37,7 +37,7 @@
           </div>
         </div>
         <div class="clr-row">
-          <div class="clr-col-md-3">
+          <div class="clr-col-md-6">
             <clr-select-container>
               <label>Select a Doctor</label>
               <select clrSelect name="doctorName" formControlName="doctorName" [(ngModel)]="selectedDoctorValue">
@@ -49,7 +49,7 @@
               </clr-control-error>
             </clr-select-container>
           </div>
-          <div class="clr-col-md-3">
+          <div class="clr-col-md-6">
             <label><strong>Select a Patient</strong></label>
             <hpms-app-select-search
               [dataSource]="allPatients"
@@ -58,55 +58,6 @@
               (OnSelectedItemChange)="OnSelectedPatientChange($event)"
             >
             </hpms-app-select-search>
-          </div>
-          <div class="clr-col-md-3">
-            <clr-input-container>
-              <label>PR</label>
-              <input type="text" clrInput formControlName="pr" placeholder="PR" />
-            </clr-input-container>
-          </div>
-          <div class="clr-col-md-3">
-            <clr-input-container>
-              <label>Temprature</label>
-              <input type="text" clrInput formControlName="temprature" placeholder="Temprature" />
-            </clr-input-container>
-          </div>
-        </div>
-        <div class="clr-row">
-          <div class="clr-col-md-3">
-            <clr-input-container>
-              <label>BP</label>
-              <input type="text" clrInput formControlName="bp" placeholder="BP" />
-            </clr-input-container>
-          </div>
-          <div class="clr-col-md-3">
-            <clr-input-container>
-              <label>SPO2</label>
-              <input type="text" clrInput formControlName="spo2" placeholder="Spo2" />
-            </clr-input-container>
-          </div>
-          <div class="clr-col-md-3">
-            <clr-date-container class="filter-value">
-              <label>Next Visit</label>
-              <input type="date" clrDate readonly formControlName="nextVisit" placeholder="Next Date" [(ngModel)]="nextVisit" />
-            </clr-date-container>
-          </div>
-          <div class="clr-col-md-3">
-            <clr-input-container>
-              <label>General Instruction</label>
-              <input clrInput placeholder="General Instruction" type="text" formControlName="generalInstruction" />
-            </clr-input-container>
-          </div>
-        </div>
-        <div class="clr-row">
-          <div class="clr-col-md-6">
-            <clr-input-container>
-              <label>Consulting Fee</label>
-              <input clrInput placeholder="Consulting Fee" type="text" formControlName="consultingFee" />
-              <clr-control-error *ngIf="!formGroup.controls['consultingFee'].valid && formGroup.controls['consultingFee'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-input-container>
           </div>
         </div>
         <div class="clr-row" *ngIf="isDetailsLoaded">

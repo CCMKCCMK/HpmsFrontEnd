@@ -9,6 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppPurchaseOrderRoutingModule } from './app-purchase-order-routing.module';
 import { PurchaseOrderDetailsComponent } from './purchase-order-list/purchase-order-details/purchase-order-details.component';
+import { PurchaseOrderDetailListComponent } from './purchase-order-list/purchase-order-detail-list/purchase-order-detail-list.component';
 const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppPurchaseOrderRoutingModule];
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsM
     MedicineListComponent,
     MedicineEntryComponent,
     PurchaseOrderHomeComponent,
-    PurchaseOrderDetailsComponent
+    PurchaseOrderDetailsComponent,
+    PurchaseOrderDetailListComponent
   ],
   imports: [modules]
 })

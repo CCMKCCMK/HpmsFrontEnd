@@ -64,8 +64,8 @@ export class VendorManagementService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewVendor.columnConfig;
+      map(response => {
+        return response[0].viewVendor.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

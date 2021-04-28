@@ -8,12 +8,12 @@ export interface DoctorsPrescription {
   patientId: number;
   consultingFee: number;
   createdDate: Date;
-  nextVisit: Date;
   generalInstruction: string | null;
-  pr: string;
-  temprature: string;
-  bp: string;
-  spo2: string;
+  pr?: string;
+  temprature?: string;
+  bp?: string;
+  spo2?: string;
+  bookingid?: number;
   doctorsPrescriptionDetails: DoctorsPrescriptionDetail[];
   allDrugs?: any[];
   allFrequency?: any[];

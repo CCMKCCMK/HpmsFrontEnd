@@ -55,8 +55,8 @@ export class HospitalReportDesignerDetailsService {
   }
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewHospitalReportDetails.columnConfig;
+      map(response => {
+        return response[0].viewHospitalReportDetails.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

@@ -67,29 +67,29 @@ export class DrugsComponent implements OnInit {
     this.loadDefaults();
   }
   dataForm() {
-    this.selectedManufacturingDate = this.data.manufactureDate
-      ? new Date(this.data.manufactureDate)
-      : new Date(this.dt.getFullYear() - 1, 1, 1);
+    // this.selectedManufacturingDate = this.data.manufactureDate
+    //   ? new Date(this.data.manufactureDate)
+    //   : new Date(this.dt.getFullYear() - 1, 1, 1);
     this.selectedExpiryDate = this.data.expiryDate ? new Date(this.data.expiryDate) : new Date(this.dt.getFullYear() + 1, 1, 1);
-    this.selectedOrderDate = this.data.orderDate ? new Date(this.data.orderDate) : new Date();
+    // this.selectedOrderDate = this.data.orderDate ? new Date(this.data.orderDate) : new Date();
     this.selectedTax = this.data?.taxIds;
     this.formGroup.controls['drugName'].setValue(this.data.drugName ? this.data.drugName : '');
     this.formGroup.controls['manufactureDate'].setValue(this.selectedManufacturingDate);
     this.formGroup.controls['expiryDate'].setValue(this.selectedExpiryDate);
     this.formGroup.controls['orderDate'].setValue(this.selectedOrderDate);
-    this.formGroup.controls['buyingPrice'].setValue(this.data.buyingPrice ? this.data.buyingPrice.toString() : '');
+    // this.formGroup.controls['buyingPrice'].setValue(this.data.buyingPrice ? this.data.buyingPrice.toString() : '');
     this.formGroup.controls['sellingPrice'].setValue(this.data.sellingPrice ? this.data.sellingPrice.toString() : '');
-    this.formGroup.controls['orderCount'].setValue(this.data.orderCount ? this.data.orderCount.toString() : '');
+    // this.formGroup.controls['orderCount'].setValue(this.data.orderCount ? this.data.orderCount.toString() : '');
     this.formGroup.controls['rackNumber'].setValue(this.data.rackNumber ? this.data.rackNumber.toString() : '');
-    this.selectedVendor = this.data.vendorid ? this.data.vendorid : -1;
+    //  this.selectedVendor = this.data.vendorid ? this.data.vendorid : -1;
     this.formGroup.controls['vendorid'].setValue(this.selectedVendor);
-    this.formGroup.controls['baseorder'].setValue(this.data.baseorder ? this.data.baseorder : '');
-    this.formGroup.controls['strength'].setValue(this.data.strength ? this.data.strength : '');
-    this.formGroup.controls['conversionfactor'].setValue(this.data.conversionfactor ? this.data.conversionfactor : '');
-    this.formGroup.controls['freecount'].setValue(this.data.freecount ? this.data.freecount : '');
-    this.formGroup.controls['newFreecount'].setValue(this.data?.newFreecount);
-    this.formGroup.controls['discountpercent'].setValue(this.data.discountpercent ? this.data.discountpercent : '');
-    this.formGroup.controls['discountvalue'].setValue(this.data.discountvalue ? this.data.discountvalue : '');
+    // this.formGroup.controls['baseorder'].setValue(this.data.baseorder ? this.data.baseorder : '');
+    // this.formGroup.controls['strength'].setValue(this.data.strength ? this.data.strength : '');
+    // this.formGroup.controls['conversionfactor'].setValue(this.data.conversionfactor ? this.data.conversionfactor : '');
+    // this.formGroup.controls['freecount'].setValue(this.data.freecount ? this.data.freecount : '');
+    // this.formGroup.controls['newFreecount'].setValue(this.data?.newFreecount);
+    // this.formGroup.controls['discountpercent'].setValue(this.data.discountpercent ? this.data.discountpercent : '');
+    // this.formGroup.controls['discountvalue'].setValue(this.data.discountvalue ? this.data.discountvalue : '');
     this.formGroup.controls['batchno'].setValue(this.data?.batchno);
   }
   createForm() {
@@ -101,9 +101,9 @@ export class DrugsComponent implements OnInit {
   onSubmit(drug: Drugs) {
     if (this.data && this.data.drugId > 0) {
       drug.drugId = this.data.drugId;
-      drug.orderCount = this.data.orderCount;
+      // drug.orderCount = this.data.orderCount;
     }
-    drug.vendorid = this.selectedVendor || null;
+    // drug.vendorid = this.selectedVendor || null;
     drug.taxIds = this.selectedTax;
     const isValidDrug = this.validateDrugDosage();
     if (!this.formGroup.valid || !isValidDrug) {

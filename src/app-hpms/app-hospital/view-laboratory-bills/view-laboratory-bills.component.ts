@@ -13,12 +13,15 @@ import { Extension } from '@shared/extensions/extension';
 import { LabMedicalTests } from '../view-medical-tests/model/lab-medical-tests';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { LaboratoryBillPrintHelperService } from './services/laboratory-bill-print-helper.service';
+import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-view-laboratory-bills',
   templateUrl: './view-laboratory-bills.component.html',
   styleUrls: ['./view-laboratory-bills.component.scss'],
-  providers: [LaboratoryBillsService]
+  providers: [LaboratoryBillsService, LaboratoryBillPrintHelperService, LabManagementService]
 })
 export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   allGridData: LaboratoryBilling[] = [];
@@ -34,7 +37,8 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
     private fieldHelperService: FieldHelperService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private pdfHelperService: PdfHelperService
+    private pdfHelperService: PdfHelperService,
+    private laboratoryBillPrintHelperService: LaboratoryBillPrintHelperService
   ) {
     super();
   }
@@ -101,7 +105,10 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   }
   openBillPrintDialog() {
     if (this.editItem.billId && this.editItem.billId > 0) {
-      this.pdfHelperService.openLaboratoryBill(this.editItem.billId).subscribe();
+      this.loadLabBillDetailById().subscribe(detail => {
+        this.editItem.laboratoryBillingDetails = detail;
+        this.laboratoryBillPrintHelperService.print(this.editItem, PrintAction.open);
+      });
       return;
     }
   }
@@ -147,6 +154,9 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
     if ($event?.id === 'billModel') {
       this.loadByDate();
     }
+  }
+  private loadLabBillDetailById() {
+    return this.laboratoryBillsService.loadDetailedItem(this.editItem.billId);
   }
   private loadFilters() {
     this.searchList = CommonSearch;

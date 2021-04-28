@@ -10,6 +10,7 @@ export const ApiUrl = {
   login: 'authentication/login',
   lock: 'authentication/lock?userName=',
   unlock: 'authentication/unlock?userName=',
+  changePassword: 'authentication/changePassword',
   menus: 'menu/get',
   onlineBooking: 'onlineBooking/bookAppointment',
   getAllPatients: 'onlineBooking/allBooking/',
@@ -73,7 +74,8 @@ export const ApiUrl = {
       get: 'patientBooking/get/{id}',
       getAll: 'patientBooking/all/{filterBy}?value=',
       getAllHistory: 'patientBooking/allPatientHistory/{patientId}',
-      delete: 'patientBooking/delete/{id}'
+      delete: 'patientBooking/delete/{id}',
+      updateBookingStatus: 'patientBooking/updateBookingStatus/{bookingId}?status='
     },
     CaseSheet: {
       save: 'patientCase/save',
@@ -197,6 +199,19 @@ export const ApiUrl = {
       get: 'hospitalReportDetails/get/{id}',
       getAll: 'hospitalReportDetails/all/',
       delete: 'hospitalReportDetails/delete/{id}'
+    },
+    RichTextReportTemplate: {
+      save: 'richTextReportTemplate/save',
+      get: 'richTextReportTemplate/get/{id}',
+      getReportHtmlString: 'richTextReportTemplate/getReportHtmlString/',
+      getAll: 'richTextReportTemplate/all/',
+      delete: 'richTextReportTemplate/delete/{id}'
+    },
+    RichTextReport: {
+      save: 'richTextReport/save',
+      get: 'richTextReport/get/{id}',
+      getAll: 'richTextReport/all/',
+      delete: 'richTextReport/delete/{id}'
     }
   },
   Permission: {
@@ -329,9 +344,11 @@ export const ApiUrl = {
     },
     PurchaseOrderDetails: {
       all: 'purchaseOrderDetails/all/',
+      allByMedicineName: 'purchaseOrderDetails/all?medicineName=',
       save: 'purchaseOrderDetails/save',
       get: 'purchaseOrderDetails/get/',
-      delete: 'purchaseOrderDetails/delete/'
+      delete: 'purchaseOrderDetails/delete/',
+      moveMedicineToPharmacy: 'purchaseOrderDetails/moveMedicineToPharmacy'
     }
   },
   Chat:{

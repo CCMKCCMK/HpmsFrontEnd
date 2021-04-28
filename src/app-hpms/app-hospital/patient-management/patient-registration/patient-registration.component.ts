@@ -8,12 +8,14 @@ import { DateFieldConfig } from '@shared/services/model/date-field-config.model'
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { QrCodeConfig, RoutePaths } from 'app-hpms/constants/App.Enums';
-import { QrCodeHelperService } from '@shared/app-hpms-qr-code/services/qr-code-helper.service';
+import { PatientCardPrintHelperService } from './services/patient-card.service';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-patient-registration',
   templateUrl: './patient-registration.component.html',
-  styleUrls: ['./patient-registration.component.scss']
+  styleUrls: ['./patient-registration.component.scss'],
+  providers: [PatientCardPrintHelperService]
 })
 export class PatientRegistrationComponent implements OnInit {
   formGroup: FormGroup;
@@ -33,7 +35,7 @@ export class PatientRegistrationComponent implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private fieldHelperService: FieldHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private qrCodeHelperService: QrCodeHelperService
+    private patientCardPrintHelperService: PatientCardPrintHelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientRegistration);
   }
@@ -92,6 +94,6 @@ export class PatientRegistrationComponent implements OnInit {
     return qrContentArray.join(',');
   }
   downloadQrCode() {
-    this.qrCodeHelperService.downloadQrCode(this.qrCodeContent);
+    this.patientCardPrintHelperService.print(this.data, PrintAction.open);
   }
 }

@@ -14,6 +14,7 @@ import { Extension } from '@shared/extensions/extension';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { SelectModel } from 'app-hpms/commons/model/select.model';
+import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 
 @Component({
   selector: 'hpms-online-booking',
@@ -30,7 +31,7 @@ export class OnlineBookingComponent implements OnInit {
   selectedBookingValue: string;
   selectedPatientValue: number;
   allDiagnostics: Disease[] = [];
-  allPatients: SelectModel[] = [];
+  allPatients: PatientDropdown[] = [];
   allDoctors: DoctorRegistration[] = [];
   bookingStatusList: string[] = ['', '', ''];
   selectedAppointmentDate: any;
@@ -76,25 +77,26 @@ export class OnlineBookingComponent implements OnInit {
         }, 300);
       }
     });
-    this.bookingService.getBookingStatus().subscribe(bookingStatus => {
-      this.bookingStatusList = bookingStatus;
-    });
+    this.bookingStatusList = this.bookingService.getBookingStatus();
   }
   editPatientForm() {
     this.selectedDiseaseValue = this.data?.diseaseid;
-    this.selectedDoctorValue = this.data.doctortoconsult ? this.data.doctortoconsult : '-1';
-    this.selectedBookingValue = this.data.bookingstatus ? this.data.bookingstatus : 'confirmed';
+    this.selectedDoctorValue = this.data?.doctortoconsult;
+    this.selectedBookingValue = this.data?.bookingstatus ? this.data?.bookingstatus : 'confirmed';
     this.selectedPatientValue = this.data.patientid || -1;
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue, { disabled: true });
+    this.formGroup.controls['patientPhone'].setValue(this.data?.patientPhone);
     this.formGroup.controls['diseaseid'].setValue(this.selectedDiseaseValue);
     this.formGroup.controls['doctortoconsult'].setValue(this.selectedDoctorValue);
     this.formGroup.controls['bookingstatus'].setValue(this.selectedBookingValue);
     this.formGroup.controls['consultingfee'].setValue(this.data.consultingfee ? this.data.consultingfee : 0);
     this.formGroup.controls['generalinstruction'].setValue(this.data.generalinstruction ? this.data.generalinstruction : '');
-    this.selectedDischargeDate = this.data.dischargedate ? new Date(this.data.dischargedate) : undefined;
     this.selectedAppointmentDate = this.data.appointmentdate ? new Date(this.data.appointmentdate) : undefined;
     this.formGroup.controls['appointmentdate'].setValue(this.selectedAppointmentDate);
-    this.formGroup.controls['dischargedate'].setValue(this.selectedDischargeDate);
+    this.formGroup.controls['pr'].setValue(this.data?.pr);
+    this.formGroup.controls['temprature'].setValue(this.data?.temprature);
+    this.formGroup.controls['bp'].setValue(this.data?.bp);
+    this.formGroup.controls['spo2'].setValue(this.data?.spo2);
   }
   createForm() {
     this.formGroup = this.formBuilderService.getOnlineBookingForm();
@@ -105,9 +107,10 @@ export class OnlineBookingComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
-  OnSelectedPatientChange($event: SelectModel) {
+  OnSelectedPatientChange($event: PatientDropdown) {
     if ($event) {
       this.formGroup.controls['patientid'].setValue($event.value);
+      this.formGroup.controls['patientPhone'].setValue($event.contact);
     }
   }
   OnSelectedDiseaseChange($event) {

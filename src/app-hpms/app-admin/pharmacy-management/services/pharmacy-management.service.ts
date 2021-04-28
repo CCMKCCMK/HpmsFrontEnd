@@ -11,6 +11,7 @@ import { PharmacyRegistration } from '../model/pharmacy-registration.model';
 @Injectable()
 export class PharmacyManagementService {
   private _data: PharmacyRegistration;
+  private pharmacyRegistration: PharmacyRegistration[] = [];
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: PharmacyRegistration) {
     return this.baseService.post(ApiUrl.Pharmacy.save, data).pipe(
@@ -24,7 +25,11 @@ export class PharmacyManagementService {
     );
   }
   getAll(): Observable<PharmacyRegistration[]> {
+    if (this.pharmacyRegistration && this.pharmacyRegistration.length > 0) {
+      return of(this.pharmacyRegistration);
+    }
     return this.baseService.get<PharmacyRegistration[]>(ApiUrl.Pharmacy.getAll).pipe(
+      tap(data => (this.pharmacyRegistration = data)),
       catchError(err => {
         return this.helperService.catchHttpError(err, PharmacyManagementConstant.message.error.allPharmacyFetchError);
       })
@@ -56,8 +61,8 @@ export class PharmacyManagementService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewPharmacy.columnConfig;
+      map(response => {
+        return response[0].viewPharmacy.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

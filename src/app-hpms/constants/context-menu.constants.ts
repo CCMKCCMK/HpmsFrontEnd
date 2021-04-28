@@ -1,7 +1,9 @@
 export const ContextMenuConstants = {
   Ids: {
     PatientBooking: 'PatientBooking',
+    UpdatePatientBookingStatus: 'UpdatePatientBookingStatus',
     PatientHistory: 'PatientHistory',
+    PatientCard: 'PatientCard',
     CreatePatientPrescription: 'CreatePatientPrescription',
     CreatePatientMedicalBilling: 'CreatePatientMedicalBilling',
     CreatePatientLaboratoryBilling: 'CreatePatientLaboratoryBilling',
@@ -17,6 +19,7 @@ export const ContextMenuConstants = {
     GeneratePrescriptionFromTemplate: 'GeneratePrescriptionFromTemplate',
     GenerateMedicalBillTemplate: 'GenerateMedicalBillTemplate',
     GenerateLaboratoryBillTemplate: 'GenerateLaboratoryBillTemplate',
-    DownloadFile: 'DownloadFile'
+    DownloadFile: 'DownloadFile',
+    MoveMedicineToPharmacy: 'MoveMedicineToPharmacy'
   }
 };

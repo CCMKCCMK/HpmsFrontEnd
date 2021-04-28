@@ -86,7 +86,8 @@ export enum RoutePaths {
   licenseHome = 'licenseHome',
   caseSheets = 'caseSheets',
   configSettings = 'configSettings',
-  purchaseOrder = 'purchaseOrder'
+  purchaseOrder = 'purchaseOrder',
+  textEditorReport = 'textEditorReport'
 }
 export enum QrCodeConfig {
   dataOccurance = 100,
@@ -96,4 +97,14 @@ export enum QrCodeConfig {
 export enum QrCodeScannerType {
   PatientBooking = 'PatientBooking',
   PatientHistory = 'PatientHistory'
+}
+export enum AppointmentStatus {
+  Confirmed = 'confirmed',
+  Cancelled = 'cancelled',
+  Completed = 'completed'
+}
+export enum FilterInterval {
+  Month = 'month',
+  Week = 'week',
+  Day = 'day'
 }

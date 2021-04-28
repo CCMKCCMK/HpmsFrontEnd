@@ -12,7 +12,10 @@ import { ChatService } from './chat.service';
 @Injectable({ providedIn: 'root' })
 export class HelperService {
   isLoggedIn$ = new BehaviorSubject<boolean>(false);
+  private _userName: string;
+  
   constructor(private router: Router, private snackBarService: SnackBarService, private chatService: ChatService) {}
+
   // return the global window object
   get nativeWindow(): any {
     return window;
@@ -26,6 +29,12 @@ export class HelperService {
     this.chatService.disableChat();
   }
 
+  get userName(): string {
+    return this._userName;
+  }
+  set userName(value: string) {
+    this._userName = value;
+  }
   cloneObject(data: any) {
     return JSON.stringify(data);
   }
@@ -72,7 +81,7 @@ export class HelperService {
   }
 
   getBookingStatus(): string[] {
-    const bookingStatusList: string[] = ['confirmed', 'cancelled'];
+    const bookingStatusList: string[] = ['confirmed', 'cancelled','completed'];
     return bookingStatusList;
   }
   getApiDomainName(): string[] {
@@ -105,6 +114,7 @@ export class HelperService {
     localStorage.removeItem(StorageKey.UserId);
     localStorage.removeItem(StorageKey.UserName);
     localStorage.removeItem(GlobalConstant.accessToken);
+    this._userName = '';
   }
 
   isValidEmail(email): boolean {

@@ -1,0 +1,39 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <div class="clr-row">
+    <div class="clr-col-md-3">
+      <clr-input-container>
+        <label>Name</label>
+        <input clrInput placeholder="Name" type="text" formControlName="reportname" />
+        <clr-control-error *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-3">
+      <clr-input-container>
+        <label>Contact</label>
+        <input clrInput placeholder="Contact" type="text" formControlName="contact" />
+        <clr-control-error *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-6 report-select" *ngIf="!isEdit">
+      <hpms-app-select-search
+        [dataSource]="allTemplates"
+        [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
+        [placeHolder]="'Select Template'"
+        (OnSelectedItemChange)="OnSelectedTemplateChange($event)"
+      >
+      </hpms-app-select-search>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <br />
+      <br />
+      <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
+    </div>
+  </div>
+</form>

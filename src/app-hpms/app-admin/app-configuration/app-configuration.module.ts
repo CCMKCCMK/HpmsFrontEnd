@@ -9,9 +9,8 @@ import { SchedulerEntryComponent } from './scheduler-config/scheduler-entry/sche
 import { UserNotificationMapEntryComponent } from './user-notification-map/user-notification-map-entry/user-notification-map-entry.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { AppConfigurationRoutingModule } from './app-configuration-routing.module';
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppConfigurationRoutingModule];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppConfigurationRoutingModule];
 @NgModule({
   declarations: [
     ConfigurationHomeComponent,

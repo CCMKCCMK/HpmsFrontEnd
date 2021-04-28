@@ -30,13 +30,17 @@ export class HpmsFormBuilderService {
   getOnlineBookingForm(): FormGroup {
     const formGroup = this.formBuilder.group({
       patientid: [''],
+      patientPhone: [''],
       bookingstatus: ['', [Validators.required]],
       appointmentdate: ['', [Validators.required]],
-      consultingfee: ['', Validators.min(10)],
+      consultingfee: [50, Validators.min(10)],
       diseaseid: ['', [Validators.required]],
       doctortoconsult: ['', [Validators.required]],
-      dischargedate: [''],
-      generalinstruction: ['']
+      generalinstruction: [''],
+      pr: [''],
+      temprature: [''],
+      bp: [''],
+      spo2: ['']
     });
     return formGroup;
   }
@@ -70,13 +74,7 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       patientId: ['', [Validators.required]],
       doctorName: [''],
-      consultingFee: ['', [Validators.required]],
-      nextVisit: [''],
-      generalInstruction: [''],
-      pr: [''],
-      temprature: [''],
-      bp: [''],
-      spo2: [''],
+      patientPhone: [''],
       doctorsPrescriptionDetails: this.formBuilder.array([])
     });
     return formGroup;
@@ -318,12 +316,38 @@ export class HpmsFormBuilderService {
       totalquantity: [0, [Validators.required]],
       subtotal: [0, [Validators.required]],
       tax: [0],
+      grandTotal: [0],
       shippingcharge: [0],
       othercharges: [0],
       freecount: [0],
       discountpercent: [0],
       discountvalue: [0],
       purchaseOrderDetails: this.formBuilder.array([])
+    });
+    return formGroup;
+  }
+  getRichTextReportTemplateForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      rtid: [0],
+      templatename: ['', [Validators.required]],
+      htmlstring: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
+  getRichTextReportForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      rtid: [0],
+      reportname: ['', [Validators.required]],
+      contact: ['', [Validators.required]],
+      htmlstring: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
+  getChangePasswordForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      password: ['', [Validators.required]],
+      newPassword: ['', [Validators.required]],
+      confirmPassword: ['', [Validators.required]]
     });
     return formGroup;
   }

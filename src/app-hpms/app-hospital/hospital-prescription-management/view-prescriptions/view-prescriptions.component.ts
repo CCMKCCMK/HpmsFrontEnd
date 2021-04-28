@@ -17,12 +17,14 @@ import { MedicalBilling } from 'app-hpms/app-hospital/view-medical-bills/model/m
 import { MedicalBillService } from 'app-hpms/app-hospital/view-medical-bills/services/medical-bill.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { PrescriptionPrintHelperService } from './services/prescription-print-helper.service';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-view-prescriptions',
   templateUrl: './view-prescriptions.component.html',
   styleUrls: ['./view-prescriptions.component.scss'],
-  providers: [PrescriptionService, MedicalBillService]
+  providers: [PrescriptionService, MedicalBillService, PrescriptionPrintHelperService]
 })
 export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   allPrescriptionDetails: DoctorsPrescription[] = [];
@@ -37,7 +39,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     private prescriptionService: PrescriptionService,
     private fieldHelperService: FieldHelperService,
     private confirmDialogService: ConfirmDialogService,
-    private pdfHelperService: PdfHelperService,
+    private prescriptionPrintHelperService: PrescriptionPrintHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private medicalBillService: MedicalBillService
   ) {
@@ -83,7 +85,11 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   }
   openPrintDialog() {
     if (this.editPrescription.prescId && this.editPrescription.prescId > 0) {
-      this.pdfHelperService.openPrescription(this.editPrescription.prescId).subscribe();
+      this.loadPrescriptionDetailById().subscribe(details => {
+        this.editPrescription.doctorsPrescriptionDetails = details;
+        this.prescriptionPrintHelperService.print(this.editPrescription, PrintAction.open);
+      });
+
       return;
     }
   }
@@ -120,13 +126,6 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   get modalId() {
     return this._modalId;
   }
-  private loadDefaults() {
-    this.contextMenuItems = this.hpmsContextMenuService.PatientHistory;
-    this.searchList = PrescriptionSearch;
-    this.defineGridConfig();
-    this.setCurrentDateFilter();
-    this.loadPrescription(QueryFilterAttribute.createdDate);
-  }
   onModalClose($event) {
     this._modalId = '';
     this._showMedicalBill = false;
@@ -140,6 +139,16 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   }
   get prescriptionData() {
     return this.editPrescription;
+  }
+  private loadPrescriptionDetailById() {
+    return this.prescriptionService.loadPrescriptionDetailsById(this.editPrescription?.prescId);
+  }
+  private loadDefaults() {
+    this.contextMenuItems = this.hpmsContextMenuService.PatientHistory;
+    this.searchList = PrescriptionSearch;
+    this.defineGridConfig();
+    this.setCurrentDateFilter();
+    this.loadPrescription(QueryFilterAttribute.createdDate);
   }
   private defineGridConfig() {
     this.prescriptionService.getGridSettings().subscribe(columnDefinition => {

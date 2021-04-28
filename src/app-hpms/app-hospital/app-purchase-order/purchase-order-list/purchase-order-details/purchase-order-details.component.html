@@ -12,15 +12,17 @@
       <table class="table">
         <thead>
           <tr>
+            <th class="btn-remove-column">Action</th>
             <th class="left">Name</th>
             <th class="left">Batch #</th>
             <th class="left">Manufacturing Date</th>
             <th class="left">Expiry Date</th>
             <th class="left">Quantity</th>
             <th class="left">Unit Price</th>
+            <th class="left">Total Price</th>
+            <th class="left">MRP/Unit</th>
             <th class="left">Conversion Factor</th>
-            <th class="left">Breakup Price</th>
-            <th class="left">Mrp</th>
+            <th class="left">Breakup Price(Conversion with MRP)</th>
             <th class="left">Rack Number</th>
             <th class="left">Strength</th>
             <th class="left">Dosage Power</th>
@@ -31,6 +33,11 @@
         </thead>
         <tbody *ngIf="loadDetails">
           <tr *ngFor="let item of purchaseOrderDetailFormArray.controls; let pointIndex = index" [formGroupName]="pointIndex">
+            <td class="btn-remove-column">
+              <button type="button" title="Remove Row" class="btn btn-sm btn-icon btn-danger-outline" (click)="removeRow(pointIndex)">
+                <clr-icon shape="times-circle"></clr-icon>
+              </button>
+            </td>
             <td class="left medicine-col-size">
               <hpms-app-select-search
                 [dataSource]="allMedicines"
@@ -57,27 +64,38 @@
             </td>
             <td class="left">
               <clr-input-container>
-                <input clrInput placeholder="Quantity" type="number" formControlName="quantity" />
+                <input clrInput placeholder="Quantity" type="number" formControlName="quantity" (input)="updateTotal(item)" />
               </clr-input-container>
             </td>
             <td class="left">
               <clr-input-container>
-                <input clrInput placeholder="Unit Price" type="number" formControlName="unitprice" />
+                <input clrInput placeholder="Unit Price" type="number" formControlName="unitprice" (input)="updateTotal(item)" />
               </clr-input-container>
             </td>
             <td class="left">
               <clr-input-container>
-                <input clrInput placeholder="Conversion Factor" type="number" formControlName="conversionfactor" />
+                <input clrInput placeholder="Total" type="number" readonly formControlName="totalPrice" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input clrInput placeholder="MRP" type="number" formControlName="mrp" (input)="updateBreakUpPrice(item)" />
+              </clr-input-container>
+            </td>
+            <td class="left">
+              <clr-input-container>
+                <input
+                  clrInput
+                  placeholder="Conversion Factor"
+                  type="number"
+                  formControlName="conversionfactor"
+                  (input)="updateBreakUpPrice(item)"
+                />
               </clr-input-container>
             </td>
             <td class="left">
               <clr-input-container>
                 <input clrInput placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
-              </clr-input-container>
-            </td>
-            <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="MRP" type="number" formControlName="mrp" />
               </clr-input-container>
             </td>
             <td class="left">

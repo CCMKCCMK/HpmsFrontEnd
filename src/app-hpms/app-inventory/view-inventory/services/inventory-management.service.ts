@@ -62,8 +62,8 @@ export class InventoryManagementService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.inventoryGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewInventory.columnConfig;
+      map((response: any) => {
+        return response?.viewInventory.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

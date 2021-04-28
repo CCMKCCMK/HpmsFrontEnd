@@ -65,7 +65,7 @@
     <div class="clr-col-md-6">
       <clr-input-container>
         <label>Consulting Fee</label>
-        <input clrInput placeholder="Consulting Fee" type="number" min="10" formControlName="consultingfee" />
+        <input clrInput placeholder="Consulting Fee" type="number" min="50" formControlName="consultingfee" />
       </clr-input-container>
       <clr-control-error *ngIf="!formGroup.controls['consultingfee'].valid && formGroup.controls['consultingfee'].touched">
         {{ getErrorMessage() }}
@@ -83,25 +83,36 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
-      <clr-date-container>
-        <label>Discharge Date</label>
-        <input
-          type="date"
-          clrDate
-          readonly
-          placeholder="Discharge Date"
-          [(ngModel)]="selectedDischargeDate"
-          [min]="dischDateFieldConfig.fieldMinDate"
-          formControlName="dischargedate"
-          [max]="dischDateFieldConfig.fieldMaxDate"
-        />
-      </clr-date-container>
+    <div class="clr-col-md-3">
+      <clr-input-container>
+        <label>PR</label>
+        <input type="text" clrInput size="6" formControlName="pr" placeholder="PR" />
+      </clr-input-container>
     </div>
-    <div class="clr-col-md-6">
+    <div class="clr-col-md-3">
+      <clr-input-container>
+        <label>Temprature</label>
+        <input type="text" clrInput size="6" formControlName="temprature" placeholder="Temprature" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-3">
+      <clr-input-container>
+        <label>BP</label>
+        <input type="text" size="6" clrInput formControlName="bp" placeholder="BP" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-3">
+      <clr-input-container>
+        <label>SPO2</label>
+        <input type="text" size="6" clrInput formControlName="spo2" placeholder="Spo2" />
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-10">
       <clr-textarea-container>
-        <label>Instruction</label>
-        <textarea clrTextarea placeholder="Instruction" formControlName="generalinstruction"></textarea>
+        <label>Consulting Notes</label>
+        <textarea clrTextarea placeholder="Consulting Notes" formControlName="generalinstruction"></textarea>
       </clr-textarea-container>
     </div>
   </div>

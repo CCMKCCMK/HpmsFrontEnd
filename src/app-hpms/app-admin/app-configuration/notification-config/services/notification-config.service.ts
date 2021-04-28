@@ -56,8 +56,8 @@ export class NotificationConfigService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.adminGridSettings).pipe(
-      map((resposne: any) => {
-        return resposne?.viewNotificationConfig.columnConfig;
+      map((response: any) => {
+        return response?.viewNotificationConfig.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

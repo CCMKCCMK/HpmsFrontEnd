@@ -5,7 +5,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DrugsComponent } from './view-drugs/drugs/drugs.component';
 import { MedicalTestComponent } from './view-medical-tests/medical-test/medical-test.component';
-import { AppHpmsRoutingModule } from './app-hospital.routing.module';
+import { AppHospitalRoutingModule } from './app-hospital.routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
@@ -31,6 +31,8 @@ import { BookingResultsComponent } from './patient-management/view-bookings/book
 import { OnlineBookingComponent } from './patient-management/view-bookings/online-booking/online-booking.component';
 import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
 import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
+import { PatientBookingQueueComponent } from './patient-management/view-bookings/patient-booking-queue/patient-booking-queue.component';
+import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
 
 const modules = [
   CommonModule,
@@ -44,7 +46,7 @@ const modules = [
   ReactiveFormsModule,
   AppRichTextEditorModule,
   CustomControlsModule,
-  AppHpmsRoutingModule,
+  AppHospitalRoutingModule,
   AppAdminModule,
   AppHpmsQrCodeModule
 ];
@@ -69,7 +71,9 @@ const components = [
   PatientManagementComponent,
   PatientRegistrationComponent,
   ViewPatientHistoryComponent,
-  BookingResultsComponent
+  BookingResultsComponent,
+  PatientBookingQueueComponent,
+  HpmsDatePipe
 ];
 @NgModule({
   imports: modules,

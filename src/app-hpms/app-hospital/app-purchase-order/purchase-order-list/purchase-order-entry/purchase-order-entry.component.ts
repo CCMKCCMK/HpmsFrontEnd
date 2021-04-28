@@ -10,10 +10,11 @@ import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/se
 import { SelectModel } from 'app-hpms/commons/model/select.model';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { tap } from 'rxjs/operators';
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 @Component({
   selector: 'hpms-purchase-order-entry',
   templateUrl: './purchase-order-entry.component.html',
@@ -26,10 +27,11 @@ export class PurchaseOrderEntryComponent implements OnInit {
   isenabled: boolean;
   selectedVendor: number;
   allVendors: SelectModel[] = [];
-  purchaseOrderDetails: PurchaseOrderDetails[] = [];
+  private _purchaseOrderDetails: PurchaseOrderDetails[] = [];
   vendorKeys: AppSelectOptionKeys = { textField: 'text', valueField: 'value' };
   orderDate: string;
   private _total: number;
+  private _displayDetails: boolean;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -40,12 +42,14 @@ export class PurchaseOrderEntryComponent implements OnInit {
     private purchaseOrderService: PurchaseOrderService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private vendorManagementService: VendorManagementService,
-    private fieldHelperService: FieldHelperService
+    private fieldHelperService: FieldHelperService,
+    private snackBarService: SnackBarService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.purchaseOrder);
   }
 
   ngOnInit() {
+    this._displayDetails = false;
     this.createForm();
     this.loadDefaults();
   }
@@ -56,8 +60,6 @@ export class PurchaseOrderEntryComponent implements OnInit {
   }
   editDataForm() {
     this.formGroup.controls['orderid'].setValue(this.data?.orderid);
-    this.selectedVendor = this.data?.vendorid;
-    this.formGroup.controls['vendorid'].setValue(this.selectedVendor);
     this.orderDate = this.fieldHelperService.formatDateValue(this.data?.orderdate);
     this.formGroup.controls['orderdate'].setValue(this.orderDate);
     this.formGroup.controls['comments'].setValue(this.data?.comments);
@@ -68,6 +70,8 @@ export class PurchaseOrderEntryComponent implements OnInit {
     this.formGroup.controls['freecount'].setValue(this.data?.freecount);
     this.formGroup.controls['discountpercent'].setValue(this.data?.discountpercent);
     this.formGroup.controls['discountvalue'].setValue(this.data?.discountvalue);
+    this.selectedVendor = this.data?.vendorid;
+    this.formGroup.controls['vendorid'].setValue(this.selectedVendor);
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getPurchaseOrderMaster();
@@ -79,10 +83,18 @@ export class PurchaseOrderEntryComponent implements OnInit {
     if (this.data && this.data.poid > 0) {
       data.poid = this.data.poid;
     }
-    if (!this.formGroup.valid) {
+    data.vendorid = this.selectedVendor;
+    if (!this.formGroup.valid || !this.validatePurchaseOrder) {
       return;
     }
-    this.purchaseOrderService.save(data).subscribe(() => this.closeEdit.emit(true));
+    this.purchaseOrderService.save(data).subscribe(() => {
+      if (this.isEdit) {
+        this.closeEdit.emit(true);
+        return;
+      }
+      this.data = <PurchaseOrderMaster>{};
+      this.createForm();
+    });
   }
   get isEdit(): boolean {
     return this.data?.poid > 0;
@@ -90,14 +102,26 @@ export class PurchaseOrderEntryComponent implements OnInit {
   get total(): number {
     return this._total;
   }
-  calculateTotal() {}
+  get purchaseOrderDetails(): PurchaseOrderDetails[] {
+    return this._purchaseOrderDetails;
+  }
   private loadDefaults() {
-    forkJoin([this.purchaseOrderService.getAllDetails(this.data?.poid), this.loadVendors()]).subscribe(response => {
-      this.purchaseOrderDetails = Extension.isValidObject(response[0]) ? response[0] : undefined;
+    forkJoin([this.loadPurchaseOrderDetails(), this.loadVendors()]).subscribe(response => {
+      this._purchaseOrderDetails = Extension.isValidObject(response[0]) ? response[0] : undefined;
+      this._displayDetails = true;
       if (this.data && this.data.poid > 0) {
         this.editDataForm();
       }
     });
+  }
+  get displayDetails(): boolean {
+    return this._displayDetails;
+  }
+  private loadPurchaseOrderDetails() {
+    if (!this.isEdit) {
+      return of([]);
+    }
+    return this.purchaseOrderService.getAllDetails(this.data?.poid);
   }
   private loadVendors() {
     return this.vendorManagementService.getVendorList().pipe(
@@ -105,5 +129,12 @@ export class PurchaseOrderEntryComponent implements OnInit {
         this.allVendors = Extension.isValidObject(vendors) ? vendors : undefined;
       })
     );
+  }
+  private get validatePurchaseOrder(): boolean {
+    if (!this.selectedVendor || this.selectedVendor <= 0) {
+      this.snackBarService.errorNotification('', 'Please select vendor');
+      return false;
+    }
+    return true;
   }
 }

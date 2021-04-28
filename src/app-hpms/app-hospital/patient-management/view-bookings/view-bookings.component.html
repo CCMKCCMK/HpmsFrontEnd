@@ -6,9 +6,9 @@
         <div class="clr-col-md-12">
           <br />
           <hpms-booking-calendar
-            *ngIf="allPatientDetails && allPatientDetails.length > 0"
+            [viewDate]="selectedAppointmentDate"
             [allPatientDetails]="allPatientDetails"
-            [viewDate]="viewDate"
+            (bookingClick)="bookingClick($event)"
           ></hpms-booking-calendar>
         </div>
       </div>
@@ -81,7 +81,7 @@
   [displayModal]="displayBooking"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient" (closeEdit)="onModalClose($event)"></hpms-online-booking>
+  <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient" (closeEdit)="onBookingModalClose($event)"></hpms-online-booking>
 </hpms-sliding-modal>
 
 <hpms-sliding-modal
@@ -122,4 +122,29 @@
   (onModalClose)="onModalClose($event)"
 >
   <hpms-view-patient-history *ngIf="displayHistory" [dataSource]="paitentId"></hpms-view-patient-history>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  *ngIf="displayUpdateBooking"
+  [displayModal]="displayUpdateBooking"
+  [modalId]="'displayUpdateBooking'"
+  [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+>
+  <div class="clr-row">
+    <div class="clr-col-md-8">
+      <clr-select-container>
+        <label>Select Appointment Status</label>
+        <select clrSelect name="bookingstatus" [(ngModel)]="selectedBookingValue">
+          <option value="-1">None</option>
+          <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
+        </select>
+      </clr-select-container>
+    </div>
+    <div class="clr-col-md-8">
+      <button class="btn btn-sm btn-primary-outline pull-right" (click)="updatePatientBooking()">
+        <clr-icon shape="refresh"></clr-icon> Update Booking Status
+      </button>
+    </div>
+  </div>
 </hpms-sliding-modal>

@@ -51,8 +51,8 @@ export class TaxMasterService {
 
   getGridSettings(): Observable<GridColumns[]> {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        const header = resposne[0].viewTaxMaster.columnConfig as GridColumns[];
+      map(response => {
+        const header = response[0].viewTaxMaster.columnConfig as GridColumns[];
         return header;
       }),
       catchError(err => {

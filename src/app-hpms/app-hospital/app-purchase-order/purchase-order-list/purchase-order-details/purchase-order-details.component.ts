@@ -1,13 +1,14 @@
-import { Component, forwardRef, Input, OnInit } from '@angular/core';
+import { Component, forwardRef, Input, OnInit, OnDestroy } from '@angular/core';
 import { FormArray, FormGroup, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 import { DrugDosage } from 'app-hpms/app-admin/prescription-management/model/drug-dosage.model';
 import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
-import { forkJoin } from 'rxjs';
+import { forkJoin, Subscription } from 'rxjs';
 import { MedicineMaster } from '../../medicine-list/model/medicine-master.model';
 import { MedicineMasterService } from '../../medicine-list/services/medicine-master.service';
+import { PurchaseOrderMasterConstant } from '../constants/purchase-order-master.constant';
 import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
 import { SelectedPurchaseOrderDetail } from '../model/selected-purchase-order-detail.model';
 import { PurchaseOrderService } from '../services/purchase-order.service';
@@ -26,7 +27,7 @@ import { PurchaseOrderService } from '../services/purchase-order.service';
     }
   ]
 })
-export class PurchaseOrderDetailsComponent implements OnInit {
+export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
   @Input() set formGroup(value: FormGroup) {
     this._loadDetails = false;
     this._formGroup = value;
@@ -39,12 +40,13 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   allDosages: DrugDosage[] = [];
   private _formGroup: FormGroup;
   private _loadDetails = false;
+  private subscription: Subscription;
   constructor(
     private purchaseOrderService: PurchaseOrderService,
     private medicineMasterService: MedicineMasterService,
     private drugDosageService: DrugDosageService,
     private fieldHelperService: FieldHelperService,
-    private hpmsFormBuilderService: HpmsFormBuilderService
+    private snackBarService: SnackBarService
   ) {}
 
   ngOnInit(): void {
@@ -54,7 +56,33 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     this.purchaseOrderService.addPoDetailsRow(this.purchaseOrderDetailFormArray);
   }
   getSelectedItem(key: string, rowIndex: number) {
-    return this.selectedRowItems.length > 0 && this.selectedRowItems.length < rowIndex ? this.selectedRowItems[rowIndex][key] : null;
+    return this.selectedRowItems.length > 0 && rowIndex < this.selectedRowItems.length ? this.selectedRowItems[rowIndex][key] : null;
+  }
+  moveMedicineToPharmacy(rowControl) {
+    const drugId = rowControl?.controls?.drugid?.value;
+  }
+  updateTotal(rowControl) {
+    const unitPrice = rowControl?.controls?.unitprice?.value;
+    const quantity = rowControl?.controls?.quantity?.value;
+    if (!unitPrice || !quantity || unitPrice <= 0 || quantity <= 0) {
+      return;
+    }
+    const totalPrice = unitPrice * quantity;
+    rowControl.controls.totalPrice.setValue(totalPrice);
+    this.updateBreakUpPrice(rowControl);
+  }
+  updateBreakUpPrice(rowControl) {
+    const unitPriceMrp = rowControl?.controls?.mrp?.value;
+    const conversionFactor = rowControl?.controls?.conversionfactor?.value;
+    if (!unitPriceMrp || !conversionFactor || unitPriceMrp <= 0 || conversionFactor <= 0) {
+      return;
+    }
+    const breakupprice = unitPriceMrp / conversionFactor;
+    rowControl.controls.breakupprice.setValue(breakupprice);
+  }
+
+  removeRow(rowIndex) {
+    this.purchaseOrderDetailFormArray.removeAt(rowIndex);
   }
   get loadDetails(): boolean {
     return this._loadDetails;
@@ -65,7 +93,13 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   get purchaseOrderDetailFormArray(): FormArray {
     return this.formGroup.get('purchaseOrderDetails') as FormArray;
   }
-  OnSelectedMedicineChange($event, pointIndex) {}
+  OnSelectedMedicineChange($event: MedicineMaster, rowIndex: number) {
+    const hasValidMedicine = this.hasValidMedicine($event?.mid, rowIndex);
+    if (hasValidMedicine) {
+      this.purchaseOrderDetailFormArray.controls[rowIndex]['controls'].drugid.setValue($event?.mid);
+      this.purchaseOrderDetailFormArray.controls[rowIndex]['controls'].drugname.setValue($event?.medicinename);
+    }
+  }
   private loadDefaults() {
     forkJoin([this.drugDosageService.getAll(), this.medicineMasterService.getAll()]).subscribe(datas => {
       this.allDosages = Extension.isValidObject(datas[0]) ? datas[0] : undefined;
@@ -75,51 +109,64 @@ export class PurchaseOrderDetailsComponent implements OnInit {
       this.setEditItem();
     }
   }
-  private setEditItem() {
-    if (this.isEdit) {
-      for (let index = 0; index < this.purchaseOrderDetailList.length; index++) {
-        this.setDefaultSelectedItemsOnEdit(this.purchaseOrderDetailList[index]);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].drugid.setValue(this.purchaseOrderDetailList[index].drugid);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].batchno.setValue(this.purchaseOrderDetailList[index]?.batchno);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].drugname.setValue(this.purchaseOrderDetailList[index]?.drugname);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].orderdate.setValue(
-          this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.orderdate)
-        );
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].manufacturedate.setValue(
-          this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.manufacturedate)
-        );
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].expirydate.setValue(
-          this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.expirydate)
-        );
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].quantity.setValue(this.purchaseOrderDetailList[index]?.quantity);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].unitprice.setValue(this.purchaseOrderDetailList[index]?.unitprice);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].conversionfactor.setValue(
-          this.purchaseOrderDetailList[index]?.conversionfactor
-        );
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].breakupprice.setValue(
-          this.purchaseOrderDetailList[index]?.breakupprice
-        );
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].mrp.setValue(this.purchaseOrderDetailList[index]?.mrp);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].rackNumber.setValue(this.purchaseOrderDetailList[index]?.rackNumber);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].strength.setValue(this.purchaseOrderDetailList[index]?.strength);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].dosagepower.setValue(
-          this.purchaseOrderDetailList[index]?.dosagepower
-        );
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].freecount.setValue(this.purchaseOrderDetailList[index]?.freecount);
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].discountpercent.setValue(
-          this.purchaseOrderDetailList[index]?.discountpercent
-        );
-        this.purchaseOrderDetailFormArray.controls[index]['controls'].discountvalue.setValue(
-          this.purchaseOrderDetailList[index]?.discountvalue
-        );
+  private hasValidMedicine(newDrugId, rowIndex) {
+    for (let index = 0; index < this.purchaseOrderDetailFormArray.controls.length; index++) {
+      const control = this.purchaseOrderDetailFormArray.controls[index]['controls'].drugid;
+      if (newDrugId === control?.value) {
+        this.snackBarService.infoNotification('Purchase Order', PurchaseOrderMasterConstant.message.error.alreadyAdded);
+        // setTimeout(() => {
+        //   this.removeRow(rowIndex);
+        // }, 300);
+        return false;
       }
+    }
+    return true;
+  }
+  private setEditItem() {
+    for (let index = 0; index < this.purchaseOrderDetailList.length; index++) {
+      if (index > this.purchaseOrderDetailFormArray.length - 1) {
+        this.addRow();
+      }
+      this.setDefaultSelectedItemsOnEdit(this.purchaseOrderDetailList[index]);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].drugid.setValue(this.purchaseOrderDetailList[index].drugid);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].drugname.setValue(this.purchaseOrderDetailList[index]?.drugname);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].batchno.setValue(this.purchaseOrderDetailList[index]?.batchno);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].orderdate.setValue(
+        this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.orderdate)
+      );
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].manufacturedate.setValue(
+        this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.manufacturedate)
+      );
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].expirydate.setValue(
+        this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.expirydate)
+      );
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].quantity.setValue(this.purchaseOrderDetailList[index]?.quantity);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].unitprice.setValue(this.purchaseOrderDetailList[index]?.unitprice);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].conversionfactor.setValue(
+        this.purchaseOrderDetailList[index]?.conversionfactor
+      );
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].breakupprice.setValue(
+        this.purchaseOrderDetailList[index]?.breakupprice
+      );
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].mrp.setValue(this.purchaseOrderDetailList[index]?.mrp);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].rackNumber.setValue(this.purchaseOrderDetailList[index]?.rackNumber);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].strength.setValue(this.purchaseOrderDetailList[index]?.strength);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].dosagepower.setValue(this.purchaseOrderDetailList[index]?.dosagepower);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].freecount.setValue(this.purchaseOrderDetailList[index]?.freecount);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].discountpercent.setValue(
+        this.purchaseOrderDetailList[index]?.discountpercent
+      );
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].discountvalue.setValue(
+        this.purchaseOrderDetailList[index]?.discountvalue
+      );
     }
   }
   private addPoDetailsDefaultRows() {
-    for (let index = 0; index < 5; index++) {
+    for (let index = 0; index < 2; index++) {
       this.purchaseOrderService.addPoDetailsRow(this.purchaseOrderDetailFormArray);
     }
     this._loadDetails = true;
+    this.calculatePoTotals();
   }
   private setDefaultSelectedItemsOnEdit(data: PurchaseOrderDetails) {
     this.selectedRowItems.push({
@@ -128,5 +175,30 @@ export class PurchaseOrderDetailsComponent implements OnInit {
       expiryDate: this.fieldHelperService.formatDateValue(data?.expirydate),
       manufactringDate: this.fieldHelperService.formatDateValue(data?.manufacturedate)
     });
+  }
+  private calculatePoTotals() {
+    this.subscription = this.purchaseOrderDetailFormArray.valueChanges.subscribe(data => {
+      const quantity = data.reduce((a, b) => a + +b?.quantity, 0);
+      this.setTotal('totalquantity', quantity);
+      const totalPrice = data.reduce((a, b) => a + +b?.totalPrice, 0);
+      this.setTotal('subtotal', totalPrice);
+      const freecount = data.reduce((a, b) => a + +b?.freecount, 0);
+      this.setTotal('freecount', freecount);
+      const discountpercent = data.reduce((a, b) => a + +b?.discountpercent, 0);
+      this.setTotal('discountpercent', discountpercent);
+      const discountvalue = data.reduce((a, b) => {
+        a + +b?.discountvalue;
+      }, 0);
+      this.setTotal('discountvalue', discountvalue);
+    });
+  }
+  private setTotal(key: string, value: any) {
+    if (key && value) {
+      this.formGroup.controls[key].setValue(value);
+    }
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

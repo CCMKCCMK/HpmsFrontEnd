@@ -9,16 +9,15 @@ import { AppSelectOptionKeys } from '../model/app-select-option-keys';
 export class AppSelectSearchComponent implements OnInit {
   @Input() placeHolder = 'Select';
   @Input() dataSource: any[] = [];
+  @Input() allowMultiSelect: boolean;
+  @Input() optionKeys: AppSelectOptionKeys;
   private count = 0;
   @Input() set defaultSelectedItem(value: any) {
-    if (this.count === 0) {
-      this.count++;
+    if (!this.allowMultiSelect && value) {
       this._defaultSelectedItem = value;
       this.setSelectedItems();
     }
   }
-  @Input() allowMultiSelect: boolean;
-  @Input() optionKeys: AppSelectOptionKeys;
 
   @Output() OnSelectedItemChange = new EventEmitter();
   selectedItem: any;

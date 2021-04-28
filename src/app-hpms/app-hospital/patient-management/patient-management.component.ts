@@ -3,7 +3,7 @@ import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { PatientRegistration } from './patient-registration/model/patient-registration.model';
 import { PatientRegistrationService } from './patient-registration/services/patient-registration.service';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { concatMap, filter, first } from 'rxjs/operators';
+import { concatMap, filter } from 'rxjs/operators';
 import { PatientRegistrationConstants } from './patient-registration/constant/patient-registration.constant';
 import { SearchListPatinet } from 'app-hpms/constants/query-filter.constant';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
@@ -12,12 +12,14 @@ import { QrCodeConfig, QrCodeScannerType, QueryFilterAttribute } from 'app-hpms/
 import { PatientBooking } from './view-bookings/online-booking/models/patient-booking';
 import { QrScannerService } from '@shared/app-hpms-qr-code/services/qr-scanner.service';
 import { QrScannerResult } from '@shared/app-hpms-qr-code/model/qr-scanner-result.model';
+import { PatientCardPrintHelperService } from './patient-registration/services/patient-card.service';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-patient-management',
   templateUrl: './patient-management.component.html',
   styleUrls: ['./patient-management.component.scss'],
-  providers: [PatientRegistrationService]
+  providers: [PatientRegistrationService, PatientCardPrintHelperService]
 })
 export class PatientManagementComponent extends BaseFields implements OnInit {
   allGridData: PatientRegistration[] = [];
@@ -35,7 +37,8 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
-    private qrScannerService: QrScannerService
+    private qrScannerService: QrScannerService,
+    private patientCardPrintHelperService: PatientCardPrintHelperService
   ) {
     super();
   }
@@ -157,6 +160,10 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
         this.openHistoryDialog();
         break;
       }
+      case ContextMenuConstants.Ids.PatientCard: {
+        this.downloadCard();
+        break;
+      }
     }
   }
   private loadDefaults() {
@@ -180,5 +187,8 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
           this.scannedText(result?.scannedText);
         }
       });
+  }
+  private downloadCard() {
+    this.patientCardPrintHelperService.print(this.editPatient, PrintAction.download);
   }
 }

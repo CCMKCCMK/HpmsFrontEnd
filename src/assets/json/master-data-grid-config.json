@@ -22,7 +22,7 @@
       "viewPoMaster": {
         "columnConfig": [
           {
-            "name": "Orderid",
+            "name": "orderid",
             "displayName": "Order Id"
           },
           {
@@ -31,12 +31,8 @@
             "type":"date"
           },
           {
-            "name": "item",
-            "displayName": "Name"
-          },
-          {
-            "name": "Comments",
-            "displayName": "comments"
+            "name": "comments",
+            "displayName": "Comments"
           },
           {
             "name": "totalquantity",
@@ -45,6 +41,48 @@
           {
             "name": "subtotal",
             "displayName": "Total Price"
+          }
+        ]
+      },
+      "viewPoDetails": {
+        "columnConfig": [
+          {
+            "name": "drugname",
+            "displayName": "Medicine Name"
+          },
+          {
+            "name": "rackNumber",
+            "displayName": "Rack Number"
+          },
+          {
+            "name": "manufacturedate",
+            "displayName": "Manufacture Date",
+            "type":"date"
+          },
+          {
+            "name": "expirydate",
+            "displayName": "Expiry Date",
+            "type":"date"
+          },
+          {
+            "name": "isexpired",
+            "displayName": "Is Expired "
+          },
+          {
+            "name": "Quantity",
+            "displayName": "quantity"
+          },
+          {
+            "name": "unitprice",
+            "displayName": "Unit Price"
+          },
+          {
+            "name": "mrp",
+            "displayName": "MRP/Unit Price"
+          },
+          {
+            "name": "freecount",
+            "displayName": "Free Count"
           }
         ]
       }

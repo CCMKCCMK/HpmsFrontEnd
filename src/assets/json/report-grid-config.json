@@ -95,12 +95,6 @@
           "disableSorting": false
         },
         {
-          "name": "manufactureDate",
-          "displayName": "Manufacture Date",
-          "type":"date",
-          "disableSorting": false
-        },
-        {
           "name": "expiryDate",
           "displayName": "Expiry Date",
           "type":"date",
@@ -119,12 +113,6 @@
           "disableSorting": false
         },
         {
-          "name": "manufactureDate",
-          "displayName": "Manufacture Date",
-          "type":"date",
-          "disableSorting": false
-        },
-        {
           "name": "expiryDate",
           "displayName": "Expiry Date",
           "type":"date",
@@ -141,11 +129,6 @@
           "disableSorting": false
         },
         {
-          "name": "vendorName",
-          "displayName": "Vendor Name",
-          "disableSorting": false
-        },
-        {
           "name": "soldorders",
           "displayName": "Sold Orders",
           "disableSorting": false
@@ -158,12 +141,6 @@
           "disableSorting": false
         },
         {
-          "name": "manufactureDate",
-          "displayName": "Manufacture Date",
-          "type":"date",
-          "disableSorting": false
-        },
-        {
           "name": "expiryDate",
           "displayName": "Expiry Date",
           "type":"date",
@@ -173,21 +150,17 @@
           "name": "availableOrder",
           "displayName": "Available Order",
           "disableSorting": false
-        },
+        }
+      ],
+      "textEditorReport": [
         {
-          "name": "vendorName",
-          "displayName": "Vendor Name",
+          "name": "reportname",
+          "displayName": "Name",
           "disableSorting": false
         },
         {
-          "name": "vendorPhone",
-          "displayName": "Vendor Phone",
-          "disableSorting": false
-        },
-        {
-          "name": "vendorAddress",
-          "displayName": "Vendor Address",
-          "disableSorting": false
+          "name": "contact",
+          "displayName": "Contact"
         }
       ]
 }

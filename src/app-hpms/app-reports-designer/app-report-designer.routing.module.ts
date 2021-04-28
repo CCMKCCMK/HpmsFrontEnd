@@ -15,7 +15,11 @@ export const HospitalReportDesignerRouting: Routes = [
         pathMatch: 'full'
       },
       { path: 'reportDesignerMaster', component: HospitalReportDesignerMasterComponent },
-      { path: 'reportDesignerDetails', component: HospitalReportDesignerDetailsComponent }
+      { path: 'reportDesignerDetails', component: HospitalReportDesignerDetailsComponent },
+      {
+        path: 'textEditorReport',
+        loadChildren: () => import('./app-text-editor-report/app-text-editor-report.module').then(m => m.AppTextEditorReportModule)
+      }
     ]
   }
 ];

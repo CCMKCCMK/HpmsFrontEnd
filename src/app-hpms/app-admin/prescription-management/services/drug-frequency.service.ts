@@ -54,8 +54,8 @@ export class DrugFrequencyService {
 
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      map(resposne => {
-        return resposne[0].viewDrugFrequency.columnConfig;
+      map(response => {
+        return response[0].viewDrugFrequency.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

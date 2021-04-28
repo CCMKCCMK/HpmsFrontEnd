@@ -58,10 +58,6 @@ export const SearchListDrugs: any[] = [
     text: 'Rack Number'
   },
   {
-    id: QueryFilterAttribute.vendorName,
-    text: 'Vendor Name'
-  },
-  {
     id: QueryFilterAttribute.loadalldrugs,
     text: 'Load All Medicines'
   }
@@ -133,5 +129,15 @@ export const SearchMedicineAndLabTemplate: any[] = [
   {
     id: QueryFilterAttribute.name,
     text: 'Name'
+  }
+];
+export const SearchRichTextReport: any[] = [
+  {
+    id: QueryFilterAttribute.name,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.mobileno,
+    text: 'Contact'
   }
 ];
