@@ -18,6 +18,7 @@ import { FormsModule } from '@angular/forms';
 import { ScreenPermissionModalComponent } from './screen-permission-modal/screen-permission-modal.component';
 import { registerLocaleData } from '@angular/common';
 import locale from '@angular/common/locales/en';
+import { NgChatModule } from 'ng-chat';
 
 registerLocaleData(locale);
 
@@ -32,7 +33,8 @@ registerLocaleData(locale);
     RouterModule,
     ClarityModule,
     CustomControlsModule,
-    AppHpmsRoutingModule
+    AppHpmsRoutingModule,
+    NgChatModule
   ],
   declarations: [AppComponent, PageNotFoundComponent, ScreenPermissionModalComponent],
   providers: [

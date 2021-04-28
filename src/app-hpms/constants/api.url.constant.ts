@@ -350,5 +350,9 @@ export const ApiUrl = {
       delete: 'purchaseOrderDetails/delete/',
       moveMedicineToPharmacy: 'purchaseOrderDetails/moveMedicineToPharmacy'
     }
+  },
+  Chat:{
+    ItemsList:'Chat/Items/{userId}',
+    ChatHub:'ChatHub'
   }
 };
