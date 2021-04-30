@@ -19,6 +19,7 @@ export class HpmsHeaderComponent implements OnInit {
   @Input() set activeMenu(value: string) {
     this._activeMenuPath = value;
   }
+  @Input() enableScanner: boolean = true;
   constructor(
     private menuService: MenuService,
     private helperService: HelperService,

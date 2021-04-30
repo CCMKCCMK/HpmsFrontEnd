@@ -12,5 +12,6 @@ export const environment = {
   QRLabel: 'VIGO',
   version: '1.0.0',
   serverTimeoutInMilliseconds: 5000,
-  bookingRefreshInterval: 120000 //Refresh every 2 minutes
+  bookingRefreshInterval: 120000, //Refresh every 2 minutes
+  buildExternalUi: false
 };

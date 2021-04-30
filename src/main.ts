@@ -6,7 +6,13 @@ import { environment } from './environments/environment';
 if (environment.production) {
   enableProdMode();
 }
-
-platformBrowserDynamic()
-  .bootstrapModule(AppHpmsModule)
-  .catch(err => console.error(err));
+if (!environment.buildExternalUi) {
+  platformBrowserDynamic()
+    .bootstrapModule(AppHpmsModule)
+    .catch(err => console.error(err));
+}
+// if (environment.buildExternalUi) {
+//   platformBrowserDynamic()
+//     .bootstrapModule(AppExternalUiModule)
+//     .catch(err => console.error(err));
+// }

@@ -2,6 +2,7 @@ export const GlobalConstant = {
   accessTokenTime: 'accessTokenTime',
   accessToken: 'accessToken',
   loginRoute: './login',
+  externalUiLoginRoute: './externalUiLogin',
   homeRoute: 'hpmsHospitalHome',
   hpmsAdmin: 'hpmsAdmin',
   hpmsOnlineChat: 'hpmsOnlineChat',

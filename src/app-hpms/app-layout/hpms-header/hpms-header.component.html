@@ -27,10 +27,10 @@
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
         <span clrDropdownItem title="{{ userName }}">{{ userName }}</span>
         <span clrDropdownItem (click)="changePassword()" title="Change Password"><clr-icon shape="lock"></clr-icon> Change Password</span>
-        <span clrDropdownItem (click)="OpenScanner('PatientBooking')" title="Patient Booking"
+        <span *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientBooking')" title="Patient Booking"
           ><clr-icon shape="video-camera"></clr-icon> New Patient Booking</span
         >
-        <span clrDropdownItem (click)="OpenScanner('PatientHistory')" title="Patient History"
+        <span *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientHistory')" title="Patient History"
           ><clr-icon shape="video-camera"></clr-icon> View Patient History</span
         >
         <span clrDropdownItem (click)="about()" title="About"><clr-icon shape="tablet"></clr-icon> About</span>
