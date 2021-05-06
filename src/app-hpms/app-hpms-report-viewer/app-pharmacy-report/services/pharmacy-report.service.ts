@@ -51,8 +51,8 @@ export class PharmacyReportService {
       queryFilterAttribute1: QueryFilterAttribute.appointmentDate,
       value1: startDate,
       queryFilterAttribute2: QueryFilterAttribute.appointmentDate,
-      hasTwoFilters: true,
-      value2: endDate
+      hasTwoFilters: Boolean(endDate),
+      value2: endDate ? endDate : null
     };
     return this.getReports(reportRequest);
   }
@@ -76,7 +76,7 @@ export class PharmacyReportService {
       })
     );
   }
-  getExcelConfig(columns: GridColumns[], data: any[], title = ""): ExcelConfig {
+  getExcelConfig(columns: GridColumns[], data: any[], title = ''): ExcelConfig {
     const excelConfig: ExcelConfig = <ExcelConfig>{};
     const displayHeaders = columns.map(a => a.displayName);
     const headerKeys = columns.map(a => a.name);

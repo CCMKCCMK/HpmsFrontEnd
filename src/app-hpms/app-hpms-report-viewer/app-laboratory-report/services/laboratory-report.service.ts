@@ -26,8 +26,8 @@ export class LaboratoryReportService {
       queryFilterAttribute1: QueryFilterAttribute.createdDate,
       value1: startDate,
       queryFilterAttribute2: QueryFilterAttribute.createdDate,
-      hasTwoFilters: true,
-      value2: endDate
+      hasTwoFilters: Boolean(endDate),
+      value2: endDate ? endDate : null
     };
     return this.getReports(reportRequest);
   }
