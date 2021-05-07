@@ -3,29 +3,34 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, of, Observable } from 'rxjs';
 import { SnackBarService } from './snack.bar.service';
 import { DatePipe } from '@angular/common';
-import { environment } from '@environments/environment';
 import { HttpStatusCodes, StorageKey } from 'app-hpms/constants/App.Enums';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { ChatService } from './chat.service';
+import { ConfigService } from './config-service';
 
 @Injectable({ providedIn: 'root' })
 export class HelperService {
   isLoggedIn$ = new BehaviorSubject<boolean>(false);
   private _userName: string;
-  
-  constructor(private router: Router, private snackBarService: SnackBarService, private chatService: ChatService) {}
+
+  constructor(
+    private router: Router,
+    private snackBarService: SnackBarService,
+    private chatService: ChatService,
+    private configService: ConfigService
+  ) {}
 
   // return the global window object
   get nativeWindow(): any {
     return window;
   }
 
-  enableChatWindow(){
+  enableChatWindow() {
     this.chatService.enableChat();
   }
 
-  disableChatWindow(){
+  disableChatWindow() {
     this.chatService.disableChat();
   }
 
@@ -81,13 +86,13 @@ export class HelperService {
   }
 
   getBookingStatus(): string[] {
-    const bookingStatusList: string[] = ['confirmed', 'cancelled','completed'];
+    const bookingStatusList: string[] = ['Initiated', 'confirmed', 'cancelled', 'completed'];
     return bookingStatusList;
   }
   getApiDomainName(): string[] {
     const domainName = [];
     const apiDomainPattern = /http:\/\/(.+?)\/.*?/i;
-    const matches = environment.apiBaseUrl.match(apiDomainPattern);
+    const matches = this.configService?.configuration?.apiBaseUrl.match(apiDomainPattern);
     const regexMatchCount = 2;
     if (matches.length === regexMatchCount) {
       domainName.push(matches[1]);

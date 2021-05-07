@@ -23,7 +23,7 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "aot": true,
-            "assets": ["src/favicon.ico", "src/assets"],
+            "assets": ["src/favicon.ico", "src/assets","src/app-config.json"],
             "styles": ["src/styles.scss", "node_modules/angular-calendar/css/angular-calendar.css", "node_modules/@clr/icons/clr-icons.min.css", "node_modules/@clr/ui/clr-ui.min.css"],
             "scripts": [
               "node_modules/jquery/dist/jquery.min.js",

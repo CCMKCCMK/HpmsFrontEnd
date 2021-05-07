@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import * as signalR from '@Microsoft/signalr';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { IChatParticipant, ParticipantResponse } from 'ng-chat';
+import { ParticipantResponse } from 'ng-chat';
 import { Observable, Subject } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { BaseService } from './base.service';
@@ -14,14 +14,19 @@ export class ChatService {
   private isChatEnabled$ = new Subject<boolean>();
   private chatHubConnection: signalR.HubConnection;
 
-  constructor(private baseService: BaseService) { }
+  constructor(private baseService: BaseService) {}
 
   loadChatUsers(userId): Observable<ParticipantResponse[]> {
     const url = ApiUrl.Chat.ItemsList.replace('{userId}', userId);
-    return this.baseService.get(url).pipe(tap((items: ParticipantResponse[]) => {
-      this.hideChatWindow = items?.length > 0;
-    }),
-      catchError(() => { this.hideChatWindow = false; return []; }));
+    return this.baseService.get(url).pipe(
+      tap((items: ParticipantResponse[]) => {
+        this.hideChatWindow = items?.length > 0;
+      }),
+      catchError(() => {
+        this.hideChatWindow = false;
+        return [];
+      })
+    );
   }
 
   isChatEnabled() {
@@ -41,9 +46,7 @@ export class ChatService {
   }
 
   createChatHub() {
-    this.chatHubConnection = new signalR.HubConnectionBuilder()
-      .withUrl(this.BaseUrl + ApiUrl.Chat.ChatHub)
-      .build();
+    this.chatHubConnection = new signalR.HubConnectionBuilder().withUrl(this.BaseUrl + ApiUrl.Chat.ChatHub).build();
   }
 
   get chatHub() {

@@ -1,10 +1,8 @@
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgModule, LOCALE_ID } from '@angular/core';
+import { NgModule, LOCALE_ID, APP_INITIALIZER } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AppHpmsRoutingModule } from './app.hpms.routing';
 import { AppComponent } from './app.component';
-import { API_BASE_URL } from '@shared/services/base.service';
-import { environment } from '@environments/environment';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { LoaderModule } from '@shared/loader/loader.module';
@@ -19,6 +17,7 @@ import { ScreenPermissionModalComponent } from './screen-permission-modal/screen
 import { registerLocaleData } from '@angular/common';
 import locale from '@angular/common/locales/en';
 import { NgChatModule } from 'ng-chat';
+import { ConfigService } from '@shared/services/config-service';
 
 registerLocaleData(locale);
 
@@ -38,18 +37,26 @@ registerLocaleData(locale);
   ],
   declarations: [AppComponent, PageNotFoundComponent, ScreenPermissionModalComponent],
   providers: [
-    { provide: API_BASE_URL, useFactory: getRemoteServiceBaseUrl },
+    {
+      provide: APP_INITIALIZER,
+      useFactory: appInitializerFn,
+      multi: true,
+      deps: [ConfigService]
+    },
     { provide: LOCALE_ID, useValue: 'en_IN' },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,
       multi: true
     },
+
     ConfirmDialogService
   ],
   bootstrap: [AppComponent]
 })
 export class AppHpmsModule {}
-export function getRemoteServiceBaseUrl(): string {
-  return environment.apiBaseUrl;
+export function appInitializerFn(configService: ConfigService) {
+  return () => {
+    return configService.initCustomConfig();
+  };
 }

@@ -5,6 +5,7 @@ import { HelperService } from './helper.service';
 import { SignalRNotificationResponse } from '@shared/models/signalR-notification-reponse.model';
 import { SnackBarService } from './snack.bar.service';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
+import { ConfigService } from './config-service';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ import { StorageKey } from 'app-hpms/constants/App.Enums';
 export class InstantNotificationSignalRService {
   private _hubConnection: HubConnection;
   private loginUser: string = '';
-  constructor(private helperService: HelperService, private snackBarService: SnackBarService) {}
+  constructor(private helperService: HelperService, private snackBarService: SnackBarService, private configService: ConfigService) {}
 
   initialize() {
     this.loginUser = this.helperService.getLocalStorage(StorageKey.UserId);
@@ -28,7 +29,7 @@ export class InstantNotificationSignalRService {
     }
   }
   private createConnection() {
-    const hubUrl = environment.hpmsNotificationHub;
+    const hubUrl = `${this.configService?.configuration?.apiBaseUrl}${this.configService?.configuration?.notificationHub}`;
     this._hubConnection = new HubConnectionBuilder().withUrl(hubUrl).build();
     this._hubConnection.serverTimeoutInMilliseconds = environment.serverTimeoutInMilliseconds;
   }

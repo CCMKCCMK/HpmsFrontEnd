@@ -16,9 +16,11 @@ export class AppComponent implements OnInit {
   title = 'HpmsFrontEnd';
   chatEnabled = false;
   public adapter: ChatAdapter;
-  constructor(private helperService: HelperService,
+  constructor(
+    private helperService: HelperService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
-    private chatService: ChatService) { }
+    private chatService: ChatService
+  ) {}
   ngOnInit() {
     this.chatService.isChatEnabled().subscribe(isChatEnabled => {
       this.chatWindowSettings(isChatEnabled);
@@ -30,10 +32,10 @@ export class AppComponent implements OnInit {
     }
   }
 
-  get userId(){
+  get userId() {
     return this.helperService.getLocalStorage(StorageKey.UserId);
   }
-  
+
   get hasActiveToken() {
     return this.helperService.hasActiveToken();
   }
