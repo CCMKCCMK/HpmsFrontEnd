@@ -1,2 +1,4 @@
-<button (click)="exportPrint()" class="btn btn-sm btn-outline"><i class="btn-outlineerial-icons"> print </i> Print</button>
+<button type="button" *ngIf="enableReportPrint" class="btn btn-sm btn-primary-outline pull-right" (click)="exportPrint()">
+  <clr-icon shape="download"></clr-icon>Download
+</button>
 <div id="printpage"></div>

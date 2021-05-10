@@ -13,6 +13,9 @@
   <div class="clr-col-md-12">
     <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
       <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+      <button type="button" *ngIf="enableReportPrint" class="btn btn-sm btn-primary-outline pull-right" (click)="print()">
+        <clr-icon shape="download"></clr-icon>Download
+      </button>
       <div class="clr-row">
         <div class="clr-col-md-6">
           <clr-input-container>

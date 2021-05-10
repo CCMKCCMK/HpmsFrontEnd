@@ -6,6 +6,7 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RichTextReportTemplate } from '../model/rich-text-report-template.model';
 import { TextEditorReportTemplateService } from '../services/text-editor-report-template.service';
+import { TextEditorPrintingService } from '../services/text-editor-printing.service';
 
 @Component({
   selector: 'hpms-text-editor-report-template',
@@ -21,7 +22,8 @@ export class TextEditorReportTemplateComponent implements OnInit {
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private textEditorReportTemplateService: TextEditorReportTemplateService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private textEditorPrintingService: TextEditorPrintingService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.textEditorReport);
   }
@@ -57,6 +59,14 @@ export class TextEditorReportTemplateComponent implements OnInit {
       return;
     }
     this.textEditorReportTemplateService.save(data).subscribe();
+  }
+  print() {
+    const reportName = this.formGroup.controls['templatename']?.value;
+    this.textEditorPrintingService.print(this.formGroup.controls['htmlstring']?.value, `${reportName}.pdf`);
+    this.textEditorPrintingService.clearAfterPrint();
+  }
+  get enableReportPrint() {
+    return Boolean(this.formGroup?.controls['htmlstring']?.value);
   }
   private loadDefaults() {
     this.textEditorReportTemplateService.all().subscribe(data => {

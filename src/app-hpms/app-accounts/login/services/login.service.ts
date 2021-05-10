@@ -71,7 +71,7 @@ export class LoginService {
           this.setLoginData(responseData);
           setTimeout(() => {
             this.helperService.redirectToURL(this.menuService.defaultRoute);
-            if(this.menuService.defaultRoute == GlobalConstant.loginRoute){
+            if (this.menuService.defaultRoute == GlobalConstant.loginRoute) {
               this.helperService.disableChatWindow();
             } else {
               this.helperService.enableChatWindow();
@@ -103,6 +103,7 @@ export class LoginService {
     this.helperService.setLocalStorage(StorageKey.UserId, responseData?.userId);
     this.helperService.setLocalStorage(StorageKey.UserName, responseData?.userName);
     this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(responseData?.menus));
+    this.helperService.setLocalStorage(StorageKey.IsRootUser, responseData?.isRootUser);
     setTimeout(() => {
       this.instantNotificationSignalRService.initialize();
     }, 500);

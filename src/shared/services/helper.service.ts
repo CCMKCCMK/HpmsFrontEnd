@@ -103,6 +103,10 @@ export class HelperService {
     const storageItem = this.getLocalStorage(StorageKey.UserMenu);
     return storageItem ? JSON.parse(storageItem) : undefined;
   }
+  get isSpecialUser(): boolean {
+    const storageItem = this.getLocalStorage(StorageKey.IsRootUser);
+    return Boolean(storageItem);
+  }
   setLocalStorage(key: string, value: any) {
     localStorage.setItem(key, value);
   }
