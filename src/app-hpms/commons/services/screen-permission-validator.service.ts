@@ -23,6 +23,9 @@ export class ScreenPermissionValidatorService {
   }
 
   get hasEditAccess(): boolean {
+    if (this.helperService.isSpecialUser) {
+      return this.helperService.isSpecialUser;
+    }
     if (this.userScreenPermissions) {
       const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.editAccess);
       return hasPermission;
@@ -30,6 +33,9 @@ export class ScreenPermissionValidatorService {
     return false;
   }
   get hasDeleteAccess(): boolean {
+    if (this.helperService.isSpecialUser) {
+      return this.helperService.isSpecialUser;
+    }
     if (this.userScreenPermissions) {
       const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.deleteAccess);
       return hasPermission;
@@ -37,6 +43,9 @@ export class ScreenPermissionValidatorService {
     return false;
   }
   get hasReadAccess(): boolean {
+    if (this.helperService.isSpecialUser) {
+      return this.helperService.isSpecialUser;
+    }
     if (this.userScreenPermissions) {
       const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.readAccess);
       return hasPermission;
@@ -44,6 +53,9 @@ export class ScreenPermissionValidatorService {
     return false;
   }
   get hasWriteAccess(): boolean {
+    if (this.helperService.isSpecialUser) {
+      return this.helperService.isSpecialUser;
+    }
     if (this.userScreenPermissions) {
       const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.writeAccess);
       return hasPermission;

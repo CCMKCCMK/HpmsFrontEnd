@@ -5,5 +5,6 @@ export interface LoginResponse {
   role: string;
   userId: string;
   userName: string;
+  isRootUser: boolean;
   menus: RouteData[];
 }

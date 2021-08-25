@@ -1,7 +1,5 @@
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://ushanhapi.vinayagapolyclinic.com/api/',
-  hpmsNotificationHub: 'https://ushanhapi.vinayagapolyclinic.com/api/hpmsNotificationHub',
   lockUserOnNNumberOfAttempt: 5,
   productName: 'VIGO Health Care',
   QRLabel: 'VIGO',

@@ -7,7 +7,8 @@ export enum StorageKey {
   UserRole = 'UserRole',
   UserMenu = 'UserMenu',
   UserId = 'UserId',
-  UserName = 'UserName'
+  UserName = 'UserName',
+  IsRootUser = 'IsRootUser'
 }
 export enum AppRoles {
   Admin = 'Admin',

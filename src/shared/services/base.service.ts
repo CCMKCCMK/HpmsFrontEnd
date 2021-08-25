@@ -1,22 +1,20 @@
-import { Injectable, Inject, Optional, InjectionToken } from '@angular/core';
+import { Injectable, Inject } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL');
+import { ConfigService } from './config-service';
 @Injectable({
   providedIn: 'root'
 })
 export class BaseService {
   private http: HttpClient;
-  private apiUrl: string;
   protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
 
-  constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) apiUrl?: string) {
+  constructor(@Inject(HttpClient) http: HttpClient, private configService: ConfigService) {
     this.http = http;
-    this.apiUrl = apiUrl ? apiUrl : '';
   }
 
-  get baseURL(){
+  get baseURL() {
     return this.apiUrl;
   }
 
@@ -146,6 +144,9 @@ export class BaseService {
     return url + queryString;
   }
 
+  private get apiUrl(): string {
+    return this.configService.configuration?.apiBaseUrl;
+  }
   private handleResponse(res: Response): any {
     return res as any;
   }

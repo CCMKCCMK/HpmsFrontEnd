@@ -8,6 +8,7 @@ import { TextEditorReportService } from '../../services/text-editor-report.servi
 import { TextEditorReportTemplateService } from '../../services/text-editor-report-template.service';
 import { RichTextReport } from '../../model/rich-text-report.model';
 import { RichTextReportTemplate } from '../../model/rich-text-report-template.model';
+import { TextEditorPrintingService } from '../../services/text-editor-printing.service';
 @Component({
   selector: 'hpms-text-editor-report',
   templateUrl: './text-editor-report.component.html',
@@ -29,7 +30,8 @@ export class TextEditorReportComponent implements OnInit {
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private textEditorReportService: TextEditorReportService,
     private textEditorReportTemplateService: TextEditorReportTemplateService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private textEditorPrintingService: TextEditorPrintingService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.textEditorReport);
   }
@@ -83,6 +85,14 @@ export class TextEditorReportComponent implements OnInit {
 
   get isEdit() {
     return this.data && this.data?.rtid > 0;
+  }
+  print() {
+    const reportName = this.formGroup.controls['reportname']?.value;
+    this.textEditorPrintingService.print(this.formGroup.controls['htmlstring']?.value, `${reportName}.pdf`);
+    this.textEditorPrintingService.clearAfterPrint();
+  }
+  get enableReportPrint() {
+    return Boolean(this.formGroup?.controls['htmlstring']?.value);
   }
   private loadDefaults() {
     this.textEditorReportTemplateService.all().subscribe(data => {

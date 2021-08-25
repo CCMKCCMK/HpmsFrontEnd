@@ -26,8 +26,8 @@ export class PatientReportService {
       queryFilterAttribute1: QueryFilterAttribute.appointmentDate,
       value1: startDate,
       queryFilterAttribute2: QueryFilterAttribute.appointmentDate,
-      hasTwoFilters: true,
-      value2: endDate
+      hasTwoFilters: Boolean(endDate),
+      value2: endDate ? endDate : null
     };
     return this.getReports(reportRequest);
   }
