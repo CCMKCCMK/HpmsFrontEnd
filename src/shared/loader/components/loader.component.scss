@@ -11,13 +11,15 @@
   opacity: 0.5;
   z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
   cursor: progress; /* Add a pointer on hover */
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
 }
 .hpms-spinner {
   width: 5rem;
   height: 5rem;
   position: absolute;
-  top: 50%;
-  left: 40%;
 }
 
 .double-bounce1,

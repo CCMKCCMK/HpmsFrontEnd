@@ -103,9 +103,9 @@ export class LoginService {
     this.helperService.setLocalStorage(StorageKey.UserId, responseData?.userId);
     this.helperService.setLocalStorage(StorageKey.UserName, responseData?.userName);
     this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(responseData?.menus));
-    setTimeout(() => {
-      this.instantNotificationSignalRService.initialize();
-    }, 500);
+    // setTimeout(() => {
+    //   this.instantNotificationSignalRService.initialize();
+    // }, 500);
   }
   private showLockedMessage() {
     this.snackBarService.errorNotification(

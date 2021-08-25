@@ -80,7 +80,26 @@ export class PatientRegistrationComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.patientRegistrationService.save(data).subscribe(() => this.closeEdit.emit(true));
+    this.patientRegistrationService.save(data).subscribe(res => {
+      if (res > 0) {
+        this.data.patientid = res;
+      }
+      this.closeEdit.emit(true);
+    });
+  }
+
+  setAge() {
+    var dateValue = this.formGroup?.controls?.dob?.value;
+    if (dateValue) {
+      var today = new Date();
+      var birthDate = new Date(dateValue);
+      var age = today.getFullYear() - birthDate.getFullYear();
+      var m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age -= 1;
+      }
+      this.formGroup.controls.age.setValue(age);
+    }
   }
   get qrCodeContent() {
     if (!this.data?.patientid || this.data?.patientid <= 0) {

@@ -47,7 +47,6 @@
   <hpms-patient-registration
     *ngIf="modalId === 'patientRegister'"
     [dataSource]="editPatient"
-    (closeEdit)="onModalClose($event)"
   ></hpms-patient-registration>
 </hpms-sliding-modal>
 <hpms-sliding-modal

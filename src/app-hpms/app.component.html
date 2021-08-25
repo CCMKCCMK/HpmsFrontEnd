@@ -8,6 +8,8 @@
   <ng-chat
     *ngIf="chatEnabled"
     [adapter]="adapter"
+    [groupAdapter]="adapter"
+    [isCollapsed]="true"
     [userId]="userId"
     [title]="'Users'"
     [isViewportOnMobileEnabled]="true"

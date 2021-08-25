@@ -1,11 +1,13 @@
 import { ChatService } from '@shared/services/chat.service';
 import { ChatAdapter, IChatGroupAdapter, User, Group, Message, ChatParticipantStatus, ParticipantResponse, ParticipantMetadata, ChatParticipantType, IChatParticipant } from 'ng-chat';
 import { Observable, of } from 'rxjs';
-import * as signalR from "@Microsoft/signalr";
-import { catchError, map, tap } from 'rxjs/operators';
+import * as signalR from '@Microsoft/signalr';
+import { catchError, tap } from 'rxjs/operators';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
+import { SignalRNotificationResponse } from '@shared/models/signalR-notification-reponse.model';
+import { SignalRHubConstants } from './signalr-hub.constants';
 
-export class HpmsChatAdapter extends ChatAdapter implements IChatGroupAdapter {
+export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
 
   private friendList: ParticipantResponse[];
   constructor(private chatService: ChatService) {
@@ -39,12 +41,12 @@ export class HpmsChatAdapter extends ChatAdapter implements IChatGroupAdapter {
   }
 
   private initializeListeners(): void {
-    this.hubConnection.on("messageReceived", (participant, message) => {
+    this.hubConnection.on(SignalRHubConstants.HpmsChatMessageReceived, (participant, message) => {
       // Handle the received message to ng-chat
       this.onMessageReceived(participant, message);
     });
 
-    this.hubConnection.on("friendsListChanged", (participantsResponse: Array<ParticipantResponse>) => {
+    this.hubConnection.on(SignalRHubConstants.HpmsChatActiveUsersListUpdate, (participantsResponse: Array<ParticipantResponse>) => {
 
       // Use polling for the friends list for this simple group example
       // If you want to use push notifications you will have to send filtered messages through your hub instead of using the "All" broadcast channel
@@ -56,11 +58,17 @@ export class HpmsChatAdapter extends ChatAdapter implements IChatGroupAdapter {
       });
       this.onFriendsListChanged(this.friendList);
     });
+
+    this.hubConnection.on(SignalRHubConstants.HpmsSendNotification, (response: SignalRNotificationResponse) => {
+      if (response?.receiveUser == this.userId) {
+        this.chatService.infoNotification(response);
+      }
+    });
   }
 
   joinRoom(): void {
     if (this.hubConnection && this.hubConnection.state == signalR.HubConnectionState.Connected) {
-      this.hubConnection.send("join", this.userName, this.userId);
+      this.hubConnection.send(SignalRHubConstants.HpmsChatJoin, this.userName, this.userId);
     }
   }
 
@@ -82,10 +90,10 @@ export class HpmsChatAdapter extends ChatAdapter implements IChatGroupAdapter {
 
   sendMessage(message: Message): void {
     if (this.hubConnection && this.hubConnection.state == signalR.HubConnectionState.Connected)
-      this.hubConnection.send("sendMessage", message);
+      this.hubConnection.send(SignalRHubConstants.HpmsChatsendMessage, message);
   }
 
   groupCreated(group: Group): void {
-    this.hubConnection.send("groupCreated", group);
+    this.hubConnection.send(SignalRHubConstants.HpmsChatGroupCreated, group);
   }
 }
