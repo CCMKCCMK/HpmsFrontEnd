@@ -20,10 +20,10 @@
     "@angular/platform-browser": "~12.2.4",
     "@angular/platform-browser-dynamic": "~12.2.4",
     "@angular/router": "~12.2.4",
-    "@clr/angular": "^4.0.7",
+    "@clr/angular": "^12.0.3",
     "@clr/core": "^4.0.7",
     "@clr/icons": "^4.0.7",
-    "@clr/ui": "^4.0.7",
+    "@clr/ui": "^12.0.3",
     "@kolkov/angular-editor": "^1.1.4",
     "@microsoft/signalr": "^5.0.5",
     "@ng-select/ng-select": "^5.0.9",
@@ -51,7 +51,8 @@
     "rxjs": "~6.6.0",
     "rxjs-compat": "^6.6.3",
     "tslib": "^2.0.0",
-    "zone.js": "~0.11.4"
+    "zone.js": "~0.11.4",
+    "@cds/core": "^5.0.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "~12.2.4",
