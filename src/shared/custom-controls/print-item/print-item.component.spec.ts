@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { PrintItemComponent } from './print-item.component';
 
@@ -6,7 +6,7 @@ describe('PrintItemComponent', () => {
   let component: PrintItemComponent;
   let fixture: ComponentFixture<PrintItemComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ PrintItemComponent ]
     })

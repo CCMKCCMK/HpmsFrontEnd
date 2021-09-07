@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { HpmsReportsDesignerComponent } from './hpms-reports-designer.component';
 
@@ -6,7 +6,7 @@ describe('HpmsReportsDesignerComponent', () => {
   let component: HpmsReportsDesignerComponent;
   let fixture: ComponentFixture<HpmsReportsDesignerComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ HpmsReportsDesignerComponent ]
     })
