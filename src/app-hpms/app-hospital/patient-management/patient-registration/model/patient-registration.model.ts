@@ -12,4 +12,5 @@ export interface PatientRegistration {
   qrCodeContent: string;
   qrCodeBase64: string;
   customid: string;
+  patientpassword:string;
 }

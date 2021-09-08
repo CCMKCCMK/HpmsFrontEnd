@@ -55,6 +55,10 @@
         <label>Custom Id</label>
         <input clrInput placeholder="Custom Id" type="text" formControlName="customid" />
       </clr-input-container>
+      <clr-password-container>
+        <label class="clr-sr-only">Password</label>
+        <input type="password" name="patientpassword" clrPassword placeholder="Password" formControlName="patientpassword" />
+      </clr-password-container>
       <p *ngIf="qrCodeContent">
         <span class="btn btn-sm btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
           <clr-icon shape="download"></clr-icon>

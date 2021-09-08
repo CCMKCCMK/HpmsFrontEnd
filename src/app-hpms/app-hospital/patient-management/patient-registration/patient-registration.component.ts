@@ -53,11 +53,9 @@ export class PatientRegistrationComponent implements OnInit {
     this.formGroup.controls['patientaddress'].setValue(this.data.patientaddress ? this.data.patientaddress : '');
     this.formGroup.controls['contact'].setValue(this.data.contact ? this.data.contact : '');
     this.formGroup.controls['patientemailid'].setValue(this.data.patientemailid ? this.data.patientemailid : '');
-    this.formGroup.controls['customid'].setValue(this.data.customid ? this.data.customid : '');
+    this.formGroup.controls['customid'].setValue(this.data?.customid);
+    this.formGroup.controls['patientpassword'].setValue(this.data?.patientpassword);
   }
-  // onSelectedGender(event) {
-  //   this.setSelectedItem(this.selectedGender, 'gender');
-  // }
   loadDefaults() {
     this.genderList = this.patientRegistrationService.genders;
     this.dateFieldConfig = this.fieldHelperService.dateControlConfig;
