@@ -34,4 +34,8 @@ export class PrintItemComponent implements OnChanges {
     const htmlConverter = new HtmltPdfConverter();
     htmlConverter.captureScreen(this.section, this.fileNameWithExt);
   }
+
+   get enableReportPrint() {
+    return Boolean(this.ele?.nativeElement?.children?.length > 0 && this.ele.nativeElement.children[0].innerHTML);
+  }
 }
