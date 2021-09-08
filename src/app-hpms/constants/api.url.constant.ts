@@ -353,6 +353,6 @@ export const ApiUrl = {
   },
   Chat:{
     ItemsList:'Chat/Items/{userId}',
-    ChatHub:'ChatHub'
+    ChatHub:'hpmsHub'
   }
 };

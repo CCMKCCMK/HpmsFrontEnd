@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { HpmsGridComponent } from './hpms-grid.component';
 
@@ -6,7 +6,7 @@ describe('HpmsGridComponent', () => {
   let component: HpmsGridComponent;
   let fixture: ComponentFixture<HpmsGridComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ HpmsGridComponent ]
     })
