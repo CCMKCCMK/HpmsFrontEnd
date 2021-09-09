@@ -161,7 +161,7 @@ export class HpmsFormBuilderService {
       patientemailid: [''],
       gender: ['', [Validators.required]],
       customid: [''],
-      patientpassword: ['', [Validators.required]]
+      patientPassword: ['', [Validators.required]]
     });
     return formGroup;
   }

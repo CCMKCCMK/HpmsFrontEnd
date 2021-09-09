@@ -54,7 +54,7 @@ export class PatientRegistrationComponent implements OnInit {
     this.formGroup.controls['contact'].setValue(this.data.contact ? this.data.contact : '');
     this.formGroup.controls['patientemailid'].setValue(this.data.patientemailid ? this.data.patientemailid : '');
     this.formGroup.controls['customid'].setValue(this.data?.customid);
-    this.formGroup.controls['patientpassword'].setValue(this.data?.patientpassword);
+    this.formGroup.controls['patientPassword'].setValue(this.data?.patientPassword);
   }
   loadDefaults() {
     this.genderList = this.patientRegistrationService.genders;
