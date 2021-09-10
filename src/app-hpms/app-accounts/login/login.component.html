@@ -1,19 +1,18 @@
 <div class="login-wrapper">
   <form class="login" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
     <section class="title">
-      <h3 class="welcome">Welcome to {{ productName }}</h3>
-      A Morden HPMS
+      <div innerHTML="{{'headerWelcome' | translate:param}}"></div>
     </section>
     <div class="login-group">
       <clr-input-container>
-        <label class="clr-sr-only">Username</label>
+        <label class="clr-sr-only">{{'lblUsername'|translate}</label>
         <input type="email" clrInput name="email" placeholder="Email" formControlName="username" />
       </clr-input-container>
       <clr-password-container>
-        <label class="clr-sr-only">Password</label>
+        <label class="clr-sr-only">{{"lblPassword"|translate}}</label>
         <input type="password" name="password" clrPassword placeholder="Password" formControlName="password" />
       </clr-password-container>
-      <button type="submit" class="btn btn-primary">SIGN IN</button>
+      <button type="submit" class="btn btn-primary">{{"btnSignIn"|translate}}</button>
     </div>
   </form>
 </div>

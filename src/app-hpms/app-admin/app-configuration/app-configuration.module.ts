@@ -10,7 +10,8 @@ import { UserNotificationMapEntryComponent } from './user-notification-map/user-
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppConfigurationRoutingModule } from './app-configuration-routing.module';
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppConfigurationRoutingModule];
+import { TranslateModule } from '@ngx-translate/core';
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppConfigurationRoutingModule, TranslateModule];
 @NgModule({
   declarations: [
     ConfigurationHomeComponent,

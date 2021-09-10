@@ -11,8 +11,17 @@ import { UserMappingService } from './services/user-mapping.service';
 import { UserRoleMappingService } from './services/user-role-mapping.service';
 import { MenuTreeService } from './services/menu-tree.service';
 import { UserScreenPermissionComponent } from './components/user-screen-permission/user-screen-permission.component';
+import { TranslateModule } from '@ngx-translate/core';
 
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppPermissionRoutingModule];
+const modules = [
+  CommonModule,
+  FormsModule,
+  ReactiveFormsModule,
+  CustomControlsModule,
+  AppLayoutModule,
+  AppPermissionRoutingModule,
+  TranslateModule
+];
 @NgModule({
   declarations: [UserPermissionMappingComponent, RolePermissionMappingComponent, PermissionHomeComponent, UserScreenPermissionComponent],
   imports: modules,

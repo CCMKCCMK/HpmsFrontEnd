@@ -33,6 +33,7 @@ import { ViewBookingsComponent } from './patient-management/view-bookings/view-b
 import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
 import { PatientBookingQueueComponent } from './patient-management/view-bookings/patient-booking-queue/patient-booking-queue.component';
 import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
+import { TranslateModule } from '@ngx-translate/core';
 
 const modules = [
   CommonModule,
@@ -48,7 +49,8 @@ const modules = [
   CustomControlsModule,
   AppHospitalRoutingModule,
   AppAdminModule,
-  AppHpmsQrCodeModule
+  AppHpmsQrCodeModule,
+  TranslateModule
 ];
 const components = [
   HpmsHomeComponent,

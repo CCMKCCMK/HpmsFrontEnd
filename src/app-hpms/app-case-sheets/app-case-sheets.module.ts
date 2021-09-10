@@ -5,7 +5,8 @@ import { CaseSheetEntryComponent } from './case-sheet-entry/case-sheet-entry.com
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppCaseSheetsRoutingModule } from './app-case-sheets-routing.module';
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppCaseSheetsRoutingModule];
+import { TranslateModule } from '@ngx-translate/core';
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppCaseSheetsRoutingModule, TranslateModule];
 @NgModule({
   declarations: [ViewCaseSheetsComponent, CaseSheetEntryComponent],
   imports: modules

@@ -9,6 +9,7 @@ import { AppLaboratoryReportModule } from './app-laboratory-report/app-laborator
 import { AppPatientReportModule } from './app-patient-report/app-patient-report.module';
 import { AppPharmacyReportModule } from './app-pharmacy-report/app-pharmacy-report.module';
 import { ClarityModule } from '@clr/angular';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   declarations: [ReportViewerHomeComponent],
@@ -22,7 +23,8 @@ import { ClarityModule } from '@clr/angular';
     AppHpmsReportViewerRoutingModule,
     AppLaboratoryReportModule,
     AppPatientReportModule,
-    AppPharmacyReportModule
+    AppPharmacyReportModule,
+    TranslateModule
   ]
 })
 export class AppHpmsReportViewerModule {}

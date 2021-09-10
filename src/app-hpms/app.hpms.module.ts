@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { AppHpmsRoutingModule } from './app.hpms.routing';
 import { AppComponent } from './app.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule, HttpClient } from '@angular/common/http';
 import { LoaderModule } from '@shared/loader/loader.module';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { CommonModule } from '@angular/common';
@@ -18,6 +18,9 @@ import { registerLocaleData } from '@angular/common';
 import locale from '@angular/common/locales/en';
 import { NgChatModule } from 'ng-chat';
 import { ConfigService } from '@shared/services/config-service';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { AppHpmsLanguageModule } from './app-hpms-language/app-hpms-language.module';
 
 registerLocaleData(locale);
 
@@ -33,7 +36,15 @@ registerLocaleData(locale);
     ClarityModule,
     CustomControlsModule,
     AppHpmsRoutingModule,
-    NgChatModule
+    AppHpmsLanguageModule,
+    NgChatModule,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: httpTranslateLoader,
+        deps: [HttpClient]
+      }
+    })
   ],
   declarations: [AppComponent, PageNotFoundComponent, ScreenPermissionModalComponent],
   providers: [
@@ -59,4 +70,8 @@ export function appInitializerFn(configService: ConfigService) {
   return () => {
     return configService.initCustomConfig();
   };
+}
+
+export function httpTranslateLoader(http: HttpClient) {
+  return new TranslateHttpLoader(http);
 }

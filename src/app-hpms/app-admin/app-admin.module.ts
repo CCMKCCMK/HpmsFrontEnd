@@ -19,8 +19,17 @@ import { LabRegistrationComponent } from './laboratory-management/lab-registrati
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 import { VendorDetailsComponent } from './vendor-management/vendor-details/vendor-details.component';
+import { TranslateModule } from '@ngx-translate/core';
 
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppAdminRouteConfigModule];
+const modules = [
+  CommonModule,
+  FormsModule,
+  ReactiveFormsModule,
+  CustomControlsModule,
+  AppLayoutModule,
+  AppAdminRouteConfigModule,
+  TranslateModule
+];
 const components = [
   AdminComponent,
   AdminHomeComponent,

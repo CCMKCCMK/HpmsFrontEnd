@@ -12,7 +12,16 @@ import { InventoryDetailsComponent } from './inventory-details/inventory-details
 import { AppInventoryRoutingModule } from './app-inventory.routing.module';
 import { LicenseEntriesComponent } from './view-license-registrations/license-entries/license-entries.component';
 import { ViewLicenseRegistrationsComponent } from './view-license-registrations/view-license-registrations.component';
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppInventoryRoutingModule];
+import { TranslateModule } from '@ngx-translate/core';
+const modules = [
+  CommonModule,
+  FormsModule,
+  ReactiveFormsModule,
+  CustomControlsModule,
+  AppLayoutModule,
+  AppInventoryRoutingModule,
+  TranslateModule
+];
 @NgModule({
   declarations: [
     InventoryHomeComponent,

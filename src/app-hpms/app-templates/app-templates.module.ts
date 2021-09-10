@@ -14,6 +14,7 @@ import { LaboratoryBillTemplateComponent } from './components/view-laboratory-bi
 import { MedicalBillTemplateComponent } from './components/view-medical-bill-template/medical-bill-template/medical-bill-template.component';
 import { ViewMedicalBillTemplateComponent } from './components/view-medical-bill-template/view-medical-bill-template.component';
 import { ViewLaboratoryBillTemplateComponent } from './components/view-laboratory-bill-template/view-laboratory-bill-template.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   declarations: [
@@ -34,7 +35,8 @@ import { ViewLaboratoryBillTemplateComponent } from './components/view-laborator
     CustomControlsModule,
     AppTemplatesRoutingModule,
     AppHospitalModule,
-    AppAdminModule
+    AppAdminModule,
+    TranslateModule
   ]
 })
 export class AppTemplatesModule {}

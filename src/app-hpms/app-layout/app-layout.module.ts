@@ -9,9 +9,10 @@ import { AboutComponent } from './about/about.component';
 import { DataValidatorComponent } from './data-validator/data-validator.component';
 import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
 import { AccountModule } from 'app-hpms/app-accounts/account.module';
+import { TranslateModule } from '@ngx-translate/core';
 const components = [HpmsFooterComponent, HpmsNavbarComponent, HpmsHeaderComponent, AboutComponent, DataValidatorComponent];
 @NgModule({
-  imports: [CommonModule, RouterModule, ClarityModule, AppHpmsQrCodeModule, AccountModule],
+  imports: [CommonModule, RouterModule, ClarityModule, AppHpmsQrCodeModule, AccountModule, TranslateModule],
   declarations: components,
   exports: components
 })

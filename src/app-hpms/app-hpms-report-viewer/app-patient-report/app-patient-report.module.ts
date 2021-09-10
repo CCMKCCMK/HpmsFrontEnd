@@ -6,9 +6,10 @@ import { ClarityModule } from '@clr/angular';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { PatientReportByFilterComponent } from './component/patient-report-by-filter/patient-report-by-filter.component';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   declarations: [PatientPeriodicReportComponent, PatientReportHomeComponent, PatientReportByFilterComponent],
-  imports: [CommonModule, FormsModule, ClarityModule, CustomControlsModule]
+  imports: [CommonModule, FormsModule, ClarityModule, CustomControlsModule, TranslateModule]
 })
 export class AppPatientReportModule {}

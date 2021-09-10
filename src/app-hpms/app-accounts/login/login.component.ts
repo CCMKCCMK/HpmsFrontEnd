@@ -15,7 +15,7 @@ export class LoginComponent implements OnInit {
   formGroup: FormGroup;
   titleAlert = '';
   userLogin: UserLogin;
-  productName = environment.productName;
+  param = { productName: environment.productName };
   constructor(private formBuilder: FormBuilder, private loginService: LoginService) {}
 
   ngOnInit() {

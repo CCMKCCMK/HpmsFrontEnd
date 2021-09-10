@@ -6,6 +6,7 @@ import { InstantNotificationSignalRService } from '@shared/services/instant-noti
 import { ChatAdapter } from 'ng-chat';
 import { GlobalConstant } from './constants/App.Constants';
 import { StorageKey } from './constants/App.Enums';
+import { LanguageService } from '../shared/services/language.service';
 
 @Component({
   selector: 'hpms-root',
@@ -19,8 +20,11 @@ export class AppComponent implements OnInit {
   constructor(
     private helperService: HelperService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
-    private chatService: ChatService
-  ) {}
+    private chatService: ChatService,
+    private languageService: LanguageService
+  ) {
+    this.languageService.configApplicationLanguage();
+  }
   ngOnInit() {
     this.chatService.isChatEnabled().subscribe(isChatEnabled => {
       this.chatWindowSettings(isChatEnabled);
