@@ -21,7 +21,15 @@
       </clr-select-container>
       <clr-date-container>
         <label>Date of Birth</label>
-        <input type="date" clrDate readonly placeholder="Date of Birth" [(ngModel)]="selectedDob" formControlName="dob" (focusout)="setAge()" />
+        <input
+          type="date"
+          clrDate
+          readonly
+          placeholder="Date of Birth"
+          [(ngModel)]="selectedDob"
+          formControlName="dob"
+          (focusout)="setAge()"
+        />
         <clr-control-error *ngIf="!formGroup.controls['dob'].valid && formGroup.controls['dob'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
@@ -57,7 +65,7 @@
       </clr-input-container>
       <clr-password-container>
         <label class="clr-sr-only">Password</label>
-        <input type="password" name="patientpassword" clrPassword placeholder="Password" formControlName="patientpassword" />
+        <input type="password" name="patientpassword" clrPassword placeholder="Password" formControlName="patientPassword" />
       </clr-password-container>
       <p *ngIf="qrCodeContent">
         <span class="btn btn-sm btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
