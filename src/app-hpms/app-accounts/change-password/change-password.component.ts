@@ -35,11 +35,17 @@ export class ChangePasswordComponent implements OnInit {
       return;
     }
     if (changePassword?.password === changePassword?.newPassword) {
-      this.snackBarService.errorNotification('Change Password', 'New password could not same as current password');
+      this.snackBarService.errorNotificationUniversel(
+        { key: 'accounts.changePassword.lblTitle' },
+        { key: 'accounts.changePassword.errMessage1' }
+      );
       return;
     }
     if (changePassword?.newPassword !== changePassword?.confirmPassword) {
-      this.snackBarService.errorNotification('Change Password', 'Confirm password must me same as new password');
+      this.snackBarService.errorNotificationUniversel(
+        { key: 'accounts.changePassword.lblTitle' },
+        { key: 'accounts.changePassword.errMessage2' }
+      );
       return;
     }
     changePassword['loginId'] = this.changePasswordService?.loginId;
@@ -49,6 +55,7 @@ export class ChangePasswordComponent implements OnInit {
       this.helperService.redirectToURL(GlobalConstant.loginRoute);
     });
   }
+
   close() {
     this._opened = false;
     this.changePasswordService.displayChangePassword(false);

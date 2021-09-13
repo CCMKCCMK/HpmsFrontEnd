@@ -7,21 +7,33 @@ import { ChangePassword } from '../model/change-password.model';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { Observable, Subject } from 'rxjs';
+import { LanguageService } from '@shared/services/language.service';
+
 @Injectable({ providedIn: 'root' })
 export class ChangePasswordService {
   private _showChangePassword$ = new Subject<boolean>();
-  constructor(private helperService: HelperService, private baseService: BaseService, private snackBarService: SnackBarService) {}
+  constructor(
+    private helperService: HelperService,
+    private baseService: BaseService,
+    private snackBarService: SnackBarService,
+    private languageService: LanguageService
+  ) {}
   showChangePassword$(): Observable<boolean> {
     return this._showChangePassword$.asObservable();
   }
   changePassword(changePassword: ChangePassword) {
     return this.baseService.post(ApiUrl.changePassword, changePassword).pipe(
-      tap(() => this.snackBarService.successNotification('', 'Password updated successfully')),
+      tap(() => this.snackBarService.successNotification('', this.successNotificationMessage)),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');
       })
     );
   }
+
+  get successNotificationMessage() {
+    return this.languageService.translate('accounts.changePassword.successNotification');
+  }
+
   get loginId(): number {
     const loginId = this.helperService.getLocalStorage(StorageKey.UserId);
     return loginId ? parseInt(loginId, 10) : 0;

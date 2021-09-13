@@ -1,6 +1,21 @@
 {
-  "headerWelcome": "<h3 class='welcome'>Welcome to {{ productName }}</h3>A Morden HPMS",
-  "lblUsername": "Username",
-  "lblPassword": "Password",
-  "btnSignIn": "Sign In"
+  "accounts.changePassword.successNotification": "Password updated successfully",
+  "accounts.changePassword.lblTitle": "Change Password",
+  "accounts.changePassword.lblCurrentPass": "Current Password",
+  "accounts.changePassword.lblNewPass": "New Password",
+  "accounts.changePassword.lblConfirmPass": "Confirm Password",
+  "accounts.changePassword.btnUpdate": "Update",
+  "accounts.changePassword.btnClose": "Close",
+  "accounts.changePassword.errMessage1": "New password could not be same as current password",
+  "accounts.changePassword.errMessage2": "Confirm password must be same as new password",
+  "accounts.login.headerWelcome": "<h3 class='welcome'>Welcome to {{ productName }}</h3>A Morden HPMS",
+  "accounts.login.lblUsername": "Username",
+  "accounts.login.lblPassword": "Password",
+  "accounts.login.btnSignIn": "Sign In",
+  "accounts.login.errHead1": "Account Locked",
+  "accounts.login.errMessage1": "Your account is locked due to {{numberOfAttempt}} invalid attempts,please contact administrator.",
+  "accounts.login.errMessage2": "You need to specify at least 3 characters.",
+  "accounts.login.errMessage3": "Field is required.",
+  "accounts.login.errMessage4": "Not a valid email address.",
+  "accounts.login.errMessage5": "This email address is already in use."
 }

@@ -6,6 +6,8 @@ import { ToastConfig } from '@shared/models/toastconfig.model';
 import { SnotifyType } from 'ng-snotify';
 import { from, Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { TranslateModel } from './model/translate.model';
+import { LanguageService } from './language.service';
 @Injectable({
   providedIn: 'root'
 })
@@ -13,7 +15,7 @@ export class SnackBarService {
   private errorObjects: any = [];
   private toastConfig = new ToastConfig();
 
-  constructor(private dialogService: DialogService, private snotifyService: SnotifyService) {}
+  constructor(private dialogService: DialogService, private snotifyService: SnotifyService, private languageService: LanguageService) {}
 
   public simpleAlert(message: string, title: string): void {
     this.dialogService.alert(message, title);
@@ -21,6 +23,12 @@ export class SnackBarService {
 
   public simpleConfirmation(message: string, title: string, okButtonText?: string, cancelButtonText?: string): Observable<boolean> {
     return from(this.dialogService.confirm(message, title, okButtonText, cancelButtonText)).pipe(catchError(() => of(false)));
+  }
+
+  successNotificationUniversel(head: TranslateModel, body: TranslateModel): void {
+    const headVal = !head || this.languageService.translate(head.key, head.params);
+    const bodyVal = !body || this.languageService.translate(body.key, body.params);
+    return this.successNotification(headVal, bodyVal);
   }
 
   successNotification(head: string, body: string): void {
@@ -31,12 +39,24 @@ export class SnackBarService {
     this.resetConfig();
   }
 
+  infoNotificationUniversel(head: TranslateModel, body: TranslateModel): void {
+    const headVal = !head || this.languageService.translate(head.key, head.params);
+    const bodyVal = !body || this.languageService.translate(body.key, body.params);
+    return this.infoNotification(headVal, bodyVal);
+  }
+
   infoNotification(head: string, body: string): void {
     const toastConfig = this.getNotificationConfig();
     toastConfig.timeout = 5000;
     toastConfig.bodyMaxLength = (body || '').length;
     this.snotifyService.info(body, head, toastConfig);
     this.resetConfig();
+  }
+
+  errorNotificationUniversel(head: TranslateModel, body: TranslateModel): void {
+    const headVal = !head || this.languageService.translate(head.key, head.params);
+    const bodyVal = !body || this.languageService.translate(body.key, body.params);
+    return this.errorNotification(headVal, bodyVal);
   }
 
   errorNotification(head: string, body: string): void {
@@ -48,12 +68,25 @@ export class SnackBarService {
     this.errorObjects.push(snotObject.id);
     this.resetConfig();
   }
+
+  warningNotificationUniversel(head: TranslateModel, body: TranslateModel): void {
+    const headVal = !head || this.languageService.translate(head.key, head.params);
+    const bodyVal = !body || this.languageService.translate(body.key, body.params);
+    return this.warningNotification(headVal, bodyVal);
+  }
+
   warningNotification(head: string, body: string): void {
     const toastConfig = this.getNotificationConfig();
     toastConfig.timeout = 5000;
     toastConfig.bodyMaxLength = (body || '').length;
     this.snotifyService.warning(body, head, toastConfig);
     this.resetConfig();
+  }
+
+  simpleNotificationUniversel(head: TranslateModel, body: TranslateModel): void {
+    const headVal = !head || this.languageService.translate(head.key, head.params);
+    const bodyVal = !body || this.languageService.translate(body.key, body.params);
+    return this.simpleNotification(headVal, bodyVal);
   }
 
   simpleNotification(head: string, body: string): void {

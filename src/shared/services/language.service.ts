@@ -5,19 +5,23 @@ import { ConfigService } from './config-service';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
-  constructor(public translate: TranslateService, private configService: ConfigService) {}
+  constructor(public translateService: TranslateService, private configService: ConfigService) {}
 
   configApplicationLanguage() {
-    this.translate.addLangs(this.availableLanguages);
-    this.translate.setDefaultLang(this.defaultLanguage);
+    this.translateService.addLangs(this.availableLanguages);
+    this.translateService.setDefaultLang(this.defaultLanguage);
     this.changeLanguage(this.lastUsedLanguage);
   }
 
   changeLanguage(language) {
     if (this.availableLanguages?.some(i => i == language)) {
-      this.translate.use(language);
+      this.translateService.use(language);
       localStorage.setItem(GlobalConstant.language, language);
     }
+  }
+
+  translate(key: string, params?: Object) {
+    return this.translateService.instant(key, params);
   }
 
   private get lastUsedLanguage() {

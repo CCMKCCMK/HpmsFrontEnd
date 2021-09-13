@@ -109,9 +109,9 @@ export class LoginService {
     }, 500);
   }
   private showLockedMessage() {
-    this.snackBarService.errorNotification(
-      'Account Locked',
-      'Your account is locked due to ' + environment.lockUserOnNNumberOfAttempt + ' invalid attempts,please contact administrator.'
+    this.snackBarService.errorNotificationUniversel(
+      { key: 'accounts.login.errHead1' },
+      { key: 'accounts.login.errMessage1', params: { numberOfAttempt: environment.lockUserOnNNumberOfAttempt } }
     );
   }
 }
