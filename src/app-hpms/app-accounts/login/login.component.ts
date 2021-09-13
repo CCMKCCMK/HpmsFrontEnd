@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
 import { environment } from '@environments/environment';
+import { LanguageService } from '@shared/services/language.service';
 import { emailregex } from 'app-hpms/constants/App.Constants';
 import { UserLogin } from '../model/user-login';
 import { LoginService } from './services/login.service';
@@ -16,7 +17,7 @@ export class LoginComponent implements OnInit {
   titleAlert = '';
   userLogin: UserLogin;
   param = { productName: environment.productName };
-  constructor(private formBuilder: FormBuilder, private loginService: LoginService) {}
+  constructor(private formBuilder: FormBuilder, private loginService: LoginService, private languageService: LanguageService) {}
 
   ngOnInit() {
     this.createForm();
@@ -34,7 +35,7 @@ export class LoginComponent implements OnInit {
     this.formGroup.get('validate').valueChanges.subscribe(validate => {
       if (validate === '1') {
         this.formGroup.get('name').setValidators([Validators.required, Validators.minLength(3)]);
-        this.titleAlert = 'You need to specify at least 3 characters';
+        this.titleAlert = this.languageService.translate('accounts.login.errMessage2');
       } else {
         this.formGroup.get('name').setValidators(Validators.required);
       }
@@ -48,16 +49,22 @@ export class LoginComponent implements OnInit {
 
   getErrorEmail() {
     return this.formGroup.get('username').hasError('required')
-      ? 'Field is required'
+      ? this.requiredFieldError
       : this.formGroup.get('username').hasError('pattern')
-      ? 'Not a valid emailaddress'
+      ? this.validEmailError
       : this.formGroup.get('username').hasError('alreadyInUse')
-      ? 'This emailaddress is already in use'
+      ? this.emailIsAlreadyUsingError
       : '';
   }
 
-  getErrorPassword() {
-    return 'Field is required';
+  get requiredFieldError() {
+    return this.languageService.translate('accounts.login.errMessage3');
+  }
+  get validEmailError() {
+    return this.languageService.translate('accounts.login.errMessage4');
+  }
+  get emailIsAlreadyUsingError() {
+    return this.languageService.translate('accounts.login.errMessage5');
   }
 
   onSubmit(userLogin: UserLogin) {
