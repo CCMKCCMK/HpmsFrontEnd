@@ -1,11 +1,11 @@
 <clr-select-container class="language-selection">
-    <label></label>
-    <select clrSelect name="options" [(ngModel)]="activeLanaguage" (selectionChange)="changeLanguage($event)">
-        <option value="en" default>English</option>
-        <option value="ta">Tamil</option>
-        <option value="te">Telugu</option>
-        <option value="kn">Kannada</option>
-        <option value="ml">Malayalam</option>
-        <option value="hn">Hindi</option>
-    </select>
+  <label></label>
+  <select clrSelect name="options" [(ngModel)]="activeLanaguage" class="lng-select" (selectionChange)="changeLanguage($event)">
+    <option value="en" default>English</option>
+    <option value="ta">Tamil</option>
+    <option value="te">Telugu</option>
+    <option value="kn">Kannada</option>
+    <option value="ml">Malayalam</option>
+    <option value="hn">Hindi</option>
+  </select>
 </clr-select-container>

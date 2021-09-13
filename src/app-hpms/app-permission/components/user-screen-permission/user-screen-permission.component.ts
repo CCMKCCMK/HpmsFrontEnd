@@ -4,6 +4,7 @@ import { Extension } from '@shared/extensions/extension';
 import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
 import { UserScreenPermission } from 'app-hpms/app-permission/models/user-screen-permission.model';
 import { UserScreenPermissionService } from 'app-hpms/app-permission/services/user-screen-permission.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-user-screen-permission',
@@ -26,6 +27,7 @@ export class UserScreenPermissionComponent implements OnInit {
     this.userScreenPermissionService.getMenusByUserId(this.selectedUser.loginId).subscribe(userScreenPermissions => {
       if (Extension.isValidObject(userScreenPermissions)) {
         this.dataSource = userScreenPermissions;
+        this.updateScreenNames();
       }
     });
   }
@@ -42,6 +44,11 @@ export class UserScreenPermissionComponent implements OnInit {
   private loadDefaults() {
     this.userScreenPermissionService.getUsers().subscribe(response => {
       this.userList = response;
+    });
+  }
+  private updateScreenNames() {
+    this.dataSource.forEach(item => {
+      item['screenName'] = RoutePaths[item?.routePath];
     });
   }
 }

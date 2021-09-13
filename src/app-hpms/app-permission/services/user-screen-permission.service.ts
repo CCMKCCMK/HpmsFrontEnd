@@ -10,7 +10,7 @@ import { catchError, map } from 'rxjs/operators';
 import { UserPermissionConstants } from '../components/user-permission-mapping/constants/user-permission.constants';
 import { UserScreenPermission } from '../models/user-screen-permission.model';
 
-@Injectable({providedIn:'root'})
+@Injectable({ providedIn: 'root' })
 export class UserScreenPermissionService {
   constructor(
     private adminDashboardService: AdminDashboardService,
@@ -44,6 +44,7 @@ export class UserScreenPermissionService {
       userScreenPermissions.push({
         hpspId: 0,
         routePath: item,
+        screenName: RoutePaths[item],
         userId: 0,
         deleteAccess: false,
         editAccess: false,

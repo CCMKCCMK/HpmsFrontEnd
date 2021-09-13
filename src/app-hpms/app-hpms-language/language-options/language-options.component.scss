@@ -1,5 +1,22 @@
 .language-selection {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding-left: 10px;
+  padding-bottom: 10px;
+  display: flex;
+  justify-content: left;
+}
+.lng-select {
+  background-color: #00364d;
+  color: #fff;
+  border-radius: 10px;
+  option {
+    color: #fff;
+    border-radius: 10px;
+  }
+  &:hover {
+    background-color: #00364d;
+    color: #fff;
+  }
 }
