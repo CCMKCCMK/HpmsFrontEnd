@@ -1,5 +1,5 @@
 {
-  "headerWelcome": "<h3 class='welcome'>Welcome to {{ productName }}</h3>A Morden HPMS",
+  "headerWelcome": "<h3 class='welcome'>Welcome to {{ productName }}</h3>A Modern HPMS",
   "lblUsername": "Username",
   "lblPassword": "Password",
   "btnSignIn": "Sign In"

@@ -8,7 +8,7 @@
   "accounts.changePassword.btnClose": "Close",
   "accounts.changePassword.errMessage1": "New password could not be same as current password",
   "accounts.changePassword.errMessage2": "Confirm password must be same as new password",
-  "accounts.login.headerWelcome": "<h3 class='welcome'>Welcome to {{ productName }}</h3>A Morden HPMS",
+  "accounts.login.headerWelcome": "<h3 class='welcome'>Welcome to {{ productName }}</h3>A Modern HPMS",
   "accounts.login.lblUsername": "Username",
   "accounts.login.lblPassword": "Password",
   "accounts.login.btnSignIn": "Sign In",
@@ -17,5 +17,11 @@
   "accounts.login.errMessage2": "You need to specify at least 3 characters.",
   "accounts.login.errMessage3": "Field is required.",
   "accounts.login.errMessage4": "Not a valid email address.",
-  "accounts.login.errMessage5": "This email address is already in use."
+  "accounts.login.errMessage5": "This email address is already in use.",
+  "admin": {
+    "admin": {
+      "userManagement": {},
+      "taxManagement": {}
+    }
+  }
 }

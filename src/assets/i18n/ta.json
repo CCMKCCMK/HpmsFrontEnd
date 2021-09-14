@@ -1,6 +1,27 @@
 {
-  "headerWelcome": "<h3 class='welcome'>Welcome to {{ productName }}</h3>A Morden HPMS",
-  "lblUsername": "Username",
-  "lblPassword": "Password",
-  "btnSignIn": "Sign In"
+  "accounts.changePassword.successNotification": "கடவுச்சொல் வெற்றிகரமாக புதுப்பிக்கப்பட்டது",
+  "accounts.changePassword.lblTitle": "கடவுச்சொல்லை மாற்று",
+  "accounts.changePassword.lblCurrentPass": "தற்போதைய கடவுச்சொல்",
+  "accounts.changePassword.lblNewPass": "புதிய கடவுச்சொல்",
+  "accounts.changePassword.lblConfirmPass": "கடவுச்சொல்லை உறுதிப்படுத்தவும்",
+  "accounts.changePassword.btnUpdate": "புதுப்பி",
+  "accounts.changePassword.btnClose": "மூடு",
+  "accounts.changePassword.errMessage1": "புதிய கடவுச்சொல் தற்போதைய கடவுச்சொல்லைப் போல் இருக்க முடியாது",
+  "accounts.changePassword.errMessage2": "கடவுச்சொல் புதிய கடவுச்சொல்லைப் போலவே இருக்க வேண்டும்",
+  "accounts.login.headerWelcome": "<h3 class='வரவேற்கிறோம்'>வரவேற்கிறோம் {{ productName }}</h3> ஒரு நவீன மருத்துவமனை மற்றும் நோயாளி மேலாண்மை அமைப்பு",
+  "accounts.login.lblUsername": "பயனர்பெயர்",
+  "accounts.login.lblPassword": "கடவுச்சொல்",
+  "accounts.login.btnSignIn": "உள்நுழைக",
+  "accounts.login.errHead1": "கணக்கு பூட்டப்பட்டது",
+  "accounts.login.errMessage1": "{{NumberOfAttempt}} தவறான முயற்சிகள் காரணமாக உங்கள் கணக்கு பூட்டப்பட்டுள்ளது, தயவுசெய்து நிர்வாகியைத் தொடர்புகொள்ளவும்.",
+  "accounts.login.errMessage2": "நீங்கள் குறைந்தது 3 எழுத்துக்களைக் குறிப்பிட வேண்டும்.",
+  "accounts.login.errMessage3": "இந்த பகுதி அவசியமானது.",
+  "accounts.login.errMessage4": "சரியான மின்னஞ்சல் முகவரி அல்ல.",
+  "accounts.login.errMessage5": "இந்த மின் அஞ்சல் முகவரி ஏற்கனவே பயன்பாட்டில் உள்ளது.",
+  "admin": {
+    "admin": {
+      "userManagement": {},
+      "taxManagement": {}
+    }
+  }
 }
