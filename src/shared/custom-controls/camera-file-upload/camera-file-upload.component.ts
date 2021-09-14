@@ -1,4 +1,7 @@
 import { Component, ViewChild, ElementRef, AfterViewInit, Output, EventEmitter, Input } from '@angular/core';
+import { filter } from 'rxjs/operators';
+import { CameraActions } from './model/camera-actions';
+import { CameraManagerService } from './service/camera-manager.service';
 
 @Component({
   selector: 'hpms-camera-file-upload',
@@ -17,12 +20,16 @@ export class CameraFileUploadComponent implements AfterViewInit {
   @Input() set displayVideo(value: boolean) {
     this._showVideo = value;
   }
-  private _showVideo = true;
-  public constructor() {
+  private _showVideo = false;
+  public constructor(private cameraManagerService: CameraManagerService) {
     this.captures = [];
   }
 
   public ngAfterViewInit() {
+    if (!this._showVideo) {
+      return;
+    }
+    this.subScribeCameraAction();
     setTimeout(() => {
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
@@ -44,11 +51,17 @@ export class CameraFileUploadComponent implements AfterViewInit {
   get showVideo() {
     return this._showVideo;
   }
+  private subScribeCameraAction() {
+    this.cameraManagerService.cameraAction$.pipe(filter(action => action === CameraActions.Play)).subscribe(() => (this._showVideo = true));
+    this.cameraManagerService.cameraAction$.pipe(filter(action => action === CameraActions.Stop)).subscribe(() => this.stopVideo());
+  }
   private stopVideo() {
     if (this.video && this.video?.nativeElement) {
-      this.video.nativeElement.srcObject = null;
-      this.video.nativeElement.pause();
-      this._showVideo = false;
+      setTimeout(() => {
+        this.video.nativeElement.srcObject = null;
+        this.video.nativeElement.pause();
+        this._showVideo = false;
+      }, 1000);
     }
   }
 }

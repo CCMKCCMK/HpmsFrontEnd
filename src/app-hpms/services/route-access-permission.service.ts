@@ -17,6 +17,10 @@ export class RouteAccessPermissionService extends RoutePermissionHelper {
     this._hasPermission$.next(true);
   }
   setRouteAccess(routeName: string) {
+    if (this.helperService.isSpecialUser) {
+      this._hasPermission$.next(true);
+      return;
+    }
     if (!this.flatRouteItems || this.flatRouteItems.length === 0) {
       this.setMenus();
     }
@@ -28,7 +32,7 @@ export class RouteAccessPermissionService extends RoutePermissionHelper {
   private setMenus() {
     const menus = this.helperService.getUserMenus();
     if (menus) {
-      this.converHierarchyRouteToFlattRoute(menus);
+      this.convertHierarchyRouteToFlattRoute(menus);
     }
   }
 }

@@ -2,7 +2,7 @@ import { RouteData } from 'app-hpms/commons/model/route-data.model';
 
 export class RoutePermissionHelper {
   flatRouteItems: RouteData[] = [];
-  converHierarchyRouteToFlattRoute(dataSource: RouteData[]) {
+  convertHierarchyRouteToFlattRoute(dataSource: RouteData[]) {
     this.flatRouteItems = [];
     dataSource.forEach(menu => {
       this.flattenRouteData(menu);

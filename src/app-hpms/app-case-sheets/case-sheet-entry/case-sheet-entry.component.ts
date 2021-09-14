@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
+import { CameraActions } from '@shared/custom-controls/camera-file-upload/model/camera-actions';
+import { CameraManagerService } from '@shared/custom-controls/camera-file-upload/service/camera-manager.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -24,14 +26,16 @@ export class CaseSheetEntryComponent implements OnInit {
   @Output() closeEdit = new EventEmitter<boolean>();
   fileData: any;
   urlData: any;
-  useCameraUpload: boolean = true;
+  private _useCameraUpload: boolean = false;
+
   private cameraCapturedImages: any = [];
   private fileName = '';
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private patientCaseSheetService: PatientCaseSheetService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private snackBarService: SnackBarService
+    private snackBarService: SnackBarService,
+    private cameraManagerService: CameraManagerService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.caseSheets);
   }
@@ -39,6 +43,16 @@ export class CaseSheetEntryComponent implements OnInit {
   ngOnInit() {
     this.createForm();
     this.loadDefaults();
+  }
+  onCameraUploadChange($event) {
+    if (!$event?.target?.checked) {
+      this.cameraManagerService.invoke(CameraActions.Stop);
+      setTimeout(() => {
+        this._useCameraUpload = false;
+      }, 1300);
+      return;
+    }
+    this._useCameraUpload = true;
   }
   editDataForm() {
     this.formGroup.controls['name'].setValue(this.data.name ? this.data.name : '');
@@ -71,6 +85,9 @@ export class CaseSheetEntryComponent implements OnInit {
     }
     this.patientCaseSheetService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
+  get useCameraUpload() {
+    return this._useCameraUpload;
+  }
   private loadDefaults() {
     if (this.data && this.data.csid > 0) {
       this.editDataForm();
@@ -97,6 +114,6 @@ export class CaseSheetEntryComponent implements OnInit {
   }
   capturedItems($event) {
     this.cameraCapturedImages = $event;
-    this.useCameraUpload = false;
+    this._useCameraUpload = false;
   }
 }

@@ -86,7 +86,7 @@ export class UserPermissionMappingComponent extends RoutePermissionHelper implem
       this.dataSource = response[0];
       this.userList = response[1];
       this.loadMenuList = true;
-      this.converHierarchyRouteToFlattRoute(this.dataSource);
+      this.convertHierarchyRouteToFlattRoute(this.dataSource);
     });
   }
   private updateSelectedMenusBeforeSave() {

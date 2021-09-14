@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { CameraActions } from '@shared/custom-controls/camera-file-upload/model/camera-actions';
+import { CameraManagerService } from '@shared/custom-controls/camera-file-upload/service/camera-manager.service';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { Extension } from '@shared/extensions/extension';
 import { SnackBarService } from '@shared/services/snack.bar.service';
@@ -24,7 +26,8 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
     private patientCaseSheetService: PatientCaseSheetService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private snackBarService: SnackBarService
+    private snackBarService: SnackBarService,
+    private cameraManagerService: CameraManagerService
   ) {
     super();
   }
@@ -67,6 +70,7 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
   }
   onModalClose($event) {
     if ($event) {
+      this.cameraManagerService.invoke(CameraActions.Stop);
       this.displayModal = false;
       this.loadGrid();
     }
