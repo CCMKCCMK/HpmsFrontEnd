@@ -7,6 +7,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
 import { PatientCaseSheetService } from '../services/patient-case-sheet.service';
 
@@ -49,7 +50,7 @@ export class CaseSheetEntryComponent implements OnInit {
       this.cameraManagerService.invoke(CameraActions.Stop);
       setTimeout(() => {
         this._useCameraUpload = false;
-      }, 1300);
+      }, 200);
       return;
     }
     this._useCameraUpload = true;
@@ -68,17 +69,26 @@ export class CaseSheetEntryComponent implements OnInit {
     return HpmsGlobalConstant.requiredAlert;
   }
   onSubmit(data: PatientCaseSheet) {
-    if (this.data && this.data.csid > 0) {
-      data.csid = this.data.csid;
-    }
-    if (!this.formGroup.valid) {
+    if (!this.formGroup.valid || !this.data) {
       return;
     }
-    if (this.useCameraUpload) {
+    if (this.data?.csid > 0) {
+      data.csid = this.data.csid;
+    }
+    const isCameraUpload = document.getElementById('useCameraUpload') as any;
+    if (isCameraUpload?.checked) {
+      if (this.cameraCapturedImages?.length === 0) {
+        this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
+        return;
+      }
       data.urlData = null;
       data.capturedImages = this.cameraCapturedImages;
       data.fileName = data.name + '.png';
     } else {
+      if (!this.urlData || this.fileName) {
+        this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
+        return;
+      }
       data.urlData = this.urlData;
       data.capturedImages = null;
       data.fileName = this.fileName;

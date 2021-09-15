@@ -16,7 +16,8 @@ export const PatientCaseSheetConstant = {
       saveCaseSheetError: 'Unable to save case sheet',
       caseSheetDeleteError: 'Unable to delete case sheet',
       allCaseSheetFetchError: 'No case sheet found',
-      fileNotFound: 'File Not Found'
+      fileNotFound: 'File Not Found',
+      noCaseSheetsFound: 'No Files found to upload case sheet'
     }
   }
 };

@@ -48,6 +48,11 @@ export class CameraFileUploadComponent implements AfterViewInit {
     this.selectedItems.emit(this.captures);
     this.stopVideo();
   }
+  deleteCapturedImage(idx) {
+    if (idx > -1 && this.captures?.length > 0) {
+      this.captures.splice(idx, 1);
+    }
+  }
   get showVideo() {
     return this._showVideo;
   }
