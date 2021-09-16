@@ -8,7 +8,6 @@ import { concatMap, filter, map } from 'rxjs/operators';
 import { DoctorRegistration } from './user-registration/DoctorRegistration';
 import { TaxMasterService } from './tax-master/service/tax-master.service';
 import { TaxMaster } from './tax-master/model/tax-master.model';
-import { TaxMasterConstant } from './tax-master/constants/tax-master.constant';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 
 @Component({
@@ -46,7 +45,10 @@ export class AdminComponent implements OnInit {
     this.editRegistration = selectedRow.data as DoctorRegistration;
     if (selectedRow.action === AdminConstants.action.delete) {
       this.confirmDialogService
-        .confirmDialog(AdminConstants.message.confirmation.userDeleteHeader, AdminConstants.message.confirmation.userMessage)
+        .confirmDialogUniversel(
+          { key: 'admin.admin.message.confirmation.userDeleteHeader' },
+          { key: 'admin.admin.message.confirmation.userMessage' }
+        )
         .pipe(
           filter(value => value),
           concatMap(() => this.adminDashboardService.deleteUser(this.editRegistration.loginId)),
@@ -67,9 +69,9 @@ export class AdminComponent implements OnInit {
     this.editTaxMaster = selectedRow.data as TaxMaster;
     if (selectedRow.action === AdminConstants.action.delete) {
       this.confirmDialogService
-        .confirmDialog(
-          TaxMasterConstant.message.confirmation.taxDetailsDeleteHeader,
-          TaxMasterConstant.message.confirmation.taxDetailsMessage
+        .confirmDialogUniversel(
+          { key: 'admin.admin.taxMaster.message.confirmation.taxDetailsDeleteHeader' },
+          { key: 'admin.admin.taxMaster.message.confirmation.taxDetailsMessage' }
         )
         .pipe(
           filter(value => value),

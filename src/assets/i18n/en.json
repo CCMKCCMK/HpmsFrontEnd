@@ -1,27 +1,126 @@
 {
-  "accounts.changePassword.successNotification": "Password updated successfully",
-  "accounts.changePassword.lblTitle": "Change Password",
-  "accounts.changePassword.lblCurrentPass": "Current Password",
-  "accounts.changePassword.lblNewPass": "New Password",
-  "accounts.changePassword.lblConfirmPass": "Confirm Password",
-  "accounts.changePassword.btnUpdate": "Update",
-  "accounts.changePassword.btnClose": "Close",
-  "accounts.changePassword.errMessage1": "New password could not be same as current password",
-  "accounts.changePassword.errMessage2": "Confirm password must be same as new password",
-  "accounts.login.headerWelcome": "<h3 class='welcome'>Welcome to {{ productName }}</h3>A Modern HPMS",
-  "accounts.login.lblUsername": "Username",
-  "accounts.login.lblPassword": "Password",
-  "accounts.login.btnSignIn": "Sign In",
-  "accounts.login.errHead1": "Account Locked",
-  "accounts.login.errMessage1": "Your account is locked due to {{numberOfAttempt}} invalid attempts,please contact administrator.",
-  "accounts.login.errMessage2": "You need to specify at least 3 characters.",
-  "accounts.login.errMessage3": "Field is required.",
-  "accounts.login.errMessage4": "Not a valid email address.",
-  "accounts.login.errMessage5": "This email address is already in use.",
+  "app": {
+    "buttons": {
+      "ok": "Ok",
+      "cancel": "Cancel",
+      "save": "Save",
+      "close": "Close"
+    },
+    "label": {
+      "isActive": "Is Active"
+    },
+    "message": { "requiredMsg": "This field is required" }
+  },
+  "accounts": {
+    "changePassword": {
+      "successNotification": "Password updated successfully",
+      "lblTitle": "Change Password",
+      "lblCurrentPass": "Current Password",
+      "lblNewPass": "New Password",
+      "lblConfirmPass": "Confirm Password",
+      "btnUpdate": "Update",
+      "btnClose": "Close",
+      "errMessage1": "New password could not be same as current password",
+      "errMessage2": "Confirm password must be same as new password"
+    },
+    "login": {
+      "headerWelcome": "<h3 class='welcome'>Welcome to {{ productName }}</h3>A Modern HPMS",
+      "lblUsername": "Username",
+      "lblPassword": "Password",
+      "btnSignIn": "Sign In",
+      "errHead1": "Account Locked",
+      "errMessage1": "Your account is locked due to {{numberOfAttempt}} invalid attempts,please contact administrator.",
+      "errMessage2": "You need to specify at least 3 characters.",
+      "errMessage3": "Field is required.",
+      "errMessage4": "Not a valid email address.",
+      "errMessage5": "This email address is already in use."
+    }
+  },
   "admin": {
     "admin": {
-      "userManagement": {},
-      "taxManagement": {}
-    }
+      "label": {
+        "userManagement": "User Management",
+        "newUser": "New User",
+        "taxManagement": "Tax Management",
+        "newTax": "New Tax",
+        "userRegistration": "User Registration",
+        "taxMaster": "Tax Master"
+      },
+      "message": {
+        "confirmation": {
+          "userDeleteHeader": "Delete User",
+          "userMessage": " Are you sure to delete user ?",
+          "roleDeleteHeader": "Delete Role",
+          "roleMessage": " Are you sure to delete role ?"
+        },
+        "success": {
+          "roleSuccessFull": "Role deleted successfully",
+          "userSuccessFull": "User deleted successfully",
+          "diseaseSuccessFull": "Diagnostics deleted successfully",
+          "saveDisease": "Disease Saved Successfully",
+          "saveRole": "Role Saved Successfully",
+          "saveUser": "User details saved successfully"
+        },
+        "error": {
+          "roleError": "Unable to delete role",
+          "userError": "Unable to delete user",
+          "diseaseError": "Unable to delete diagnostics",
+          "allRolesFetchError": "No roles found",
+          "allUsersFetchError": "No users found",
+          "allDiseasesFetchError": "No diseases found",
+          "gridSettingsError": "No grid settings found",
+          "saveDiseaseError": "Unable to save disease details",
+          "saveRoleError": "Unable to save role details",
+          "saveUserError": "Unable to save user details"
+        },
+        "head": {
+          "user": "User",
+          "disease": "Disease"
+        }
+      },
+      "taxMaster": {
+        "message": {
+          "confirmation": {
+            "taxDetailsDeleteHeader": "Delete Tax Details",
+            "taxDetailsMessage": " Are you sure to delete tax details ?"
+          },
+          "success": {
+            "saveTaxDetails": "Tax details saved successfully",
+            "taxDetailsDeleteSuccessFull": "State deleted successfully"
+          },
+          "error": {
+            "saveTaxDetailsError": "Unable to save tax details",
+            "allTaxDetailsFetchError": "No tax details found",
+            "taxDetailsDeleteError": "Unable to delete city"
+          },
+          "head": {
+            "taxDetails": "Tax Details"
+          }
+        },
+        "label": {
+          "taxName": "Tax Name",
+          "taxDescription": "Tax Description",
+          "percentage": "Percentage"
+        }
+      },
+      "userRegistration": {
+        "label": {
+          "firstName": "First Name",
+          "lastName": "Last Name",
+          "dateOfBirth": "Date of Birth",
+          "email": "Email",
+          "phoneNumber": "Phone Number",
+          "role": "Role",
+          "none": "None",
+          "Password": "Password",
+          "gender": "Gender",
+          "male": "Male",
+          "female": "Female",
+          "transGender": "TransGender",
+          "others": "Others"
+        }
+      }
+    },
+    "configuration": {}
   }
 }
