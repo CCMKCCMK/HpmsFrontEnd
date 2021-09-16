@@ -26,7 +26,14 @@
   <div class="clr-row">
     <div class="clr-col-md-6">
       <clr-checkbox-wrapper class="cs-checkbox">
-        <input type="checkbox" clrCheckbox name="useCameraUpload" (change)="onCameraUploadChange($event)" />
+        <input
+          type="checkbox"
+          clrCheckbox
+          id="useCameraUpload"
+          name="useCameraUpload"
+          #useCameraUpload
+          (change)="onCameraUploadChange($event)"
+        />
         <label>Use Camera Upload</label>
       </clr-checkbox-wrapper>
       <div *ngIf="!useCameraUpload">

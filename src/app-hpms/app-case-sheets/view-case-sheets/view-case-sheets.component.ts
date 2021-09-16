@@ -6,6 +6,7 @@ import { Extension } from '@shared/extensions/extension';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
+import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { concatMap, filter } from 'rxjs/operators';
 import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
@@ -57,6 +58,10 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
         .subscribe(() => this.loadGrid());
       return;
     }
+    if (selectedRow.action === ContextMenuConstants.Ids.DownloadFile) {
+      this.downloadFile();
+      return;
+    }
     this.openDialog(false);
   }
   openDialog(isNew): void {
@@ -81,18 +86,16 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
       this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.fileNotFound);
       return;
     }
-    if (!(splitPath.indexOf(',') > -1)) {
-      this.patientCaseSheetService.download(fileCsvPaths);
-      return;
-    }
-    var splitPath = fileCsvPaths.split(',');
-    if (splitPath.length > 0) {
+    const splitPath = fileCsvPaths.split(',');
+    if (splitPath?.length > 0) {
       splitPath.forEach(filePath => {
         if (filePath && filePath.length > 5) {
           this.patientCaseSheetService.download(filePath);
         }
       });
+      return;
     }
+    this.patientCaseSheetService.download(fileCsvPaths);
   }
 
   private defineGridConfig() {

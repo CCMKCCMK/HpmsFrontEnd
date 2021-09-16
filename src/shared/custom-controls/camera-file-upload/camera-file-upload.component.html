@@ -12,8 +12,11 @@
   <div class="clr-row">
     <div class="clr-col-md-12 img-preview">
       <ul>
-        <li *ngFor="let c of captures">
+        <li *ngFor="let c of captures; let idx = index">
           <div class="img-wrapper">
+            <button class="btn btn-icon" (click)="deleteCapturedImage(idx)">
+              <clr-icon shape="trash"></clr-icon>
+            </button>
             <img class="inner-img" src="{{ c }}" height="50" />
           </div>
         </li>

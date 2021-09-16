@@ -78,10 +78,10 @@ export const ApiUrl = {
       updateBookingStatus: 'patientBooking/updateBookingStatus/{bookingId}?status='
     },
     CaseSheet: {
-      save: 'patientCase/save',
-      get: 'patientCase/get/{id}',
-      all: 'patientCase/all',
-      delete: 'patientCase/delete/{id}'
+      save: 'patientCaseSheet/save',
+      get: 'patientCaseSheet/get/{id}',
+      all: 'patientCaseSheet/all',
+      delete: 'patientCaseSheet/delete/{id}'
     }
   },
   TaxMaster: {
@@ -351,8 +351,8 @@ export const ApiUrl = {
       moveMedicineToPharmacy: 'purchaseOrderDetails/moveMedicineToPharmacy'
     }
   },
-  Chat:{
-    ItemsList:'Chat/Items/{userId}',
-    ChatHub:'hpmsHub'
+  Chat: {
+    ItemsList: 'Chat/Items/{userId}',
+    ChatHub: 'hpmsHub'
   }
 };
