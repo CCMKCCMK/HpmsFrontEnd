@@ -16,6 +16,7 @@ import { SafePipe } from 'reusables/custompipes/safe.pipe';
 import { TreeListComponent } from './tree-list/tree-list.component';
 import { CameraFileUploadComponent } from './camera-file-upload/camera-file-upload.component';
 import { SignaturePadComponent } from './signature-pad/signature-pad.component';
+import { TranslateModule } from '@ngx-translate/core';
 @NgModule({
   declarations: [
     HpmsGridComponent,
@@ -31,7 +32,7 @@ import { SignaturePadComponent } from './signature-pad/signature-pad.component';
     CameraFileUploadComponent,
     SignaturePadComponent
   ],
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, NgSelectModule, ClarityModule, SnotifyModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, NgSelectModule, ClarityModule, SnotifyModule, TranslateModule],
   providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],
   exports: [
     HpmsGridComponent,

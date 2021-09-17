@@ -25,6 +25,19 @@ export class SnackBarService {
     return from(this.dialogService.confirm(message, title, okButtonText, cancelButtonText)).pipe(catchError(() => of(false)));
   }
 
+  public simpleConfirmationUniversel(
+    message: TranslateModel,
+    title: TranslateModel,
+    okButtonText?: TranslateModel,
+    cancelButtonText?: TranslateModel
+  ): Observable<boolean> {
+    const messageVal = this.languageService.translate(message.key, message.params);
+    const titleVal = this.languageService.translate(title.key, title.params);
+    const okButtonTextVal = !okButtonText || this.languageService.translate(okButtonText.key, okButtonText.params);
+    const cancelButtonTextVal = !cancelButtonText || this.languageService.translate(cancelButtonText.key, cancelButtonText.params);
+    return this.simpleConfirmation(messageVal, titleVal, okButtonTextVal, cancelButtonTextVal);
+  }
+
   successNotificationUniversel(head: TranslateModel, body: TranslateModel): void {
     const headVal = !head || this.languageService.translate(head.key, head.params);
     const bodyVal = !body || this.languageService.translate(body.key, body.params);

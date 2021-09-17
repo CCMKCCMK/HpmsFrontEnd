@@ -5,7 +5,6 @@ import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { TaxMasterConstant } from '../constants/tax-master.constant';
 import { TaxMaster } from '../model/tax-master.model';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 
@@ -15,17 +14,22 @@ export class TaxMasterService {
   save(data: TaxMaster) {
     return this.baseService.post(ApiUrl.TaxMaster.save, data).pipe(
       map(() => {
-        this.snackBarService.successNotification('Tax Details', TaxMasterConstant.message.success.saveTaxDetails);
+        this.snackBarService.successNotificationUniversel(
+          { key: 'admin.admin.taxMaster.message.head.taxDetails' },
+          {
+            key: 'admin.admin.taxMaster.message.success.saveTaxDetails'
+          }
+        );
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, TaxMasterConstant.message.error.saveTaxDetailsError);
+        return this.helperService.catchHttpError(err, 'admin.admin.taxMaster.message.error.saveTaxDetailsError');
       })
     );
   }
   getAll(): Observable<TaxMaster[]> {
     return this.baseService.get<TaxMaster[]>(ApiUrl.TaxMaster.getAll).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, TaxMasterConstant.message.error.allTaxDetailsFetchError);
+        return this.helperService.catchHttpError(err, 'admin.admin.taxMaster.message.error.allTaxDetailsFetchError');
       })
     );
   }
@@ -33,7 +37,7 @@ export class TaxMasterService {
     const url = ApiUrl.TaxMaster.get.replace('{id}', id);
     return this.baseService.get<TaxMaster>(url).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, TaxMasterConstant.message.error.allTaxDetailsFetchError);
+        return this.helperService.catchHttpError(err, 'admin.admin.taxMaster.message.error.allTaxDetailsFetchError');
       })
     );
   }
@@ -41,10 +45,13 @@ export class TaxMasterService {
     const url = ApiUrl.TaxMaster.delete.replace('{id}', id);
     return this.baseService.delete(url).pipe(
       map(() => {
-        this.snackBarService.successNotification('Tax Details', TaxMasterConstant.message.success.taxDetailsDeleteSuccessFull);
+        this.snackBarService.successNotificationUniversel(
+          { key: 'admin.admin.taxMaster.message.head.taxDetails' },
+          { key: 'admin.admin.taxMaster.message.success.taxDetailsDeleteSuccessFull' }
+        );
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, TaxMasterConstant.message.error.taxDetailsDeleteError);
+        return this.helperService.catchHttpError(err, 'admin.admin.taxMaster.message.error.taxDetailsDeleteError');
       })
     );
   }

@@ -4,7 +4,6 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { map, catchError } from 'rxjs/operators';
 import { HelperService } from '@shared/services/helper.service';
-import { AdminConstants } from '../admin/constants/admin.constants';
 import { Observable } from 'rxjs';
 import { DoctorRegistration } from '../admin/user-registration/DoctorRegistration';
 import { Role } from '../admin/role/Role';
@@ -17,48 +16,54 @@ export class AdminDashboardService {
   deleteUser(id) {
     return this.baseService.delete(ApiUrl.deleteUser + id).pipe(
       map(() => {
-        this.snackBarService.successNotification('User', AdminConstants.message.success.userSuccessFull);
+        this.snackBarService.successNotificationUniversel(
+          { key: 'admin.admin.message.head.user' },
+          { key: 'admin.admin.message.success.userSuccessFull' }
+        );
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, AdminConstants.message.error.userError);
+        return this.helperService.catchHttpError(err, 'admin.admin.message.error.userError');
       })
     );
   }
   deleteDisease(id) {
     return this.baseService.delete(ApiUrl.deleteDiagonistics + id).pipe(
       map(() => {
-        this.snackBarService.successNotification('Disease', AdminConstants.message.success.diseaseSuccessFull);
+        this.snackBarService.successNotificationUniversel(
+          { key: 'admin.admin.message.head.disease' },
+          { key: 'admin.admin.message.success.diseaseSuccessFull' }
+        );
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, AdminConstants.message.error.diseaseError);
+        return this.helperService.catchHttpError(err, 'admin.admin.message.error.diseaseError');
       })
     );
   }
   getRoles(): Observable<Role[]> {
     return this.baseService.get<Role[]>(ApiUrl.getAllRoles).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, AdminConstants.message.error.allRolesFetchError);
+        return this.helperService.catchHttpError(err, 'admin.admin.message.error.allRolesFetchError');
       })
     );
   }
   getDiseases(): Observable<Disease[]> {
     return this.baseService.get<Disease[]>(ApiUrl.getAllDiagnostics).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, AdminConstants.message.error.allDiseasesFetchError);
+        return this.helperService.catchHttpError(err, 'admin.admin.message.error.allDiseasesFetchError');
       })
     );
   }
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, AdminConstants.message.error.gridSettingsError);
+        return this.helperService.catchHttpError(err, 'admin.admin.message.error.gridSettingsError');
       })
     );
   }
   getUsers(): Observable<DoctorRegistration[]> {
     return this.baseService.get<DoctorRegistration[]>(ApiUrl.getAllUsers + QueryFilterAttribute.none + '/' + null).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, AdminConstants.message.error.allUsersFetchError);
+        return this.helperService.catchHttpError(err, 'admin.admin.message.error.allUsersFetchError');
       })
     );
   }
