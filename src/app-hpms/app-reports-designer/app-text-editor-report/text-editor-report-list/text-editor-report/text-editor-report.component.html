@@ -40,3 +40,45 @@
     </div>
   </div>
 </form>
+<div class="clr-row">
+  <div class="clr-col-6">
+    <clr-checkbox-wrapper class="cs-checkbox">
+      <input
+        type="checkbox"
+        clrCheckbox
+        id="usePatientSignature"
+        name="usePatientSignature"
+        #usePatientSignature
+        [(ngModel)]="usePatientSign"
+        (change)="onUsePatientSignature($event)"
+      />
+      <label>Use Patient Signature</label>
+    </clr-checkbox-wrapper>
+    <hpms-signature-pad
+      #patientSignature
+      [defaultSign]="patientSignatureUrl"
+      (signatureClick)="onPatienSignatureClick($event)"
+      *ngIf="usePatientSign"
+    ></hpms-signature-pad>
+  </div>
+  <div class="clr-col-6">
+    <clr-checkbox-wrapper class="cs-checkbox">
+      <input
+        type="checkbox"
+        clrCheckbox
+        id="useDoctorSignature"
+        name="useDoctorSignature"
+        #useDoctorSignature
+        [(ngModel)]="useDoctorSign"
+        (change)="onUseDoctorSignature($event)"
+      />
+      <label>Use Doctor Signature</label>
+    </clr-checkbox-wrapper>
+    <hpms-signature-pad
+      #doctorSignature
+      [defaultSign]="doctorSignatureUrl"
+      (signatureClick)="onDoctorSignatureClick($event)"
+      *ngIf="useDoctorSign"
+    ></hpms-signature-pad>
+  </div>
+</div>

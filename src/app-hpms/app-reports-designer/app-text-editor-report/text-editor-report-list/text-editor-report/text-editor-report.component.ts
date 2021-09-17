@@ -21,6 +21,10 @@ export class TextEditorReportComponent implements OnInit {
   allTemplates: RichTextReportTemplate[] = [];
   isenabled: boolean;
   htmlString: string;
+  private _usePatientSignature: boolean = false;
+  private _useDoctorSignature: boolean = false;
+  private _patientSignatureUrl = '';
+  private _doctorSignatureUrl = '';
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -45,6 +49,10 @@ export class TextEditorReportComponent implements OnInit {
     this.formGroup.controls['contact'].setValue(this.data?.contact);
     this.htmlString = this.data?.htmlstring;
     this.formGroup.controls['htmlstring'].setValue(this.htmlString);
+    this._useDoctorSignature = Boolean(this.data?.doctorSignature);
+    this._usePatientSignature = Boolean(this.data?.patientSignature);
+    this._patientSignatureUrl = this.data?.patientSignature;
+    this._doctorSignatureUrl = this.data?.doctorSignature;
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getRichTextReportForm();
@@ -72,6 +80,12 @@ export class TextEditorReportComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
+    if (this._usePatientSignature && this._patientSignatureUrl) {
+      data['patientSignature'] = this._patientSignatureUrl;
+    }
+    if (this._useDoctorSignature && this._doctorSignatureUrl) {
+      data['doctorSignature'] = this._doctorSignatureUrl;
+    }
     this.textEditorReportService.save(data).subscribe(() => {
       if (data?.rtid > 0) {
         this.closeEdit.emit(true);
@@ -86,6 +100,18 @@ export class TextEditorReportComponent implements OnInit {
   get isEdit() {
     return this.data && this.data?.rtid > 0;
   }
+  set usePatientSign(value) {
+    this._usePatientSignature = value;
+  }
+  get usePatientSign() {
+    return this._usePatientSignature;
+  }
+  set useDoctorSign(value) {
+    this._useDoctorSignature = value;
+  }
+  get useDoctorSign() {
+    return this._useDoctorSignature;
+  }
   print() {
     const reportName = this.formGroup.controls['reportname']?.value;
     this.textEditorPrintingService.print(this.formGroup.controls['htmlstring']?.value, `${reportName}.pdf`);
@@ -93,6 +119,24 @@ export class TextEditorReportComponent implements OnInit {
   }
   get enableReportPrint() {
     return Boolean(this.formGroup?.controls['htmlstring']?.value);
+  }
+  get patientSignatureUrl(): string {
+    return this._patientSignatureUrl;
+  }
+  get doctorSignatureUrl(): string {
+    return this._doctorSignatureUrl;
+  }
+  onUsePatientSignature($event) {
+    this._usePatientSignature = $event?.target?.checked;
+  }
+  onUseDoctorSignature($event) {
+    this._useDoctorSignature = $event?.target?.checked;
+  }
+  onPatienSignatureClick($event) {
+    this._patientSignatureUrl = $event;
+  }
+  onDoctorSignatureClick($event) {
+    this._doctorSignatureUrl = $event;
   }
   private loadDefaults() {
     this.textEditorReportTemplateService.all().subscribe(data => {

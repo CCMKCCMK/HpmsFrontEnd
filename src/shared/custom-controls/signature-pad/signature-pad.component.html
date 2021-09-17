@@ -1,0 +1,15 @@
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <br />
+    <canvas #signPad width="450" height="150" (mousedown)="onMouseDown($event)" (mousemove)="onMouseMove($event)"></canvas>
+    <img [src]="readOnlySign" *ngIf="readOnlySign" />
+  </div>
+</div>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <button class="btn btn-icon" (click)="clear()">
+      <clr-icon shape="times-circle"></clr-icon>
+    </button>
+    <button class="btn btn-icon" (click)="save()"><clr-icon shape="upload"></clr-icon></button>
+  </div>
+</div>

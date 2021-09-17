@@ -3,4 +3,6 @@ export interface RichTextReport {
   reportname: string;
   contact: string;
   htmlstring: string;
+  patientSignature?: string;
+  doctorSignature?: string;
 }
