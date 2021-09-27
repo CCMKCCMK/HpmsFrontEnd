@@ -25,7 +25,6 @@ export class ViewMedicalBillTemplateComponent extends BaseFields implements OnIn
   contextMenuItems = [];
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
   private _displayId = '';
-  private _showDrug = false;
   constructor(
     private medicalBillTemplateService: MedicalBillTemplateService,
     private confirmDialogService: ConfirmDialogService,
@@ -71,9 +70,6 @@ export class ViewMedicalBillTemplateComponent extends BaseFields implements OnIn
     }
     this.openDialog(false, true);
   }
-  get showDrug() {
-    return this._showDrug;
-  }
 
   loadMedicalBillTemplate() {
     this.allGridData = [];
@@ -96,12 +92,6 @@ export class ViewMedicalBillTemplateComponent extends BaseFields implements OnIn
       )
       .subscribe();
   }
-  openNewDrugDialog() {
-    this._showDrug = false;
-    setTimeout(() => {
-      this._showDrug = true;
-    }, 300);
-  }
 
   get displayId() {
     return this._displayId;
@@ -109,7 +99,6 @@ export class ViewMedicalBillTemplateComponent extends BaseFields implements OnIn
 
   onModalClose($event) {
     this._displayId = '';
-    this._showDrug = false;
     if ($event?.id === 'mbillTemplateModel') {
       this.loadDefault();
     }

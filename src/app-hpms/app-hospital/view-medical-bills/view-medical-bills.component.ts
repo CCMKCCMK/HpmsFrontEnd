@@ -30,7 +30,6 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.createdDate;
   grandTotal: number;
   private _showBill = false;
-  private _showDrug = false;
   constructor(
     private medicalBillService: MedicalBillService,
     private fieldHelperService: FieldHelperService,
@@ -77,9 +76,6 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     }
     this.openDialog(false);
   }
-  get showDrug() {
-    return this._showDrug;
-  }
 
   loadMedicalBill() {
     this.allGridData = [];
@@ -111,12 +107,6 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
       )
       .subscribe();
   }
-  openNewDrugDialog() {
-    this._showDrug = false;
-    setTimeout(() => {
-      this._showDrug = true;
-    }, 300);
-  }
   get showTotal(): boolean {
     return this.queryFilterAttribute && this.queryFilterAttribute === QueryFilterAttribute.createdDate;
   }
@@ -135,7 +125,6 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
 
   onModalClose($event) {
     this._showBill = false;
-    this._showDrug = false;
     if ($event?.id === 'mbillModel') {
       this.loadByDate();
     }

@@ -175,10 +175,6 @@ export class PrescriptionTemplateComponent implements OnInit {
       })
     );
   }
-  openNewDrugDialog() {
-    this._modalId = '';
-    this.openModal('drugModel');
-  }
   openNewDrugFrequency() {
     this._modalId = '';
     this.openModal('frequencyModal');

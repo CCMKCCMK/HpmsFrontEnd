@@ -6,11 +6,8 @@ import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { DrugTax } from './model/drug-tax.model';
 import { TaxMasterService } from 'app-hpms/app-admin/admin/tax-master/service/tax-master.service';
 import { TaxMaster } from 'app-hpms/app-admin/admin/tax-master/model/tax-master.model';
-import { forkJoin } from 'rxjs';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
-import { map, tap } from 'rxjs/operators';
-import { SnackBarService } from '@shared/services/snack.bar.service';
-import { DrugsConstants } from '../constants/drugs-constants';
+import { map } from 'rxjs/operators';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DrugDosage } from 'app-hpms/app-admin/prescription-management/model/drug-dosage.model';
 import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
@@ -27,6 +24,11 @@ import { SelectModel } from 'app-hpms/commons/model/select.model';
   providers: [DrugsService, TaxMasterService, DrugDosageService, VendorManagementService]
 })
 export class DrugsComponent implements OnInit {
+  @Input() set dataSource(value: any) {
+    this.data = value;
+    this.loadDefaults();
+  }
+  @Output() closeEdit = new EventEmitter<boolean>();
   formGroup: FormGroup;
   dt = new Date();
   expiryMinDate: Date;
@@ -46,19 +48,13 @@ export class DrugsComponent implements OnInit {
   allVendors: SelectModel[] = [];
   selectedVendor: number;
   vendorKeys: AppSelectOptionKeys = { textField: 'text', valueField: 'value' };
-  @Input() set dataSource(value: any) {
-    this.data = value;
-    this.loadDefaults();
-  }
-  @Output() closeEdit = new EventEmitter<boolean>();
+  private _orderBeforeEdit = 0;
   constructor(
     private drugsService: DrugsService,
     private formBuilderService: HpmsFormBuilderService,
     private drugDosageService: DrugDosageService,
     private taxMasterService: TaxMasterService,
-    private snackBarService: SnackBarService,
-    private routeAccessPermissionService: RouteAccessPermissionService,
-    private vendorManagementService: VendorManagementService
+    private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.drugs);
   }
@@ -67,29 +63,19 @@ export class DrugsComponent implements OnInit {
     this.loadDefaults();
   }
   dataForm() {
-    // this.selectedManufacturingDate = this.data.manufactureDate
-    //   ? new Date(this.data.manufactureDate)
-    //   : new Date(this.dt.getFullYear() - 1, 1, 1);
     this.selectedExpiryDate = this.data.expiryDate ? new Date(this.data.expiryDate) : new Date(this.dt.getFullYear() + 1, 1, 1);
-    // this.selectedOrderDate = this.data.orderDate ? new Date(this.data.orderDate) : new Date();
+    this.selectedManufacturingDate = this.data.manufactureDate ? new Date(this.data.manufactureDate) : new Date();
+    this.selectedOrderDate = this.data.orderDate ? new Date(this.data.orderDate) : new Date();
     this.selectedTax = this.data?.taxIds;
+    this._orderBeforeEdit = this.data?.availableOrder;
     this.formGroup.controls['drugName'].setValue(this.data.drugName ? this.data.drugName : '');
     this.formGroup.controls['manufactureDate'].setValue(this.selectedManufacturingDate);
     this.formGroup.controls['expiryDate'].setValue(this.selectedExpiryDate);
     this.formGroup.controls['orderDate'].setValue(this.selectedOrderDate);
-    // this.formGroup.controls['buyingPrice'].setValue(this.data.buyingPrice ? this.data.buyingPrice.toString() : '');
-    this.formGroup.controls['sellingPrice'].setValue(this.data.sellingPrice ? this.data.sellingPrice.toString() : '');
-    // this.formGroup.controls['orderCount'].setValue(this.data.orderCount ? this.data.orderCount.toString() : '');
-    this.formGroup.controls['rackNumber'].setValue(this.data.rackNumber ? this.data.rackNumber.toString() : '');
-    //  this.selectedVendor = this.data.vendorid ? this.data.vendorid : -1;
-    this.formGroup.controls['vendorid'].setValue(this.selectedVendor);
-    // this.formGroup.controls['baseorder'].setValue(this.data.baseorder ? this.data.baseorder : '');
-    // this.formGroup.controls['strength'].setValue(this.data.strength ? this.data.strength : '');
-    // this.formGroup.controls['conversionfactor'].setValue(this.data.conversionfactor ? this.data.conversionfactor : '');
-    // this.formGroup.controls['freecount'].setValue(this.data.freecount ? this.data.freecount : '');
-    // this.formGroup.controls['newFreecount'].setValue(this.data?.newFreecount);
-    // this.formGroup.controls['discountpercent'].setValue(this.data.discountpercent ? this.data.discountpercent : '');
-    // this.formGroup.controls['discountvalue'].setValue(this.data.discountvalue ? this.data.discountvalue : '');
+    this.formGroup.controls['buyingPrice'].setValue(this.data?.buyingPrice);
+    this.formGroup.controls['sellingPrice'].setValue(this.data?.sellingPrice);
+    this.formGroup.controls['availableOrder'].setValue(this.data?.availableOrder);
+    this.formGroup.controls['rackNumber'].setValue(this.data?.rackNumber);
     this.formGroup.controls['batchno'].setValue(this.data?.batchno);
   }
   createForm() {
@@ -101,12 +87,11 @@ export class DrugsComponent implements OnInit {
   onSubmit(drug: Drugs) {
     if (this.data && this.data.drugId > 0) {
       drug.drugId = this.data.drugId;
-      // drug.orderCount = this.data.orderCount;
+      const newOrder = drug?.newOrder + this._orderBeforeEdit;
+      drug.availableOrder = newOrder;
     }
-    // drug.vendorid = this.selectedVendor || null;
     drug.taxIds = this.selectedTax;
-    const isValidDrug = this.validateDrugDosage();
-    if (!this.formGroup.valid || !isValidDrug) {
+    if (!this.formGroup.valid) {
       return;
     }
     this.drugsService.saveDrugs(drug).subscribe(() => {
@@ -127,7 +112,7 @@ export class DrugsComponent implements OnInit {
       this.selectedVendor = $event.value;
     }
   }
-  get disableOrder() {
+  get isEditItem() {
     return this.data && this.data.drugId > 0;
   }
   private loadDefaults() {
@@ -136,10 +121,9 @@ export class DrugsComponent implements OnInit {
     this.expiryMinDate = new Date(this.dt.getFullYear(), 1, 1);
     const expMxDate = '01/01/' + this.dt.getFullYear() + 10;
     this.expiryMaxDate = new Date(expMxDate);
-
     this.createForm();
-    forkJoin([this.taxMasterService.getAll(), this.loadDrugDosage(), this.loadVendors()]).subscribe(response => {
-      this.allTaxDetails = response[0];
+    this.taxMasterService.getAll().subscribe(response => {
+      this.allTaxDetails = response;
       if (this.data?.drugId > 0) {
         this.dataForm();
       }
@@ -158,20 +142,5 @@ export class DrugsComponent implements OnInit {
       this.selectedDrugDosageValue = this.data.dosagepower ? this.data.dosagepower : undefined;
       this.formGroup.controls['dosagepower'].setValue(this.selectedDrugDosageValue);
     }
-  }
-  private validateDrugDosage(): boolean {
-    const dosageValue = this.formGroup.controls['dosagepower'].value;
-    if (!dosageValue || dosageValue === '-1') {
-      this.snackBarService.errorNotification('Drug', DrugsConstants.message.error.selectDrugDosageError);
-      return false;
-    }
-    return true;
-  }
-  private loadVendors() {
-    return this.vendorManagementService.getVendorList().pipe(
-      tap(vendors => {
-        this.allVendors = vendors;
-      })
-    );
   }
 }

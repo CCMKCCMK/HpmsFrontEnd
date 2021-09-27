@@ -1,10 +1,14 @@
 export interface Drugs {
   drugId: number;
   drugName: string;
+  orderDate?: string;
   expiryDate?: string;
+  manufactureDate?: string;
   isExpired?: boolean;
+  buyingPrice?: number;
   sellingPrice?: number;
   availableOrder?: number;
+  newOrder?: number;
   rackNumber?: string | null;
   strength?: string | null;
   dosagepower?: string | null;

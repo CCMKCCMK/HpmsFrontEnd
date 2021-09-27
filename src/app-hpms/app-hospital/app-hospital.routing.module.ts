@@ -10,6 +10,7 @@ import { ViewBookingsComponent } from './patient-management/view-bookings/view-b
 import { ViewMedicalBillsComponent } from './view-medical-bills/view-medical-bills.component';
 import { PageNotFoundComponent } from 'app-hpms/page-not-found/page-not-found.component';
 import { PatientBookingQueueComponent } from './patient-management/view-bookings/patient-booking-queue/patient-booking-queue.component';
+import { PharmacyStockComponent } from './view-drugs/pharmacy-stock/pharmacy-stock.component';
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -27,6 +28,7 @@ export const HospitalRouting: Routes = [
       { path: 'prescription', component: ViewPrescriptionsComponent },
       { path: 'laboratoryBill', component: ViewLaboratoryBillsComponent },
       { path: 'drugs', component: ViewDrugsComponent },
+      { path: 'pharmacyStock', component: PharmacyStockComponent },
       { path: 'medicalTest', component: ViewMedicalTestsComponent },
       { path: 'caseSheets', loadChildren: () => import('../app-case-sheets/app-case-sheets.module').then(m => m.AppCaseSheetsModule) },
       {

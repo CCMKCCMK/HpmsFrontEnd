@@ -156,16 +156,6 @@
 </div>
 
 <hpms-sliding-modal
-  [displayModal]="modalId === 'drugModel'"
-  [modalId]="'drugModel'"
-  [modalTitle]="'Drug'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose()"
->
-  <hpms-drugs [dataSource]="drug" *ngIf="modalId === 'drugModel'" (closeEdit)="onModalClose($event)"></hpms-drugs>
-</hpms-sliding-modal>
-<hpms-sliding-modal
   [displayModal]="modalId === 'frequencyModal'"
   [modalId]="'frequencyModal'"
   [modalTitle]="'Frequency'"

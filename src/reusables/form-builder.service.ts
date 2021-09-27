@@ -12,17 +12,9 @@ export class HpmsFormBuilderService {
       orderDate: ['', [Validators.required]],
       buyingPrice: ['', [Validators.required]],
       sellingPrice: ['', [Validators.required]],
-      orderCount: [0, [Validators.min(1)]],
+      availableOrder: [0, [Validators.min(1)]],
+      newOrder: [0, [Validators.min(0)]],
       rackNumber: ['', [Validators.required]],
-      vendorid: [''],
-      baseorder: [0, [Validators.min(1)]],
-      strength: [''],
-      dosagepower: [''],
-      conversionfactor: ['', [Validators.required, Validators.min(1)]],
-      freecount: ['', [Validators.required]],
-      newFreecount: ['', [Validators.required]],
-      discountpercent: ['', [Validators.required]],
-      discountvalue: ['', [Validators.required]],
       batchno: ['', [Validators.required]]
     });
     return formGroup;

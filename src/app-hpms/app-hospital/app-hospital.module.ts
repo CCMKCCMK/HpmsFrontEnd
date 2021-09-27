@@ -34,6 +34,7 @@ import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.m
 import { PatientBookingQueueComponent } from './patient-management/view-bookings/patient-booking-queue/patient-booking-queue.component';
 import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
 import { TranslateModule } from '@ngx-translate/core';
+import { PharmacyStockComponent } from './view-drugs/pharmacy-stock/pharmacy-stock.component';
 
 const modules = [
   CommonModule,
@@ -65,6 +66,7 @@ const components = [
   ViewMedicalBillsComponent,
   ViewPrescriptionsComponent,
   ViewDrugsComponent,
+  PharmacyStockComponent,
   ViewMedicalTestsComponent,
   HospitalHeaderComponent,
   LaboratoyHeaderComponent,

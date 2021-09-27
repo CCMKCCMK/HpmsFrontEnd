@@ -112,10 +112,6 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
       )
       .subscribe();
   }
-  openNewDrugDialog() {
-    this._modalId = '';
-    this.openModal('drugModel');
-  }
   openNewDrugFrequency() {
     this._modalId = '';
     this.openModal('frequencyModal');

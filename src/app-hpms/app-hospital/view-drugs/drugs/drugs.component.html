@@ -91,65 +91,34 @@
           </div>
         </div>
         <div class="clr-row">
-          <div class="clr-col-md-4">
+          <div class="clr-col-md-4" *ngIf="!isEditItem">
             <clr-input-container>
               <label>Order Count</label>
               <input
                 clrInput
                 placeholder="Order Count"
                 type="number"
-                formControlName="orderCount"
-                [disabled]="disableOrder ? 'disabled' : undefined"
+                formControlName="availableOrder"
               />
-              <clr-control-error *ngIf="!formGroup.controls['orderCount'].valid && formGroup.controls['orderCount'].touched">
+              <clr-control-error *ngIf="!formGroup.controls['availableOrder'].valid && formGroup.controls['availableOrder'].touched">
                 {{ getErrorMessage() }}
               </clr-control-error>
             </clr-input-container>
           </div>
-          <div class="clr-col-md-4" *ngIf="disableOrder">
+          <div class="clr-col-md-4"  *ngIf="isEditItem">
             <clr-input-container>
-              <label>New Order Count</label>
-              <input clrInput placeholder="New Order Count" type="number" formControlName="baseorder" />
-              <clr-control-error *ngIf="!formGroup.controls['baseorder'].valid && formGroup.controls['baseorder'].touched">
+              <label>Order Count</label>
+              <input
+                clrInput
+                placeholder="Order Count"
+                type="number"
+                formControlName="newOrder"
+              />
+              <clr-control-error *ngIf="!formGroup.controls['newOrder'].valid && formGroup.controls['newOrder'].touched">
                 {{ getErrorMessage() }}
               </clr-control-error>
             </clr-input-container>
           </div>
-          <div class="clr-col-md-4">
-            <clr-input-container>
-              <label>Conversion Factor</label>
-              <input clrInput placeholder="Conversion Factor" type="number" formControlName="conversionfactor" />
-              <clr-control-error *ngIf="!formGroup.controls['conversionfactor'].valid && formGroup.controls['conversionfactor'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-input-container>
-          </div>
-        </div>
-        <div class="clr-row">
-          <div class="clr-col-md-4">
-            <clr-input-container *ngIf="!data || data.drugId === 0">
-              <label>Free Items</label>
-              <input clrInput placeholder="Free Items" type="number" formControlName="freecount" />
-            </clr-input-container>
-            <clr-input-container *ngIf="data && data.drugId > 0">
-              <label>Free Items</label>
-              <input clrInput placeholder="Free Items" type="number" formControlName="newFreecount" />
-            </clr-input-container>
-          </div>
-          <div class="clr-col-md-4">
-            <clr-input-container>
-              <label>Discount Price</label>
-              <input clrInput placeholder="Discount Price" type="number" formControlName="discountvalue" />
-            </clr-input-container>
-          </div>
-          <div class="clr-col-md-4">
-            <clr-input-container>
-              <label>Discount Percentage</label>
-              <input clrInput placeholder="Discount Percentage" type="number" formControlName="discountpercent" />
-            </clr-input-container>
-          </div>
-        </div>
-        <div class="clr-row">
           <div class="clr-col-md-4">
             <clr-input-container>
               <label>Rack Number</label>
@@ -172,7 +141,7 @@
       </fieldset>
     </div>
     <div class="clr-col-md-4">
-      <fieldset class="form-fs-border">
+      <!-- <fieldset class="form-fs-border">
         <legend class="form-fs-border">Drug Dosage & Strength</legend>
         <div class="control-group">
           <clr-input-container>
@@ -187,8 +156,8 @@
             </select>
           </clr-select-container>
         </div>
-      </fieldset>
-      <fieldset class="form-fs-border">
+      </fieldset> -->
+      <!-- <fieldset class="form-fs-border">
         <legend class="form-fs-border">Vendor Details</legend>
         <div class="control-group">
           <hpms-app-select-search
@@ -199,7 +168,7 @@
           >
           </hpms-app-select-search>
         </div>
-      </fieldset>
+      </fieldset> -->
       <fieldset class="form-fs-border tax-details">
         <legend class="form-fs-border">Tax Details</legend>
         <div class="control-group">

@@ -72,6 +72,7 @@ export enum RoutePaths {
   vendorManagement = 'Vendor Management',
   prescription = 'Prescription',
   drugs = 'Drugs',
+  pharmacyStock='Pharmacy Stock',
   medicalTest = 'Medical Test',
   reportDesignerMaster = 'Report Designer Master',
   reportDesignerDetails = 'Report Designer Details',
