@@ -53,7 +53,7 @@ export class UserPermissionMappingComponent extends RoutePermissionHelper implem
       .getMenusByUserId(this.selectedUser.loginId)
       .pipe(
         tap(defaultSelectedMenus => {
-          if (defaultSelectedMenus && defaultSelectedMenus.length > 0) {
+          if (defaultSelectedMenus && defaultSelectedMenus?.length > 0) {
             this.defaultSelectedMenus = defaultSelectedMenus.filter(x => x.isSelected);
           }
         }),
