@@ -7,20 +7,22 @@ import { catchError, map, concatMap } from 'rxjs/operators';
 
 import { MedicalBillConstants } from '../constants/medical-bill-constants';
 import { MedicalBilling, MedicalBillingDetails } from '../model/medical-billing';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 
 @Injectable()
 export class MedicalBillService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
-  save(medicalBilling: MedicalBilling) {
+  save(medicalBilling: MedicalBilling): Observable<any> {
     return this.baseService.post(ApiUrl.saveMedicalBill, medicalBilling).pipe(
       concatMap(() => this.updateDrugOrder(medicalBilling.medicalBillingDetails)),
       map(() => {
         this.snackBarService.successNotification('Medical Bill', MedicalBillConstants.message.success.savedMessage);
+        return of(true);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, MedicalBillConstants.message.error.saveError);
+        this.helperService.displayHttpError(err, MedicalBillConstants.message.error.saveError);
+        return of(false);
       })
     );
   }

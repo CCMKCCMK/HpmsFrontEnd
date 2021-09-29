@@ -2,12 +2,10 @@ import { Injectable } from '@angular/core';
 import { HttpEvent, HttpInterceptor, HttpHandler, HttpRequest, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
-
 import { LoaderService } from '../services/loader.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { AppConstants, GlobalConstant } from 'app-hpms/constants/App.Constants';
-import { ToastNotificationType } from '@shared/models/toast-notification-type';
 
 @Injectable()
 export class LoaderInterceptor implements HttpInterceptor {
@@ -32,9 +30,7 @@ export class LoaderInterceptor implements HttpInterceptor {
           if (error.status === 0 || error.status === 401) {
             this.helperService.clearLocalStorage();
             this.logout();
-            setTimeout(() => {
-              this.snackBarService.infoNotification('Token Expired', 'Token Expired,Please relogin ');
-            }, 1000);
+            this.snackBarService.infoNotification('Token Expired', 'Token Expired,Please relogin ');
           }
         }
       )

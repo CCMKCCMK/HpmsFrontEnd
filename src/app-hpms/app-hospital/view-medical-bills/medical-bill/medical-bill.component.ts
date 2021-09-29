@@ -7,13 +7,15 @@ import { Observable, of } from 'rxjs';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { MedicalBillConstants } from '../constants/medical-bill-constants';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
-import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
 import { MedicalBillTemplate } from 'app-hpms/app-templates/components/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
+import { PrintAction } from '@reusables/printables/constants/print-action';
+import { MedicalBillPrintHelperService } from '../services/medical-bill-print-helper.service';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -52,7 +54,7 @@ export class MedicalBillComponent implements OnInit {
     private formBuilderService: HpmsFormBuilderService,
     private medicalBillService: MedicalBillService,
     private snackBarService: SnackBarService,
-    private pdfHelperService: PdfHelperService,
+    private medicalBillPrintHelperService: MedicalBillPrintHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
@@ -75,7 +77,7 @@ export class MedicalBillComponent implements OnInit {
     });
   }
   onPrint() {
-    this.pdfHelperService.openMedicalBill(this.editItem.billId).subscribe();
+    this.medicalBillPrintHelperService.print(this.editItem, PrintAction.open);
   }
   editItemForm() {
     this.formGroup.controls['billName'].setValue(this.editItem.billName ? this.editItem.billName.toString() : '');
@@ -176,7 +178,10 @@ export class MedicalBillComponent implements OnInit {
       return;
     }
     this.setTotalPrice(medicalBill);
-    this.medicalBillService.save(medicalBill).subscribe(() => this.closeEdit.emit(true));
+    this.medicalBillService
+      .save(medicalBill)
+      .pipe(filter(result => result))
+      .subscribe(() => this.closeEdit.emit(true));
   }
   get hasData() {
     return this.allDrugs && this.allDrugs.length > 0;

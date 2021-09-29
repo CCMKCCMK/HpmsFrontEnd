@@ -141,6 +141,16 @@ export class HelperService {
     this.snackBarService.errorNotification('', message);
     return of({});
   }
+  displayHttpError(error, defaultValue): void {
+    let message = '';
+    if (error.status && error.status === HttpStatusCodes.NotFound) {
+      message = defaultValue;
+    } else {
+      const defaultError = 'Error while processing your request, please try again later.';
+      message = error.error && error.error.message ? error.error.message : defaultError;
+    }
+    this.snackBarService.errorNotification('', message);
+  }
   getGenderList(): string[] {
     return ['Male', 'Female', 'Transgender'];
   }

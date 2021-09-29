@@ -107,10 +107,6 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
       )
       .subscribe();
   }
-  get showTotal(): boolean {
-    return this.queryFilterAttribute && this.queryFilterAttribute === QueryFilterAttribute.createdDate;
-  }
-
   private defineGridConfig() {
     this.medicalBillService.getGridSettings().subscribe(success => {
       const config = success as any;
@@ -141,11 +137,10 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     this.searchList = CommonSearch;
   }
   private setGrandTotal() {
-    if (this.showTotal && this.allGridData && this.allGridData.length > 0) {
+    if (this.allGridData?.length > 0) {
       let total = 0.0;
-
       this.allGridData.forEach(element => {
-        total += element.billAmount || 0.0;
+        total += element?.billAmount || 0.0;
       });
       this.grandTotal = total;
     }

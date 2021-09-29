@@ -15,6 +15,8 @@ import { LaboratoryBillTemplate } from 'app-hpms/app-templates/components/view-l
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
+import { LaboratoryBillPrintHelperService } from '../services/laboratory-bill-print-helper.service';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 @Component({
   selector: 'hpms-laboratory-bill',
   templateUrl: './laboratory-bill.component.html',
@@ -52,6 +54,7 @@ export class LaboratoryBillComponent implements OnInit {
     private formBuilderService: HpmsFormBuilderService,
     private snackBarService: SnackBarService,
     private pdfHelperService: PdfHelperService,
+    private laboratoryBillPrintHelperService: LaboratoryBillPrintHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.laboratoryBill);
@@ -74,7 +77,7 @@ export class LaboratoryBillComponent implements OnInit {
     });
   }
   onPrint() {
-    this.pdfHelperService.openLaboratoryBill(this.editItem.billId).subscribe();
+    this.laboratoryBillPrintHelperService.print(this.editItem, PrintAction.open);
   }
   editItemForm() {
     this.formGroup.controls['billName'].setValue(this.editItem.billName ? this.editItem.billName.toString() : '');

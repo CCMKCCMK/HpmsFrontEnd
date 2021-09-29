@@ -141,10 +141,6 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
     return this._showBill;
   }
 
-  get showTotal(): boolean {
-    return this.queryFilterAttribute && this.queryFilterAttribute === QueryFilterAttribute.createdDate;
-  }
-
   get labBillData() {
     return this.editItem;
   }
@@ -167,11 +163,11 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
     this.loadLaboratoryBill();
   }
   private setGrandTotal() {
-    if (this.showTotal && this.allGridData && this.allGridData.length > 0) {
+    if (this.allGridData?.length > 0) {
       let total = 0.0;
 
       this.allGridData.forEach(element => {
-        total += element.billAmount || 0.0;
+        total += element?.billAmount || 0.0;
       });
       this.grandTotal = total;
     }
