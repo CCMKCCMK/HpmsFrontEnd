@@ -17,7 +17,11 @@ export class PharmacyPeriodicReportComponent extends BaseFields implements OnIni
   startDate: string;
   endDate: string;
   gridData: PeriodicReport[];
-  constructor(private pharmacyReportService: PharmacyReportService, private excelService:ExcelService, private snackBarService:SnackBarService ) {
+  constructor(
+    private pharmacyReportService: PharmacyReportService,
+    private excelService: ExcelService,
+    private snackBarService: SnackBarService
+  ) {
     super();
   }
 
@@ -32,11 +36,21 @@ export class PharmacyPeriodicReportComponent extends BaseFields implements OnIni
   }
   exportToExcel() {
     if (this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0) {
-      const execlConfig = this.pharmacyReportService.getExcelConfig(this.columnDefinition, this.gridData, "Medical bills from "+ this.startDate + " to " + this.endDate);
+      const execlConfig = this.pharmacyReportService.getExcelConfig(
+        this.columnDefinition,
+        this.gridData,
+        'Medical bills from ' + this.startDate + ' to ' + this.endDate
+      );
       this.excelService.generateExcel(execlConfig);
     } else {
-      this.snackBarService.errorNotification("No Data", "There is no records to export.")
+      this.snackBarService.errorNotification('No Data', 'There is no records to export.');
     }
+  }
+  startDateChange($event) {
+    this.startDate = $event;
+  }
+  endDateChange($event) {
+    this.endDate = $event;
   }
   private loadGrid() {
     if (!this.startDate) {

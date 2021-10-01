@@ -17,6 +17,8 @@ import { TreeListComponent } from './tree-list/tree-list.component';
 import { CameraFileUploadComponent } from './camera-file-upload/camera-file-upload.component';
 import { SignaturePadComponent } from './signature-pad/signature-pad.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { DpDatePickerModule } from 'ng2-date-picker';
+import { CustomDatePickerComponent } from './custom-date-picker/custom-date-picker.component';
 @NgModule({
   declarations: [
     HpmsGridComponent,
@@ -30,9 +32,19 @@ import { TranslateModule } from '@ngx-translate/core';
     GridColumnFilterPipe,
     SafePipe,
     CameraFileUploadComponent,
-    SignaturePadComponent
+    SignaturePadComponent,
+    CustomDatePickerComponent
   ],
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, NgSelectModule, ClarityModule, SnotifyModule, TranslateModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    NgSelectModule,
+    ClarityModule,
+    SnotifyModule,
+    TranslateModule,
+    DpDatePickerModule
+  ],
   providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],
   exports: [
     HpmsGridComponent,
@@ -46,7 +58,8 @@ import { TranslateModule } from '@ngx-translate/core';
     SnotifyModule,
     ClarityModule,
     CameraFileUploadComponent,
-    SignaturePadComponent
+    SignaturePadComponent,
+    CustomDatePickerComponent
   ]
 })
 export class CustomControlsModule {}

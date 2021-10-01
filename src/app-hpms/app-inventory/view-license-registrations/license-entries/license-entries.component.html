@@ -25,10 +25,13 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <clr-date-container>
-        <label>Renewal Date</label>
-        <input type="date" clrDate placeholder="Renewal Date" [(ngModel)]="renewalDate" formControlName="renewaldate" />
-      </clr-date-container>
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="renewaldate"
+        [placeholder]="'Renewal Date'"
+        [selectedDate]="renewalDate"
+        (dateChange)="renewalDateChange($event)"
+      ></hpms-custom-date-picker>
     </div>
     <div class="clr-col-md-4">
       <clr-checkbox-wrapper class="lr-checkbox">

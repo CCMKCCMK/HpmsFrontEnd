@@ -99,6 +99,18 @@ export class EditInventoryComponent implements OnInit {
       this.selectedInventoryType = $event?.ivytypeid;
     }
   }
+  purchaseDateChange($event) {
+    this.purchaseDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['manufacturigdate'].setValue($event);
+    }
+  }
+  faultedDateChange($event) {
+    this.faultedDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['faulteddate'].setValue($event);
+    }
+  }
   onCaptureItems($event) {
     this.capturedImages = $event;
     this._allowCamera = false;

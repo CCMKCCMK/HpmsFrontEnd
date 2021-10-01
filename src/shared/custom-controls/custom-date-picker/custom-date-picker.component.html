@@ -1,0 +1,11 @@
+<clr-input-container>
+  <label>{{ placeholder }}</label>
+  <input
+    clrInput
+    [(ngModel)]="selectedDate"
+    class="txt-date"
+    placeholder="{{ placeholder }}"
+    [dpDayPicker]="datePickerConfig"
+    (onSelect)="onSelect($event)"
+  />
+</clr-input-container>

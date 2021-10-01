@@ -105,6 +105,12 @@ export class PurchaseOrderEntryComponent implements OnInit {
   get purchaseOrderDetails(): PurchaseOrderDetails[] {
     return this._purchaseOrderDetails;
   }
+  orderDateChange($event) {
+    this.orderDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['orderdate'].setValue($event);
+    }
+  }
   private loadDefaults() {
     forkJoin([this.loadPurchaseOrderDetails(), this.loadVendors()]).subscribe(response => {
       this._purchaseOrderDetails = Extension.isValidObject(response[0]) ? response[0] : undefined;

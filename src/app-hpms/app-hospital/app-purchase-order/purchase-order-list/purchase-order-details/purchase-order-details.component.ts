@@ -100,6 +100,12 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
       this.purchaseOrderDetailFormArray.controls[rowIndex]['controls'].drugname.setValue($event?.medicinename);
     }
   }
+  manufactureDateChange(rowIndex, $event) {
+    this.purchaseOrderDetailFormArray.controls[rowIndex]['controls']['manufacturedate'].setValue($event);
+  }
+  expiryDateChange(rowIndex, $event) {
+    this.purchaseOrderDetailFormArray.controls[rowIndex]['controls']['expirydate'].setValue($event);
+  }
   private loadDefaults() {
     forkJoin([this.drugDosageService.getAll(), this.medicineMasterService.getAll()]).subscribe(datas => {
       this.allDosages = Extension.isValidObject(datas[0]) ? datas[0] : undefined;

@@ -1,0 +1,98 @@
+@mixin buttonStyle() {
+  display: inline-block;
+  margin-bottom: 0;
+  font-weight: normal;
+  line-height: 1.42857143;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+@mixin textBox {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: 0 0;
+  height: 1.2rem;
+  color: #000;
+  color: var(--clr-forms-text-color, black);
+  border-bottom: 0.05rem solid;
+  border-bottom-color: #b3b3b3;
+  border-bottom-color: var(--clr-forms-border-color, #b3b3b3);
+  display: inline-block;
+  padding: 0 0.3rem;
+  max-height: 1.2rem;
+  font-size: 0.65rem;
+  outline: none !important;
+}
+.txt-date {
+  @include textBox();
+  &:focus-visible {
+    @include textBox();
+  }
+}
+:host::ng-deep {
+  dp-date-picker {
+    input {
+      @include textBox();
+      &:focus-visible,
+      :focus,
+      :active,
+      :hover {
+        outline: none !important;
+        @include textBox();
+      }
+    }
+    dp-calendar-nav {
+      dp-month-calendar {
+        .dp-month-calendar-container {
+          .dp-calendar-wrapper {
+            .dp-months-row {
+              button {
+                @include buttonStyle();
+              }
+            }
+          }
+        }
+      }
+      .dp-nav-header {
+        .dp-nav-header-btn {
+          color: #0072a3 !important;
+          @include buttonStyle();
+        }
+      }
+      .dp-calendar-nav-left,
+      .dp-calendar-nav-right {
+        line-height: 1 !important;
+        width: 100% !important;
+        @include buttonStyle();
+      }
+    }
+    .dp-calendar-wrapper {
+      font-size: 0.5rem !important;
+      .dp-weekdays {
+        font-size: 0.5rem !important;
+      }
+      .dp-calendar-week {
+        button {
+          @include buttonStyle();
+        }
+      }
+    }
+  }
+}

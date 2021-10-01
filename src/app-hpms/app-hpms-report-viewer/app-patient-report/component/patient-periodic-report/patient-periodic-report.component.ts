@@ -26,7 +26,12 @@ export class PatientPeriodicReportComponent extends BaseFields implements OnInit
       this.gridData = response;
     });
   }
-
+  startDateChange($event) {
+    this.startDate = $event;
+  }
+  endDateChange($event) {
+    this.endDate = $event;
+  }
   get allowExport(): boolean {
     return this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0;
   }

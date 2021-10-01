@@ -90,6 +90,11 @@ export class UserRegistrationComponent implements OnInit {
     }
     this.adminService.saveUser(doctorRegistration).subscribe(() => this.closeEdit.emit(true));
   }
+  dobChange($event) {
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['dateOfBirth'].setValue($event);
+    }
+  }
   private validateDropDown(): boolean {
     if (this.formGroup.controls['roleId'].value === '-1') {
       this.formGroup.controls['roleId'].setErrors({ incorrect: true });

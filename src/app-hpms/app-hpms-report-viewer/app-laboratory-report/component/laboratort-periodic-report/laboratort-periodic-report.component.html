@@ -4,14 +4,18 @@
     <clr-accordion-content *clrIfExpanded>
       <div class="clr-row">
         <div class="clr-col-md-4">
-          <clr-date-container>
-            <input type="date" clrDate readonly placeholder="Start Date" [(ngModel)]="startDate" />
-          </clr-date-container>
+          <hpms-custom-date-picker
+            [placeholder]="'Start Date'"
+            [selectedDate]="startDate"
+            (dateChange)="startDateChange($event)"
+          ></hpms-custom-date-picker>
         </div>
         <div class="clr-col-md-4">
-          <clr-date-container>
-            <input type="date" clrDate readonly placeholder="End Date" [(ngModel)]="endDate" />
-          </clr-date-container>
+          <hpms-custom-date-picker
+            [placeholder]="'End Date'"
+            [selectedDate]="endDate"
+            (dateChange)="endDateChange($event)"
+          ></hpms-custom-date-picker>
         </div>
         <div class="clr-col-md-4">
           <button class="btn btn-sm btn-primary search-button-margin" (click)="searchClick()">

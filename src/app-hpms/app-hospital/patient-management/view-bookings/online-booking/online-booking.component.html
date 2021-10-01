@@ -17,22 +17,15 @@
       </hpms-app-select-search>
     </div>
     <div class="clr-col-md-6">
-      <clr-date-container class="app-date-margin">
-        <label>Appointment Date</label>
-        <input
-          type="date"
-          clrDate
-          readonly
-          placeholder="Appointment Date"
-          [(ngModel)]="selectedAppointmentDate"
-          [min]="appDateFieldConfig.fieldMinDate"
-          formControlName="appointmentdate"
-          [max]="appDateFieldConfig.fieldMaxDate"
-        />
-        <clr-control-error *ngIf="!formGroup.controls['appointmentdate'].valid && formGroup.controls['appointmentdate'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-date-container>
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="appointmentdate"
+        [min]="appDateFieldConfig.fieldMinDate"
+        [max]="appDateFieldConfig.fieldMaxDate"
+        [placeholder]="'Appointment Date'"
+        [selectedDate]="selectedAppointmentDate"
+        (dateChange)="appointmentDateChange($event)"
+      ></hpms-custom-date-picker>
     </div>
   </div>
   <div class="clr-row">

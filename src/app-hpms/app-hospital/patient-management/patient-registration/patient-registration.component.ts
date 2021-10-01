@@ -86,6 +86,12 @@ export class PatientRegistrationComponent implements OnInit {
     });
   }
 
+  dobChange($event) {
+    this.selectedDob = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['dob'].setValue($event);
+    }
+  }
   setAge() {
     var dateValue = this.formGroup?.controls?.dob?.value;
     if (dateValue) {

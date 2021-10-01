@@ -84,6 +84,24 @@ export class DrugsComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
+  orderDateChange($event) {
+    this.selectedOrderDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['orderDate'].setValue($event);
+    }
+  }
+  manufacturedChange($event) {
+    this.selectedManufacturingDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['manufactureDate'].setValue($event);
+    }
+  }
+  expiryDateChange($event) {
+    this.selectedExpiryDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['expiryDate'].setValue($event);
+    }
+  }
   onSubmit(drug: Drugs) {
     if (this.data && this.data.drugId > 0) {
       drug.drugId = this.data.drugId;

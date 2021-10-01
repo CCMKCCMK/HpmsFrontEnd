@@ -28,7 +28,12 @@ export class LaboratortPeriodicReportComponent extends BaseFields implements OnI
     this.gridData = [];
     this.loadGrid().subscribe();
   }
-
+  startDateChange($event) {
+    this.startDate = $event;
+  }
+  endDateChange($event) {
+    this.endDate = $event;
+  }
   private loadGrid() {
     if (!this.startDate) {
       return of([]);

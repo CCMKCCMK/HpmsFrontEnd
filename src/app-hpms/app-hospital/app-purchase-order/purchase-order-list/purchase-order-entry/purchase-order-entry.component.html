@@ -22,13 +22,13 @@
     </div>
 
     <div class="clr-col-md-4">
-      <clr-date-container>
-        <label>Order Date</label>
-        <input type="date" clrDate placeholder="Order Date" [(ngModel)]="orderDate" formControlName="orderdate" />
-      </clr-date-container>
-      <clr-control-error *ngIf="!formGroup.controls['orderdate'].valid && formGroup.controls['orderdate'].touched">
-        {{ getErrorMessage() }}
-      </clr-control-error>
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="orderdate"
+        [placeholder]="'Order Date'"
+        [selectedDate]="orderDate"
+        (dateChange)="orderDateChange($event)"
+      ></hpms-custom-date-picker>
     </div>
   </div>
   <div class="clr-row" *ngIf="displayDetails">

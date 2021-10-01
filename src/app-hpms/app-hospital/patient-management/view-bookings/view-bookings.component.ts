@@ -92,6 +92,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     }
     this.loadPatientBooking();
   }
+  appointmentDateChange($event) {
+    this.selectedAppointmentDate = $event;
+  }
   get showPrescription() {
     return this._showPrescription;
   }

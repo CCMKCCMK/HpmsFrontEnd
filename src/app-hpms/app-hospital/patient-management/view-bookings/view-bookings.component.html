@@ -26,10 +26,12 @@
               <clr-accordion-content *clrIfExpanded>
                 <div class="clr-row">
                   <div class="clr-col-md-6">
-                    <clr-date-container>
-                      <label>Appointment Date</label>
-                      <input type="date" clrDate readonly placeholder="Appointment Date" [(ngModel)]="selectedAppointmentDate" />
-                    </clr-date-container>
+                    <hpms-custom-date-picker
+                    [isRequired]="true"
+                    [placeholder]="'Appointment Date'"
+                    [selectedDate]="selectedAppointmentDate"
+                    (dateChange)="appointmentDateChange($event)"
+                  ></hpms-custom-date-picker>
                   </div>
                   <div class="clr-col-md-6">
                     <button (click)="searchItems()" class="btn btn-sm btn-outline pull-right">

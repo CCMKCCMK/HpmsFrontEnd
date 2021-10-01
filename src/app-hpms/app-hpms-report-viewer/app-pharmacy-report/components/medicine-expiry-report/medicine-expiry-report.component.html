@@ -1,14 +1,17 @@
 <clr-accordion>
   <clr-accordion-panel>
-    <clr-accordion-title> Expand/Collapse
+    <clr-accordion-title>
+      Expand/Collapse
       <clr-icon shape="export" title="Export Report to Excel" (click)="exportToExcel()"></clr-icon>
     </clr-accordion-title>
     <clr-accordion-content *clrIfExpanded>
       <div class="clr-row">
         <div class="clr-col-md-4">
-          <clr-date-container>
-            <input type="date" clrDate readonly placeholder="Expiry Date" [(ngModel)]="expiryDate" />
-          </clr-date-container>
+          <hpms-custom-date-picker
+            [placeholder]="'Expiry Date'"
+            [selectedDate]="expiryDate"
+            (dateChange)="expiryDateChange($event)"
+          ></hpms-custom-date-picker>
         </div>
         <div class="clr-col-md-4">
           <clr-input-container>

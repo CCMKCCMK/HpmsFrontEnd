@@ -17,7 +17,11 @@ export class MedicineExpiryReportComponent extends BaseFields implements OnInit 
   expiryDate: string;
   expiryDays: number = 5;
   gridData: Drugs[];
-  constructor(private pharmacyReportService: PharmacyReportService, private snackBarService:SnackBarService, private excelService:ExcelService) {
+  constructor(
+    private pharmacyReportService: PharmacyReportService,
+    private snackBarService: SnackBarService,
+    private excelService: ExcelService
+  ) {
     super();
   }
 
@@ -30,12 +34,19 @@ export class MedicineExpiryReportComponent extends BaseFields implements OnInit 
     this.gridData = [];
     this.loadGrid().subscribe();
   }
+  expiryDateChange($event) {
+    this.expiryDate = $event;
+  }
   exportToExcel() {
     if (this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0) {
-      const execlConfig = this.pharmacyReportService.getExcelConfig(this.columnDefinition, this.gridData, "Drugs about to expire or expired");
+      const execlConfig = this.pharmacyReportService.getExcelConfig(
+        this.columnDefinition,
+        this.gridData,
+        'Drugs about to expire or expired'
+      );
       this.excelService.generateExcel(execlConfig);
     } else {
-      this.snackBarService.errorNotification("No Data", "There is no records to export.")
+      this.snackBarService.errorNotification('No Data', 'There is no records to export.');
     }
   }
   private loadGrid() {

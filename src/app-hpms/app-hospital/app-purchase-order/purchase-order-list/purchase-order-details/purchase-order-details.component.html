@@ -53,14 +53,20 @@
               </clr-input-container>
             </td>
             <td class="left">
-              <clr-date-container>
-                <input type="date" clrDate placeholder="Manufacturing Date" formControlName="manufacturedate" />
-              </clr-date-container>
+              <hpms-custom-date-picker
+                [isRequired]="true"
+                formControlName="manufacturedate"
+                [placeholder]="'Manufacturing Date'"
+                (dateChange)="manufactureDateChange(pointIndex, $event)"
+              ></hpms-custom-date-picker>
             </td>
             <td class="left">
-              <clr-date-container>
-                <input type="date" clrDate placeholder="Expiry Date" formControlName="expirydate" />
-              </clr-date-container>
+              <hpms-custom-date-picker
+                [isRequired]="true"
+                formControlName="expirydate"
+                [placeholder]="'Expiry Date'"
+                (dateChange)="expiryDateChange(pointIndex, $event)"
+              ></hpms-custom-date-picker>
             </td>
             <td class="left">
               <clr-input-container>

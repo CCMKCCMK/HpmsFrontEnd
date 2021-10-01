@@ -70,6 +70,12 @@ export class LicenseEntriesComponent implements OnInit {
     data.fileName = this.fileName;
     this.licenseRegistrationService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
+  renewalDateChange($event) {
+    this.renewalDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['renewaldate'].setValue($event);
+    }
+  }
   private loadDefaults() {
     if (this.data && this.data.hpmlid > 0) {
       this.editDataForm();

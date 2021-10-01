@@ -118,6 +118,12 @@ export class OnlineBookingComponent implements OnInit {
       this.formGroup.controls['diseaseid'].setValue($event?.diseaseId);
     }
   }
+  appointmentDateChange($event) {
+    this.selectedAppointmentDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['appointmentdate'].setValue($event);
+    }
+  }
   onSubmit(patientBooking: PatientBooking) {
     if (this.data && this.data.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;

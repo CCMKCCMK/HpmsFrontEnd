@@ -29,10 +29,13 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <clr-date-container>
-        <label>Purchase Date</label>
-        <input type="date" clrDate placeholder="Purchase Date" [(ngModel)]="purchaseDate" formControlName="manufacturigdate" />
-      </clr-date-container>
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="manufacturigdate"
+        [placeholder]="'Purchase Date'"
+        [selectedDate]="purchaseDate"
+        (dateChange)="purchaseDateChange($event)"
+      ></hpms-custom-date-picker>
     </div>
     <div class="clr-col-md-4">
       <clr-input-container>
@@ -65,17 +68,13 @@
       </clr-checkbox-wrapper>
     </div>
     <div class="clr-col-md-4">
-      <clr-date-container>
-        <label>Faulted On</label>
-        <input
-          type="date"
-          clrDate
-          placeholder="Faulted On"
-          [disabled]="disableFaultDate"
-          [(ngModel)]="faultedDate"
-          formControlName="faulteddate"
-        />
-      </clr-date-container>
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="faulteddate"
+        [placeholder]="'Faulted On'"
+        [selectedDate]="faultedDate"
+        (dateChange)="faultedDateChange($event)"
+      ></hpms-custom-date-picker>
     </div>
   </div>
   <div class="clr-row">

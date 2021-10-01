@@ -37,6 +37,9 @@ export class FilterItemsComponent {
       this.filterValue = this.fieldHelperService.formatDateValue(dateValue);
     }
   }
+  filterDateChange($event) {
+    this.selectedFilterDate = $event;
+  }
   get displayDateBox() {
     return this.isDateFilter;
   }
