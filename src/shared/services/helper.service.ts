@@ -8,6 +8,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { ChatService } from './chat.service';
 import { ConfigService } from './config-service';
+import { GeneralSettings } from 'app-hpms/app-accounts/model/general-settings.model';
 
 @Injectable({ providedIn: 'root' })
 export class HelperService {
@@ -110,7 +111,13 @@ export class HelperService {
   setLocalStorage(key: string, value: any) {
     localStorage.setItem(key, value);
   }
-
+  set appGeneralSettings(value: GeneralSettings) {
+    localStorage.setItem(StorageKey.GeneralSettings, JSON.stringify(value));
+  }
+  get appGeneralSettings(): GeneralSettings {
+    const storageItem = localStorage.getItem(StorageKey.GeneralSettings);
+    return storageItem ? (JSON.parse(storageItem) as GeneralSettings) : null;
+  }
   getLocalStorage(key: string): string {
     const storageItem = localStorage.getItem(key);
     return storageItem || '';
@@ -122,6 +129,7 @@ export class HelperService {
     localStorage.removeItem(StorageKey.UserMenu);
     localStorage.removeItem(StorageKey.UserId);
     localStorage.removeItem(StorageKey.UserName);
+    localStorage.removeItem(StorageKey.GeneralSettings);
     localStorage.removeItem(GlobalConstant.accessToken);
     this._userName = '';
   }

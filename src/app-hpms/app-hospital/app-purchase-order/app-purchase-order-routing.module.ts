@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { MedicineListComponent } from './medicine-list/medicine-list.component';
 import { PurchaseOrderHomeComponent } from './purchase-order-home/purchase-order-home.component';
 export const routeConfig: Routes = [
   {
@@ -11,7 +12,8 @@ export const routeConfig: Routes = [
         redirectTo: 'purchaseOrder',
         pathMatch: 'full'
       },
-      { path: 'purchaseOrder', component: PurchaseOrderHomeComponent }
+      { path: 'purchaseOrder', component: PurchaseOrderHomeComponent },
+      { path: 'medicineEntry', component: MedicineListComponent }
     ]
   }
 ];

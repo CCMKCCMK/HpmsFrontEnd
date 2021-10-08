@@ -35,7 +35,7 @@ export class PrescriptionTemplateService {
     );
   }
   loadAllDrugs() {
-    return this.drugsService.loadDrugsDdl();
+    return this.drugsService.loadMedicines();
   }
   loadPrescriptionDetailsById(id): Observable<PrescriptionTemplateDetail[]> {
     //Set From Array with edit details

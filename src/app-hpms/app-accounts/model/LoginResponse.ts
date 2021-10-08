@@ -1,4 +1,5 @@
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
+import { GeneralSettings } from './general-settings.model';
 
 export interface LoginResponse {
   token: string;
@@ -7,4 +8,5 @@ export interface LoginResponse {
   userName: string;
   isRootUser: boolean;
   menus: RouteData[];
+  generalSettings: GeneralSettings;
 }

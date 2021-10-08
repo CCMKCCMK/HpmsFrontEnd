@@ -32,6 +32,13 @@ export class DrugsService {
       })
     );
   }
+  loadMedicines(): Observable<InvoiceDropDown[]> {
+    return this.baseService.get<InvoiceDropDown[]>(ApiUrl.MedicineList.all).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);
+      })
+    );
+  }
   loadDrugsDdl(): Observable<InvoiceDropDown[]> {
     return this.baseService.get<InvoiceDropDown[]>(ApiUrl.getDrugsDropDown).pipe(
       catchError(err => {

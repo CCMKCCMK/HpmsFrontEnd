@@ -5,7 +5,7 @@ import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/s
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
 import { RootROUTES } from 'app-hpms/constants/route.constant';
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 
 @Component({
   selector: 'hpms-data-validator',
@@ -49,12 +49,7 @@ export class DataValidatorComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    forkJoin([
-      this.hospitalManagementService.get(0),
-      this.pharmacyManagementService.getAll(),
-      this.labManagementService.getAll(),
-      this.drugDosageService.getAll()
-    ]).subscribe(datas => {
+    forkJoin([this.hospitalReq, this.pharmacyData, this.laboratoryData, this.drugDosageService.getAll()]).subscribe(datas => {
       if (datas) {
         this.predefinedData[0].hasData = datas[0] !== undefined;
         this.predefinedData[1].hasData = datas[1] && datas[1].length > 0;
@@ -70,6 +65,15 @@ export class DataValidatorComponent implements OnInit {
   get opened() {
     this._opened = this.predefinedData.some(x => !x.hasData);
     return this._opened;
+  }
+  private get hospitalReq() {
+    return this.helperService?.appGeneralSettings?.hasHospital ? this.hospitalManagementService.get(0) : of({});
+  }
+  private get pharmacyData() {
+    return this.helperService?.appGeneralSettings?.hasPharmacy ? this.pharmacyManagementService.getAll() : of([{}]);
+  }
+  private get laboratoryData() {
+    return this.helperService?.appGeneralSettings?.hasLaboratory ? this.labManagementService.getAll() : of([{}]);
   }
   close() {
     this._opened = false;

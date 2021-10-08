@@ -354,5 +354,8 @@ export const ApiUrl = {
   Chat: {
     ItemsList: 'Chat/Items/{userId}',
     ChatHub: 'hpmsHub'
+  },
+  MedicineList: {
+    all: 'MedicineList/all'
   }
 };

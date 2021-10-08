@@ -13,6 +13,7 @@ export interface Drugs {
   strength?: string | null;
   dosagepower?: string | null;
   batchno: string;
+  vendorid?: number;
   movedMedicine?: number;
   taxIds?: number[];
 }

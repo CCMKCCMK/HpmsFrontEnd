@@ -13,7 +13,7 @@ export class AppSelectSearchComponent implements OnInit {
   @Input() optionKeys: AppSelectOptionKeys;
   private count = 0;
   @Input() set defaultSelectedItem(value: any) {
-    if (!this.allowMultiSelect && value) {
+    if (value) {
       this._defaultSelectedItem = value;
       this.setSelectedItems();
     }
@@ -26,13 +26,6 @@ export class AppSelectSearchComponent implements OnInit {
 
   ngOnInit() {}
   private setSelectedItems() {
-    if (Boolean(this.allowMultiSelect)) {
-      this.selectedItem = [];
-      if (this._defaultSelectedItem) {
-        this.selectedItem.push(this._defaultSelectedItem);
-      }
-      return;
-    }
     if (this._defaultSelectedItem) {
       this.selectedItem = this._defaultSelectedItem;
     }

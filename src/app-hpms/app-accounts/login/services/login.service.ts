@@ -99,6 +99,7 @@ export class LoginService {
     this.menuService.menus = responseData?.menus;
     this.helperService.setAccessToken(responseData?.token);
     this.helperService.userName = responseData?.userName;
+    this.helperService.appGeneralSettings = responseData?.generalSettings;
     this.helperService.setLocalStorage(StorageKey.UserRole, responseData?.role);
     this.helperService.setLocalStorage(StorageKey.UserId, responseData?.userId);
     this.helperService.setLocalStorage(StorageKey.UserName, responseData?.userName);

@@ -11,7 +11,6 @@ import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants'
 import { forkJoin } from 'rxjs';
 import { Extension } from '@shared/extensions/extension';
 import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
-import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { MedicalBilling } from 'app-hpms/app-hospital/view-medical-bills/model/medical-billing';
 import { MedicalBillService } from 'app-hpms/app-hospital/view-medical-bills/services/medical-bill.service';
@@ -19,6 +18,7 @@ import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { PrescriptionPrintHelperService } from './services/prescription-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-view-prescriptions',
@@ -41,7 +41,8 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     private confirmDialogService: ConfirmDialogService,
     private prescriptionPrintHelperService: PrescriptionPrintHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private medicalBillService: MedicalBillService
+    private medicalBillService: MedicalBillService,
+    private helperService: HelperService
   ) {
     super();
   }
@@ -140,7 +141,9 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     return this.prescriptionService.loadPrescriptionDetailsById(this.editPrescription?.prescId);
   }
   private loadDefaults() {
-    this.contextMenuItems = this.hpmsContextMenuService.PatientHistory;
+    this.contextMenuItems = this.helperService?.appGeneralSettings?.hasPharmacy
+      ? this.hpmsContextMenuService.PatientHistory
+      : this.hpmsContextMenuService.PatientHistory.splice(0, 1);
     this.searchList = PrescriptionSearch;
     this.defineGridConfig();
     this.setCurrentDateFilter();
@@ -152,7 +155,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     });
   }
   private loadDrugs() {
-    return this.prescriptionService.loadAllDrugs();
+    return this.prescriptionService.loadMedicines();
   }
   private loadDrugFrequency() {
     return this.prescriptionService.getAllDrugFrequency();

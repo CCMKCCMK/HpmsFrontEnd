@@ -43,6 +43,9 @@ export class PrescriptionService {
   loadAllDrugs() {
     return this.drugsService.loadDrugsDdl();
   }
+  loadMedicines() {
+    return this.drugsService.loadMedicines();
+  }
   loadPrescriptionDetailsById(id): Observable<DoctorsPrescriptionDetail[]> {
     //Set From Array with edit details
     return this.baseService
