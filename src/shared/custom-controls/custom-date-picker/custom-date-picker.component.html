@@ -6,6 +6,6 @@
     class="txt-date"
     placeholder="{{ placeholder }}"
     [dpDayPicker]="datePickerConfig"
-    (onSelect)="onSelect($event)"
+    (close)="onModelValueChange()"
   />
 </clr-input-container>

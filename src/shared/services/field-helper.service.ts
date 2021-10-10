@@ -23,4 +23,10 @@ export class FieldHelperService {
     }
     return this.datePipe.transform(dateValue, 'MM-dd-yyyy');
   }
+  formatToIst(dateValue: any) {
+    if (!dateValue) {
+      return dateValue;
+    }
+    return this.datePipe.transform(dateValue, 'DD-MM-yyyy');
+  }
 }

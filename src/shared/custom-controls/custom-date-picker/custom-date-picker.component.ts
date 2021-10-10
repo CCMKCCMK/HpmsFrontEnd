@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Extension } from '@shared/extensions/extension';
 import { CustomControlValueAccessor } from '../custom-control-value-accessor';
 import { CustomDatePicker } from './model/custom-date-picker.model';
 
@@ -26,8 +27,10 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   ngOnInit() {
     this.initDefaultConfig();
   }
-  onSelect($event) {
-    this.dateChange.emit(this.selectedDate);
+  onModelValueChange() {
+    const cloneDate = JSON.stringify(this.selectedDate);
+    const nativeDate = Extension.ToNativeDate(cloneDate);
+    this.dateChange.emit(nativeDate);
   }
   get datePickerConfig(): CustomDatePicker {
     return this._datePickerConfig;
@@ -38,7 +41,8 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
         mode: 'day',
         closeOnSelect: true,
         minDate: this.min,
-        maxDate: this.max
+        maxDate: this.max,
+        format: 'yyyy-MM-DD'
       };
       this._datePickerConfig['selectedDate'] = this.selectedDate;
       this._datePickerConfig['required'] = this.isRequired;

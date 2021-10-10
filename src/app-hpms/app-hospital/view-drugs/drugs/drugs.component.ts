@@ -143,8 +143,8 @@ export class DrugsComponent implements OnInit {
   private setDrugDataBeforSave(drug: Drugs) {
     drug.taxIds = this.selectedTax;
     drug.vendorid = this.selectedVendor;
+    drug.drugId = this.data.drugId;
     if (this.data && this.data.drugId > 0) {
-      drug.drugId = this.data.drugId;
       const newOrder = drug?.newOrder + (this._orderBeforeEdit < 0 ? 0 : this._orderBeforeEdit);
       drug.availableOrder = newOrder;
       this.formGroup.controls['availableOrder'].setValue(newOrder);

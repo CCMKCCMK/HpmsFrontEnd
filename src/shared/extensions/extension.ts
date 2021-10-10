@@ -8,4 +8,13 @@ export abstract class Extension {
     }
     return true;
   }
+  public static ToNativeDate(data: any): Date {
+    if (data) {
+      const dateNumber = Date.parse(data);
+      if (!isNaN(dateNumber)) {
+        return new Date(dateNumber);
+      }
+    }
+    return new Date();
+  }
 }
