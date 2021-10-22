@@ -1,22 +1,14 @@
-<div class="clr-row">
-  <div class="clr-col-lg-6 clr-col-12">
-    <div class="card">
-      <div class="card-header" title="View Laboratory Billing Report by test name">By Medical Test</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-medical-test-report></hpms-medical-test-report>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="clr-col-lg-6 clr-col-12">
-    <div class="card">
-      <div class="card-header" title="View Laboratory Billing Report by date range">By Date Range</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-laboratort-periodic-report></hpms-laboratort-periodic-report>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<clr-tabs>
+  <clr-tab>
+    <button clrTabLink title="View Laboratory Billing Report by test name">By Medical Test</button>
+    <clr-tab-content *clrIfActive="true">
+      <hpms-medical-test-report></hpms-medical-test-report>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink title="View Laboratory Billing Report by date range">By Date Range</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-laboratort-periodic-report></hpms-laboratort-periodic-report>
+    </clr-tab-content>
+  </clr-tab>
+</clr-tabs>

@@ -1,40 +1,42 @@
-<clr-accordion>
-  <clr-accordion-panel>
-    <clr-accordion-title> Expand/Collapse</clr-accordion-title>
-    <clr-accordion-content *clrIfExpanded>
-      <div class="clr-row">
-        <div class="clr-col-md-4">
-          <hpms-custom-date-picker
-            [placeholder]="'Start Date'"
-            [selectedDate]="startDate"
-            (dateChange)="startDateChange($event)"
-          ></hpms-custom-date-picker>
-        </div>
-        <div class="clr-col-md-4">
-          <hpms-custom-date-picker
-            [placeholder]="'End Date'"
-            [selectedDate]="endDate"
-            (dateChange)="endDateChange($event)"
-          ></hpms-custom-date-picker>
-        </div>
-        <div class="clr-col-md-4">
-          <button class="btn btn-sm btn-primary search-button-margin" (click)="searchClick()">
-            <clr-icon shape="search"></clr-icon> Search
-          </button>
-        </div>
-      </div>
-
-      <div class="clr-row">
-        <div class="clr-col-md-12">
-          <hpms-grid
-            *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
-            [enableEditContextMenu]="false"
-            [dataSource]="gridData"
-            [columns]="columnDefinition"
-          >
-          </hpms-grid>
+<div class="clr-row">
+  <div class="clr-col-lg-12 clr-col-md-12 clr-col-12">
+    <div class="card">
+      <div class="card-block">
+        <div class="card-text">
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <hpms-custom-date-picker
+                [placeholder]="'Start Date'"
+                [selectedDate]="startDate"
+                (dateChange)="startDateChange($event)"
+              ></hpms-custom-date-picker>
+            </div>
+            <div class="clr-col-md-4">
+              <hpms-custom-date-picker
+                [placeholder]="'End Date'"
+                [selectedDate]="endDate"
+                (dateChange)="endDateChange($event)"
+              ></hpms-custom-date-picker>
+            </div>
+            <div class="clr-col-md-4">
+              <button class="btn btn-sm btn-primary search-button-margin" (click)="searchClick()">
+                <clr-icon shape="search"></clr-icon> Search
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-    </clr-accordion-content>
-  </clr-accordion-panel>
-</clr-accordion>
+    </div>
+  </div>
+</div>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <hpms-grid
+      *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
+      [enableEditContextMenu]="false"
+      [dataSource]="gridData"
+      [columns]="columnDefinition"
+    >
+    </hpms-grid>
+  </div>
+</div>

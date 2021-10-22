@@ -1,44 +1,26 @@
-<div class="clr-row">
-  <div class="clr-col-lg-6 clr-col-12">
-    <div class="card">
-      <div class="card-header" title="View Medicine Expired/About to Expire in N number of days">Medicine Expired/About to Expire</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-medicine-expiry-report></hpms-medicine-expiry-report>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="clr-col-lg-6 clr-col-12">
-    <div class="card">
-      <div class="card-header" title="View Pharmacy Stock Report">Pharmacy Stock</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-medicine-stock-report></hpms-medicine-stock-report>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-lg-6 clr-col-12">
-    <div class="card">
-      <div class="card-header" title="View Medicines by rack number or vendor name">By Rack Number/Vendor Name</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-pharmacy-rack-report></hpms-pharmacy-rack-report>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="clr-col-lg-6 clr-col-12">
-    <div class="card">
-      <div class="card-header" title="View medical bills by date range">Medical Bills by date range</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-pharmacy-periodic-report></hpms-pharmacy-periodic-report>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<clr-tabs>
+  <clr-tab>
+    <button clrTabLink>Medicine Expired/About to Expire</button>
+    <clr-tab-content *clrIfActive="true">
+      <hpms-medicine-expiry-report></hpms-medicine-expiry-report>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink title="View Pharmacy Stock Report">Pharmacy Stock</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-medicine-stock-report></hpms-medicine-stock-report>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink title="View Medicines by rack number or vendor name">By Rack Number/Vendor Name</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-pharmacy-rack-report></hpms-pharmacy-rack-report>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink title="View Medicine Expired/About to Expire in N number of days">Medical Bills by date range</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-pharmacy-periodic-report></hpms-pharmacy-periodic-report>
+    </clr-tab-content>
+  </clr-tab>
+</clr-tabs>
