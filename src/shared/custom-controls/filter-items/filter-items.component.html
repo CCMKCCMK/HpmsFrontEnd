@@ -1,34 +1,40 @@
-<clr-accordion>
-  <clr-accordion-panel>
-    <clr-accordion-title> {{ filterTitle }}</clr-accordion-title>
-    <clr-accordion-content *clrIfExpanded>
-      <div class="clr-row" (keyup.enter)="searchItemClick()">
-        <div class="clr-col-md-4">
-          <clr-select-container>
-            <label>Choose Filter</label>
-            <select clrSelect name="options" [(ngModel)]="selectedFilterId" (selectionChange)="selectChange($event)">
-              <option value="-1">None</option>
-              <option *ngFor="let item of filterList" value="{{ item.id }}">{{ item.text }}</option>
-            </select>
-          </clr-select-container>
-        </div>
-        <div class="clr-col-md-4">
-          <hpms-custom-date-picker
-            *ngIf="displayDateBox"
-            [placeholder]="'Date'"
-            [selectedDate]="selectedFilterDate"
-            (dateChange)="filterDateChange($event)"
-          ></hpms-custom-date-picker>
-          <clr-input-container *ngIf="!displayDateBox" class="filter-value">
-            <input clrInput placeholder="Search..." [(ngModel)]="filterValue" #filterText />
-          </clr-input-container>
-        </div>
-        <div class="clr-col-md-4">
-          <button (click)="searchItemClick()" class="btn btn-outline btn-sm pull-right filter-button">
-            <clr-icon shape="search"></clr-icon>
-          </button>
+<div class="clr-row">
+  <div class="clr-col-lg-12 clr-col-md-12 clr-col-12">
+    <div class="card">
+      <div class="card-header">
+        {{ filterTitle }}
+      </div>
+      <div class="card-block">
+        <div class="card-text">
+          <div class="clr-row" (keyup.enter)="searchItemClick()">
+            <div class="clr-col-md-4">
+              <clr-select-container>
+                <label>Choose Filter</label>
+                <select clrSelect name="options" [(ngModel)]="selectedFilterId" (change)="selectChange()">
+                  <option value="-1">None</option>
+                  <option *ngFor="let item of filterList" value="{{ item.id }}">{{ item.text }}</option>
+                </select>
+              </clr-select-container>
+            </div>
+            <div class="clr-col-md-4">
+              <hpms-custom-date-picker
+                *ngIf="displayDateBox"
+                [placeholder]="'Date'"
+                [selectedDate]="selectedFilterDate"
+                (dateChange)="filterDateChange($event)"
+              ></hpms-custom-date-picker>
+              <clr-input-container *ngIf="!displayDateBox" class="filter-value">
+                <input clrInput placeholder="Search..." [(ngModel)]="filterValue" #filterText />
+              </clr-input-container>
+            </div>
+            <div class="clr-col-md-4">
+              <button (click)="searchItemClick()" class="btn btn-outline btn-sm pull-right filter-button">
+                <clr-icon shape="search"></clr-icon>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-    </clr-accordion-content>
-  </clr-accordion-panel>
-</clr-accordion>
+    </div>
+  </div>
+</div>

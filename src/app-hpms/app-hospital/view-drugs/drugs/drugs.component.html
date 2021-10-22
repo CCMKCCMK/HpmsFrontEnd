@@ -78,7 +78,10 @@
           </div>
           <div class="clr-col-md-4" *ngIf="isEditItem">
             <clr-input-container>
-              <label>Order Count</label>
+              <label
+                >Order Count <clr-icon *ngIf="existingOrder" title="Existing Order in store" shape="briefcase"></clr-icon
+                >{{ existingOrder }}
+              </label>
               <input clrInput placeholder="Order Count" type="number" formControlName="newOrder" />
               <clr-control-error *ngIf="!formGroup.controls['newOrder'].valid && formGroup.controls['newOrder'].touched">
                 {{ getErrorMessage() }}

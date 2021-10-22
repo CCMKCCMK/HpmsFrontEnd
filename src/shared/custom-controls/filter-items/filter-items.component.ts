@@ -17,7 +17,7 @@ export class FilterItemsComponent {
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
 
   private isDateFilter = false;
-  private dateFilters = [QueryFilterAttribute.createdDate, QueryFilterAttribute.appointmentDate];
+  private dateFilters = [QueryFilterAttribute.createdDate, QueryFilterAttribute.appointmentDate, QueryFilterAttribute.expiryDate];
 
   constructor(private fieldHelperService: FieldHelperService) {}
   selectChange() {
@@ -31,14 +31,10 @@ export class FilterItemsComponent {
     this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
     this.resetValues();
   }
-  searchValueDateChange() {
-    if (this.selectedFilterDate) {
-      const dateValue = this.selectedFilterDate.toDate();
-      this.filterValue = this.fieldHelperService.formatDateValue(dateValue);
-    }
-  }
+
   filterDateChange($event) {
     this.selectedFilterDate = $event;
+    this.setDateValue();
   }
   get displayDateBox() {
     return this.isDateFilter;
@@ -50,6 +46,11 @@ export class FilterItemsComponent {
       return true;
     }
     return false;
+  }
+  private setDateValue() {
+    if (this.selectedFilterDate) {
+      this.filterValue = this.fieldHelperService.formatDateValue(this.selectedFilterDate);
+    }
   }
   private resetValues() {
     this.filterValue = '';

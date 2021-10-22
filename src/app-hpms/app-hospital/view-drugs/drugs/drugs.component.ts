@@ -122,6 +122,9 @@ export class DrugsComponent implements OnInit {
       this.closeEdit.emit(false);
     });
   }
+  get existingOrder() {
+    return this.formGroup ? this.formGroup?.controls['availableOrder']?.value : '';
+  }
   onTaxChange($event: TaxMaster[]) {
     this.selectedTax = $event?.length > 0 ? $event.map(x => x.taxId) : [];
   }

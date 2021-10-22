@@ -22,6 +22,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Input() min: any;
   @Input() max: any;
   @Input() placeholder: string;
+  @Input() appendTo = '';
   @Output() dateChange = new EventEmitter();
   private _datePickerConfig: CustomDatePicker;
   ngOnInit() {
@@ -29,7 +30,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   }
   onModelValueChange() {
     const cloneDate = JSON.stringify(this.selectedDate);
-    const nativeDate = Extension.ToNativeDate(cloneDate);
+    const nativeDate = Extension.ToEstDate(cloneDate);
     this.dateChange.emit(nativeDate);
   }
   get datePickerConfig(): CustomDatePicker {
@@ -44,6 +45,9 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
         maxDate: this.max,
         format: 'yyyy-MM-DD'
       };
+      if (this.appendTo) {
+        this._datePickerConfig['appendTo'] = this.appendTo;
+      }
       this._datePickerConfig['selectedDate'] = this.selectedDate;
       this._datePickerConfig['required'] = this.isRequired;
     }
