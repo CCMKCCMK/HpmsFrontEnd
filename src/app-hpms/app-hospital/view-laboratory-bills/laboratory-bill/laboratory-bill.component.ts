@@ -17,6 +17,7 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 import { LaboratoryBillPrintHelperService } from '../services/laboratory-bill-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 @Component({
   selector: 'hpms-laboratory-bill',
   templateUrl: './laboratory-bill.component.html',
@@ -53,7 +54,7 @@ export class LaboratoryBillComponent implements OnInit {
     private laboratoryBillsService: LaboratoryBillsService,
     private formBuilderService: HpmsFormBuilderService,
     private snackBarService: SnackBarService,
-    private pdfHelperService: PdfHelperService,
+    private fieldHelperService: FieldHelperService,
     private laboratoryBillPrintHelperService: LaboratoryBillPrintHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
@@ -149,7 +150,7 @@ export class LaboratoryBillComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.setTotalPrice(laboratoryBilling);
+    laboratoryBilling.billAmount = this.billTotal;
     this.laboratoryBillsService.save(laboratoryBilling).subscribe(() => this.closeEdit.emit(true));
   }
   get allowSave() {
@@ -171,6 +172,19 @@ export class LaboratoryBillComponent implements OnInit {
   get hasData() {
     return this.allTests && this.allTests.length > 0;
   }
+  get billTotal() {
+    if (!this.laboratoryBillingDetails?.controls || this.laboratoryBillingDetails?.controls?.length === 0) {
+      return 0.0;
+    }
+    let totlaPrice = 0.0;
+    for (let index = 0; index < this.laboratoryBillingDetails?.controls?.length; index++) {
+      const unformattedPrice = this.laboratoryBillingDetails?.controls[index]?.value?.itemCost;
+      const formattedPrice = this.fieldHelperService.formatFixedPoint(unformattedPrice);
+      this.laboratoryBillingDetails.controls[index].value.itemCost = formattedPrice;
+      totlaPrice = totlaPrice + formattedPrice;
+    }
+    return totlaPrice;
+  }
   get allowBillRowDelete(): boolean {
     return !this._fromTemplate;
   }
@@ -184,13 +198,6 @@ export class LaboratoryBillComponent implements OnInit {
       }
     }
     return true;
-  }
-  private setTotalPrice(laboratoryBilling: LaboratoryBilling) {
-    let totalPrice = 0.0;
-    for (let index = 0; index < laboratoryBilling.laboratoryBillingDetails.length; index++) {
-      totalPrice = totalPrice + laboratoryBilling.laboratoryBillingDetails[index].itemCost;
-    }
-    laboratoryBilling.billAmount = totalPrice;
   }
   private loadLabBillById(): Observable<LaboratoryBillingDetails[]> {
     if (!this.editItem.hasOwnProperty('billId') || this.editItem.billId === 0) {

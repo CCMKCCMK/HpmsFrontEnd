@@ -29,4 +29,14 @@ export class FieldHelperService {
     }
     return this.datePipe.transform(dateValue, 'DD-MM-yyyy');
   }
+  formatFixedPoint(num: number, places?: number): number {
+    if (!num) {
+      return 0.0;
+    }
+    if (!places) {
+      places = 2;
+    }
+    const factor = 10 ** places;
+    return Math.round(num * factor) / factor;
+  }
 }

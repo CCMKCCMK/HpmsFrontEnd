@@ -16,6 +16,7 @@ import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model'
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { MedicalBillPrintHelperService } from '../services/medical-bill-print-helper.service';
 import { filter } from 'rxjs/operators';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -55,7 +56,8 @@ export class MedicalBillComponent implements OnInit {
     private medicalBillService: MedicalBillService,
     private snackBarService: SnackBarService,
     private medicalBillPrintHelperService: MedicalBillPrintHelperService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private fieldHelperService: FieldHelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
   }
@@ -177,7 +179,7 @@ export class MedicalBillComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.setTotalPrice(medicalBill);
+    medicalBill.billAmount = this.billTotal;
     this.medicalBillService
       .save(medicalBill)
       .pipe(filter(result => result))
@@ -205,12 +207,18 @@ export class MedicalBillComponent implements OnInit {
     }
     return this.formGroup.valid && allRows && isValidItem ? undefined : 'disabled';
   }
-  private setTotalPrice(medicalBill: MedicalBilling) {
-    let totlaPrice = 0.0;
-    for (let index = 0; index < medicalBill.medicalBillingDetails.length; index++) {
-      totlaPrice = totlaPrice + medicalBill.medicalBillingDetails[index].itemCost;
+  get billTotal() {
+    if (!this.medicalBillingDetails?.controls || this.medicalBillingDetails?.controls?.length === 0) {
+      return 0.0;
     }
-    medicalBill.billAmount = totlaPrice;
+    let totlaPrice = 0.0;
+    for (let index = 0; index < this.medicalBillingDetails?.controls?.length; index++) {
+      const unformattedPrice = this.medicalBillingDetails?.controls[index]?.value?.itemCost;
+      const formattedPrice = this.fieldHelperService.formatFixedPoint(unformattedPrice);
+      this.medicalBillingDetails.controls[index].value.itemCost = formattedPrice;
+      totlaPrice = totlaPrice + formattedPrice;
+    }
+    return totlaPrice;
   }
   private loadMedicalBillById(): Observable<MedicalBillingDetails[]> {
     if (!this.editItem.hasOwnProperty('billId') || this.editItem.billId === 0) {

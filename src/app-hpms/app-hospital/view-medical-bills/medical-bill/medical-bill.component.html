@@ -81,7 +81,7 @@
               </div>
               <div class="clr-row" *ngIf="displayRowList">
                 <div class="clr-col-md-12">
-                  <table class="table" id="detailsTable">
+                  <table class="table" id="billDetailsTable">
                     <thead>
                       <tr>
                         <th class="btn-remove-column" *ngIf="allowBillRowDelete">Action</th>
@@ -122,6 +122,16 @@
                         </td>
                       </tr>
                     </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="4">
+                          <div class="pull-right">
+                            <strong>Bill Total:</strong>
+                            {{ billTotal | number: '1.2-2' }}
+                          </div>
+                        </td>
+                      </tr>
+                    </tfoot>
                   </table>
                 </div>
               </div>

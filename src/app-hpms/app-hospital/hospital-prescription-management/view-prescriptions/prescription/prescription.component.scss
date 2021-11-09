@@ -24,3 +24,13 @@
     height: 2rem;
   }
 }
+#detailsTable {
+  tbody {
+    tr {
+      margin: 0.1rem 0 0.1rem 0;
+      td {
+        vertical-align: bottom !important;
+      }
+    }
+  }
+}

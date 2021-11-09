@@ -9,7 +9,7 @@
 </div>
 <div class="clr-row" *ngIf="grandTotal > 0">
   <div class="clr-col-md-12">
-    <button class="btn btn-info-outline" type="button">Grand Total :{{ grandTotal }}</button>
+    <button class="btn btn-info-outline" type="button">Grand Total :{{ grandTotal | number: '1.2-2' }}</button>
   </div>
 </div>
 <div class="clr-row">
