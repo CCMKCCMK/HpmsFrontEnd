@@ -176,6 +176,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
         break;
       case ContextMenuConstants.Ids.PatientHistory:
         this.openHistoryDialog();
+        break;
       case ContextMenuConstants.Ids.UpdatePatientBookingStatus:
         this.openUpdateBookingStatus();
         break;
@@ -189,6 +190,8 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
             this.prescription.allDrugs = response[0];
             this.prescription.allFrequency = response[1];
             this.prescription.patientId = this.editPatient?.patientid;
+            this.prescription.bookingid = this.editPatient?.bookingid;
+            this.prescription.doctorName = this.editPatient?.doctortoconsult;
             this._showPrescription = true;
           }
         }),

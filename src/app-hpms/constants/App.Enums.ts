@@ -111,3 +111,10 @@ export enum FilterInterval {
   Week = 'week',
   Day = 'day'
 }
+export enum AppDateFormatt{
+  IST='dd-MM-yyyy',
+  EST='MM-dd-yyyy'
+}
+export enum PrintConfig{
+  DefaultFontSize='8'
+}

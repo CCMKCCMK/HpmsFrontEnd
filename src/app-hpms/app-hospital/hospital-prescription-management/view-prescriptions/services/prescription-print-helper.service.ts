@@ -58,7 +58,7 @@ export class PrescriptionPrintHelperService {
   }
   private mapDetailRows() {
     const detailRows: PrintRow[] = [];
-    this.data.doctorsPrescriptionDetails.forEach(billDetail => {
+    this.data?.doctorsPrescriptionDetails?.forEach(billDetail => {
       const columns: PrintColumn[] = [
         {
           content: billDetail?.drugName
@@ -88,38 +88,18 @@ export class PrescriptionPrintHelperService {
   private mapAdditonalDetailRows() {
     const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [];
     const detailColumn1 = [
-      { text: 'Patient # :', width: '*', bold: true, alignment: 'left' },
+      { text: 'Patient # :', width: '25%', bold: true, alignment: 'left' },
       { text: 'PTID' + this.data?.patientId.toString(), width: '*', alignment: 'left' },
-      { text: 'Patient Name :', width: '*', bold: true, alignment: 'left' },
-      { text: this.data?.patientName, width: '*', alignment: 'left' }
+      { text: 'Patient Name :', width: '25%', bold: true, alignment: 'left' },
+      { text: this.data?.patientName, width: '25%', alignment: 'left' }
     ];
     const detailColumn2 = [
-      { text: 'Contact :', width: '*', bold: true, alignment: 'left' },
-      { text: this.data?.patientPhone, width: '*', alignment: 'left' },
-      { text: 'Date :', width: '*', bold: true, alignment: 'left' },
-      { text: this.fieldHelperService.formatDateValue(this.data?.createdDate), width: '*', alignment: 'left' }
+      { text: 'Contact :', width: '25%', bold: true, alignment: 'left' },
+      { text: this.data?.patientPhone, width: '25%', alignment: 'left' },
+      { text: 'Date :', width: '25%', bold: true, alignment: 'left' },
+      { text: this.fieldHelperService.formatDateValue(this.data?.createdDate), width: '25%', alignment: 'left' }
     ];
     printDetailAdditionalRows.push({ columns: detailColumn1 }, { columns: detailColumn2 });
-    printDetailAdditionalRows.push({
-      columns: [
-        { text: 'Doctor Name :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
-        { text: 'Dr.' + this.data?.doctorName, width: 'auto', alignment: 'left', margin: [0, 0, 15, 0] },
-        { text: 'Consulting Fee :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
-        {
-          text: this.data?.consultingFee ? this.data?.consultingFee.toString() : 'N/A',
-          width: 'auto',
-          alignment: 'left',
-          margin: [0, 0, 15, 0]
-        },
-        { text: 'Notes :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
-        {
-          text: this.data?.generalInstruction ? this.data?.generalInstruction : 'N/A',
-          width: 'auto',
-          alignment: 'left',
-          margin: [0, 0, 15, 0]
-        }
-      ]
-    });
     const measurementColumn = [];
     if (this.data?.temprature) {
       measurementColumn.push({ text: 'Temprature :', width: 'auto', bold: true, alignment: 'left', margin: [0, 0, 15, 0] });
@@ -140,6 +120,33 @@ export class PrescriptionPrintHelperService {
     printDetailAdditionalRows.push({
       columns: measurementColumn
     });
+
+    printDetailAdditionalRows.push(
+      {
+        columns: [
+          { text: 'Doctor Name :', width: '10%', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
+          { text: 'Dr.' + this.data?.doctorName, width: '40%', alignment: 'left', margin: [0, 0, 15, 0] },
+          { text: 'Consulting Fee :', width: '15%', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
+          {
+            text: this.data?.consultingFee ? this.data?.consultingFee.toString() : 'N/A',
+            width: '35%',
+            alignment: 'left',
+            margin: [0, 0, 15, 0]
+          }
+        ]
+      },
+      {
+        columns: [
+          { text: 'Notes :', width: '10%', bold: true, alignment: 'left', margin: [0, 0, 0, 0] },
+          {
+            text: this.data?.generalInstruction ? this.data?.generalInstruction : 'N/A',
+            width: '30%',
+            alignment: 'left',
+            margin: [0, 0, 0, 0]
+          }
+        ]
+      }
+    );
     this.printData.details.printDetailAdditionalRows = printDetailAdditionalRows;
   }
 }

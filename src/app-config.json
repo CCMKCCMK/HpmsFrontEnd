@@ -1,5 +1,5 @@
 {
-  "apiBaseUrl": "https://gopalakrishnanc-001-site1.btempurl.com/api/",
+  "apiBaseUrl": "http://localhost:50136/api/",
   "notificationHub": "hpmsNotificationHub",
   "supportedLanguages": ["en", "ta", "te", "ml", "kn", "hi"],
   "defaultLanguage": "en"

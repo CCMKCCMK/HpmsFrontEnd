@@ -3,12 +3,14 @@ import { PrintData } from './models/print-data.model';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { PrintAction } from './constants/print-action';
+import { PrintConfig } from 'app-hpms/constants/App.Enums';
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
 @Injectable({ providedIn: 'root' })
 export class HpmsInvoicePrintingService {
   private _printData: PrintData;
+  private defaultFontSize = parseInt(PrintConfig.DefaultFontSize);
   private docDefinition: any = {
-    watermark: { text: '', color: 'blue', opacity: 0.2, bold: false, italics: false, angle: 45, fontSize: 55 },
+    watermark: { text: '', color: 'blue', opacity: 0.2, bold: false, italics: false, angle: 45, fontSize: 25 },
     content: [],
     styles: {}
   };
@@ -19,7 +21,7 @@ export class HpmsInvoicePrintingService {
     this.defineDocumentHeader();
     this.setDocumentDetail();
     this.defineInvoiceDetails();
-    this.setQrCode();
+    this.setHappyString();
     this.setFooter();
   }
   print(printAction: PrintAction, fileName?: string) {
@@ -36,9 +38,9 @@ export class HpmsInvoicePrintingService {
       sectionHeader: {
         bold: true,
         decoration: 'underline',
-        fontSize: 12,
-        color: '#3498db',
-        margin: [0, 15, 0, 15]
+        fontSize: this.defaultFontSize,
+       
+        margin: [0, 10, 0, 10]
       }
     };
   }
@@ -49,7 +51,8 @@ export class HpmsInvoicePrintingService {
     const footers = [
       {
         text: 'This is system generated document.',
-        bold: true
+        bold: true,
+        fontSize: this.defaultFontSize
       }
     ];
     footers.forEach(data => {
@@ -62,12 +65,12 @@ export class HpmsInvoicePrintingService {
       this._printData?.details?.printDetailAdditionalRows.forEach(row => {
         const newColumns = [];
         row.columns.forEach(column => {
-          newColumns.push(column);
+          newColumns.push({ text: column, fontSize: this.defaultFontSize });
         });
         if (newColumns.length > 0) {
           this.docDefinition.content.push({
             columns: newColumns,
-            margin: [0, 8, 0, 8]
+            margin: [0, 3, 0, 3]
           });
         }
       });
@@ -79,41 +82,48 @@ export class HpmsInvoicePrintingService {
       content.push({
         image: this._printData?.header?.logo,
         fit: [50, 50],
+        margin: [0,-15],
         alignment: 'center'
       });
     }
-    content.push({
-      text: this._printData?.header?.title,
-      fontSize: 16,
-      alignment: 'center',
-      color: '#3498db'
-    });
-    content.push({
-      text: this._printData?.header?.address,
-      fontSize: 14,
-      alignment: 'center',
-      color: '#3498db'
-    });
-    content.push({
-      text: this._printData?.header?.contact,
-      fontSize: 14,
-      alignment: 'center',
-      color: '#3498db'
-    });
-    content.push({
-      text: this._printData?.header?.email,
-      fontSize: 14,
-      alignment: 'center',
-      color: '#3498db'
-    });
+    content.push(
+      {
+        text: '',
+        margin: [0,-15]
+      },
+      {
+        text: this._printData?.header?.title,
+        fontSize: this.defaultFontSize,
+        alignment: 'left',
+      },
+      {
+        text: this._printData?.header?.address,
+        fontSize: this.defaultFontSize,
+        alignment: 'left'
+      },
+      {
+        text: this._printData?.header?.contact,
+        fontSize: this.defaultFontSize,
+        alignment: 'left'
+      },
+      {
+        text: this._printData?.header?.email,
+        fontSize: this.defaultFontSize,
+        alignment: 'left'
+      },
+    
+    );
     if (this._printData?.header?.headerNote) {
       content.push({
         text: this._printData?.header?.headerNote,
-        fontSize: 10,
+        fontSize:  this.defaultFontSize,
         alignment: 'center',
         color: '#3498db'
       });
     }
+    content.push(  {
+      columns: [{ qr: this._printData?.details?.qrContent, fit: '80', margin: [0,-60] ,   alignment: 'right'}]
+    });
     content.push({
       text: this._printData?.details?.invoiceSectionHeader,
       style: 'sectionHeader'
@@ -140,15 +150,11 @@ export class HpmsInvoicePrintingService {
       this.docDefinition.content.push(data);
     });
   }
-  private setQrCode() {
-    const qrContent = this._printData?.details?.qrContent;
+  private setHappyString() {
     const additionalDetail = [
       {
         text: 'Hope you feel better soon',
-        style: 'sectionHeader'
-      },
-      {
-        columns: [[{ qr: qrContent, fit: '120', margin: [0, 10, 0, 10] }]]
+        fontSize: this.defaultFontSize
       }
     ];
     additionalDetail.forEach(data => {
@@ -159,7 +165,7 @@ export class HpmsInvoicePrintingService {
   private getHeaderColumns() {
     const headerRows = [];
     this._printData.headerRows.forEach(element => {
-      headerRows.push(element.content);
+      headerRows.push({ text: element.content, fontSize: this.defaultFontSize });
     });
     return headerRows;
   }
@@ -168,7 +174,7 @@ export class HpmsInvoicePrintingService {
     this._printData.rows.forEach(rowItem => {
       const columnData = [];
       rowItem.columns.forEach(column => {
-        columnData.push(column?.content);
+        columnData.push({ text: column?.content, fontSize: this.defaultFontSize });
       });
       rows.push(columnData);
     });
@@ -183,12 +189,18 @@ export class HpmsInvoicePrintingService {
     });
     if (this._printData?.details.addTotalRow) {
       const totalColSpan = headerColumns.length - 1;
-      const totalRow = [{ text: 'Total', bold: true, colSpan: totalColSpan }];
+      const totalRow = [{ text: 'Total', bold: true, colSpan: totalColSpan, fontSize: this.defaultFontSize }];
       for (let index = 0; index < totalColSpan - 1; index++) {
-        const obj = { text: '', bold: false, colSpan: 0 };
+        const obj = { text: '', bold: false, colSpan: 0, fontSize: this.defaultFontSize };
         totalRow.push(obj);
       }
-      totalRow.push({ text: this._printData?.details?.invoiceTotal.toFixed(2), bold: true, colSpan: 0 });
+      const totalValue = {
+        text: this._printData?.details?.invoiceTotal.toFixed(2),
+        bold: true,
+        colSpan: 0,
+        fontSize: this.defaultFontSize
+      };
+      totalRow.push(totalValue);
       body.push(totalRow);
     }
     return body;

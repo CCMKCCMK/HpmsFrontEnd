@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, of, Observable } from 'rxjs';
 import { SnackBarService } from './snack.bar.service';
 import { DatePipe } from '@angular/common';
-import { HttpStatusCodes, StorageKey } from 'app-hpms/constants/App.Enums';
+import { AppDateFormatt, HttpStatusCodes, StorageKey } from 'app-hpms/constants/App.Enums';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { ChatService } from './chat.service';
@@ -170,6 +170,6 @@ export class HelperService {
       return null;
     }
     const datePipe = new DatePipe('en-Us');
-    return datePipe.transform(dateValue, 'MM-dd-yyyy');
+    return datePipe.transform(dateValue, AppDateFormatt.EST);
   }
 }

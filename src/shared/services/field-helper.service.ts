@@ -1,6 +1,7 @@
 import { DateFieldConfig } from './model/date-field-config.model';
 import { Injectable } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { AppDateFormatt } from 'app-hpms/constants/App.Enums';
 
 @Injectable({ providedIn: 'root' })
 export class FieldHelperService {
@@ -15,19 +16,13 @@ export class FieldHelperService {
   getDateRangeValue(days: number): string {
     const dateValue = new Date();
     dateValue.setDate(dateValue.getDate() + days);
-    return this.datePipe.transform(dateValue, 'yyyy-MM-dd');
+    return this.datePipe.transform(dateValue,AppDateFormatt.EST);
   }
   formatDateValue(dateValue: any) {
     if (!dateValue) {
       return dateValue;
     }
-    return this.datePipe.transform(dateValue, 'MM-dd-yyyy');
-  }
-  formatToIst(dateValue: any) {
-    if (!dateValue) {
-      return dateValue;
-    }
-    return this.datePipe.transform(dateValue, 'DD-MM-yyyy');
+    return this.datePipe.transform(dateValue,AppDateFormatt.EST);
   }
   formatFixedPoint(num: number, places?: number): number {
     if (!num) {

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Extension } from '@shared/extensions/extension';
+import { AppDateFormatt } from 'app-hpms/constants/App.Enums';
 import { CustomControlValueAccessor } from '../custom-control-value-accessor';
 import { CustomDatePicker } from './model/custom-date-picker.model';
 
@@ -35,6 +36,9 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   }
   get datePickerConfig(): CustomDatePicker {
     return this._datePickerConfig;
+  }
+  get dateFormat(){
+    return AppDateFormatt.EST;
   }
   private initDefaultConfig() {
     if (!this._datePickerConfig) {

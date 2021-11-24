@@ -48,7 +48,6 @@ export class PrescriptionComponent implements OnInit {
     this.editPrescription = value;
     this.allDrugs = value?.allDrugs;
     this.allFrequency = value?.allFrequency;
-    this.selectedPatientValue = this.editPrescription?.patientId;
   }
   @Input() set templateDataSource(value: PrescriptionTemplate) {
     this.allDrugs = value?.allDrugs;
@@ -86,6 +85,7 @@ export class PrescriptionComponent implements OnInit {
       this.allPatients = Extension.isValidObject(responses[1]) ? responses[1] : undefined;
       const isEdit = this.editPrescription && this.editPrescription.prescId > 0;
       this.isDetailsLoaded = !isEdit;
+      this.setSelectedItemsOnLoad();
       if (isEdit) {
         this.editPrescriptionForm();
       }
@@ -201,6 +201,7 @@ export class PrescriptionComponent implements OnInit {
   }
   private setPatientInfo(prescription: DoctorsPrescription) {
     prescription.patientId = this.editPrescription?.patientId;
+    prescription['doctorName'] = this.editPrescription?.doctorName;
     prescription['bookingid'] = this.editPrescription?.bookingid;
     prescription['pr'] = this.editPrescription?.pr;
     prescription['bp'] = this.editPrescription?.bp;
@@ -271,5 +272,11 @@ export class PrescriptionComponent implements OnInit {
     this.quantity = 0;
     this.instructions = '';
     this.selectedFrequency = undefined;
+  }
+  private setSelectedItemsOnLoad(){    
+    this.selectedPatientValue = this.editPrescription?.patientId;
+    this.selectedDoctorValue = this.editPrescription?.doctorName;
+    this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
+    this.formGroup.controls['doctorName'].setValue(this.selectedDoctorValue );
   }
 }

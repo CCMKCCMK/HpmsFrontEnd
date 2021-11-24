@@ -48,6 +48,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     this.loadByDate();
   }
   searchClick($event) {
+    this.grandTotal=0.0;
     const filterKey = parseInt($event.id, 10);
     this.queryFilterAttribute = <QueryFilterAttribute>filterKey;
     this.filterValue = $event.value;

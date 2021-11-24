@@ -2,16 +2,17 @@ import { Extension } from '@shared/extensions/extension';
 import { Component, OnInit, Input } from '@angular/core';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { PdfHelperService } from '../htmlt-pdf/pdf-helper.service';
 import { DoctorsPrescription } from '../hospital-prescription-management/view-prescriptions/prescription/model/doctor-prescription';
 import { PrescriptionService } from '../hospital-prescription-management/view-prescriptions/services/prescription.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { PrescriptionPrintHelperService } from '../hospital-prescription-management/view-prescriptions/services/prescription-print-helper.service';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-view-patient-history',
   templateUrl: './view-patient-history.component.html',
   styleUrls: ['./view-patient-history.component.scss'],
-  providers: [PrescriptionService]
+  providers: [PrescriptionService, PrescriptionPrintHelperService]
 })
 export class ViewPatientHistoryComponent extends BaseFields implements OnInit {
   allPrescriptionDetails: DoctorsPrescription[] = [];
@@ -27,7 +28,7 @@ export class ViewPatientHistoryComponent extends BaseFields implements OnInit {
   constructor(
     private prescriptionService: PrescriptionService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private pdfHelperService: PdfHelperService
+    private prescriptionPrintHelperService: PrescriptionPrintHelperService
   ) {
     super();
   }
@@ -58,7 +59,10 @@ export class ViewPatientHistoryComponent extends BaseFields implements OnInit {
     return !this.allPrescriptionDetails || this.allPrescriptionDetails.length === 0;
   }
   private onPrint(prescriptionData: DoctorsPrescription) {
-    this.pdfHelperService.openPrescription(prescriptionData.prescId).subscribe();
+    this.prescriptionService.loadPrescriptionDetailsById(prescriptionData.prescId).subscribe(details => {
+      prescriptionData.doctorsPrescriptionDetails = details;
+      this.prescriptionPrintHelperService.print(prescriptionData, PrintAction.open);
+    });
   }
   private defineGridConfig() {
     this.prescriptionService.getGridSettings().subscribe(columnConfig => {

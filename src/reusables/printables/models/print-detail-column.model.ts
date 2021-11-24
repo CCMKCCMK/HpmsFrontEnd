@@ -8,4 +8,5 @@ export interface PrintDetailColumn {
   imageData?: any;
   qr?: any;
   fit?: any;
+  fontSize?:number;
 }

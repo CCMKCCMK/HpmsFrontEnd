@@ -9,7 +9,7 @@
   bottom: 0;
   background-color: rgba(111, 163, 240, 0.1); /* Black background with opacity */
   opacity: 0.5;
-  z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
+  z-index: 20000; /* Specify a stack order in case you're using a different order for other elements */
   cursor: progress; /* Add a pointer on hover */
   display: flex;
   flex-wrap: nowrap;
