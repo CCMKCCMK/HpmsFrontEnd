@@ -10,7 +10,7 @@ export const environment = {
 };
 /*
   apiBaseUrl: 'https://shyamhospital.vinayagapolyclinic.com/api/',
-  apiBaseUrl: 'https://ushanhapi.vinayagapolyclinic.com/api/',
+  apiBaseUrl: 'https://ushahospital.vinayagapolyclinic.com/api/',
    apiBaseUrl: 'https://gopalakrishnanc-001-site1.btempurl.com/api/',
   apiBaseUrl:  https://sdlapi.vinayagapolyclinic.com/api/
 */
