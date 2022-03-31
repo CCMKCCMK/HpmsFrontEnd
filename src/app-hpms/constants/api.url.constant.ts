@@ -370,7 +370,7 @@ export const ApiUrl = {
     }
   },
   Chat: {
-    ItemsList: 'Chat/Items?loginEmailId=',
+    ItemsList: 'Chat/Items',
     ChatHub: 'hpmsHub'
   },
   MedicineList: {

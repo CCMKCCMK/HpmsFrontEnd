@@ -100,9 +100,7 @@ export class LoginService {
           return this.helperService.catchHttpError(err, '');
         })
       )
-      .subscribe(() => {
-        this.adminDashboardService.getUsers().subscribe();
-      });
+      .subscribe();
   }
   unLock(userLogin: UserLogin) {
     return this.baseService.get(ApiUrl.unlock + userLogin.username).pipe(

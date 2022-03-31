@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import * as signalR from '@Microsoft/signalr';
-import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { ParticipantResponse } from 'ng-chat';
 import { Observable, Subject } from 'rxjs';
@@ -16,19 +15,11 @@ export class ChatService {
   private isChatEnabled$ = new Subject<boolean>();
   private chatHubConnection: signalR.HubConnection;
 
-  constructor(
-    private baseService: BaseService,
-    private adminDashboardService: AdminDashboardService,
-    private snackBarService: SnackBarService
-  ) {}
+  constructor(private baseService: BaseService, private snackBarService: SnackBarService) {}
 
   loadChatUsers(loginEmailId: string): Observable<ParticipantResponse[]> {
     const url = ApiUrl.Chat.ItemsList + loginEmailId;
-    const postData = {
-      loginEmailId: loginEmailId,
-      users: this.adminDashboardService.users
-    };
-    return this.baseService.post(url, postData).pipe(
+    return this.baseService.get(url).pipe(
       tap((items: ParticipantResponse[]) => {
         this.hideChatWindow = items?.length > 0;
       }),
