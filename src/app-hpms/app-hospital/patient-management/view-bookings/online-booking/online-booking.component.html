@@ -1,31 +1,23 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+      <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
     </div>
   </div>
   <div class="clr-row">
     <div class="clr-col-md-6">
-      <hpms-app-select-search
-        [disabled]="isEditBooking"
-        [dataSource]="allPatients"
-        [optionKeys]="{ textField: 'text', valueField: 'value' }"
-        [defaultSelectedItem]="selectedPatientValue"
-        [placeHolder]="'Select Patient'"
-        (OnSelectedItemChange)="OnSelectedPatientChange($event)"
-      >
+      <hpms-app-select-search [disabled]="isEditBooking" [dataSource]="allPatients"
+        [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedPatientValue"
+        [placeHolder]="'Select Patient'" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
       </hpms-app-select-search>
     </div>
     <div class="clr-col-md-6">
-      <hpms-custom-date-picker
-        [isRequired]="true"
-        formControlName="appointmentdate"
-        [min]="appDateFieldConfig.fieldMinDate"
-        [max]="appDateFieldConfig.fieldMaxDate"
-        [placeholder]="'Appointment Date'"
-        [selectedDate]="selectedAppointmentDate"
-        (dateChange)="appointmentDateChange($event)"
-      ></hpms-custom-date-picker>
+      <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
+        [min]="appDateFieldConfig.fieldMinDate" [max]="appDateFieldConfig.fieldMaxDate"
+        [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
+        (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
     </div>
   </div>
   <div class="clr-row">
@@ -36,7 +28,8 @@
           <option value="-1">None</option>
           <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
         </select>
-        <clr-control-error *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
+        <clr-control-error
+          *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-select-container>
@@ -48,7 +41,8 @@
           <option value="-1">None</option>
           <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
         </select>
-        <clr-control-error *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
+        <clr-control-error
+          *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-select-container>
@@ -60,18 +54,16 @@
         <label>Consulting Fee</label>
         <input clrInput placeholder="Consulting Fee" type="number" min="50" formControlName="consultingfee" />
       </clr-input-container>
-      <clr-control-error *ngIf="!formGroup.controls['consultingfee'].valid && formGroup.controls['consultingfee'].touched">
+      <clr-control-error
+        *ngIf="!formGroup.controls['consultingfee'].valid && formGroup.controls['consultingfee'].touched">
         {{ getErrorMessage() }}
       </clr-control-error>
     </div>
     <div class="clr-col-md-6">
-      <hpms-app-select-search
-        [dataSource]="allDiagnostics"
+      <hpms-app-select-search [dataSource]="allDiagnostics"
         [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
-        [defaultSelectedItem]="selectedDiseaseValue"
-        [placeHolder]="'Select Diagnosis'"
-        (OnSelectedItemChange)="OnSelectedDiseaseChange($event)"
-      >
+        [defaultSelectedItem]="selectedDiseaseValue" [placeHolder]="'Select Diagnosis'"
+        (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
       </hpms-app-select-search>
     </div>
   </div>

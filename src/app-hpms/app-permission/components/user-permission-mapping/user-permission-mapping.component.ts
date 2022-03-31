@@ -18,7 +18,7 @@ import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-pe
   providers: [MenuTreeService]
 })
 export class UserPermissionMappingComponent extends RoutePermissionHelper implements OnInit {
-  optionKeys: AppSelectOptionKeys = { valueField: 'loginId', textField: 'name' };
+  optionKeys: AppSelectOptionKeys = { valueField: 'loginAddress', textField: 'name' };
   userList: DoctorRegistration[];
   selectedMenus: RouteData[] = [];
   dataSource: RouteData[] = [];
@@ -50,7 +50,7 @@ export class UserPermissionMappingComponent extends RoutePermissionHelper implem
     this.selectedUser = $event;
 
     this.userMappingService
-      .getMenusByUserId(this.selectedUser.loginId)
+      .getMenusByLoginEmailId(this.selectedUser.loginAddress)
       .pipe(
         tap(defaultSelectedMenus => {
           if (defaultSelectedMenus && defaultSelectedMenus?.length > 0) {
@@ -76,7 +76,7 @@ export class UserPermissionMappingComponent extends RoutePermissionHelper implem
       return;
     }
     this.updateSelectedMenusBeforeSave();
-    this.userMappingService.save(this.selectedUser.loginId, this.selectedMenus).subscribe();
+    this.userMappingService.save(this.selectedUser.loginAddress, this.selectedMenus).subscribe();
   }
   get disableSave() {
     return !this.selectedUser || !this.selectedMenus || this.selectedMenus.length === 0;

@@ -15,7 +15,7 @@ export class ScreenPermissionValidatorService {
   ) {}
   initOnLoad() {
     const userId = this.helperService.getLocalStorage(StorageKey.UserId);
-    return this.userScreenPermissionService.getMenusByUserId(userId).pipe(
+    return this.userScreenPermissionService.getMenusByUserLoginEmail(userId).pipe(
       tap(permissions => {
         this.userScreenPermissions = permissions;
       })

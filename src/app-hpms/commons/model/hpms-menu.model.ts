@@ -5,4 +5,7 @@ export interface HpmsMenu {
   hpmsReportDesigner: RouteData[];
   hpmsOnlineChat: RouteData[];
   hpmsPermission: RouteData[];
+  hpmsDoctor: RouteData[];
+  hpmsInPatient: RouteData[];
+  hpmsWard: RouteData[];
 }

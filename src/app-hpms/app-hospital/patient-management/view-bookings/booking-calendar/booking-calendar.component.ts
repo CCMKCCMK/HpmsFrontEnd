@@ -30,7 +30,7 @@ const colors: any = {
 export class BookingCalendarComponent {
   calendarView: CalendarView = CalendarView.Month;
   @Input() viewDate: Date;
-  @Input() set allPatientDetails(value: PatientBooking[]) {
+  @Input() set dataSource(value: PatientBooking[]) {
     this._allPatientDetails = value;
     this.loadCalenderDetailsOnLoad();
   }

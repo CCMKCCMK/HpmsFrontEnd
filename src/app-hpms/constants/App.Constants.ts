@@ -3,11 +3,14 @@ export const GlobalConstant = {
   accessToken: 'accessToken',
   loginRoute: './login',
   externalUiLoginRoute: './externalUiLogin',
-  homeRoute: 'hpmsHospitalHome',
+  hpmsHospitalHome: 'hpmsHospitalHome',
   hpmsAdmin: 'hpmsAdmin',
   hpmsOnlineChat: 'hpmsOnlineChat',
   hpmsReportDesigner: 'hpmsReportDesigner',
   hpmsPermission: 'hpmsPermission',
+  hpmsDoctor: 'hpmsDoctor',
+  hpmsInPatient: 'hpmsInPatient',
+  hpmsWard: 'hpmsWard',
   language: 'language'
 };
 export const AppConstants = {

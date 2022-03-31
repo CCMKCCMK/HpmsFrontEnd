@@ -1,0 +1,41 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+    </button>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <hpms-custom-date-picker [isRequired]="true" formControlName="reportdate" [placeholder]="'Report Date'"
+                [selectedDate]="selectedReportDate" (dateChange)="reportDateOnChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-input-container>
+                <label>Report Name</label>
+                <input clrInput placeholder="Report Name" type="text" formControlName="reportname" />
+                <clr-control-error
+                    *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
+                    {{ getErrorMessage() }}
+                </clr-control-error>
+            </clr-input-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <p><label>Findings</label></p>
+            <br /><br />
+            <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-checkbox-wrapper>
+                <input type="checkbox" clrCheckbox name="isavailable" formControlName="isavailable" />
+                <label>Is Available</label>
+            </clr-checkbox-wrapper>
+        </div>
+    </div>
+
+</form>

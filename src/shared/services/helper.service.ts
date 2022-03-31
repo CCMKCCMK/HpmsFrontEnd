@@ -9,6 +9,7 @@ import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { ChatService } from './chat.service';
 import { ConfigService } from './config-service';
 import { GeneralSettings } from 'app-hpms/app-accounts/model/general-settings.model';
+import { environment } from '@environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class HelperService {

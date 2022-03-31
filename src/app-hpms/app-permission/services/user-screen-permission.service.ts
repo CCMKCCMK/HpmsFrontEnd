@@ -31,8 +31,9 @@ export class UserScreenPermissionService {
       })
     );
   }
-  getMenusByUserId(userId): Observable<UserScreenPermission[]> {
-    return this.baseService.get<UserScreenPermission[]>(ApiUrl.Permission.UserScreenPermission.all + userId).pipe(
+  getMenusByUserLoginEmail(loginEmailId: string): Observable<UserScreenPermission[]> {
+    const url = ApiUrl.Permission.UserScreenPermission.all + loginEmailId;
+    return this.baseService.get<UserScreenPermission[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, UserPermissionConstants.message.error.fetchError);
       })
@@ -45,7 +46,7 @@ export class UserScreenPermissionService {
         hpspId: 0,
         routePath: item,
         screenName: RoutePaths[item],
-        userId: 0,
+        loginEmailId: '',
         deleteAccess: false,
         editAccess: false,
         readAccess: false,

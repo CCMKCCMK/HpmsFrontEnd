@@ -1,0 +1,48 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <clr-icon shape="floppy"></clr-icon> Save
+  </button>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label> Name</label>
+        <input clrInput placeholder="Name" type="text" formControlName="name" />
+        <clr-control-error *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label> Qualification</label>
+        <input clrInput placeholder="Qualification" type="text" formControlName="qualification" />
+        <clr-control-error
+          *ngIf="!formGroup.controls['qualification'].valid && formGroup.controls['qualification'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label> Specilization</label>
+        <input clrInput placeholder="Specilization" type="text" formControlName="specilization" />
+        <clr-control-error
+          *ngIf="!formGroup.controls['specilization'].valid && formGroup.controls['specilization'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-checkbox-wrapper>
+        <input type="checkbox" clrCheckbox name="Is Active" formControlName="isactive" [(ngModel)]="isActive" />
+        <label>Is Active</label>
+      </clr-checkbox-wrapper>
+    </div>
+  </div>
+</form>

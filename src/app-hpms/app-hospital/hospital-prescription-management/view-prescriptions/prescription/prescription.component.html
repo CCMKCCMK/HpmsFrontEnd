@@ -19,12 +19,8 @@
       <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
         <div class="clr-row">
           <div class="clr-col-md-12">
-            <button
-              type="button"
-              *ngIf="editPrescription && editPrescription.prescId > 0"
-              class="btn btn-sm btn-info-outline pull-right"
-              (click)="onPrint()"
-            >
+            <button type="button" *ngIf="editPrescription && editPrescription.prescId > 0"
+              class="btn btn-sm btn-info-outline pull-right" (click)="onPrint()">
               <clr-icon shape="printer"></clr-icon>
               Print
             </button>
@@ -41,19 +37,16 @@
                 <option value="-1">None</option>
                 <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
               </select>
-              <clr-control-error *ngIf="!formGroup.controls['doctorName'].valid && formGroup.controls['doctorName'].touched">
+              <clr-control-error
+                *ngIf="!formGroup.controls['doctorName'].valid && formGroup.controls['doctorName'].touched">
                 {{ getErrorMessage() }}
               </clr-control-error>
             </clr-select-container>
           </div>
           <div class="clr-col-md-6">
             <label><strong>Select a Patient</strong></label>
-            <hpms-app-select-search
-              [dataSource]="allPatients"
-              [optionKeys]="{ textField: 'text', valueField: 'value' }"
-              [defaultSelectedItem]="selectedPatientValue"
-              (OnSelectedItemChange)="OnSelectedPatientChange($event)"
-            >
+            <hpms-app-select-search [dataSource]="allPatients" [optionKeys]="{ textField: 'text', valueField: 'value' }"
+              [defaultSelectedItem]="selectedPatientValue" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
             </hpms-app-select-search>
           </div>
         </div>
@@ -64,29 +57,20 @@
             <table class="table">
               <tbody>
                 <td class="item-Select-column">
-                  <hpms-app-select-search
-                    [dataSource]="allDrugs"
-                    [optionKeys]="optionKeys"
-                    (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
-                  >
+                  <hpms-app-select-search [dataSource]="allDrugs" [optionKeys]="optionKeys"
+                    (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
                   </hpms-app-select-search>
                 </td>
                 <td class="details-input-column-one">
                   <clr-input-container>
-                    <input
-                      class="details-input-value-one"
-                      [(ngModel)]="quantity"
-                      [ngModelOptions]="{ standalone: true }"
-                      clrInput
-                      placeholder="Quantity"
-                      type="number"
-                      min="1"
-                    />
+                    <input class="details-input-value-one" [(ngModel)]="quantity"
+                      [ngModelOptions]="{ standalone: true }" clrInput placeholder="Quantity" type="number" min="1" />
                   </clr-input-container>
                 </td>
                 <td class="presc-column">
                   <clr-select-container class="frequency-margin">
-                    <select clrSelect name="frequency" [(ngModel)]="selectedFrequency" [ngModelOptions]="{ standalone: true }">
+                    <select clrSelect name="frequency" [(ngModel)]="selectedFrequency"
+                      [ngModelOptions]="{ standalone: true }">
                       <option value="-1" selected>None</option>
                       <option *ngFor="let item of allFrequency" [ngValue]="item.frequency">{{ item.frequency }}</option>
                     </select>
@@ -94,16 +78,13 @@
                 </td>
                 <td class="presc-column">
                   <clr-textarea-container class="instruction-margin">
-                    <textarea
-                      clrTextarea
-                      placeholder="Instructions"
-                      [(ngModel)]="instructions"
-                      [ngModelOptions]="{ standalone: true }"
-                    ></textarea>
+                    <textarea clrTextarea placeholder="Instructions" [(ngModel)]="instructions"
+                      [ngModelOptions]="{ standalone: true }"></textarea>
                   </clr-textarea-container>
                 </td>
                 <td class="btn-remove-column">
-                  <button type="button" title="Add new Drug" class="btn btn-sm btn-primary pull-right" (click)="addDrug()">
+                  <button type="button" title="Add new Drug" class="btn btn-sm btn-primary pull-right"
+                    (click)="addDrug()">
                     <clr-icon shape="plus"></clr-icon>
                     Add New Drug
                   </button>
@@ -125,9 +106,11 @@
                 </tr>
               </thead>
               <tbody formArrayName="doctorsPrescriptionDetails">
-                <tr *ngFor="let item of doctorsPrescriptionDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
+                <tr *ngFor="let item of doctorsPrescriptionDetails.controls; let pointIndex = index"
+                  [formGroupName]="pointIndex">
                   <td class="btn-remove-column">
-                    <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline" (click)="deleteDrug(pointIndex)">
+                    <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline"
+                      (click)="deleteDrug(pointIndex)">
                       <clr-icon shape="times-circle"></clr-icon>
                     </button>
                   </td>
@@ -155,13 +138,7 @@
   </div>
 </div>
 
-<hpms-sliding-modal
-  [displayModal]="modalId === 'frequencyModal'"
-  [modalId]="'frequencyModal'"
-  [modalTitle]="'Frequency'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose()"
->
+<hpms-sliding-modal [displayModal]="modalId === 'frequencyModal'" [modalId]="'frequencyModal'"
+  [modalTitle]="'Frequency'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose()">
   <hpms-drug-frequency [dataSource]="frequency" *ngIf="modalId === 'frequencyModal'"></hpms-drug-frequency>
 </hpms-sliding-modal>

@@ -7,9 +7,10 @@ export enum StorageKey {
   UserRole = 'UserRole',
   UserMenu = 'UserMenu',
   UserId = 'UserId',
+  LoginUserEmailId = 'LoginUserEmailId',
   UserName = 'UserName',
   IsRootUser = 'IsRootUser',
-  GeneralSettings='GeneralSettings'
+  GeneralSettings = 'GeneralSettings'
 }
 export enum AppRoles {
   Admin = 'Admin',
@@ -73,7 +74,7 @@ export enum RoutePaths {
   vendorManagement = 'Vendor Management',
   prescription = 'Prescription',
   drugs = 'Drugs',
-  pharmacyStock='Pharmacy Stock',
+  pharmacyStock = 'Pharmacy Stock',
   medicalTest = 'Medical Test',
   reportDesignerMaster = 'Report Designer Master',
   reportDesignerDetails = 'Report Designer Details',
@@ -90,7 +91,11 @@ export enum RoutePaths {
   caseSheets = 'Case Sheets',
   configSettings = 'Config Settings',
   purchaseOrder = 'Purchase Order',
-  textEditorReport = 'Text Editor Report'
+  textEditorReport = 'Text Editor Report',
+  doctorManagement = 'Doctor Management',
+  doctorSchedule = 'Doctor Schedule',
+  labTestBooking = 'Lab Test Booking',
+  manageInPatient = 'Manage In Patients'
 }
 export enum QrCodeConfig {
   dataOccurance = 100,
@@ -111,10 +116,10 @@ export enum FilterInterval {
   Week = 'week',
   Day = 'day'
 }
-export enum AppDateFormatt{
-  IST='dd-MM-yyyy',
-  EST='MM-dd-yyyy'
+export enum AppDateFormatt {
+  IST = 'dd-MM-yyyy',
+  EST = 'MM-dd-yyyy'
 }
-export enum PrintConfig{
-  DefaultFontSize='8'
+export enum PrintConfig {
+  DefaultFontSize = '8'
 }

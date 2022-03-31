@@ -1,0 +1,12 @@
+{
+   
+    "viewDoctor": {
+        "columnConfig": [
+          {
+            "name": "name",
+            "displayName": "Name",
+            "disableSorting": false
+          }
+        ]
+      }
+}

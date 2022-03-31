@@ -13,8 +13,9 @@ import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/D
 import { Extension } from '@shared/extensions/extension';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
-import { SelectModel } from 'app-hpms/commons/model/select.model';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
+import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
+import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 
 @Component({
   selector: 'hpms-online-booking',
@@ -32,7 +33,7 @@ export class OnlineBookingComponent implements OnInit {
   selectedPatientValue: number;
   allDiagnostics: Disease[] = [];
   allPatients: PatientDropdown[] = [];
-  allDoctors: DoctorRegistration[] = [];
+  allDoctors: DoctorsMaster[] = [];
   bookingStatusList: string[] = ['', '', ''];
   selectedAppointmentDate: any;
   selectedDischargeDate: any;
@@ -43,6 +44,7 @@ export class OnlineBookingComponent implements OnInit {
   }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
+    private doctorManagementService: DoctorManagementService,
     private bookingService: BookingService,
     private patientRegistrationService: PatientRegistrationService,
     private formBuilderService: HpmsFormBuilderService,
@@ -64,7 +66,7 @@ export class OnlineBookingComponent implements OnInit {
   }
   loadDropDowns() {
     forkJoin([
-      this.bookingService.getAllDoctors(),
+      this.doctorManagementService.getAll(),
       this.bookingService.getAllDiagnostics(),
       this.patientRegistrationService.getPatientList()
     ]).subscribe(response => {

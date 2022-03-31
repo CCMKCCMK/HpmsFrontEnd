@@ -20,6 +20,8 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 import { VendorDetailsComponent } from './vendor-management/vendor-details/vendor-details.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { SupportedServicesComponent } from './hospital-management/supported-services/supported-services.component';
+import { EditSupportedServicesComponent } from './hospital-management/supported-services/edit-supported-services/edit-supported-services.component';
 
 const modules = [
   CommonModule,
@@ -45,7 +47,9 @@ const components = [
   LaboratoryManagementComponent,
   TaxMasterComponent,
   VendorManagementComponent,
-  VendorDetailsComponent
+  VendorDetailsComponent,
+  SupportedServicesComponent,
+  EditSupportedServicesComponent
 ];
 @NgModule({
   imports: modules,

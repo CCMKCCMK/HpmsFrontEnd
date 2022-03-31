@@ -87,9 +87,6 @@ export class BookingService {
   getAllDiagnostics() {
     return this.adminDashboardService.getDiseases();
   }
-  getAllDoctors() {
-    return this.adminDashboardService.getAllDoctors();
-  }
   getBookingStatus() {
     return this.helperService.getBookingStatus();
   }

@@ -2,19 +2,21 @@ import { Injectable } from '@angular/core';
 import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { map, catchError } from 'rxjs/operators';
+import { map, catchError, tap } from 'rxjs/operators';
 import { HelperService } from '@shared/services/helper.service';
 import { Observable } from 'rxjs';
 import { DoctorRegistration } from '../admin/user-registration/DoctorRegistration';
 import { Role } from '../admin/role/Role';
 import { Disease } from '../prescription-management/disease/Disease';
-import { AppRoles, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 @Injectable({ providedIn: 'root' })
 export class AdminDashboardService {
+  private _allUsers: DoctorRegistration[] = [];
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
 
-  deleteUser(id) {
-    return this.baseService.delete(ApiUrl.deleteUser + id).pipe(
+  deleteUser(loginEmailId: string) {
+    const url = ApiUrl.deleteUser + loginEmailId;
+    return this.baseService.delete(url).pipe(
       map(() => {
         this.snackBarService.successNotificationUniversel(
           { key: 'admin.admin.message.head.user' },
@@ -61,17 +63,14 @@ export class AdminDashboardService {
     );
   }
   getUsers(): Observable<DoctorRegistration[]> {
-    return this.baseService.get<DoctorRegistration[]>(ApiUrl.getAllUsers + QueryFilterAttribute.none + '/' + null).pipe(
+    return this.baseService.get<DoctorRegistration[]>(ApiUrl.getAllUsers).pipe(
+      tap(users => (this._allUsers = users)),
       catchError(err => {
         return this.helperService.catchHttpError(err, 'admin.admin.message.error.allUsersFetchError');
       })
     );
   }
-  getAllDoctors(): Observable<DoctorRegistration[]> {
-    return this.getUsers().pipe(
-      map(response => {
-        return response.filter(x => x.roleName && x.roleName.toLowerCase() === AppRoles.Doctor.toLowerCase());
-      })
-    );
+  get users() {
+    return this._allUsers;
   }
 }

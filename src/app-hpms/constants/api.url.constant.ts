@@ -1,16 +1,19 @@
 export const ApiUrl = {
   gridSettings: './assets/json/grid-config.json',
-  reportGridSettings: './assets/json/report-grid-config.json',
-  templateGridSettings: './assets/json/template-grid-config.json',
-  inventoryGridSettings: './assets/json/inventory-grid-config.json',
-  patientGridSettings: './assets/json/patient-grid-config.json',
-  adminGridSettings: './assets/json/admin-grid-config.json',
+  reportGridSettings: './assets/json/report-app-grid-config.json',
+  templateGridSettings: './assets/json/template-app-grid-config.json',
+  inventoryGridSettings: './assets/json/inventory-app-grid-config.json',
+  patientGridSettings: './assets/json/patient-app-grid-config.json',
+  adminGridSettings: './assets/json/admin-app-grid-config.json',
   masterDataGridSettings: './assets/json/master-data-grid-config.json',
+  doctorAppGridSettings: './assets/json/doctor-app-grid-config.json',
+  inPatientAppGridSettings: './assets/json/in-patient-app-grid-config.json',
+  wardAppGridSettings: './assets/json/ward-app-grid-config.json',
   headerSettings: './assets/json/header.json',
-  login: 'authentication/login',
-  lock: 'authentication/lock?userName=',
-  unlock: 'authentication/unlock?userName=',
-  changePassword: 'authentication/changePassword',
+  login: 'authapi/authentication/login',
+  lock: 'authapi/authentication/lock?loginEmailId=',
+  unlock: 'authapi/authentication/unlock?loginEmailId=',
+  changePassword: 'authapi/authentication/changePassword',
   menus: 'menu/get',
   onlineBooking: 'onlineBooking/bookAppointment',
   getAllPatients: 'onlineBooking/allBooking/',
@@ -20,13 +23,12 @@ export const ApiUrl = {
   saveDiagonistics: 'disease/saveDisease',
   deleteDiagonistics: 'disease/deleteDisease/',
   getAllRoles: 'role/allRole/',
-  getRole: 'role/role/',
+  getRole: 'role/role?=roleId',
   saveRole: 'role/saveRole',
-  deleteRole: 'role/deleteRole/',
-  getAllUsers: 'authentication/allUser/',
-  getUser: 'authentication/user/',
-  saveUser: 'authentication/registerNewUser',
-  deleteUser: 'authentication/deleteUser/',
+  deleteRole: 'role/deleteRole?roleName=',
+  getAllUsers: 'authapi/authentication/allUser',
+  saveUser: 'authapi/authentication/registerNewUser',
+  deleteUser: 'authapi/authentication/deleteUser?loginEmailId=',
   getAllDrugs: 'drugs/allDrugs/',
   getDrugsDropDown: 'drugs/drugsDropDown',
   getDrug: 'drugs/drugs/',
@@ -61,6 +63,12 @@ export const ApiUrl = {
   saveMedicalTest: 'labMedicalTest/saveTest',
   getMedicalTest: 'labMedicalTest/test/',
   deleteMedicalTest: 'labMedicalTest/deleteTest/',
+  HospitalSupportedService: {
+    save: 'hospitalSupportedService/save',
+    get: 'hospitalSupportedService/get/{id}',
+    all: 'hospitalSupportedService/all',
+    delete: 'hospitalSupportedService/delete/{id}'
+  },
   PatientManagement: {
     Registration: {
       save: 'patientRegistration/save',
@@ -104,6 +112,13 @@ export const ApiUrl = {
       get: 'labTax/get/{id}',
       getAll: 'labTax/all',
       delete: 'labTax/delete/{id}'
+    },
+    patientLabTestBooking: {
+      save: 'patientLabTestBooking/save',
+      get: 'patientLabTestBooking/get/{id}',
+      getAll: 'patientLabTestBooking/all',
+      delete: 'patientLabTestBooking/delete/{id}',
+      updateBookingStatus: 'patientLabTestBooking/updateBookingStatus/{bookingId}?status='
     }
   },
   LocationUrl: {
@@ -215,17 +230,20 @@ export const ApiUrl = {
     }
   },
   Permission: {
+    MenuPermisssion: {
+      userMenus: 'MenuPermisssion/userMenus?isRootUser={isRootUser}&loginUserName={loginUserName}&role={role}'
+    },
     UserMenuPermission: {
       save: 'userMenuPermission/save',
-      getAll: 'userMenuPermission/all/'
+      getAll: 'userMenuPermission/all?loginEmailId='
     },
     UserRoleMenuPermission: {
       save: 'userRoleMenuPermission/save',
-      getAll: 'userRoleMenuPermission/all/'
+      getAll: 'userRoleMenuPermission/all?roleName='
     },
     UserScreenPermission: {
       save: 'userScreenPermission/save',
-      all: 'userScreenPermission/all/'
+      all: 'userScreenPermission/all?loginEmailId='
     }
   },
   PrescriptionTemplateManagement: {
@@ -352,10 +370,88 @@ export const ApiUrl = {
     }
   },
   Chat: {
-    ItemsList: 'Chat/Items/{userId}',
+    ItemsList: 'Chat/Items?loginEmailId=',
     ChatHub: 'hpmsHub'
   },
   MedicineList: {
     all: 'MedicineList/all'
+  },
+  Doctor: {
+    DoctorManagement: {
+      save: 'doctorsMaster/save',
+      get: 'doctorsMaster/get/{id}',
+      all: 'doctorsMaster/all',
+      delete: 'doctorsMaster/delete/{id}'
+    },
+    DoctorsSchedule: {
+      save: 'doctorsSchedule/save',
+      get: 'doctorsSchedule/get/{id}',
+      all: 'doctorsSchedule/all',
+      delete: 'doctorsSchedule/delete/{id}'
+    },
+    DoctorsServicesMap: {
+      save: 'doctorsServicesMap/save',
+      get: 'doctorsServicesMap/get/{id}',
+      all: 'doctorsServicesMap/all',
+      delete: 'doctorsServicesMap/delete/{id}'
+    }
+  },
+  InPatient: {
+    InPatientDoctorsMap: {
+      save: 'inPatientDoctorsMap/save',
+      get: 'inPatientDoctorsMap/get/{id}',
+      all: 'inPatientDoctorsMap/all',
+      delete: 'inPatientDoctorsMap/delete/{id}'
+    },
+    InPatientLaboratoryMap: {
+      save: 'inPatientLaboratoryMap/save',
+      get: 'inPatientLaboratoryMap/get/{id}',
+      all: 'inPatientLaboratoryMap/all',
+      delete: 'inPatientLaboratoryMap/delete/{id}'
+    },
+    InPatientRadiology: {
+      save: 'inPatientRadiology/save',
+      get: 'inPatientRadiology/get/{id}',
+      all: 'inPatientRadiology/all',
+      delete: 'inPatientRadiology/delete/{id}'
+    },
+    InPatientSchedule: {
+      save: 'inPatientSchedule/save',
+      get: 'inPatientSchedule/get/{id}',
+      all: 'inPatientSchedule/all',
+      delete: 'inPatientSchedule/delete/{id}'
+    }
+  },
+  WardManagement: {
+    Bed: {
+      save: 'bed/save',
+      get: 'bed/get/{id}',
+      all: 'bed/all',
+      delete: 'bed/delete/{id}'
+    },
+    HospitalBlock: {
+      save: 'hospitalBlock/save',
+      get: 'hospitalBlock/get/{id}',
+      all: 'hospitalBlock/all',
+      delete: 'hospitalBlock/delete/{id}'
+    },
+    HospitalFloor: {
+      save: 'hospitalFloor/save',
+      get: 'hospitalFloor/get/{id}',
+      all: 'hospitalFloor/all',
+      delete: 'hospitalFloor/delete/{id}'
+    },
+    PatientBedMap: {
+      save: 'patientBedMap/save',
+      get: 'patientBedMap/get/{id}',
+      all: 'patientBedMap/all',
+      delete: 'patientBedMap/delete/{id}'
+    },
+    Ward: {
+      save: 'ward/save',
+      get: 'ward/get/{id}',
+      all: 'ward/all',
+      delete: 'ward/delete/{id}'
+    }
   }
 };

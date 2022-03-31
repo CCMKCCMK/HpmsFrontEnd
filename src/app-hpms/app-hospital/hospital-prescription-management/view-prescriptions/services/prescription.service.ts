@@ -91,9 +91,6 @@ export class PrescriptionService {
       })
     );
   }
-  getAllDoctors() {
-    return this.adminDashboardService.getAllDoctors();
-  }
   getAllDrugFrequency() {
     if (this._drugFrequencies && this._drugFrequencies.length > 0) {
       return of(this._drugFrequencies);

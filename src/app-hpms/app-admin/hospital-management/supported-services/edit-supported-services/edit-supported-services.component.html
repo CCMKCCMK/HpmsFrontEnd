@@ -1,0 +1,24 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    <div class="clr-row">
+      <div class="clr-col-md-6">
+        <clr-input-container>
+          <label> Name</label>
+          <input clrInput placeholder="Name" type="text" formControlName="servicename" />
+          <clr-control-error *ngIf="!formGroup.controls['servicename'].valid && formGroup.controls['servicename'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-input-container>
+      </div>
+      <div class="clr-col-md-6">
+        <clr-input-container>
+            <label> Fees</label>
+            <input clrInput placeholder="Fees" type="number" formControlName="fees" />
+            <clr-control-error *ngIf="!formGroup.controls['fees'].valid && formGroup.controls['fees'].touched">
+              {{ getErrorMessage() }}
+            </clr-control-error>
+          </clr-input-container>
+      </div>
+    </div>
+  </form>
+  

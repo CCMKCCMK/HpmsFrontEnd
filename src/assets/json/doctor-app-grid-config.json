@@ -1,0 +1,69 @@
+{
+  "viewDoctor": {
+    "columnConfig": [
+      {
+        "name": "name",
+        "displayName": "Name",
+        "disableSorting": false
+      },
+      {
+        "name": "qualification",
+        "displayName": "Qualification",
+        "disableSorting": false
+      },
+      {
+        "name": "specilization",
+        "displayName": "Specilization",
+        "disableSorting": false
+      },
+      {
+        "name": "isactive",
+        "displayName": "Is Active",
+        "disableSorting": false
+      }
+    ]
+  },
+  "viewDoctorSchedule": {
+    "columnConfig": [
+      {
+        "name": "name",
+        "displayName": "Name",
+        "disableSorting": false
+      },
+      {
+        "name": "scheduledescription",
+        "displayName": "Description",
+        "disableSorting": false
+      },
+      {
+        "name": "scheduledon",
+        "displayName": "Scheduled On",
+        "disableSorting": false
+      },
+      {
+        "name": "sendremainder",
+        "displayName": "Send Remainder",
+        "disableSorting": false
+      }
+    ]
+  },
+  "viewDoctorService": {
+    "columnConfig": [
+      {
+        "name": "name",
+        "displayName": "Name",
+        "disableSorting": false
+      },
+      {
+        "name": "service",
+        "displayName": "Service",
+        "disableSorting": false
+      },
+      {
+        "name": "fees",
+        "displayName": "Fee",
+        "disableSorting": false
+      }
+    ]
+  }
+}

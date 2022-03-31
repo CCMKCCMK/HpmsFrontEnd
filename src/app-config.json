@@ -1,5 +1,6 @@
 {
-  "apiBaseUrl": "http://localhost:50136/api/",
+  "apiBaseUrl": "http://localhost:5000/api/",
+  "notificationUrl": "http://localhost:51727/api/",
   "notificationHub": "hpmsNotificationHub",
   "supportedLanguages": ["en", "ta", "te", "ml", "kn", "hi"],
   "defaultLanguage": "en"

@@ -1,0 +1,26 @@
+<clr-tabs>
+    <clr-tab>
+        <button clrTabLink>Patient Schedule</button>
+        <clr-tab-content *clrIfActive="true">
+            <hpms-in-patient-schedule></hpms-in-patient-schedule>
+        </clr-tab-content>
+    </clr-tab>
+    <clr-tab>
+        <button clrTabLink>Consulting Doctors</button>
+        <clr-tab-content *clrIfActive>
+            <hpms-in-patient-doctors-map></hpms-in-patient-doctors-map>
+        </clr-tab-content>
+    </clr-tab>
+    <clr-tab>
+        <button clrTabLink>Laboratory</button>
+        <clr-tab-content *clrIfActive>
+            <hpms-in-patient-laboratory-map></hpms-in-patient-laboratory-map>
+        </clr-tab-content>
+    </clr-tab>
+    <clr-tab>
+        <button clrTabLink>Radiology</button>
+        <clr-tab-content *clrIfActive>
+            <hpms-in-patient-radiology></hpms-in-patient-radiology>
+        </clr-tab-content>
+    </clr-tab>
+</clr-tabs>

@@ -21,7 +21,7 @@ import { Extension } from '@shared/extensions/extension';
 export class UserNotificationMapEntryComponent implements OnInit {
   formGroup: FormGroup;
   data: UserNotificationMap = <UserNotificationMap>{};
-  selectedUserId: number;
+  selectedUserId: string;
   selectedNotificationId: number;
   applicationUsers: DoctorRegistration[] = [];
   allNotifications: NotificationConfig[] = [];
@@ -43,9 +43,9 @@ export class UserNotificationMapEntryComponent implements OnInit {
     this.loadDefaults();
   }
   editDataForm() {
-    this.selectedUserId = this.data?.userid;
+    this.selectedUserId = this.data?.loginEmailId;
     this.selectedNotificationId = this.data?.ncid;
-    this.formGroup.controls['userid'].setValue(this.selectedUserId);
+    this.formGroup.controls['loginEmailId'].setValue(this.selectedUserId);
     this.formGroup.controls['ncid'].setValue(this.selectedNotificationId);
   }
   createForm() {
@@ -75,8 +75,8 @@ export class UserNotificationMapEntryComponent implements OnInit {
     }
   }
   private get isValidForm(): boolean {
-    if (this.formGroup.controls['userid'].value === '-1') {
-      this.formGroup.controls['userid'].setErrors({ incorrect: true });
+    if (this.formGroup.controls['loginEmailId'].value === '') {
+      this.formGroup.controls['loginEmailId'].setErrors({ incorrect: true });
       return false;
     }
     if (this.formGroup.controls['ncid'].value === '-1') {

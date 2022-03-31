@@ -1,0 +1,34 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+    </button>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <hpms-custom-date-picker [isRequired]="true" formControlName="scheduletime" [placeholder]="'Schedule Date'"
+                [selectedDate]="selectedScheduleDate" (dateChange)="scheduledOnChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-select-container>
+                <label>Doctor</label>
+                <select clrSelect name="dsrid" [(ngModel)]="selectedDoctorValue" formControlName="dsrid">
+                    <option value="-1">None</option>
+                    <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
+                </select>
+                <clr-control-error *ngIf="!formGroup.controls['dsrid'].valid && formGroup.controls['dsrid'].touched">
+                    {{ getErrorMessage() }}
+                </clr-control-error>
+            </clr-select-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-textarea-container>
+                <label>Description</label>
+                <textarea clrTextarea placeholder="Description" formControlName="notes"></textarea>
+            </clr-textarea-container>
+        </div>
+    </div>
+</form>

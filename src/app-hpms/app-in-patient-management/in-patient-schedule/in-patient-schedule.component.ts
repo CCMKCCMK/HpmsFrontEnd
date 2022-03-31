@@ -1,0 +1,81 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
+import { Extension } from '@shared/extensions/extension';
+import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { concatMap, filter } from 'rxjs/operators';
+import { InPatientSchedule } from '../model/in-patient-schedule.model';
+import { InPatientScheduleService } from './services/in-patient-schedule.service';
+
+@Component({
+  selector: 'hpms-in-patient-schedule',
+  templateUrl: './in-patient-schedule.component.html',
+  styleUrls: ['./in-patient-schedule.component.scss'],
+  providers: [InPatientScheduleService]
+})
+export class InPatientScheduleComponent extends BaseFields implements OnInit {
+  @Input() set patientId(id: number) {
+    this._patientId = id;
+  }
+  allGridData: InPatientSchedule[] = [];
+  editData: InPatientSchedule = <InPatientSchedule>{};
+  private _patientId: number;
+  displayModal = false;
+  constructor(private inPatientScheduleService: InPatientScheduleService, private confirmDialogService: ConfirmDialogService) {
+    super();
+  }
+
+  ngOnInit() {
+    this.defineGridConfig();
+    this.loadGrid();
+  }
+  get patientId() {
+    return this._patientId;
+  }
+
+  onGridRowSelect(selectedRow: any) {
+    if (!selectedRow.action) {
+      return;
+    }
+    this.actionType = selectedRow.action;
+    this.editData = selectedRow.data as InPatientSchedule;
+    if (selectedRow.action === 'NotificationConfigConstant.action.delete') {
+      this.confirmDialogService
+        .confirmDialog(
+          '  NotificationConfigConstant.message.confirmation.deleteHeader',
+          ' NotificationConfigConstant.message.confirmation.message'
+        )
+        .pipe(
+          filter(value => value),
+          concatMap(() => this.inPatientScheduleService.delete(this.editData?.ipsid))
+        )
+        .subscribe(() => this.loadGrid());
+      return;
+    }
+    this.openDialog(false);
+  }
+  private defineGridConfig() {
+    this.inPatientScheduleService.getGridSettings().subscribe(columnConfig => {
+      this.columnDefinition = columnConfig;
+    });
+  }
+  private loadGrid() {
+    this.inPatientScheduleService.getAll(this.patientId).subscribe(response => {
+      this.allGridData = Extension.isValidObject(response) ? response : undefined;
+    });
+  }
+  openDialog(isNew): void {
+    this.displayModal = false;
+    if (isNew) {
+      this.editData = <InPatientSchedule>{};
+    }
+    setTimeout(() => {
+      this.displayModal = true;
+    }, 300);
+  }
+  onModalClose($event) {
+    if ($event) {
+      this.displayModal = false;
+      this.loadGrid();
+    }
+  }
+}

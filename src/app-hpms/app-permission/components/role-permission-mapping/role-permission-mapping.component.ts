@@ -48,7 +48,7 @@ export class RolePermissionMappingComponent extends RoutePermissionHelper implem
       return;
     }
     this.selectedRole = $event;
-    this.userRoleMappingService.getMenusByRoleId(this.selectedRole.roleId).subscribe(defaultSelectedMenus => {
+    this.userRoleMappingService.getMenusByRoleName(this.selectedRole.roleName).subscribe(defaultSelectedMenus => {
       this.loadMenuList = true;
       if (defaultSelectedMenus && defaultSelectedMenus.length > 0) {
         setTimeout(() => {
@@ -73,7 +73,7 @@ export class RolePermissionMappingComponent extends RoutePermissionHelper implem
       return;
     }
     this.updateSelectedMenusBeforeSave();
-    this.userRoleMappingService.save(this.selectedRole.roleId, this.selectedMenus).subscribe();
+    this.userRoleMappingService.save(this.selectedRole.roleName, this.selectedMenus).subscribe();
   }
   get disableSave() {
     return !this.selectedRole || !this.selectedMenus || this.selectedMenus.length === 0;

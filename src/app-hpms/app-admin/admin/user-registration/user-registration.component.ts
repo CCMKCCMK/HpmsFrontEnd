@@ -16,7 +16,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 })
 export class UserRegistrationComponent implements OnInit {
   formGroup: FormGroup;
-  selectedRoleValue: number;
+  selectedRoleValue: string;
   selectedDob = '';
   allRoles: Role[] = [];
 
@@ -51,27 +51,18 @@ export class UserRegistrationComponent implements OnInit {
     this.formGroup.controls['firstName'].setValue(this.data.firstName ? this.data.firstName : '');
     this.formGroup.controls['lastName'].setValue(this.data.lastName ? this.data.lastName : '');
     this.formGroup.controls['email'].setValue(this.data.email ? this.data.email : '');
-    this.formGroup.controls['gender'].setValue(this.data.gender ? this.data.gender : '1');
     this.formGroup.controls['phone'].setValue(this.data.phone ? this.data.phone : '');
-    this.selectedRoleValue = this.data.roleId || -1;
-    this.formGroup.controls['roleId'].setValue(this.selectedRoleValue);
-    this.formGroup.controls['isActive'].setValue(this.data.isActive ? this.data.isActive : '');
-    this.selectedDob = this.data.dateOfBirth || '';
-    this.formGroup.controls['dateOfBirth'].setValue(this.selectedDob);
+    this.selectedRoleValue = this.data.roleName || '';
+    this.formGroup.controls['roleName'].setValue(this.selectedRoleValue);
     this.formGroup.controls['userPassword'].setValue(this.data.userPassword ? this.data.userPassword : '');
   }
   createForm() {
     this.formGroup = this.formBuilder.group({
       firstName: ['', [Validators.required]],
       lastName: [''],
-      dateOfBirth: ['', [Validators.required]],
       email: ['', [Validators.required]],
-      gender: ['', [Validators.required]],
       phone: ['', [Validators.required]],
-      stateId: [''],
-      cityId: [''],
-      roleId: ['', [Validators.required]],
-      isActive: ['', [Validators.required]],
+      roleName: ['', [Validators.required]],
       userPassword: ['']
     });
   }
@@ -79,10 +70,7 @@ export class UserRegistrationComponent implements OnInit {
     return HpmsGlobalConstant.requiredAlert;
   }
   onSubmit(doctorRegistration: DoctorRegistration) {
-    if (this.data && this.data.loginId > 0) {
-      doctorRegistration.isEdit = this.data.isEdit;
-      doctorRegistration.loginId = this.data.loginId;
-    }
+    doctorRegistration.isEdit = this.data.isEdit;
     doctorRegistration.stateId = null;
     doctorRegistration.cityId = null;
     if (!this.formGroup.valid || !this.validateDropDown()) {
@@ -90,14 +78,9 @@ export class UserRegistrationComponent implements OnInit {
     }
     this.adminService.saveUser(doctorRegistration).subscribe(() => this.closeEdit.emit(true));
   }
-  dobChange($event) {
-    if (this.formGroup?.controls) {
-      this.formGroup.controls['dateOfBirth'].setValue($event);
-    }
-  }
   private validateDropDown(): boolean {
-    if (this.formGroup.controls['roleId'].value === '-1') {
-      this.formGroup.controls['roleId'].setErrors({ incorrect: true });
+    if (this.formGroup.controls['roleName'].value === '') {
+      this.formGroup.controls['roleName'].setErrors({ incorrect: true });
       return false;
     }
     return true;

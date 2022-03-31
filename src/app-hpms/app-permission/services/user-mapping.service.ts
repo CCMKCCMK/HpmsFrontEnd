@@ -20,8 +20,8 @@ export class UserMappingService {
   getUsers() {
     return this.adminDashboardService.getUsers();
   }
-  save(userId: number, selectedMenus: RouteData[]) {
-    const data = this.getSavePermissionMap(userId, selectedMenus);
+  save(loginEmailId: string, selectedMenus: RouteData[]) {
+    const data = this.getSavePermissionMap(loginEmailId, selectedMenus);
     return this.baseService.post(ApiUrl.Permission.UserMenuPermission.save, data).pipe(
       map(() => {
         this.snackBarService.successNotification('Permission', UserPermissionConstants.message.success.savedMessage);
@@ -31,18 +31,19 @@ export class UserMappingService {
       })
     );
   }
-  getMenusByUserId(userId): Observable<UserMenuPermission[]> {
-    return this.baseService.get<UserMenuPermission[]>(ApiUrl.Permission.UserMenuPermission.getAll + userId).pipe(
+  getMenusByLoginEmailId(loginEmailId: string): Observable<UserMenuPermission[]> {
+    const url = ApiUrl.Permission.UserMenuPermission.getAll + loginEmailId;
+    return this.baseService.get<UserMenuPermission[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, UserPermissionConstants.message.error.fetchError);
       })
     );
   }
-  private getSavePermissionMap(userId: number, selectedMenus: RouteData[]) {
+  private getSavePermissionMap(loginEmailId: string, selectedMenus: RouteData[]) {
     const data: UserMenuPermission[] = [];
     selectedMenus.forEach(item => {
       if (item.path) {
-        data.push({ userId: userId, permId: 0, routePath: item.path, isSelected: item.isSelected });
+        data.push({ loginEmailId: loginEmailId, permId: 0, routePath: item.path, isSelected: item.isSelected });
       }
     });
     return data;

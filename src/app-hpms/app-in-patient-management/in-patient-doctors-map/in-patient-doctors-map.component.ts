@@ -1,0 +1,82 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
+import { Extension } from '@shared/extensions/extension';
+import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { concatMap, filter } from 'rxjs/operators';
+import { InPatientDoctorsMap } from '../model/in-patient-doctors-map.model';
+import { InPatientDoctorMapService } from './services/in-patient-doctors-map.service';
+
+@Component({
+  selector: 'hpms-in-patient-doctors-map',
+  templateUrl: './in-patient-doctors-map.component.html',
+  styleUrls: ['./in-patient-doctors-map.component.scss'],
+  providers: [InPatientDoctorMapService]
+})
+export class InPatientDoctorsMapComponent extends BaseFields implements OnInit {
+  @Input() set patientId(id: number) {
+    this._patientId = id;
+  }
+
+  allGridData: InPatientDoctorsMap[] = [];
+  editData: InPatientDoctorsMap = <InPatientDoctorsMap>{};
+  private _patientId: number;
+  displayModal = false;
+  constructor(private inPatientDoctorMapService: InPatientDoctorMapService, private confirmDialogService: ConfirmDialogService) {
+    super();
+  }
+
+  ngOnInit() {
+    this.defineGridConfig();
+    this.loadGrid();
+  }
+
+  get patientId() {
+    return this._patientId;
+  }
+  onGridRowSelect(selectedRow: any) {
+    if (!selectedRow.action) {
+      return;
+    }
+    this.actionType = selectedRow.action;
+    this.editData = selectedRow.data as InPatientDoctorsMap;
+    if (selectedRow.action === 'NotificationConfigConstant.action.delete') {
+      this.confirmDialogService
+        .confirmDialog(
+          '  NotificationConfigConstant.message.confirmation.deleteHeader',
+          ' NotificationConfigConstant.message.confirmation.message'
+        )
+        .pipe(
+          filter(value => value),
+          concatMap(() => this.inPatientDoctorMapService.delete(this.editData.dsrid))
+        )
+        .subscribe(() => this.loadGrid());
+      return;
+    }
+    this.openDialog(false);
+  }
+  private defineGridConfig() {
+    this.inPatientDoctorMapService.getGridSettings().subscribe(columnConfig => {
+      this.columnDefinition = columnConfig;
+    });
+  }
+  private loadGrid() {
+    this.inPatientDoctorMapService.getAll(this.patientId).subscribe(response => {
+      this.allGridData = Extension.isValidObject(response) ? response : undefined;
+    });
+  }
+  openDialog(isNew): void {
+    this.displayModal = false;
+    if (isNew) {
+      this.editData = <InPatientDoctorsMap>{};
+    }
+    setTimeout(() => {
+      this.displayModal = true;
+    }, 300);
+  }
+  onModalClose($event) {
+    if ($event) {
+      this.displayModal = false;
+      this.loadGrid();
+    }
+  }
+}

@@ -3,6 +3,7 @@ export interface UserScreenPermission {
   routePath: string;
   screenName?: string;
   userId?: number;
+  loginEmailId?: string;
   readAccess?: boolean;
   writeAccess?: boolean;
   deleteAccess?: boolean;

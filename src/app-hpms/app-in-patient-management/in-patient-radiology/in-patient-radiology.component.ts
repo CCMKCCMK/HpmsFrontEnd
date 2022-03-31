@@ -1,0 +1,80 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
+import { Extension } from '@shared/extensions/extension';
+import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { concatMap, filter } from 'rxjs/operators';
+import { InPatientRadiology } from '../model/in-patient-radiology.map';
+import { InPatientRadiologyService } from './services/in-patient-radiology.service';
+@Component({
+  selector: 'hpms-in-patient-radiology',
+  templateUrl: './in-patient-radiology.component.html',
+  styleUrls: ['./in-patient-radiology.component.scss'],
+  providers: [InPatientRadiologyService]
+})
+export class InPatientRadiologyComponent extends BaseFields implements OnInit {
+  @Input() set patientId(id: number) {
+    this._patientId = id;
+  }
+  allGridData: InPatientRadiology[] = [];
+  editData: InPatientRadiology = <InPatientRadiology>{};
+  private _patientId: number;
+  displayModal = false;
+  constructor(private inPatientRadiologyService: InPatientRadiologyService, private confirmDialogService: ConfirmDialogService) {
+    super();
+  }
+
+  ngOnInit() {
+    this.defineGridConfig();
+    this.loadGrid();
+  }
+  get patientId() {
+    return this._patientId;
+  }
+
+  onGridRowSelect(selectedRow: any) {
+    if (!selectedRow.action) {
+      return;
+    }
+    this.actionType = selectedRow.action;
+    this.editData = selectedRow.data as InPatientRadiology;
+    if (selectedRow.action === 'NotificationConfigConstant.action.delete') {
+      this.confirmDialogService
+        .confirmDialog(
+          '  NotificationConfigConstant.message.confirmation.deleteHeader',
+          ' NotificationConfigConstant.message.confirmation.message'
+        )
+        .pipe(
+          filter(value => value),
+          concatMap(() => this.inPatientRadiologyService.delete(this.editData?.iprid))
+        )
+        .subscribe(() => this.loadGrid());
+      return;
+    }
+    this.openDialog(false);
+  }
+  private defineGridConfig() {
+    this.inPatientRadiologyService.getGridSettings().subscribe(columnConfig => {
+      this.columnDefinition = columnConfig;
+    });
+  }
+  private loadGrid() {
+    this.inPatientRadiologyService.getAll(this.patientId).subscribe(response => {
+      this.allGridData = Extension.isValidObject(response) ? response : undefined;
+    });
+  }
+  openDialog(isNew): void {
+    this.displayModal = false;
+    if (isNew) {
+      this.editData = <InPatientRadiology>{};
+    }
+    setTimeout(() => {
+      this.displayModal = true;
+    }, 300);
+  }
+  onModalClose($event) {
+    if ($event) {
+      this.displayModal = false;
+      this.loadGrid();
+    }
+  }
+}

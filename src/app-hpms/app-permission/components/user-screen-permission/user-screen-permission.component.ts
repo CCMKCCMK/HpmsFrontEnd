@@ -12,7 +12,7 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
   styleUrls: ['./user-screen-permission.component.scss']
 })
 export class UserScreenPermissionComponent implements OnInit {
-  optionKeys: AppSelectOptionKeys = { valueField: 'loginId', textField: 'name' };
+  optionKeys: AppSelectOptionKeys = { valueField: 'loginAddress', textField: 'name' };
   userList: DoctorRegistration[];
   dataSource: UserScreenPermission[] = [];
   private selectedUser: DoctorRegistration;
@@ -24,7 +24,7 @@ export class UserScreenPermissionComponent implements OnInit {
   OnSelectedItemChange($event) {
     this.selectedUser = $event;
     this.dataSource = this.userScreenPermissionService.getUserScreenRoutePaths();
-    this.userScreenPermissionService.getMenusByUserId(this.selectedUser.loginId).subscribe(userScreenPermissions => {
+    this.userScreenPermissionService.getMenusByUserLoginEmail(this.selectedUser.loginAddress).subscribe(userScreenPermissions => {
       if (Extension.isValidObject(userScreenPermissions)) {
         this.dataSource = userScreenPermissions;
         this.updateScreenNames();
@@ -33,7 +33,7 @@ export class UserScreenPermissionComponent implements OnInit {
   }
   savePermission() {
     this.dataSource.forEach(item => {
-      item.userId = this.selectedUser?.loginId;
+      item.loginEmailId = this.selectedUser?.loginAddress;
     });
     this.userScreenPermissionService.save(this.dataSource).subscribe();
   }

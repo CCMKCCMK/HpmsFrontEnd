@@ -2,7 +2,7 @@ import { Observable, of } from 'rxjs';
 import { HelperService } from '@shared/services/helper.service';
 import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { map, catchError, concatMap } from 'rxjs/operators';
+import { map, catchError, concatMap, tap } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { UserLogin } from 'app-hpms/app-accounts/model/user-login';
 import { LoginResponse } from 'app-hpms/app-accounts/model/LoginResponse';
@@ -13,6 +13,7 @@ import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
+import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 
 @Injectable()
 export class LoginService {
@@ -23,6 +24,7 @@ export class LoginService {
     private baseService: BaseService,
     private snackBarService: SnackBarService,
     private menuService: MenuService,
+    private adminDashboardService: AdminDashboardService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
     private screenPermissionValidatorService: ScreenPermissionValidatorService
   ) {}
@@ -58,6 +60,8 @@ export class LoginService {
       this.showLockedMessage();
       return of({});
     }
+    let userRole = '';
+    let isRootUser = false;
     if (this.inValidAttemptCount === environment.lockUserOnNNumberOfAttempt) {
       this.alreadyLocked = true;
       this.showLockedMessage();
@@ -66,9 +70,20 @@ export class LoginService {
     return this.baseService
       .post(ApiUrl.login, userLogin)
       .pipe(
-        map(res => {
+        tap(res => {
           const responseData = res as LoginResponse;
+          isRootUser = responseData?.isRootUser;
+          userRole = responseData?.role;
+          this.helperService.setLocalStorage(StorageKey.LoginUserEmailId, userLogin?.username);
           this.setLoginData(responseData);
+        }),
+        concatMap(() => {
+          let url = ApiUrl.Permission.MenuPermisssion.userMenus.replace('{isRootUser}', isRootUser.toString());
+          url = url.replace('{loginUserName}', userLogin.username).replace('{role}', userRole);
+          return this.baseService.get(url);
+        }),
+        map(menus => {
+          this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(menus));
           setTimeout(() => {
             this.helperService.redirectToURL(this.menuService.defaultRoute);
             if (this.menuService.defaultRoute == GlobalConstant.loginRoute) {
@@ -85,7 +100,9 @@ export class LoginService {
           return this.helperService.catchHttpError(err, '');
         })
       )
-      .subscribe();
+      .subscribe(() => {
+        this.adminDashboardService.getUsers().subscribe();
+      });
   }
   unLock(userLogin: UserLogin) {
     return this.baseService.get(ApiUrl.unlock + userLogin.username).pipe(
@@ -95,6 +112,7 @@ export class LoginService {
       })
     );
   }
+
   private setLoginData(responseData: LoginResponse) {
     this.menuService.menus = responseData?.menus;
     this.helperService.setAccessToken(responseData?.token);
@@ -103,7 +121,6 @@ export class LoginService {
     this.helperService.setLocalStorage(StorageKey.UserRole, responseData?.role);
     this.helperService.setLocalStorage(StorageKey.UserId, responseData?.userId);
     this.helperService.setLocalStorage(StorageKey.UserName, responseData?.userName);
-    this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(responseData?.menus));
     this.helperService.setLocalStorage(StorageKey.IsRootUser, responseData?.isRootUser);
     setTimeout(() => {
       this.instantNotificationSignalRService.initialize();

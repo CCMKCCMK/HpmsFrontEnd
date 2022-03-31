@@ -10,12 +10,10 @@
         {
           "name": "appointmentdate",
           "displayName": "Appointment Date",
-          "type":"date",
+          "type": "date",
           "disableSorting": false
         },
-        { "name": "consultingfee",
-          "displayName": "Consulting Fee"          
-        },
+        { "name": "consultingfee", "displayName": "Consulting Fee" },
         {
           "name": "diseasename",
           "displayName": "Diagnosis",
@@ -29,7 +27,7 @@
         {
           "name": "dischargedate",
           "displayName": "Discharge Date",
-          "type":"date"
+          "type": "date"
         },
         {
           "name": "generalinstruction",
@@ -64,8 +62,8 @@
         },
         {
           "name": "nextVisit",
-          "displayName": "Next Visit",          
-          "type":"date",
+          "displayName": "Next Visit",
+          "type": "date",
           "disableSorting": false
         },
         {
@@ -91,7 +89,7 @@
         {
           "name": "expiryDate",
           "displayName": "Expiry Date",
-          "type":"date",
+          "type": "date",
           "disableSorting": false
         },
         {
@@ -200,7 +198,7 @@
         {
           "name": "billDate",
           "displayName": "Bill Date",
-          "type":"date",
+          "type": "date",
           "disableSorting": false
         }
       ]
@@ -367,7 +365,7 @@
         {
           "name": "dob",
           "displayName": "Dob",
-          "type":"date",
+          "type": "date",
           "disableSorting": false
         },
         {
@@ -435,6 +433,50 @@
         {
           "name": "email",
           "displayName": "Email",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewHospitalSupportedService": {
+      "columnConfig": [
+        {
+          "name": "servicename",
+          "displayName": "Name",
+          "disableSorting": false
+        },
+        {
+          "name": "fees",
+          "displayName": "Fees",
+          "disableSorting": false
+        }
+      ]
+    },
+    "viewPatientLabTestBookings": {
+      "columnConfig": [
+        {
+          "name": "patientName",
+          "displayName": "Patient Name",
+          "disableSorting": false
+        },
+        {
+          "name": "appointmentdate",
+          "displayName": "Appointment Date",
+          "type": "date",
+          "disableSorting": false
+        },
+        { "name": "testfee", "displayName": "Test Fee" },
+        {
+          "name": "doctortoconsult",
+          "displayName": "Doctor Reference",
+          "disableSorting": false
+        },
+        {
+          "name": "cubical",
+          "displayName": "Cubical"
+        },
+        {
+          "name": "generalinstruction",
+          "displayName": "Notes",
           "disableSorting": false
         }
       ]

@@ -1,0 +1,44 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+    </button>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-input-container>
+                <label> Name</label>
+                <input clrInput placeholder="Name" type="text" formControlName="name" />
+                <clr-control-error *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+                    {{ getErrorMessage() }}
+                </clr-control-error>
+            </clr-input-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-input-container>
+                <label> Description</label>
+                <input clrInput placeholder="Description" type="text" formControlName="scheduledescription" />
+                <clr-control-error
+                    *ngIf="!formGroup.controls['scheduledescription'].valid && formGroup.controls['scheduledescription'].touched">
+                    {{ getErrorMessage() }}
+                </clr-control-error>
+            </clr-input-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <hpms-custom-date-picker [isRequired]="true" formControlName="scheduledon" [placeholder]="'Scheduled On'"
+                [selectedDate]="selectedScheduleDate" (dateChange)="scheduledOnChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-checkbox-wrapper>
+                <input type="checkbox" clrCheckbox name="isActive" formControlName="sendremainder"
+                    [(ngModel)]="sendRemainder" />
+                <label>Send Remainder</label>
+            </clr-checkbox-wrapper>
+        </div>
+    </div>
+</form>

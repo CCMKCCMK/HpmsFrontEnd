@@ -51,7 +51,7 @@ export class AdminComponent implements OnInit {
         )
         .pipe(
           filter(value => value),
-          concatMap(() => this.adminDashboardService.deleteUser(this.editRegistration.loginId)),
+          concatMap(() => this.adminDashboardService.deleteUser(this.editRegistration.loginAddress)),
           concatMap(() => this.loadAllUsers())
         )
         .subscribe();

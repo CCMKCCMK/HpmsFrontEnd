@@ -17,6 +17,8 @@ import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PrescriptionTemplate } from '../../../../app-templates/components/view-prescription-template/prescription-template/model/prescription-template';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
+import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
+import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 
 @Component({
   selector: 'hpms-prescription',
@@ -32,7 +34,7 @@ export class PrescriptionComponent implements OnInit {
   allDrugs: InvoiceDropDown[] = [];
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   allPatients: PatientDropdown[] = [];
-  allDoctors: DoctorRegistration[] = [];
+  allDoctors: DoctorsMaster[] = [];
   allFrequency: DrugFrequency[] = [];
   doctorsPresDetails: DoctorsPrescriptionDetail[];
   nextVisit: string = '';
@@ -57,6 +59,7 @@ export class PrescriptionComponent implements OnInit {
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilder: FormBuilder,
+    private doctorManagementService: DoctorManagementService,
     private formBuilderService: HpmsFormBuilderService,
     private prescriptionService: PrescriptionService,
     private snackBarService: SnackBarService,
@@ -80,7 +83,7 @@ export class PrescriptionComponent implements OnInit {
     this.loadDropdowns();
   }
   loadDropdowns() {
-    forkJoin([this.prescriptionService.getAllDoctors(), this.prescriptionService.loadAllPatients()]).subscribe(responses => {
+    forkJoin([this.doctorManagementService.getAll(), this.prescriptionService.loadAllPatients()]).subscribe(responses => {
       this.allDoctors = responses[0];
       this.allPatients = Extension.isValidObject(responses[1]) ? responses[1] : undefined;
       const isEdit = this.editPrescription && this.editPrescription.prescId > 0;
@@ -273,10 +276,10 @@ export class PrescriptionComponent implements OnInit {
     this.instructions = '';
     this.selectedFrequency = undefined;
   }
-  private setSelectedItemsOnLoad(){    
+  private setSelectedItemsOnLoad() {
     this.selectedPatientValue = this.editPrescription?.patientId;
     this.selectedDoctorValue = this.editPrescription?.doctorName;
     this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
-    this.formGroup.controls['doctorName'].setValue(this.selectedDoctorValue );
+    this.formGroup.controls['doctorName'].setValue(this.selectedDoctorValue);
   }
 }

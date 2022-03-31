@@ -35,7 +35,9 @@ import { PatientBookingQueueComponent } from './patient-management/view-bookings
 import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { PharmacyStockComponent } from './view-drugs/pharmacy-stock/pharmacy-stock.component';
-
+import { PatientLabTestBookingComponent } from './patient-lab-test-booking/patient-lab-test-booking.component';
+import { EditPatientLabTestBookingComponent } from './patient-lab-test-booking/edit-patient-lab-test-booking/edit-patient-lab-test-booking.component';
+import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -77,6 +79,9 @@ const components = [
   ViewPatientHistoryComponent,
   BookingResultsComponent,
   PatientBookingQueueComponent,
+  PatientLabTestBookingComponent,
+  EditPatientLabTestBookingComponent,
+  PatientLabTestBookingQueueComponent,
   HpmsDatePipe
 ];
 @NgModule({

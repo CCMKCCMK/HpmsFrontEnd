@@ -285,7 +285,7 @@ export class HpmsFormBuilderService {
   getUserNotificationMapForm() {
     const formGroup = this.formBuilder.group({
       mapid: [0],
-      userid: [0, [Validators.required]],
+      loginEmailId: [0, [Validators.required]],
       ncid: [0, [Validators.required]]
     });
     return formGroup;
@@ -341,6 +341,99 @@ export class HpmsFormBuilderService {
       password: ['', [Validators.required]],
       newPassword: ['', [Validators.required]],
       confirmPassword: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
+  getHospitalSupportedServiceForm() {
+    const formGroup = this.formBuilder.group({
+      srid: [0],
+      servicename: ['', [Validators.required]],
+      fees: ['']
+    });
+    return formGroup;
+  }
+  getDoctorForm() {
+    const formGroup = this.formBuilder.group({
+      docid: [0],
+      name: ['', [Validators.required]],
+      qualification: ['', [Validators.required]],
+      specilization: ['', [Validators.required]],
+      isactive: ['', true]
+    });
+    return formGroup;
+  }
+  getDoctorScheduleForm() {
+    const formGroup = this.formBuilder.group({
+      id: [0],
+      name: ['', [Validators.required]],
+      scheduledescription: [''],
+      scheduledon: [''],
+      sendremainder: ['']
+    });
+    return formGroup;
+  }
+  getDoctorServiceMapForm() {
+    const formGroup = this.formBuilder.group({
+      dsrid: [0],
+      docid: [''],
+      srid: [''],
+      fees: ['']
+    });
+    return formGroup;
+  }
+  getPatientLabTestBookingForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      patientid: [''],
+      bookingstatus: ['', [Validators.required]],
+      appointmentdate: ['', [Validators.required]],
+      testfee: [50, Validators.min(10)],
+      cubical: ['', [Validators.required]],
+      doctortoconsult: ['', [Validators.required]],
+      generalinstruction: ['']
+    });
+    return formGroup;
+  }
+  getInPatientDoctorMapForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      patientid: [''],
+      scheduledescription: [''],
+      dsrid: ['', [Validators.required]],
+      scheduletime: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
+  getInPatientLabMapForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      patientid: [''],
+      testname: [''],
+      findings: ['', [Validators.required]],
+      reportdate: [''],
+      isavailable: ['']
+    });
+    return formGroup;
+  }
+  getInPatientRadiologyMapForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      patientid: [''],
+      reportname: [''],
+      findings: [''],
+      reportdate: [''],
+      isavailable: ['']
+    });
+    return formGroup;
+  }
+  getInPatientScheduleForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      patientid: [''],
+      admissiondate: [''],
+      diagnosis: [''],
+      findings: [''],
+      summary: [''],
+      surgeryprocedure: [''],
+      dischargedate: [''],
+      isdischarged: [''],
+      predecitedbillamount: [''],
+      finalbillamount: ['']
     });
     return formGroup;
   }

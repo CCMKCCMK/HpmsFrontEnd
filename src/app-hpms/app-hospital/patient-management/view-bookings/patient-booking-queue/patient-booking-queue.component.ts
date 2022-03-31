@@ -16,6 +16,7 @@ export class PatientBookingQueueComponent extends BaseFields implements OnInit, 
   allPatientDetails: PatientBooking[] = [];
   selectedAppointmentDate: string = '';
   interval: any;
+  openModal = true;
   constructor(private bookingService: BookingService, private fieldHelperService: FieldHelperService) {
     super();
   }
@@ -29,24 +30,24 @@ export class PatientBookingQueueComponent extends BaseFields implements OnInit, 
       this.loadPatientBooking();
     }, environment.bookingRefreshInterval);
   }
+  openCloseModal($openModal) {
+    this.openModal = $openModal;
+    if ($openModal) {
+      this.ngOnInit();
+    }
+  }
   private loadDefaults() {
     const defaultValue = this.fieldHelperService.formatDateValue(new Date());
     this.selectedAppointmentDate = defaultValue;
-    this.defineGridConfig();
     this.loadPatientBooking();
   }
-  loadPatientBooking() {
+  private loadPatientBooking() {
     this.allPatientDetails = [];
     this.bookingService.loadPatientList(QueryFilterAttribute.appointmentDate, this.selectedAppointmentDate).subscribe(bookingList => {
       const patientBookingList = Extension.isValidObject(bookingList)
         ? bookingList.filter(x => x.bookingstatus === AppointmentStatus.Confirmed)
         : [];
       this.allPatientDetails = patientBookingList;
-    });
-  }
-  private defineGridConfig() {
-    this.bookingService.getGridSettings().subscribe(columnConfig => {
-      this.columnDefinition = columnConfig;
     });
   }
   ngOnDestroy() {

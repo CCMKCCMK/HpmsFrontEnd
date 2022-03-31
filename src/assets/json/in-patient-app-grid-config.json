@@ -1,0 +1,100 @@
+{
+  "viewInPatientDoctorMap": {
+    "columnConfig": [
+      {
+        "name": "name",
+        "displayName": "Doctor Name",
+        "disableSorting": false
+      },
+      {
+        "name": "scheduletime",
+        "displayName": "Schedule Time",
+        "disableSorting": false
+      },
+      {
+        "name": "notes",
+        "displayName": "Notes",
+        "disableSorting": false
+      }
+    ]
+  },
+  "viewInPatientLabMap": {
+    "columnConfig": [
+      {
+        "name": "testname",
+        "displayName": "Test Name",
+        "disableSorting": false
+      },
+      {
+        "name": "findings",
+        "displayName": "Findings",
+        "disableSorting": false
+      },
+      {
+        "name": "isavailable",
+        "displayName": "Is Available",
+        "disableSorting": false
+      }
+    ]
+  },
+  "viewInPatientRadiologyMap": {
+    "columnConfig": [
+      {
+        "name": "reportname",
+        "displayName": "Report Name",
+        "disableSorting": false
+      },
+      {
+        "name": "findings",
+        "displayName": "Findings",
+        "disableSorting": false
+      },
+      {
+        "name": "isavailable",
+        "displayName": "Is Available",
+        "disableSorting": false
+      }
+    ]
+  },
+  "viewInPatientSchedule": {
+    "columnConfig": [
+      {
+        "name": "admissiondate",
+        "displayName": "Admission Date",
+        "disableSorting": false,
+        "type": "date"
+      },
+      {
+        "name": "diagnosis",
+        "displayName": "Diagnosis",
+        "disableSorting": false
+      },
+      {
+        "name": "surgeryprocedure",
+        "displayName": "Surgery Procedure",
+        "disableSorting": false
+      },
+      {
+        "name": "dischargedate",
+        "displayName": "Discharge Date",
+        "disableSorting": false,
+        "type": "date"
+      },
+      {
+        "name": "isdischarged",
+        "displayName": "Is Discharged",
+        "disableSorting": false
+      },
+      {
+        "name": "predecitedbillamount",
+        "displayName": "Predecited Bill Amount",
+        "disableSorting": false
+      },
+      {
+        "name": "finalbillamount",
+        "displayName": "Final Bill Amount",
+        "disableSorting": false
+      }
+    ]
+  }
+}

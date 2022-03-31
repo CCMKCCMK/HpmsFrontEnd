@@ -1,0 +1,32 @@
+<div id="bookingQueue" *ngIf="openModal">
+    <clr-modal [clrModalOpen]="true" [clrModalClosable]="true" [clrModalStaticBackdrop]="true" [clrModalSize]="'xl'">
+        <h2 class="modal-title text-underline">Lab Test Patient Appointment Status</h2>
+        <div class="modal-body">
+            <div *ngIf="allPatientDetails && allPatientDetails.length > 0">
+                <div class="clr-row">
+                    <div class="clr-col-md-3"><strong>Name</strong></div>
+                    <div class="clr-col-md-3"><strong>Date</strong></div>
+                    <div class="clr-col-md-3"><strong>Cubical</strong></div>
+                    <div class="clr-col-md-3"><strong>Consulting Doctor</strong></div>
+                    <hr class="booking-hr" />
+                </div>
+                <div class="row-detail">
+                    <div class="clr-row" *ngFor="let patient of allPatientDetails">
+                        <div class="clr-col-md-3">{{ patient.patientName }}</div>
+                        <div class="clr-col-md-3">{{ patient.appointmentdate | hpmsDatePipe }}</div>
+                        <div class="clr-col-md-3">{{ patient.cubical }}</div>
+                        <div class="clr-col-md-3">{{ patient.doctortoconsult }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" (click)="openCloseModal(false)">Close</button>
+        </div>
+    </clr-modal>
+</div>
+<div class="clr-row" *ngIf="!openModal">
+    <div class="clr-col-md-12">
+        <button type="button" class="btn btn-primary" (click)="openCloseModal(true)">Open</button>
+    </div>
+</div>

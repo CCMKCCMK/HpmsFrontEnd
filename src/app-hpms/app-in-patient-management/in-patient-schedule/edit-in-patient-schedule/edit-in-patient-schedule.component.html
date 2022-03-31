@@ -1,0 +1,82 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+    </button>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <hpms-custom-date-picker [isRequired]="true" formControlName="admissiondate"
+                [placeholder]="'Admission Date'" [selectedDate]="selectedAdmissionDate"
+                (dateChange)="admissionDateOnChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <hpms-app-select-search [dataSource]="allDiagnostics"
+                [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
+                [defaultSelectedItem]="selectedDiagnosis" [placeHolder]="'Select Diagnosis'"
+                (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
+            </hpms-app-select-search>
+        </div>
+
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-textarea-container>
+                <label>Findings</label>
+                <textarea clrTextarea placeholder="Findings" formControlName="findings"></textarea>
+            </clr-textarea-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-textarea-container>
+                <label>Summary</label>
+                <textarea clrTextarea placeholder="Summary" formControlName="summary"></textarea>
+            </clr-textarea-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-textarea-container>
+                <label>Surgery Procedure</label>
+                <textarea clrTextarea placeholder="Surgery Procedure" formControlName="surgeryprocedure"></textarea>
+            </clr-textarea-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-checkbox-wrapper>
+                <input type="checkbox" clrCheckbox name="isdischarged" formControlName="isdischarged" />
+                <label>Is Discharged</label>
+            </clr-checkbox-wrapper>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <hpms-custom-date-picker [isRequired]="true" formControlName="dischargedate"
+                [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
+                (dateChange)="dischargeDateOnChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-input-container>
+                <label>Predecited Bill Amount</label>
+                <input clrInput placeholder="Predecited Bill Amount" type="number"
+                    formControlName="predecitedbillamount" />
+            </clr-input-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-input-container>
+                <label>Final Bill Amount</label>
+                <input clrInput placeholder="Final Bill Amount" type="number" formControlName="finalbillamount" />
+            </clr-input-container>
+        </div>
+    </div>
+</form>

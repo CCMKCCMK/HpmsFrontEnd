@@ -1,15 +1,12 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink id="link1">Calender VIew</button>
+    <button clrTabLink id="link1">Calender View</button>
     <clr-tab-content id="content1" *clrIfActive>
       <div class="clr-row">
         <div class="clr-col-md-12">
           <br />
-          <hpms-booking-calendar
-            [viewDate]="selectedAppointmentDate"
-            [allPatientDetails]="allPatientDetails"
-            (bookingClick)="bookingClick($event)"
-          ></hpms-booking-calendar>
+          <hpms-booking-calendar [viewDate]="selectedAppointmentDate" [dataSource]="allPatientDetails"
+            (bookingClick)="bookingClick($event)"></hpms-booking-calendar>
         </div>
       </div>
     </clr-tab-content>
@@ -26,12 +23,9 @@
               <clr-accordion-content *clrIfExpanded>
                 <div class="clr-row">
                   <div class="clr-col-md-6">
-                    <hpms-custom-date-picker
-                    [isRequired]="true"
-                    [placeholder]="'Appointment Date'"
-                    [selectedDate]="selectedAppointmentDate"
-                    (dateChange)="appointmentDateChange($event)"
-                  ></hpms-custom-date-picker>
+                    <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Appointment Date'"
+                      [selectedDate]="selectedAppointmentDate" (dateChange)="appointmentDateChange($event)">
+                    </hpms-custom-date-picker>
                   </div>
                   <div class="clr-col-md-6">
                     <button (click)="searchItems()" class="btn btn-sm btn-outline pull-right">
@@ -59,12 +53,8 @@
               <div class="card-text">
                 <hpms-booking-results
                   *ngIf="columnDefinition.length > 0 && allPatientDetails && allPatientDetails.length > 0"
-                  [data]="allPatientDetails"
-                  [columnConfig]="columnDefinition"
-                  [contextMenuItems]="contextMenuItems"
-                  [enableEditContextMenu]="true"
-                  (gridRowClick)="onGridRowSelect($event)"
-                ></hpms-booking-results>
+                  [data]="allPatientDetails" [columnConfig]="columnDefinition" [contextMenuItems]="contextMenuItems"
+                  [enableEditContextMenu]="true" (gridRowClick)="onGridRowSelect($event)"></hpms-booking-results>
               </div>
             </div>
           </div>
@@ -74,65 +64,34 @@
   </clr-tab>
 </clr-tabs>
 
-<hpms-sliding-modal
-  [displayModal]="displayBooking"
-  [modalId]="'patientBooking'"
-  [modalTitle]="'Patient Booking'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  [displayModal]="displayBooking"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient" (closeEdit)="onBookingModalClose($event)"></hpms-online-booking>
+<hpms-sliding-modal [displayModal]="displayBooking" [modalId]="'patientBooking'" [modalTitle]="'Patient Booking'"
+  [cancelText]="'Close'" [modalSize]="'lg'" [displayModal]="displayBooking" (onModalClose)="onModalClose($event)">
+  <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient" (closeEdit)="onBookingModalClose($event)">
+  </hpms-online-booking>
 </hpms-sliding-modal>
 
-<hpms-sliding-modal
-  [displayModal]="showPrescription"
-  [modalId]="'prescriptionModal'"
-  [modalTitle]="'Patient Prescription'"
-  [cancelText]="'Close'"
-  [modalSize]="'xl'"
-  (onModalClose)="onModalClose($event)"
-  ><hpms-prescription *ngIf="showPrescription" [dataSource]="prescription" (closeEdit)="onModalClose($event)"></hpms-prescription>
+<hpms-sliding-modal [displayModal]="showPrescription" [modalId]="'prescriptionModal'"
+  [modalTitle]="'Patient Prescription'" [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
+  <hpms-prescription *ngIf="showPrescription" [dataSource]="prescription" (closeEdit)="onModalClose($event)">
+  </hpms-prescription>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  [displayModal]="showMedicalBill"
-  [modalId]="'mbillModel'"
-  [modalTitle]="'Medical Bill'"
-  [cancelText]="'Close'"
-  [modalSize]="'xl'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" (closeEdit)="onModalClose($event)"></hpms-medical-bill>
+<hpms-sliding-modal [displayModal]="showMedicalBill" [modalId]="'mbillModel'" [modalTitle]="'Medical Bill'"
+  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
+  <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" (closeEdit)="onModalClose($event)">
+  </hpms-medical-bill>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  [displayModal]="showLaboratoryBill"
-  [modalId]="'lbillModel'"
-  [modalTitle]="'Laboratory Bill'"
-  [cancelText]="'Close'"
-  [modalSize]="'xl'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-laboratory-bill *ngIf="showLaboratoryBill" [dataSource]="labBillData" (closeEdit)="onModalClose($event)"></hpms-laboratory-bill>
+<hpms-sliding-modal [displayModal]="showLaboratoryBill" [modalId]="'lbillModel'" [modalTitle]="'Laboratory Bill'"
+  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
+  <hpms-laboratory-bill *ngIf="showLaboratoryBill" [dataSource]="labBillData" (closeEdit)="onModalClose($event)">
+  </hpms-laboratory-bill>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  [displayModal]="displayHistory"
-  [modalId]="'patientHistory'"
-  [modalTitle]="'Patient History'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose($event)"
->
+<hpms-sliding-modal [displayModal]="displayHistory" [modalId]="'patientHistory'" [modalTitle]="'Patient History'"
+  [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
   <hpms-view-patient-history *ngIf="displayHistory" [dataSource]="paitentId"></hpms-view-patient-history>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  *ngIf="displayUpdateBooking"
-  [displayModal]="displayUpdateBooking"
-  [modalId]="'displayUpdateBooking'"
-  [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
->
+<hpms-sliding-modal *ngIf="displayUpdateBooking" [displayModal]="displayUpdateBooking"
+  [modalId]="'displayUpdateBooking'" [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
+  [cancelText]="'Close'" [modalSize]="'lg'">
   <div class="clr-row">
     <div class="clr-col-md-8">
       <clr-select-container>

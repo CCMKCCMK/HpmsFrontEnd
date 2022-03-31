@@ -1,14 +1,19 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <clr-icon shape="floppy"></clr-icon> Save
+  </button>
   <div class="clr-row">
     <div class="clr-col-md-6">
       <clr-select-container>
         <label>Select User</label>
-        <select clrSelect name="userid" formControlName="userid" [(ngModel)]="selectedUserId">
+        <select clrSelect name="loginEmailId" formControlName="loginEmailId" [(ngModel)]="selectedUserId">
           <option value="-1">None</option>
-          <option *ngFor="let item of applicationUsers" [ngValue]="item.loginId">{{ item.firstName }} {{ item.lastName }}</option>
+          <option *ngFor="let item of applicationUsers" [ngValue]="item.loginAddress">{{ item.firstName }} {{
+            item.lastName
+            }}</option>
         </select>
-        <clr-control-error *ngIf="!formGroup.controls['userid'].valid && formGroup.controls['userid'].touched">
+        <clr-control-error
+          *ngIf="!formGroup.controls['loginEmailId'].valid && formGroup.controls['loginEmailId'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-select-container>

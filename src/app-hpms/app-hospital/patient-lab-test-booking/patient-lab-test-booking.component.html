@@ -1,0 +1,91 @@
+<clr-tabs>
+    <clr-tab>
+        <button clrTabLink id="link1">Calender View</button>
+        <clr-tab-content id="content1" *clrIfActive>
+            <div class="clr-row">
+                <div class="clr-col-md-12">
+                    <br />
+                    <!-- <hpms-booking-calendar [viewDate]="selectedAppointmentDate" [dataSource]="PatientLabTestBooking"
+                        (bookingClick)="bookingClick($event)"></hpms-booking-calendar> -->
+                </div>
+            </div>
+        </clr-tab-content>
+    </clr-tab>
+    <clr-tab>
+        <button clrTabLink>Booking Details</button>
+        <clr-tab-content *clrIfActive="true">
+            <div class="clr-row">
+                <div class="clr-col-12">
+                    <br />
+                    <clr-accordion>
+                        <clr-accordion-panel>
+                            <clr-accordion-title>Filter Lab Test Bookings </clr-accordion-title>
+                            <clr-accordion-content *clrIfExpanded>
+                                <div class="clr-row">
+                                    <div class="clr-col-md-6">
+                                        <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Appointment Date'"
+                                            [selectedDate]="selectedAppointmentDate"
+                                            (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
+                                    </div>
+                                    <div class="clr-col-md-6">
+                                        <button (click)="searchItems()" class="btn btn-sm btn-outline pull-right">
+                                            <clr-icon shape="search"></clr-icon>
+                                        </button>
+                                    </div>
+                                </div>
+                            </clr-accordion-content>
+                        </clr-accordion-panel>
+                    </clr-accordion>
+                </div>
+            </div>
+
+            <div class="clr-row">
+                <div class="clr-col-md-12">
+                    <div class="card">
+                        <div class="card-header">Lab Test Bookings</div>
+                        <div class="card-block">
+                            <div class="card-title">
+                                <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+                                    New Booking
+                                    <clr-icon shape="plus"></clr-icon>
+                                </button>
+                            </div>
+                            <div class="card-text" *ngIf="allPatientLabTesting?.length>0">
+                                <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allPatientLabTesting"
+                                    [contextMenuItems]="contextMenuItems" [enableEditContextMenu]="true"
+                                    [columns]="columnDefinition">
+                                </hpms-grid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </clr-tab-content>
+    </clr-tab>
+</clr-tabs>
+<hpms-sliding-modal [displayModal]="displayBooking" [modalId]="'displayLabTestBooking'"
+    [modalTitle]="'Patient Lab Test Booking'" [cancelText]="'Close'" [modalSize]="'lg'" [displayModal]="displayBooking"
+    (onModalClose)="onModalClose($event)">
+    <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatientLabTesting"
+        (closeEdit)="onBookingModalClose($event)">
+    </hpms-online-booking>
+</hpms-sliding-modal>
+<hpms-sliding-modal *ngIf="displayUpdateBooking" [displayModal]="displayUpdateBooking"
+    [modalId]="'displayUpdateBooking'" [modalTitle]="'Update Booking'" [cancelText]="'Close'" [modalSize]="'lg'">
+    <div class="clr-row">
+        <div class="clr-col-md-8">
+            <clr-select-container>
+                <label>Select Appointment Status</label>
+                <select clrSelect name="bookingstatus" [(ngModel)]="selectedBookingValue">
+                    <option value="-1">None</option>
+                    <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
+                </select>
+            </clr-select-container>
+        </div>
+        <div class="clr-col-md-8">
+            <button class="btn btn-sm btn-primary-outline pull-right" (click)="updatePatientBooking()">
+                <clr-icon shape="refresh"></clr-icon> Update Booking Status
+            </button>
+        </div>
+    </div>
+</hpms-sliding-modal>

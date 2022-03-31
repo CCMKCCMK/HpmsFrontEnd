@@ -1,5 +1,6 @@
-<div id="bookingQueue">
-  <clr-modal [clrModalOpen]="true" [clrModalClosable]="true" [clrModalStaticBackdrop]="true" [clrModalSize]="'xl'">
+<div id="bookingQueue" *ngIf="openModal">
+  <clr-modal [clrModalOpen]="openModal" [clrModalClosable]="false" [clrModalStaticBackdrop]="true"
+    [clrModalSize]="'xl'">
     <h2 class="modal-title text-underline">Patient Appointment Status</h2>
     <div class="modal-body">
       <div *ngIf="allPatientDetails && allPatientDetails.length > 0">
@@ -20,5 +21,13 @@
         </div>
       </div>
     </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary" (click)="openCloseModal(false)">Close</button>
+    </div>
   </clr-modal>
+</div>
+<div class="clr-row" *ngIf="!openModal">
+  <div class="clr-col-md-12">
+    <button type="button" class="btn btn-primary" (click)="openCloseModal(true)">Open</button>
+  </div>
 </div>

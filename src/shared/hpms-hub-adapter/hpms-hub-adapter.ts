@@ -1,5 +1,5 @@
 import { ChatService } from '@shared/services/chat.service';
-import { ChatAdapter, IChatGroupAdapter, User, Group, Message, ChatParticipantStatus, ParticipantResponse, ParticipantMetadata, ChatParticipantType, IChatParticipant } from 'ng-chat';
+import { ChatAdapter, IChatGroupAdapter, Group, Message, ParticipantResponse } from 'ng-chat';
 import { Observable, of } from 'rxjs';
 import * as signalR from '@Microsoft/signalr';
 import { catchError, tap } from 'rxjs/operators';
@@ -8,20 +8,19 @@ import { SignalRNotificationResponse } from '@shared/models/signalR-notification
 import { SignalRHubConstants } from './signalr-hub.constants';
 
 export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
-
   private friendList: ParticipantResponse[];
   constructor(private chatService: ChatService) {
     super();
     this.initializeConnection();
   }
 
-  private get userId() {
-    return localStorage.getItem(StorageKey.UserId);
-  };
+  private get loginUserEmailId(): string {
+    return localStorage.getItem(StorageKey.LoginUserEmailId);
+  }
 
   private get userName() {
     return localStorage.getItem(StorageKey.UserName);
-  };
+  }
 
   get hubConnection(): signalR.HubConnection {
     return this.chatService.chatHub;
@@ -47,11 +46,12 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
     });
 
     this.hubConnection.on(SignalRHubConstants.HpmsChatActiveUsersListUpdate, (participantsResponse: Array<ParticipantResponse>) => {
-
       // Use polling for the friends list for this simple group example
       // If you want to use push notifications you will have to send filtered messages through your hub instead of using the "All" broadcast channel
       participantsResponse.forEach(item => {
-        const userIndex = this.friendList.findIndex(fl => fl.participant.id == item.participant.id && item.participant.id != this.userId);
+        const userIndex = this.friendList.findIndex(
+          fl => fl.participant.id == item.participant.id && item.participant.id != this.loginUserEmailId
+        );
         if (userIndex >= 0) {
           this.friendList[userIndex] = item;
         }
@@ -60,7 +60,7 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
     });
 
     this.hubConnection.on(SignalRHubConstants.HpmsSendNotification, (response: SignalRNotificationResponse) => {
-      if (response?.receiveUser == this.userId) {
+      if (response?.receiveUser == this.loginUserEmailId) {
         this.chatService.infoNotification(response);
       }
     });
@@ -68,18 +68,17 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
 
   joinRoom(): void {
     if (this.hubConnection && this.hubConnection.state == signalR.HubConnectionState.Connected) {
-      this.hubConnection.send(SignalRHubConstants.HpmsChatJoin, this.userName, this.userId);
+      this.hubConnection.send(SignalRHubConstants.HpmsChatJoin, this.userName, this.loginUserEmailId);
     }
   }
 
   listFriends(): Observable<ParticipantResponse[]> {
     // List connected users to show in the friends list
-    // Sending the userId from the request body as this is just a demo 
-    return this.chatService.loadChatUsers(this.userId)
-      .pipe(
-        tap((res: any) => this.friendList = res),
-        catchError((error: any) => Observable.throw(error.error || 'Server error'))
-      );
+    // Sending the userId from the request body as this is just a demo
+    return this.chatService.loadChatUsers(this.loginUserEmailId).pipe(
+      tap((res: any) => (this.friendList = res)),
+      catchError((error: any) => Observable.throw(error.error || 'Server error'))
+    );
   }
 
   getMessageHistory(destinataryId: any): Observable<Message[]> {

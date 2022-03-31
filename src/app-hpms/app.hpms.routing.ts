@@ -53,6 +53,24 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { preload: true }
   },
+  {
+    path: 'hpmsDoctor',
+    loadChildren: () => import('./app-doctor/app-doctor.module').then(m => m.AppDoctorModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
+  {
+    path: 'hpmsInPatient',
+    loadChildren: () => import('./app-in-patient-management/app-in-patient-management.module').then(m => m.AppInPatientManagementModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
+  {
+    path: 'hpmsWard',
+    loadChildren: () => import('./app-ward-bed-management/app-ward-bed-management.module').then(m => m.AppWardBedManagementModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
   { path: 'notfound', component: PageNotFoundComponent },
   { path: '**', redirectTo: 'notfound' }
 ];
