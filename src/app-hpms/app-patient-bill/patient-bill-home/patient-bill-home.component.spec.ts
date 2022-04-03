@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { WalletListComponent } from './wallet-list.component';
+import { PatientBillHomeComponent } from './patient-bill-home.component';
 
-describe('WalletListComponent', () => {
-  let component: WalletListComponent;
-  let fixture: ComponentFixture<WalletListComponent>;
+describe('PatientBillHomeComponent', () => {
+  let component: PatientBillHomeComponent;
+  let fixture: ComponentFixture<PatientBillHomeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ WalletListComponent ]
+      declarations: [ PatientBillHomeComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(WalletListComponent);
+    fixture = TestBed.createComponent(PatientBillHomeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

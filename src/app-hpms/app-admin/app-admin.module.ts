@@ -22,6 +22,7 @@ import { VendorDetailsComponent } from './vendor-management/vendor-details/vendo
 import { TranslateModule } from '@ngx-translate/core';
 import { SupportedServicesComponent } from './hospital-management/supported-services/supported-services.component';
 import { EditSupportedServicesComponent } from './hospital-management/supported-services/edit-supported-services/edit-supported-services.component';
+import { BillEntityTypeConfigComponent } from './prescription-management/bill-entity-type-config/bill-entity-type-config.component';
 
 const modules = [
   CommonModule,
@@ -49,7 +50,8 @@ const components = [
   VendorManagementComponent,
   VendorDetailsComponent,
   SupportedServicesComponent,
-  EditSupportedServicesComponent
+  EditSupportedServicesComponent,
+  BillEntityTypeConfigComponent
 ];
 @NgModule({
   imports: modules,

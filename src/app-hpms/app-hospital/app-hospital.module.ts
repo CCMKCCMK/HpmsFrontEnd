@@ -38,6 +38,8 @@ import { PharmacyStockComponent } from './view-drugs/pharmacy-stock/pharmacy-sto
 import { PatientLabTestBookingComponent } from './patient-lab-test-booking/patient-lab-test-booking.component';
 import { EditPatientLabTestBookingComponent } from './patient-lab-test-booking/edit-patient-lab-test-booking/edit-patient-lab-test-booking.component';
 import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
+import { PrescriptionRequestComponent } from './hospital-prescription-management/prescription-request/prescription-request.component';
+import { PrescriptionRequestEditComponent } from './hospital-prescription-management/prescription-request-edit/prescription-request-edit.component';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -82,6 +84,8 @@ const components = [
   PatientLabTestBookingComponent,
   EditPatientLabTestBookingComponent,
   PatientLabTestBookingQueueComponent,
+  PrescriptionRequestComponent,
+  PrescriptionRequestEditComponent,
   HpmsDatePipe
 ];
 @NgModule({

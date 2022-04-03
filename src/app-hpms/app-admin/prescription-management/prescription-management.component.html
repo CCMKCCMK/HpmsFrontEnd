@@ -1,97 +1,79 @@
-<div class="clr-row">
-  <div class="clr-col-md-4">
-    <div class="card">
-      <div class="card-header">Diagnosis Management</div>
-      <div class="card-block">
-        <div class="card-title">
-          <button (click)="openDiseaseDialog(true)" class="btn btn-sm btn-primary pull-right">
-            New Diagnosis <clr-icon shape="plus"></clr-icon>
-          </button>
-        </div>
-        <div class="card-text">
-          <hpms-grid
-            *ngIf="diseaseColumnDefinition.length > 0 && allDisease && allDisease.length > 0"
-            (gridRowSelect)="onGridDiseaseRowSelect($event)"
-            [columns]="diseaseColumnDefinition"
-            [dataSource]="allDisease"
-          >
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="clr-col-md-4">
-    <div class="card">
-      <div class="card-header">Drug Dosage</div>
-      <div class="card-block">
-        <div class="card-title">
-          <button (click)="openDrugDosageDialog(true)" class="btn btn-sm btn-primary pull-right">
-            New Drug Dosage
-            <clr-icon shape="plus"></clr-icon>
-          </button>
-        </div>
-        <div class="card-text">
-          <hpms-grid
-            *ngIf="drugDosageColumnDefinition.length > 0 && allDrugDosageDetails && allDrugDosageDetails.length > 0"
-            (gridRowSelect)="onGridDrugDosageRowSelect($event)"
-            [columns]="drugDosageColumnDefinition"
-            [dataSource]="allDrugDosageDetails"
-          >
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="clr-col-md-4">
-    <div class="card">
-      <div class="card-header">Drug Frequency</div>
-      <div class="card-block">
-        <div class="card-title">
-          <button (click)="openDrugFrequencyDialog(true)" class="btn btn-sm btn-primary pull-right">
-            New Drug Frequency
-            <clr-icon shape="plus"></clr-icon>
-          </button>
-        </div>
-        <div class="card-text">
-          <hpms-grid
-            *ngIf="drugFrequencyColumnDefinition.length > 0 && allDrugFrequency && allDrugFrequency.length > 0"
-            (gridRowSelect)="onGridDrugFrequencyRowSelect($event)"
-            [columns]="drugFrequencyColumnDefinition"
-            [dataSource]="allDrugFrequency"
-          >
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<hpms-sliding-modal
-  [modalId]="'disease'"
-  [displayModal]="modalId === 'disease'"
-  [modalTitle]="'Disease'"
-  [cancelText]="'Close'"
-  [modalSize]="'sm'"
-  (onModalClose)="onModalClose($event)"
->
+<clr-tabs>
+  <clr-tab>
+    <button clrTabLink>Diagnosis</button>
+    <clr-tab-content *clrIfActive="true">
+      <p>
+        <button (click)="openDiseaseDialog(true)" class="btn btn-sm btn-primary pull-right">
+          New Diagnosis <clr-icon shape="plus"></clr-icon>
+        </button>
+      </p>
+      <hpms-grid *ngIf="diseaseColumnDefinition.length > 0 && allDisease && allDisease.length > 0"
+        (gridRowSelect)="onGridDiseaseRowSelect($event)" [columns]="diseaseColumnDefinition" [dataSource]="allDisease">
+      </hpms-grid>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink>Drug Dosage</button>
+    <clr-tab-content *clrIfActive>
+      <p>
+        <button (click)="openDrugDosageDialog(true)" class="btn btn-sm btn-primary pull-right">
+          New Drug Dosage
+          <clr-icon shape="plus"></clr-icon>
+        </button>
+      </p>
+      <hpms-grid
+        *ngIf="drugDosageColumnDefinition.length > 0 && allDrugDosageDetails && allDrugDosageDetails.length > 0"
+        (gridRowSelect)="onGridDrugDosageRowSelect($event)" [columns]="drugDosageColumnDefinition"
+        [dataSource]="allDrugDosageDetails">
+      </hpms-grid>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink>Drug Frequency</button>
+    <p>
+      <button (click)="openDrugFrequencyDialog(true)" class="btn btn-sm btn-primary pull-right">
+        New Drug Frequency
+        <clr-icon shape="plus"></clr-icon>
+      </button>
+    </p>
+    <clr-tab-content *clrIfActive>
+      <hpms-grid *ngIf="drugFrequencyColumnDefinition.length > 0 && allDrugFrequency && allDrugFrequency.length > 0"
+        (gridRowSelect)="onGridDrugFrequencyRowSelect($event)" [columns]="drugFrequencyColumnDefinition"
+        [dataSource]="allDrugFrequency">
+      </hpms-grid>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink>Patient Bill Entity</button>
+    <p>
+      <button (click)="openDrugFrequencyDialog(true)" class="btn btn-sm btn-primary pull-right">
+        New Entity
+        <clr-icon shape="plus"></clr-icon>
+      </button>
+    </p>
+    <clr-tab-content *clrIfActive>
+      <hpms-grid *ngIf="drugFrequencyColumnDefinition.length > 0 && allDrugFrequency && allDrugFrequency.length > 0"
+        (gridRowSelect)="onGridDrugFrequencyRowSelect($event)" [columns]="drugFrequencyColumnDefinition"
+        [dataSource]="allDrugFrequency">
+      </hpms-grid>
+    </clr-tab-content>
+  </clr-tab>
+</clr-tabs>
+
+<hpms-sliding-modal [modalId]="'disease'" [displayModal]="modalId === 'disease'" [modalTitle]="'Disease'"
+  [cancelText]="'Close'" [modalSize]="'sm'" (onModalClose)="onModalClose($event)">
   <hpms-disease *ngIf="modalId === 'disease'" [dataSource]="diseaseData"></hpms-disease>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  [modalId]="'drugDosase'"
-  [displayModal]="modalId === 'drugDosase'"
-  [modalTitle]="'Drug Dosage'"
-  [cancelText]="'Close'"
-  [modalSize]="'sm'"
-  (onModalClose)="onModalClose($event)"
->
+<hpms-sliding-modal [modalId]="'drugDosase'" [displayModal]="modalId === 'drugDosase'" [modalTitle]="'Drug Dosage'"
+  [cancelText]="'Close'" [modalSize]="'sm'" (onModalClose)="onModalClose($event)">
   <hpms-drug-dosage *ngIf="modalId === 'drugDosase'" [dataSource]="drugDosageData"></hpms-drug-dosage>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  [modalId]="'drugFrequency'"
-  [displayModal]="modalId === 'drugFrequency'"
-  [modalTitle]="'Drug Frequency'"
-  [cancelText]="'Close'"
-  [modalSize]="'sm'"
-  (onModalClose)="onModalClose($event)"
->
+<hpms-sliding-modal [modalId]="'drugFrequency'" [displayModal]="modalId === 'drugFrequency'"
+  [modalTitle]="'Drug Frequency'" [cancelText]="'Close'" [modalSize]="'sm'" (onModalClose)="onModalClose($event)">
   <hpms-drug-frequency *ngIf="modalId === 'drugFrequency'" [dataSource]="drugFrequencyData"></hpms-drug-frequency>
+</hpms-sliding-modal>
+<hpms-sliding-modal [modalId]="'billEntity'" [displayModal]="modalId === 'billEntity'" [modalTitle]="'Bill Entity'"
+  [cancelText]="'Close'" [modalSize]="'sm'" (onModalClose)="onModalClose($event)">
+  <hpms-bill-entity-type-config *ngIf="modalId === 'billEntity'">
+  </hpms-bill-entity-type-config>
 </hpms-sliding-modal>

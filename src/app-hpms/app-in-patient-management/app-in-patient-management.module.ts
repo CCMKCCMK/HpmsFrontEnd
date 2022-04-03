@@ -16,6 +16,8 @@ import { ManageInPatientComponent } from './manage-in-patient/manage-in-patient.
 import { EditInPatientScheduleComponent } from './in-patient-schedule/edit-in-patient-schedule/edit-in-patient-schedule.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { InPatientHomeComponent } from './in-patient-home/in-patient-home.component';
+import { PatientMtpComponent } from './patient-mtp/patient-mtp.component';
+import { PatientMtpEditComponent } from './patient-mtp-edit/patient-mtp-edit.component';
 
 const modules = [
   CommonModule,
@@ -38,7 +40,9 @@ const components = [
   InPatientScheduleComponent,
   EditInPatientScheduleComponent,
   ManageInPatientComponent,
-  InPatientHomeComponent
+  InPatientHomeComponent,
+  PatientMtpComponent,
+  PatientMtpEditComponent
 ];
 
 @NgModule({
