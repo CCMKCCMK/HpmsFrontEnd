@@ -1,11 +1,14 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-      <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+      <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
       <clr-input-container>
         <label>Name</label>
         <input clrInput placeholder="Name" type="text" formControlName="patientname" />
-        <clr-control-error *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched">
+        <clr-control-error
+          *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-input-container>
@@ -19,13 +22,8 @@
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-select-container>
-      <hpms-custom-date-picker
-        [isRequired]="true"
-        formControlName="dob"
-        [placeholder]="'Date of Birth'"
-        [selectedDate]="selectedDob"
-        (dateChange)="dobChange($event)"
-      ></hpms-custom-date-picker>
+      <hpms-custom-date-picker [isRequired]="true" formControlName="dob" [placeholder]="'Date of Birth'"
+        [selectedDate]="selectedDob" (dateChange)="dobChange($event)"></hpms-custom-date-picker>
 
       <clr-input-container>
         <label>Age</label>
@@ -34,7 +32,8 @@
       <clr-textarea-container>
         <label>Patient Address</label>
         <textarea clrTextarea placeholder="Patient Address" formControlName="patientaddress"></textarea>
-        <clr-control-error *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched">
+        <clr-control-error
+          *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-textarea-container>
@@ -48,7 +47,8 @@
       <clr-input-container>
         <label>Email</label>
         <input clrInput placeholder="Email" type="text" formControlName="patientemailid" />
-        <clr-control-error *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched">
+        <clr-control-error
+          *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-input-container>
@@ -58,7 +58,8 @@
       </clr-input-container>
       <clr-password-container>
         <label class="clr-sr-only">Password</label>
-        <input type="password" name="patientpassword" clrPassword placeholder="Password" formControlName="patientPassword" />
+        <input type="password" name="patientpassword" clrPassword placeholder="Password"
+          formControlName="patientPassword" />
       </clr-password-container>
       <p *ngIf="qrCodeContent">
         <span class="btn btn-sm btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">

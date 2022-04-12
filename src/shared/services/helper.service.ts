@@ -88,7 +88,7 @@ export class HelperService {
   }
 
   getBookingStatus(): string[] {
-    const bookingStatusList: string[] = ['Initiated', 'confirmed', 'cancelled', 'completed'];
+    const bookingStatusList: string[] = ['Initiated', 'InProgress', 'cancelled', 'completed'];
     return bookingStatusList;
   }
   getApiDomainName(): string[] {
@@ -118,6 +118,10 @@ export class HelperService {
   get appGeneralSettings(): GeneralSettings {
     const storageItem = localStorage.getItem(StorageKey.GeneralSettings);
     return storageItem ? (JSON.parse(storageItem) as GeneralSettings) : null;
+  }
+  get loggedInAsDoctor(): boolean {
+    const isDoctor = this.getLocalStorage(StorageKey.UserRole)?.toLowerCase() === 'doctor';
+    return isDoctor;
   }
   getLocalStorage(key: string): string {
     const storageItem = localStorage.getItem(key);

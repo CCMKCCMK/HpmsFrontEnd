@@ -239,6 +239,25 @@
         }
       ]
     },
+    "viewBillEntityTypeConfig": {
+      "columnConfig": [
+        {
+          "name": "entitytype",
+          "displayName": "Entity Type",
+          "disableSorting": false
+        },
+        {
+          "name": "charge",
+          "displayName": "Charge",
+          "disableSorting": false
+        },
+        {
+          "name": "isdeleted",
+          "displayName": "Deleted",
+          "disableSorting": false
+        }
+      ]
+    },
     "viewTaxMaster": {
       "columnConfig": [
         {

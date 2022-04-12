@@ -9,7 +9,6 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-management/patient-registration/services/patient-registration.service';
-import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
 import { Extension } from '@shared/extensions/extension';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
@@ -38,6 +37,7 @@ export class OnlineBookingComponent implements OnInit {
   selectedAppointmentDate: any;
   selectedDischargeDate: any;
   data: PatientBooking = <PatientBooking>{};
+  isInPatient: boolean;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -70,7 +70,8 @@ export class OnlineBookingComponent implements OnInit {
       this.bookingService.getAllDiagnostics(),
       this.patientRegistrationService.getPatientList()
     ]).subscribe(response => {
-      this.allDoctors = response[0];
+      this.bookingStatusList = this.bookingService.getBookingStatus();
+      this.allDoctors = response[0] || [];
       this.allDiagnostics = response[1];
       this.allPatients = Extension.isValidObject(response[2]) ? response[2] : undefined;
       if (this.data !== undefined && (this.data.bookingid > 0 || this.data.patientid > 0)) {
@@ -79,13 +80,13 @@ export class OnlineBookingComponent implements OnInit {
         }, 300);
       }
     });
-    this.bookingStatusList = this.bookingService.getBookingStatus();
   }
   editPatientForm() {
     this.selectedDiseaseValue = this.data?.diseaseid;
     this.selectedDoctorValue = this.data?.doctortoconsult;
-    this.selectedBookingValue = this.data?.bookingstatus ? this.data?.bookingstatus : 'confirmed';
+    this.selectedBookingValue = this.data?.bookingstatus || undefined;
     this.selectedPatientValue = this.data.patientid || -1;
+    this.isInPatient = this.data?.isinpatient;
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue, { disabled: true });
     this.formGroup.controls['patientPhone'].setValue(this.data?.patientPhone);
     this.formGroup.controls['diseaseid'].setValue(this.selectedDiseaseValue);
@@ -98,7 +99,8 @@ export class OnlineBookingComponent implements OnInit {
     this.formGroup.controls['pr'].setValue(this.data?.pr);
     this.formGroup.controls['temprature'].setValue(this.data?.temprature);
     this.formGroup.controls['bp'].setValue(this.data?.bp);
-    this.formGroup.controls['spo2'].setValue(this.data?.spo2);
+    this.formGroup.controls['isinpatient'].setValue(this.isInPatient);
+    this.formGroup.controls['consultingroom'].setValue(this.data?.consultingroom);
   }
   createForm() {
     this.formGroup = this.formBuilderService.getOnlineBookingForm();
@@ -130,6 +132,7 @@ export class OnlineBookingComponent implements OnInit {
     if (this.data && this.data.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
     }
+    patientBooking.isinpatient = this.isInPatient;
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }
@@ -138,6 +141,22 @@ export class OnlineBookingComponent implements OnInit {
   get hasData() {
     return this.allPatients && this.allPatients.length > 0;
   }
+  //Input for patient Intrim Bills
+  get patientId(): number {
+    return this.data?.patientid;
+  }
+  get appointmentDate() {
+    return this.data?.appointmentdate;
+  }
+  //Ends Input for patient Intrim Bills
+  //Disable tabs based on Patient Type and Bookign Id
+  get enableIntrimBillTab(): boolean {
+    return this.data?.bookingid > 0;
+  }
+  get enableInPatientTabs(): boolean {
+    return this.data?.bookingid > 0 && this.data?.isinpatient;
+  }
+  //Ends Disable tabs based on Patient Type and Bookign Id
   private validateDropDown(): boolean {
     if (!this.formGroup.controls['diseaseid']?.value || this.formGroup.controls['diseaseid'].value === '-1') {
       this.formGroup.controls['diseaseid'].setErrors({ incorrect: true });

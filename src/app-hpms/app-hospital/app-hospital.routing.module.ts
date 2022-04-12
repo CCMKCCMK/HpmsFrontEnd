@@ -13,6 +13,7 @@ import { PatientBookingQueueComponent } from './patient-management/view-bookings
 import { PharmacyStockComponent } from './view-drugs/pharmacy-stock/pharmacy-stock.component';
 import { PatientLabTestBookingComponent } from './patient-lab-test-booking/patient-lab-test-booking.component';
 import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
+import { PatientMtpComponent } from 'app-hpms/app-in-patient-management/patient-mtp/patient-mtp.component';
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -34,6 +35,8 @@ export const HospitalRouting: Routes = [
       { path: 'medicalTest', component: ViewMedicalTestsComponent },
       { path: 'labTestBooking', component: PatientLabTestBookingComponent },
       { path: 'labTestBookingQueue', component: PatientLabTestBookingQueueComponent },
+      { path: 'patientMtpReports', component: PatientMtpComponent },
+      { path: 'doctorHome', loadChildren: () => import('../app-doctor/app-doctor.module').then(m => m.AppDoctorModule) },
       { path: 'caseSheets', loadChildren: () => import('../app-case-sheets/app-case-sheets.module').then(m => m.AppCaseSheetsModule) },
       {
         path: 'purchaseOrder',

@@ -13,7 +13,7 @@ export class DrugDosageService {
   private datas: DrugDosage[];
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: DrugDosage) {
-    return this.baseService.post(ApiUrl.PrescriptionMasterManagement.drugDosage.save, data).pipe(
+    return this.baseService.post(ApiUrl.HpmsMasterManagement.drugDosage.save, data).pipe(
       map(() => {
         this.datas = undefined;
         this.snackBarService.successNotification('Drug Dosage', PrescriptionManagementConstants.message.success.saveDrugDosage);
@@ -27,7 +27,7 @@ export class DrugDosageService {
     if (this.datas) {
       return of(this.datas);
     }
-    return this.baseService.get<DrugDosage[]>(ApiUrl.PrescriptionMasterManagement.drugDosage.getAll).pipe(
+    return this.baseService.get<DrugDosage[]>(ApiUrl.HpmsMasterManagement.drugDosage.getAll).pipe(
       tap(response => (this.datas = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, PrescriptionManagementConstants.message.error.allDrugDosagesFetchError);
@@ -35,7 +35,7 @@ export class DrugDosageService {
     );
   }
   get(id): Observable<DrugDosage> {
-    const url = ApiUrl.PrescriptionMasterManagement.drugDosage.get.replace('{id}', id);
+    const url = ApiUrl.HpmsMasterManagement.drugDosage.get.replace('{id}', id);
     return this.baseService.get<DrugDosage>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PrescriptionManagementConstants.message.error.allDrugDosagesFetchError);
@@ -43,7 +43,7 @@ export class DrugDosageService {
     );
   }
   delete(id) {
-    const url = ApiUrl.PrescriptionMasterManagement.drugDosage.delete.replace('{id}', id);
+    const url = ApiUrl.HpmsMasterManagement.drugDosage.delete.replace('{id}', id);
     return this.baseService.delete(url).pipe(
       map(() => {
         this.snackBarService.successNotification(

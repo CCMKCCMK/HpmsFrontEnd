@@ -37,6 +37,7 @@ export class LaboratoryBillComponent implements OnInit {
   testResult: number = 0;
   private selectedTest: InvoiceDropDown;
   private _fromTemplate = false;
+  @Input() patientId: number;
   @Input() set dataSource(value: LaboratoryBilling) {
     this.editItem = value;
     this.allTests = value?.allTests;
@@ -151,6 +152,7 @@ export class LaboratoryBillComponent implements OnInit {
       return;
     }
     laboratoryBilling.billAmount = this.billTotal;
+    laboratoryBilling.patientId = this.patientId || null;
     this.laboratoryBillsService.save(laboratoryBilling).subscribe(() => this.closeEdit.emit(true));
   }
   get allowSave() {

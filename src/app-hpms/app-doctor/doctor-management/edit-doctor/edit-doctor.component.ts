@@ -30,6 +30,10 @@ export class EditDoctorComponent implements OnInit {
     this.formGroup.controls['name'].setValue(this.data?.name);
     this.formGroup.controls['qualification'].setValue(this.data?.qualification);
     this.formGroup.controls['specilization'].setValue(this.data?.specilization);
+    this.formGroup.controls['regno'].setValue(this.data?.regno);
+    this.formGroup.controls['fee'].setValue(this.data?.fee);
+    this.formGroup.controls['loginEmailId'].setValue(this.data?.loginEmailId);
+    this.formGroup.controls['contact'].setValue(this.data?.contact);
     this.formGroup.controls['isactive'].setValue(this.data?.isactive);
   }
   createForm() {

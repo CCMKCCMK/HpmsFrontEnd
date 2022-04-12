@@ -4,8 +4,8 @@
       width: 100%;
     }
     .modal-body {
-      max-height: 85vh !important;
-      height: 82vh;
+      max-height: 75vh !important;
+      height: calc(100vh - 5rem);
       overflow-y: auto !important;
       overflow-x: hidden;
     }

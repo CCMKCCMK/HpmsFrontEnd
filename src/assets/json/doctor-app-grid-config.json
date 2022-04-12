@@ -7,6 +7,16 @@
         "disableSorting": false
       },
       {
+        "name": "loginEmailId",
+        "displayName": "Login Email",
+        "disableSorting": false
+      },
+      {
+        "name": "contact",
+        "displayName": "Contact",
+        "disableSorting": false
+      },
+      {
         "name": "qualification",
         "displayName": "Qualification",
         "disableSorting": false
@@ -14,6 +24,16 @@
       {
         "name": "specilization",
         "displayName": "Specilization",
+        "disableSorting": false
+      },
+      {
+        "name": "regno",
+        "displayName": "Reg.No",
+        "disableSorting": false
+      },
+      {
+        "name": "fee",
+        "displayName": "Fee",
         "disableSorting": false
       },
       {
@@ -50,18 +70,23 @@
   "viewDoctorService": {
     "columnConfig": [
       {
-        "name": "name",
-        "displayName": "Name",
+        "name": "doctorName",
+        "displayName": "Doctor Name",
         "disableSorting": false
       },
       {
-        "name": "service",
-        "displayName": "Service",
+        "name": "serviceName",
+        "displayName": "Service Name",
         "disableSorting": false
       },
       {
-        "name": "fees",
-        "displayName": "Fee",
+        "name": "doctorFee",
+        "displayName": "Doctor Fee",
+        "disableSorting": false
+      },
+      {
+        "name": "hospitalServiceFee",
+        "displayName": "Hospital Service Fee",
         "disableSorting": false
       }
     ]

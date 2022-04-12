@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { MedicalBillService } from './services/medical-bill.service';
 import { MedicalBillConstants } from './constants/medical-bill-constants';
@@ -23,6 +23,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
   providers: [MedicalBillService, PharmacyManagementService, MedicalBillPrintHelperService]
 })
 export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
+  @Input() patientId: number;
   allGridData: MedicalBilling[] = [];
   editItem: MedicalBilling = <MedicalBilling>{};
   drug: Drugs = <Drugs>{};
@@ -48,7 +49,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     this.loadByDate();
   }
   searchClick($event) {
-    this.grandTotal=0.0;
+    this.grandTotal = 0.0;
     const filterKey = parseInt($event.id, 10);
     this.queryFilterAttribute = <QueryFilterAttribute>filterKey;
     this.filterValue = $event.value;

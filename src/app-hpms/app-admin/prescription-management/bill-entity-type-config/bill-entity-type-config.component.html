@@ -1,1 +1,24 @@
-<p>bill-entity-type-config works!</p>
+<form clrForm clrLayout="compact" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+    </button>
+    <clr-input-container>
+        <label>Entity Type</label>
+        <input clrInput placeholder="Entity Type" type="text" formControlName="entitytype" />
+        <clr-control-error *ngIf="!formGroup.controls['entitytype'].valid && formGroup.controls['entitytype'].touched">
+            {{ getErrorMessage() }}
+        </clr-control-error>
+    </clr-input-container>
+    <clr-input-container>
+        <label>Charge</label>
+        <input clrInput placeholder="Charge" type="text" formControlName="charge" />
+        <clr-control-error *ngIf="!formGroup.controls['charge'].valid && formGroup.controls['charge'].touched">
+            {{ getErrorMessage() }}
+        </clr-control-error>
+    </clr-input-container>
+    <clr-checkbox-wrapper>
+        <input type="checkbox" clrCheckbox name="isdeleted" formControlName="isdeleted" required
+            [(ngModel)]="isDeleted" />
+        <label>Is Active</label>
+    </clr-checkbox-wrapper>
+</form>

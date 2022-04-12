@@ -2,7 +2,8 @@ export const PrescriptionManagementConstants = {
   module: {
     drugDosage: 'drugDosage',
     drugFrequency: 'drugFrequency',
-    disease: 'disease'
+    disease: 'disease',
+    billTypeEntity: 'billTypeEntity'
   },
   action: {
     edit: 'edit',

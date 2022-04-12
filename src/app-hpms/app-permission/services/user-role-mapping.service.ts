@@ -32,8 +32,7 @@ export class UserRoleMappingService {
     );
   }
   getMenusByRoleName(roleName: string): Observable<UserRoleMenuPermission[]> {
-    const url = ApiUrl.Permission.UserRoleMenuPermission.getAll;
-    +roleName;
+    const url = ApiUrl.Permission.UserRoleMenuPermission.getAll + roleName;
     return this.baseService.get<UserRoleMenuPermission[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, UserRolePermissionConstants.message.error.fetchError);

@@ -1,34 +1,27 @@
 <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
-        New Schedule
-        <clr-icon shape="plus"></clr-icon>
-      </button>
-    </div>
+  <div class="clr-col-md-12">
+    <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+      New Schedule
+      <clr-icon shape="plus"></clr-icon>
+    </button>
   </div>
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <div class="card">
-        <div class="card-header">Manage Doctor Schedule</div>
-        <div class="card-block">
-          <div class="card-text">
-            <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-              <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
-            </div>
+</div>
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-header">Manage Doctor Schedule</div>
+      <div class="card-block">
+        <div class="card-text">
+          <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
+            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
+              [columns]="columnDefinition"> </hpms-grid>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <hpms-sliding-modal
-    *ngIf="displayModal"
-    [modalId]="'doctorSchedule'"
-    [displayModal]="displayModal"
-    [modalTitle]="'Doctor'"
-    [cancelText]="'Close'"
-    [modalSize]="'lg'"
-    (onModalClose)="onModalClose($event)"
-  >
-    <hpms-edit-doctor-schedule [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-edit-doctor-schedule>
-  </hpms-sliding-modal>
-  
+</div>
+<hpms-sliding-modal *ngIf="displayModal" [modalId]="'doctorSchedule'" [displayModal]="displayModal"
+  [modalTitle]="'Doctor Schedule'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  <hpms-edit-doctor-schedule [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-edit-doctor-schedule>
+</hpms-sliding-modal>

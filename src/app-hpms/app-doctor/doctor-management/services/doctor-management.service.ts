@@ -6,6 +6,7 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 @Injectable({ providedIn: 'root' })
 export class DoctorManagementService {
   private _data: DoctorsMaster;
@@ -14,17 +15,17 @@ export class DoctorManagementService {
     return this.baseService.post(ApiUrl.Doctor.DoctorManagement.save, data).pipe(
       map(() => {
         this._data = data;
-        this.snackBarService.successNotification('Notification', '');
+        this.snackBarService.successNotification('Doctor', GlobalMessageConstants.message.success.saveSuccessFull);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.saveError);
       })
     );
   }
   getAll(): Observable<DoctorsMaster[]> {
     return this.baseService.get<DoctorsMaster[]>(ApiUrl.Doctor.DoctorManagement.all).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
@@ -36,7 +37,7 @@ export class DoctorManagementService {
     return this.baseService.get<DoctorsMaster>(url).pipe(
       tap(response => (this._data = response)),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
@@ -44,10 +45,10 @@ export class DoctorManagementService {
     const url = ApiUrl.Doctor.DoctorManagement.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
-        this.snackBarService.successNotification('Notification', '');
+        this.snackBarService.successNotification('Doctor', GlobalMessageConstants.message.success.deleteSuccessFull);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.deleteError);
       })
     );
   }

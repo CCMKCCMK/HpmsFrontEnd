@@ -1,11 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { forkJoin } from 'rxjs';
 import { AdminConstants } from './constants/admin.constants';
-import { AdminDashboardService } from '../services/admin-dashboard.service';
 import { concatMap, filter, map } from 'rxjs/operators';
-import { DoctorRegistration } from './user-registration/DoctorRegistration';
 import { TaxMasterService } from './tax-master/service/tax-master.service';
 import { TaxMaster } from './tax-master/model/tax-master.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
@@ -20,8 +17,6 @@ export class AdminComponent implements OnInit {
   name: string;
   actionType = '';
   roleColumnDefinition: GridColumns[] = [];
-  allRegistration: DoctorRegistration[] = [];
-  editRegistration: DoctorRegistration = {} as DoctorRegistration;
   userColumnDefinition: GridColumns[] = [];
   allTaxMasterDetails: TaxMaster[] = [];
   editTaxMaster: TaxMaster = {} as TaxMaster;
@@ -30,36 +25,11 @@ export class AdminComponent implements OnInit {
   adminOperation = '';
   modalId = '';
   constructor(
-    private adminDashboardService: AdminDashboardService,
     private taxMasterService: TaxMasterService,
     private fieldHelperService: FieldHelperService,
     private confirmDialogService: ConfirmDialogService
   ) {}
 
-  onGridUserRowSelect(selectedRow: any) {
-    if (!selectedRow.action) {
-      return;
-    }
-    this.adminOperation = AdminConstants.module.user;
-    this.actionType = selectedRow.action;
-    this.editRegistration = selectedRow.data as DoctorRegistration;
-    if (selectedRow.action === AdminConstants.action.delete) {
-      this.confirmDialogService
-        .confirmDialogUniversel(
-          { key: 'admin.admin.message.confirmation.userDeleteHeader' },
-          { key: 'admin.admin.message.confirmation.userMessage' }
-        )
-        .pipe(
-          filter(value => value),
-          concatMap(() => this.adminDashboardService.deleteUser(this.editRegistration.loginAddress)),
-          concatMap(() => this.loadAllUsers())
-        )
-        .subscribe();
-      return;
-    }
-    this.editRegistration.isEdit = true;
-    this.openUserDialog(false);
-  }
   onGridTaxMasterRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
       return;
@@ -90,9 +60,8 @@ export class AdminComponent implements OnInit {
     this.loadDefaults();
   }
   loadDefaults() {
-    this.allRegistration = [];
     this.allTaxMasterDetails = [];
-    forkJoin([this.loadAllUsers(), this.loadAllTaxMaster()]).subscribe();
+    this.loadAllTaxMaster().subscribe();
   }
   openTaxMasterDialog(isNew): void {
     this.modalId = '';
@@ -101,34 +70,13 @@ export class AdminComponent implements OnInit {
     }
     this.openModal('taxMaster');
   }
-  openUserDialog(isNew): void {
-    this.modalId = '';
-    if (isNew) {
-      this.editRegistration = {} as DoctorRegistration;
-    }
-    this.openModal('userRegistration');
-  }
-  get userData() {
-    return this.editRegistration;
-  }
   get taxMasterData() {
     return this.editTaxMaster;
   }
   private defineGridConfig() {
-    forkJoin([this.taxMasterService.getGridSettings(), this.adminDashboardService.getGridSettings()]).subscribe(columnConfigs => {
-      this.taxMasterColumnDefinition = columnConfigs[0];
-      const config = columnConfigs[1] as any;
-      if (config && config.length > 0) {
-        this.roleColumnDefinition = config[0].viewRole.columnConfig;
-        this.userColumnDefinition = config[0].viewUsers.columnConfig;
-      }
+    this.taxMasterService.getGridSettings().subscribe(columnConfigs => {
+      this.taxMasterColumnDefinition = columnConfigs;
     });
-  }
-  onUserRegModalClose($event) {
-    if ($event) {
-      this.modalId = '';
-      this.loadAllUsers().subscribe();
-    }
   }
   onTaxMasterModalClose($event) {
     if ($event) {
@@ -140,13 +88,6 @@ export class AdminComponent implements OnInit {
     return this.taxMasterService.getAll().pipe(
       map(res => {
         this.allTaxMasterDetails = res;
-      })
-    );
-  }
-  private loadAllUsers() {
-    return this.adminDashboardService.getUsers().pipe(
-      map(res => {
-        this.allRegistration = res;
       })
     );
   }

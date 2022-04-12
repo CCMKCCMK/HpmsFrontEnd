@@ -4,4 +4,8 @@ export interface DoctorsServicesMap {
   serviceIds: number[];
   srid: number | null;
   fees: number | null;
+  doctorName?: string;
+  serviceName?: string;
+  doctorFee?: number;
+  hospitalServiceFee?: number;
 }

@@ -9,6 +9,7 @@ export interface MedicalBilling {
   billDate: Date;
   createdDate: Date;
   medicalBillingDetails: MedicalBillingDetails[];
+  patientId?: number;
   allDrugs?: any[];
 }
 export interface MedicalBillingDetails {

@@ -5,6 +5,7 @@ import { Extension } from '@shared/extensions/extension';
 import { concatMap, filter } from 'rxjs/operators';
 import { DoctorManagementService } from './services/doctor-management.service';
 import { DoctorsMaster } from '../model/doctors-master.model';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 @Component({
   selector: 'hpms-doctor-management',
   templateUrl: './doctor-management.component.html',
@@ -30,9 +31,9 @@ export class DoctorManagementComponent extends BaseFields implements OnInit {
     }
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as DoctorsMaster;
-    if (selectedRow.action === 'NotificationConfigConstant.action.delete') {
+    if (selectedRow.action === GlobalMessageConstants.action.delete) {
       this.confirmDialogService
-        .confirmDialog('  NotificationConfigConstant.message.confirmation.deleteHeader', ' NotificationConfigConstant.message.confirmation.message')
+        .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
         .pipe(
           filter(value => value),
           concatMap(() => this.doctorManagementService.delete(this.editData.docid))

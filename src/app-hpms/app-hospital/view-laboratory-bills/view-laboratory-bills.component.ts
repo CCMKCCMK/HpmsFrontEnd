@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { LaboratoryBillsConstants } from './constants/laboratory-bills-constants';
 import { LaboratoryBillsService } from './services/laboratory-bills.service';
@@ -24,6 +24,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
   providers: [LaboratoryBillsService, LaboratoryBillPrintHelperService, LabManagementService]
 })
 export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
+  @Input() patientId: number;
   allGridData: LaboratoryBilling[] = [];
   editItem: LaboratoryBilling = <LaboratoryBilling>{};
   test: LabMedicalTests = <LabMedicalTests>{};

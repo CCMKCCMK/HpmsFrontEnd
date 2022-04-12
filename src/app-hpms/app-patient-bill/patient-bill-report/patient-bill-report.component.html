@@ -1,0 +1,32 @@
+<div class="clr-row">
+    <div class="clr-col-md-6">
+        <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Appointment Date'"
+            [selectedDate]="selectedAppointmentDate" (dateChange)="appointmentDateChange($event)">
+        </hpms-custom-date-picker>
+    </div>
+    <div class="clr-col-md-6">
+        <button (click)="searchItems()" class="btn btn-sm btn-outline pull-right">
+            <clr-icon shape="search"></clr-icon>
+        </button>
+    </div>
+</div>
+<hr *ngIf="hasGridData" />
+<div class="clr-row" *ngIf="hasGridData">
+    <div class="clr-col-md-12">
+        <button class="btn btn-info-outline" type="button">Grand Total :{{ grandTotal | number: '1.2-2' }}</button>
+    </div>
+</div>
+<hr *ngIf="hasGridData" />
+<div class="clr-row" *ngIf="hasGridData">
+    <div class="clr-col-md-12">
+        <hpms-grid [dataSource]="patientIntrimBillReport" [enableEditContextMenu]="false" [columns]="columnDefinition">
+        </hpms-grid>
+    </div>
+</div>
+
+<div class="clr-row" *ngIf="!hasGridData">
+    <hr />
+    <div class="clr-col-md-12">
+        No records found
+    </div>
+</div>

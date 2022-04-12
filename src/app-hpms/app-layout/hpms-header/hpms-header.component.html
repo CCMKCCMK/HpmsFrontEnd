@@ -5,14 +5,9 @@
     </div>
   </div>
   <div class="header-nav" [clr-nav-level]="1">
-    <div
-      *ngFor="let menuItem of menuItems"
+    <div *ngFor="let menuItem of menuItems"
       class="nav-link nav-text url-identity {{ menuItem.path === activeMenuPath ? 'active' : '' }}"
-      (click)="onMenuClick(menuItem.path)"
-      title="{{ menuItem.title }}"
-      routerLinkActive="active"
-      tabindex="-1"
-    >
+      (click)="onMenuClick(menuItem.path)" title="{{ menuItem.title }}" routerLinkActive="active" tabindex="-1">
       <!-- <clr-icon [attr.shape]="menuItem.icon"></clr-icon> -->
       {{ menuItem.title }}
     </div>
@@ -26,15 +21,21 @@
 
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
         <span clrDropdownItem title="{{ userName }}">{{ userName }}</span>
-        <span clrDropdownItem (click)="changePassword()" title="Change Password"><clr-icon shape="lock"></clr-icon> Change Password</span>
-        <span *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientBooking')" title="Patient Booking"
-          ><clr-icon shape="video-camera"></clr-icon> New Patient Booking</span
-        >
-        <span *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientHistory')" title="Patient History"
-          ><clr-icon shape="video-camera"></clr-icon> View Patient History</span
-        >
-        <span clrDropdownItem (click)="about()" title="About"><clr-icon shape="tablet"></clr-icon> About</span>
-        <span clrDropdownItem (click)="logout()" title="Sign Out"><clr-icon shape="logout"></clr-icon> Log out</span>
+        <span clrDropdownItem (click)="changePassword()" title="Change Password">
+          <clr-icon shape="lock"></clr-icon> Change Password
+        </span>
+        <span *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientBooking')" title="Patient Booking">
+          <clr-icon shape="video-camera"></clr-icon> New Patient Booking
+        </span>
+        <span *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientHistory')" title="Patient History">
+          <clr-icon shape="video-camera"></clr-icon> View Patient History
+        </span>
+        <span clrDropdownItem (click)="about()" title="About">
+          <clr-icon shape="tablet"></clr-icon> About
+        </span>
+        <span clrDropdownItem (click)="logout()" title="Sign Out">
+          <clr-icon shape="logout"></clr-icon> Log out
+        </span>
       </clr-dropdown-menu>
     </clr-dropdown>
   </div>

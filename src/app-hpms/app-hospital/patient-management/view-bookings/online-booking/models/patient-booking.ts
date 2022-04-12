@@ -3,6 +3,7 @@ export interface PatientBooking {
   bookingid: number;
   patientid: number | null;
   patientPhone?: string;
+  consultingroom?: string;
   bookingstatus: string;
   appointmentdate: string | null;
   diseaseid: number | null;
@@ -15,4 +16,5 @@ export interface PatientBooking {
   temprature: string;
   bp: string;
   spo2: string;
+  isinpatient?: boolean;
 }

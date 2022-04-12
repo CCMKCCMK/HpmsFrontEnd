@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Routes, RouterModule } from '@angular/router';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { AuthGuard } from './services/auth.guard';
+import { GlobalConstant } from './constants/App.Constants';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -12,61 +13,49 @@ const routes: Routes = [
     data: { preload: true }
   },
   {
-    path: 'hpmsAdmin',
+    path: GlobalConstant.hpmsAdmin,
     loadChildren: () => import('./app-admin/app-admin.module').then(m => m.AppAdminModule),
     canActivate: [AuthGuard],
     data: { preload: true }
   },
   {
-    path: 'hpmsPermission',
+    path: GlobalConstant.hpmsPermission,
     loadChildren: () => import('./app-permission/app-permission.module').then(m => m.AppPermissionModule),
     canActivate: [AuthGuard],
     data: { preload: true }
   },
   {
-    path: 'hpmsReportDesigner',
+    path: GlobalConstant.hpmsReportDesigner,
     loadChildren: () => import('./app-reports-designer/app-report-designer.module').then(m => m.AppReportDesignerModule),
     canActivate: [AuthGuard],
     data: { preload: true }
   },
   {
-    path: 'hpmsHospitalHome',
+    path: GlobalConstant.hpmsHospitalHome,
     loadChildren: () => import('./app-hospital/app-hospital.module').then(m => m.AppHospitalModule),
     canActivate: [AuthGuard],
     data: { preload: true }
   },
   {
-    path: 'hpmsReports',
+    path: GlobalConstant.hpmsReports,
     loadChildren: () => import('./app-hpms-report-viewer/app-hpms-report-viewer.module').then(m => m.AppHpmsReportViewerModule),
     canActivate: [AuthGuard],
     data: { preload: true }
   },
   {
-    path: 'hpmsTemplates',
+    path: GlobalConstant.hpmsTemplates,
     loadChildren: () => import('./app-templates/app-templates.module').then(m => m.AppTemplatesModule),
     canActivate: [AuthGuard],
     data: { preload: true }
   },
   {
-    path: 'hpmsInventory',
+    path: GlobalConstant.hpmsInventory,
     loadChildren: () => import('./app-inventory/app-inventory.module').then(m => m.AppInventoryModule),
     canActivate: [AuthGuard],
     data: { preload: true }
   },
   {
-    path: 'hpmsDoctor',
-    loadChildren: () => import('./app-doctor/app-doctor.module').then(m => m.AppDoctorModule),
-    canActivate: [AuthGuard],
-    data: { preload: true }
-  },
-  {
-    path: 'hpmsInPatient',
-    loadChildren: () => import('./app-in-patient-management/app-in-patient-management.module').then(m => m.AppInPatientManagementModule),
-    canActivate: [AuthGuard],
-    data: { preload: true }
-  },
-  {
-    path: 'hpmsWard',
+    path: GlobalConstant.hpmsWard,
     loadChildren: () => import('./app-ward-bed-management/app-ward-bed-management.module').then(m => m.AppWardBedManagementModule),
     canActivate: [AuthGuard],
     data: { preload: true }

@@ -13,7 +13,7 @@ import { DrugFrequency } from '../model/drug-frequency.model';
 export class DrugFrequencyService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: DrugFrequency) {
-    return this.baseService.post(ApiUrl.PrescriptionMasterManagement.drugFrequency.save, data).pipe(
+    return this.baseService.post(ApiUrl.HpmsMasterManagement.drugFrequency.save, data).pipe(
       map(() => {
         this.snackBarService.successNotification('Drug Frequency', PrescriptionManagementConstants.message.success.saveDrugFrequency);
       }),
@@ -23,14 +23,14 @@ export class DrugFrequencyService {
     );
   }
   getAll(): Observable<DrugFrequency[]> {
-    return this.baseService.get<DrugFrequency[]>(ApiUrl.PrescriptionMasterManagement.drugFrequency.getAll).pipe(
+    return this.baseService.get<DrugFrequency[]>(ApiUrl.HpmsMasterManagement.drugFrequency.getAll).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PrescriptionManagementConstants.message.error.allDrugFrequencysFetchError);
       })
     );
   }
   get(id): Observable<DrugFrequency> {
-    const url = ApiUrl.PrescriptionMasterManagement.drugFrequency.get.replace('{id}', id);
+    const url = ApiUrl.HpmsMasterManagement.drugFrequency.get.replace('{id}', id);
     return this.baseService.get<DrugFrequency>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PrescriptionManagementConstants.message.error.allDrugFrequencysFetchError);
@@ -38,7 +38,7 @@ export class DrugFrequencyService {
     );
   }
   delete(id) {
-    const url = ApiUrl.PrescriptionMasterManagement.drugFrequency.delete.replace('{id}', id);
+    const url = ApiUrl.HpmsMasterManagement.drugFrequency.delete.replace('{id}', id);
     return this.baseService.delete(url).pipe(
       map(() => {
         this.snackBarService.successNotification(

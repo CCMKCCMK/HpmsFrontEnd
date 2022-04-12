@@ -4,7 +4,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AdminComponent } from './admin/admin.component';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { AdminHomeComponent } from './admin-home.component';
-import { UserRegistrationComponent } from './admin/user-registration/user-registration.component';
 import { DiseaseComponent } from './prescription-management/disease/disease.component';
 import { DrugDosageComponent } from './prescription-management/drug-dosage/drug-dosage.component';
 import { DrugFrequencyComponent } from './prescription-management/drug-frequency/drug-frequency.component';
@@ -36,7 +35,6 @@ const modules = [
 const components = [
   AdminComponent,
   AdminHomeComponent,
-  UserRegistrationComponent,
   DiseaseComponent,
   DrugDosageComponent,
   DrugFrequencyComponent,

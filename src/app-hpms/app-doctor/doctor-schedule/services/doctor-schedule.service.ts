@@ -6,25 +6,26 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { DoctorsSchedule } from 'app-hpms/app-doctor/model/doctors-schedule.model';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 @Injectable()
 export class DoctorScheduleService {
   private _data: DoctorsSchedule;
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: DoctorsSchedule) {
-    return this.baseService.post(ApiUrl.Doctor.DoctorManagement.save, data).pipe(
+    return this.baseService.post(ApiUrl.Doctor.DoctorsSchedule.save, data).pipe(
       map(() => {
         this._data = data;
-        this.snackBarService.successNotification('Notification', '');
+        this.snackBarService.successNotification('Map Doctor', GlobalMessageConstants.message.success.saveSuccessFull);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.saveError);
       })
     );
   }
   getAll(): Observable<DoctorsSchedule[]> {
-    return this.baseService.get<DoctorsSchedule[]>(ApiUrl.Doctor.DoctorManagement.all).pipe(
+    return this.baseService.get<DoctorsSchedule[]>(ApiUrl.Doctor.DoctorsSchedule.all).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
@@ -32,22 +33,22 @@ export class DoctorScheduleService {
     if (this._data) {
       return of(this._data);
     }
-    const url = ApiUrl.Doctor.DoctorManagement.get + id;
+    const url = ApiUrl.Doctor.DoctorsSchedule.get + id;
     return this.baseService.get<DoctorsSchedule>(url).pipe(
       tap(response => (this._data = response)),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
   delete(id) {
-    const url = ApiUrl.Doctor.DoctorManagement.delete + id;
+    const url = ApiUrl.Doctor.DoctorsSchedule.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
-        this.snackBarService.successNotification('Notification', '');
+        this.snackBarService.successNotification('Map Doctor', GlobalMessageConstants.message.success.deleteSuccessFull);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.deleteError);
       })
     );
   }

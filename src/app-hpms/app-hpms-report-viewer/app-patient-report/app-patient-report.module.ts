@@ -7,9 +7,10 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { PatientReportByFilterComponent } from './component/patient-report-by-filter/patient-report-by-filter.component';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
+import { AppPatientBillModule } from 'app-hpms/app-patient-bill/app-patient-bill.module';
 
 @NgModule({
   declarations: [PatientPeriodicReportComponent, PatientReportHomeComponent, PatientReportByFilterComponent],
-  imports: [CommonModule, FormsModule, ClarityModule, CustomControlsModule, TranslateModule]
+  imports: [CommonModule, FormsModule, ClarityModule, CustomControlsModule, TranslateModule, AppPatientBillModule]
 })
 export class AppPatientReportModule {}

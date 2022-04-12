@@ -10,24 +10,13 @@ import { AppDoctorRoutingModule } from './app-doctor.routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
-import { DoctorHomeComponent } from './doctor-home/doctor-home.component';
 import { ManageDoctorsComponent } from './manage-doctors/manage-doctors.component';
 
-const modules = [
-  CommonModule,
-  FormsModule,
-  ReactiveFormsModule,
-  CustomControlsModule,
-  AppLayoutModule,
-  AppDoctorRoutingModule,
-  TranslateModule
-];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, TranslateModule, AppDoctorRoutingModule];
 const components = [
   DoctorManagementComponent,
   DoctorScheduleComponent,
   DoctorServiceMapComponent,
-  DoctorHomeComponent,
   DoctorManagementComponent,
   EditDoctorComponent,
   DoctorScheduleComponent,

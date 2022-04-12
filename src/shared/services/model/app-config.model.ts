@@ -1,6 +1,6 @@
 export interface AppConfig {
   apiBaseUrl: string;
-  notificationUrl: string;
+  authApiUrl: string;
   notificationHub: string;
   supportedLanguages: string[];
   defaultLanguage: string;

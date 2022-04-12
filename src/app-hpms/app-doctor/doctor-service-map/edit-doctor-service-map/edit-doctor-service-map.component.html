@@ -3,21 +3,20 @@
         <clr-icon shape="floppy"></clr-icon> Save
     </button>
     <div class="clr-row">
-        <div class="clr-col-md-6">
+        <div class="clr-col-md-7">
             <hpms-app-select-search [dataSource]="allDoctors" [optionKeys]="{ textField: 'name', valueField: 'docid' }"
                 [defaultSelectedItem]="selectedDoctorValue" [placeHolder]="'Select Doctor'"
                 (OnSelectedItemChange)="onSelectedDoctorChange($event)">
             </hpms-app-select-search>
 
         </div>
-    </div>
-    <div class="clr-row">
-        <div class="clr-col-md-6">
+        <div class="clr-col-md-4">
             <hpms-app-select-search [dataSource]="allSupportedService"
                 [optionKeys]="{ textField: 'servicename', valueField: 'srid' }"
                 [defaultSelectedItem]="selectedServiceValue" [placeHolder]="'Select Service'"
                 (OnSelectedItemChange)="onSelectedServiceChange($event)">
             </hpms-app-select-search>
         </div>
+
     </div>
 </form>

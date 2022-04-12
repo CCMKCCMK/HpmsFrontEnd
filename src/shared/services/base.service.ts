@@ -140,14 +140,12 @@ export class BaseService {
     return url + queryString;
   }
   get notificationUrl(): string {
-    return this.configService.configuration?.notificationUrl;
+    return this.configService.configuration?.apiBaseUrl;
   }
   private apiUrl(endpointUrl: string): string {
-    let baseApiUrl = this.configService.configuration?.apiBaseUrl;
     //replace base url for authentication api
-    if (endpointUrl?.indexOf('authapi') > -1) {
-      baseApiUrl = baseApiUrl.replace('api/', '');
-    }
+    const baseApiUrl =
+      endpointUrl?.indexOf('authapi') > -1 ? this.configService.configuration?.authApiUrl : this.configService.configuration?.apiBaseUrl;
     return baseApiUrl;
   }
   private handleResponse(res: Response): any {

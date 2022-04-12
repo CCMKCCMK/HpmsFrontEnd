@@ -1,11 +1,16 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PatientBillHomeComponent } from './patient-bill-home/patient-bill-home.component';
 import { PatientBillEditComponent } from './patient-bill-edit/patient-bill-edit.component';
-import { PatientBillViewComponent } from './patient-bill-view/patient-bill-view.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
+import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
+import { PatientBillReportComponent } from './patient-bill-report/patient-bill-report.component';
 
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, TranslateModule];
+const declarations = [PatientBillEditComponent, PatientBillReportComponent];
 @NgModule({
-  declarations: [PatientBillHomeComponent, PatientBillEditComponent, PatientBillViewComponent],
-  imports: [CommonModule]
+  declarations: declarations,
+  imports: modules,
+  exports: declarations
 })
 export class AppPatientBillModule {}

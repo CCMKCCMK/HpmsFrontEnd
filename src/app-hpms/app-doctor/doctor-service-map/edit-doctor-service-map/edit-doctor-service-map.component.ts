@@ -41,26 +41,27 @@ export class EditDoctorServiceMapComponent implements OnInit {
   }
   editDataForm() {
     this.selectedDoctorValue = this.data?.docid;
+    this.selectedServiceValue = this.data?.srid;
     this.formGroup.controls['docid'].setValue(this.data?.docid);
     this.formGroup.controls['srid'].setValue(this.data?.srid);
   }
   createForm() {
-    this.formGroup = this.hpmsFormBuilderService.getDoctorScheduleForm();
+    this.formGroup = this.hpmsFormBuilderService.getDoctorServiceMapForm();
   }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
 
-  onSelectedDoctorChange($event) {
-    this.selectedDoctorValue = $event;
+  onSelectedDoctorChange($event: DoctorsMaster) {
+    const selectedDoctor = $event;
     if (this.formGroup?.controls) {
-      this.formGroup.controls['docid'].setValue($event);
+      this.formGroup.controls['docid'].patchValue(selectedDoctor?.docid);
     }
   }
-  onSelectedServiceChange($event) {
-    this.selectedDoctorValue = $event;
+  onSelectedServiceChange($event: SupportedService) {
+    const selectedService = $event;
     if (this.formGroup?.controls) {
-      this.formGroup.controls['srid'].setValue($event);
+      this.formGroup.controls['srid'].patchValue(selectedService?.srid);
     }
   }
   onSubmit(data: DoctorsServicesMap) {

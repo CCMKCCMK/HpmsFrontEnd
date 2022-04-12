@@ -1,1 +1,70 @@
-<p>patient-bill-edit works!</p>
+<div class="clr-row">
+    <div class="clr-col-md-4">
+        Item
+    </div>
+    <div class="clr-col-md-2">
+        Quantity
+    </div>
+    <div class="clr-col-md-2">
+        Price
+    </div>
+    <div class="clr-col-md-2">
+        Amount
+    </div>
+    <div class="clr-col-md-2">
+        Action
+    </div>
+</div>
+<hr />
+<div class="clr-row">
+    <div class="clr-col-md-4">
+        <hpms-app-select-search [dataSource]="billEntityTypes"
+            [optionKeys]="{ textField: 'etid', valueField: 'entitytype' }" [placeHolder]="'Select Entity'"
+            (OnSelectedItemChange)="OnSelectedEntityChange($event)">
+        </hpms-app-select-search>
+    </div>
+    <div class="clr-col-md-2">
+        <clr-input-container>
+            <label>Quantity</label>
+            <input clrInput placeholder="Quantity" type="number" min="1" [(ngModel)]="quantity"
+                (change)="calculateAmount()" />
+        </clr-input-container>
+    </div>
+    <div class="clr-col-md-2">
+        <clr-input-container>
+            <label>Price</label>
+            <input clrInput placeholder="Price" type="number" readonly [(ngModel)]="price" />
+        </clr-input-container>
+    </div>
+    <div class="clr-col-md-2">
+        <clr-input-container>
+            <label>Amount</label>
+            <input clrInput placeholder="Amount" type="number" readonly [(ngModel)]="amount" />
+        </clr-input-container>
+    </div>
+    <div class="clr-col-md-2">
+        <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="addItem()">
+            <clr-icon shape="plus"></clr-icon> Add
+        </button>
+    </div>
+</div>
+<hr />
+<div class="clr-row" *ngFor="let item of patientIntrimBills;let idx=index;">
+    <div class="clr-col-md-4">
+        {{item.entitytype}}
+    </div>
+    <div class="clr-col-md-2">
+        {{item.quantity| number: '1.2-2'}}
+    </div>
+    <div class="clr-col-md-2">
+        {{item.price| number: '1.2-2'}}
+    </div>
+    <div class="clr-col-md-2">
+        {{item.amount| number: '1.2-2'}}
+    </div>
+    <div class="clr-col-md-2">
+        <button type="button" class="btn btn-sm btn-danger-outline " (click)="removeItem(idx)">
+            <clr-icon shape="trash"></clr-icon> Remove
+        </button>
+    </div>
+</div>

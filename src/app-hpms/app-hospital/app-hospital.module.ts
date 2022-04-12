@@ -27,7 +27,6 @@ import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { FormioModule } from 'angular-formio';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { BookingCalendarComponent } from './patient-management/view-bookings/booking-calendar/booking-calendar.component';
-import { BookingResultsComponent } from './patient-management/view-bookings/booking-results/booking-results.component';
 import { OnlineBookingComponent } from './patient-management/view-bookings/online-booking/online-booking.component';
 import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
 import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
@@ -40,6 +39,8 @@ import { EditPatientLabTestBookingComponent } from './patient-lab-test-booking/e
 import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
 import { PrescriptionRequestComponent } from './hospital-prescription-management/prescription-request/prescription-request.component';
 import { PrescriptionRequestEditComponent } from './hospital-prescription-management/prescription-request-edit/prescription-request-edit.component';
+import { AppPatientBillModule } from 'app-hpms/app-patient-bill/app-patient-bill.module';
+import { AppInPatientManagementModule } from 'app-hpms/app-in-patient-management/app-in-patient-management.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -55,7 +56,9 @@ const modules = [
   AppHospitalRoutingModule,
   AppAdminModule,
   AppHpmsQrCodeModule,
-  TranslateModule
+  TranslateModule,
+  AppInPatientManagementModule,
+  AppPatientBillModule
 ];
 const components = [
   HpmsHomeComponent,
@@ -79,7 +82,6 @@ const components = [
   PatientManagementComponent,
   PatientRegistrationComponent,
   ViewPatientHistoryComponent,
-  BookingResultsComponent,
   PatientBookingQueueComponent,
   PatientLabTestBookingComponent,
   EditPatientLabTestBookingComponent,

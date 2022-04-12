@@ -9,6 +9,7 @@ export interface LaboratoryBilling {
   billDate: Date;
   createdDate: Date;
   laboratoryBillingDetails: LaboratoryBillingDetails[];
+  patientId?: number;
   allTests?: any[];
 }
 

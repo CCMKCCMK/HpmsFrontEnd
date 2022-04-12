@@ -32,7 +32,9 @@ export class HpmsFormBuilderService {
       pr: [''],
       temprature: [''],
       bp: [''],
-      spo2: ['']
+      spo2: [''],
+      isinpatient: [false, [Validators.required]],
+      consultingroom: ['']
     });
     return formGroup;
   }
@@ -160,6 +162,14 @@ export class HpmsFormBuilderService {
   getDosageForm(): FormGroup {
     const formGroup = this.formBuilder.group({
       dosagePower: ['', [Validators.required]]
+    });
+    return formGroup;
+  }
+  getBillEntityTypeConfigForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      entitytype: ['', [Validators.required]],
+      charge: [0, [Validators.required]],
+      isdeleted: [false, [Validators.required]]
     });
     return formGroup;
   }
@@ -346,7 +356,7 @@ export class HpmsFormBuilderService {
   }
   getHospitalSupportedServiceForm() {
     const formGroup = this.formBuilder.group({
-      srid: [0],
+      srid: [''],
       servicename: ['', [Validators.required]],
       fees: ['']
     });
@@ -354,11 +364,15 @@ export class HpmsFormBuilderService {
   }
   getDoctorForm() {
     const formGroup = this.formBuilder.group({
-      docid: [0],
+      docid: [''],
       name: ['', [Validators.required]],
       qualification: ['', [Validators.required]],
+      loginEmailId: ['', [Validators.required]],
+      contact: ['', [Validators.required]],
       specilization: ['', [Validators.required]],
-      isactive: ['', true]
+      regno: ['', [Validators.required]],
+      isactive: [false, [Validators.required]],
+      fee: [50, [Validators.required]]
     });
     return formGroup;
   }

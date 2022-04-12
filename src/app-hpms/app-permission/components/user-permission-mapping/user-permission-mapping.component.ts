@@ -1,5 +1,4 @@
 import { UserMappingService } from './../../services/user-mapping.service';
-import { DoctorRegistration } from './../../../app-admin/admin/user-registration/DoctorRegistration';
 import { Component, OnInit } from '@angular/core';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { delay, tap } from 'rxjs/operators';
@@ -10,6 +9,7 @@ import { forkJoin } from 'rxjs';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-permission-helper.service';
+import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
 
 @Component({
   selector: 'hpms-user-permission-mapping',
@@ -18,7 +18,7 @@ import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-pe
   providers: [MenuTreeService]
 })
 export class UserPermissionMappingComponent extends RoutePermissionHelper implements OnInit {
-  optionKeys: AppSelectOptionKeys = { valueField: 'loginAddress', textField: 'name' };
+  optionKeys: AppSelectOptionKeys = { valueField: 'email', textField: 'name' };
   userList: DoctorRegistration[];
   selectedMenus: RouteData[] = [];
   dataSource: RouteData[] = [];
@@ -50,7 +50,7 @@ export class UserPermissionMappingComponent extends RoutePermissionHelper implem
     this.selectedUser = $event;
 
     this.userMappingService
-      .getMenusByLoginEmailId(this.selectedUser.loginAddress)
+      .getMenusByLoginEmailId(this.selectedUser.email)
       .pipe(
         tap(defaultSelectedMenus => {
           if (defaultSelectedMenus && defaultSelectedMenus?.length > 0) {
@@ -76,7 +76,7 @@ export class UserPermissionMappingComponent extends RoutePermissionHelper implem
       return;
     }
     this.updateSelectedMenusBeforeSave();
-    this.userMappingService.save(this.selectedUser.loginAddress, this.selectedMenus).subscribe();
+    this.userMappingService.save(this.selectedUser.email, this.selectedMenus).subscribe();
   }
   get disableSave() {
     return !this.selectedUser || !this.selectedMenus || this.selectedMenus.length === 0;

@@ -5,15 +5,15 @@ import { tap } from 'rxjs/operators';
 import { LoaderService } from '../services/loader.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
-import { AppConstants, GlobalConstant } from 'app-hpms/constants/App.Constants';
+import { GlobalConstant, SkipLoaderInterceptor } from 'app-hpms/constants/App.Constants';
 
 @Injectable()
 export class LoaderInterceptor implements HttpInterceptor {
   constructor(private loaderService: LoaderService, private snackBarService: SnackBarService, public helperService: HelperService) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    for (let index = 0; index < AppConstants.skipLoaderInterceptor.length; index++) {
-      if (req.url.indexOf(AppConstants.skipLoaderInterceptor[index]) > -1) {
+    for (let index = 0; index < SkipLoaderInterceptor.length; index++) {
+      if (req.url.indexOf(SkipLoaderInterceptor[index]) > -1) {
         return next.handle(req);
       }
     }

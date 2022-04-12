@@ -22,7 +22,7 @@ export const ApiUrl = {
   getAllDiagnostics: 'disease/allDisease',
   saveDiagonistics: 'disease/saveDisease',
   deleteDiagonistics: 'disease/deleteDisease/',
-  getAllRoles: 'role/allRole/',
+  getAllRoles: 'authapi/authentication/getRoles',
   getRole: 'role/role?=roleId',
   saveRole: 'role/saveRole',
   deleteRole: 'role/deleteRole?roleName=',
@@ -65,16 +65,16 @@ export const ApiUrl = {
   deleteMedicalTest: 'labMedicalTest/deleteTest/',
   HospitalSupportedService: {
     save: 'hospitalSupportedService/save',
-    get: 'hospitalSupportedService/get/{id}',
+    get: 'hospitalSupportedService/get/',
     all: 'hospitalSupportedService/all',
-    delete: 'hospitalSupportedService/delete/{id}'
+    delete: 'hospitalSupportedService/delete/'
   },
   PatientManagement: {
     Registration: {
       save: 'patientRegistration/save',
-      get: 'patientRegistration/get/{id}',
+      get: 'patientRegistration/get/',
       getAll: 'patientRegistration/all/{filterBy}?value=',
-      delete: 'patientRegistration/delete/{id}',
+      delete: 'patientRegistration/delete/',
       getPatientList: 'patientRegistration/getPatientList'
     },
     Booking: {
@@ -161,7 +161,7 @@ export const ApiUrl = {
     selectList: 'vendor/selectList',
     delete: 'vendor/delete/{id}'
   },
-  PrescriptionMasterManagement: {
+  HpmsMasterManagement: {
     drugDosage: {
       save: 'drugDosage/save',
       get: 'drugDosage/get/{id}',
@@ -173,6 +173,12 @@ export const ApiUrl = {
       get: 'drugFrequency/get/{id}',
       getAll: 'drugFrequency/all',
       delete: 'drugFrequency/delete/{id}'
+    },
+    billEntityTypeConfig: {
+      save: 'billEntityTypeConfig/save',
+      get: 'billEntityTypeConfig/get/{id}',
+      getAll: 'billEntityTypeConfig/all',
+      delete: 'billEntityTypeConfig/delete/{id}'
     }
   },
   Prescription: {
@@ -370,7 +376,7 @@ export const ApiUrl = {
     }
   },
   Chat: {
-    ItemsList: 'Chat/Items',
+    ItemsList: 'Chat/Items/',
     ChatHub: 'hpmsHub'
   },
   MedicineList: {
@@ -379,79 +385,88 @@ export const ApiUrl = {
   Doctor: {
     DoctorManagement: {
       save: 'doctorsMaster/save',
-      get: 'doctorsMaster/get/{id}',
+      get: 'doctorsMaster/get/',
       all: 'doctorsMaster/all',
-      delete: 'doctorsMaster/delete/{id}'
+      delete: 'doctorsMaster/delete/'
     },
     DoctorsSchedule: {
       save: 'doctorsSchedule/save',
-      get: 'doctorsSchedule/get/{id}',
+      get: 'doctorsSchedule/get/',
       all: 'doctorsSchedule/all',
-      delete: 'doctorsSchedule/delete/{id}'
+      delete: 'doctorsSchedule/delete/'
     },
     DoctorsServicesMap: {
       save: 'doctorsServicesMap/save',
-      get: 'doctorsServicesMap/get/{id}',
+      get: 'doctorsServicesMap/get/',
       all: 'doctorsServicesMap/all',
-      delete: 'doctorsServicesMap/delete/{id}'
+      delete: 'doctorsServicesMap/delete/'
     }
   },
   InPatient: {
     InPatientDoctorsMap: {
       save: 'inPatientDoctorsMap/save',
-      get: 'inPatientDoctorsMap/get/{id}',
+      get: 'inPatientDoctorsMap/get/',
       all: 'inPatientDoctorsMap/all',
-      delete: 'inPatientDoctorsMap/delete/{id}'
+      delete: 'inPatientDoctorsMap/delete/'
     },
     InPatientLaboratoryMap: {
       save: 'inPatientLaboratoryMap/save',
-      get: 'inPatientLaboratoryMap/get/{id}',
+      get: 'inPatientLaboratoryMap/get/',
       all: 'inPatientLaboratoryMap/all',
-      delete: 'inPatientLaboratoryMap/delete/{id}'
+      delete: 'inPatientLaboratoryMap/delete/'
     },
     InPatientRadiology: {
       save: 'inPatientRadiology/save',
-      get: 'inPatientRadiology/get/{id}',
+      get: 'inPatientRadiology/get/',
       all: 'inPatientRadiology/all',
-      delete: 'inPatientRadiology/delete/{id}'
+      delete: 'inPatientRadiology/delete/'
     },
     InPatientSchedule: {
       save: 'inPatientSchedule/save',
-      get: 'inPatientSchedule/get/{id}',
+      get: 'inPatientSchedule/get/',
       all: 'inPatientSchedule/all',
-      delete: 'inPatientSchedule/delete/{id}'
+      delete: 'inPatientSchedule/delete/'
     }
   },
   WardManagement: {
     Bed: {
       save: 'bed/save',
-      get: 'bed/get/{id}',
+      get: 'bed/get/',
       all: 'bed/all',
-      delete: 'bed/delete/{id}'
+      delete: 'bed/delete/'
     },
     HospitalBlock: {
       save: 'hospitalBlock/save',
-      get: 'hospitalBlock/get/{id}',
+      get: 'hospitalBlock/get/',
       all: 'hospitalBlock/all',
-      delete: 'hospitalBlock/delete/{id}'
+      delete: 'hospitalBlock/delete/'
     },
     HospitalFloor: {
       save: 'hospitalFloor/save',
-      get: 'hospitalFloor/get/{id}',
+      get: 'hospitalFloor/get/',
       all: 'hospitalFloor/all',
-      delete: 'hospitalFloor/delete/{id}'
+      delete: 'hospitalFloor/delete/'
     },
     PatientBedMap: {
       save: 'patientBedMap/save',
-      get: 'patientBedMap/get/{id}',
+      get: 'patientBedMap/get/',
       all: 'patientBedMap/all',
-      delete: 'patientBedMap/delete/{id}'
+      delete: 'patientBedMap/delete/'
     },
     Ward: {
       save: 'ward/save',
       get: 'ward/get/{id}',
       all: 'ward/all',
       delete: 'ward/delete/{id}'
+    }
+  },
+  PatientBills: {
+    intrimBills: {
+      save: 'patientIntrimBills/save',
+      get: 'patientIntrimBills/get/',
+      getAll: 'patientIntrimBills/all',
+      billReport: 'billReport/all',
+      delete: 'patientIntrimBills/delete/'
     }
   }
 };

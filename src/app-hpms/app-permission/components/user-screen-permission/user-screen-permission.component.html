@@ -1,6 +1,7 @@
 <div class="clr-row">
   <div class="clr-col-md-8">
-    <hpms-app-select-search [dataSource]="userList" [optionKeys]="optionKeys" (OnSelectedItemChange)="OnSelectedItemChange($event)">
+    <hpms-app-select-search [dataSource]="userList" [optionKeys]="optionKeys"
+      (OnSelectedItemChange)="OnSelectedItemChange($event)">
     </hpms-app-select-search>
   </div>
   <div class="clr-col-md-4" *ngIf="dataSource && dataSource.length > 0">
@@ -11,19 +12,68 @@
 </div>
 <div class="clr-row" *ngIf="dataSource && dataSource.length > 0">
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="tablet"></clr-icon> Screen</strong>
+    <strong>
+      <clr-icon shape="tablet"></clr-icon> Screen
+    </strong>
   </div>
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="eye"></clr-icon> Read</strong>
+    <strong>
+      <clr-icon shape="eye"></clr-icon> Read
+    </strong>
   </div>
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="pencil"></clr-icon> Write</strong>
+    <strong>
+      <clr-icon shape="pencil"></clr-icon> Write
+    </strong>
   </div>
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="trash"></clr-icon> Delete</strong>
+    <strong>
+      <clr-icon shape="trash"></clr-icon> Delete
+    </strong>
   </div>
   <div class="clr-col-md-2">
-    <strong><clr-icon shape="note"></clr-icon> Edit</strong>
+    <strong>
+      <clr-icon shape="note"></clr-icon> Edit
+    </strong>
+  </div>
+</div>
+<div class="clr-row" *ngIf="dataSource && dataSource.length > 0">
+  <div class="clr-col-md-2">
+
+  </div>
+  <div class="clr-col-md-2">
+    <clr-checkbox-wrapper>
+      <input type="checkbox" clrCheckbox name="checkReadAll" required value="false" (change)="changeReadAll($event)" />
+      <label>
+        <clr-icon shape="eye"></clr-icon>
+      </label>
+    </clr-checkbox-wrapper>
+  </div>
+  <div class="clr-col-md-2">
+    <clr-checkbox-wrapper>
+      <input type="checkbox" clrCheckbox name="checkWriteAll" required value="false"
+        (change)="changeWriteAll($event)" />
+      <label>
+        <clr-icon shape="pencil"></clr-icon>
+      </label>
+    </clr-checkbox-wrapper>
+  </div>
+  <div class="clr-col-md-2">
+    <clr-checkbox-wrapper>
+      <input type="checkbox" clrCheckbox name="checkDeleteAll" required value="false"
+        (change)="changeDeleteAll($event)" />
+      <label>
+        <clr-icon shape="trash"></clr-icon>
+      </label>
+    </clr-checkbox-wrapper>
+  </div>
+  <div class="clr-col-md-2">
+    <clr-checkbox-wrapper>
+      <input type="checkbox" clrCheckbox name="checkEditAll" required value="false" (change)="changeEditAll($event)" />
+      <label>
+        <clr-icon shape="note"></clr-icon>
+      </label>
+    </clr-checkbox-wrapper>
   </div>
 </div>
 <div class="clr-row" *ngFor="let item of dataSource">

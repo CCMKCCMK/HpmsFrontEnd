@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ManageInPatientComponent } from './manage-in-patient.component';
+import { VerticalNavBarComponent } from './vertical-nav-bar.component';
 
-describe('ManageInPatientComponent', () => {
-  let component: ManageInPatientComponent;
-  let fixture: ComponentFixture<ManageInPatientComponent>;
+describe('VerticalNavBarComponent', () => {
+  let component: VerticalNavBarComponent;
+  let fixture: ComponentFixture<VerticalNavBarComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ManageInPatientComponent ]
+      declarations: [ VerticalNavBarComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ManageInPatientComponent);
+    fixture = TestBed.createComponent(VerticalNavBarComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

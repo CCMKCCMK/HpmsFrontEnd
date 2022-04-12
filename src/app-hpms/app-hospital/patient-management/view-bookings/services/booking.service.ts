@@ -24,8 +24,9 @@ export class BookingService {
     private medicalTestService: MedicalTestService
   ) {}
   loadPatientList(queryFilter?: QueryFilterAttribute, value?: string) {
+    const filterByDoctor = this.helperService.loggedInAsDoctor;
     let url = ApiUrl.PatientManagement.Booking.getAll.replace('{filterBy}', queryFilter.toString());
-    url = url + value;
+    url = url + value + '&filterByDoctor=' + filterByDoctor;
     return this.baseService.get<PatientBooking[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, BookingConstants.message.error.loadPatientBookingError);

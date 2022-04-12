@@ -1,8 +1,10 @@
-<hpms-header [activeMenu]="'hpmsHospitalHome'"></hpms-header>
-<hpms-navbar [toolBarItems]="toolBarItems"></hpms-navbar>
-<div class="content-container">
-  <div class="content-area">
-    <router-outlet></router-outlet>
+<div class="main-container">
+  <hpms-header [activeMenu]="'hpmsHospitalHome'"></hpms-header>
+  <div class="content-container">
+    <hpms-vertical-nav-bar [toolBarItems]="toolBarItems"></hpms-vertical-nav-bar>
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
   </div>
+  <hpms-footer></hpms-footer>
 </div>
-<hpms-footer></hpms-footer>

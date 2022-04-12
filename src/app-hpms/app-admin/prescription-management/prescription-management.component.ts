@@ -10,12 +10,15 @@ import { DrugFrequencyService } from './services/drug-frequency.service';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { PrescriptionManagementConstants } from './constants/prescription-management.constant';
 import { concatMap, filter, first, map } from 'rxjs/operators';
+import { BillEntityType } from './bill-entity-type-config/model/billEntityType';
+import { BillEntityTypeConfigService } from './bill-entity-type-config/service/bill-entity-type-config.service';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 
 @Component({
   selector: 'hpms-prescription-management',
   templateUrl: './prescription-management.component.html',
   styleUrls: ['./prescription-management.component.scss'],
-  providers: [DrugDosageService]
+  providers: [DrugDosageService, BillEntityTypeConfigService]
 })
 export class PrescriptionManagementComponent implements OnInit {
   dialogResult: string;
@@ -32,18 +35,22 @@ export class PrescriptionManagementComponent implements OnInit {
   allDisease: Disease[] = [];
   editDisease: Disease = <Disease>{};
   diseaseColumnDefinition: GridColumns[] = [];
+  allBillEntityType: BillEntityType[] = [];
+  billEntityTypeColumnDefinition: GridColumns[] = [];
+  editBillEntityTypee: BillEntityType = <BillEntityType>{};
   operation = '';
   modalId = '';
   constructor(
     private adminDashboardService: AdminDashboardService,
     private drugDosageService: DrugDosageService,
     private drugFrequencyService: DrugFrequencyService,
+    private billEntityTypeConfigService: BillEntityTypeConfigService,
     private confirmDialogService: ConfirmDialogService
   ) {}
 
   ngOnInit() {
     this.defineGridConfig();
-    this.loadDefaults();
+    this.loadAllDisease().subscribe();
   }
   onGridDrugDosageRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
@@ -116,6 +123,27 @@ export class PrescriptionManagementComponent implements OnInit {
     this.editDisease.isEdit = true;
     this.openDiseaseDialog(false);
   }
+
+  onGridBillEntityTypeRowSelect(selectedRow: any) {
+    if (!selectedRow.action) {
+      return;
+    }
+    this.operation = PrescriptionManagementConstants.module.billTypeEntity;
+    this.actionType = selectedRow.action;
+    this.editBillEntityTypee = selectedRow.data as BillEntityType;
+    if (selectedRow.action === GlobalMessageConstants.action.delete) {
+      this.confirmDialogService
+        .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
+        .pipe(
+          filter(value => value),
+          concatMap(() => this.billEntityTypeConfigService.delete(this.editBillEntityTypee.etid)),
+          concatMap(() => this.loadAllBillTypeEntityConfig())
+        )
+        .subscribe();
+      return;
+    }
+    this.openBillTypeEntityDialog(false);
+  }
   openDiseaseDialog(isNew): void {
     this.modalId = '';
     if (isNew) {
@@ -137,6 +165,14 @@ export class PrescriptionManagementComponent implements OnInit {
     }
     this.openModal('drugFrequency');
   }
+
+  openBillTypeEntityDialog(isNew): void {
+    this.modalId = '';
+    if (isNew) {
+      this.editBillEntityTypee = <BillEntityType>{};
+    }
+    this.openModal('billEntity');
+  }
   get diseaseData() {
     return this.editDisease;
   }
@@ -145,12 +181,6 @@ export class PrescriptionManagementComponent implements OnInit {
   }
   get drugFrequencyData() {
     return this.editDrugFrequency;
-  }
-  private loadDefaults() {
-    this.allDisease = [];
-    this.allDrugDosageDetails = [];
-    this.allDrugFrequency = [];
-    forkJoin([this.loadAllDisease(), this.loadAllDrugDosage(), this.loadAllDrugFrequency()]).subscribe();
   }
   onModalClose($event) {
     this.modalId = '';
@@ -164,18 +194,10 @@ export class PrescriptionManagementComponent implements OnInit {
       case 'drugFrequency':
         this.loadAllDrugFrequency().subscribe();
         break;
+      case 'billEntity':
+        this.loadAllBillTypeEntityConfig().subscribe();
+        break;
     }
-  }
-  private defineGridConfig() {
-    forkJoin([
-      this.drugDosageService.getGridSettings(),
-      this.drugFrequencyService.getGridSettings(),
-      this.adminDashboardService.getGridSettings()
-    ]).subscribe(columnConfigs => {
-      this.drugDosageColumnDefinition = columnConfigs[0];
-      this.drugFrequencyColumnDefinition = columnConfigs[1];
-      this.diseaseColumnDefinition = columnConfigs[2][0].viewDiseases.columnConfig;
-    });
   }
   private loadAllDrugDosage() {
     return this.drugDosageService.getAll().pipe(
@@ -197,6 +219,26 @@ export class PrescriptionManagementComponent implements OnInit {
         this.allDisease = response;
       })
     );
+  }
+  private loadAllBillTypeEntityConfig() {
+    return this.billEntityTypeConfigService.getAll().pipe(
+      map(response => {
+        this.allBillEntityType = response;
+      })
+    );
+  }
+  private defineGridConfig() {
+    forkJoin([
+      this.drugDosageService.getGridSettings(),
+      this.drugFrequencyService.getGridSettings(),
+      this.adminDashboardService.getGridSettings(),
+      this.billEntityTypeConfigService.getGridSettings()
+    ]).subscribe(columnConfigs => {
+      this.drugDosageColumnDefinition = columnConfigs[0];
+      this.drugFrequencyColumnDefinition = columnConfigs[1];
+      this.diseaseColumnDefinition = columnConfigs[2][0].viewDiseases.columnConfig;
+      this.billEntityTypeColumnDefinition = columnConfigs[3];
+    });
   }
   private openModal(modalId) {
     setTimeout(() => {

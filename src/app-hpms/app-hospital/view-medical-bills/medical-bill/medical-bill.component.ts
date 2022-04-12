@@ -35,6 +35,7 @@ export class MedicalBillComponent implements OnInit {
   itemCost: number = 0;
   private selectedDrug: InvoiceDropDown;
   private _fromPrescription = false;
+  @Input() patientId: number;
   @Input() set fromPrescription(value: boolean) {
     this._fromPrescription = value;
   }
@@ -180,6 +181,7 @@ export class MedicalBillComponent implements OnInit {
       return;
     }
     medicalBill.billAmount = this.billTotal;
+    medicalBill.patientId = this.patientId || null;
     this.medicalBillService
       .save(medicalBill)
       .pipe(filter(result => result))

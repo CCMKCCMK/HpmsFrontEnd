@@ -5,17 +5,16 @@ export const GlobalConstant = {
   externalUiLoginRoute: './externalUiLogin',
   hpmsHospitalHome: 'hpmsHospitalHome',
   hpmsAdmin: 'hpmsAdmin',
-  hpmsOnlineChat: 'hpmsOnlineChat',
+  hpmsReports: 'hpmsReports',
+  hpmsTemplates: 'hpmsTemplates',
   hpmsReportDesigner: 'hpmsReportDesigner',
   hpmsPermission: 'hpmsPermission',
   hpmsDoctor: 'hpmsDoctor',
-  hpmsInPatient: 'hpmsInPatient',
+  hpmsInventory: 'hpmsInventory',
   hpmsWard: 'hpmsWard',
   language: 'language'
-};
-export const AppConstants = {
-  skipLoaderInterceptor: []
 };
 
 export const emailregex: RegExp =
   /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+export const SkipLoaderInterceptor = [];

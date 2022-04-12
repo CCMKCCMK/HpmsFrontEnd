@@ -1,6 +1,6 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink>Diagnosis</button>
+    <button clrTabLink (click)="onModalClose({id:'disease'})">Diagnosis</button>
     <clr-tab-content *clrIfActive="true">
       <p>
         <button (click)="openDiseaseDialog(true)" class="btn btn-sm btn-primary pull-right">
@@ -13,7 +13,7 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink>Drug Dosage</button>
+    <button clrTabLink (click)="onModalClose({id:'drugDosase'})">Drug Dosage</button>
     <clr-tab-content *clrIfActive>
       <p>
         <button (click)="openDrugDosageDialog(true)" class="btn btn-sm btn-primary pull-right">
@@ -29,14 +29,15 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink>Drug Frequency</button>
-    <p>
-      <button (click)="openDrugFrequencyDialog(true)" class="btn btn-sm btn-primary pull-right">
-        New Drug Frequency
-        <clr-icon shape="plus"></clr-icon>
-      </button>
-    </p>
+    <button clrTabLink (click)="onModalClose({id:'drugFrequency'})">Drug Frequency</button>
+
     <clr-tab-content *clrIfActive>
+      <p>
+        <button (click)="openDrugFrequencyDialog(true)" class="btn btn-sm btn-primary pull-right">
+          New Drug Frequency
+          <clr-icon shape="plus"></clr-icon>
+        </button>
+      </p>
       <hpms-grid *ngIf="drugFrequencyColumnDefinition.length > 0 && allDrugFrequency && allDrugFrequency.length > 0"
         (gridRowSelect)="onGridDrugFrequencyRowSelect($event)" [columns]="drugFrequencyColumnDefinition"
         [dataSource]="allDrugFrequency">
@@ -44,17 +45,18 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink>Patient Bill Entity</button>
-    <p>
-      <button (click)="openDrugFrequencyDialog(true)" class="btn btn-sm btn-primary pull-right">
-        New Entity
-        <clr-icon shape="plus"></clr-icon>
-      </button>
-    </p>
+    <button clrTabLink (click)="onModalClose({id:'billEntity'})">Patient Bill Entity</button>
+
     <clr-tab-content *clrIfActive>
-      <hpms-grid *ngIf="drugFrequencyColumnDefinition.length > 0 && allDrugFrequency && allDrugFrequency.length > 0"
-        (gridRowSelect)="onGridDrugFrequencyRowSelect($event)" [columns]="drugFrequencyColumnDefinition"
-        [dataSource]="allDrugFrequency">
+      <p>
+        <button (click)="openBillTypeEntityDialog(true)" class="btn btn-sm btn-primary pull-right">
+          New Entity
+          <clr-icon shape="plus"></clr-icon>
+        </button>
+      </p>
+      <hpms-grid *ngIf="billEntityTypeColumnDefinition.length > 0 && allBillEntityType && allBillEntityType.length > 0"
+        (gridRowSelect)="onGridBillEntityTypeRowSelect($event)" [columns]="billEntityTypeColumnDefinition"
+        [dataSource]="allBillEntityType">
       </hpms-grid>
     </clr-tab-content>
   </clr-tab>

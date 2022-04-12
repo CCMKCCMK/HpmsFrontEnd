@@ -1,166 +1,189 @@
 {
-    "reportGrid": [
-        {
-          "name": "name",
-          "displayName": "Name",
-          "disableSorting": false
-        },
-        {
-          "name": "price",
-          "displayName": "Price",
-          "disableSorting": false
-        },
-        {
-          "name": "date",
-          "displayName": "Date",
-          "type":"date",
-          "disableSorting": false
-        }
-      ],
-      "patientReportByDate": [
-        {
-          "name": "patientName",
-          "displayName": "Patient Name",
-          "disableSorting": false
-        },
-        {
-          "name": "appointmentdate",
-          "displayName": "Appointment Date",
-          "type":"date",
-          "disableSorting": false
-        },
-        {
-          "name": "diseasename",
-          "displayName": "Diagnosis",
-          "disableSorting": false
-        },
-        {
-          "name": "doctortoconsult",
-          "displayName": "Consulting Doctor",
-          "disableSorting": false
-        },
-        {
-          "name": "consultingfee",
-          "displayName": "Consulting Fee",
-          "disableSorting": false
-        },
-        {
-          "name": "dischargedate",
-          "displayName": "Discharge Date",
-          "type":"date"
-        },
-        {
-          "name": "generalinstruction",
-          "displayName": "Instruction",
-          "disableSorting": false
-        }
-      ],
-      "patientReport": [
-        {
-          "name": "patientName",
-          "displayName": "Patient Name",
-          "disableSorting": false
-        },
-        {
-          "name": "appointmentdate",
-          "displayName": "Appointment Date",
-          "type":"date",
-          "disableSorting": false
-        },
-        {
-          "name": "diseasename",
-          "displayName": "Diagnosis",
-          "disableSorting": false
-        },
-        {
-          "name": "consultingfee",
-          "displayName": "Consulting Fee",
-          "disableSorting": false
-        },
-        {
-          "name": "dischargedate",
-          "displayName": "Discharge Date",
-          "type":"date"
-        },
-        {
-          "name": "generalinstruction",
-          "displayName": "Instruction",
-          "disableSorting": false
-        }
-      ],
-      "drugExpiryReport": [
-        {
-          "name": "drugName",
-          "displayName": "Drug Name",
-          "disableSorting": false
-        },
-        {
-          "name": "expiryDate",
-          "displayName": "Expiry Date",
-          "type":"date",
-          "disableSorting": false
-        },
-        {
-          "name": "rackNumber",
-          "displayName": "Rack Number",
-          "disableSorting": false
-        }
-      ],
-      "pharmacyStockReport": [
-        {
-          "name": "drugName",
-          "displayName": "Drug Name",
-          "disableSorting": false
-        },
-        {
-          "name": "expiryDate",
-          "displayName": "Expiry Date",
-          "type":"date",
-          "disableSorting": false
-        },
-        {
-          "name": "rackNumber",
-          "displayName": "Rack Number",
-          "disableSorting": false
-        },
-        {
-          "name": "availableOrder",
-          "displayName": "Available Order",
-          "disableSorting": false
-        },
-        {
-          "name": "soldorders",
-          "displayName": "Sold Orders",
-          "disableSorting": false
-        }
-      ],
-      "pharmacyRackReport": [
-        {
-          "name": "drugName",
-          "displayName": "Drug Name",
-          "disableSorting": false
-        },
-        {
-          "name": "expiryDate",
-          "displayName": "Expiry Date",
-          "type":"date",
-          "disableSorting": false
-        },
-        {
-          "name": "availableOrder",
-          "displayName": "Available Order",
-          "disableSorting": false
-        }
-      ],
-      "textEditorReport": [
-        {
-          "name": "reportname",
-          "displayName": "Name",
-          "disableSorting": false
-        },
-        {
-          "name": "contact",
-          "displayName": "Contact"
-        }
-      ]
+  "reportGrid": [
+    {
+      "name": "name",
+      "displayName": "Name",
+      "disableSorting": false
+    },
+    {
+      "name": "price",
+      "displayName": "Price",
+      "disableSorting": false
+    },
+    {
+      "name": "date",
+      "displayName": "Date",
+      "type": "date",
+      "disableSorting": false
+    }
+  ],
+  "patientReportByDate": [
+    {
+      "name": "patientName",
+      "displayName": "Patient Name",
+      "disableSorting": false
+    },
+    {
+      "name": "appointmentdate",
+      "displayName": "Appointment Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "diseasename",
+      "displayName": "Diagnosis",
+      "disableSorting": false
+    },
+    {
+      "name": "doctortoconsult",
+      "displayName": "Consulting Doctor",
+      "disableSorting": false
+    },
+    {
+      "name": "consultingfee",
+      "displayName": "Consulting Fee",
+      "disableSorting": false
+    },
+    {
+      "name": "dischargedate",
+      "displayName": "Discharge Date",
+      "type": "date"
+    },
+    {
+      "name": "generalinstruction",
+      "displayName": "Instruction",
+      "disableSorting": false
+    }
+  ],
+  "patientReport": [
+    {
+      "name": "patientName",
+      "displayName": "Patient Name",
+      "disableSorting": false
+    },
+    {
+      "name": "appointmentdate",
+      "displayName": "Appointment Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "diseasename",
+      "displayName": "Diagnosis",
+      "disableSorting": false
+    },
+    {
+      "name": "consultingfee",
+      "displayName": "Consulting Fee",
+      "disableSorting": false
+    },
+    {
+      "name": "dischargedate",
+      "displayName": "Discharge Date",
+      "type": "date"
+    },
+    {
+      "name": "generalinstruction",
+      "displayName": "Instruction",
+      "disableSorting": false
+    }
+  ],
+  "drugExpiryReport": [
+    {
+      "name": "drugName",
+      "displayName": "Drug Name",
+      "disableSorting": false
+    },
+    {
+      "name": "expiryDate",
+      "displayName": "Expiry Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "rackNumber",
+      "displayName": "Rack Number",
+      "disableSorting": false
+    }
+  ],
+  "pharmacyStockReport": [
+    {
+      "name": "drugName",
+      "displayName": "Drug Name",
+      "disableSorting": false
+    },
+    {
+      "name": "expiryDate",
+      "displayName": "Expiry Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "rackNumber",
+      "displayName": "Rack Number",
+      "disableSorting": false
+    },
+    {
+      "name": "availableOrder",
+      "displayName": "Available Order",
+      "disableSorting": false
+    },
+    {
+      "name": "soldorders",
+      "displayName": "Sold Orders",
+      "disableSorting": false
+    }
+  ],
+  "pharmacyRackReport": [
+    {
+      "name": "drugName",
+      "displayName": "Drug Name",
+      "disableSorting": false
+    },
+    {
+      "name": "expiryDate",
+      "displayName": "Expiry Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "availableOrder",
+      "displayName": "Available Order",
+      "disableSorting": false
+    }
+  ],
+  "textEditorReport": [
+    {
+      "name": "reportname",
+      "displayName": "Name",
+      "disableSorting": false
+    },
+    {
+      "name": "contact",
+      "displayName": "Contact"
+    }
+  ],
+  "patientIntrimBillReport": [
+    {
+      "name": "patientName",
+      "displayName": "Patient Name",
+      "disableSorting": false
+    },
+    {
+      "name": "entityTypeName",
+      "displayName": "Bill For"
+    },
+    {
+      "name": "bookingdate",
+      "displayName": "Appointment Date"
+    },
+    {
+      "name": "billdate",
+      "displayName": "Bill Date"
+    },
+    {
+      "name": "amount",
+      "displayName": "Amount"
+    }
+  ]
 }

@@ -5,10 +5,9 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { map, catchError, tap } from 'rxjs/operators';
 import { HelperService } from '@shared/services/helper.service';
 import { Observable } from 'rxjs';
-import { DoctorRegistration } from '../admin/user-registration/DoctorRegistration';
 import { Role } from '../admin/role/Role';
 import { Disease } from '../prescription-management/disease/Disease';
-import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { DoctorRegistration } from '../admin/user-registration/DoctorRegistration';
 @Injectable({ providedIn: 'root' })
 export class AdminDashboardService {
   private _allUsers: DoctorRegistration[] = [];

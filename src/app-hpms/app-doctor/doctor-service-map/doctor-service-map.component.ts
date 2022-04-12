@@ -5,6 +5,7 @@ import { Extension } from '@shared/extensions/extension';
 import { concatMap, filter } from 'rxjs/operators';
 import { DoctorServiceMapService } from './services/doctor-service-map.service';
 import { DoctorsServicesMap } from '../model/doctors-services-map.model';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 @Component({
   selector: 'hpms-doctor-service-map',
   templateUrl: './doctor-service-map.component.html',
@@ -30,9 +31,9 @@ export class DoctorServiceMapComponent extends BaseFields implements OnInit {
     }
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as DoctorsServicesMap;
-    if (selectedRow.action === 'NotificationConfigConstant.action.delete') {
+    if (selectedRow.action === GlobalMessageConstants.action.delete) {
       this.confirmDialogService
-        .confirmDialog('  NotificationConfigConstant.message.confirmation.deleteHeader', ' NotificationConfigConstant.message.confirmation.message')
+        .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
         .pipe(
           filter(value => value),
           concatMap(() => this.doctorServiceMapService.delete(this.editData.dsrid))
