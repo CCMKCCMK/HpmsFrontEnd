@@ -52,7 +52,7 @@ export class PatientRegistrationService {
     );
   }
   get(id): Observable<PatientRegistration> {
-    const url = ApiUrl.PatientManagement.Registration.get.replace('{id}', id);
+    const url = ApiUrl.PatientManagement.Registration.get + id;
     return this.baseService.get<PatientRegistration>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.loadPatientRegistrationError);
@@ -60,7 +60,7 @@ export class PatientRegistrationService {
     );
   }
   delete(id) {
-    const url = ApiUrl.PatientManagement.Registration.delete.replace('{id}', id);
+    const url = ApiUrl.PatientManagement.Registration.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
         this.snackBarService.successNotification('Patient', PatientRegistrationConstants.message.success.deletePatientRegistrationMessage);

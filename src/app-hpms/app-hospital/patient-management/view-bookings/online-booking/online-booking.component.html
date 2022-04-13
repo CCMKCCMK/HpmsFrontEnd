@@ -10,14 +10,26 @@
             </button>
           </div>
         </div>
-        <div class="clr-row">
-          <div class="clr-col-md-6">
-            <hpms-app-select-search [disabled]="isEditBooking" [dataSource]="allPatients"
-              [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedPatientValue"
-              [placeHolder]="'Select Patient'" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
-            </hpms-app-select-search>
-          </div>
-        </div>
+        <hpms-app-select-search [disabled]="isBookingSaved" [dataSource]="allPatients"
+          [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedPatientValue"
+          [placeHolder]="'Select Patient'" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
+        </hpms-app-select-search>
+        <clr-select-container>
+          <label>Select Appointment Status</label>
+          <select clrSelect name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
+            <option value="-1">None</option>
+            <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
+          </select>
+          <clr-control-error
+            *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-select-container>
+        <hpms-app-select-search [dataSource]="allDiagnostics"
+          [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
+          [defaultSelectedItem]="selectedDiseaseValue" [placeHolder]="'Select Diagnosis'"
+          (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
+        </hpms-app-select-search>
         <clr-select-container>
           <label>Select a Doctor</label>
           <select clrSelect name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult">
@@ -56,13 +68,6 @@
             {{ getErrorMessage() }}
           </clr-control-error>
         </clr-input-container>
-        <clr-select-container>
-          <hpms-app-select-search [dataSource]="allDiagnostics"
-            [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
-            [defaultSelectedItem]="selectedDiseaseValue" [placeHolder]="'Select Diagnosis'"
-            (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
-          </hpms-app-select-search>
-        </clr-select-container>
         <clr-input-container>
           <label>PR</label>
           <input type="text" clrInput formControlName="pr" placeholder="PR" />
@@ -81,7 +86,7 @@
         </clr-input-container>
         <clr-checkbox-wrapper>
           <input type="checkbox" clrCheckbox name="isInPatient" required value="false" [(ngModel)]="isInPatient" />
-          <label>IN Patient</label>
+          <label><strong>In Patient</strong></label>
         </clr-checkbox-wrapper>
 
         <clr-input-container>
@@ -97,10 +102,11 @@
       </form>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="enableIntrimBillTab">
+  <clr-tab *ngIf="isBookingSaved">
     <button clrTabLink>Intrim Bills</button>
     <clr-tab-content *clrIfActive="true">
-      <hpms-patient-bill-edit [patientId]="patientId" [appointmentDate]="appointmentDate"></hpms-patient-bill-edit>
+      <hpms-patient-bill-edit [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate">
+      </hpms-patient-bill-edit>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="enableInPatientTabs">

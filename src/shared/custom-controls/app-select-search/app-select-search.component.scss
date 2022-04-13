@@ -1,5 +1,6 @@
 .app-select-position {
-  margin-top: 0.4rem;
+  width: 94%;
+  bottom: 0.4rem;
   border-bottom: 1px solid slategrey;
 }
 :host::ng-deep {
@@ -9,4 +10,11 @@
       border-radius: 0 !important;
     }
   }
+}
+.app-select-font {
+  font-weight: bold;
+  font-size: 0.65rem;
+}
+.app-select-container {
+  width: 94%;
 }

@@ -99,15 +99,17 @@ export class OnlineBookingComponent implements OnInit {
     this.formGroup.controls['pr'].setValue(this.data?.pr);
     this.formGroup.controls['temprature'].setValue(this.data?.temprature);
     this.formGroup.controls['bp'].setValue(this.data?.bp);
+    this.formGroup.controls['spo2'].setValue(this.data?.spo2);
     this.formGroup.controls['isinpatient'].setValue(this.isInPatient);
     this.formGroup.controls['consultingroom'].setValue(this.data?.consultingroom);
   }
   createForm() {
     this.formGroup = this.formBuilderService.getOnlineBookingForm();
   }
-  get isEditBooking() {
-    return this.data && this.data.patientid && this.data.patientid > 0;
+  get isBookingSaved(): boolean {
+    return this.data?.bookingid > 0;
   }
+
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
@@ -117,7 +119,7 @@ export class OnlineBookingComponent implements OnInit {
       this.formGroup.controls['patientPhone'].setValue($event.contact);
     }
   }
-  OnSelectedDiseaseChange($event) {
+  OnSelectedDiseaseChange($event: Disease) {
     if ($event) {
       this.formGroup.controls['diseaseid'].setValue($event?.diseaseId);
     }
@@ -132,11 +134,15 @@ export class OnlineBookingComponent implements OnInit {
     if (this.data && this.data.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
     }
+    patientBooking['doctorLoginEmailId'] = this.doctorEmail;
     patientBooking.isinpatient = this.isInPatient;
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }
-    this.bookingService.savePatient(patientBooking).subscribe(() => this.closeEdit.emit(true));
+    this.bookingService.savePatient(patientBooking).subscribe(bookingId => {
+      this.data = patientBooking;
+      this.data.bookingid = bookingId;
+    });
   }
   get hasData() {
     return this.allPatients && this.allPatients.length > 0;
@@ -145,14 +151,14 @@ export class OnlineBookingComponent implements OnInit {
   get patientId(): number {
     return this.data?.patientid;
   }
+  get bookingId() {
+    return this.data?.bookingid;
+  }
   get appointmentDate() {
     return this.data?.appointmentdate;
   }
   //Ends Input for patient Intrim Bills
   //Disable tabs based on Patient Type and Bookign Id
-  get enableIntrimBillTab(): boolean {
-    return this.data?.bookingid > 0;
-  }
   get enableInPatientTabs(): boolean {
     return this.data?.bookingid > 0 && this.data?.isinpatient;
   }
@@ -172,5 +178,9 @@ export class OnlineBookingComponent implements OnInit {
     }
 
     return true;
+  }
+  private get doctorEmail(): string {
+    const doctorInfo = this.allDoctors?.find(x => x?.name === this.selectedDoctorValue);
+    return doctorInfo?.loginEmailId;
   }
 }

@@ -1,41 +1,58 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BillEntityType } from 'app-hpms/app-admin/prescription-management/bill-entity-type-config/model/billEntityType';
 import { BillEntityTypeConfigService } from 'app-hpms/app-admin/prescription-management/bill-entity-type-config/service/bill-entity-type-config.service';
+import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-management/patient-registration/services/patient-registration.service';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
+import { of } from 'rxjs';
+import { concatMap, tap } from 'rxjs/operators';
+import { PatientIntrimBillPrint } from '../model/patient-intrim-bill-print-model';
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
+import {
+  PatientIntrimBIllPrintService,
+  PatientIntrimBIllPrintService as PatientIntrimBillPrintService
+} from '../services/patient-intrim-bill-print-helper-service';
 import { PatientIntrimBillService } from '../services/patient-intrim-bill.service';
 
 @Component({
   selector: 'hpms-patient-bill-edit',
   templateUrl: './patient-bill-edit.component.html',
   styleUrls: ['./patient-bill-edit.component.scss'],
-  providers: [PatientIntrimBillService, BillEntityTypeConfigService]
+  providers: [PatientIntrimBillService, BillEntityTypeConfigService, PatientIntrimBIllPrintService]
 })
-export class PatientBillEditComponent {
+export class PatientBillEditComponent implements OnInit {
   @Input() set patientId(value: number) {
     this._patientId = value;
   }
+  @Input() set bookingId(value: number) {
+    this._bookingId = value;
+    this.loadItemsOnInit();
+  }
   @Input() set appointmentDate(value: any) {
     this._appointmentDate = value;
-    this.loadItemsOnInit();
   }
   billEntityTypes: BillEntityType[] = [];
   patientIntrimBills: PatientIntrimBill[] = [];
   selectedBillEntityType: BillEntityType;
   newPatientIntrimBill: PatientIntrimBill;
-  quantity: number;
+  quantity: number = 1;
   price: number;
   amount: number;
   private _patientId: number;
+  private _bookingId: number;
   private _appointmentDate: any;
   constructor(
     private patientIntrimBillService: PatientIntrimBillService,
     private billEntityTypeConfigService: BillEntityTypeConfigService,
-    private fieldHelperService: FieldHelperService
+    private fieldHelperService: FieldHelperService,
+    private patientIntrimBillPrintService: PatientIntrimBillPrintService,
+    private patientRegistrationService: PatientRegistrationService,
+    private snackBarService: SnackBarService
   ) {}
-
-  loadBillEntityTypes() {
-    this.billEntityTypeConfigService.getAll().subscribe(response => (this.billEntityTypes = response));
+  ngOnInit(): void {
+    this.loadBillEntityTypes().subscribe();
   }
   OnSelectedEntityChange($event: BillEntityType) {
     this.selectedBillEntityType = $event;
@@ -45,9 +62,14 @@ export class PatientBillEditComponent {
     }
   }
   addItem() {
-    if (!this.hasAlreadyEntityAdded) {
+    if (this.hasAlreadyEntityAdded) {
+      this.snackBarService.errorNotification('Item', GlobalMessageConstants.message.error.itemExists);
+      return;
+    }
+    const hasValue = this.quantity > 0 && this.price > 0;
+    if (hasValue) {
       this.updateRowItem();
-      this.patientIntrimBillService.save(this.newPatientIntrimBill).subscribe(() => this.updateRowAfterPost());
+      this.patientIntrimBillService.save(this.newPatientIntrimBill).subscribe(billId => this.updateRowAfterPost(billId));
     }
   }
   removeItem($index) {
@@ -64,7 +86,30 @@ export class PatientBillEditComponent {
       this.amount = amount;
     }
   }
-  private updateRowAfterPost() {
+  get subTotal(): number {
+    let total = 0.0;
+    this.patientIntrimBills?.forEach(item => {
+      total += item?.amount;
+    });
+    return total;
+  }
+  download() {
+    this.patientRegistrationService.get(this._patientId).subscribe(data => {
+      const billDate = this.patientIntrimBills[0]?.billdate;
+      const printData: PatientIntrimBillPrint = {
+        patientId: this._patientId,
+        contact: data.contact,
+        patientName: data.patientname,
+        bookingId: this._bookingId,
+        billDate: billDate,
+        billTotal: this.subTotal,
+        data: this.patientIntrimBills
+      };
+      this.patientIntrimBillPrintService.print(printData, PrintAction.download);
+    });
+  }
+  private updateRowAfterPost(billId: number) {
+    this.newPatientIntrimBill.pbid = billId;
     this.patientIntrimBills.push(this.newPatientIntrimBill);
     this.resetItemProps();
   }
@@ -74,9 +119,7 @@ export class PatientBillEditComponent {
   }
   private resetItemProps() {
     this.quantity = 0;
-    this.price = 0;
     this.amount = 0;
-    this.selectedBillEntityType = undefined;
     this.newPatientIntrimBill = undefined;
   }
   private updateRowItem(): void {
@@ -89,14 +132,43 @@ export class PatientBillEditComponent {
       patientid: this._patientId,
       pbid: 0,
       quantity: this.quantity,
-      price: this.price
+      price: this.price,
+      bookingId: this._bookingId
     };
   }
   private loadItemsOnInit() {
-    this.patientIntrimBillService.getAll(this.patientId, this._appointmentDate).subscribe(response => {
-      if (response?.length > 0) {
-        this.patientIntrimBills = response;
-      }
-    });
+    this.loadBillEntityTypes()
+      .pipe(concatMap(() => this.patientIntrimBillService.getAll(this._patientId, this._bookingId)))
+      .subscribe(response => {
+        if (response?.length > 0) {
+          this.patientIntrimBills = response;
+          this.patientIntrimBills.forEach(item => {
+            const entity = this.getEntityType(item?.etid);
+            item['entitytype'] = entity?.entitytype;
+            item['price'] = entity?.charge;
+            item['quantity'] = this.getQuantity(entity, item?.amount);
+          });
+        }
+      });
+  }
+
+  private loadBillEntityTypes() {
+    if (this.billEntityTypes?.length > 0) {
+      return of(this.billEntityTypes);
+    }
+    return this.billEntityTypeConfigService.getAll().pipe(
+      tap(response => {
+        this.billEntityTypes = response;
+      })
+    );
+  }
+  private getEntityType(etId: number) {
+    const entity = this.billEntityTypes?.find(x => x?.etid === etId);
+    return entity;
+  }
+  private getQuantity(entity: BillEntityType, amount?: number) {
+    const price = entity?.charge || 1;
+    const quantity = amount / price;
+    return quantity;
   }
 }

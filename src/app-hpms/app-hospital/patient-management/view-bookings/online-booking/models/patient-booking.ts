@@ -17,4 +17,5 @@ export interface PatientBooking {
   bp: string;
   spo2: string;
   isinpatient?: boolean;
+  doctorLoginEmailId?: string;
 }

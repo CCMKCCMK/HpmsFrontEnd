@@ -39,7 +39,7 @@ export class HpmsInvoicePrintingService {
         bold: true,
         decoration: 'underline',
         fontSize: this.defaultFontSize,
-       
+
         margin: [0, 10, 0, 10]
       }
     };
@@ -82,19 +82,19 @@ export class HpmsInvoicePrintingService {
       content.push({
         image: this._printData?.header?.logo,
         fit: [50, 50],
-        margin: [0,-15],
+        margin: [0, -15],
         alignment: 'center'
       });
     }
     content.push(
       {
         text: '',
-        margin: [0,-15]
+        margin: [0, -15]
       },
       {
         text: this._printData?.header?.title,
         fontSize: this.defaultFontSize,
-        alignment: 'left',
+        alignment: 'left'
       },
       {
         text: this._printData?.header?.address,
@@ -110,19 +110,18 @@ export class HpmsInvoicePrintingService {
         text: this._printData?.header?.email,
         fontSize: this.defaultFontSize,
         alignment: 'left'
-      },
-    
+      }
     );
     if (this._printData?.header?.headerNote) {
       content.push({
         text: this._printData?.header?.headerNote,
-        fontSize:  this.defaultFontSize,
+        fontSize: this.defaultFontSize,
         alignment: 'center',
         color: '#3498db'
       });
     }
-    content.push(  {
-      columns: [{ qr: this._printData?.details?.qrContent, fit: '80', margin: [0,-60] ,   alignment: 'right'}]
+    content.push({
+      columns: [{ qr: this._printData?.details?.qrContent, fit: '80', margin: [0, -60], alignment: 'right' }]
     });
     content.push({
       text: this._printData?.details?.invoiceSectionHeader,
@@ -184,9 +183,12 @@ export class HpmsInvoicePrintingService {
     const headerColumns = this.getHeaderColumns();
     const detailRows = this.getDetailRows();
     let body = [headerColumns];
-    detailRows.forEach(row => {
-      body.push(row);
-    });
+    if (detailRows?.length > 0) {
+      detailRows.forEach(row => {
+        body.push(row);
+      });
+    }
+
     if (this._printData?.details.addTotalRow) {
       const totalColSpan = headerColumns.length - 1;
       const totalRow = [{ text: 'Total', bold: true, colSpan: totalColSpan, fontSize: this.defaultFontSize }];

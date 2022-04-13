@@ -464,8 +464,8 @@ export const ApiUrl = {
     intrimBills: {
       save: 'patientIntrimBills/save',
       get: 'patientIntrimBills/get/',
-      getAll: 'patientIntrimBills/all',
-      billReport: 'billReport/all',
+      getAll: 'patientIntrimBills/all/',
+      billReport: 'patientIntrimBills/billReport/',
       delete: 'patientIntrimBills/delete/'
     }
   }

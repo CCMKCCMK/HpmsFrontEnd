@@ -1,57 +1,79 @@
+<br />
 <div class="clr-row">
     <div class="clr-col-md-4">
-        Item
+        <strong>Item</strong>
     </div>
     <div class="clr-col-md-2">
-        Quantity
+        <strong>Quantity</strong>
     </div>
     <div class="clr-col-md-2">
-        Price
+        <strong>Price</strong>
     </div>
     <div class="clr-col-md-2">
-        Amount
+
+        <strong>Amount</strong>
     </div>
     <div class="clr-col-md-2">
-        Action
+        <strong>Action</strong>
     </div>
 </div>
 <hr />
 <div class="clr-row">
     <div class="clr-col-md-4">
         <hpms-app-select-search [dataSource]="billEntityTypes"
-            [optionKeys]="{ textField: 'etid', valueField: 'entitytype' }" [placeHolder]="'Select Entity'"
+            [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }" [placeHolder]="'Select Entity'"
             (OnSelectedItemChange)="OnSelectedEntityChange($event)">
         </hpms-app-select-search>
     </div>
-    <div class="clr-col-md-2">
+    <div class="clr-col-md-1">
         <clr-input-container>
-            <label>Quantity</label>
-            <input clrInput placeholder="Quantity" type="number" min="1" [(ngModel)]="quantity"
-                (change)="calculateAmount()" />
+            <input class="clr-input-container-col" clrInput placeholder="Quantity" size="10" type="number" min="1"
+                [(ngModel)]="quantity" (change)="calculateAmount()" />
         </clr-input-container>
     </div>
     <div class="clr-col-md-2">
         <clr-input-container>
-            <label>Price</label>
-            <input clrInput placeholder="Price" type="number" readonly [(ngModel)]="price" />
+            <input class="clr-input-container-col" disabled clrInput placeholder="Price" size="3" type="number"
+                [(ngModel)]="price" />
         </clr-input-container>
     </div>
     <div class="clr-col-md-2">
         <clr-input-container>
-            <label>Amount</label>
-            <input clrInput placeholder="Amount" type="number" readonly [(ngModel)]="amount" />
+            <input class="clr-input-container-col" disabled clrInput placeholder="Amount" size="3" type="number"
+                [(ngModel)]="amount" />
         </clr-input-container>
     </div>
     <div class="clr-col-md-2">
-        <button type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="addItem()">
+        <button type="button" class="btn btn-sm btn-primary-outline pull-right action-add-button" (click)="addItem()">
             <clr-icon shape="plus"></clr-icon> Add
+        </button>
+    </div>
+</div>
+<br />
+<hr />
+<div class="clr-row" *ngIf="subTotal>0">
+    <div class="clr-col-md-4">
+        <strong>Total :</strong>
+    </div>
+    <div class="clr-col-md-2">
+
+    </div>
+    <div class="clr-col-md-2">
+
+    </div>
+    <div class="clr-col-md-2">
+        <strong>{{subTotal| number: '1.2-2'}}</strong>
+    </div>
+    <div class="clr-col-md-2">
+        <button type="button" class="btn btn-sm btn-success-outline pull-right" (click)="download()">
+            <clr-icon shape="download"></clr-icon> Download
         </button>
     </div>
 </div>
 <hr />
 <div class="clr-row" *ngFor="let item of patientIntrimBills;let idx=index;">
     <div class="clr-col-md-4">
-        {{item.entitytype}}
+        <strong> {{item.entitytype}}</strong>
     </div>
     <div class="clr-col-md-2">
         {{item.quantity| number: '1.2-2'}}
@@ -60,7 +82,7 @@
         {{item.price| number: '1.2-2'}}
     </div>
     <div class="clr-col-md-2">
-        {{item.amount| number: '1.2-2'}}
+        <strong> {{item.amount| number: '1.2-2'}}</strong>
     </div>
     <div class="clr-col-md-2">
         <button type="button" class="btn btn-sm btn-danger-outline " (click)="removeItem(idx)">
