@@ -175,11 +175,13 @@
     },
     {
       "name": "bookingdate",
-      "displayName": "Appointment Date"
+      "displayName": "Appointment Date",
+      "type": "date"
     },
     {
       "name": "billdate",
-      "displayName": "Bill Date"
+      "displayName": "Bill Date",
+      "type": "date"
     },
     {
       "name": "amount",

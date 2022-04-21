@@ -9,6 +9,7 @@
       {
         "name": "scheduletime",
         "displayName": "Schedule Time",
+        "type": "date",
         "disableSorting": false
       },
       {

@@ -424,7 +424,7 @@ export const ApiUrl = {
     InPatientSchedule: {
       save: 'inPatientSchedule/save',
       get: 'inPatientSchedule/get/',
-      all: 'inPatientSchedule/all',
+      all: 'inPatientSchedule/all/{filterBy}?value=',
       delete: 'inPatientSchedule/delete/'
     }
   },
@@ -465,7 +465,7 @@ export const ApiUrl = {
       save: 'patientIntrimBills/save',
       get: 'patientIntrimBills/get/',
       getAll: 'patientIntrimBills/all/',
-      billReport: 'patientIntrimBills/billReport/',
+      billReport: 'patientIntrimBills/billReport/{filterBy}?value=',
       delete: 'patientIntrimBills/delete/'
     }
   }

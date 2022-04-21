@@ -7,6 +7,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { DoctorsSchedule } from 'app-hpms/app-doctor/model/doctors-schedule.model';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 @Injectable()
 export class DoctorScheduleService {
   private _data: DoctorsSchedule;
@@ -22,8 +23,9 @@ export class DoctorScheduleService {
       })
     );
   }
-  getAll(): Observable<DoctorsSchedule[]> {
-    return this.baseService.get<DoctorsSchedule[]>(ApiUrl.Doctor.DoctorsSchedule.all).pipe(
+  getAll(queryFilterAttribute: QueryFilterAttribute, filterValue: string): Observable<DoctorsSchedule[]> {
+    const url = ApiUrl.Doctor.DoctorsSchedule.all.replace('{filterBy}', queryFilterAttribute.toString()) + filterValue;
+    return this.baseService.get<DoctorsSchedule[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })

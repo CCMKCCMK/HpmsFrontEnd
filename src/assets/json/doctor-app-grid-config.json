@@ -58,7 +58,8 @@
       {
         "name": "scheduledon",
         "displayName": "Scheduled On",
-        "disableSorting": false
+        "disableSorting": false,
+        "type": "date"
       },
       {
         "name": "sendremainder",

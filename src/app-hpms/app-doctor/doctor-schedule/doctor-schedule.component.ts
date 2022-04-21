@@ -6,6 +6,8 @@ import { concatMap, filter } from 'rxjs/operators';
 import { DoctorScheduleService } from './services/doctor-schedule.service';
 import { DoctorsSchedule } from '../model/doctors-schedule.model';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { SearchListDoctorSchedule } from 'app-hpms/constants/query-filter.constant';
 @Component({
   selector: 'hpms-doctor-schedule',
   templateUrl: './doctor-schedule.component.html',
@@ -16,13 +18,15 @@ export class DoctorScheduleComponent extends BaseFields implements OnInit {
   allGridData: DoctorsSchedule[] = [];
   editData: DoctorsSchedule = <DoctorsSchedule>{};
   displayModal = false;
+  queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
+
   constructor(private doctorScheduleService: DoctorScheduleService, private confirmDialogService: ConfirmDialogService) {
     super();
   }
 
   ngOnInit() {
+    this.searchList = SearchListDoctorSchedule;
     this.defineGridConfig();
-    this.loadGrid();
   }
 
   onGridRowSelect(selectedRow: any) {
@@ -43,13 +47,20 @@ export class DoctorScheduleComponent extends BaseFields implements OnInit {
     }
     this.openDialog(false);
   }
+  searchClick($event) {
+    const filterKey = parseInt($event.id, 10);
+    this.queryFilterAttribute = <QueryFilterAttribute>filterKey;
+    this.filterValue = $event.value;
+    this.loadGrid();
+  }
   private defineGridConfig() {
     this.doctorScheduleService.getGridSettings().subscribe(columnConfig => {
       this.columnDefinition = columnConfig;
     });
   }
   private loadGrid() {
-    this.doctorScheduleService.getAll().subscribe(response => {
+    this.allGridData = [];
+    this.doctorScheduleService.getAll(this.queryFilterAttribute, this.filterValue).subscribe(response => {
       this.allGridData = Extension.isValidObject(response) ? response : undefined;
     });
   }

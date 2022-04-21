@@ -125,10 +125,15 @@ export class PrescriptionPrintHelperService {
       {
         columns: [
           { text: 'Doctor Name :', width: '10%', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
-          { text: 'Dr.' + this.data?.doctorName, width: '40%', alignment: 'left', margin: [0, 0, 15, 0] },
-          { text: 'Consulting Fee :', width: '15%', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
           {
-            text: this.data?.consultingFee ? this.data?.consultingFee.toString() : 'N/A',
+            text: 'Dr.' + this.data?.doctorName + ' , ' + this.data?.qualification,
+            width: '40%',
+            alignment: 'left',
+            margin: [0, 0, 15, 0]
+          },
+          { text: 'Reg.No :', width: '15%', bold: true, alignment: 'left', margin: [0, 0, 15, 0] },
+          {
+            text: this.data?.regNo,
             width: '35%',
             alignment: 'left',
             margin: [0, 0, 15, 0]

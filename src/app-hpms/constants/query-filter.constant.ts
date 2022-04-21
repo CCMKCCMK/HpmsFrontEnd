@@ -141,3 +141,18 @@ export const SearchRichTextReport: any[] = [
     text: 'Contact'
   }
 ];
+
+export const SearchListDoctorSchedule: any[] = [
+  {
+    id: QueryFilterAttribute.appointmentDate,
+    text: 'Schedule Date'
+  },
+  {
+    id: QueryFilterAttribute.name,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.description,
+    text: 'Description'
+  }
+];

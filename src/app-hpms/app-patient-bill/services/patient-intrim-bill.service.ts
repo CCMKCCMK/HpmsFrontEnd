@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
 import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpdel';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 @Injectable()
 export class PatientIntrimBillService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
@@ -32,7 +33,8 @@ export class PatientIntrimBillService {
   }
 
   getIntrimBillReport(bookingDate: string): Observable<PatientIntrimBillReport[]> {
-    const apiUrl = ApiUrl.PatientBills.intrimBills.billReport + bookingDate;
+    const apiUrl =
+      ApiUrl.PatientBills.intrimBills.billReport.replace('{filterBy}', QueryFilterAttribute.createdDate.toString()) + bookingDate;
     return this.baseService.get<PatientIntrimBillReport[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);

@@ -1,5 +1,11 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
+    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Doctor Schedule'"
+      (searchClick)="searchClick($event)"></hpms-filter-items>
+  </div>
+</div>
+<div class="clr-row">
+  <div class="clr-col-md-12">
     <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
       New Schedule
       <clr-icon shape="plus"></clr-icon>
