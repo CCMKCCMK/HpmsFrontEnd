@@ -8,7 +8,6 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { LaboratoryBillsConstants } from '../constants/laboratory-bills-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
-import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 import { LabMedicalTests } from 'app-hpms/app-hospital/view-medical-tests/model/lab-medical-tests';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
 import { LaboratoryBillTemplate } from 'app-hpms/app-templates/components/view-laboratory-bill-template/laboratory-bill-template/model/laboratory-bill-template';
@@ -34,10 +33,11 @@ export class LaboratoryBillComponent implements OnInit {
   billDetails: LaboratoryBillingDetails[];
   isDetailsLoaded = false;
   itemCost: number = 0;
-  testResult: number = 0;
+  testResult: string = '';
   private selectedTest: InvoiceDropDown;
   private _fromTemplate = false;
   @Input() patientId: number;
+  @Input() patientName: string;
   @Input() set dataSource(value: LaboratoryBilling) {
     this.editItem = value;
     this.allTests = value?.allTests;
@@ -103,6 +103,9 @@ export class LaboratoryBillComponent implements OnInit {
   }
   createForm() {
     this.formGroup = this.formBuilderService.getLaboratoryBillForm();
+    if (this.patientId > 0) {
+      this.formGroup.controls['billName'].setValue(this.patientName);
+    }
   }
   /////// This is new /////////////////
   getTestNameById(control: AbstractControl) {
@@ -121,7 +124,7 @@ export class LaboratoryBillComponent implements OnInit {
       return;
     }
     this.addNewRow();
-    this.testResult = 0;
+    this.testResult = '';
   }
   OnSelectedTestItemChange($event) {
     this.selectedTest = $event;

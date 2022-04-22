@@ -36,6 +36,7 @@ export class MedicalBillComponent implements OnInit {
   private selectedDrug: InvoiceDropDown;
   private _fromPrescription = false;
   @Input() patientId: number;
+  @Input() patientName: string;
   @Input() set fromPrescription(value: boolean) {
     this._fromPrescription = value;
   }
@@ -104,6 +105,9 @@ export class MedicalBillComponent implements OnInit {
   }
   createForm() {
     this.formGroup = this.formBuilderService.getMedicalBillForm();
+    if (this.patientId > 0) {
+      this.formGroup.controls['billName'].setValue(this.patientName);
+    }
   }
   /////// This is new /////////////////
 

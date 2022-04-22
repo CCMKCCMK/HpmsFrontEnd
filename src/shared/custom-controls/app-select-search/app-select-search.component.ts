@@ -7,7 +7,7 @@ import { AppSelectOptionKeys } from '../model/app-select-option-keys';
   styleUrls: ['./app-select-search.component.scss']
 })
 export class AppSelectSearchComponent implements OnInit {
-  @Input() placeHolder = 'Select';
+  @Input() placeHolder = '';
   @Input() dataSource: any[] = [];
   @Input() allowMultiSelect: boolean;
   @Input() optionKeys: AppSelectOptionKeys;

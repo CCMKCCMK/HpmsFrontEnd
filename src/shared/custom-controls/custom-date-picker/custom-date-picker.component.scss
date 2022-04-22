@@ -45,6 +45,7 @@
   &:focus-visible {
     @include textBox();
   }
+  border-bottom-color: #b3b3b3 !important;
 }
 :host::ng-deep {
   dp-date-picker {

@@ -24,7 +24,15 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
   providers: [LaboratoryBillsService, LaboratoryBillPrintHelperService, LabManagementService]
 })
 export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
-  @Input() patientId: number;
+  @Input() set patientId(value: number) {
+    this._patientId = value;
+    this.queryFilterAttribute = QueryFilterAttribute.patientid;
+    this.filterValue = value.toString();
+    this.initilize();
+    this.loadLaboratoryBill();
+  }
+
+  @Input() patientName: string;
   allGridData: LaboratoryBilling[] = [];
   editItem: LaboratoryBilling = <LaboratoryBilling>{};
   test: LabMedicalTests = <LabMedicalTests>{};
@@ -33,6 +41,7 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   grandTotal: number;
   private _showBill = false;
   private _showMedicalTest = false;
+  private _patientId: number;
   constructor(
     private laboratoryBillsService: LaboratoryBillsService,
     private fieldHelperService: FieldHelperService,
@@ -46,8 +55,7 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
 
   ngOnInit() {
     this.loadFilters();
-    this.contextMenuItems = this.hpmsContextMenuService.LaboratoryBilling;
-    this.defineGridConfig();
+    this.initilize();
     this.loadByDate();
   }
   searchClick($event) {
@@ -88,14 +96,6 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
       return;
     }
     this.openDialog(false);
-  }
-  private defineGridConfig() {
-    this.laboratoryBillsService.getGridSettings().subscribe(success => {
-      const config = success as any;
-      if (config && config.length > 0) {
-        this.columnDefinition = config[0].viewBill.columnConfig;
-      }
-    });
   }
   loadLaboratoryBill() {
     this.allGridData = [];
@@ -145,6 +145,12 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   get labBillData() {
     return this.editItem;
   }
+  get patientId(): number {
+    return this._patientId;
+  }
+  get hideFilters() {
+    return this._patientId > 0;
+  }
   onModalClose($event) {
     this._showMedicalTest = false;
     this._showBill = false;
@@ -175,5 +181,18 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   }
   private loadMedicalTests() {
     return this.laboratoryBillsService.loadAllMedicalTestDdl();
+  }
+
+  private defineGridConfig() {
+    this.laboratoryBillsService.getGridSettings().subscribe(success => {
+      const config = success as any;
+      if (config && config.length > 0) {
+        this.columnDefinition = config[0].viewBill.columnConfig;
+      }
+    });
+  }
+  private initilize() {
+    this.contextMenuItems = this.hpmsContextMenuService.LaboratoryBilling;
+    this.defineGridConfig();
   }
 }

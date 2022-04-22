@@ -33,7 +33,7 @@ export class HpmsFormBuilderService {
       temprature: [''],
       bp: [''],
       spo2: [''],
-      isinpatient: [false, [Validators.required]],
+      isinpatient: [false],
       consultingroom: ['']
     });
     return formGroup;

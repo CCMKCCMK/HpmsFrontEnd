@@ -139,9 +139,9 @@ export class OnlineBookingComponent implements OnInit {
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }
-    this.bookingService.savePatient(patientBooking).subscribe(bookingId => {
-      this.data = patientBooking;
-      this.data.bookingid = bookingId;
+    this.bookingService.savePatient(patientBooking).subscribe(savedData => {
+      debugger;
+      this.data = savedData;
     });
   }
   get hasData() {
@@ -150,6 +150,9 @@ export class OnlineBookingComponent implements OnInit {
   //Input for patient Intrim Bills
   get patientId(): number {
     return this.data?.patientid;
+  }
+  get patientName(): string {
+    return this.data?.patientName;
   }
   get bookingId() {
     return this.data?.bookingid;

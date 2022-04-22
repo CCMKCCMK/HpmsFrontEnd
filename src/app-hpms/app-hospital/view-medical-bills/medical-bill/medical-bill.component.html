@@ -8,12 +8,10 @@
             <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
               <div class="clr-row">
                 <div class="clr-col-md-12">
-                  <button
-                    type="button"
-                    *ngIf="editItem && editItem.billId > 0"
-                    class="btn btn-sm btn-info-outline pull-right"
-                    (click)="onPrint()"
-                  >
+                  <button *ngIf="billTotal > 0" class="btn btn-sm btn-info-outline" type="button">Grand Total :{{
+                    billTotal | number: '1.2-2' }}</button>
+                  <button type="button" *ngIf="editItem && editItem.billId > 0"
+                    class="btn btn-sm btn-info-outline pull-right" (click)="onPrint()">
                     <clr-icon shape="printer"></clr-icon>
                     Print
                   </button>
@@ -27,7 +25,8 @@
                   <clr-input-container>
                     <label>Name</label>
                     <input clrInput placeholder="Name" type="text" formControlName="billName" />
-                    <clr-control-error *ngIf="!formGroup.controls['billName'].valid && formGroup.controls['billName'].touched">
+                    <clr-control-error
+                      *ngIf="!formGroup.controls['billName'].valid && formGroup.controls['billName'].touched">
                       {{ getErrorMessage() }}
                     </clr-control-error>
                   </clr-input-container>
@@ -36,7 +35,8 @@
                   <clr-input-container>
                     <label>Contact</label>
                     <input clrInput placeholder="Contact" type="text" formControlName="contact" />
-                    <clr-control-error *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+                    <clr-control-error
+                      *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
                       {{ getErrorMessage() }}
                     </clr-control-error>
                   </clr-input-container>
@@ -44,33 +44,31 @@
               </div>
               <div class="clr-row" *ngIf="isDetailsLoaded">
                 <br />
-                <br />
                 <div class="clr-col-md-12">
-                  <table class="table">
+                  <table class="table table-noborder">
+                    <thead>
+                      <tr>
+                        <th class="item-Select-column">Medicine Name</th>
+                        <th class="details-input-column-one">Quantity</th>
+                        <th class="btn-remove-column">Action</th>
+                      </tr>
+                    </thead>
                     <tbody>
                       <td class="item-Select-column">
-                        <hpms-app-select-search
-                          [dataSource]="allDrugs"
-                          [optionKeys]="optionKeys"
-                          (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
-                        >
+                        <hpms-app-select-search [dataSource]="allDrugs" [optionKeys]="optionKeys"
+                          (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
                         </hpms-app-select-search>
                       </td>
                       <td class="details-input-column-one">
                         <clr-input-container>
-                          <input
-                            clrInput
-                            class="details-input-value-one"
-                            placeholder="Quantity"
-                            type="number"
-                            (input)="calculateMedicinePrice()"
-                            [(ngModel)]="quantity"
-                            [ngModelOptions]="{ standalone: true }"
-                          />
+                          <input clrInput class="details-input-value-one" placeholder="Quantity" type="number"
+                            (input)="calculateMedicinePrice()" [(ngModel)]="quantity"
+                            [ngModelOptions]="{ standalone: true }" />
                         </clr-input-container>
                       </td>
                       <td class="btn-remove-column">
-                        <button type="button" title="Add new Drug" class="btn btn-sm btn-primary pull-right" (click)="addRowItem()">
+                        <button type="button" title="Add new Drug" class="btn btn-sm btn-primary pull-right"
+                          (click)="addRowItem()">
                           <clr-icon shape="plus"></clr-icon>
                           Add New Drug
                         </button>
@@ -79,9 +77,10 @@
                   </table>
                 </div>
               </div>
+              <br />
               <div class="clr-row" *ngIf="displayRowList">
                 <div class="clr-col-md-12">
-                  <table class="table" id="billDetailsTable">
+                  <table class="table table-noborder" id="billDetailsTable">
                     <thead>
                       <tr>
                         <th class="btn-remove-column" *ngIf="allowBillRowDelete">Action</th>
@@ -91,14 +90,12 @@
                       </tr>
                     </thead>
                     <tbody formArrayName="medicalBillingDetails">
-                      <tr *ngFor="let item of medicalBillingDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
+
+                      <tr *ngFor="let item of medicalBillingDetails.controls; let pointIndex = index"
+                        [formGroupName]="pointIndex">
                         <td class="btn-remove-column" *ngIf="allowBillRowDelete">
-                          <button
-                            type="button"
-                            title="Remove Drug"
-                            class="btn btn-icon btn-danger-outline"
-                            (click)="deleteRowItem(pointIndex)"
-                          >
+                          <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline"
+                            (click)="deleteRowItem(pointIndex)">
                             <clr-icon shape="times-circle"></clr-icon>
                           </button>
                         </td>
@@ -107,14 +104,8 @@
                         </td>
                         <td class="details-input-column-one">
                           <clr-input-container>
-                            <input
-                              clrInput
-                              class="details-input-value-one"
-                              placeholder="Quantity"
-                              type="number"
-                              (input)="calculatePrice(pointIndex)"
-                              formControlName="quantity"
-                            />
+                            <input clrInput class="details-input-value-one" placeholder="Quantity" type="number"
+                              (input)="calculatePrice(pointIndex)" formControlName="quantity" />
                           </clr-input-container>
                         </td>
                         <td class="details-input-column-one">

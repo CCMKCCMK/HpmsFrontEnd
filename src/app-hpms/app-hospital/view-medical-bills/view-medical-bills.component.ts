@@ -23,7 +23,14 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
   providers: [MedicalBillService, PharmacyManagementService, MedicalBillPrintHelperService]
 })
 export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
-  @Input() patientId: number;
+  @Input() set patientId(value: number) {
+    this._patientId = value;
+    this.queryFilterAttribute = QueryFilterAttribute.patientid;
+    this.filterValue = value.toString();
+    this.initilize();
+    this.loadMedicalBill();
+  }
+  @Input() patientName: string;
   allGridData: MedicalBilling[] = [];
   editItem: MedicalBilling = <MedicalBilling>{};
   drug: Drugs = <Drugs>{};
@@ -31,6 +38,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.createdDate;
   grandTotal: number;
   private _showBill = false;
+  private _patientId: number;
   constructor(
     private medicalBillService: MedicalBillService,
     private fieldHelperService: FieldHelperService,
@@ -43,9 +51,8 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    this.contextMenuItems = this.hpmsContextMenuService.MedicalBilling;
     this.loadFilters();
-    this.defineGridConfig();
+    this.initilize();
     this.loadByDate();
   }
   searchClick($event) {
@@ -109,23 +116,24 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
       )
       .subscribe();
   }
-  private defineGridConfig() {
-    this.medicalBillService.getGridSettings().subscribe(success => {
-      const config = success as any;
-      if (config && config.length > 0) {
-        this.columnDefinition = config[0].viewBill.columnConfig;
-      }
-    });
-  }
   get showBill() {
     return this._showBill;
   }
-
+  get patientId(): number {
+    return this._patientId;
+  }
+  get hideFilters() {
+    return this._patientId > 0;
+  }
   onModalClose($event) {
     this._showBill = false;
     if ($event?.id === 'mbillModel') {
       this.loadByDate();
     }
+  }
+  private initilize() {
+    this.contextMenuItems = this.hpmsContextMenuService.MedicalBilling;
+    this.defineGridConfig();
   }
   private loadMedicalBillDetailById() {
     return this.medicalBillService.loadDetailedItem(this.editItem.billId);
@@ -149,5 +157,14 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
   private loadDrugs() {
     return this.drugsService.loadDrugsDdl();
+  }
+
+  private defineGridConfig() {
+    this.medicalBillService.getGridSettings().subscribe(success => {
+      const config = success as any;
+      if (config && config.length > 0) {
+        this.columnDefinition = config[0].viewBill.columnConfig;
+      }
+    });
   }
 }

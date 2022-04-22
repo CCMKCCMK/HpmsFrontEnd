@@ -1,4 +1,4 @@
-<div class="clr-row">
+<div class="clr-row" *ngIf="hideFilters">
   <div class="clr-col-md-12">
     <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Laboratory Bills'"
       (searchClick)="searchClick($event)"></hpms-filter-items>
@@ -67,7 +67,7 @@
 
 <hpms-sliding-modal [displayModal]="showBill" [modalId]="'billModel'" [modalTitle]="'Laboratory Bill'"
   [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
-  <hpms-laboratory-bill *ngIf="showBill" [patientId]="patientId" [dataSource]="labBillData"
+  <hpms-laboratory-bill *ngIf="showBill" [patientId]="patientId" [patientName]="patientName" [dataSource]="labBillData"
     (closeEdit)="onModalClose($event)"></hpms-laboratory-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal [displayModal]="showMedicalTest" [modalId]="'testModel'" [modalTitle]="'Medical Test'"
