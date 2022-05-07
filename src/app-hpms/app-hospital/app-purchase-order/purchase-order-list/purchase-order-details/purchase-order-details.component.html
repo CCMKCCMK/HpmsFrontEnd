@@ -32,19 +32,19 @@
           </tr>
         </thead>
         <tbody *ngIf="loadDetails">
-          <tr *ngFor="let item of purchaseOrderDetailFormArray.controls; let pointIndex = index" [formGroupName]="pointIndex">
+          <tr *ngFor="let item of purchaseOrderDetailFormArray.controls; let pointIndex = index"
+            [formGroupName]="pointIndex">
             <td class="btn-remove-column">
-              <button type="button" title="Remove Row" class="btn btn-sm btn-icon btn-danger-outline" (click)="removeRow(pointIndex)">
+              <button type="button" title="Remove Row" class="btn btn-sm btn-icon btn-danger-outline"
+                (click)="removeRow(pointIndex)">
                 <clr-icon shape="times-circle"></clr-icon>
               </button>
             </td>
             <td class="left medicine-col-size">
-              <hpms-app-select-search
-                [dataSource]="allMedicines"
+              <hpms-app-select-search [dataSource]="allMedicines"
                 [optionKeys]="{ textField: 'medicinename', valueField: 'mid' }"
                 [defaultSelectedItem]="getSelectedItem('medicineId', pointIndex)"
-                (OnSelectedItemChange)="OnSelectedMedicineChange($event, pointIndex)"
-              >
+                (OnSelectedItemChange)="OnSelectedMedicineChange($event, pointIndex)">
               </hpms-app-select-search>
             </td>
             <td class="left">
@@ -53,29 +53,26 @@
               </clr-input-container>
             </td>
             <td class="left">
-              <hpms-custom-date-picker
-                [isRequired]="true"
-                formControlName="manufacturedate"
-                [placeholder]="'Manufacturing Date'"
-                (dateChange)="manufactureDateChange(pointIndex, $event)"
-              ></hpms-custom-date-picker>
+              <hpms-custom-date-picker [isRequired]="true" [selectedDate]="getManufacturingDate(pointIndex)"
+                formControlName="manufacturedate" [placeholder]="'Manufacturing Date'"
+                (dateChange)="manufactureDateChange(pointIndex, $event)"></hpms-custom-date-picker>
             </td>
             <td class="left">
-              <hpms-custom-date-picker
-                [isRequired]="true"
-                formControlName="expirydate"
-                [placeholder]="'Expiry Date'"
-                (dateChange)="expiryDateChange(pointIndex, $event)"
-              ></hpms-custom-date-picker>
+              <hpms-custom-date-picker [isRequired]="true" [selectedDate]="getExpiryDate(pointIndex)"
+                formControlName="expirydate" [placeholder]="'Expiry Date'"
+                (dateChange)="expiryDateChange(pointIndex, $event)">
+              </hpms-custom-date-picker>
             </td>
             <td class="left">
               <clr-input-container>
-                <input clrInput placeholder="Quantity" type="number" formControlName="quantity" (input)="updateTotal(item)" />
+                <input clrInput placeholder="Quantity" type="number" formControlName="quantity"
+                  (input)="updateTotal(item)" />
               </clr-input-container>
             </td>
             <td class="left">
               <clr-input-container>
-                <input clrInput placeholder="Unit Price" type="number" formControlName="unitprice" (input)="updateTotal(item)" />
+                <input clrInput placeholder="Unit Price" type="number" formControlName="unitprice"
+                  (input)="updateTotal(item)" />
               </clr-input-container>
             </td>
             <td class="left">
@@ -85,18 +82,14 @@
             </td>
             <td class="left">
               <clr-input-container>
-                <input clrInput placeholder="MRP" type="number" formControlName="mrp" (input)="updateBreakUpPrice(item)" />
+                <input clrInput placeholder="MRP" type="number" formControlName="mrp"
+                  (input)="updateBreakUpPrice(item)" />
               </clr-input-container>
             </td>
             <td class="left">
               <clr-input-container>
-                <input
-                  clrInput
-                  placeholder="Conversion Factor"
-                  type="number"
-                  formControlName="conversionfactor"
-                  (input)="updateBreakUpPrice(item)"
-                />
+                <input clrInput placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
+                  (input)="updateBreakUpPrice(item)" />
               </clr-input-container>
             </td>
             <td class="left">

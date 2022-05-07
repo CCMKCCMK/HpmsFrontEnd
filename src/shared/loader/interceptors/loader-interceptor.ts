@@ -27,7 +27,7 @@ export class LoaderInterceptor implements HttpInterceptor {
         },
         error => {
           this.loaderService.hide();
-          if (error.status === 0 || error.status === 401) {
+          if (error.status === 401) {
             this.helperService.clearLocalStorage();
             this.logout();
             this.snackBarService.infoNotification('Token Expired', 'Token Expired,Please relogin ');

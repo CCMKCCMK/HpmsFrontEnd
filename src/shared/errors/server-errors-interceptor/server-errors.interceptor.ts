@@ -1,26 +1,15 @@
 import { Injectable } from '@angular/core';
-import {
-  HttpRequest,
-  HttpHandler,
-  HttpEvent,
-  HttpInterceptor,
-  HttpErrorResponse
-} from '@angular/common/http';
+import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpErrorResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { tap, retryWhen, concatMap, delay, catchError } from 'rxjs/operators';
 import { HelperService } from '@shared/services/helper.service';
 
 @Injectable()
 export class ServerErrorsInterceptor implements HttpInterceptor {
-  constructor(
-    private helperService: HelperService
-  ) { }
-  intercept(
-    request: HttpRequest<any>,
-    next: HttpHandler
-  ): Observable<HttpEvent<any>> {
+  constructor(private helperService: HelperService) {}
+  intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     return next.handle(request).pipe(
-      tap((response: HttpEvent<any>) => { }),
+      tap((response: HttpEvent<any>) => {}),
       retryWhen(errors =>
         errors.pipe(
           concatMap((error, count) => {
@@ -33,10 +22,10 @@ export class ServerErrorsInterceptor implements HttpInterceptor {
             } else {
               if (
                 error instanceof HttpErrorResponse &&
-                error.status === 2// inValidAccessTokenStatusCode
+                error.status === 2 // inValidAccessTokenStatusCode
               ) {
                 // this.tokenService.clearRefreshTokenCallback();
-                this.helperService.postLogoutCleanup();
+                this.helperService.clearLocalStorage();
               }
               return throwError(error);
             }

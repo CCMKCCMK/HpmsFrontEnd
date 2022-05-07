@@ -167,6 +167,20 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
       );
     }
   }
+  getManufacturingDate(index: number) {
+    const manufactureDate =
+      index < this.purchaseOrderDetailList?.length
+        ? this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.manufacturedate)
+        : '';
+    return manufactureDate;
+  }
+  getExpiryDate(index: number) {
+    const expirydate =
+      index < this.purchaseOrderDetailList?.length
+        ? this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.expirydate)
+        : '';
+    return expirydate;
+  }
   private addPoDetailsDefaultRows() {
     for (let index = 0; index < 2; index++) {
       this.purchaseOrderService.addPoDetailsRow(this.purchaseOrderDetailFormArray);

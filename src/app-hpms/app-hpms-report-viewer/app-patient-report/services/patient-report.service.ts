@@ -2,21 +2,24 @@ import { Injectable } from '@angular/core';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ExcelConfig } from '@shared/models/excel.config.model';
 import { BaseService } from '@shared/services/base.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
 import { ReportRequest } from 'app-hpms/app-hpms-report-viewer/model/report-request.model';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { of } from 'rxjs';
 import { Observable } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
 @Injectable()
 export class PatientReportService {
-  constructor(private baseService: BaseService) {}
+  constructor(private baseService: BaseService, private snackBarService: SnackBarService) {}
   getReportsByFilters(queryFilterAttribute: QueryFilterAttribute, value: any): Observable<PatientBooking[]> {
     const url = ApiUrl.Reports.PatientReport.GetPatientReportBy.replace('{queryFilterAttribute}', queryFilterAttribute.toString());
     return this.baseService.get<PatientBooking[]>(url + value).pipe(
       catchError(err => {
+        this.snackBarService.errorNotification('No Data', GlobalMessageConstants.message.error.noItemsFetchError);
         return of([]);
       })
     );
@@ -55,6 +58,7 @@ export class PatientReportService {
     const url = ApiUrl.Reports.PatientReport.GetReports;
     return this.baseService.post(url, reportRequest).pipe(
       catchError(err => {
+        this.snackBarService.errorNotification('No Data', GlobalMessageConstants.message.error.noItemsFetchError);
         return of([]);
       })
     );

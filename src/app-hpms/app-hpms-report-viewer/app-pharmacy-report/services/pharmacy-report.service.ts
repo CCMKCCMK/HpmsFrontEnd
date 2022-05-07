@@ -2,22 +2,27 @@ import { Injectable } from '@angular/core';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ExcelConfig } from '@shared/models/excel.config.model';
 import { BaseService } from '@shared/services/base.service';
+import { FieldHelperService } from '@shared/services/field-helper.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PeriodicReport } from 'app-hpms/app-hpms-report-viewer/model/periodic-report.model';
 import { ReportRequest } from 'app-hpms/app-hpms-report-viewer/model/report-request.model';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { of } from 'rxjs';
 import { Observable } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
 @Injectable()
 export class PharmacyReportService {
-  constructor(private baseService: BaseService) {}
+  constructor(private baseService: BaseService, private fieldHelperService: FieldHelperService, private snackBarService: SnackBarService) {}
   getMedicineExpiryReport(date: string, expiryInDays: number): Observable<Drugs[]> {
-    const url = ApiUrl.Reports.PharmacyReport.GetMedicineExpiryReports.replace('{date}', date);
+    const formattedDate = this.fieldHelperService.formatDateValue(date);
+    const url = ApiUrl.Reports.PharmacyReport.GetMedicineExpiryReports.replace('{date}', formattedDate);
     return this.baseService.get<Drugs[]>(url + expiryInDays.toString()).pipe(
       catchError(() => {
+        this.snackBarService.errorNotification('No Data', GlobalMessageConstants.message.error.noItemsFetchError);
         return of([]);
       })
     );
@@ -26,6 +31,7 @@ export class PharmacyReportService {
     const url = ApiUrl.Reports.PharmacyReport.GetPharmacyStockReport;
     return this.baseService.get<Drugs[]>(url).pipe(
       catchError(() => {
+        this.snackBarService.errorNotification('No Data', GlobalMessageConstants.message.error.noItemsFetchError);
         return of([]);
       })
     );
@@ -42,6 +48,7 @@ export class PharmacyReportService {
     const url = ApiUrl.Reports.PharmacyReport.GetPharmacyRackReport + rackNumber;
     return this.baseService.get<Drugs[]>(url).pipe(
       catchError(() => {
+        this.snackBarService.errorNotification('No Data', GlobalMessageConstants.message.error.noItemsFetchError);
         return of([]);
       })
     );
@@ -62,6 +69,7 @@ export class PharmacyReportService {
         return response && response?.reportGrid ? response?.reportGrid : [];
       }),
       catchError(() => {
+        this.snackBarService.errorNotification('No Data', GlobalMessageConstants.message.error.noItemsFetchError);
         return of([]);
       })
     );
@@ -72,6 +80,7 @@ export class PharmacyReportService {
         return response && response[gridKey] ? response[gridKey] : [];
       }),
       catchError(() => {
+        this.snackBarService.errorNotification('No Data', GlobalMessageConstants.message.error.noItemsFetchError);
         return of([]);
       })
     );
