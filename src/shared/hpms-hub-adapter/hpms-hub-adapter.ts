@@ -88,8 +88,10 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
   }
 
   sendMessage(message: Message): void {
-    if (this.hubConnection && this.hubConnection.state == signalR.HubConnectionState.Connected)
+    if (this.hubConnection && this.hubConnection.state == signalR.HubConnectionState.Connected) {
+      message.fromId = this.loginUserEmailId;
       this.hubConnection.send(SignalRHubConstants.HpmsChatsendMessage, message);
+    }
   }
 
   groupCreated(group: Group): void {
