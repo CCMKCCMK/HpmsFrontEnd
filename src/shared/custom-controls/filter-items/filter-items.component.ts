@@ -15,7 +15,7 @@ export class FilterItemsComponent {
   selectedFilterDate: any;
   filterValue: any;
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
-
+  private emitWithEmpty = [QueryFilterAttribute.weekly, QueryFilterAttribute.monthly, QueryFilterAttribute.daily];
   private isDateFilter = false;
   private dateFilters = [QueryFilterAttribute.createdDate, QueryFilterAttribute.appointmentDate, QueryFilterAttribute.expiryDate];
 
@@ -24,9 +24,15 @@ export class FilterItemsComponent {
     this.isDateFilter = this.hasDateAttribute();
   }
   searchItemClick() {
+    if (this.emitWithEmpty.indexOf(parseInt(this.selectedFilterId)) > -1) {
+      this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
+      this.resetValues();
+      return;
+    }
     if (this.selectedFilterId === '-1' || !this.filterValue) {
       return;
     }
+
     this.queryFilterAttribute = this.selectedFilterId as QueryFilterAttribute;
     this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
     this.resetValues();

@@ -95,7 +95,8 @@ export enum RoutePaths {
   doctorManagement = 'Doctor Management',
   doctorSchedule = 'Doctor Schedule',
   labTestBooking = 'Lab Test Booking',
-  manageInPatient = 'Manage In Patients'
+  manageInPatient = 'Manage In Patients',
+  manageInPatientMtp = 'Patient MTP Report'
 }
 export enum QrCodeConfig {
   dataOccurance = 100,

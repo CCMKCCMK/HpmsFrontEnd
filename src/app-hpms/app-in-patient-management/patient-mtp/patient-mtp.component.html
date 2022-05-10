@@ -1,1 +1,38 @@
-<p>patient-mtp works!</p>
+<div class="clr-row">
+    <div class="clr-col-md-12">
+        <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Doctor Schedule'"
+            (searchClick)="searchClick($event)"></hpms-filter-items>
+    </div>
+</div>
+<div class="clr-row">
+    <div class="clr-col-md-12">
+        <button class="btn btn-sm btn-primary pull-right" *ngIf="allGridData && allGridData.length > 0"
+            (click)="exportToExcel()">
+            <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
+        </button>
+        <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+            New Mtp
+            <clr-icon shape="plus"></clr-icon>
+        </button>
+    </div>
+</div>
+<div class="clr-row">
+    <div class="clr-col-md-12">
+        <div class="card">
+            <div class="card-header">Patient Mtp</div>
+            <div class="card-block">
+                <div class="card-text">
+                    <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
+                        <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
+                            [columns]="columnDefinition"> </hpms-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hpms-sliding-modal *ngIf="displayModal" [modalId]="'patientMtp'" [displayModal]="displayModal"
+    [modalTitle]="'Patient Mtp'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+    <hpms-patient-mtp-edit [dataSource]="editData" (closeEdit)="onModalClose($event)">
+    </hpms-patient-mtp-edit>
+</hpms-sliding-modal>

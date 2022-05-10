@@ -97,5 +97,50 @@
         "disableSorting": false
       }
     ]
+  },
+  "viewInPatientMtp": {
+    "columnConfig": [
+      {
+        "name": "patientnameandaddress",
+        "displayName": "Name & Address",
+        "disableSorting": false
+      },
+      {
+        "name": "nooflivingchild",
+        "displayName": "No.Of Living Child",
+        "disableSorting": false
+      },
+      {
+        "name": "gestationalge",
+        "displayName": "Gestationalge",
+        "disableSorting": false
+      },
+      {
+        "name": "nameofscancenter",
+        "displayName": "Name Of Scan Center",
+        "disableSorting": false
+      },
+      {
+        "name": "medicalPractitionerName",
+        "displayName": "Medical Practicenor",
+        "disableSorting": false
+      },
+      {
+        "name": "secondMedicalPractitionerName",
+        "displayName": "Second Opinion Practicenor",
+        "disableSorting": false
+      },
+      {
+        "name": "reasonformtp",
+        "displayName": "Reason For Mtp",
+        "disableSorting": false
+      },
+      {
+        "name": "dateofmtp",
+        "displayName": "Date Of Mtp",
+        "type": "date",
+        "disableSorting": false
+      }
+    ]
   }
 }

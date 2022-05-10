@@ -12,7 +12,7 @@ import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { EditInPatientScheduleComponent } from './in-patient-schedule/edit-in-patient-schedule/edit-in-patient-schedule.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { PatientMtpComponent } from './patient-mtp/patient-mtp.component';
-import { PatientMtpEditComponent } from './patient-mtp-edit/patient-mtp-edit.component';
+import { PatientMtpEditComponent } from './patient-mtp/patient-mtp-edit/patient-mtp-edit.component';
 
 const modules = [
   CommonModule,

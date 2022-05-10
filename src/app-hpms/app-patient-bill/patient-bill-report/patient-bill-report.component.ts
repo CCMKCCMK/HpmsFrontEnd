@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ExcelService } from '@shared/services/excel.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
@@ -15,7 +16,11 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   selectedAppointmentDate: string = '';
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
   patientIntrimBillReport: PatientIntrimBillReport[] = [];
-  constructor(private fieldHelperService: FieldHelperService, private patientIntrimBillService: PatientIntrimBillService) {
+  constructor(
+    private fieldHelperService: FieldHelperService,
+    private excelService: ExcelService,
+    private patientIntrimBillService: PatientIntrimBillService
+  ) {
     super();
   }
 
@@ -30,6 +35,7 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
     this.loadReport();
   }
   loadReport() {
+    this.patientIntrimBillReport = [];
     this.patientIntrimBillService
       .getIntrimBillReport(this.selectedAppointmentDate)
       .subscribe(data => (this.patientIntrimBillReport = data));
@@ -44,6 +50,17 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
         total += element?.amount || 0.0;
       });
       return total;
+    }
+  }
+
+  exportToExcel() {
+    if (this.columnDefinition?.length > 0 && this.patientIntrimBillReport?.length > 0) {
+      const execlConfig = this.patientIntrimBillService.getExcelConfig(
+        this.columnDefinition,
+        this.patientIntrimBillReport,
+        'Patient Intrim Bill'
+      );
+      this.excelService.generateExcel(execlConfig);
     }
   }
 

@@ -1,0 +1,96 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+    </button>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-textarea-container>
+                <label>Name & Address</label>
+                <textarea clrTextarea placeholder="Name & Address" formControlName="patientnameandaddress"></textarea>
+            </clr-textarea-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <hpms-custom-date-picker [isRequired]="true" formControlName="dateofmtp" [placeholder]="'Date of Mtp'"
+                [selectedDate]="selectedMtpDate" (dateChange)="dateOfMtpOnChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-select-container>
+                <label>Medical Practitioner</label>
+                <select clrSelect name="dsrid" [(ngModel)]="medicalPracticenor" formControlName="medicalpracticenor">
+                    <option value="-1">None</option>
+                    <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
+                </select>
+                <clr-control-error
+                    *ngIf="!formGroup.controls['medicalpracticenor'].valid && formGroup.controls['medicalpracticenor'].touched">
+                    {{ getErrorMessage() }}
+                </clr-control-error>
+            </clr-select-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-select-container>
+                <label>Second opinion Doctor</label>
+                <select clrSelect name="dsrid" [(ngModel)]="secondMedicalPracticenor"
+                    formControlName="secondopinionpracticenor">
+                    <option value="-1">None</option>
+                    <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
+                </select>
+                <clr-control-error
+                    *ngIf="!formGroup.controls['secondopinionpracticenor'].valid && formGroup.controls['secondopinionpracticenor'].touched">
+                    {{ getErrorMessage() }}
+                </clr-control-error>
+            </clr-select-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-input-container>
+                <label> Gestational age</label>
+                <input clrInput placeholder="Gestational age" type="text" formControlName="gestationalge" />
+                <clr-control-error
+                    *ngIf="!formGroup.controls['gestationalge'].valid && formGroup.controls['gestationalge'].touched">
+                    {{ getErrorMessage() }}
+                </clr-control-error>
+            </clr-input-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-input-container>
+                <label> Name of Scan Center</label>
+                <input clrInput placeholder="Name of Scan Center" type="text" formControlName="nameofscancenter" />
+                <clr-control-error
+                    *ngIf="!formGroup.controls['nameofscancenter'].valid && formGroup.controls['nameofscancenter'].touched">
+                    {{ getErrorMessage() }}
+                </clr-control-error>
+            </clr-input-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-input-container>
+                <label> Number of Living Child</label>
+                <input clrInput placeholder="Number of Living Child" type="number" formControlName="nooflivingchild" />
+                <clr-control-error
+                    *ngIf="!formGroup.controls['nooflivingchild'].valid && formGroup.controls['nooflivingchild'].touched">
+                    {{ getErrorMessage() }}
+                </clr-control-error>
+            </clr-input-container>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <clr-textarea-container>
+                <label>Reason For Mtp</label>
+                <textarea clrTextarea placeholder="Reason For Mtp" formControlName="reasonformtp"></textarea>
+            </clr-textarea-container>
+        </div>
+    </div>
+</form>
+<br />

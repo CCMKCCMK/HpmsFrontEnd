@@ -9,6 +9,8 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
 import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpdel';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { GridColumns } from '@shared/custom-controls/model/GridColumns';
+import { ExcelConfig } from '@shared/models/excel.config.model';
 @Injectable()
 export class PatientIntrimBillService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
@@ -70,5 +72,25 @@ export class PatientIntrimBillService {
         return this.helperService.catchHttpError(err, '');
       })
     );
+  }
+
+  getExcelConfig(columns: GridColumns[], data: any[], title = ''): ExcelConfig {
+    const excelConfig: ExcelConfig = <ExcelConfig>{};
+    const displayHeaders = columns.map(a => a.displayName);
+    const headerKeys = columns.map(a => a.name);
+    const excelRows = [];
+    data.forEach(item => {
+      const excelData = [];
+      headerKeys.forEach(hdr => {
+        excelData.push(item[hdr]);
+      });
+      excelRows.push(excelData);
+    });
+    excelConfig.header = displayHeaders;
+    excelConfig.data = excelRows;
+    excelConfig.title = title || 'View Patient Intrim Bill';
+    excelConfig.fileNameWithoutExtension = 'Patient Intrim Bill';
+    excelConfig.sheetName = 'Intrim Bill';
+    return excelConfig;
   }
 }

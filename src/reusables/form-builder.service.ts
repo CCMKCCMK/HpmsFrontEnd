@@ -451,4 +451,17 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getInPatientMtpForm(): FormGroup {
+    const formGroup = this.formBuilder.group({
+      dateofmtp: [''],
+      gestationalge: [''],
+      medicalpracticenor: [''],
+      nameofscancenter: [''],
+      nooflivingchild: [''],
+      patientnameandaddress: [''],
+      reasonformtp: [''],
+      secondopinionpracticenor: ['']
+    });
+    return formGroup;
+  }
 }

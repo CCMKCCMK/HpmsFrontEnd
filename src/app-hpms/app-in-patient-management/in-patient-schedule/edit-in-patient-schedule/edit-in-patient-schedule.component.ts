@@ -18,7 +18,6 @@ export class EditInPatientScheduleComponent implements OnInit {
   @Input() patientId: number;
   data: InPatientSchedule = <InPatientSchedule>{};
   allDiagnostics: Disease[] = [];
-  selectedDoctorValue: string;
   selectedDiagnosis: any;
   selectedAdmissionDate: any;
   selectedDischargeDate: any;
@@ -35,7 +34,7 @@ export class EditInPatientScheduleComponent implements OnInit {
     private inPatientScheduleService: InPatientScheduleService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageInPatient);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageInPatientMtp);
   }
   ngOnInit() {
     this.createForm();

@@ -156,3 +156,26 @@ export const SearchListDoctorSchedule: any[] = [
     text: 'Description'
   }
 ];
+
+export const SearchListPatientMtp: any[] = [
+  {
+    id: QueryFilterAttribute.createdDate,
+    text: 'Date'
+  },
+  {
+    id: QueryFilterAttribute.name,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.description,
+    text: 'Description'
+  },
+  {
+    id: QueryFilterAttribute.weekly,
+    text: 'Weekly'
+  },
+  {
+    id: QueryFilterAttribute.monthly,
+    text: 'Monthly'
+  }
+];
