@@ -24,7 +24,6 @@ export class LoginService {
     private baseService: BaseService,
     private snackBarService: SnackBarService,
     private menuService: MenuService,
-    private adminDashboardService: AdminDashboardService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
     private screenPermissionValidatorService: ScreenPermissionValidatorService
   ) {}

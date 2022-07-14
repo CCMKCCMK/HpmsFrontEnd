@@ -7,6 +7,7 @@ import { ChatAdapter } from 'ng-chat';
 import { GlobalConstant } from './constants/App.Constants';
 import { StorageKey } from './constants/App.Enums';
 import { LanguageService } from '../shared/services/language.service';
+import { ConfigService } from '@shared/services/config-service';
 
 @Component({
   selector: 'hpms-root',
@@ -21,6 +22,8 @@ export class AppComponent implements OnInit {
     private helperService: HelperService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
     private chatService: ChatService,
+
+    private configService: ConfigService,
     private languageService: LanguageService
   ) {
     this.languageService.configApplicationLanguage();
@@ -29,6 +32,13 @@ export class AppComponent implements OnInit {
     this.chatService.isChatEnabled().subscribe(isChatEnabled => {
       this.chatWindowSettings(isChatEnabled);
     });
+    if (this.hasActiveToken) {
+      this.configService.initCustomConfig();
+      setTimeout(() => {
+        this.helperService.enableChatWindow();
+      }, 1000);
+      return;
+    }
     if (!this.hasActiveToken) {
       this.helperService.clearLocalStorage();
       this.helperService.redirectToURL(GlobalConstant.loginRoute);
