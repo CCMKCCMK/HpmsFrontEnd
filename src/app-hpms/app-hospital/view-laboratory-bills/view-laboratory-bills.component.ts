@@ -16,6 +16,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { LaboratoryBillPrintHelperService } from './services/laboratory-bill-print-helper.service';
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
+import { PermissionService } from 'app-hpms/services/permission.service';
 
 @Component({
   selector: 'hpms-view-laboratory-bills',
@@ -48,7 +49,8 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private pdfHelperService: PdfHelperService,
-    private laboratoryBillPrintHelperService: LaboratoryBillPrintHelperService
+    private laboratoryBillPrintHelperService: LaboratoryBillPrintHelperService,
+    private permissionService: PermissionService
   ) {
     super();
   }
@@ -150,6 +152,10 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   }
   get hideFilters() {
     return this._patientId > 0;
+  }
+
+  get enableEditContextMenu(): boolean {
+    return !this.permissionService.isPatient;
   }
   onModalClose($event) {
     this._showMedicalTest = false;

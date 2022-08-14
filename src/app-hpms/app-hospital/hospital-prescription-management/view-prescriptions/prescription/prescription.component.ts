@@ -6,7 +6,6 @@ import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { PrescriptionService } from '../services/prescription.service';
 import { forkJoin } from 'rxjs';
 import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
-import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PrescriptionConstants } from '../constants/prescription-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';

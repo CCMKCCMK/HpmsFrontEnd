@@ -3,13 +3,14 @@ import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { catchError, map, tap } from 'rxjs/operators';
+import { catchError, map, tap, concatMap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { PatientRegistration } from '../model/patient-registration.model';
 import { PatientRegistrationConstants } from '../constant/patient-registration.constant';
-import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
-import { SelectModel } from 'app-hpms/commons/model/select.model';
+import { AppRoles, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
+import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
+import { UserRoleMapping } from 'app-hpms/app-permission/models/user-role-mapping';
 
 @Injectable({ providedIn: 'root' })
 export class PatientRegistrationService {
@@ -18,6 +19,8 @@ export class PatientRegistrationService {
   save(data: PatientRegistration) {
     this._patients = [];
     return this.baseService.post(ApiUrl.PatientManagement.Registration.save, data).pipe(
+      concatMap(patientId => this.savePatientToIdentityMembership(patientId, data)),
+      concatMap(patientId => this.updateMembershipRole(patientId, data)),
       tap(() => {
         this.snackBarService.successNotification('Patient', PatientRegistrationConstants.message.success.PatientRegistrationMessage);
       }),
@@ -26,6 +29,7 @@ export class PatientRegistrationService {
       })
     );
   }
+
   getPatientList(): Observable<PatientDropdown[]> {
     return this.baseService.get<PatientDropdown[]>(ApiUrl.PatientManagement.Registration.getPatientList).pipe(
       catchError(err => {
@@ -86,5 +90,36 @@ export class PatientRegistrationService {
   }
   get patientTypes() {
     return this.helperService.getPatientTypes();
+  }
+  private savePatientToIdentityMembership(patientId: number, data: PatientRegistration) {
+    const userName = this.helperService.getPatientLoginUserName(patientId, data.patientname);
+    const userRegistration: UserRegistration = {
+      email: userName,
+      firstName: data.patientname,
+      lastName: data.patientname,
+      phone: data.contact,
+      isActive: true,
+      userPassword: this.helperService.getPatientLoginPassword(patientId, data.patientname),
+      loginAddress: '',
+      roleId: -1,
+      roleName: ''
+    };
+    return this.baseService.post(ApiUrl.saveUserToMembershipIdentity, userRegistration).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.savePatientRegistrationError);
+      })
+    );
+  }
+  private updateMembershipRole(patientId: number, data: PatientRegistration) {
+    const userName = this.helperService.getPatientLoginUserName(patientId, data.patientname);
+    const roleData: UserRoleMapping = {
+      userId: userName,
+      userRolesViewModel: [{ roleName: AppRoles.Patient }]
+    };
+    return this.baseService.post(ApiUrl.addUserRoleIdentity, roleData).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.savePatientRegistrationError);
+      })
+    );
   }
 }

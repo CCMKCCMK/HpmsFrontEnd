@@ -19,6 +19,7 @@ import { SignaturePadComponent } from './signature-pad/signature-pad.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { DpDatePickerModule } from 'ng2-date-picker';
 import { CustomDatePickerComponent } from './custom-date-picker/custom-date-picker.component';
+import { AccessControlDirective } from './custom-directives/access-control-directive';
 @NgModule({
   declarations: [
     HpmsGridComponent,
@@ -33,7 +34,8 @@ import { CustomDatePickerComponent } from './custom-date-picker/custom-date-pick
     SafePipe,
     CameraFileUploadComponent,
     SignaturePadComponent,
-    CustomDatePickerComponent
+    CustomDatePickerComponent,
+    AccessControlDirective
   ],
   imports: [
     CommonModule,

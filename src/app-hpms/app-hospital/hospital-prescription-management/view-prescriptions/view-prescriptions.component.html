@@ -1,10 +1,7 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-filter-items
-      [filterList]="searchList"
-      [filterTitle]="'Search Prescription'"
-      (searchClick)="searchClick($event)"
-    ></hpms-filter-items>
+    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Prescription'"
+      (searchClick)="searchClick($event)"></hpms-filter-items>
   </div>
 </div>
 <div class="clr-row">
@@ -13,19 +10,15 @@
       <div class="card-header">Patient Prescription Details</div>
       <div class="card-block">
         <div class="card-text">
-          <hpms-grid
-            *ngIf="columnDefinition.length > 0 && allPrescriptionDetails && allPrescriptionDetails.length > 0"
-            [dataSource]="allPrescriptionDetails"
-            (gridRowSelect)="onGridRowSelect($event)"
-            [columns]="columnDefinition"
-            [contextMenuItems]="contextMenuItems"
-          >
+          <hpms-grid *ngIf="columnDefinition.length > 0 && allPrescriptionDetails && allPrescriptionDetails.length > 0"
+            [dataSource]="allPrescriptionDetails" (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition"
+            [contextMenuItems]="contextMenuItems">
           </hpms-grid>
         </div>
       </div>
     </div>
   </div>
-  <div class="clr-col-md-3">
+  <div class="clr-col-md-3" addItemByPermission>
     <div class="clr-row new-item-margin">
       <div class="clr-col-md-12">
         <div class="card">
@@ -65,7 +58,7 @@
       </div>
     </div> -->
 
-    <div class="clr-row new-item-margin">
+    <div class="clr-row new-item-margin" addItemByPermission>
       <div class="clr-col-md-12">
         <div class="card">
           <div class="card-header">
@@ -86,42 +79,17 @@
     </div>
   </div>
 </div>
-<hpms-sliding-modal
-  [displayModal]="modalId === 'frequencyModal'"
-  [modalId]="'frequencyModal'"
-  [modalTitle]="'Frequency'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose($event)"
->
+<hpms-sliding-modal [displayModal]="modalId === 'frequencyModal'" [modalId]="'frequencyModal'"
+  [modalTitle]="'Frequency'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
   <hpms-drug-frequency *ngIf="modalId === 'frequencyModal'" [dataSource]="frequency"></hpms-drug-frequency>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  [displayModal]="showMedicalBill"
-  [modalId]="'mbillModel'"
-  [modalTitle]="'Medical Bill'"
-  [cancelText]="'Close'"
-  [modalSize]="'xl'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-medical-bill
-    *ngIf="showMedicalBill"
-    [dataSource]="medicalBillData"
-    [fromPrescription]="true"
-    (closeEdit)="onModalClose($event)"
-  ></hpms-medical-bill>
+<hpms-sliding-modal [displayModal]="showMedicalBill" [modalId]="'mbillModel'" [modalTitle]="'Medical Bill'"
+  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
+  <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" [fromPrescription]="true"
+    (closeEdit)="onModalClose($event)"></hpms-medical-bill>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  [modalId]="'prescriptionModal'"
-  [modalTitle]="'Patient Prescription'"
-  [cancelText]="'Close'"
-  [modalSize]="'xl'"
-  [displayModal]="modalId === 'prescriptionModal'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-prescription
-    *ngIf="modalId === 'prescriptionModal'"
-    (closeEdit)="onModalClose($event)"
-    [dataSource]="prescriptionData"
-  ></hpms-prescription>
+<hpms-sliding-modal [modalId]="'prescriptionModal'" [modalTitle]="'Patient Prescription'" [cancelText]="'Close'"
+  [modalSize]="'xl'" [displayModal]="modalId === 'prescriptionModal'" (onModalClose)="onModalClose($event)">
+  <hpms-prescription *ngIf="modalId === 'prescriptionModal'" (closeEdit)="onModalClose($event)"
+    [dataSource]="prescriptionData"></hpms-prescription>
 </hpms-sliding-modal>

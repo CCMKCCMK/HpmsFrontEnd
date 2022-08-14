@@ -15,6 +15,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { MedicalBillPrintHelperService } from './services/medical-bill-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
+import { PermissionService } from 'app-hpms/services/permission.service';
 
 @Component({
   selector: 'hpms-view-medical-bills',
@@ -45,7 +46,8 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     private confirmDialogService: ConfirmDialogService,
     private drugsService: DrugsService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private medicalBillPrintHelperService: MedicalBillPrintHelperService
+    private medicalBillPrintHelperService: MedicalBillPrintHelperService,
+    private permissionService: PermissionService
   ) {
     super();
   }
@@ -92,6 +94,9 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
       this.allGridData = req;
       this.setGrandTotal();
     });
+  }
+  get enableEditContextMenu(): boolean {
+    return !this.permissionService.isPatient;
   }
   openPrintDialog() {
     if (this.editItem.billId && this.editItem.billId > 0) {

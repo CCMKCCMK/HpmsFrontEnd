@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { Extension } from '@shared/extensions/extension';
-import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
+import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { UserScreenPermission } from 'app-hpms/app-permission/models/user-screen-permission.model';
 import { UserScreenPermissionService } from 'app-hpms/app-permission/services/user-screen-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
@@ -13,9 +13,9 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
 })
 export class UserScreenPermissionComponent implements OnInit {
   optionKeys: AppSelectOptionKeys = { valueField: 'email', textField: 'name' };
-  userList: DoctorRegistration[];
+  userList: UserRegistration[];
   dataSource: UserScreenPermission[] = [];
-  private selectedUser: DoctorRegistration;
+  private selectedUser: UserRegistration;
   constructor(private userScreenPermissionService: UserScreenPermissionService) {}
 
   ngOnInit(): void {

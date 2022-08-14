@@ -8,7 +8,7 @@ import { UserNotificationMap } from '../model/user-notification-map.model';
 import { UserNotificationMapService } from '../services/user-notification-map.service';
 import { NotificationConfigService } from '../../notification-config/services/notification-config.service';
 import { forkJoin } from 'rxjs';
-import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
+import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { NotificationConfig } from '../../notification-config/model/notification-config.model';
 import { Extension } from '@shared/extensions/extension';
 
@@ -23,7 +23,7 @@ export class UserNotificationMapEntryComponent implements OnInit {
   data: UserNotificationMap = <UserNotificationMap>{};
   selectedUserId: string;
   selectedNotificationId: number;
-  applicationUsers: DoctorRegistration[] = [];
+  applicationUsers: UserRegistration[] = [];
   allNotifications: NotificationConfig[] = [];
   @Input() set dataSource(value: any) {
     this.data = value;

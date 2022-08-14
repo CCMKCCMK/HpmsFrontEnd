@@ -24,10 +24,12 @@
         <span clrDropdownItem (click)="changePassword()" title="Change Password">
           <clr-icon shape="lock"></clr-icon> Change Password
         </span>
-        <span *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientBooking')" title="Patient Booking">
+        <span addItemByPermission *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientBooking')"
+          title="Patient Booking">
           <clr-icon shape="video-camera"></clr-icon> New Patient Booking
         </span>
-        <span *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientHistory')" title="Patient History">
+        <span addItemByPermission *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientHistory')"
+          title="Patient History">
           <clr-icon shape="video-camera"></clr-icon> View Patient History
         </span>
         <span clrDropdownItem (click)="about()" title="About">

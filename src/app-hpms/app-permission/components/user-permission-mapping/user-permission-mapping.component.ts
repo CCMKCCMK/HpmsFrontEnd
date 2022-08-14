@@ -9,7 +9,7 @@ import { forkJoin } from 'rxjs';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-permission-helper.service';
-import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/DoctorRegistration';
+import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 
 @Component({
   selector: 'hpms-user-permission-mapping',
@@ -19,11 +19,11 @@ import { DoctorRegistration } from 'app-hpms/app-admin/admin/user-registration/D
 })
 export class UserPermissionMappingComponent extends RoutePermissionHelper implements OnInit {
   optionKeys: AppSelectOptionKeys = { valueField: 'email', textField: 'name' };
-  userList: DoctorRegistration[];
+  userList: UserRegistration[];
   selectedMenus: RouteData[] = [];
   dataSource: RouteData[] = [];
   private defaultSelectedMenus: UserMenuPermission[] = [];
-  private selectedUser: DoctorRegistration;
+  private selectedUser: UserRegistration;
   private loadMenuList = false;
   private maxHierarchyDepth = 4;
   constructor(

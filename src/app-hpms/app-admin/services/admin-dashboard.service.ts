@@ -7,10 +7,10 @@ import { HelperService } from '@shared/services/helper.service';
 import { Observable } from 'rxjs';
 import { Role } from '../admin/role/Role';
 import { Disease } from '../prescription-management/disease/Disease';
-import { DoctorRegistration } from '../admin/user-registration/DoctorRegistration';
+import { UserRegistration } from '../admin/user-registration/user-registration';
 @Injectable({ providedIn: 'root' })
 export class AdminDashboardService {
-  private _allUsers: DoctorRegistration[] = [];
+  private _allUsers: UserRegistration[] = [];
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
 
   deleteUser(loginEmailId: string) {
@@ -61,8 +61,8 @@ export class AdminDashboardService {
       })
     );
   }
-  getUsers(): Observable<DoctorRegistration[]> {
-    return this.baseService.get<DoctorRegistration[]>(ApiUrl.getAllUsers).pipe(
+  getUsers(): Observable<UserRegistration[]> {
+    return this.baseService.get<UserRegistration[]>(ApiUrl.getAllUsers).pipe(
       tap(users => (this._allUsers = users)),
       catchError(err => {
         return this.helperService.catchHttpError(err, 'admin.admin.message.error.allUsersFetchError');

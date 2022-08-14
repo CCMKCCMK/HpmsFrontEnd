@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, of, Observable } from 'rxjs';
 import { SnackBarService } from './snack.bar.service';
 import { DatePipe } from '@angular/common';
-import { AppDateFormatt, HttpStatusCodes, StorageKey } from 'app-hpms/constants/App.Enums';
+import { AppDateFormatt, HpmsAppPrefix, HttpStatusCodes, StorageKey } from 'app-hpms/constants/App.Enums';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { ChatService } from './chat.service';
@@ -176,5 +176,17 @@ export class HelperService {
     }
     const datePipe = new DatePipe('en-Us');
     return datePipe.transform(dateValue, AppDateFormatt.EST);
+  }
+  getPatientLoginUserName(id, patientName) {
+    var userNamePrefix = patientName.substring(0, 2);
+    var userNameSuffix = patientName.length === 2 ? '' : patientName.substring(patientName.length - 2);
+    const userName = HpmsAppPrefix.PatientIdPrefix + id + userNamePrefix + userNameSuffix + userNameSuffix;
+    return userName;
+  }
+  getPatientLoginPassword(id, patientName) {
+    var userNamePrefix = patientName.substring(0, 2);
+    var userNameSuffix = patientName.length === 2 ? '' : patientName.substring(patientName.length - 2);
+    const userName = HpmsAppPrefix.PatientIdPrefix + id + userNamePrefix.toUpperCase() + userNameSuffix + userNameSuffix;
+    return userName;
   }
 }

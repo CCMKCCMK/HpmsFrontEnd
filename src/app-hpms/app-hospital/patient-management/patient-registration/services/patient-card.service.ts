@@ -6,7 +6,7 @@ import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-de
 import { PrintDetailColumn } from '@reusables/printables/models/print-detail-column.model';
 import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
-import { QrCodeConfig } from 'app-hpms/constants/App.Enums';
+import { HpmsAppPrefix, QrCodeConfig } from 'app-hpms/constants/App.Enums';
 import { PatientRegistration } from '../model/patient-registration.model';
 
 @Injectable()
@@ -46,7 +46,7 @@ export class PatientCardPrintHelperService {
     const detailColumn: PrintDetailColumn[] = [{ qr: this.qrCodeContent, fit: '250', margin: [0, 10, 0, 70] }];
     const detailColumn1: PrintDetailColumn[] = [
       { text: 'ID:', bold: true, width: '*', alignment: 'left', margin: [240, -135, 0, 0] },
-      { text: 'PTID' + this.data?.patientid.toString(), width: '*', alignment: 'left', margin: [0, -135, 0, 0] }
+      { text: HpmsAppPrefix.PatientIdPrefix + this.data?.patientid.toString(), width: '*', alignment: 'left', margin: [0, -135, 0, 0] }
     ];
     const detailColumn2: PrintDetailColumn[] = [
       { text: 'Name:', bold: true, width: '*', alignment: 'left', margin: [240, -135, 0, 0] },

@@ -26,4 +26,8 @@ export class PermissionService {
   get isOnlineConsultingDoctor(): boolean {
     return this.helperservice.getLocalStorage(StorageKey.UserRole).toLowerCase() === AppRoles.OnlineConsultingDoctor.toLowerCase();
   }
+
+  get isPatient(): boolean {
+    return this.helperservice.getLocalStorage(StorageKey.UserRole).toLowerCase() === AppRoles.Patient.toLowerCase();
+  }
 }

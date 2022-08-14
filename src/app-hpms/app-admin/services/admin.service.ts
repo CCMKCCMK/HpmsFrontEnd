@@ -5,7 +5,7 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { map, catchError } from 'rxjs/operators';
 import { HelperService } from '@shared/services/helper.service';
 import { Disease } from '../prescription-management/disease/Disease';
-import { DoctorRegistration } from '../admin/user-registration/DoctorRegistration';
+import { UserRegistration } from '../admin/user-registration/user-registration';
 @Injectable()
 export class AdminService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
@@ -23,9 +23,9 @@ export class AdminService {
     );
   }
 
-  saveUser(doctorRegistration: DoctorRegistration) {
-    doctorRegistration.dateOfBirth = this.helperService.parseDate(doctorRegistration.dateOfBirth);
-    return this.baseService.post(ApiUrl.saveUser, doctorRegistration).pipe(
+  saveUser(userRegistration: UserRegistration) {
+    userRegistration.dateOfBirth = this.helperService.parseDate(userRegistration.dateOfBirth);
+    return this.baseService.post(ApiUrl.saveUserToMembershipIdentity, userRegistration).pipe(
       map(() => {
         this.snackBarService.successNotificationUniversel(
           { key: 'admin.admin.message.head.user' },

@@ -19,6 +19,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { PrescriptionPrintHelperService } from './services/prescription-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { HelperService } from '@shared/services/helper.service';
+import { PermissionService } from 'app-hpms/services/permission.service';
 
 @Component({
   selector: 'hpms-view-prescriptions',
@@ -42,7 +43,8 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     private prescriptionPrintHelperService: PrescriptionPrintHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private medicalBillService: MedicalBillService,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private permisssionService: PermissionService
   ) {
     super();
   }
@@ -141,9 +143,10 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     return this.prescriptionService.loadPrescriptionDetailsById(this.editPrescription?.prescId);
   }
   private loadDefaults() {
-    this.contextMenuItems = this.helperService?.appGeneralSettings?.hasPharmacy
-      ? this.hpmsContextMenuService.PatientHistory
-      : this.hpmsContextMenuService.PatientHistory.splice(0, 1);
+    this.contextMenuItems =
+      !this.helperService?.appGeneralSettings?.hasPharmacy || this.permisssionService.isPatient
+        ? this.hpmsContextMenuService.PatientHistory.splice(0, 1)
+        : this.hpmsContextMenuService.PatientHistory;
     this.searchList = PrescriptionSearch;
     this.defineGridConfig();
     this.setCurrentDateFilter();

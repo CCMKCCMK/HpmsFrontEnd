@@ -1,4 +1,4 @@
-export interface DoctorRegistration {
+export interface UserRegistration {
   isEdit?: boolean;
   firstName: string | null;
   lastName: string | null;

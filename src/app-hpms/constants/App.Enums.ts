@@ -19,7 +19,8 @@ export enum AppRoles {
   Reception = 'Reception',
   User = 'User',
   OnlineConsultingUser = 'OnlineConsultingUser',
-  OnlineConsultingDoctor = 'OnlineConsultingDoctor'
+  OnlineConsultingDoctor = 'OnlineConsultingDoctor',
+  Patient = 'Patient'
 }
 
 export enum QueryFilterAttribute {
@@ -123,4 +124,9 @@ export enum AppDateFormatt {
 }
 export enum PrintConfig {
   DefaultFontSize = '8'
+}
+export enum HpmsAppPrefix {
+  PatientIdPrefix = 'PTID',
+  MedicalBillPrefix = 'MB',
+  LaboratoryBillPrefix = 'LB'
 }

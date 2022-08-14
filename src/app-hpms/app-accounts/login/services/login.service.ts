@@ -13,7 +13,6 @@ import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
-import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 
 @Injectable()
 export class LoginService {

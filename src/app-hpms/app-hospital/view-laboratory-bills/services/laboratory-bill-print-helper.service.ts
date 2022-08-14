@@ -8,6 +8,7 @@ import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
+import { HpmsAppPrefix } from 'app-hpms/constants/App.Enums';
 import { LaboratoryBilling } from '../model/laboratory-billing';
 
 @Injectable()
@@ -77,7 +78,7 @@ export class LaboratoryBillPrintHelperService {
     this.printData.details = details;
     const detailColumn1 = [
       { text: 'Bill # :', width: '*', bold: true, alignment: 'left' },
-      { text: 'LBILL' + this.data?.billId.toString(), width: '*', alignment: 'left' },
+      { text: HpmsAppPrefix.LaboratoryBillPrefix + this.data?.billId.toString(), width: '*', alignment: 'left' },
       { text: 'Name :', width: '*', bold: true, alignment: 'left' },
       { text: this.data?.billName, width: '*', alignment: 'left' }
     ];
