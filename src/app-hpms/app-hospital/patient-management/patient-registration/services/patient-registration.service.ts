@@ -114,7 +114,7 @@ export class PatientRegistrationService {
     const userName = this.helperService.getPatientLoginUserName(patientId, data.patientname);
     const roleData: UserRoleMapping = {
       userId: userName,
-      userRolesViewModel: [{ roleName: AppRoles.Patient }]
+      userRolesViewModel: [{ roleId: AppRoles.Patient, selected: true, roleName: AppRoles.Patient }]
     };
     return this.baseService.post(ApiUrl.addUserRoleIdentity, roleData).pipe(
       catchError(err => {
