@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -14,7 +14,7 @@ import { SchedulerConfig } from '../model/scheduler-config.model';
   providers: [SchedulerConfigService]
 })
 export class SchedulerEntryComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: SchedulerConfig = <SchedulerConfig>{};
   isenabled: boolean;
   @Input() set dataSource(value: any) {

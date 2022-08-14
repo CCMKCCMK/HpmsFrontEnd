@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -22,7 +22,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
   providers: [PurchaseOrderService]
 })
 export class PurchaseOrderEntryComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: PurchaseOrderMaster = <PurchaseOrderMaster>{};
   isenabled: boolean;
   selectedVendor: number;

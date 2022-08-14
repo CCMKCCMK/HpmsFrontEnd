@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
-import { FormBuilder, FormGroup, FormArray, Validators, AbstractControl } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, UntypedFormArray, Validators, AbstractControl } from '@angular/forms';
 import { DoctorsPrescription } from './model/doctor-prescription';
 import { DoctorsPrescriptionDetail } from './model/doctors-prescription-detail';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
@@ -27,7 +27,7 @@ import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
   providers: [PrescriptionService]
 })
 export class PrescriptionComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   editPrescription: DoctorsPrescription = <DoctorsPrescription>{};
   selectedPatientValue: number;
   selectedDoctorValue: string;
@@ -58,7 +58,7 @@ export class PrescriptionComponent implements OnInit {
   }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private doctorManagementService: DoctorManagementService,
     private formBuilderService: HpmsFormBuilderService,
     private prescriptionService: PrescriptionService,
@@ -163,7 +163,7 @@ export class PrescriptionComponent implements OnInit {
   }
   ///////// This is new ////////
   get doctorsPrescriptionDetails() {
-    return this.formGroup.get('doctorsPrescriptionDetails') as FormArray;
+    return this.formGroup.get('doctorsPrescriptionDetails') as UntypedFormArray;
   }
   ///////////End ////////////////
   getErrorMessage() {

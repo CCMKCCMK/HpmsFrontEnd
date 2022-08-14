@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { PatientBooking } from './models/patient-booking';
 import { BookingService } from '../services/booking.service';
 import { forkJoin } from 'rxjs';
@@ -23,7 +23,7 @@ import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
   providers: [BookingService, PatientRegistrationService]
 })
 export class OnlineBookingComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   appDateFieldConfig: DateFieldConfig;
   dischDateFieldConfig: DateFieldConfig;
   selectedDiseaseValue: number;

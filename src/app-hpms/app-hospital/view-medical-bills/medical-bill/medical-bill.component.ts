@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, FormArray, AbstractControl } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, UntypedFormArray, AbstractControl } from '@angular/forms';
 import { MedicalBilling, MedicalBillingDetails } from '../model/medical-billing';
 import { MedicalBillService } from '../services/medical-bill.service';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
@@ -27,7 +27,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 export class MedicalBillComponent implements OnInit {
   editItem: MedicalBilling = <MedicalBilling>{};
   allDrugs: InvoiceDropDown[] = [];
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   allPatients: PatientBooking[] = [];
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   isDetailsLoaded = false;
@@ -53,7 +53,7 @@ export class MedicalBillComponent implements OnInit {
   }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private formBuilderService: HpmsFormBuilderService,
     private medicalBillService: MedicalBillService,
     private snackBarService: SnackBarService,
@@ -169,7 +169,7 @@ export class MedicalBillComponent implements OnInit {
     this.medicalBillingDetails.removeAt(index);
   }
   get medicalBillingDetails() {
-    return this.formGroup.get('medicalBillingDetails') as FormArray;
+    return this.formGroup.get('medicalBillingDetails') as UntypedFormArray;
   }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;

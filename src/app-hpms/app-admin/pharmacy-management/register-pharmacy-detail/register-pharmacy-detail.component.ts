@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { PharmacyManagementService } from '../services/pharmacy-management.service';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { PharmacyRegistration } from '../model/pharmacy-registration.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -14,7 +14,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
   providers: [PharmacyManagementService]
 })
 export class RegisterPharmacyDetailComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: PharmacyRegistration = <PharmacyRegistration>{};
   @Input() set dataSource(value: any) {
     this.data = value;

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
@@ -21,7 +21,7 @@ export class EditInPatientDoctorMapComponent implements OnInit {
   data: InPatientDoctorsMap = <InPatientDoctorsMap>{};
   selectedDoctorValue: string;
   selectedScheduleDate: any;
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
 
   @Input() set dataSource(value: any) {
     this.data = value;

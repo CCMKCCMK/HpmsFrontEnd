@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, FormArray, AbstractControl } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, UntypedFormArray, AbstractControl } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { LaboratoryBillsService } from '../services/laboratory-bills.service';
 import { LaboratoryBilling, LaboratoryBillingDetails } from '../model/laboratory-billing';
@@ -27,7 +27,7 @@ export class LaboratoryBillComponent implements OnInit {
   test: LabMedicalTests = <LabMedicalTests>{};
   editItem: LaboratoryBilling = <LaboratoryBilling>{};
   allTests: InvoiceDropDown[] = [];
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   allPatients: PatientBooking[] = [];
   billDetails: LaboratoryBillingDetails[];
@@ -51,7 +51,7 @@ export class LaboratoryBillComponent implements OnInit {
   }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private laboratoryBillsService: LaboratoryBillsService,
     private formBuilderService: HpmsFormBuilderService,
     private snackBarService: SnackBarService,
@@ -140,7 +140,7 @@ export class LaboratoryBillComponent implements OnInit {
   }
   ///////// This is new ////////
   get laboratoryBillingDetails() {
-    return this.formGroup.get('laboratoryBillingDetails') as FormArray;
+    return this.formGroup.get('laboratoryBillingDetails') as UntypedFormArray;
   }
   ///////////End ////////////////
   getErrorMessage() {

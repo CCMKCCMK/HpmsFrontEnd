@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
@@ -15,7 +15,7 @@ import { ChangePasswordService } from './services/change-password.service';
 })
 export class ChangePasswordComponent implements OnInit {
   _opened = false;
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   constructor(
     private changePasswordService: ChangePasswordService,
     private snackBarService: SnackBarService,

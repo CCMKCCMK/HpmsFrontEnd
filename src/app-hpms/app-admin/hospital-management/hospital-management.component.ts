@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { HospitalManagementService } from './service/hospital-management.service';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HospitalMaster } from './model/hospital-master.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -13,7 +13,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
   providers: [HospitalManagementService]
 })
 export class HospitalManagementComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   editData: HospitalMaster = <HospitalMaster>{};
   isoCertified = false;
   isActive = true;

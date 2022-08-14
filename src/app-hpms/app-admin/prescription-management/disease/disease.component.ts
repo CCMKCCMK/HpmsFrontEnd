@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Disease } from './Disease';
 import { AdminService } from 'app-hpms/app-admin/services/admin.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -13,14 +13,14 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
   providers: [AdminService]
 })
 export class DiseaseComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: Disease = {} as Disease;
   @Input() set dataSource(value: Disease) {
     this.data = value;
     this.ngOnInit();
   }
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private adminService: AdminService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {

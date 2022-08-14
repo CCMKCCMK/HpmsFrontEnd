@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { PatientRegistration } from './model/patient-registration.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { PatientRegistrationService } from './services/patient-registration.service';
@@ -18,7 +18,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
   providers: [PatientCardPrintHelperService]
 })
 export class PatientRegistrationComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   selectedPatientType: string;
   selectedGender: string;
   selectedDob: any;

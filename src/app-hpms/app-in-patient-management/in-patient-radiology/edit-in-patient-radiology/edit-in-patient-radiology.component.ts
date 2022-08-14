@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { InPatientRadiology } from 'app-hpms/app-in-patient-management/model/in-patient-radiology.map';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
@@ -18,7 +18,7 @@ export class EditInPatientRadiologyComponent implements OnInit {
   data: InPatientRadiology = <InPatientRadiology>{};
   selectedDoctorValue: string;
   selectedReportDate: any;
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   htmlString: string;
 
   @Input() set dataSource(value: any) {

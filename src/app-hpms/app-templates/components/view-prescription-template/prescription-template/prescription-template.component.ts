@@ -1,6 +1,6 @@
 import { HpmsFormBuilderService } from '../../../../../reusables/form-builder.service';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PrescriptionTemplateService } from '../services/prescription-template.service';
@@ -19,7 +19,7 @@ import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model'
   providers: [PrescriptionTemplateService]
 })
 export class PrescriptionTemplateComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   editPrescription: PrescriptionTemplate = <PrescriptionTemplate>{};
   selectedDrugValue: string;
   allDrugs: InvoiceDropDown[] = [];
@@ -39,7 +39,7 @@ export class PrescriptionTemplateComponent implements OnInit {
   }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private formBuilderService: HpmsFormBuilderService,
     private prescriptionTemplateService: PrescriptionTemplateService,
     private snackBarService: SnackBarService,
@@ -137,7 +137,7 @@ export class PrescriptionTemplateComponent implements OnInit {
   }
   ///////// This is new ////////
   get prescriptionTemplateDetails() {
-    return this.formGroup.get('prescriptionTemplateDetails') as FormArray;
+    return this.formGroup.get('prescriptionTemplateDetails') as UntypedFormArray;
   }
   ///////////End ////////////////
   getErrorMessage() {

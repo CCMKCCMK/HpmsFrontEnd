@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -14,7 +14,7 @@ import { NotificationConfig } from '../model/notification-config.model';
   providers: [NotificationConfigService]
 })
 export class NotificationEntryComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: NotificationConfig = <NotificationConfig>{};
   isenabled: boolean;
   @Input() set dataSource(value: any) {

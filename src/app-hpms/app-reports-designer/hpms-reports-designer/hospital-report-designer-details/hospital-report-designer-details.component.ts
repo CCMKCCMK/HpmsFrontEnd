@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { HospitalReportDesignerDetails } from 'app-hpms/app-reports-designer/models/hospital-report-designer-details.model';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HospitalReportDesignerDetailsService } from 'app-hpms/app-reports-designer/services/hospital-report-designer-details.service';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
@@ -19,7 +19,7 @@ export class HospitalReportDesignerDetailsComponent implements OnInit {
   editData: HospitalReportDesignerDetails = <HospitalReportDesignerDetails>{};
   formSubmission = { data: {} };
   isActive: boolean;
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   formBuilderOptions = ReportDesignerConstant.disableToolBar;
   openMasterReport = false;
   _modelId = '';

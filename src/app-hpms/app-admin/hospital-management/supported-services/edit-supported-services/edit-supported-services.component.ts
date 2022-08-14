@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { HospitalSupportedService } from '../services/hospital-supported-service';
 import { SupportedService } from '../model/supported-service.model';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
@@ -13,7 +13,7 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
   providers: [HospitalSupportedService]
 })
 export class EditSupportedServicesComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: SupportedService = <SupportedService>{};
   @Input() set dataSource(value: any) {
     this.data = value;

@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { Drugs } from './model/drugs';
 import { DrugsService } from '../services/drugs.service';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
@@ -31,7 +31,7 @@ export class DrugsComponent implements OnInit {
     this.loadDefaults();
   }
   @Output() closeEdit = new EventEmitter<boolean>();
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   dt = new Date();
   expiryMinDate: Date;
   expiryMaxDate: Date;

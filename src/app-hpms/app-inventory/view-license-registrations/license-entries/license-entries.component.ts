@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
@@ -16,7 +16,7 @@ import { LicenseRegistrationService } from '../services/license-registration.ser
   providers: [LicenseRegistrationService]
 })
 export class LicenseEntriesComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: HospitalLicense = <HospitalLicense>{};
   @Input() set dataSource(value: any) {
     this.data = value;

@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { DrugFrequencyService } from '../services/drug-frequency.service';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { DrugFrequency } from '../model/drug-frequency.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -13,7 +13,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
   styleUrls: ['./drug-frequency.component.scss']
 })
 export class DrugFrequencyComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: DrugFrequency = <DrugFrequency>{};
   @Input() set dataSource(value: any) {
     this.data = value;

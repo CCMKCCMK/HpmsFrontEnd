@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
@@ -22,7 +22,7 @@ import { PatientLabTestBookingService } from '../services/patient-lab-test-booki
   providers: [PatientLabTestBookingService, PatientRegistrationService]
 })
 export class EditPatientLabTestBookingComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   appDateFieldConfig: DateFieldConfig;
   selectedDiseaseValue: number;
   selectedDoctorValue: string;

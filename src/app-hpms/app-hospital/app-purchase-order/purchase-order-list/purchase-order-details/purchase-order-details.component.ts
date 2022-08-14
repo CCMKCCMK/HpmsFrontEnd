@@ -1,5 +1,5 @@
 import { Component, forwardRef, Input, OnInit, OnDestroy } from '@angular/core';
-import { FormArray, FormGroup, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UntypedFormArray, UntypedFormGroup, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
@@ -28,7 +28,7 @@ import { PurchaseOrderService } from '../services/purchase-order.service';
   ]
 })
 export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
-  @Input() set formGroup(value: FormGroup) {
+  @Input() set formGroup(value: UntypedFormGroup) {
     this._loadDetails = false;
     this._formGroup = value;
     this.addPoDetailsDefaultRows();
@@ -38,7 +38,7 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
   allMedicines: MedicineMaster[];
   selectedRowItems: SelectedPurchaseOrderDetail[] = [];
   allDosages: DrugDosage[] = [];
-  private _formGroup: FormGroup;
+  private _formGroup: UntypedFormGroup;
   private _loadDetails = false;
   private subscription: Subscription;
   constructor(
@@ -87,11 +87,11 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
   get loadDetails(): boolean {
     return this._loadDetails;
   }
-  get formGroup(): FormGroup {
+  get formGroup(): UntypedFormGroup {
     return this._formGroup;
   }
-  get purchaseOrderDetailFormArray(): FormArray {
-    return this.formGroup.get('purchaseOrderDetails') as FormArray;
+  get purchaseOrderDetailFormArray(): UntypedFormArray {
+    return this.formGroup.get('purchaseOrderDetails') as UntypedFormArray;
   }
   OnSelectedMedicineChange($event: MedicineMaster, rowIndex: number) {
     const hasValidMedicine = this.hasValidMedicine($event?.mid, rowIndex);

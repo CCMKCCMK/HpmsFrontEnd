@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
@@ -13,7 +13,7 @@ import { DoctorScheduleService } from '../services/doctor-schedule.service';
   providers: [DoctorScheduleService]
 })
 export class EditDoctorScheduleComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: DoctorsSchedule = <DoctorsSchedule>{};
   selectedScheduleDate: any;
   sendRemainder: boolean;

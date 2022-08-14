@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { DrugDosageService } from '../services/drug-dosage.service';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { DrugDosage } from '../model/drug-dosage.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -14,7 +14,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
   providers: [DrugDosageService]
 })
 export class DrugDosageComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: DrugDosage = <DrugDosage>{};
   @Input() set dataSource(value: any) {
     this.data = value;

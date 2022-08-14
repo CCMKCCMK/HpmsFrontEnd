@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { environment } from '@environments/environment';
 import { LanguageService } from '@shared/services/language.service';
 import { emailregex } from 'app-hpms/constants/App.Constants';
@@ -13,11 +13,11 @@ import { LoginService } from './services/login.service';
   providers: [LoginService]
 })
 export class LoginComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   titleAlert = '';
   userLogin: UserLogin;
   param = { productName: environment.productName };
-  constructor(private formBuilder: FormBuilder, private loginService: LoginService, private languageService: LanguageService) {}
+  constructor(private formBuilder: UntypedFormBuilder, private loginService: LoginService, private languageService: LanguageService) {}
 
   ngOnInit() {
     this.createForm();
@@ -44,7 +44,7 @@ export class LoginComponent implements OnInit {
   }
 
   get name() {
-    return this.formGroup.get('name') as FormControl;
+    return this.formGroup.get('name') as UntypedFormControl;
   }
 
   getErrorEmail() {

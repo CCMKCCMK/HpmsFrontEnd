@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { SnackBarService } from '@shared/services/snack.bar.service';
@@ -23,7 +23,7 @@ import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model'
 export class LaboratoryBillTemplateComponent implements OnInit {
   editItem: LaboratoryBillTemplate = <LaboratoryBillTemplate>{};
   allTests: InvoiceDropDown[] = [];
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   allPatients: PatientBooking[] = [];
   billDetails: LaboratoryBillTemplateDetail[];
@@ -37,7 +37,7 @@ export class LaboratoryBillTemplateComponent implements OnInit {
   }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private laboratoryBillsService: LaboratoryTemplateBillsService,
     private formBuilderService: HpmsFormBuilderService,
     private snackBarService: SnackBarService,
@@ -114,7 +114,7 @@ export class LaboratoryBillTemplateComponent implements OnInit {
   }
   ///////// This is new ////////
   get laboratoryBillDetailTemplates() {
-    return this.formGroup.get('laboratoryBillDetailTemplates') as FormArray;
+    return this.formGroup.get('laboratoryBillDetailTemplates') as UntypedFormArray;
   }
   ///////////End ////////////////
   getErrorMessage() {

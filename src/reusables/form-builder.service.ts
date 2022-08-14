@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { FormBuilder, Validators, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, Validators, UntypedFormGroup } from '@angular/forms';
 
 @Injectable({ providedIn: 'root' })
 export class HpmsFormBuilderService {
-  constructor(private formBuilder: FormBuilder) {}
-  getDrugForm(): FormGroup {
+  constructor(private formBuilder: UntypedFormBuilder) {}
+  getDrugForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       drugName: ['', [Validators.required]],
       manufactureDate: ['', [Validators.required]],
@@ -19,7 +19,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getOnlineBookingForm(): FormGroup {
+  getOnlineBookingForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       patientid: [''],
       patientPhone: [''],
@@ -38,7 +38,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getLaboratoryBillForm(): FormGroup {
+  getLaboratoryBillForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       billName: ['', [Validators.required]],
       contact: ['', [Validators.required]],
@@ -47,7 +47,7 @@ export class HpmsFormBuilderService {
     return formGroup;
   }
 
-  getMedicalBillForm(): FormGroup {
+  getMedicalBillForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       billName: ['', [Validators.required]],
       contact: ['', [Validators.required]],
@@ -55,7 +55,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getMedicalTestForm(): FormGroup {
+  getMedicalTestForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       testName: ['', [Validators.required]],
       displayName: ['', [Validators.required]],
@@ -64,7 +64,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getPrescriptionForm(): FormGroup {
+  getPrescriptionForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       patientId: ['', [Validators.required]],
       doctorName: [''],
@@ -73,7 +73,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getPrescriptionTemplateForm(): FormGroup {
+  getPrescriptionTemplateForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       templateName: ['', [Validators.required]],
       isActive: ['', [Validators.required]],
@@ -81,7 +81,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getStateForm(): FormGroup {
+  getStateForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       stateId: [''],
       name: ['', [Validators.required]],
@@ -89,14 +89,14 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getCityForm(): FormGroup {
+  getCityForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       cityId: [''],
       name: ['', [Validators.required]]
     });
     return formGroup;
   }
-  getHospitalRegistrationForm(): FormGroup {
+  getHospitalRegistrationForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       hospitalId: [''],
       hospitalName: ['', [Validators.required]],
@@ -114,7 +114,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getPharmacyRegistrationForm(): FormGroup {
+  getPharmacyRegistrationForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       name: ['', [Validators.required]],
       address: ['', [Validators.required]],
@@ -125,7 +125,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getLaboratoryRegistrationForm(): FormGroup {
+  getLaboratoryRegistrationForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       labName: ['', [Validators.required]],
       labAddress: ['', [Validators.required]],
@@ -136,7 +136,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getTaxMasterForm(): FormGroup {
+  getTaxMasterForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       taxName: ['', [Validators.required]],
       taxDescription: ['', [Validators.required]],
@@ -145,7 +145,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getPatientRegistrationFrom(): FormGroup {
+  getPatientRegistrationFrom(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       patientname: ['', [Validators.required]],
       dob: [''],
@@ -159,13 +159,13 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getDosageForm(): FormGroup {
+  getDosageForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       dosagePower: ['', [Validators.required]]
     });
     return formGroup;
   }
-  getBillEntityTypeConfigForm(): FormGroup {
+  getBillEntityTypeConfigForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       entitytype: ['', [Validators.required]],
       charge: [0, [Validators.required]],
@@ -173,13 +173,13 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getDrugFrequencyForm(): FormGroup {
+  getDrugFrequencyForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       frequency: ['', [Validators.required]]
     });
     return formGroup;
   }
-  getHospitalMasterForm(): FormGroup {
+  getHospitalMasterForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       reportid: ['', [Validators.required]],
       reportName: ['', [Validators.required]],
@@ -189,7 +189,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getHospitalReportDetailsForm(): FormGroup {
+  getHospitalReportDetailsForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       reportdetid: ['', [Validators.required]],
       reportid: ['', [Validators.required]],
@@ -202,21 +202,21 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getMedicalBillTemplateForm(): FormGroup {
+  getMedicalBillTemplateForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       templateName: ['', [Validators.required]],
       medicallBillDetailTemplates: this.formBuilder.array([])
     });
     return formGroup;
   }
-  getLaboratoryBillTemplateForm(): FormGroup {
+  getLaboratoryBillTemplateForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       templateName: ['', [Validators.required]],
       laboratoryBillDetailTemplates: this.formBuilder.array([])
     });
     return formGroup;
   }
-  getVendorForm(): FormGroup {
+  getVendorForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       vendorname: ['', [Validators.required]],
       isactive: [''],
@@ -329,7 +329,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getRichTextReportTemplateForm(): FormGroup {
+  getRichTextReportTemplateForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       rtid: [0],
       templatename: ['', [Validators.required]],
@@ -337,7 +337,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getRichTextReportForm(): FormGroup {
+  getRichTextReportForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       rtid: [0],
       reportname: ['', [Validators.required]],
@@ -346,7 +346,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getChangePasswordForm(): FormGroup {
+  getChangePasswordForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       password: ['', [Validators.required]],
       newPassword: ['', [Validators.required]],
@@ -395,7 +395,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getPatientLabTestBookingForm(): FormGroup {
+  getPatientLabTestBookingForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       patientid: [''],
       bookingstatus: ['', [Validators.required]],
@@ -407,7 +407,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getInPatientDoctorMapForm(): FormGroup {
+  getInPatientDoctorMapForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       patientid: [''],
       scheduledescription: [''],
@@ -416,7 +416,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getInPatientLabMapForm(): FormGroup {
+  getInPatientLabMapForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       patientid: [''],
       testname: [''],
@@ -426,7 +426,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getInPatientRadiologyMapForm(): FormGroup {
+  getInPatientRadiologyMapForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       patientid: [''],
       reportname: [''],
@@ -436,7 +436,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getInPatientScheduleForm(): FormGroup {
+  getInPatientScheduleForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       patientid: [''],
       admissiondate: [''],
@@ -451,7 +451,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getInPatientMtpForm(): FormGroup {
+  getInPatientMtpForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       dateofmtp: [''],
       gestationalge: [''],

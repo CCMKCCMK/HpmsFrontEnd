@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -16,7 +16,7 @@ import { TextEditorPrintingService } from '../../services/text-editor-printing.s
   providers: [TextEditorReportService, TextEditorReportTemplateService]
 })
 export class TextEditorReportComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: RichTextReport = <RichTextReport>{};
   allTemplates: RichTextReportTemplate[] = [];
   isenabled: boolean;

@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { MedicalTestService } from '../services/medical-test.service';
 import { LabMedicalTests } from '../model/lab-medical-tests';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
@@ -16,7 +16,7 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
   providers: [TaxMasterService]
 })
 export class MedicalTestComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   allTaxDetails: TaxMaster[] = [];
   selectedTax: number[];
   columnDefinition: GridColumns[] = [];

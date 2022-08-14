@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DoctorManagementService } from '../services/doctor-management.service';
@@ -11,7 +11,7 @@ import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
   providers: [DoctorManagementService]
 })
 export class EditDoctorComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: DoctorsMaster = <DoctorsMaster>{};
   isActive: boolean;
   @Input() set dataSource(value: any) {

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DoctorServiceMapService } from '../services/doctor-service-map.service';
@@ -17,7 +17,7 @@ import { Extension } from '@shared/extensions/extension';
   providers: [DoctorServiceMapService, HospitalSupportedService]
 })
 export class EditDoctorServiceMapComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   allDoctors: DoctorsMaster[] = [];
   allSupportedService: SupportedService[] = [];
   data: DoctorsServicesMap = <DoctorsServicesMap>{};

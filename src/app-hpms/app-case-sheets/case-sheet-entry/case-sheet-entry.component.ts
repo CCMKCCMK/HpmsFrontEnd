@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { CameraActions } from '@shared/custom-controls/camera-file-upload/model/camera-actions';
 import { CameraManagerService } from '@shared/custom-controls/camera-file-upload/service/camera-manager.service';
@@ -18,7 +18,7 @@ import { PatientCaseSheetService } from '../services/patient-case-sheet.service'
   providers: [PatientCaseSheetService]
 })
 export class CaseSheetEntryComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: PatientCaseSheet = <PatientCaseSheet>{};
   @Input() set dataSource(value: any) {
     this.data = value;

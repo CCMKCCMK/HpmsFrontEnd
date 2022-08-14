@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { Extension } from '@shared/extensions/extension';
 import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/services/vendor-management.service';
@@ -20,7 +20,7 @@ import { InventoryManagementService } from '../services/inventory-management.ser
   providers: [InventoryManagementService, InventoryTypeService, VendorManagementService]
 })
 export class EditInventoryComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: InventoryManagement = <InventoryManagement>{};
   @Input() set dataSource(value: any) {
     this.data = value;

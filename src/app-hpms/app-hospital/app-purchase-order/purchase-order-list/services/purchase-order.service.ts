@@ -8,13 +8,13 @@ import { Observable, of } from 'rxjs';
 import { PurchaseOrderMasterConstant } from '../constants/purchase-order-master.constant';
 import { PurchaseOrderMaster } from '../model/purchase-order-master.model';
 import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
-import { FormArray, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, Validators } from '@angular/forms';
 import { MedicineToPharmacy } from '../model/medicine-to-pharmacy.model';
 @Injectable()
 export class PurchaseOrderService {
   private _data: PurchaseOrderMaster;
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private baseService: BaseService,
     private snackBarService: SnackBarService,
     private helperService: HelperService
@@ -108,7 +108,7 @@ export class PurchaseOrderService {
       })
     );
   }
-  addPoDetailsRow(purchaseOrderDetailFormArray: FormArray) {
+  addPoDetailsRow(purchaseOrderDetailFormArray: UntypedFormArray) {
     purchaseOrderDetailFormArray.push(
       this.formBuilder.group({
         drugid: [0, [Validators.required]],

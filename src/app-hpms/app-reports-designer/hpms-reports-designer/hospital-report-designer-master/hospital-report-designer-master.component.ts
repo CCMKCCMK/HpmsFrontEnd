@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { HospitalReportDesignerMaster } from 'app-hpms/app-reports-designer/models/hospital-report-designer-master.model';
 import { HospitalReportDesignerMasterService } from 'app-hpms/app-reports-designer/services/hospital-report-designer-master.service';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { ReportDesignerConstant } from 'app-hpms/app-reports-designer/constants/report-designer-constants';
 import { GridAction, RoutePaths } from 'app-hpms/constants/App.Enums';
@@ -16,7 +16,7 @@ export class HospitalReportDesignerMasterComponent implements OnInit {
   editData: HospitalReportDesignerMaster = <HospitalReportDesignerMaster>{};
   _form: Object = { components: [] };
   isActive: boolean;
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   displayModal = false;
   constructor(
     private hospitalReportDesignerMasterService: HospitalReportDesignerMasterService,

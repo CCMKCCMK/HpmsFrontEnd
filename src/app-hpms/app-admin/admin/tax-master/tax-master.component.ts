@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { TaxMaster } from './model/tax-master.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { TaxMasterService } from './service/tax-master.service';
@@ -14,7 +14,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
   providers: [TaxMasterService]
 })
 export class TaxMasterComponent implements OnInit {
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   data: TaxMaster = <TaxMaster>{};
   isActive = true;
   @Input() set dataSource(value: TaxMaster) {

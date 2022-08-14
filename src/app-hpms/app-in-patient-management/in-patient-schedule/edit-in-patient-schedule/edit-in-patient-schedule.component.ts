@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { Disease } from 'app-hpms/app-admin/prescription-management/disease/Disease';
 import { InPatientSchedule } from 'app-hpms/app-in-patient-management/model/in-patient-schedule.model';
@@ -21,7 +21,7 @@ export class EditInPatientScheduleComponent implements OnInit {
   selectedDiagnosis: any;
   selectedAdmissionDate: any;
   selectedDischargeDate: any;
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
 
   @Input() set dataSource(value: any) {
     this.data = value;
