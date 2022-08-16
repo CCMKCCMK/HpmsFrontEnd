@@ -12,7 +12,7 @@ export class QrScannerService {
   qrScannerOpenResult(): Observable<any> {
     return this._openScanner.asObservable();
   }
-  setopenScannerCamera(scannerType: any) {
+  setOpenScannerCamera(scannerType: any) {
     this.scannerType = scannerType;
     this._openScanner.next(true);
   }

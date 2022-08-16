@@ -29,7 +29,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   ngOnInit() {
     this.initDefaultConfig();
   }
-  onModelValueChange() {
+  onModelValueChange($event) {
     const cloneDate = JSON.stringify(this.selectedDate);
     const nativeDate = Extension.ToEstDate(cloneDate);
     this.dateChange.emit(nativeDate);
@@ -37,7 +37,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   get datePickerConfig(): CustomDatePicker {
     return this._datePickerConfig;
   }
-  get dateFormat(){
+  get dateFormat() {
     return AppDateFormatt.EST;
   }
   private initDefaultConfig() {

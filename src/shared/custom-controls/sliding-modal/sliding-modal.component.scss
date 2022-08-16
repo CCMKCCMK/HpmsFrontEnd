@@ -6,11 +6,18 @@
     width: 100%;
   }
   .modal-body {
+    margin-bottom: 0.4rem !important;
     overflow: auto !important;
+    form {
+      margin: 0.4rem 0.4rem 0.4rem 0.4rem;
+    }
   }
   div.xl {
     .modal-dialog.modal-lg {
       width: 65rem;
     }
   }
+}
+.modal-title-border {
+  border-bottom: 0.15rem solid #0072a3;
 }

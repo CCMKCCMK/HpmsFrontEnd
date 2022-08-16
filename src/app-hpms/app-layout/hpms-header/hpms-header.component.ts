@@ -62,6 +62,6 @@ export class HpmsHeaderComponent implements OnInit {
     return this._showAbout;
   }
   OpenScanner($event: string) {
-    this.qrScannerService.setopenScannerCamera($event);
+    this.qrScannerService.setOpenScannerCamera($event);
   }
 }
