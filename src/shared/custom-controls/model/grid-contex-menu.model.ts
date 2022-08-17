@@ -3,4 +3,5 @@ export interface GridContextMenu {
   text: string;
   title: string;
   icon?: string;
+  menuCss?: string;
 }
