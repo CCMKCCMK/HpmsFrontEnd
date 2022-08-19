@@ -117,6 +117,6 @@ export class PatientRegistrationComponent implements OnInit {
     return qrContentArray.join(',');
   }
   downloadQrCode() {
-    this.patientCardPrintHelperService.print(this.data, PrintAction.open);
+    this.patientCardPrintHelperService.printSingleCard(this.data, PrintAction.open);
   }
 }

@@ -25,7 +25,7 @@ export class PatientCardPrintHelperService {
       printingCard.qrContent = this.getQrCodeContent(data);
       printingCard.useQr = true;
       const fileName = `patient_${this.data?.patientid}_${this.data?.patientname}.pdf`;
-      this.hpmsPrintingService.printSingleCardDetails(printingCard, action, fileName);
+      this.hpmsPrintingService.printMultipleCards([printingCard], action, fileName);
     });
   }
   printMultipleCard(datas: PatientRegistration[], action: PrintAction) {
