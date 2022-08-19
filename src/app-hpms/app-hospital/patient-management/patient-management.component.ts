@@ -120,6 +120,9 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
       }
     }
   }
+  DownloadCards() {
+    this.patientCardPrintHelperService.printMultipleCard(this.allGridData, PrintAction.download);
+  }
   private scannerSearchOperation() {
     if (this.qrCodeScannerSearchType === QrCodeScannerType.PatientBooking) {
       this.openBookingDialog();
@@ -189,6 +192,6 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
       });
   }
   private downloadCard() {
-    this.patientCardPrintHelperService.print(this.editPatient, PrintAction.download);
+    this.patientCardPrintHelperService.printSingleCard(this.editPatient, PrintAction.download);
   }
 }

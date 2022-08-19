@@ -1,6 +1,7 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Patient'" (searchClick)="searchItems($event)"></hpms-filter-items>
+    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Patient'" (searchClick)="searchItems($event)">
+    </hpms-filter-items>
   </div>
 </div>
 <div class="clr-row">
@@ -21,52 +22,34 @@
             View History
             <clr-icon shape="video-camera"></clr-icon>
           </button>
+          <button (click)="DownloadCards()" class="btn btn-sm btn-success-outline pull-right"
+            *ngIf="allGridData && allGridData.length > 0">
+            Download Cards
+            <clr-icon shape="download"></clr-icon>
+          </button>
         </div>
         <div class="card-text">
-          <hpms-grid
-            *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
-            [dataSource]="allGridData"
-            (gridRowSelect)="onGridRowSelect($event)"
-            [columns]="columnDefinition"
-            [contextMenuItems]="contextMenuItems"
-          >
+          <hpms-grid *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
+            [dataSource]="allGridData" (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition"
+            [contextMenuItems]="contextMenuItems">
           </hpms-grid>
         </div>
       </div>
     </div>
   </div>
 </div>
-<hpms-sliding-modal
-  [displayModal]="modalId === 'patientRegister'"
-  [modalId]="'patientRegister'"
-  [modalTitle]="'Patient Registration'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-patient-registration
-    *ngIf="modalId === 'patientRegister'"
-    [dataSource]="editPatient"
-  ></hpms-patient-registration>
+<hpms-sliding-modal [displayModal]="modalId === 'patientRegister'" [modalId]="'patientRegister'"
+  [modalTitle]="'Patient Registration'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  <hpms-patient-registration *ngIf="modalId === 'patientRegister'" [dataSource]="editPatient">
+  </hpms-patient-registration>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  [displayModal]="showBooking"
-  [modalId]="'patientBooking'"
-  [modalTitle]="'Patient Booking'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-online-booking *ngIf="showBooking" [dataSource]="patientBooking" (closeEdit)="onModalClose($event)"></hpms-online-booking>
+<hpms-sliding-modal [displayModal]="showBooking" [modalId]="'patientBooking'" [modalTitle]="'Patient Booking'"
+  [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  <hpms-online-booking *ngIf="showBooking" [dataSource]="patientBooking" (closeEdit)="onModalClose($event)">
+  </hpms-online-booking>
 </hpms-sliding-modal>
-<hpms-sliding-modal
-  [displayModal]="modalId === 'patientHistory'"
-  [modalId]="'patientHistory'"
-  [modalTitle]="'Patient History'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose($event)"
->
+<hpms-sliding-modal [displayModal]="modalId === 'patientHistory'" [modalId]="'patientHistory'"
+  [modalTitle]="'Patient History'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
   <hpms-view-patient-history *ngIf="modalId === 'patientHistory'" [dataSource]="patientId"></hpms-view-patient-history>
 </hpms-sliding-modal>
 <hpms-scanner *ngIf="openScanner" [OpenScannerWindow]="openScanner" (scannedText)="scannedText($event)"></hpms-scanner>
