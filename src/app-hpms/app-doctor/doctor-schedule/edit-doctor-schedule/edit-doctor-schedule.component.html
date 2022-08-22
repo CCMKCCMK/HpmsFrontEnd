@@ -24,9 +24,8 @@
             </hpms-custom-date-picker>
         </div>
     </div>
-    <clr-checkbox-wrapper>
-        <input type="checkbox" clrCheckbox name="isActive" formControlName="sendremainder"
-            [(ngModel)]="sendRemainder" />
+    <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isActive" formControlName="sendremainder" [(ngModel)]="sendRemainder" />
         <label>Send Remainder</label>
-    </clr-checkbox-wrapper>
+    </clr-toggle-wrapper>
 </form>

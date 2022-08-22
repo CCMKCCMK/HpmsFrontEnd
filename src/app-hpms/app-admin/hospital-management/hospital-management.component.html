@@ -21,11 +21,11 @@
               {{ getErrorMessage() }}
             </clr-control-error>
           </clr-input-container>
-          <clr-checkbox-wrapper>
-            <input type="checkbox" clrCheckbox name="isoCertified" formControlName="isoCertified" required
+          <clr-toggle-wrapper>
+            <input type="checkbox" clrToggle name="isoCertified" formControlName="isoCertified" required
               [(ngModel)]="isoCertified" />
             <label>ISO Certified</label>
-          </clr-checkbox-wrapper>
+          </clr-toggle-wrapper>
           <div>
             <br />
             <button type="button" (click)="fileInput.click()">Choose Hospital Logo</button>
@@ -65,10 +65,10 @@
             <label>Additional Quote </label>
             <input clrInput placeholder="Additional Quote" type="text" formControlName="quote2" />
           </clr-input-container>
-          <clr-checkbox-wrapper>
-            <input type="checkbox" clrCheckbox name="isActive" formControlName="isActive" [(ngModel)]="isActive" />
+          <clr-toggle-wrapper>
+            <input type="checkbox" clrToggle name="isActive" formControlName="isActive" [(ngModel)]="isActive" />
             <label>Is Active</label>
-          </clr-checkbox-wrapper>
+          </clr-toggle-wrapper>
           <clr-input-container>
             <label>Certification</label>
             <input clrInput placeholder="Certification" type="text" formControlName="certification" />

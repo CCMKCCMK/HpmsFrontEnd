@@ -1,5 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <clr-icon shape="floppy"></clr-icon> Save
+  </button>
   <div class="clr-row">
     <div class="clr-col-md-4">
       <clr-input-container>
@@ -25,27 +27,20 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-6">
-      <clr-checkbox-wrapper class="cs-checkbox">
-        <input
-          type="checkbox"
-          clrCheckbox
-          id="useCameraUpload"
-          name="useCameraUpload"
-          #useCameraUpload
-          (change)="onCameraUploadChange($event)"
-        />
+      <clr-toggle-wrapper class="cs-checkbox">
+        <input type="checkbox" clrToggle id="useCameraUpload" name="useCameraUpload" #useCameraUpload
+          (change)="onCameraUploadChange($event)" />
         <label>Use Camera Upload</label>
-      </clr-checkbox-wrapper>
+      </clr-toggle-wrapper>
       <div *ngIf="!useCameraUpload">
-        <button type="button" class="btn btn-icon" (click)="fileInput.click()"><clr-icon shape="upload"></clr-icon></button>
+        <button type="button" class="btn btn-icon" (click)="fileInput.click()">
+          <clr-icon shape="upload"></clr-icon>
+        </button>
         <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
         <img class="logo-preview logo-margin" [src]="urlData" *ngIf="urlData" />
       </div>
-      <hpms-camera-file-upload
-        *ngIf="useCameraUpload"
-        [displayVideo]="useCameraUpload"
-        (selectedItems)="capturedItems($event)"
-      ></hpms-camera-file-upload>
+      <hpms-camera-file-upload *ngIf="useCameraUpload" [displayVideo]="useCameraUpload"
+        (selectedItems)="capturedItems($event)"></hpms-camera-file-upload>
     </div>
 
     <div class="clr-col-md-4">

@@ -1,11 +1,14 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <clr-icon shape="floppy"></clr-icon> Save
+  </button>
   <div class="clr-row">
     <div class="clr-col-md-8">
       <clr-input-container>
         <label>Name</label>
         <input clrInput placeholder="Name" type="text" formControlName="medicinename" />
-        <clr-control-error *ngIf="!formGroup.controls['medicinename'].valid && formGroup.controls['medicinename'].touched">
+        <clr-control-error
+          *ngIf="!formGroup.controls['medicinename'].valid && formGroup.controls['medicinename'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-input-container>
@@ -21,10 +24,10 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-8">
-      <clr-checkbox-wrapper>
-        <input type="checkbox" clrCheckbox name="isactive" formControlName="isactive" />
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isactive" formControlName="isactive" />
         <label>Is Active</label>
-      </clr-checkbox-wrapper>
+      </clr-toggle-wrapper>
     </div>
   </div>
 </form>

@@ -25,12 +25,8 @@
           <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
             <div class="clr-row">
               <div class="clr-col-md-12">
-                <button
-                  type="button"
-                  *ngIf="editPrescription && editPrescription.prescId > 0"
-                  class="btn btn-sm btn-info-outline pull-right"
-                  (click)="onPrint()"
-                >
+                <button type="button" *ngIf="editPrescription && editPrescription.prescId > 0"
+                  class="btn btn-sm btn-info-outline pull-right" (click)="onPrint()">
                   <clr-icon shape="printer"></clr-icon>
                   Print
                 </button>
@@ -44,16 +40,17 @@
                 <clr-input-container>
                   <label>Template Name</label>
                   <input clrInput placeholder="Template Name" type="text" formControlName="templateName" />
-                  <clr-control-error *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched">
+                  <clr-control-error
+                    *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched">
                     {{ getErrorMessage() }}
                   </clr-control-error>
                 </clr-input-container>
               </div>
               <div class="clr-col-md-4" id="isActive">
-                <clr-checkbox-wrapper>
-                  <input type="checkbox" clrCheckbox name="isActive" formControlName="isActive" required />
+                <clr-toggle-wrapper>
+                  <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required />
                   <label>Is Active</label>
-                </clr-checkbox-wrapper>
+                </clr-toggle-wrapper>
               </div>
             </div>
             <div class="clr-row" *ngIf="isDetailsLoaded">
@@ -63,46 +60,36 @@
                 <table class="table">
                   <tbody>
                     <td class="item-Select-column">
-                      <hpms-app-select-search
-                        [dataSource]="allDrugs"
-                        [optionKeys]="optionKeys"
-                        (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
-                      >
+                      <hpms-app-select-search [dataSource]="allDrugs" [optionKeys]="optionKeys"
+                        (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
                       </hpms-app-select-search>
                     </td>
                     <td class="details-input-column-one">
                       <clr-input-container>
-                        <input
-                          class="details-input-value-one"
-                          [(ngModel)]="quantity"
-                          [ngModelOptions]="{ standalone: true }"
-                          clrInput
-                          placeholder="Quantity"
-                          type="number"
-                          min="1"
-                        />
+                        <input class="details-input-value-one" [(ngModel)]="quantity"
+                          [ngModelOptions]="{ standalone: true }" clrInput placeholder="Quantity" type="number"
+                          min="1" />
                       </clr-input-container>
                     </td>
                     <td class="presc-column">
                       <clr-select-container class="frequency-margin">
-                        <select clrSelect name="frequency" [(ngModel)]="selectedFrequency" [ngModelOptions]="{ standalone: true }">
+                        <select clrSelect name="frequency" [(ngModel)]="selectedFrequency"
+                          [ngModelOptions]="{ standalone: true }">
                           <option value="-1" selected>None</option>
-                          <option *ngFor="let item of allFrequency" [ngValue]="item.frequency">{{ item.frequency }}</option>
+                          <option *ngFor="let item of allFrequency" [ngValue]="item.frequency">{{ item.frequency }}
+                          </option>
                         </select>
                       </clr-select-container>
                     </td>
                     <td class="presc-column">
                       <clr-textarea-container class="instruction-margin">
-                        <textarea
-                          clrTextarea
-                          placeholder="Instructions"
-                          [(ngModel)]="instructions"
-                          [ngModelOptions]="{ standalone: true }"
-                        ></textarea>
+                        <textarea clrTextarea placeholder="Instructions" [(ngModel)]="instructions"
+                          [ngModelOptions]="{ standalone: true }"></textarea>
                       </clr-textarea-container>
                     </td>
                     <td class="btn-remove-column">
-                      <button type="button" title="Add new Drug" class="btn btn-sm btn-primary-outline pull-right" (click)="addDrug()">
+                      <button type="button" title="Add new Drug" class="btn btn-sm btn-primary-outline pull-right"
+                        (click)="addDrug()">
                         <clr-icon shape="plus"></clr-icon>
                         Add New Drug
                       </button>
@@ -124,9 +111,11 @@
                     </tr>
                   </thead>
                   <tbody formArrayName="prescriptionTemplateDetails">
-                    <tr *ngFor="let item of prescriptionTemplateDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
+                    <tr *ngFor="let item of prescriptionTemplateDetails.controls; let pointIndex = index"
+                      [formGroupName]="pointIndex">
                       <td class="btn-remove-column">
-                        <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline" (click)="deleteDrug(pointIndex)">
+                        <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline"
+                          (click)="deleteDrug(pointIndex)">
                           <clr-icon shape="times-circle"></clr-icon>
                         </button>
                       </td>
@@ -155,13 +144,7 @@
     </div>
   </div>
 </div>
-<hpms-sliding-modal
-  [displayModal]="modalId === 'frequencyModal'"
-  [modalId]="'frequencyModal'"
-  [modalTitle]="'Frequency'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose()"
->
+<hpms-sliding-modal [displayModal]="modalId === 'frequencyModal'" [modalId]="'frequencyModal'"
+  [modalTitle]="'Frequency'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose()">
   <hpms-drug-frequency [dataSource]="frequency" *ngIf="modalId === 'frequencyModal'"></hpms-drug-frequency>
 </hpms-sliding-modal>

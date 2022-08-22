@@ -1,5 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <clr-icon shape="floppy"></clr-icon> Save
+  </button>
   <clr-input-container>
     <label>Name</label>
     <input clrInput placeholder="Name" type="text" formControlName="vendorname" />
@@ -17,7 +19,8 @@
   <clr-textarea-container>
     <label>Address</label>
     <textarea clrTextarea placeholder="Address" formControlName="vendoraddress"></textarea>
-    <clr-control-error *ngIf="!formGroup.controls['vendoraddress'].valid && formGroup.controls['vendoraddress'].touched">
+    <clr-control-error
+      *ngIf="!formGroup.controls['vendoraddress'].valid && formGroup.controls['vendoraddress'].touched">
       {{ getErrorMessage() }}
     </clr-control-error>
   </clr-textarea-container>
@@ -25,8 +28,8 @@
     <label>Notes</label>
     <textarea clrTextarea placeholder="Notes" formControlName="vendornotes"></textarea>
   </clr-textarea-container>
-  <clr-checkbox-wrapper>
-    <input type="checkbox" clrCheckbox name="isactive" formControlName="isactive" [(ngModel)]="isActive" />
+  <clr-toggle-wrapper>
+    <input type="checkbox" clrToggle name="isactive" formControlName="isactive" [(ngModel)]="isActive" />
     <label>Is Active</label>
-  </clr-checkbox-wrapper>
+  </clr-toggle-wrapper>
 </form>

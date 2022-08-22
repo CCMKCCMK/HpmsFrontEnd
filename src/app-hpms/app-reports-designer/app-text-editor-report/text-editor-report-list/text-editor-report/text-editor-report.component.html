@@ -1,5 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <clr-icon shape="floppy"></clr-icon> Save
+  </button>
   <button type="button" *ngIf="enableReportPrint" class="btn btn-sm btn-primary-outline pull-right" (click)="print()">
     <clr-icon shape="download"></clr-icon> Download
   </button>
@@ -23,12 +25,9 @@
       </clr-input-container>
     </div>
     <div class="clr-col-md-6 report-select" *ngIf="!isEdit">
-      <hpms-app-select-search
-        [dataSource]="allTemplates"
-        [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
-        [placeHolder]="'Select Template'"
-        (OnSelectedItemChange)="OnSelectedTemplateChange($event)"
-      >
+      <hpms-app-select-search [dataSource]="allTemplates"
+        [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }" [placeHolder]="'Select Template'"
+        (OnSelectedItemChange)="OnSelectedTemplateChange($event)">
       </hpms-app-select-search>
     </div>
   </div>
@@ -42,43 +41,21 @@
 </form>
 <div class="clr-row">
   <div class="clr-col-6">
-    <clr-checkbox-wrapper class="cs-checkbox">
-      <input
-        type="checkbox"
-        clrCheckbox
-        id="usePatientSignature"
-        name="usePatientSignature"
-        #usePatientSignature
-        [(ngModel)]="usePatientSign"
-        (change)="onUsePatientSignature($event)"
-      />
+    <clr-toggle-wrapper class="cs-checkbox">
+      <input type="checkbox" clrToggle id="usePatientSignature" name="usePatientSignature" #usePatientSignature
+        [(ngModel)]="usePatientSign" (change)="onUsePatientSignature($event)" />
       <label>Use Patient Signature</label>
-    </clr-checkbox-wrapper>
-    <hpms-signature-pad
-      #patientSignature
-      [defaultSign]="patientSignatureUrl"
-      (signatureClick)="onPatienSignatureClick($event)"
-      *ngIf="usePatientSign"
-    ></hpms-signature-pad>
+    </clr-toggle-wrapper>
+    <hpms-signature-pad #patientSignature [defaultSign]="patientSignatureUrl"
+      (signatureClick)="onPatienSignatureClick($event)" *ngIf="usePatientSign"></hpms-signature-pad>
   </div>
   <div class="clr-col-6">
-    <clr-checkbox-wrapper class="cs-checkbox">
-      <input
-        type="checkbox"
-        clrCheckbox
-        id="useDoctorSignature"
-        name="useDoctorSignature"
-        #useDoctorSignature
-        [(ngModel)]="useDoctorSign"
-        (change)="onUseDoctorSignature($event)"
-      />
+    <clr-toggle-wrapper class="cs-checkbox">
+      <input type="checkbox" clrToggle id="useDoctorSignature" name="useDoctorSignature" #useDoctorSignature
+        [(ngModel)]="useDoctorSign" (change)="onUseDoctorSignature($event)" />
       <label>Use Doctor Signature</label>
-    </clr-checkbox-wrapper>
-    <hpms-signature-pad
-      #doctorSignature
-      [defaultSign]="doctorSignatureUrl"
-      (signatureClick)="onDoctorSignatureClick($event)"
-      *ngIf="useDoctorSign"
-    ></hpms-signature-pad>
+    </clr-toggle-wrapper>
+    <hpms-signature-pad #doctorSignature [defaultSign]="doctorSignatureUrl"
+      (signatureClick)="onDoctorSignatureClick($event)" *ngIf="useDoctorSign"></hpms-signature-pad>
   </div>
 </div>

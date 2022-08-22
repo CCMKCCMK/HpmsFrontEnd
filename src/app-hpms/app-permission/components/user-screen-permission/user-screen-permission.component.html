@@ -42,38 +42,37 @@
 
   </div>
   <div class="clr-col-md-2">
-    <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="checkReadAll" required value="false" (change)="changeReadAll($event)" />
+    <clr-toggle-wrapper>
+      <input type="checkbox" clrToggle name="checkReadAll" required value="false" (change)="changeReadAll($event)" />
       <label>
         <clr-icon shape="eye"></clr-icon>
       </label>
-    </clr-checkbox-wrapper>
+    </clr-toggle-wrapper>
   </div>
   <div class="clr-col-md-2">
-    <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="checkWriteAll" required value="false"
-        (change)="changeWriteAll($event)" />
+    <clr-toggle-wrapper>
+      <input type="checkbox" clrToggle name="checkWriteAll" required value="false" (change)="changeWriteAll($event)" />
       <label>
         <clr-icon shape="pencil"></clr-icon>
       </label>
-    </clr-checkbox-wrapper>
+    </clr-toggle-wrapper>
   </div>
   <div class="clr-col-md-2">
-    <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="checkDeleteAll" required value="false"
+    <clr-toggle-wrapper>
+      <input type="checkbox" clrToggle name="checkDeleteAll" required value="false"
         (change)="changeDeleteAll($event)" />
       <label>
         <clr-icon shape="trash"></clr-icon>
       </label>
-    </clr-checkbox-wrapper>
+    </clr-toggle-wrapper>
   </div>
   <div class="clr-col-md-2">
-    <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="checkEditAll" required value="false" (change)="changeEditAll($event)" />
+    <clr-toggle-wrapper>
+      <input type="checkbox" clrToggle name="checkEditAll" required value="false" (change)="changeEditAll($event)" />
       <label>
         <clr-icon shape="note"></clr-icon>
       </label>
-    </clr-checkbox-wrapper>
+    </clr-toggle-wrapper>
   </div>
 </div>
 <div class="clr-row" *ngFor="let item of dataSource">
@@ -81,23 +80,23 @@
     <label>{{ item.screenName }}</label>
   </div>
   <div class="clr-col-md-2">
-    <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="readAccess" [(ngModel)]="item.readAccess" />
-    </clr-checkbox-wrapper>
+    <clr-toggle-wrapper>
+      <input type="checkbox" clrToggle name="readAccess" [(ngModel)]="item.readAccess" />
+    </clr-toggle-wrapper>
   </div>
   <div class="clr-col-md-2">
-    <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="writeAccess" [(ngModel)]="item.writeAccess" />
-    </clr-checkbox-wrapper>
+    <clr-toggle-wrapper>
+      <input type="checkbox" clrToggle name="writeAccess" [(ngModel)]="item.writeAccess" />
+    </clr-toggle-wrapper>
   </div>
   <div class="clr-col-md-2">
-    <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="deleteAccess" [(ngModel)]="item.deleteAccess" />
-    </clr-checkbox-wrapper>
+    <clr-toggle-wrapper>
+      <input type="checkbox" clrToggle name="deleteAccess" [(ngModel)]="item.deleteAccess" />
+    </clr-toggle-wrapper>
   </div>
   <div class="clr-col-md-2">
-    <clr-checkbox-wrapper>
-      <input type="checkbox" clrCheckbox name="editAccess" [(ngModel)]="item.editAccess" />
-    </clr-checkbox-wrapper>
+    <clr-toggle-wrapper>
+      <input type="checkbox" clrToggle name="editAccess" [(ngModel)]="item.editAccess" />
+    </clr-toggle-wrapper>
   </div>
 </div>

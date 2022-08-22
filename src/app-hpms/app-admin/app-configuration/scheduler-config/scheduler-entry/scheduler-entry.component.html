@@ -1,11 +1,14 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <clr-icon shape="floppy"></clr-icon> Save
+  </button>
   <div class="clr-row">
     <div class="clr-col-md-6">
       <clr-input-container>
         <label>Scheduler Name</label>
         <input clrInput placeholder="Name" type="text" formControlName="schedulername" />
-        <clr-control-error *ngIf="!formGroup.controls['schedulername'].valid && formGroup.controls['schedulername'].touched">
+        <clr-control-error
+          *ngIf="!formGroup.controls['schedulername'].valid && formGroup.controls['schedulername'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-input-container>
@@ -42,16 +45,17 @@
       <clr-input-container>
         <label>Mail Subject</label>
         <input clrInput placeholder="Mail Subject" type="text" formControlName="mailsubject" />
-        <clr-control-error *ngIf="!formGroup.controls['mailsubject'].valid && formGroup.controls['mailsubject'].touched">
+        <clr-control-error
+          *ngIf="!formGroup.controls['mailsubject'].valid && formGroup.controls['mailsubject'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-input-container>
     </div>
     <div class="clr-col-md-6">
-      <clr-checkbox-wrapper class="lr-checkbox">
-        <input type="checkbox" clrCheckbox name="isenabled" formControlName="isenabled" [(ngModel)]="isenabled" />
+      <clr-toggle-wrapper class="lr-checkbox">
+        <input type="checkbox" clrToggle name="isenabled" formControlName="isenabled" [(ngModel)]="isenabled" />
         <label>Is Enabled</label>
-      </clr-checkbox-wrapper>
+      </clr-toggle-wrapper>
     </div>
   </div>
 </form>

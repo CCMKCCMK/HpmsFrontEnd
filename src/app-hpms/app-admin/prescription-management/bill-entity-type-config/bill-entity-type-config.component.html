@@ -16,9 +16,9 @@
             {{ getErrorMessage() }}
         </clr-control-error>
     </clr-input-container>
-    <clr-checkbox-wrapper>
-        <input type="checkbox" clrCheckbox name="isdeleted" formControlName="isdeleted" required
+    <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isdeleted" formControlName="isdeleted" required
             [(ngModel)]="isDeleted" />
         <label>Is Active</label>
-    </clr-checkbox-wrapper>
+    </clr-toggle-wrapper>
 </form>

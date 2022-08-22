@@ -73,11 +73,11 @@
           <label>SPO2</label>
           <input type="text" clrInput formControlName="spo2" placeholder="Spo2" />
         </clr-input-container>
-        <clr-checkbox-wrapper>
-          <input type="checkbox" clrCheckbox name="isInPatient" required value="false" [(ngModel)]="isInPatient" />
+        <clr-toggle-wrapper>
+          <input type="checkbox" clrToggle formControlName="isInPatient" name="isInPatient" required value="false"
+            [(ngModel)]="isInPatient" />
           <label><strong>In Patient</strong></label>
-        </clr-checkbox-wrapper>
-
+        </clr-toggle-wrapper>
         <clr-input-container>
           <label>Consulting Room</label>
           <input type="text" clrInput [readonly]="isInPatient" formControlName="consultingroom"

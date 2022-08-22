@@ -1,5 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <clr-icon shape="floppy"></clr-icon> Save
+  </button>
   <div class="clr-row">
     <div class="clr-col-md-4">
       <clr-input-container>
@@ -11,13 +13,9 @@
       </clr-input-container>
     </div>
     <div class="clr-col-md-4 ivy-select">
-      <hpms-app-select-search
-        *ngIf="inventoryTypeList && inventoryTypeList.length > 0"
-        [dataSource]="inventoryTypeList"
-        [optionKeys]="{ textField: 'name', valueField: 'ivytypeid' }"
-        [defaultSelectedItem]="selectedInventoryType"
-        (OnSelectedItemChange)="onSelectedInventoryType($event)"
-      >
+      <hpms-app-select-search *ngIf="inventoryTypeList && inventoryTypeList.length > 0" [dataSource]="inventoryTypeList"
+        [optionKeys]="{ textField: 'name', valueField: 'ivytypeid' }" [defaultSelectedItem]="selectedInventoryType"
+        (OnSelectedItemChange)="onSelectedInventoryType($event)">
       </hpms-app-select-search>
     </div>
     <div class="clr-col-md-4">
@@ -29,13 +27,8 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <hpms-custom-date-picker
-        [isRequired]="true"
-        formControlName="manufacturigdate"
-        [placeholder]="'Purchase Date'"
-        [selectedDate]="purchaseDate"
-        (dateChange)="purchaseDateChange($event)"
-      ></hpms-custom-date-picker>
+      <hpms-custom-date-picker [isRequired]="true" formControlName="manufacturigdate" [placeholder]="'Purchase Date'"
+        [selectedDate]="purchaseDate" (dateChange)="purchaseDateChange($event)"></hpms-custom-date-picker>
     </div>
     <div class="clr-col-md-4">
       <clr-input-container>
@@ -52,29 +45,20 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4 ivy-select">
-      <hpms-app-select-search
-        *ngIf="vendorList && vendorList.length > 0"
-        [dataSource]="vendorList"
-        [optionKeys]="{ textField: 'text', valueField: 'value' }"
-        [defaultSelectedItem]="selectedVendor"
-        (OnSelectedItemChange)="onSelectedVendor($event)"
-      >
+      <hpms-app-select-search *ngIf="vendorList && vendorList.length > 0" [dataSource]="vendorList"
+        [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedVendor"
+        (OnSelectedItemChange)="onSelectedVendor($event)">
       </hpms-app-select-search>
     </div>
     <div class="clr-col-md-4">
-      <clr-checkbox-wrapper class="ivy-checkbox">
-        <input type="checkbox" clrCheckbox name="isfaulted" formControlName="isfaulted" [(ngModel)]="isFaulted" />
+      <clr-toggle-wrapper class="ivy-checkbox">
+        <input type="checkbox" clrToggle name="isfaulted" formControlName="isfaulted" [(ngModel)]="isFaulted" />
         <label>Is Faulted</label>
-      </clr-checkbox-wrapper>
+      </clr-toggle-wrapper>
     </div>
     <div class="clr-col-md-4">
-      <hpms-custom-date-picker
-        [isRequired]="true"
-        formControlName="faulteddate"
-        [placeholder]="'Faulted On'"
-        [selectedDate]="faultedDate"
-        (dateChange)="faultedDateChange($event)"
-      ></hpms-custom-date-picker>
+      <hpms-custom-date-picker [isRequired]="true" formControlName="faulteddate" [placeholder]="'Faulted On'"
+        [selectedDate]="faultedDate" (dateChange)="faultedDateChange($event)"></hpms-custom-date-picker>
     </div>
   </div>
   <div class="clr-row">
@@ -91,14 +75,16 @@
       </clr-textarea-container>
     </div>
     <div class="clr-col-md-6">
-      <button type="button" class="btn btn-sm btn-primary-outline scanner-margin" *ngIf="!allowCamera" (click)="openCamera()">
+      <button type="button" class="btn btn-sm btn-primary-outline scanner-margin" *ngIf="!allowCamera"
+        (click)="openCamera()">
         <clr-icon shape="video-camera"></clr-icon>Capture Files
       </button>
     </div>
   </div>
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <hpms-camera-file-upload [displayVideo]="allowCamera" (selectedItems)="onCaptureItems($event)"></hpms-camera-file-upload>
+      <hpms-camera-file-upload [displayVideo]="allowCamera" (selectedItems)="onCaptureItems($event)">
+      </hpms-camera-file-upload>
     </div>
   </div>
 </form>
