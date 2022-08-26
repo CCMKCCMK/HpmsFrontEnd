@@ -464,4 +464,42 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getHospitalBlockForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      blockid: [''],
+      blockname: ['']
+    });
+    return formGroup;
+  }
+  getHospitalFloorForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      floorid: [''],
+      floorname: [''],
+      isActive: ['']
+    });
+    return formGroup;
+  }
+  getHospitalWardForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      wardid: [''],
+      wardname: [''],
+      wardtype: [''],
+      maxbeds: [''],
+      chargeperday: [''],
+      isActive: ['']
+    });
+    return formGroup;
+  }
+  getHospitalBedForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      bedid: [''],
+      bedno: [''],
+      wardid: [''],
+      maxbeds: [''],
+      bedtype: [''],
+      chargeperday: [''],
+      isActive: ['']
+    });
+    return formGroup;
+  }
 }

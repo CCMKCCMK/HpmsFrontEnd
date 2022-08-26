@@ -75,11 +75,6 @@ export class ViewLaboratoryBillTemplateComponent extends BaseFields implements O
     }
     this.openDialog(false, true);
   }
-  private defineGridConfig() {
-    this.laboratoryTemplateBillsService.getGridSettings().subscribe(column => {
-      this.columnDefinition = column;
-    });
-  }
   loadLaboratoryBill() {
     this.allGridData = [];
     this.laboratoryTemplateBillsService.loadLaboratoryBills(this.queryFilterAttribute, this.filterValue).subscribe(req => {
@@ -119,6 +114,11 @@ export class ViewLaboratoryBillTemplateComponent extends BaseFields implements O
     }
   }
 
+  private defineGridConfig() {
+    this.laboratoryTemplateBillsService.getGridSettings().subscribe(column => {
+      this.columnDefinition = column;
+    });
+  }
   private loadDefault() {
     this.contextMenuItems = this.hpmsContextMenuService.LaboratoryBillTemplate;
     this.searchList = SearchMedicineAndLabTemplate;

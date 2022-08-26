@@ -1,1 +1,24 @@
-<p>edit-hospital-floor works!</p>
+<clr-select-container>
+    <label>Select Block</label>
+    <select clrSelect name="blockid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
+        <option value="-1">None</option>
+        <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }} {{
+            item.blockname
+            }}</option>
+    </select>
+</clr-select-container>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+    </button>
+    <clr-input-container>
+        <input clrInput placeholder="Floor Name/No" type="text" formControlName="floorname" />
+        <clr-control-error *ngIf="!formGroup.controls['floorname'].valid && formGroup.controls['floorname'].touched">
+            {{ getErrorMessage() | translate }}
+        </clr-control-error>
+    </clr-input-container>
+    <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required [(ngModel)]="isActive" />
+        <label>Is Active</label>
+    </clr-toggle-wrapper>
+</form>

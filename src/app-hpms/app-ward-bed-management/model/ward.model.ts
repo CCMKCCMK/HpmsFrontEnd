@@ -1,9 +1,11 @@
 export interface Ward {
-    wardid: number;
-    floorid: number | null;
-    wardname: string;
-    wardtype: number | null;
-    chargeperday: number | null;
-    maxbeds: number | null;
-    isdeleted: boolean | null;
+  wardid: number;
+  floorid: number | null;
+  wardname: string;
+  wardtype: number | null;
+  chargeperday: number | null;
+  maxbeds: number | null;
+  isdeleted: boolean | null;
+  floorName?: string;
+  isActive?: boolean;
 }

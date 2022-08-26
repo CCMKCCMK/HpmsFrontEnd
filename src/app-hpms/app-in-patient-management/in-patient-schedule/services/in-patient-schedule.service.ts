@@ -7,6 +7,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { InPatientSchedule } from 'app-hpms/app-in-patient-management/model/in-patient-schedule.model';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 @Injectable()
 export class InPatientScheduleService {
   private _data: InPatientSchedule;
@@ -20,10 +21,10 @@ export class InPatientScheduleService {
     return this.baseService.post(ApiUrl.InPatient.InPatientSchedule.save, data).pipe(
       map(() => {
         this._data = data;
-        this.snackBarService.successNotification('Notification', '');
+        this.snackBarService.successNotification('Save', GlobalMessageConstants.message.success.saveSuccessFull);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.saveError);
       })
     );
   }
@@ -31,7 +32,7 @@ export class InPatientScheduleService {
     const url = `${ApiUrl.InPatient.InPatientSchedule.all}/${patientId}`;
     return this.baseService.get<InPatientSchedule[]>(url).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
@@ -43,7 +44,7 @@ export class InPatientScheduleService {
     return this.baseService.get<InPatientSchedule>(url).pipe(
       tap(response => (this._data = response)),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
@@ -51,10 +52,10 @@ export class InPatientScheduleService {
     const url = ApiUrl.InPatient.InPatientSchedule.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
-        this.snackBarService.successNotification('Notification', '');
+        this.snackBarService.successNotification('Delete', GlobalMessageConstants.message.success.deleteSuccessFull);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.deleteError);
       })
     );
   }
@@ -65,7 +66,7 @@ export class InPatientScheduleService {
         return response?.viewInPatientSchedule.columnConfig;
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.gridSettingsError);
       })
     );
   }

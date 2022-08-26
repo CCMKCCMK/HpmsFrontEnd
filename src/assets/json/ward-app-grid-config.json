@@ -1,12 +1,73 @@
 {
-   
-    "viewDoctor": {
-        "columnConfig": [
-          {
-            "name": "name",
-            "displayName": "Name",
-            "disableSorting": false
-          }
-        ]
+  "viewHospitalBlock": {
+    "columnConfig": [
+      {
+        "name": "blockname",
+        "displayName": "Name",
+        "disableSorting": false
       }
+    ]
+  },
+  "viewHospitalFloor": {
+    "columnConfig": [
+      {
+        "name": "floorname",
+        "displayName": "Name",
+        "disableSorting": false
+      },
+      {
+        "name": "maxwards",
+        "displayName": "Max Wards",
+        "disableSorting": false
+      }
+    ]
+  },
+  "viewHospitalWards": {
+    "columnConfig": [
+      {
+        "name": "wardname",
+        "displayName": "Name",
+        "disableSorting": false
+      },
+      {
+        "name": "wardtype",
+        "displayName": "Ward type",
+        "disableSorting": false
+      },
+      {
+        "name": "chargeperday",
+        "displayName": "Charge Per Day",
+        "disableSorting": false
+      },
+      {
+        "name": "maxbeds",
+        "displayName": "Max Beds",
+        "disableSorting": false
+      }
+    ]
+  },
+  "viewHospitalBeds": {
+    "columnConfig": [
+      {
+        "name": "bedno",
+        "displayName": "Bed No",
+        "disableSorting": false
+      },
+      {
+        "name": "bedtype",
+        "displayName": "Bed type",
+        "disableSorting": false
+      },
+      {
+        "name": "chargeperday",
+        "displayName": "Charge Per Day",
+        "disableSorting": false
+      },
+      {
+        "name": "isoccupied",
+        "displayName": "Is Occupied",
+        "disableSorting": false
+      }
+    ]
+  }
 }

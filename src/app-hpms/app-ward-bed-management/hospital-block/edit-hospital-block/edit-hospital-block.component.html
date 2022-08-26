@@ -1,1 +1,11 @@
-<p>edit-hospital-block works!</p>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+    </button>
+    <clr-input-container>
+        <input clrInput placeholder="Name" type="text" formControlName="blockname" />
+        <clr-control-error *ngIf="!formGroup.controls['blockname'].valid && formGroup.controls['blockname'].touched">
+            {{ getErrorMessage() | translate }}
+        </clr-control-error>
+    </clr-input-container>
+</form>

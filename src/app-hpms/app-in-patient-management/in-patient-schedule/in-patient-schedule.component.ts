@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { Extension } from '@shared/extensions/extension';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { concatMap, filter } from 'rxjs/operators';
 import { InPatientSchedule } from '../model/in-patient-schedule.model';
 import { InPatientScheduleService } from './services/in-patient-schedule.service';
@@ -38,12 +39,9 @@ export class InPatientScheduleComponent extends BaseFields implements OnInit {
     }
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as InPatientSchedule;
-    if (selectedRow.action === 'NotificationConfigConstant.action.delete') {
+    if (selectedRow.action === GlobalMessageConstants.action.delete) {
       this.confirmDialogService
-        .confirmDialog(
-          '  NotificationConfigConstant.message.confirmation.deleteHeader',
-          ' NotificationConfigConstant.message.confirmation.message'
-        )
+        .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
         .pipe(
           filter(value => value),
           concatMap(() => this.inPatientScheduleService.delete(this.editData?.ipsid))

@@ -6,6 +6,7 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { InPatientRadiology } from 'app-hpms/app-in-patient-management/model/in-patient-radiology.map';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 @Injectable()
 export class InPatientRadiologyService {
   private _data: InPatientRadiology;
@@ -14,10 +15,10 @@ export class InPatientRadiologyService {
     return this.baseService.post(ApiUrl.InPatient.InPatientRadiology.save, data).pipe(
       map(() => {
         this._data = data;
-        this.snackBarService.successNotification('Notification', '');
+        this.snackBarService.successNotification('Save', GlobalMessageConstants.message.success.saveSuccessFull);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.saveError);
       })
     );
   }
@@ -25,7 +26,7 @@ export class InPatientRadiologyService {
     const url = `${ApiUrl.InPatient.InPatientRadiology.all}/${patientId}`;
     return this.baseService.get<InPatientRadiology[]>(url).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
@@ -37,7 +38,7 @@ export class InPatientRadiologyService {
     return this.baseService.get<InPatientRadiology>(url).pipe(
       tap(response => (this._data = response)),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
@@ -45,10 +46,10 @@ export class InPatientRadiologyService {
     const url = ApiUrl.InPatient.InPatientRadiology.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
-        this.snackBarService.successNotification('Notification', '');
+        this.snackBarService.successNotification('Delete', GlobalMessageConstants.message.success.deleteSuccessFull);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.deleteError);
       })
     );
   }
@@ -59,7 +60,7 @@ export class InPatientRadiologyService {
         return response?.viewInPatientRadiologyMap.columnConfig;
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, '');
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.gridSettingsError);
       })
     );
   }

@@ -439,7 +439,7 @@ export const ApiUrl = {
     Bed: {
       save: 'bed/save',
       get: 'bed/get/',
-      all: 'bed/all',
+      all: 'bed/all/',
       delete: 'bed/delete/'
     },
     HospitalBlock: {
@@ -451,19 +451,19 @@ export const ApiUrl = {
     HospitalFloor: {
       save: 'hospitalFloor/save',
       get: 'hospitalFloor/get/',
-      all: 'hospitalFloor/all',
+      all: 'hospitalFloor/all/',
       delete: 'hospitalFloor/delete/'
     },
     PatientBedMap: {
       save: 'patientBedMap/save',
       get: 'patientBedMap/get/',
-      all: 'patientBedMap/all',
+      all: 'patientBedMap/all/',
       delete: 'patientBedMap/delete/'
     },
     Ward: {
       save: 'ward/save',
       get: 'ward/get/{id}',
-      all: 'ward/all',
+      all: 'ward/all/',
       delete: 'ward/delete/{id}'
     }
   },

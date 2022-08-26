@@ -13,6 +13,9 @@ import { EditInPatientScheduleComponent } from './in-patient-schedule/edit-in-pa
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { PatientMtpComponent } from './patient-mtp/patient-mtp.component';
 import { PatientMtpEditComponent } from './patient-mtp/patient-mtp-edit/patient-mtp-edit.component';
+import { OperationTheaterPatientMapComponent } from './operation-theater-patient-map/operation-theater-patient-map.component';
+import { PatientMedicineMapComponent } from './patient-medicine-map/patient-medicine-map.component';
+import { PatientNurseMapComponent } from './patient-nurse-map/patient-nurse-map.component';
 
 const modules = [
   CommonModule,
@@ -32,7 +35,10 @@ const components = [
   InPatientScheduleComponent,
   EditInPatientScheduleComponent,
   PatientMtpComponent,
-  PatientMtpEditComponent
+  PatientMtpEditComponent,
+  PatientNurseMapComponent,
+  OperationTheaterPatientMapComponent,
+  PatientMedicineMapComponent
 ];
 
 @NgModule({

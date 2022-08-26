@@ -6,6 +6,7 @@ import { NotificationConfigService } from './services/notification-config.servic
 import { Extension } from '@shared/extensions/extension';
 import { NotificationConfigConstant } from './constants/notification-config.constant';
 import { concatMap, filter } from 'rxjs/operators';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 @Component({
   selector: 'hpms-notification-config',
   templateUrl: './notification-config.component.html',
@@ -31,7 +32,7 @@ export class NotificationConfigComponent extends BaseFields implements OnInit {
     }
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as NotificationConfig;
-    if (selectedRow.action === NotificationConfigConstant.action.delete) {
+    if (selectedRow.action === GlobalMessageConstants.action.delete) {
       this.confirmDialogService
         .confirmDialog(
           NotificationConfigConstant.message.confirmation.deleteHeader,

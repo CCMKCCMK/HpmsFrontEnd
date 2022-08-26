@@ -16,6 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { AppWardBedManagementRoutingModule } from './app-ward-bed-management.routing.module';
+import { OperationTheaterComponent } from './operation-theater/operation-theater.component';
 
 const modules = [
   CommonModule,
@@ -38,11 +39,12 @@ const components = [
   WardComponent,
   EditWardComponent,
   PatientBedMapComponent,
-  EditPatientBedMapComponent
+  EditPatientBedMapComponent,
+  OperationTheaterComponent
 ];
 @NgModule({
   declarations: components,
   imports: modules,
-  exports:[PatientBedMapComponent,EditPatientBedMapComponent]
+  exports: [PatientBedMapComponent, EditPatientBedMapComponent]
 })
 export class AppWardBedManagementModule {}
