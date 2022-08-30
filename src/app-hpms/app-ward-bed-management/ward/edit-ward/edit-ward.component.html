@@ -2,18 +2,14 @@
     <label>Select Block</label>
     <select clrSelect name="blockid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
         <option value="-1">None</option>
-        <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }} {{
-            item.blockname
-            }}</option>
+        <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }} </option>
     </select>
 </clr-select-container>
 <clr-select-container>
     <label>Select Floor</label>
     <select clrSelect name="floorid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
         <option value="-1">None</option>
-        <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }} {{
-            item.floorname
-            }}</option>
+        <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}</option>
     </select>
 </clr-select-container>
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
@@ -21,8 +17,24 @@
         <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
     </button>
     <clr-input-container>
-        <input clrInput placeholder="Floor Name/No" type="text" formControlName="floorname" />
-        <clr-control-error *ngIf="!formGroup.controls['floorname'].valid && formGroup.controls['floorname'].touched">
+        <label>Ward Name/No</label>
+        <input clrInput placeholder="Ward Name/No" type="text" formControlName="wardname" />
+        <clr-control-error *ngIf="!formGroup.controls['wardname'].valid && formGroup.controls['wardname'].touched">
+            {{ getErrorMessage() | translate }}
+        </clr-control-error>
+    </clr-input-container>
+    <clr-input-container>
+        <label>Max Beds</label>
+        <input clrInput placeholder="Max Beds" type="number" formControlName="maxbeds" />
+        <clr-control-error *ngIf="!formGroup.controls['maxbeds'].valid && formGroup.controls['maxbeds'].touched">
+            {{ getErrorMessage() | translate }}
+        </clr-control-error>
+    </clr-input-container>
+    <clr-input-container>
+        <label>Charge Per Day</label>
+        <input clrInput placeholder="Charge Per Day" type="number" formControlName="chargeperday" />
+        <clr-control-error
+            *ngIf="!formGroup.controls['chargeperday'].valid && formGroup.controls['chargeperday'].touched">
             {{ getErrorMessage() | translate }}
         </clr-control-error>
     </clr-input-container>
@@ -31,3 +43,8 @@
         <label>Is Active</label>
     </clr-toggle-wrapper>
 </form>
+<br />
+<br />
+<br />
+<hr />
+<hpms-edit-bed [maxBedsInWard]="maxBeds" [wardId]="wardId"></hpms-edit-bed>

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
+import { WardBedDesignerService } from 'app-hpms/app-ward-bed-management/bed/services/ward-bed-designer.service';
 import { HospitalBlockService } from 'app-hpms/app-ward-bed-management/hospital-block/services/hospital-block.service';
 import { HospitalFloorService } from 'app-hpms/app-ward-bed-management/hospital-floor/services/hospital-floor.service';
 import { HospitalBlock } from 'app-hpms/app-ward-bed-management/model/hospital-block.model';
@@ -35,6 +36,7 @@ export class EditWardComponent implements OnInit {
     private hospitalBlockService: HospitalBlockService,
     private hospitalFloorService: HospitalFloorService,
     private hospitalWardService: HospitalWardService,
+    private wardBedDesignerService: WardBedDesignerService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageWard);
@@ -69,6 +71,12 @@ export class EditWardComponent implements OnInit {
       return;
     }
     this.hospitalWardService.save(data).subscribe(() => this.closeEdit.emit(true));
+  }
+  get maxBeds() {
+    return this.data?.maxbeds;
+  }
+  get wardId() {
+    return this.data?.wardid;
   }
   private loadDefaults() {
     this.createForm();

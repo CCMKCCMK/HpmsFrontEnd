@@ -7,4 +7,7 @@ export interface Bed {
   chargeperday: number | null;
   isoccupied: boolean | null;
   wardName?: string;
+  bedIndex?: number;
+  isActive?: boolean;
+  isDeleted?: boolean;
 }

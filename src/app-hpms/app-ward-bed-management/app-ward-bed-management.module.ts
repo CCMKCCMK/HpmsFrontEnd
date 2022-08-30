@@ -17,6 +17,7 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { AppWardBedManagementRoutingModule } from './app-ward-bed-management.routing.module';
 import { OperationTheaterComponent } from './operation-theater/operation-theater.component';
+import { BedCardComponent } from './bed/bed-card/bed-card.component';
 
 const modules = [
   CommonModule,
@@ -40,7 +41,8 @@ const components = [
   EditWardComponent,
   PatientBedMapComponent,
   EditPatientBedMapComponent,
-  OperationTheaterComponent
+  OperationTheaterComponent,
+  BedCardComponent
 ];
 @NgModule({
   declarations: components,

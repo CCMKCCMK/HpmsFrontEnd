@@ -2,9 +2,7 @@
     <label>Select Block</label>
     <select clrSelect name="blockid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
         <option value="-1">None</option>
-        <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }} {{
-            item.blockname
-            }}</option>
+        <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }}</option>
     </select>
 </clr-select-container>
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">

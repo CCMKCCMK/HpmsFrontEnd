@@ -1,0 +1,31 @@
+<div class="clr-row">
+    <div class="clr-col-lg-4 clr-col-12">
+        <a href="..." class="card clickable">
+            <div class="card-block">
+                <p class="card-text">
+                    <clr-input-container>
+                        <input clrInput placeholder="Custom Price" type="number" (change)="setCustomPrice($event)" />
+                    </clr-input-container>
+                    <clr-toggle-wrapper>
+                        <input type="checkbox" clrToggle name="isActive" [(ngModel)]="isActive"
+                            (change)="setStatus($event)" />
+                        <label>Is Active</label>
+                    </clr-toggle-wrapper>
+                </p>
+            </div>
+            <div class="card-img">
+                <img src="assets/img/icons/bed.png" alt="bed" />
+            </div>
+            <!-- <div class="card-block">
+                <p class="card-text">
+                    ...
+                </p>
+            </div> -->
+            <div class="card-footer">
+                <button class="btn btn-icon btn-danger" title="Delete Bed" (click)="delete()">
+                    <clr-icon shape="trash"></clr-icon>
+                </button>
+            </div>
+        </a>
+    </div>
+</div>
