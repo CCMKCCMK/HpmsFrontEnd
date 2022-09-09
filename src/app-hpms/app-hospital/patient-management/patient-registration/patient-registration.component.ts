@@ -10,6 +10,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 import { QrCodeConfig, RoutePaths } from 'app-hpms/constants/App.Enums';
 import { PatientCardPrintHelperService } from './services/patient-card.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-patient-registration',
@@ -35,7 +36,8 @@ export class PatientRegistrationComponent implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private fieldHelperService: FieldHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private patientCardPrintHelperService: PatientCardPrintHelperService
+    private patientCardPrintHelperService: PatientCardPrintHelperService,
+    private helperService: HelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientRegistration);
   }
@@ -43,25 +45,26 @@ export class PatientRegistrationComponent implements OnInit {
   ngOnInit() {
     this.loadDefaults();
   }
-  dataForm() {
+  loadFormOnEdit() {
     this.selectedGender = this.data.gender ? this.data.gender : '-1';
     const selectedDob = this.data.dob ? this.data.dob : '';
     this.selectedDob = this.fieldHelperService.formatDateValue(selectedDob);
+    this.formGroup.controls['patientname'].setValue(this.data?.patientname);
     this.formGroup.controls['gender'].setValue(this.selectedGender);
-    this.formGroup.controls['patientname'].setValue(this.data.patientname ? this.data.patientname : '');
-    this.formGroup.controls['age'].setValue(this.data.age ? this.data.age.toString() : '0');
-    this.formGroup.controls['patientaddress'].setValue(this.data.patientaddress ? this.data.patientaddress : '');
-    this.formGroup.controls['contact'].setValue(this.data.contact ? this.data.contact : '');
-    this.formGroup.controls['patientemailid'].setValue(this.data.patientemailid ? this.data.patientemailid : '');
+    this.formGroup.controls['dob'].setValue(this.selectedDob);
+    this.calculateAge();
+    this.formGroup.controls['patientaddress'].setValue(this.data?.patientaddress);
+    this.formGroup.controls['contact'].setValue(this.data?.contact);
+    this.formGroup.controls['patientemailid'].setValue(this.data?.patientemailid);
     this.formGroup.controls['customid'].setValue(this.data?.customid);
-    this.formGroup.controls['patientPassword'].setValue(this.data?.patientPassword);
+    this.formGroup.controls['patientPassword'].setValue(this.helperService.getPatientLoginPassword(this.data?.patientid));
   }
   loadDefaults() {
     this.genderList = this.patientRegistrationService.genders;
     this.dateFieldConfig = this.fieldHelperService.dateControlConfig;
     this.createForm();
     if (this.data !== undefined && this.data.patientid > 0) {
-      this.dataForm();
+      this.loadFormOnEdit();
     }
   }
   createForm() {
@@ -90,9 +93,12 @@ export class PatientRegistrationComponent implements OnInit {
     this.selectedDob = $event;
     if (this.formGroup?.controls) {
       this.formGroup.controls['dob'].setValue($event);
+      setTimeout(() => {
+        this.calculateAge();
+      });
     }
   }
-  setAge() {
+  calculateAge() {
     var dateValue = this.formGroup?.controls?.dob?.value;
     if (dateValue) {
       var today = new Date();
@@ -102,7 +108,7 @@ export class PatientRegistrationComponent implements OnInit {
       if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
         age -= 1;
       }
-      this.formGroup.controls.age.setValue(age);
+      this.formGroup.controls['age'].setValue(age);
     }
   }
   get qrCodeContent() {

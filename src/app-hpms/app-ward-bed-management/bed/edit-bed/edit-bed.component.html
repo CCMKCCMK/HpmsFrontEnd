@@ -1,7 +1,7 @@
 <ng-container *ngFor="let bed of beds; let i = index">
     <div class="clr-row" *ngIf="(i%3)==0">
         <div class="clr-col-md-3" *ngFor="let bed of beds.slice(i, i+3)">
-            <hpms-bed-card [data]="bed"></hpms-bed-card>
+            <hpms-bed-card [data]="bed" (onBedSelected)="onBedSelected($event)"></hpms-bed-card>
         </div>
     </div>
 </ng-container>

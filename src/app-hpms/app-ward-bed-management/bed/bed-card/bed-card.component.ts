@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Bed } from 'app-hpms/app-ward-bed-management/model/bed.model';
 import { WardBedDesignerService } from '../services/ward-bed-designer.service';
 
@@ -11,6 +11,7 @@ export class BedCardComponent implements OnInit {
   @Input() set data(value: Bed) {
     this._data = value;
   }
+  @Output() onBedSelected = new EventEmitter<Bed>();
   private _data: Bed;
   customPrice: number;
   isActive: boolean = true;
@@ -34,6 +35,10 @@ export class BedCardComponent implements OnInit {
   setStatus($event) {
     const status = $event?.target?.checked;
     this._data.isActive = this.isActive;
+    this.updateBedDetails();
+  }
+  selectBed() {
+    this.onBedSelected.emit(this._data);
     this.updateBedDetails();
   }
   private updateBedDetails() {

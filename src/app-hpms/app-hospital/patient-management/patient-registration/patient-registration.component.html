@@ -27,7 +27,7 @@
 
       <clr-input-container>
         <label>Age</label>
-        <input clrInput placeholder="Age" type="text" formControlName="age" />
+        <input clrInput placeholder="Age" type="text" readonly formControlName="age" />
       </clr-input-container>
       <clr-textarea-container>
         <label>Patient Address</label>
@@ -58,7 +58,7 @@
       </clr-input-container>
       <clr-password-container>
         <label class="clr-sr-only">Password</label>
-        <input type="password" name="patientpassword" clrPassword placeholder="Password"
+        <input type="password" name="patientpassword" readonly clrPassword placeholder="Password"
           formControlName="patientPassword" />
       </clr-password-container>
       <p *ngIf="qrCodeContent">

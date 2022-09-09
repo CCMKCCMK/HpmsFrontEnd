@@ -131,3 +131,9 @@ export enum HpmsAppPrefix {
   MedicalBillPrefix = 'MB',
   LaboratoryBillPrefix = 'LB'
 }
+
+export enum PatientUserCredentails {
+  UserNameSuffix = '@hpms.com',
+  DefaultPasswordPrefix = 'Hpms@',
+  DefaultPasswordSuffix = '!'
+}

@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, of, Observable } from 'rxjs';
 import { SnackBarService } from './snack.bar.service';
 import { DatePipe } from '@angular/common';
-import { AppDateFormatt, HpmsAppPrefix, HttpStatusCodes, StorageKey } from 'app-hpms/constants/App.Enums';
+import { AppDateFormatt, HpmsAppPrefix, HttpStatusCodes, PatientUserCredentails, StorageKey } from 'app-hpms/constants/App.Enums';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { ChatService } from './chat.service';
@@ -180,13 +180,13 @@ export class HelperService {
   getPatientLoginUserName(id, patientName) {
     var userNamePrefix = patientName.substring(0, 2);
     var userNameSuffix = patientName.length === 2 ? '' : patientName.substring(patientName.length - 2);
-    const userName = HpmsAppPrefix.PatientIdPrefix + id + userNamePrefix + userNameSuffix + userNameSuffix;
+    const userName =
+      HpmsAppPrefix.PatientIdPrefix + id + userNamePrefix + userNameSuffix + userNameSuffix + PatientUserCredentails.UserNameSuffix;
     return userName;
   }
-  getPatientLoginPassword(id, patientName) {
-    var userNamePrefix = patientName.substring(0, 2);
-    var userNameSuffix = patientName.length === 2 ? '' : patientName.substring(patientName.length - 2);
-    const userName = HpmsAppPrefix.PatientIdPrefix + id + userNamePrefix.toUpperCase() + userNameSuffix + userNameSuffix;
+  getPatientLoginPassword(id) {
+    const userName =
+      PatientUserCredentails.DefaultPasswordPrefix + HpmsAppPrefix.PatientIdPrefix + id + PatientUserCredentails.DefaultPasswordSuffix;
     return userName;
   }
 }

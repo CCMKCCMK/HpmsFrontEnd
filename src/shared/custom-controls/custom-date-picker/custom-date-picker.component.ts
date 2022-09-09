@@ -27,10 +27,10 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Output() dateChange = new EventEmitter();
   private _datePickerConfig: CustomDatePicker;
   ngOnInit() {
-    this.initDefaultConfig();
+    //this.initDefaultConfig();
   }
   onModelValueChange($event) {
-    const cloneDate = JSON.stringify(this.selectedDate);
+    const cloneDate = $event;
     const nativeDate = Extension.ToEstDate(cloneDate);
     this.dateChange.emit(nativeDate);
   }
@@ -40,20 +40,20 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   get dateFormat() {
     return AppDateFormatt.EST;
   }
-  private initDefaultConfig() {
-    if (!this._datePickerConfig) {
-      this._datePickerConfig = {
-        mode: 'day',
-        closeOnSelect: true,
-        minDate: this.min,
-        maxDate: this.max,
-        format: 'yyyy-MM-DD'
-      };
-      if (this.appendTo) {
-        this._datePickerConfig['appendTo'] = this.appendTo;
-      }
-      this._datePickerConfig['selectedDate'] = this.selectedDate;
-      this._datePickerConfig['required'] = this.isRequired;
-    }
-  }
+  // private initDefaultConfig() {
+  //   if (!this._datePickerConfig) {
+  //     this._datePickerConfig = {
+  //       mode: 'day',
+  //       closeOnSelect: true,
+  //       minDate: this.min,
+  //       maxDate: this.max,
+  //       format: 'yyyy-MM-DD'
+  //     };
+  //     if (this.appendTo) {
+  //       this._datePickerConfig['appendTo'] = this.appendTo;
+  //     }
+  //     this._datePickerConfig['selectedDate'] = this.selectedDate;
+  //     this._datePickerConfig['required'] = this.isRequired;
+  //   }
+  // }
 }

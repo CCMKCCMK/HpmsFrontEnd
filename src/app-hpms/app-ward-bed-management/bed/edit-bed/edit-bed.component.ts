@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { Bed } from 'app-hpms/app-ward-bed-management/model/bed.model';
 import { Subscription } from 'rxjs';
 import { concatMap, tap } from 'rxjs/operators';
@@ -14,6 +14,7 @@ import { WardBedDesignerService } from '../services/ward-bed-designer.service';
 export class EditBedComponent implements OnInit, OnDestroy {
   @Input() maxBedsInWard: number;
   @Input() wardId: number;
+  @Output() onBedChange = new EventEmitter<Bed>();
   private _data: Bed[] = [];
   private maxBeds: number = 0;
   private bedIndexSubscription: Subscription;
@@ -28,7 +29,9 @@ export class EditBedComponent implements OnInit, OnDestroy {
   get beds(): Bed[] {
     return this._data;
   }
-
+  onBedSelected($event: Bed) {
+    this.onBedChange.emit($event);
+  }
   ngOnDestroy(): void {
     if (this.bedInitSubscription) {
       this.bedInitSubscription?.unsubscribe();
