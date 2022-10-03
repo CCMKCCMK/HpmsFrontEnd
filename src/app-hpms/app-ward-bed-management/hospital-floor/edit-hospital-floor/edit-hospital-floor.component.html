@@ -10,8 +10,16 @@
         <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
     </button>
     <clr-input-container>
+        <label>Floor Name/No</label>
         <input clrInput placeholder="Floor Name/No" type="text" formControlName="floorname" />
         <clr-control-error *ngIf="!formGroup.controls['floorname'].valid && formGroup.controls['floorname'].touched">
+            {{ getErrorMessage() | translate }}
+        </clr-control-error>
+    </clr-input-container>
+    <clr-input-container>
+        <label>Maximum Wards</label>
+        <input clrInput placeholder="Maximum Wards" type="number" formControlName="maxwards" />
+        <clr-control-error *ngIf="!formGroup.controls['maxwards'].valid && formGroup.controls['maxwards'].touched">
             {{ getErrorMessage() | translate }}
         </clr-control-error>
     </clr-input-container>

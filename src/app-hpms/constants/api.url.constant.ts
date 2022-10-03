@@ -452,6 +452,7 @@ export const ApiUrl = {
       save: 'hospitalFloor/save',
       get: 'hospitalFloor/get/',
       all: 'hospitalFloor/all/',
+      allByBlockId: 'hospitalFloor/allByBlockId/',
       delete: 'hospitalFloor/delete/'
     },
     PatientBedMap: {
@@ -464,6 +465,7 @@ export const ApiUrl = {
       save: 'ward/save',
       get: 'ward/get/{id}',
       all: 'ward/all/',
+      allByFloorId: 'ward/allByFloorId/',
       delete: 'ward/delete/{id}'
     }
   },

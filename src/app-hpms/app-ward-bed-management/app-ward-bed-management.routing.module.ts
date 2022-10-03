@@ -1,11 +1,8 @@
 import { NgModule } from '@angular/core';
-import { HospitalBlockComponent } from './hospital-block/hospital-block.component';
-import { HospitalFloorComponent } from './hospital-floor/hospital-floor.component';
-import { BedComponent } from './bed/bed.component';
-import { WardComponent } from './ward/ward.component';
-import { PatientBedMapComponent } from './patient-bed-map/patient-bed-map.component';
 import { WardHomeComponent } from './ward-home/ward-home.component';
 import { RouterModule, Routes } from '@angular/router';
+import { OperationTheaterComponent } from './operation-theater/operation-theater.component';
+import { WardRoomsHomeComponent } from './ward-rooms-home/ward-rooms-home.component';
 export const routeConfig: Routes = [
   {
     path: '',
@@ -16,12 +13,8 @@ export const routeConfig: Routes = [
         redirectTo: 'wardHome',
         pathMatch: 'full'
       },
-      { path: 'wardHome', component: WardHomeComponent },
-      { path: 'hospitalBlock', component: HospitalBlockComponent },
-      { path: 'hospitalFloor', component: HospitalFloorComponent },
-      { path: 'bed', component: BedComponent },
-      { path: 'ward', component: WardComponent },
-      { path: 'patientBedMap', component: PatientBedMapComponent }
+      { path: 'wardHome', component: WardRoomsHomeComponent },
+      { path: 'operationTheater', component: OperationTheaterComponent }
     ]
   }
 ];
@@ -29,4 +22,4 @@ export const routeConfig: Routes = [
   imports: [RouterModule.forChild(routeConfig)],
   exports: [RouterModule]
 })
-export class AppWardBedManagementRoutingModule { }
+export class AppWardBedManagementRoutingModule {}

@@ -1,6 +1,12 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { HospitalBlockService } from 'app-hpms/app-ward-bed-management/hospital-block/services/hospital-block.service';
+import { HospitalFloorService } from 'app-hpms/app-ward-bed-management/hospital-floor/services/hospital-floor.service';
 import { Bed } from 'app-hpms/app-ward-bed-management/model/bed.model';
-import { Subscription } from 'rxjs';
+import { HospitalBlock } from 'app-hpms/app-ward-bed-management/model/hospital-block.model';
+import { HospitalFloor } from 'app-hpms/app-ward-bed-management/model/hospital-floor.model';
+import { Ward } from 'app-hpms/app-ward-bed-management/model/ward.model';
+import { HospitalWardService } from 'app-hpms/app-ward-bed-management/ward/services/hospital-ward.service';
+import { forkJoin, Subscription } from 'rxjs';
 import { concatMap, tap } from 'rxjs/operators';
 import { HospitalBedService } from '../services/hospital-bed.service';
 import { WardBedDesignerService } from '../services/ward-bed-designer.service';
@@ -9,22 +15,32 @@ import { WardBedDesignerService } from '../services/ward-bed-designer.service';
   selector: 'hpms-edit-bed',
   templateUrl: './edit-bed.component.html',
   styleUrls: ['./edit-bed.component.scss'],
-  providers: [HospitalBedService]
+  providers: [HospitalBlockService, HospitalFloorService, HospitalBedService]
 })
 export class EditBedComponent implements OnInit, OnDestroy {
-  @Input() maxBedsInWard: number;
-  @Input() wardId: number;
   @Output() onBedChange = new EventEmitter<Bed>();
+  hospitalBlocks: HospitalBlock[] = [];
+  hospitalFloors: HospitalFloor[] = [];
+  hospitalWards: Ward[] = [];
+  selectedBlock: number;
+  selectedFloor: number;
+  selectedWard: number;
   private _data: Bed[] = [];
+  private _maxBeds: number;
   private maxBeds: number = 0;
   private bedIndexSubscription: Subscription;
   private bedInitSubscription: Subscription;
 
-  constructor(private hospitalBedService: HospitalBedService, private wardBedDesignerService: WardBedDesignerService) {}
+  constructor(
+    private hospitalBlockService: HospitalBlockService,
+    private hospitalFloorService: HospitalFloorService,
+    private hospitalWardService: HospitalWardService,
+    private hospitalBedService: HospitalBedService,
+    private wardBedDesignerService: WardBedDesignerService
+  ) {}
 
   ngOnInit(): void {
     this.subscribeUpdateBedByIndex();
-    this.initBedsOnChange();
   }
   get beds(): Bed[] {
     return this._data;
@@ -38,6 +54,24 @@ export class EditBedComponent implements OnInit, OnDestroy {
     }
     if (this.bedIndexSubscription) {
       this.bedIndexSubscription?.unsubscribe();
+    }
+  }
+  get maxBedsInWard(): number {
+    return this._maxBeds;
+  }
+  hospitalBlockChange() {
+    this._maxBeds = 0;
+    this.hospitalFloorService.getAllByBlockId(this.selectedBlock).subscribe(data => (this.hospitalFloors = data));
+  }
+  hospitalFloorChange() {
+    this._maxBeds = 0;
+    this.hospitalWardService.getAllByFloorId(this.selectedFloor).subscribe(data => (this.hospitalWards = data));
+  }
+  hospitalWardChange() {
+    const ward = this.hospitalWards?.find(x => x?.wardid === this.selectedWard);
+    if (ward) {
+      this._maxBeds = ward?.maxbeds;
+      this.initBedsOnChange();
     }
   }
   private initBedsOnChange() {
@@ -56,6 +90,9 @@ export class EditBedComponent implements OnInit, OnDestroy {
           this._data = data;
         }
       });
+    this.hospitalBlockService.getAll().subscribe(data => {
+      this.hospitalBlocks = data;
+    });
   }
   private designBedsForWard() {
     for (var index = 0; index < this.maxBeds; index++) {

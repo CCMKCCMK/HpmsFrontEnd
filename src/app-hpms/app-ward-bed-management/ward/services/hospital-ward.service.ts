@@ -23,7 +23,7 @@ export class HospitalWardService {
     );
   }
   getAllByFloorId(floorId: number): Observable<Ward[]> {
-    const apiUrl = ApiUrl.WardManagement.Ward.all;
+    const apiUrl = ApiUrl.WardManagement.Ward.allByFloorId + floorId;
     return this.baseService.get<Ward[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
@@ -61,7 +61,7 @@ export class HospitalWardService {
   getGridColumns(): Observable<GridColumns[]> {
     return this.baseService.getJson<any>(ApiUrl.wardAppGridSettings).pipe(
       map(response => {
-        return response?.viewHospitalWards;
+        return response?.viewHospitalWards?.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

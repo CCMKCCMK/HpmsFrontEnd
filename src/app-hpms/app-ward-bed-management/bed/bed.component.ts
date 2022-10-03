@@ -41,7 +41,7 @@ export class BedComponent extends BaseFields implements OnInit {
         .subscribe(() => this.loadDefault());
       return;
     }
-    this.openDialog();
+    this.openDialog(true);
   }
   loadHospitalFloors() {
     this.allGridData = [];
@@ -49,8 +49,10 @@ export class BedComponent extends BaseFields implements OnInit {
       this.allGridData = req;
     });
   }
-  openDialog(): void {
-    this.editItem = <Bed>{};
+  openDialog(isEdit): void {
+    if (!isEdit) {
+      this.editItem = <Bed>{};
+    }
     this.displayModal = true;
   }
   onModalClose($event) {

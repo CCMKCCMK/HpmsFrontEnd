@@ -1,21 +1,21 @@
-<clr-select-container>
-    <label>Select Block</label>
-    <select clrSelect name="blockid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
-        <option value="-1">None</option>
-        <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }} </option>
-    </select>
-</clr-select-container>
-<clr-select-container>
-    <label>Select Floor</label>
-    <select clrSelect name="floorid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
-        <option value="-1">None</option>
-        <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}</option>
-    </select>
-</clr-select-container>
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
     <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
         <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
     </button>
+    <clr-select-container>
+        <label>Select Block</label>
+        <select clrSelect name="blockid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
+            <option value="-1">None</option>
+            <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }} </option>
+        </select>
+    </clr-select-container>
+    <clr-select-container>
+        <label>Select Floor</label>
+        <select clrSelect name="floorid" [(ngModel)]="selectedFloor">
+            <option value="-1">None</option>
+            <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}</option>
+        </select>
+    </clr-select-container>
     <clr-input-container>
         <label>Ward Name/No</label>
         <input clrInput placeholder="Ward Name/No" type="text" formControlName="wardname" />
@@ -25,7 +25,7 @@
     </clr-input-container>
     <clr-input-container>
         <label>Max Beds</label>
-        <input clrInput placeholder="Max Beds" type="number" formControlName="maxbeds" />
+        <input clrInput placeholder="Maximum Beds" type="number" formControlName="maxbeds" />
         <clr-control-error *ngIf="!formGroup.controls['maxbeds'].valid && formGroup.controls['maxbeds'].touched">
             {{ getErrorMessage() | translate }}
         </clr-control-error>
@@ -43,8 +43,3 @@
         <label>Is Active</label>
     </clr-toggle-wrapper>
 </form>
-<br />
-<br />
-<br />
-<hr />
-<hpms-edit-bed [maxBedsInWard]="maxBeds" [wardId]="wardId"></hpms-edit-bed>

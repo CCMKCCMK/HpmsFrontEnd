@@ -7,5 +7,6 @@ export interface Ward {
   maxbeds: number | null;
   isdeleted: boolean | null;
   floorName?: string;
+  blockName?: string;
   isActive?: boolean;
 }

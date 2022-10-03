@@ -53,7 +53,7 @@ export class HospitalBlockService {
   getGridColumns(): Observable<GridColumns[]> {
     return this.baseService.getJson<any>(ApiUrl.wardAppGridSettings).pipe(
       map(response => {
-        return response?.viewHospitalBlock;
+        return response?.viewHospitalBlock?.columnConfig;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

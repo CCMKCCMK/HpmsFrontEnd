@@ -18,6 +18,8 @@ import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { AppWardBedManagementRoutingModule } from './app-ward-bed-management.routing.module';
 import { OperationTheaterComponent } from './operation-theater/operation-theater.component';
 import { BedCardComponent } from './bed/bed-card/bed-card.component';
+import { EditOperationTheaterComponent } from './operation-theater/edit-operation-theater/edit-operation-theater.component';
+import { WardRoomsHomeComponent } from './ward-rooms-home/ward-rooms-home.component';
 
 const modules = [
   CommonModule,
@@ -42,7 +44,9 @@ const components = [
   PatientBedMapComponent,
   EditPatientBedMapComponent,
   OperationTheaterComponent,
-  BedCardComponent
+  EditOperationTheaterComponent,
+  BedCardComponent,
+  WardRoomsHomeComponent
 ];
 @NgModule({
   declarations: components,

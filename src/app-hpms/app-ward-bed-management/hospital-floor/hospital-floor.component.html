@@ -17,7 +17,7 @@
             <div class="clr-col-md-12">
                 <div class="card">
                     <div class="card-header">
-                        <span class="short-cut-font" (click)="openDialog()">
+                        <span class="short-cut-font" (click)="openDialog(false)">
                             New Hospital Block
                             <clr-icon shape="plus"></clr-icon>
                         </span>
@@ -37,6 +37,6 @@
 
 <hpms-sliding-modal [displayModal]="displayModal" [modalId]="'floorModal'" [modalTitle]="'Floor Details'"
     [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
-    <hpms-edit-hospital-floor *ngIf="displayModal" [templateDataSource]="labBillData"
-        (closeEdit)="onModalClose($event)"></hpms-edit-hospital-floor>
+    <hpms-edit-hospital-floor *ngIf="displayModal" [dataSource]="editItem" (closeEdit)="onModalClose($event)">
+    </hpms-edit-hospital-floor>
 </hpms-sliding-modal>

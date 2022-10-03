@@ -40,6 +40,9 @@ export class EditHospitalFloorComponent implements OnInit {
   }
   editDataForm() {
     this.formGroup.controls['floorname'].setValue(this.data?.floorname);
+    this.formGroup.controls['maxwards'].setValue(this.data?.maxwards);
+    this.selectedBlock = this.data?.blockid;
+    this.formGroup.controls['blockid'].setValue(this.selectedBlock);
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getHospitalFloorForm();

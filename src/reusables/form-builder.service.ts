@@ -466,39 +466,40 @@ export class HpmsFormBuilderService {
   }
   getHospitalBlockForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
-      blockid: [''],
+      blockid: [0],
       blockname: ['']
     });
     return formGroup;
   }
   getHospitalFloorForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
-      floorid: [''],
+      floorid: [0],
       floorname: [''],
-      isActive: ['']
+      maxwards: [1],
+      isActive: [true]
     });
     return formGroup;
   }
   getHospitalWardForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
-      wardid: [''],
+      wardid: [0],
       wardname: [''],
       wardtype: [''],
-      maxbeds: [''],
-      chargeperday: [''],
-      isActive: ['']
+      maxbeds: [1],
+      chargeperday: [250.0],
+      isActive: [true]
     });
     return formGroup;
   }
   getHospitalBedForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
-      bedid: [''],
+      bedid: [0],
       bedno: [''],
-      wardid: [''],
+      wardid: [0],
       maxbeds: [''],
       bedtype: [''],
       chargeperday: [''],
-      isActive: ['']
+      isActive: [true]
     });
     return formGroup;
   }

@@ -1,5 +1,38 @@
+<div class="clr-row">
+    <div class="clr-col-md-12">
+        <clr-select-container>
+            <label>Select Block</label>
+            <select clrSelect name="blockid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
+                <option value="-1">None</option>
+                <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }}</option>
+            </select>
+        </clr-select-container>
+    </div>
+</div>
+<div class="clr-row">
+    <div class="clr-col-md-12">
+        <clr-select-container>
+            <label>Select Floor</label>
+            <select clrSelect name="floorid" [(ngModel)]="selectedFloor" (change)="hospitalFloorChange()">
+                <option value="-1">None</option>
+                <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}</option>
+            </select>
+        </clr-select-container>
+    </div>
+</div>
+<div class="clr-row">
+    <div class="clr-col-md-12">
+        <clr-select-container>
+            <label>Select Ward</label>
+            <select clrSelect name="wardid" [(ngModel)]="selectedWard" (change)="hospitalWardChange()">
+                <option value="-1">None</option>
+                <option *ngFor="let item of hospitalWards" [ngValue]="item.wardid">{{ item.wardname }}</option>
+            </select>
+        </clr-select-container>
+    </div>
+</div>
 <ng-container *ngFor="let bed of beds; let i = index">
-    <div class="clr-row" *ngIf="(i%3)==0">
+    <div class="clr-row" *ngIf="(i%3)===0">
         <div class="clr-col-md-3" *ngFor="let bed of beds.slice(i, i+3)">
             <hpms-bed-card [data]="bed" (onBedSelected)="onBedSelected($event)"></hpms-bed-card>
         </div>

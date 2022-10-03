@@ -52,7 +52,7 @@ export class EditWardComponent implements OnInit {
     this.formGroup.controls['chargeperday'].setValue(this.data?.chargeperday);
   }
   createForm() {
-    this.formGroup = this.hpmsFormBuilderService.getHospitalFloorForm();
+    this.formGroup = this.hpmsFormBuilderService.getHospitalWardForm();
   }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
@@ -64,8 +64,8 @@ export class EditWardComponent implements OnInit {
   }
   onSubmit(data: Ward) {
     data.floorid = this.data.floorid || this.selectedFloor;
-    if (this.data?.floorid > 0) {
-      data.floorid = this.data.floorid;
+    if (this.data?.wardid > 0) {
+      data.wardid = this.data.wardid;
     }
     if (!this.formGroup.valid) {
       return;

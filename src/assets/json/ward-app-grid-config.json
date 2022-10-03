@@ -11,6 +11,11 @@
   "viewHospitalFloor": {
     "columnConfig": [
       {
+        "name": "blockName",
+        "displayName": "Block Name",
+        "disableSorting": false
+      },
+      {
         "name": "floorname",
         "displayName": "Name",
         "disableSorting": false
@@ -24,6 +29,16 @@
   },
   "viewHospitalWards": {
     "columnConfig": [
+      {
+        "name": "blockName",
+        "displayName": "Block Name",
+        "disableSorting": false
+      },
+      {
+        "name": "floorName",
+        "displayName": "Floor Name",
+        "disableSorting": false
+      },
       {
         "name": "wardname",
         "displayName": "Name",

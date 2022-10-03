@@ -40,7 +40,7 @@ export class HospitalBlockComponent extends BaseFields implements OnInit {
         .subscribe(() => this.loadDefault());
       return;
     }
-    this.openDialog();
+    this.openDialog(true);
   }
   loadHospitalBlocks() {
     this.allGridData = [];
@@ -48,8 +48,10 @@ export class HospitalBlockComponent extends BaseFields implements OnInit {
       this.allGridData = req;
     });
   }
-  openDialog(): void {
-    this.editItem = <HospitalBlock>{};
+  openDialog(isEdit: boolean): void {
+    if (!isEdit) {
+      this.editItem = <HospitalBlock>{};
+    }
     this.displayModal = true;
   }
   onModalClose($event) {
