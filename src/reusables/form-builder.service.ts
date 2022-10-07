@@ -486,7 +486,7 @@ export class HpmsFormBuilderService {
       wardname: [''],
       wardtype: [''],
       maxbeds: [1],
-      chargeperday: [250.0],
+      chargeperday: [250],
       isActive: [true]
     });
     return formGroup;

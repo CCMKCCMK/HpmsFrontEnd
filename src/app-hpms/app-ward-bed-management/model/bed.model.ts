@@ -10,4 +10,5 @@ export interface Bed {
   bedIndex?: number;
   isActive?: boolean;
   isDeleted?: boolean;
+  bedCss?: string;
 }

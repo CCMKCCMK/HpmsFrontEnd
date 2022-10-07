@@ -3,14 +3,17 @@ import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { catchError, map } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { catchError, concatMap, map } from 'rxjs/operators';
+import { from, Observable } from 'rxjs';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { Bed } from 'app-hpms/app-ward-bed-management/model/bed.model';
 @Injectable()
 export class HospitalBedService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+  saveBeds(beds: Bed[]) {
+    return from(beds).pipe(concatMap(bed => this.save(bed)));
+  }
   save(data: Bed) {
     return this.baseService.post(ApiUrl.WardManagement.Bed.save, data).pipe(
       map(response => {
@@ -23,7 +26,7 @@ export class HospitalBedService {
     );
   }
   getAllByWardId(wardId: number): Observable<Bed[]> {
-    const apiUrl = ApiUrl.WardManagement.Bed.all;
+    const apiUrl = ApiUrl.WardManagement.Bed.allByWardId + wardId;
     return this.baseService.get<Bed[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);

@@ -1,6 +1,7 @@
 export interface Ward {
   wardid: number;
   floorid: number | null;
+  blockId: number | null;
   wardname: string;
   wardtype: number | null;
   chargeperday: number | null;

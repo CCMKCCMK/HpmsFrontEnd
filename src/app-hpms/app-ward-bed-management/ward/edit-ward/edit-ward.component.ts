@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { WardBedDesignerService } from 'app-hpms/app-ward-bed-management/bed/services/ward-bed-designer.service';
+import { HospitalWardBedType } from 'app-hpms/app-ward-bed-management/constants/hospital-ward-bed-type';
 import { HospitalBlockService } from 'app-hpms/app-ward-bed-management/hospital-block/services/hospital-block.service';
 import { HospitalFloorService } from 'app-hpms/app-ward-bed-management/hospital-floor/services/hospital-floor.service';
 import { HospitalBlock } from 'app-hpms/app-ward-bed-management/model/hospital-block.model';
@@ -10,6 +11,7 @@ import { Ward } from 'app-hpms/app-ward-bed-management/model/ward.model';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { tap } from 'rxjs/operators';
 import { HospitalWardService } from '../services/hospital-ward.service';
 
 @Component({
@@ -25,7 +27,9 @@ export class EditWardComponent implements OnInit {
   hospitalFloors: HospitalFloor[] = [];
   selectedBlock: number;
   selectedFloor: number;
+  selectedWardType: number;
   isActive = true;
+  enumKeys = [];
   @Input() set dataSource(value: Ward) {
     this.data = value;
     this.ngOnInit();
@@ -46,8 +50,11 @@ export class EditWardComponent implements OnInit {
     this.loadDefaults();
   }
   editDataForm() {
+    this.selectedWardType = this.data?.wardtype;
+    this.selectedBlock = this.data?.blockId;
+    this.loadFloors().subscribe(() => (this.selectedFloor = this.data?.floorid));
     this.formGroup.controls['wardname'].setValue(this.data?.wardname);
-    this.formGroup.controls['wardtype'].setValue(this.data?.wardtype);
+    this.formGroup.controls['wardtype'].setValue(this.selectedWardType);
     this.formGroup.controls['maxbeds'].setValue(this.data?.maxbeds);
     this.formGroup.controls['chargeperday'].setValue(this.data?.chargeperday);
   }
@@ -57,10 +64,37 @@ export class EditWardComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
-  hospitalBlockChange() {
-    if (this.selectedBlock > -1) {
-      this.hospitalFloorService.getAllByBlockId(this.selectedBlock).subscribe(data => (this.hospitalFloors = data));
+  hospitalBlockChange($event) {
+    const selectedIndex = $event.options.selectedIndex;
+    if (selectedIndex > -1) {
+      this.selectedBlock = this.hospitalBlocks[selectedIndex - 1]?.blockid;
+      this.loadFloors().subscribe();
     }
+  }
+  hospitalFloorChange($event) {
+    const selectedIndex = $event.options.selectedIndex;
+    if (selectedIndex > -1) {
+      this.selectedFloor = this.hospitalFloors[selectedIndex - 1]?.floorid;
+    }
+  }
+  get maxBeds(): number {
+    return parseInt(this.formGroup?.controls['maxbeds']?.value);
+  }
+  get editBeds(): boolean {
+    return this.data?.wardid > 0 && Boolean(this.formGroup?.controls['maxbeds']?.value);
+  }
+  get wardType(): number {
+    return parseInt(this.formGroup?.controls['wardtype']?.value);
+  }
+
+  get chargePerDay(): number {
+    return parseInt(this.formGroup?.controls['chargeperday']?.value);
+  }
+  get wardId() {
+    return this.data?.wardid;
+  }
+  get wardTypes() {
+    return HospitalWardBedType;
   }
   onSubmit(data: Ward) {
     data.floorid = this.data.floorid || this.selectedFloor;
@@ -70,16 +104,19 @@ export class EditWardComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.hospitalWardService.save(data).subscribe(() => this.closeEdit.emit(true));
+    this.hospitalWardService.save(data).subscribe(wardId => {
+      this.data.wardid = wardId;
+      this.closeEdit.emit(false);
+    });
   }
-  get maxBeds() {
-    return this.data?.maxbeds;
-  }
-  get wardId() {
-    return this.data?.wardid;
+  private loadFloors() {
+    return this.hospitalFloorService.getAllByBlockId(this.selectedBlock).pipe(tap(data => (this.hospitalFloors = data)));
   }
   private loadDefaults() {
     this.createForm();
+    this.enumKeys = Object.keys(HospitalWardBedType)
+      .filter(f => !isNaN(Number(f)))
+      .map(Number);
     this.hospitalBlockService.getAll().subscribe(data => {
       this.hospitalBlocks = data;
       if (this.data?.wardid > 0) {

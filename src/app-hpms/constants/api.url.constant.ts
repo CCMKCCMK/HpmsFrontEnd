@@ -440,6 +440,7 @@ export const ApiUrl = {
       save: 'bed/save',
       get: 'bed/get/',
       all: 'bed/all/',
+      allByWardId: 'bed/allByWardId/',
       delete: 'bed/delete/'
     },
     HospitalBlock: {

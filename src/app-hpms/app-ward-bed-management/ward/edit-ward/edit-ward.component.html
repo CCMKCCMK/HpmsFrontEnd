@@ -4,16 +4,20 @@
     </button>
     <clr-select-container>
         <label>Select Block</label>
-        <select clrSelect name="blockid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
+        <select clrSelect name="blockid" (change)="hospitalBlockChange($event.target)"
+            [ngModelOptions]="{ standalone: true }" [(ngModel)]="selectedBlock">
             <option value="-1">None</option>
-            <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }} </option>
+            <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }}
+            </option>
         </select>
     </clr-select-container>
     <clr-select-container>
         <label>Select Floor</label>
-        <select clrSelect name="floorid" [(ngModel)]="selectedFloor">
+        <select clrSelect name="floorid" (change)="hospitalFloorChange($event.target)"
+            [ngModelOptions]="{ standalone: true }" [(ngModel)]="selectedFloor">
             <option value="-1">None</option>
-            <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}</option>
+            <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}
+            </option>
         </select>
     </clr-select-container>
     <clr-input-container>
@@ -23,6 +27,13 @@
             {{ getErrorMessage() | translate }}
         </clr-control-error>
     </clr-input-container>
+    <clr-select-container>
+        <label>Ward Type</label>
+        <select clrSelect name="wardtype" formControlName="wardtype" [(ngModel)]="selectedWardType">
+            <option *ngFor="let item of enumKeys" [ngValue]="item">{{ wardTypes[item] }}
+            </option>
+        </select>
+    </clr-select-container>
     <clr-input-container>
         <label>Max Beds</label>
         <input clrInput placeholder="Maximum Beds" type="number" formControlName="maxbeds" />
@@ -43,3 +54,15 @@
         <label>Is Active</label>
     </clr-toggle-wrapper>
 </form>
+<div *ngIf="editBeds">
+    <clr-accordion>
+        <clr-accordion-panel>
+            <clr-accordion-title>Add/Remove Beds</clr-accordion-title>
+            <clr-accordion-content *clrIfExpanded>
+                <hpms-edit-bed [editBeds]="true" [selectedBlock]="selectedBlock" [selectedFloor]="selectedFloor"
+                    [selectedWard]="wardId" [maxBeds]="maxBeds" [wardType]="wardType" [chargePerDay]="chargePerDay">
+                </hpms-edit-bed>
+            </clr-accordion-content>
+        </clr-accordion-panel>
+    </clr-accordion>
+</div>

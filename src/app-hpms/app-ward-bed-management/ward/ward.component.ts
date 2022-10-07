@@ -56,8 +56,10 @@ export class WardComponent extends BaseFields implements OnInit {
     this.displayModal = true;
   }
   onModalClose($event) {
-    this.displayModal = false;
-    this.loadDefault();
+    if ($event) {
+      this.displayModal = false;
+      this.loadDefault();
+    }
   }
 
   private defineGridConfig() {

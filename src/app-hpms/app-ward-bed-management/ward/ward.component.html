@@ -36,7 +36,7 @@
 </div>
 
 <hpms-sliding-modal [displayModal]="displayModal" [modalId]="'wards'" [modalTitle]="'Ward Details'"
-    [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+    [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
     <hpms-edit-ward *ngIf="displayModal" [dataSource]="editItem" (closeEdit)="onModalClose($event)">
     </hpms-edit-ward>
 </hpms-sliding-modal>

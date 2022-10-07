@@ -4,7 +4,6 @@ import { HospitalBlockComponent } from './hospital-block/hospital-block.componen
 import { EditHospitalBlockComponent } from './hospital-block/edit-hospital-block/edit-hospital-block.component';
 import { HospitalFloorComponent } from './hospital-floor/hospital-floor.component';
 import { EditHospitalFloorComponent } from './hospital-floor/edit-hospital-floor/edit-hospital-floor.component';
-import { BedComponent } from './bed/bed.component';
 import { EditBedComponent } from './bed/edit-bed/edit-bed.component';
 import { WardComponent } from './ward/ward.component';
 import { EditWardComponent } from './ward/edit-ward/edit-ward.component';
@@ -37,7 +36,6 @@ const components = [
   EditHospitalBlockComponent,
   HospitalFloorComponent,
   EditHospitalFloorComponent,
-  BedComponent,
   EditBedComponent,
   WardComponent,
   EditWardComponent,
