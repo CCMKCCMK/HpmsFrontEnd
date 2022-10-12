@@ -36,10 +36,15 @@
     </clr-select-container>
     <clr-input-container>
         <label>Max Beds</label>
-        <input clrInput placeholder="Maximum Beds" type="number" formControlName="maxbeds" />
+        <input clrInput placeholder="Maximum Beds" [attr.disabled]="isEdit ? true : null" type="number"
+            formControlName="maxbeds" />
         <clr-control-error *ngIf="!formGroup.controls['maxbeds'].valid && formGroup.controls['maxbeds'].touched">
             {{ getErrorMessage() | translate }}
         </clr-control-error>
+    </clr-input-container>
+    <clr-input-container *ngIf="isEdit">
+        <label>Additional Beds</label>
+        <input clrInput placeholder="Additional Beds" type="number" (keyup)="addNewBeds($event.target.value)" />
     </clr-input-container>
     <clr-input-container>
         <label>Charge Per Day</label>

@@ -3,6 +3,7 @@
         <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
     </button>
     <clr-input-container>
+        <label>Block Name</label>
         <input clrInput placeholder="Name" type="text" formControlName="blockname" />
         <clr-control-error *ngIf="!formGroup.controls['blockname'].valid && formGroup.controls['blockname'].touched">
             {{ getErrorMessage() | translate }}

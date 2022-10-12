@@ -3,6 +3,7 @@ import { WardHomeComponent } from './ward-home/ward-home.component';
 import { RouterModule, Routes } from '@angular/router';
 import { OperationTheaterComponent } from './operation-theater/operation-theater.component';
 import { WardRoomsHomeComponent } from './ward-rooms-home/ward-rooms-home.component';
+import { AvailablePatientsComponent } from './available-patients/available-patients.component';
 export const routeConfig: Routes = [
   {
     path: '',
@@ -14,7 +15,8 @@ export const routeConfig: Routes = [
         pathMatch: 'full'
       },
       { path: 'wardHome', component: WardRoomsHomeComponent },
-      { path: 'operationTheater', component: OperationTheaterComponent }
+      { path: 'operationTheater', component: OperationTheaterComponent },
+      { path: 'availablePatients', component: AvailablePatientsComponent }
     ]
   }
 ];

@@ -84,5 +84,132 @@
         "disableSorting": false
       }
     ]
+  },
+  "viewOperationTheaters": {
+    "columnConfig": [
+      {
+        "name": "theatername",
+        "displayName": "Name",
+        "disableSorting": false
+      }
+    ]
+  },
+  "viewOperationTheaterPatientMaps": {
+    "columnConfig": [
+      {
+        "name": "theaterName",
+        "displayName": "Theater Name",
+        "disableSorting": false
+      },
+      {
+        "name": "patientName",
+        "displayName": "Patient Name",
+        "disableSorting": false
+      },
+      {
+        "name": "surgerytime",
+        "displayName": "Surgery time",
+        "disableSorting": false
+      },
+      {
+        "name": "surgeryEndtime",
+        "displayName": "Surgery End Time",
+        "disableSorting": false
+      },
+      {
+        "name": "surgeryFinished",
+        "displayName": "Surgery Finished",
+        "disableSorting": false
+      },
+      {
+        "name": "shiftedToWard",
+        "displayName": "Shifted To Ward",
+        "disableSorting": false
+      },
+      {
+        "name": "surgeryProcedure",
+        "displayName": "Surgery Procedure",
+        "disableSorting": false
+      },
+      {
+        "name": "chargePerHour",
+        "displayName": "Charge Per Hour",
+        "disableSorting": false
+      },
+      {
+        "name": "hoursExecuted",
+        "displayName": "Hours Executed",
+        "disableSorting": false
+      },
+      {
+        "name": "totalCharge",
+        "displayName": "Total Charge Till Date",
+        "disableSorting": false
+      }
+    ]
+  },
+  "viewPatientBedMaps": {
+    "columnConfig": [
+      {
+        "name": "patientName",
+        "displayName": "Patient Name",
+        "disableSorting": false
+      },
+      {
+        "name": "bedName",
+        "displayName": "Bed Name",
+        "disableSorting": false
+      },
+      {
+        "name": "wardName",
+        "displayName": "Ward Name",
+        "disableSorting": false
+      },
+      {
+        "name": "floorName",
+        "displayName": "Floor Name",
+        "disableSorting": false
+      },
+      {
+        "name": "blockName",
+        "displayName": "Block Name",
+        "disableSorting": false
+      },
+      {
+        "name": "occupieddate",
+        "displayName": "Occupied Date",
+        "disableSorting": false
+      },
+      {
+        "name": "usecustomecharge",
+        "displayName": "Custome Charge",
+        "disableSorting": false
+      },
+      {
+        "name": "chargeperday",
+        "displayName": "Charge Per Day",
+        "disableSorting": false
+      },
+      {
+        "name": "daysAdmitted",
+        "displayName": "Days Admitted",
+        "disableSorting": false
+      },
+      {
+        "name": "totalCharge",
+        "displayName": "Total Charge Till Date",
+        "disableSorting": false
+      },
+      {
+        "name": "vaccateddate",
+        "displayName": "Vaccated Date",
+        "disableSorting": false
+      },
+      {
+        "name": "isvaccated",
+        "displayName": "Is Vaccated",
+        "disableSorting": false
+      }
+    ]
   }
 }

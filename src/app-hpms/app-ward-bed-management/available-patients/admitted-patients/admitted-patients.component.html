@@ -1,0 +1,15 @@
+<div class="clr-row">
+    <div class="clr-col-md-9">
+        <div class="card">
+            <div class="card-header">Admitted Patients</div>
+            <div class="card-block">
+                <div class="card-text">
+                    <hpms-grid *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
+                        [enableEditContextMenu]="false" [dataSource]="allGridData"
+                        (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition">
+                    </hpms-grid>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>>

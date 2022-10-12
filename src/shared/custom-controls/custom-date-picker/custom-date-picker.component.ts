@@ -24,6 +24,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Input() max: any;
   @Input() placeholder: string;
   @Input() appendTo = '';
+  @Input() disableDate: boolean;
   @Output() dateChange = new EventEmitter();
   private _datePickerConfig: CustomDatePicker;
   ngOnInit() {
@@ -40,20 +41,4 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   get dateFormat() {
     return AppDateFormatt.EST;
   }
-  // private initDefaultConfig() {
-  //   if (!this._datePickerConfig) {
-  //     this._datePickerConfig = {
-  //       mode: 'day',
-  //       closeOnSelect: true,
-  //       minDate: this.min,
-  //       maxDate: this.max,
-  //       format: 'yyyy-MM-DD'
-  //     };
-  //     if (this.appendTo) {
-  //       this._datePickerConfig['appendTo'] = this.appendTo;
-  //     }
-  //     this._datePickerConfig['selectedDate'] = this.selectedDate;
-  //     this._datePickerConfig['required'] = this.isRequired;
-  //   }
-  // }
 }

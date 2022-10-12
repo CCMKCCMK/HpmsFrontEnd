@@ -1,12 +1,191 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { UntypedFormGroup } from '@angular/forms';
+import { HpmsFormBuilderService } from '@reusables/form-builder.service';
+import { FieldHelperService } from '@shared/services/field-helper.service';
+import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
+import { HospitalBedService } from 'app-hpms/app-ward-bed-management/bed/services/hospital-bed.service';
+import { HospitalBlockService } from 'app-hpms/app-ward-bed-management/hospital-block/services/hospital-block.service';
+import { HospitalFloorService } from 'app-hpms/app-ward-bed-management/hospital-floor/services/hospital-floor.service';
+import { Bed } from 'app-hpms/app-ward-bed-management/model/bed.model';
+import { HospitalBlock } from 'app-hpms/app-ward-bed-management/model/hospital-block.model';
+import { HospitalFloor } from 'app-hpms/app-ward-bed-management/model/hospital-floor.model';
+import { PatientBedMap } from 'app-hpms/app-ward-bed-management/model/patient-bed-map.model';
+import { Ward } from 'app-hpms/app-ward-bed-management/model/ward.model';
+import { HospitalWardService } from 'app-hpms/app-ward-bed-management/ward/services/hospital-ward.service';
+import { concatMap } from 'rxjs/operators';
+import { tap } from 'rxjs/operators';
+import { PatientBedMapService } from '../services/patient-bed-map.service';
 
 @Component({
   selector: 'hpms-edit-patient-bed-map',
   templateUrl: './edit-patient-bed-map.component.html',
-  styleUrls: ['./edit-patient-bed-map.component.scss']
+  styleUrls: ['./edit-patient-bed-map.component.scss'],
+  providers: [PatientBedMapService, HospitalBlockService, HospitalFloorService, HospitalWardService, HospitalBedService]
 })
 export class EditPatientBedMapComponent implements OnInit {
-  constructor() {}
+  @Input() patientId: number;
+  @Input() bookingId: number;
 
-  ngOnInit(): void {}
+  @Input() set dataSource(value: PatientBedMap) {
+    this._data = value;
+    this.ngOnInit();
+  }
+
+  @Output() closeEdit = new EventEmitter<boolean>();
+  hospitalBlocks: HospitalBlock[] = [];
+  hospitalFloors: HospitalFloor[] = [];
+  wards: Ward[] = [];
+  selectedBlock: number;
+  selectedFloor: number;
+  selectedWard: number;
+  selecteBed: number;
+  isVaccated: boolean;
+  useCustomCharge: boolean;
+  selectedAdmissionDate: any;
+  selectedDischargeDate: any;
+  formGroup: UntypedFormGroup;
+  admissionDateFieldConfig: DateFieldConfig;
+  dischDateFieldConfig: DateFieldConfig;
+  private _maxBeds: number;
+  private _wardType: number;
+  private _chargePerDay: number;
+  private _loadBeds: boolean = false;
+  private _edit: boolean = false;
+  private _data: PatientBedMap;
+  constructor(
+    private patientBedMapService: PatientBedMapService,
+    private hospitalBlockService: HospitalBlockService,
+    private hospitalFloorService: HospitalFloorService,
+    private hospitalWardService: HospitalWardService,
+    private hospitalBedService: HospitalBedService,
+    private fieldHelperService: FieldHelperService,
+    private formBuilderService: HpmsFormBuilderService
+  ) {}
+
+  ngOnInit(): void {
+    this.admissionDateFieldConfig = this.fieldHelperService.dateControlConfig;
+    this.admissionDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
+    this.admissionDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(5);
+    this.dischDateFieldConfig = this.fieldHelperService.dateControlConfig;
+    this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
+    this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(30);
+    this.createForm();
+    this.loadDefaults();
+  }
+
+  admissionDateChange($event) {
+    this.selectedAdmissionDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['occupieddate'].setValue($event);
+    }
+  }
+  dischargeDateChange($event) {
+    this.selectedDischargeDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['vaccateddate'].setValue($event);
+    }
+  }
+  hospitalBlockChange($event) {
+    const selectedIndex = $event.options.selectedIndex;
+    if (selectedIndex > -1) {
+      this.selectedBlock = this.hospitalBlocks[selectedIndex - 1]?.blockid;
+      this.loadFloors().subscribe();
+    }
+  }
+  hospitalFloorChange($event) {
+    const selectedIndex = $event.options.selectedIndex;
+    if (selectedIndex > -1) {
+      this.selectedFloor = this.hospitalFloors[selectedIndex - 1]?.floorid;
+      this.loadWards().subscribe();
+    }
+  }
+  hospitalWardChange($event) {
+    const selectedIndex = $event.options.selectedIndex;
+    this._loadBeds = false;
+    if (selectedIndex > -1) {
+      const selectedWard = this.wards[selectedIndex - 1];
+      if (selectedWard) {
+        this._maxBeds = selectedWard.maxbeds;
+        this._chargePerDay = selectedWard.chargeperday;
+        this.selectedWard = selectedWard.wardid;
+        this._wardType = selectedWard.wardtype;
+        this._loadBeds = true;
+      }
+    }
+  }
+  onBedChange($event: Bed) {
+    if ($event) {
+      this.selecteBed = $event.bedid;
+    }
+  }
+  get maxBeds(): number {
+    return this._maxBeds;
+  }
+  get wardType(): number {
+    return this._wardType;
+  }
+  get chargePerDay(): number {
+    return this._chargePerDay;
+  }
+  get loadBeds(): boolean {
+    return this._loadBeds;
+  }
+  get isEditForm(): boolean {
+    return this._edit;
+  }
+  get dataSource(): PatientBedMap {
+    return this._data;
+  }
+  onSubmit(data: PatientBedMap) {
+    const payloadData: PatientBedMap = {
+      pbid: data.pbid,
+      bedid: this.selecteBed,
+      bookingid: this.bookingId,
+      patientid: this.patientId,
+      chargeperday: this._chargePerDay,
+      isvaccated: data.isvaccated,
+      occupieddate: data.occupieddate,
+      vaccateddate: data.vaccateddate,
+      usecustomecharge: data.usecustomecharge
+    };
+    this.patientBedMapService
+      .save(payloadData)
+      .pipe(concatMap(() => this.hospitalBedService.UpdateBedOccupancy(this.selecteBed, this.isOccupied)))
+      .subscribe(() => this.closeEdit.emit(false));
+  }
+  private get isOccupied(): boolean {
+    const isOccupied = this.formGroup.controls['occupieddate']?.value && Boolean(this.formGroup.controls['isvaccated']?.value);
+    return isOccupied;
+  }
+  private createForm() {
+    this.formGroup = this.formBuilderService.getPatientBedMapForm();
+  }
+
+  private editForm() {
+    this.selecteBed = this.dataSource.bedid;
+    this.isVaccated = this.dataSource?.isvaccated;
+    this.useCustomCharge = this.dataSource?.usecustomecharge;
+    this.formGroup.controls['chargeperday'].setValue(this.dataSource?.chargeperday);
+    this.formGroup.controls['isvaccated'].setValue(this.isVaccated);
+    this.formGroup.controls['occupieddate'].setValue(this.dataSource?.occupieddate);
+    this.formGroup.controls['vaccateddate'].setValue(this.dataSource?.vaccateddate);
+    this.formGroup.controls['usecustomecharge'].setValue(this.useCustomCharge);
+  }
+
+  private loadFloors() {
+    return this.hospitalFloorService.getAllByBlockId(this.selectedBlock).pipe(tap(data => (this.hospitalFloors = data)));
+  }
+  private loadWards() {
+    return this.hospitalWardService.getAllByFloorId(this.selectedFloor).pipe(tap(data => (this.wards = data)));
+  }
+  private loadDefaults() {
+    this._edit = false;
+    this.hospitalBlockService.getAll().subscribe(data => {
+      this.hospitalBlocks = data;
+    });
+    if (this.dataSource?.pbid > 0) {
+      this._edit = true;
+      this.editForm();
+    }
+  }
 }

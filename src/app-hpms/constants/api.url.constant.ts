@@ -441,6 +441,7 @@ export const ApiUrl = {
       get: 'bed/get/',
       all: 'bed/all/',
       allByWardId: 'bed/allByWardId/',
+      updateBedOccupancy: 'bed/UpdateBedOccupancy',
       delete: 'bed/delete/'
     },
     HospitalBlock: {
@@ -460,6 +461,8 @@ export const ApiUrl = {
       save: 'patientBedMap/save',
       get: 'patientBedMap/get/',
       all: 'patientBedMap/all/',
+      allByPatientIdId: 'patientBedMap/allByPatientId/',
+      getByPatientBookingId: 'patientBedMap/getByPatientBookingId/',
       delete: 'patientBedMap/delete/'
     },
     Ward: {
@@ -468,6 +471,21 @@ export const ApiUrl = {
       all: 'ward/all/',
       allByFloorId: 'ward/allByFloorId/',
       delete: 'ward/delete/{id}'
+    },
+    OperationTheater: {
+      save: 'operationTheater/save',
+      get: 'operationTheater/get/{id}',
+      all: 'operationTheater/all/',
+      allByFloorId: 'operationTheater/allByFloorId/',
+      delete: 'operationTheater/delete/{id}'
+    },
+    OperationTheaterPatientMap: {
+      save: 'operationTheaterPatientMap/save',
+      get: 'operationTheaterPatientMap/get/{id}',
+      all: 'operationTheaterPatientMap/all/',
+      allByPatientIdId: 'operationTheaterPatientMap/allByPatientId/',
+      getByPatientBookingId: 'operationTheaterPatientMap/getByPatientBookingId/',
+      delete: 'operationTheaterPatientMap/delete/{id}'
     }
   },
   PatientBills: {

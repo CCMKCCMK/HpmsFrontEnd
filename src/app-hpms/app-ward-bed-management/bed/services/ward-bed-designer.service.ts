@@ -6,11 +6,17 @@ import { Observable, Subject } from 'rxjs';
 export class WardBedDesignerService {
   protected _allowsaveBeds = new Subject<boolean>();
   protected _bedIndexData = new Subject<Bed>();
-  private _wardId: number;
+  private _newBeds = new Subject<number>();
   updateBedByIndex(bedIndexData: Bed) {
     this._bedIndexData.next(bedIndexData);
   }
+  updateNewBeds(newBedCount: number) {
+    this._newBeds.next(newBedCount);
+  }
   get bedIndexData$(): Observable<Bed> {
     return this._bedIndexData.asObservable();
+  }
+  get newBeds$(): Observable<number> {
+    return this._newBeds.asObservable();
   }
 }

@@ -10,6 +10,7 @@ import { WardBedDesignerService } from '../services/ward-bed-designer.service';
   styleUrls: ['./bed-card.component.scss']
 })
 export class BedCardComponent implements OnInit {
+  @Input() editBeds: boolean;
   @Input() set data(value: Bed) {
     this._data = value;
     this.ngOnInit();

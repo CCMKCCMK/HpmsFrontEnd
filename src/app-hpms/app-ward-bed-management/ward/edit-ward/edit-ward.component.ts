@@ -18,9 +18,14 @@ import { HospitalWardService } from '../services/hospital-ward.service';
   selector: 'hpms-edit-ward',
   templateUrl: './edit-ward.component.html',
   styleUrls: ['./edit-ward.component.scss'],
-  providers: [HospitalBlockService, HospitalFloorService]
+  providers: [HospitalBlockService, HospitalFloorService, HospitalWardService]
 })
 export class EditWardComponent implements OnInit {
+  @Input() set dataSource(value: Ward) {
+    this.data = value;
+    this.ngOnInit();
+  }
+  @Output() closeEdit = new EventEmitter<boolean>();
   formGroup: UntypedFormGroup;
   data: Ward = <Ward>{};
   hospitalBlocks: HospitalBlock[] = [];
@@ -30,11 +35,6 @@ export class EditWardComponent implements OnInit {
   selectedWardType: number;
   isActive = true;
   enumKeys = [];
-  @Input() set dataSource(value: Ward) {
-    this.data = value;
-    this.ngOnInit();
-  }
-  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private hospitalBlockService: HospitalBlockService,
@@ -77,6 +77,27 @@ export class EditWardComponent implements OnInit {
       this.selectedFloor = this.hospitalFloors[selectedIndex - 1]?.floorid;
     }
   }
+  onSubmit(data: Ward) {
+    data.floorid = this.data.floorid || this.selectedFloor;
+    if (this.data?.wardid > 0) {
+      data.wardid = this.data.wardid;
+    }
+    if (!this.formGroup.valid) {
+      return;
+    }
+    this.hospitalWardService.save(data).subscribe(wardId => {
+      this.data.wardid = wardId;
+      this.closeEdit.emit(false);
+    });
+  }
+  addNewBeds($event) {
+    const newBed = parseInt($event);
+    const noNewBeds = isNaN(newBed);
+    if (noNewBeds) {
+      return;
+    }
+    this.wardBedDesignerService.updateNewBeds(newBed);
+  }
   get maxBeds(): number {
     return parseInt(this.formGroup?.controls['maxbeds']?.value);
   }
@@ -90,24 +111,14 @@ export class EditWardComponent implements OnInit {
   get chargePerDay(): number {
     return parseInt(this.formGroup?.controls['chargeperday']?.value);
   }
+  get isEdit() {
+    return this.data?.wardid > 0;
+  }
   get wardId() {
     return this.data?.wardid;
   }
   get wardTypes() {
     return HospitalWardBedType;
-  }
-  onSubmit(data: Ward) {
-    data.floorid = this.data.floorid || this.selectedFloor;
-    if (this.data?.wardid > 0) {
-      data.wardid = this.data.wardid;
-    }
-    if (!this.formGroup.valid) {
-      return;
-    }
-    this.hospitalWardService.save(data).subscribe(wardId => {
-      this.data.wardid = wardId;
-      this.closeEdit.emit(false);
-    });
   }
   private loadFloors() {
     return this.hospitalFloorService.getAllByBlockId(this.selectedBlock).pipe(tap(data => (this.hospitalFloors = data)));

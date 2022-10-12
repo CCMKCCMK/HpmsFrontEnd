@@ -503,4 +503,32 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getOperationTheaterForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      optid: [0],
+      theatername: ['']
+    });
+    return formGroup;
+  }
+  getPatientOperationTheaterMapForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      surgerytime: [''],
+      surgeryEndtime: [''],
+      shiftedToWard: [false],
+      surgeryProcedure: [''],
+      surgeryFinished: [false]
+    });
+    return formGroup;
+  }
+  getPatientBedMapForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      chargeperday: [250],
+      isvaccated: [false],
+      occupieddate: [''],
+      vaccateddate: [''],
+      usecustomecharge: [false]
+    });
+
+    return formGroup;
+  }
 }

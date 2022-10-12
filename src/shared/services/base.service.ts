@@ -89,17 +89,24 @@ export class BaseService {
   deleteWithResponseObserve(url: string) {
     return this.http.delete(this.apiUrl(url) + url, { observe: 'response' });
   }
-
-  put(url: string, putData: any) {
-    return this.http.put(this.apiUrl(url) + url, putData).pipe(
+  patch(url: string, payload: any) {
+    return this.http.patch(this.apiUrl(url) + url, payload).pipe(
       map((res: Response) => {
         return this.handleResponse(res);
       })
     );
   }
 
-  putWithResponseObserve(url: string, putData: any) {
-    return this.http.put(this.apiUrl(url) + url, putData, { observe: 'response' });
+  put(url: string, payload: any) {
+    return this.http.put(this.apiUrl(url) + url, payload).pipe(
+      map((res: Response) => {
+        return this.handleResponse(res);
+      })
+    );
+  }
+
+  putWithResponseObserve(url: string, payload: any) {
+    return this.http.put(this.apiUrl(url) + url, payload, { observe: 'response' });
   }
 
   getFormData(headers: HttpHeaders) {

@@ -19,7 +19,11 @@ import { OperationTheaterComponent } from './operation-theater/operation-theater
 import { BedCardComponent } from './bed/bed-card/bed-card.component';
 import { EditOperationTheaterComponent } from './operation-theater/edit-operation-theater/edit-operation-theater.component';
 import { WardRoomsHomeComponent } from './ward-rooms-home/ward-rooms-home.component';
-
+import { AdmittedPatientsComponent } from './available-patients/admitted-patients/admitted-patients.component';
+import { OpscheduledPatientsComponent } from './available-patients/opscheduled-patients/opscheduled-patients.component';
+import { AvailablePatientsComponent } from './available-patients/available-patients.component';
+import { PatientOperationTheaterMapComponent } from './patient-operation-theater-map/patient-operation-theater-map.component';
+import { PatientOperationTheaterMapEditComponent } from './patient-operation-theater-map/patient-operation-theater-map-edit/patient-operation-theater-map-edit.component';
 const modules = [
   CommonModule,
   FormsModule,
@@ -44,11 +48,21 @@ const components = [
   OperationTheaterComponent,
   EditOperationTheaterComponent,
   BedCardComponent,
-  WardRoomsHomeComponent
+  WardRoomsHomeComponent,
+  AvailablePatientsComponent,
+  AdmittedPatientsComponent,
+  OpscheduledPatientsComponent,
+  PatientOperationTheaterMapComponent,
+  PatientOperationTheaterMapEditComponent
 ];
 @NgModule({
   declarations: components,
   imports: modules,
-  exports: [PatientBedMapComponent, EditPatientBedMapComponent]
+  exports: [
+    PatientBedMapComponent,
+    EditPatientBedMapComponent,
+    PatientOperationTheaterMapComponent,
+    PatientOperationTheaterMapEditComponent
+  ]
 })
 export class AppWardBedManagementModule {}

@@ -1,11 +1,14 @@
-<button *ngIf="editBeds" type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="saveBeds()"
-    [attr.disabled]="disableSave ? true : null">
-    <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
-</button>
-<ng-container *ngFor="let bed of beds; let i = index">
-    <div class="clr-row" *ngIf="(i%4)===0">
-        <div class="clr-col-md-3" *ngFor="let bed of beds.slice(i, i+4)">
-            <hpms-bed-card [data]="bed" (onBedSelected)="onBedSelected($event)"></hpms-bed-card>
+<div *ngIf="beds.length>0">
+    <button *ngIf="editBeds" type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="saveBeds()"
+        [attr.disabled]="disableSave ? true : null">
+        <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+    </button>
+    <ng-container *ngFor="let bed of beds; let i = index">
+        <div class="clr-row" *ngIf="(i%4)===0">
+            <div class="clr-col-md-3" *ngFor="let bed of beds.slice(i, i+4)">
+                <hpms-bed-card [data]="bed" [editBeds]="editBeds" (onBedSelected)="onBedSelected($event)">
+                </hpms-bed-card>
+            </div>
         </div>
-    </div>
-</ng-container>
+    </ng-container>
+</div>

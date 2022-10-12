@@ -29,12 +29,15 @@ export class EditBedComponent implements OnInit, OnDestroy {
   private _data: Bed[] = [];
   private _maxBeds: number;
   private bedIndexSubscription: Subscription;
-  private bedInitSubscription: Subscription;
+  private addNewBedSubscription: Subscription;
 
   constructor(private hospitalBedService: HospitalBedService, private wardBedDesignerService: WardBedDesignerService) {}
 
   ngOnInit(): void {
-    this.subscribeUpdateBedByIndex();
+    if (this.editBeds) {
+      this.subscribeUpdateBedByIndex();
+      this.subscribeNewBeds();
+    }
   }
   get beds(): Bed[] {
     return this._data;
@@ -43,8 +46,8 @@ export class EditBedComponent implements OnInit, OnDestroy {
     this.onBedChange.emit($event);
   }
   ngOnDestroy(): void {
-    if (this.bedInitSubscription) {
-      this.bedInitSubscription?.unsubscribe();
+    if (this.addNewBedSubscription) {
+      this.addNewBedSubscription?.unsubscribe();
     }
     if (this.bedIndexSubscription) {
       this.bedIndexSubscription?.unsubscribe();
@@ -64,14 +67,19 @@ export class EditBedComponent implements OnInit, OnDestroy {
     this._data = [];
     this.hospitalBedService.getAllByWardId(this.selectedWard).subscribe(data => {
       if (!data || !data.hasOwnProperty('length') || data?.length === 0) {
-        this.designBedsForWard();
+        this.designBedsForWard(this._maxBeds);
       } else {
         this._data = data;
+        let index = 1;
+        this._data.forEach(x => {
+          x.bedIndex = index;
+          index++;
+        });
       }
     });
   }
-  private designBedsForWard() {
-    for (var index = 0; index < this._maxBeds; index++) {
+  private designBedsForWard(bedCount, startIndex: number = 0) {
+    for (var index = startIndex; index < bedCount; index++) {
       this._data.push({
         bedid: 0,
         wardid: this.selectedWard,
@@ -102,5 +110,15 @@ export class EditBedComponent implements OnInit, OnDestroy {
         }
       });
     });
+  }
+  private subscribeNewBeds() {
+    this.addNewBedSubscription = this.wardBedDesignerService.newBeds$.subscribe(x => this.addAdditionalBeds(x));
+  }
+  private addAdditionalBeds(newBedCount) {
+    if (this._data?.length <= 0) {
+      return;
+    }
+    const lastBed = this._data[this._data.length - 1];
+    this.designBedsForWard(newBedCount, lastBed?.bedIndex + 1);
   }
 }

@@ -130,6 +130,19 @@
       <hpms-in-patient-radiology></hpms-in-patient-radiology>
     </clr-tab-content>
   </clr-tab>
+  <clr-tab *ngIf="enableInPatientTabs">
+    <button clrTabLink>Admission(Ward & Bed)</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-patient-bed-map [patientId]="patientId" [bookingId]="bookingId"></hpms-patient-bed-map>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab *ngIf="enableInPatientTabs">
+    <button clrTabLink>Operation Theater</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-patient-operation-theater-map [patientId]="patientId" [bookingId]="bookingId">
+      </hpms-patient-operation-theater-map>
+    </clr-tab-content>
+  </clr-tab>
 </clr-tabs>
 
 

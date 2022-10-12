@@ -25,6 +25,15 @@ export class HospitalBedService {
       })
     );
   }
+  UpdateBedOccupancy(bedId: number, isOccupied: boolean) {
+    const apiUrl = ApiUrl.WardManagement.Bed.updateBedOccupancy;
+    const payload = { bedId: bedId, isOccupied: isOccupied };
+    return this.baseService.patch(apiUrl, payload).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.saveError);
+      })
+    );
+  }
   getAllByWardId(wardId: number): Observable<Bed[]> {
     const apiUrl = ApiUrl.WardManagement.Bed.allByWardId + wardId;
     return this.baseService.get<Bed[]>(apiUrl).pipe(
