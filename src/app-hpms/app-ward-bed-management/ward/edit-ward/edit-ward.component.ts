@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
+import { HelperService } from '@shared/services/helper.service';
 import { WardBedDesignerService } from 'app-hpms/app-ward-bed-management/bed/services/ward-bed-designer.service';
 import { HospitalWardBedType } from 'app-hpms/app-ward-bed-management/constants/hospital-ward-bed-type';
 import { HospitalBlockService } from 'app-hpms/app-ward-bed-management/hospital-block/services/hospital-block.service';
@@ -41,7 +42,8 @@ export class EditWardComponent implements OnInit {
     private hospitalFloorService: HospitalFloorService,
     private hospitalWardService: HospitalWardService,
     private wardBedDesignerService: WardBedDesignerService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private helperService: HelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageWard);
   }
@@ -125,9 +127,7 @@ export class EditWardComponent implements OnInit {
   }
   private loadDefaults() {
     this.createForm();
-    this.enumKeys = Object.keys(HospitalWardBedType)
-      .filter(f => !isNaN(Number(f)))
-      .map(Number);
+    this.enumKeys = this.helperService.getEnumsToArray(HospitalWardBedType);
     this.hospitalBlockService.getAll().subscribe(data => {
       this.hospitalBlocks = data;
       if (this.data?.wardid > 0) {

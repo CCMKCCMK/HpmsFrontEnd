@@ -49,7 +49,7 @@
   </hpms-online-booking>
 </hpms-sliding-modal>
 <hpms-sliding-modal [displayModal]="modalId === 'patientHistory'" [modalId]="'patientHistory'"
-  [modalTitle]="'Patient History'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  [modalTitle]="'Patient History'" [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-view-patient-history *ngIf="modalId === 'patientHistory'" [dataSource]="patientId"></hpms-view-patient-history>
 </hpms-sliding-modal>
 <hpms-scanner *ngIf="openScanner" [OpenScannerWindow]="openScanner" (scannedText)="scannedText($event)"></hpms-scanner>

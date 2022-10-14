@@ -14,7 +14,10 @@ import { InPatientRadiologyService } from './services/in-patient-radiology.servi
 })
 export class InPatientRadiologyComponent extends BaseFields implements OnInit {
   @Input() set patientId(id: number) {
-    this._patientId = id;
+    if (id) {
+      this._patientId = id;
+      this.ngOnInit();
+    }
   }
   allGridData: InPatientRadiology[] = [];
   editData: InPatientRadiology = <InPatientRadiology>{};
@@ -25,6 +28,9 @@ export class InPatientRadiologyComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
+    if (!this.patientId) {
+      return;
+    }
     this.defineGridConfig();
     this.loadGrid();
   }

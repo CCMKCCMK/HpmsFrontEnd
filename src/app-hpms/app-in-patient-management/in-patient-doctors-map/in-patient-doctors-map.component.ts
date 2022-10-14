@@ -15,7 +15,10 @@ import { InPatientDoctorMapService } from './services/in-patient-doctors-map.ser
 })
 export class InPatientDoctorsMapComponent extends BaseFields implements OnInit {
   @Input() set patientId(id: number) {
-    this._patientId = id;
+    if (id) {
+      this._patientId = id;
+      this.ngOnInit();
+    }
   }
 
   allGridData: InPatientDoctorsMap[] = [];
@@ -27,6 +30,9 @@ export class InPatientDoctorsMapComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
+    if (!this.patientId) {
+      return;
+    }
     this.defineGridConfig();
     this.loadGrid();
   }

@@ -1,0 +1,52 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+    </button>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <hpms-custom-date-picker [isRequired]="true" formControlName="scheduletime" [placeholder]="'Schedule Time'"
+                [selectedDate]="selectedScheduleTime" (dateChange)="scheduledOnChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <clr-select-container>
+        <label>Nurse</label>
+        <select clrSelect name="nurseid" [(ngModel)]="selectedNurse" formControlName="nurseid">
+            <option value="-1">None</option>
+            <option *ngFor="let item of nurses" [ngValue]="item.loginAddress">{{ item.name }}</option>
+        </select>
+        <clr-control-error *ngIf="!formGroup.controls['nurseid'].valid && formGroup.controls['nurseid'].touched">
+            {{ getErrorMessage() }}
+        </clr-control-error>
+    </clr-select-container>
+    <clr-select-container>
+        <label>Work Shift</label>
+        <select clrSelect name="workshift" [(ngModel)]="selectedWorkShift" formControlName="workshift">
+            <option value="-1">None</option>
+            <option *ngFor="let item of workshifts" [ngValue]="item">{{ workShifts[item] }}</option>
+        </select>
+        <clr-control-error *ngIf="!formGroup.controls['workshift'].valid && formGroup.controls['workshift'].touched">
+            {{ getErrorMessage() }}
+        </clr-control-error>
+    </clr-select-container>
+    <clr-input-container>
+        <label>Scheduled Hours</label>
+        <input clrInput placeholder="Scheduled Hours" type="number" formControlName="scheduledhours" />
+        <clr-control-error
+            *ngIf="!formGroup.controls['scheduledhours'].valid && formGroup.controls['scheduledhours'].touched">
+            {{ getErrorMessage() | translate }}
+        </clr-control-error>
+    </clr-input-container>
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <hpms-custom-date-picker [isRequired]="true" formControlName="schedulendtime"
+                [placeholder]="'Schedule End Time'" [selectedDate]="selectedEndScheduleTime"
+                (dateChange)="scheduledEndTimeOnChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <clr-textarea-container>
+        <label>Notes</label>
+        <textarea clrTextarea placeholder="Notes" formControlName="notes"></textarea>
+    </clr-textarea-container>
+</form>

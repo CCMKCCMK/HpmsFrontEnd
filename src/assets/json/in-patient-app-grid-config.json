@@ -142,5 +142,44 @@
         "disableSorting": false
       }
     ]
+  },
+  "viewPatientNurseMaps": {
+    "columnConfig": [
+      {
+        "name": "patientName",
+        "displayName": "Patient Name",
+        "disableSorting": false
+      },
+      {
+        "name": "nurseName",
+        "displayName": "Nurse Name",
+        "disableSorting": false
+      },
+      {
+        "name": "scheduletime",
+        "displayName": "Schedule Time",
+        "disableSorting": false
+      },
+      {
+        "name": "scheduledhours",
+        "displayName": "Scheduled Hours",
+        "disableSorting": false
+      },
+      {
+        "name": "workshift",
+        "displayName": "Working Shift",
+        "disableSorting": false
+      },
+      {
+        "name": "schedulendtime",
+        "displayName": "Schedule End Time",
+        "disableSorting": false
+      },
+      {
+        "name": "notes",
+        "displayName": "Notes",
+        "disableSorting": false
+      }
+    ]
   }
 }

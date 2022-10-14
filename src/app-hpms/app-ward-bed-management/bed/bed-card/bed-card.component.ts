@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { HelperService } from '@shared/services/helper.service';
 import { HospitalWardBedType } from 'app-hpms/app-ward-bed-management/constants/hospital-ward-bed-type';
 import { BedCss } from 'app-hpms/app-ward-bed-management/constants/ward-beds-common.constant';
 import { Bed } from 'app-hpms/app-ward-bed-management/model/bed.model';
@@ -21,12 +22,10 @@ export class BedCardComponent implements OnInit {
   selectedBedType: number;
   isActive: boolean = true;
   enumKeys = [];
-  constructor(private wardBedDesignerService: WardBedDesignerService) {}
+  constructor(private wardBedDesignerService: WardBedDesignerService, private helperService: HelperService) {}
 
   ngOnInit(): void {
-    this.enumKeys = Object.keys(HospitalWardBedType)
-      .filter(f => !isNaN(Number(f)))
-      .map(Number);
+    this.enumKeys = this.helperService.getEnumsToArray(HospitalWardBedType);
     this.selectedBedType = this.data?.bedtype;
   }
   get data() {

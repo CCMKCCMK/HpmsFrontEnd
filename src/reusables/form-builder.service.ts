@@ -531,4 +531,15 @@ export class HpmsFormBuilderService {
 
     return formGroup;
   }
+  getInPatientNurseMapForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      scheduletime: [''],
+      scheduledhours: [''],
+      workshift: [''],
+      schedulendtime: [''],
+      notes: [''],
+      patientMedicineSchedule: this.formBuilder.array([])
+    });
+    return formGroup;
+  }
 }

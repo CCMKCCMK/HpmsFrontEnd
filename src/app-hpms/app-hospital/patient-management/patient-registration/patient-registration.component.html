@@ -1,73 +1,102 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-      <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-      </button>
-      <clr-input-container>
-        <label>Name</label>
-        <input clrInput placeholder="Name" type="text" formControlName="patientname" />
-        <clr-control-error
-          *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
-      <clr-select-container>
-        <label>Select a Gender</label>
-        <select clrSelect name="options" [(ngModel)]="selectedGender" formControlName="gender">
-          <option value="-1">None</option>
-          <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
-        </select>
-        <clr-control-error *ngIf="!formGroup.controls['gender'].valid && formGroup.controls['gender'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-select-container>
-      <hpms-custom-date-picker [isRequired]="true" formControlName="dob" [placeholder]="'Date of Birth'"
-        [selectedDate]="selectedDob" (dateChange)="dobChange($event)"></hpms-custom-date-picker>
+<clr-tabs>
+  <clr-tab>
+    <button clrTabLink>Patient Details</button>
+    <clr-tab-content *clrIfActive="true">
+      <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+        <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+          <clr-icon shape="floppy"></clr-icon> Save
+        </button>
+        <clr-input-container>
+          <label>Name</label>
+          <input clrInput placeholder="Name" type="text" formControlName="patientname" />
+          <clr-control-error
+            *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-input-container>
+        <clr-select-container>
+          <label>Select a Gender</label>
+          <select clrSelect name="options" [(ngModel)]="selectedGender" formControlName="gender">
+            <option value="-1">None</option>
+            <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
+          </select>
+          <clr-control-error *ngIf="!formGroup.controls['gender'].valid && formGroup.controls['gender'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-select-container>
+        <hpms-custom-date-picker [isRequired]="true" formControlName="dob" [placeholder]="'Date of Birth'"
+          [selectedDate]="selectedDob" (dateChange)="dobChange($event)"></hpms-custom-date-picker>
 
-      <clr-input-container>
-        <label>Age</label>
-        <input clrInput placeholder="Age" type="text" readonly formControlName="age" />
-      </clr-input-container>
-      <clr-textarea-container>
-        <label>Patient Address</label>
-        <textarea clrTextarea placeholder="Patient Address" formControlName="patientaddress"></textarea>
-        <clr-control-error
-          *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-textarea-container>
-      <clr-input-container>
-        <label>Contact</label>
-        <input clrInput placeholder="Contact" type="text" formControlName="contact" />
-        <clr-control-error *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
-      <clr-input-container>
-        <label>Email</label>
-        <input clrInput placeholder="Email" type="text" formControlName="patientemailid" />
-        <clr-control-error
-          *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
-      <clr-input-container>
-        <label>Custom Id</label>
-        <input clrInput placeholder="Custom Id" type="text" formControlName="customid" />
-      </clr-input-container>
-      <clr-password-container>
-        <label class="clr-sr-only">Password</label>
-        <input type="password" name="patientpassword" readonly clrPassword placeholder="Password"
-          formControlName="patientPassword" />
-      </clr-password-container>
-      <p *ngIf="qrCodeContent">
-        <span class="btn btn-sm btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
-          <clr-icon shape="download"></clr-icon>
-        </span>
-        <br />
-        <hpms-qr-code-generator [text]="qrCodeContent"></hpms-qr-code-generator>
-      </p>
-    </form>
-  </div>
-</div>
+        <clr-input-container>
+          <label>Age</label>
+          <input clrInput placeholder="Age" type="text" readonly formControlName="age" />
+        </clr-input-container>
+        <clr-textarea-container>
+          <label>Patient Address</label>
+          <textarea clrTextarea placeholder="Patient Address" formControlName="patientaddress"></textarea>
+          <clr-control-error
+            *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-textarea-container>
+        <clr-input-container>
+          <label>Contact</label>
+          <input clrInput placeholder="Contact" type="text" formControlName="contact" />
+          <clr-control-error *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-input-container>
+        <clr-input-container>
+          <label>Email</label>
+          <input clrInput placeholder="Email" type="text" formControlName="patientemailid" />
+          <clr-control-error
+            *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched">
+            {{ getErrorMessage() }}
+          </clr-control-error>
+        </clr-input-container>
+        <clr-input-container>
+          <label>Custom Id</label>
+          <input clrInput placeholder="Custom Id" type="text" formControlName="customid" />
+        </clr-input-container>
+        <clr-password-container>
+          <label class="clr-sr-only">Password</label>
+          <input type="password" name="patientpassword" readonly clrPassword placeholder="Password"
+            formControlName="patientPassword" />
+        </clr-password-container>
+        <p *ngIf="qrCodeContent">
+          <span class="btn btn-sm btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
+            <clr-icon shape="download"></clr-icon>
+          </span>
+          <br />
+          <hpms-qr-code-generator [text]="qrCodeContent"></hpms-qr-code-generator>
+        </p>
+      </form>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink>Medical Bills</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-view-medical-bills [patientId]="patientId" [patientName]="patientName">
+      </hpms-view-medical-bills>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink>Laboratory Bills</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-view-laboratory-bills [patientId]="patientId" [patientName]="patientName">
+      </hpms-view-laboratory-bills>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink>Radiology Reports</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-in-patient-radiology [patientId]="patientId"></hpms-in-patient-radiology>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink>Admission(Ward & Bed)</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-patient-bed-map [patientId]="patientId" [loadByPatientId]="true"></hpms-patient-bed-map>
+    </clr-tab-content>
+  </clr-tab>
+</clr-tabs>

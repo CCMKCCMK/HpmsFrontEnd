@@ -15,7 +15,10 @@ import { InPatientScheduleService } from './services/in-patient-schedule.service
 })
 export class InPatientScheduleComponent extends BaseFields implements OnInit {
   @Input() set patientId(id: number) {
-    this._patientId = id;
+    if (id) {
+      this._patientId = id;
+      this.ngOnInit();
+    }
   }
   allGridData: InPatientSchedule[] = [];
   editData: InPatientSchedule = <InPatientSchedule>{};
@@ -26,6 +29,9 @@ export class InPatientScheduleComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
+    if (!this.patientId) {
+      return;
+    }
     this.defineGridConfig();
     this.loadGrid();
   }

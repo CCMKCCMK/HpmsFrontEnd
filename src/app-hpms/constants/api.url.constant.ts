@@ -433,6 +433,21 @@ export const ApiUrl = {
       get: 'InPatientMtp/get/',
       all: 'InPatientMtp/all/{filterBy}?value=',
       delete: 'InPatientMtp/delete/'
+    },
+    PatientNurseMap: {
+      save: 'InPatientNurseMap/save',
+      get: 'InPatientNurseMap/get/',
+      all: 'InPatientNurseMap/all/',
+      allByPatientIdId: 'InPatientNurseMap/allByPatientId/',
+      getByPatientBookingId: 'InPatientNurseMap/getByPatientBookingId/',
+      delete: 'InPatientNurseMap/delete/'
+    },
+    PatientMedicineSchedule: {
+      save: 'InPatientMedicineSchedule/save',
+      get: 'InPatientMedicineSchedule/get/',
+      all: 'InPatientMedicineSchedule/all/',
+      allByPatientNurseMapId: 'InPatientMedicineSchedule/allByPatientNurseMapId/',
+      delete: 'InPatientMedicineSchedule/delete/'
     }
   },
   WardManagement: {

@@ -25,11 +25,13 @@ import { PermissionService } from 'app-hpms/services/permission.service';
 })
 export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   @Input() set patientId(value: number) {
-    this._patientId = value;
-    this.queryFilterAttribute = QueryFilterAttribute.patientid;
-    this.filterValue = value.toString();
-    this.initilize();
-    this.loadMedicalBill();
+    if (value) {
+      this._patientId = value;
+      this.queryFilterAttribute = QueryFilterAttribute.patientid;
+      this.filterValue = value.toString();
+      this.initilize();
+      this.loadMedicalBill();
+    }
   }
   @Input() patientName: string;
   allGridData: MedicalBilling[] = [];

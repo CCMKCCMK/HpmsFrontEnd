@@ -93,41 +93,41 @@
   </clr-tab>
   <clr-tab *ngIf="isBookingSaved">
     <button clrTabLink>Intrim Bills</button>
-    <clr-tab-content *clrIfActive="true">
+    <clr-tab-content *clrIfActive>
       <hpms-patient-bill-edit [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate">
       </hpms-patient-bill-edit>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="isBookingSaved">
     <button clrTabLink>Medical Bills</button>
-    <clr-tab-content *clrIfActive="true">
+    <clr-tab-content *clrIfActive>
       <hpms-view-medical-bills [patientId]="patientId" [patientName]="patientName">
       </hpms-view-medical-bills>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="isBookingSaved">
     <button clrTabLink>Laboratory Bills</button>
-    <clr-tab-content *clrIfActive="true">
+    <clr-tab-content *clrIfActive>
       <hpms-view-laboratory-bills [patientId]="patientId" [patientName]="patientName">
       </hpms-view-laboratory-bills>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="enableInPatientTabs">
     <button clrTabLink>Patient Schedule</button>
-    <clr-tab-content *clrIfActive="true">
-      <hpms-in-patient-schedule></hpms-in-patient-schedule>
+    <clr-tab-content *clrIfActive>
+      <hpms-in-patient-schedule [patientId]="patientId"></hpms-in-patient-schedule>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="enableInPatientTabs">
     <button clrTabLink>Consulting Doctors</button>
     <clr-tab-content *clrIfActive>
-      <hpms-in-patient-doctors-map></hpms-in-patient-doctors-map>
+      <hpms-in-patient-doctors-map [patientId]="patientId"></hpms-in-patient-doctors-map>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="enableInPatientTabs">
     <button clrTabLink>Radiology</button>
     <clr-tab-content *clrIfActive>
-      <hpms-in-patient-radiology></hpms-in-patient-radiology>
+      <hpms-in-patient-radiology [patientId]="patientId"></hpms-in-patient-radiology>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="enableInPatientTabs">

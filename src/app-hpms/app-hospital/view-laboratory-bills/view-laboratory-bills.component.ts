@@ -26,11 +26,13 @@ import { PermissionService } from 'app-hpms/services/permission.service';
 })
 export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   @Input() set patientId(value: number) {
-    this._patientId = value;
-    this.queryFilterAttribute = QueryFilterAttribute.patientid;
-    this.filterValue = value.toString();
-    this.initilize();
-    this.loadLaboratoryBill();
+    if (value) {
+      this._patientId = value;
+      this.queryFilterAttribute = QueryFilterAttribute.patientid;
+      this.filterValue = value.toString();
+      this.initilize();
+      this.loadLaboratoryBill();
+    }
   }
 
   @Input() patientName: string;

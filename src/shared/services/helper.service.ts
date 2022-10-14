@@ -91,6 +91,12 @@ export class HelperService {
     const bookingStatusList: string[] = ['Initiated', 'InProgress', 'cancelled', 'completed'];
     return bookingStatusList;
   }
+  getEnumsToArray(enumData): number[] {
+    const enumKeys = Object.keys(enumData)
+      .filter(f => !isNaN(Number(f)))
+      .map(Number);
+    return enumKeys;
+  }
   getApiDomainName(): string[] {
     const domainName = [];
     const apiDomainPattern = /http:\/\/(.+?)\/.*?/i;

@@ -35,6 +35,7 @@ export class EditHospitalBlockComponent implements OnInit {
       this.editDataForm();
     }
   }
+
   editDataForm() {
     this.formGroup.controls['blockname'].setValue(this.data?.blockname);
   }

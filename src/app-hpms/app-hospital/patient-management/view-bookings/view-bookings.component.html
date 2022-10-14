@@ -54,7 +54,7 @@
 </clr-tabs>
 
 <hpms-sliding-modal [displayModal]="displayBooking" [modalId]="'patientBooking'" [modalTitle]="'Patient Booking'"
-  [cancelText]="'Close'" [modalSize]="'lg'" [displayModal]="displayBooking" (onModalClose)="onModalClose($event)">
+  [cancelText]="'Close'" [modalSize]="'xl'" [displayModal]="displayBooking" (onModalClose)="onModalClose($event)">
   <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient" (closeEdit)="onBookingModalClose($event)">
   </hpms-online-booking>
 </hpms-sliding-modal>
@@ -75,12 +75,12 @@
   </hpms-laboratory-bill>
 </hpms-sliding-modal>
 <hpms-sliding-modal [displayModal]="displayHistory" [modalId]="'patientHistory'" [modalTitle]="'Patient History'"
-  [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-view-patient-history *ngIf="displayHistory" [dataSource]="paitentId"></hpms-view-patient-history>
 </hpms-sliding-modal>
 <hpms-sliding-modal *ngIf="displayUpdateBooking" [displayModal]="displayUpdateBooking"
   [modalId]="'displayUpdateBooking'" [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
-  [cancelText]="'Close'" [modalSize]="'lg'">
+  [cancelText]="'Close'" [modalSize]="'xl'">
   <div class="clr-row">
     <div class="clr-col-md-8">
       <clr-select-container>

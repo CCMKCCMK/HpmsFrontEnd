@@ -77,13 +77,13 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     this.openModal('patientRegister');
   }
   openBookingDialog() {
-    this.patientBooking = <PatientBooking>{ patientid: this.editPatient.patientid };
+    this.patientBooking = <PatientBooking>{ patientid: this.editPatient?.patientid };
     setTimeout(() => {
       this._showBooking = true;
     }, 300);
   }
   openHistoryDialog() {
-    this._patientId = this.editPatient.patientid;
+    this._patientId = this.editPatient?.patientid;
     this.openModal('patientHistory');
   }
   onModalClose($event) {
@@ -98,7 +98,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     return this._showBooking;
   }
   get patientId() {
-    return this._patientId;
+    return this._patientId || 0;
   }
   get openScanner() {
     return this._openScanner;
