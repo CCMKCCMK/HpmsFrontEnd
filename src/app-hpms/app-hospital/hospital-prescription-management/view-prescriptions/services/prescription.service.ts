@@ -9,10 +9,9 @@ import { DoctorsPrescription } from '../prescription/model/doctor-prescription';
 import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
 import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-management/patient-registration/services/patient-registration.service';
 import { DrugsService } from 'app-hpms/app-hospital/view-drugs/services/drugs.service';
-import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { Observable, of } from 'rxjs';
-import { DoctorsPrescriptionDetail } from '../prescription/model/doctors-prescription-detail';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { DoctorsPrescriptionDetail } from '../prescription/model/doctors-prescription-detail';
 
 @Injectable()
 export class PrescriptionService {
@@ -23,8 +22,7 @@ export class PrescriptionService {
     private drugFrequencyService: DrugFrequencyService,
     private helperService: HelperService,
     private patientRegistrationService: PatientRegistrationService,
-    private drugsService: DrugsService,
-    private adminDashboardService: AdminDashboardService
+    private drugsService: DrugsService
   ) {}
   save(data: DoctorsPrescription) {
     this._drugFrequencies = [];
@@ -40,11 +38,11 @@ export class PrescriptionService {
   loadAllPatients() {
     return this.patientRegistrationService.getPatientList();
   }
-  loadAllDrugs() {
-    return this.drugsService.loadDrugsDdl();
-  }
   loadMedicines() {
     return this.drugsService.loadMedicines();
+  }
+  loadDrugsByIds(drugIds: number[]) {
+    return this.drugsService.loadDrugsByIds(drugIds);
   }
   loadPrescriptionDetailsById(id): Observable<DoctorsPrescriptionDetail[]> {
     //Set From Array with edit details
@@ -63,7 +61,7 @@ export class PrescriptionService {
       })
     );
   }
-  loadAllPrescriptionsById(queryFilterAttribute: QueryFilterAttribute, filterValue: any): Observable<DoctorsPrescription[]> {
+  loadAllPrescriptions(queryFilterAttribute: QueryFilterAttribute, filterValue: any): Observable<DoctorsPrescription[]> {
     return this.baseService.get<DoctorsPrescription[]>(ApiUrl.getAllPrescription + queryFilterAttribute + '/' + filterValue).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PrescriptionConstants.message.error.noRecords);

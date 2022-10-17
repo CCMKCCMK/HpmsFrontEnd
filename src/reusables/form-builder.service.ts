@@ -538,7 +538,7 @@ export class HpmsFormBuilderService {
       workshift: [''],
       schedulendtime: [''],
       notes: [''],
-      patientMedicineSchedule: this.formBuilder.array([])
+      patientMedicineSchedules: this.formBuilder.array([])
     });
     return formGroup;
   }

@@ -131,17 +131,11 @@ export class LaboratoryBillTemplateComponent implements OnInit {
     this.laboratoryBillsService.save(laboratoryBilling).subscribe(() => this.closeEdit.emit(true));
   }
   get displayRowList(): boolean {
-    return (
-      this.laboratoryBillDetailTemplates &&
-      this.laboratoryBillDetailTemplates.controls &&
-      this.laboratoryBillDetailTemplates.controls.length > 0
-    );
+    return this.laboratoryBillDetailTemplates?.controls?.length > 0;
   }
   get allowSave() {
-    const allRows =
-      this.laboratoryBillDetailTemplates && this.laboratoryBillDetailTemplates.controls && this.laboratoryBillDetailTemplates.length > 0;
     let isValidItem = true;
-    if (allRows) {
+    if (this.displayRowList) {
       for (let index = 0; index < this.laboratoryBillDetailTemplates.controls.length; index++) {
         if (!this.laboratoryBillDetailTemplates.controls[index].valid) {
           isValidItem = false;
@@ -149,7 +143,7 @@ export class LaboratoryBillTemplateComponent implements OnInit {
         }
       }
     }
-    return this.formGroup.valid && allRows && isValidItem ? undefined : 'disabled';
+    return this.formGroup.valid && this.displayRowList && isValidItem ? undefined : 'disabled';
   }
 
   get hasData() {

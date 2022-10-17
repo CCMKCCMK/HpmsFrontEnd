@@ -49,4 +49,95 @@
         <label>Notes</label>
         <textarea clrTextarea placeholder="Notes" formControlName="notes"></textarea>
     </clr-textarea-container>
+    <div class="clr-row" *ngIf="isDetailsLoaded">
+        <br />
+        <br />
+        <div class="clr-col-md-12">
+            <table class="table">
+                <tbody>
+                    <td class="item-Select-column">
+                        <hpms-app-select-search [dataSource]="allDoctorsPrescriptions"
+                            [optionKeys]="doctorsPrescriptionsKeys"
+                            (OnSelectedItemChange)="onSelectedPrescriptionChange($event)">
+                        </hpms-app-select-search>
+                    </td>
+                    <td class="item-Select-column">
+                        <hpms-app-select-search [dataSource]="alloctorsPrescriptionDetails"
+                            [optionKeys]="alloctorsPrescriptionDetailsKeys"
+                            (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
+                        </hpms-app-select-search>
+                    </td>
+                    <td class="btn-remove-column">
+                        <button type="button" title="Add new Test" class="btn btn-sm btn-primary pull-right"
+                            (click)="addRowItem()">
+                            <clr-icon shape="plus"></clr-icon>
+                            Add New Test
+                        </button>
+                    </td>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="clr-row" *ngIf="displayRowList">
+        <div class="clr-col-md-12">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th class="btn-remove-column">Action</th>
+                        <th class="item-column">Medicine Name</th>
+                        <th class="details-input-column-one">Scheduled Time</th>
+                        <th class="details-input-column-one">Medicine Given Time</th>
+                        <th class="details-input-column-one">On Time</th>
+                        <th class="details-input-column-one">Over Due</th>
+                        <th class="details-input-column-one">Notes</th>
+                    </tr>
+                </thead>
+                <tbody formArrayName="patientMedicineSchedules">
+                    <tr *ngFor="let item of patientMedicineSchedules.controls; let pointIndex = index"
+                        [formGroupName]="pointIndex">
+                        <td class="btn-remove-column">
+                            <button type="button" title="Remove Test" class="btn btn-icon btn-danger-outline"
+                                (click)="deleteRowItem(pointIndex)">
+                                <clr-icon shape="times-circle"></clr-icon>
+                            </button>
+                        </td>
+                        <td class="item-column">
+                            {{ getMedicineNameById(item) }}
+                        </td>
+                        <td class="details-input-column-one">
+                            <hpms-custom-date-picker [isRequired]="true" formControlName="scheduledMedicineTime"
+                                [placeholder]="'Scheduled Time'" [selectedDate]="scheduledMedicineTime"
+                                (dateChange)="OnScheduledMedicineTimeChange($event,pointIndex)">
+                            </hpms-custom-date-picker>
+                        </td>
+                        <td class="details-input-column-one">
+                            <hpms-custom-date-picker [isRequired]="true" formControlName="medicinegiventime"
+                                [placeholder]="'Medicine Given Time'" [selectedDate]="selectedMedicineGivenTime"
+                                (dateChange)="scheduledOnMedGiveTimeChange($event,pointIndex)">
+                            </hpms-custom-date-picker>
+                        </td>
+                        <td class="details-input-column-one">
+                            <clr-toggle-wrapper>
+                                <input type="checkbox" disabled clrToggle name="onTime" />
+                                <label>On Time</label>
+                            </clr-toggle-wrapper>
+                        </td>
+                        <td class="details-input-column-one">
+                            <clr-toggle-wrapper>
+                                <input type="checkbox" disabled clrToggle name="overdue" />
+                                <label>Overdue</label>
+                            </clr-toggle-wrapper>
+                        </td>
+                        <td class="details-input-column-one">
+                            <clr-textarea-container>
+                                <label>Notes</label>
+                                <textarea clrTextarea placeholder="Notes" formControlName="scheduleNotes"></textarea>
+                            </clr-textarea-container>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </form>

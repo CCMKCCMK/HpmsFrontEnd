@@ -53,7 +53,8 @@ export enum QueryFilterAttribute {
   vendorName = 26,
   stock = 27,
   testId = 28,
-  id = 29
+  id = 29,
+  bookingId = 30
 }
 export enum ConfirmDialogResponse {
   ok = 'ok',

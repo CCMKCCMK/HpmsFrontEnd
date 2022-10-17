@@ -37,7 +37,7 @@ export class ViewPatientHistoryComponent extends BaseFields implements OnInit {
     this.contextMenuItems = this.hpmsContextMenuService.PatientHistory;
     this.defineGridConfig();
     if (this.queryFilter && this.patientId) {
-      this.prescriptionService.loadAllPrescriptionsById(this.queryFilter, this.patientId).subscribe(response => {
+      this.prescriptionService.loadAllPrescriptions(this.queryFilter, this.patientId).subscribe(response => {
         if (response) {
           this.allPrescriptionDetails = Extension.isValidObject(response) ? response : [];
           if (this.allPrescriptionDetails && this.allPrescriptionDetails.length > 0) {

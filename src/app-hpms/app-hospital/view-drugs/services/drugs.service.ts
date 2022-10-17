@@ -9,6 +9,7 @@ import { DrugsConstants } from '../constants/drugs-constants';
 import { Observable } from 'rxjs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
+import { PrescriptionDrugs } from 'app-hpms/commons/model/prescription-drugs.model';
 @Injectable({ providedIn: 'root' })
 export class DrugsService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
@@ -41,6 +42,15 @@ export class DrugsService {
   }
   loadDrugsDdl(): Observable<InvoiceDropDown[]> {
     return this.baseService.get<InvoiceDropDown[]>(ApiUrl.getDrugsDropDown).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);
+      })
+    );
+  }
+
+  loadDrugsByIds(drugIds: number[]): Observable<InvoiceDropDown[]> {
+    const prescriptionDrugs: PrescriptionDrugs = { drugIds: drugIds };
+    return this.baseService.post(ApiUrl.getDrugsByPrescription, prescriptionDrugs).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);
       })

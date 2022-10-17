@@ -16,6 +16,7 @@ export interface DoctorsPrescription {
   bookingid?: number;
   qualification?: string;
   regNo?: string;
+  prescriptioName?: string;
   doctorsPrescriptionDetails: DoctorsPrescriptionDetail[];
   allDrugs?: any[];
   allFrequency?: any[];

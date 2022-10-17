@@ -98,7 +98,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   }
   loadPrescription(queryFilterAttribute: QueryFilterAttribute) {
     this.allPrescriptionDetails = [];
-    this.prescriptionService.loadAllPrescriptionsById(queryFilterAttribute, this.filterValue).subscribe(req => {
+    this.prescriptionService.loadAllPrescriptions(queryFilterAttribute, this.filterValue).subscribe(req => {
       this.allPrescriptionDetails = req;
     });
   }

@@ -1,3 +1,5 @@
+import { InPatientMedicineSchedule } from './in-patient-medicine-schedule.model';
+
 export interface InPatientNurseMap {
   ipnmapid: number;
   nurseid: string;
@@ -10,4 +12,5 @@ export interface InPatientNurseMap {
   notes: string;
   patientName: string;
   nurseName: string;
+  patientMedicineSchedules?: InPatientMedicineSchedule[];
 }
