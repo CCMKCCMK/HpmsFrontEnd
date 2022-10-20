@@ -15,7 +15,7 @@ import { QueryFilterAttribute, RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { Observable, of } from 'rxjs';
-import { InPatientMedicineScheduleService } from '../patient-medicine-schedule/services/patient-medicine-schedule.service';
+import { InPatientMedicineScheduleService } from '../services/patient-medicine-schedule.service';
 import { PatientNurseMapService } from '../services/patient-nurse-map.service';
 
 @Component({

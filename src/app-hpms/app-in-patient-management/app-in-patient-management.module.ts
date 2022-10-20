@@ -15,7 +15,6 @@ import { PatientMtpComponent } from './patient-mtp/patient-mtp.component';
 import { PatientMtpEditComponent } from './patient-mtp/patient-mtp-edit/patient-mtp-edit.component';
 import { PatientNurseMapComponent } from './patient-nurse-map/patient-nurse-map.component';
 import { EditPatientNurseMapComponent } from './patient-nurse-map/edit-patient-nurse-map/edit-patient-nurse-map.component';
-import { PatientMedicineScheduleComponent } from './patient-nurse-map/patient-medicine-schedule/patient-medicine-schedule.component';
 
 const modules = [
   CommonModule,
@@ -37,7 +36,6 @@ const components = [
   PatientMtpComponent,
   PatientMtpEditComponent,
   PatientNurseMapComponent,
-  PatientMedicineScheduleComponent,
   EditPatientNurseMapComponent
 ];
 
