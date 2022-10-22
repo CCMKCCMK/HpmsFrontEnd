@@ -6,6 +6,7 @@ export interface PatientBooking {
   consultingroom?: string;
   bookingstatus: string;
   appointmentdate: string | null;
+  dischargedate?: string | null;
   diseaseid: number | null;
   diseasename: string;
   doctortoconsult: string;

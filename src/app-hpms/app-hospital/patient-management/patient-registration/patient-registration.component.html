@@ -73,27 +73,27 @@
       </form>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab>
+  <clr-tab *ngIf="patientId>0">
     <button clrTabLink>Medical Bills</button>
     <clr-tab-content *clrIfActive>
       <hpms-view-medical-bills [patientId]="patientId" [patientName]="patientName">
       </hpms-view-medical-bills>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab>
+  <clr-tab *ngIf="patientId>0">
     <button clrTabLink>Laboratory Bills</button>
     <clr-tab-content *clrIfActive>
       <hpms-view-laboratory-bills [patientId]="patientId" [patientName]="patientName">
       </hpms-view-laboratory-bills>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab>
+  <clr-tab *ngIf="patientId>0">
     <button clrTabLink>Radiology Reports</button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-radiology [patientId]="patientId"></hpms-in-patient-radiology>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab>
+  <clr-tab *ngIf="patientId>0">
     <button clrTabLink>Admission(Ward & Bed)</button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bed-map [patientId]="patientId" [loadByPatientId]="true"></hpms-patient-bed-map>

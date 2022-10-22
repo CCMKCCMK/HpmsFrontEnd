@@ -2,6 +2,7 @@ import { DateFieldConfig } from './model/date-field-config.model';
 import { Injectable } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { AppDateFormatt } from 'app-hpms/constants/App.Enums';
+import { CompareBy } from '@shared/constants/compare-by.enum';
 
 @Injectable({ providedIn: 'root' })
 export class FieldHelperService {
@@ -16,13 +17,13 @@ export class FieldHelperService {
   getDateRangeValue(days: number): string {
     const dateValue = new Date();
     dateValue.setDate(dateValue.getDate() + days);
-    return this.datePipe.transform(dateValue,AppDateFormatt.EST);
+    return this.datePipe.transform(dateValue, AppDateFormatt.EST);
   }
   formatDateValue(dateValue: any) {
     if (!dateValue) {
       return dateValue;
     }
-    return this.datePipe.transform(dateValue,AppDateFormatt.EST);
+    return this.datePipe.transform(dateValue, AppDateFormatt.EST);
   }
   formatFixedPoint(num: number, places?: number): number {
     if (!num) {
@@ -33,5 +34,14 @@ export class FieldHelperService {
     }
     const factor = 10 ** places;
     return Math.round(num * factor) / factor;
+  }
+  compareDate(startDate: any, endDate: any, compareBy: CompareBy): any {
+    startDate = Date.parse(this.formatDateValue(startDate));
+    endDate = Date.parse(this.formatDateValue(endDate));
+    switch (compareBy) {
+      case CompareBy.GreaterThan:
+        return endDate > startDate;
+    }
+    return null;
   }
 }

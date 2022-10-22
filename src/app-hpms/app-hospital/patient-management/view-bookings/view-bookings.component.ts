@@ -14,6 +14,9 @@ import { MedicalBilling } from 'app-hpms/app-hospital/view-medical-bills/model/m
 import { AppointmentStatus, FilterInterval, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { HpmsCalendar } from './booking-calendar/model/hpms-calendar.model';
+import { BookingView } from './online-booking/models/booking-view.enum';
+import { InPatientSearchFilters } from 'app-hpms/constants/query-filter.constant';
+import { BookingStatus } from '@shared/constants/booking-status.enum';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
@@ -23,7 +26,6 @@ import { HpmsCalendar } from './booking-calendar/model/hpms-calendar.model';
 export class ViewBookingsComponent extends BaseFields implements OnInit {
   allPatientDetails: PatientBooking[] = [];
   editPatient: PatientBooking = <PatientBooking>{};
-  queryFilter: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
   contextMenuItems = [];
   prescription: DoctorsPrescription = <DoctorsPrescription>{};
   medicalBillData: MedicalBilling = <MedicalBilling>{};
@@ -31,12 +33,15 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   selectedAppointmentDate: string = '';
   bookingStatusList: string[] = [];
   selectedBookingValue: string = AppointmentStatus.Confirmed;
+  selectedDischargeDate: any;
   private _showPrescription = false;
   private _showMedicalBill = false;
   private _showLaboratoryBill = false;
   private _displayBooking = false;
   private _displayHistory = false;
   private _displayUpdateBooking = false;
+  private bookingView: BookingView = BookingView.OP;
+  private queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.createdDate;
   constructor(
     private bookingService: BookingService,
     private fieldHelperService: FieldHelperService,
@@ -60,12 +65,15 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.OpenEvents();
   }
   searchItems() {
-    this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date(this.selectedAppointmentDate));
+    this.filterValue = this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date(this.selectedAppointmentDate));
     this.loadPatientBooking();
   }
   loadPatientBooking() {
+    if (!this.filterValue) {
+      return;
+    }
     this.allPatientDetails = [];
-    this.bookingService.loadPatientList(this.queryFilter, this.selectedAppointmentDate).subscribe(response => {
+    this.bookingService.loadPatientList(this.queryFilterAttribute, this.filterValue, this.isInPatient).subscribe(response => {
       if (response) {
         this.allPatientDetails = response as PatientBooking[];
       }
@@ -74,6 +82,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   openDialog(isNew: boolean): void {
     if (isNew) {
       this.editPatient = <PatientBooking>{};
+      this.editPatient.isinpatient = this.isInPatient;
     }
     this.openModal();
   }
@@ -81,13 +90,13 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.selectedAppointmentDate = $event?.selectedDate;
     switch ($event.view) {
       case FilterInterval.Month:
-        this.queryFilter = QueryFilterAttribute.monthly;
+        this.queryFilterAttribute = QueryFilterAttribute.monthly;
         break;
       case FilterInterval.Week:
-        this.queryFilter = QueryFilterAttribute.weekly;
+        this.queryFilterAttribute = QueryFilterAttribute.weekly;
         break;
       case FilterInterval.Day:
-        this.queryFilter = QueryFilterAttribute.appointmentDate;
+        this.queryFilterAttribute = QueryFilterAttribute.appointmentDate;
         break;
     }
     this.loadPatientBooking();
@@ -116,6 +125,20 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   get displayUpdateBooking(): boolean {
     return this._displayUpdateBooking;
   }
+  get isInPatient(): boolean {
+    return this.bookingView === BookingView.IP;
+  }
+  get displayDischargeDate(): boolean {
+    return this.isInPatient && this.selectedBookingValue === BookingStatus.Discharged;
+  }
+  tabClick($event: BookingView) {
+    this.bookingView = $event;
+    this.queryFilterAttribute = this.isInPatient ? QueryFilterAttribute.name : QueryFilterAttribute.appointmentDate;
+    this.filterValue = '';
+  }
+  dischargeDateChange($event) {
+    this.selectedDischargeDate = $event;
+  }
   onModalClose($event) {
     this._showMedicalBill = false;
     this._showPrescription = false;
@@ -141,12 +164,29 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   onBookingModalClose($event) {
     this.refreshBookingOnModalClose();
   }
+  searchClick($event) {
+    const filterKey = parseInt($event.id, 10);
+    this.queryFilterAttribute = <QueryFilterAttribute>filterKey;
+    this.filterValue = $event.value;
+    this.loadPatientBooking();
+  }
   private loadDefaults(filterVaule) {
     this.contextMenuItems = this.hpmsContextMenuService.PatientBooking;
     this.selectedAppointmentDate = filterVaule;
+    this.searchList = InPatientSearchFilters;
     this.defineGridConfig();
     this.loadPatientBooking();
   }
+
+  private get isValidDischargeDate(): boolean {
+    const isValidDischargeDate = this.bookingService.validateDischargeDate(
+      this.selectedBookingValue,
+      this.editPatient?.appointmentdate,
+      this.selectedDischargeDate
+    );
+    return isValidDischargeDate;
+  }
+
   private OpenEvents() {
     switch (this.actionType) {
       case BookingConstants.action.delete: {
@@ -233,7 +273,10 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     }, 300);
   }
   private openUpdateBookingStatus() {
-    this.selectedBookingValue = this.editPatient?.bookingstatus;
+    if (!this.isValidDischargeDate) {
+      return;
+    }
+    // this.selectedBookingValue = this.editPatient?.bookingstatus;
     this._displayUpdateBooking = false;
     setTimeout(() => {
       this._displayUpdateBooking = true;

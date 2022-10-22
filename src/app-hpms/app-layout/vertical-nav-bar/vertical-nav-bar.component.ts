@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { HelperService } from '@shared/services/helper.service';
 import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
@@ -21,9 +21,6 @@ export class VerticalNavBarComponent {
   constructor(private helperService: HelperService, private instantNotificationSignalRService: InstantNotificationSignalRService) {}
   get toolBarItems() {
     return this._toolBarItems;
-  }
-  isActiveTab(menu: RouteData): boolean {
-    return this.selectedMenuPath === menu.path;
   }
   setSelecteMenu(menu: RouteData) {
     this.selectedMenuPath = menu?.path;

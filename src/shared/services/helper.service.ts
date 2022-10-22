@@ -10,6 +10,7 @@ import { ChatService } from './chat.service';
 import { ConfigService } from './config-service';
 import { GeneralSettings } from 'app-hpms/app-accounts/model/general-settings.model';
 import { environment } from '@environments/environment';
+import { BookingStatus } from '@shared/constants/booking-status.enum';
 
 @Injectable({ providedIn: 'root' })
 export class HelperService {
@@ -88,7 +89,14 @@ export class HelperService {
   }
 
   getBookingStatus(): string[] {
-    const bookingStatusList: string[] = ['Initiated', 'InProgress', 'cancelled', 'completed'];
+    const bookingStatusList: string[] = [
+      BookingStatus.Admitted,
+      BookingStatus.Confirmed,
+      BookingStatus.InProgress,
+      BookingStatus.Completed,
+      BookingStatus.Completed,
+      BookingStatus.Discharged
+    ];
     return bookingStatusList;
   }
   getEnumsToArray(enumData): number[] {

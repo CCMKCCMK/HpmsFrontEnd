@@ -26,7 +26,7 @@ export class HpmsFormBuilderService {
       bookingstatus: ['', [Validators.required]],
       appointmentdate: ['', [Validators.required]],
       consultingfee: [50, Validators.min(10)],
-      diseaseid: ['', [Validators.required]],
+      diseaseid: [''],
       doctortoconsult: ['', [Validators.required]],
       generalinstruction: [''],
       pr: [''],
@@ -34,7 +34,8 @@ export class HpmsFormBuilderService {
       bp: [''],
       spo2: [''],
       isinpatient: [false],
-      consultingroom: ['']
+      consultingroom: [''],
+      dischargedate: ['']
     });
     return formGroup;
   }

@@ -12,6 +12,10 @@ import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management
 import { DrugsService } from 'app-hpms/app-hospital/view-drugs/services/drugs.service';
 import { MedicalTestService } from 'app-hpms/app-hospital/view-medical-tests/services/medical-test.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { PatientBookingFilter } from '../online-booking/models/patient-booking-filter.model';
+import { BookingStatus } from '@shared/constants/booking-status.enum';
+import { CompareBy } from '@shared/constants/compare-by.enum';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 @Injectable()
 export class BookingService {
   constructor(
@@ -21,13 +25,19 @@ export class BookingService {
     private adminDashboardService: AdminDashboardService,
     private drugsService: DrugsService,
     private drugFrequencyService: DrugFrequencyService,
-    private medicalTestService: MedicalTestService
+    private medicalTestService: MedicalTestService,
+    private fieldHelperService: FieldHelperService
   ) {}
-  loadPatientList(queryFilter?: QueryFilterAttribute, value?: string) {
+  loadPatientList(queryFilter?: QueryFilterAttribute, value?: string, isInpatient?: boolean): Observable<PatientBooking[]> {
     const filterByDoctor = this.helperService.loggedInAsDoctor;
-    let url = ApiUrl.PatientManagement.Booking.getAll.replace('{filterBy}', queryFilter.toString());
-    url = url + value + '&filterByDoctor=' + filterByDoctor;
-    return this.baseService.get<PatientBooking[]>(url).pipe(
+    let url = ApiUrl.PatientManagement.Booking.getAll;
+    const patientBookingFilter: PatientBookingFilter = {
+      filterByDoctor: filterByDoctor,
+      isInpatient: isInpatient,
+      queryFilterAttribute: queryFilter,
+      value: value
+    };
+    return this.baseService.post(url, patientBookingFilter).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, BookingConstants.message.error.loadPatientBookingError);
       })
@@ -44,7 +54,7 @@ export class BookingService {
       })
     );
   }
-  getBooking(bookingId) {
+  getBooking(bookingId): Observable<PatientBooking> {
     const url = ApiUrl.PatientManagement.Booking.get.replace('{id}', bookingId);
     return this.baseService.get<PatientBooking>(url).pipe(
       catchError(err => {
@@ -99,5 +109,19 @@ export class BookingService {
   }
   loadAllMedicalTestDdl(): Observable<any[]> {
     return this.medicalTestService.loadAllMedicalTestDdl();
+  }
+  validateDischargeDate(bookingStatus: string, admissionDate: any, dischargeDate: any) {
+    if (bookingStatus !== BookingStatus.Discharged) {
+      return true;
+    }
+    if (bookingStatus === BookingStatus.Discharged && !dischargeDate) {
+      this.snackBarService.simpleAlert('Please enter discharge date', 'In Patient');
+      return false;
+    }
+    const isValidDischargeDate = this.fieldHelperService.compareDate(admissionDate, dischargeDate, CompareBy.GreaterThan);
+    if (!isValidDischargeDate) {
+      this.snackBarService.simpleAlert('Discharge Date must be greater than admission date', 'In Patient');
+    }
+    return isValidDischargeDate;
   }
 }

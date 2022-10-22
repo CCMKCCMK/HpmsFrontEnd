@@ -179,3 +179,26 @@ export const SearchListPatientMtp: any[] = [
     text: 'Monthly'
   }
 ];
+
+export const InPatientSearchFilters: any[] = [
+  {
+    id: QueryFilterAttribute.mobileno,
+    text: 'Mobile Number'
+  },
+  {
+    id: QueryFilterAttribute.firstname,
+    text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.patientid,
+    text: 'Patient Id'
+  },
+  {
+    id: QueryFilterAttribute.createdDate,
+    text: 'Admission Date'
+  },
+  {
+    id: QueryFilterAttribute.dischargeDate,
+    text: 'Discharge Date'
+  }
+];

@@ -8,6 +8,7 @@ import { GlobalConstant } from './constants/App.Constants';
 import { StorageKey } from './constants/App.Enums';
 import { LanguageService } from '../shared/services/language.service';
 import { ConfigService } from '@shared/services/config-service';
+import { MenuService } from './services/menu.service';
 
 @Component({
   selector: 'hpms-root',
@@ -21,6 +22,7 @@ export class AppComponent implements OnInit {
   constructor(
     private helperService: HelperService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
+    private menuService: MenuService,
     private chatService: ChatService,
 
     private configService: ConfigService,
@@ -37,6 +39,7 @@ export class AppComponent implements OnInit {
       setTimeout(() => {
         this.helperService.enableChatWindow();
       }, 1000);
+      this.helperService.redirectToURL(this.menuService.defaultRoute);
       return;
     }
     if (!this.hasActiveToken) {

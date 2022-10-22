@@ -15,6 +15,8 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
+import { SnackBarService } from '@shared/services/snack.bar.service';
+import { BookingStatus } from '@shared/constants/booking-status.enum';
 
 @Component({
   selector: 'hpms-online-booking',
@@ -49,7 +51,8 @@ export class OnlineBookingComponent implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private formBuilderService: HpmsFormBuilderService,
     private fieldHelperService: FieldHelperService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private snackBarService: SnackBarService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }
@@ -62,6 +65,7 @@ export class OnlineBookingComponent implements OnInit {
     this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
     this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(15);
     this.createForm();
+    this.isInPatient = this.data?.isinpatient;
     this.loadDropDowns();
   }
   loadDropDowns() {
@@ -86,7 +90,6 @@ export class OnlineBookingComponent implements OnInit {
     this.selectedDoctorValue = this.data?.doctortoconsult;
     this.selectedBookingValue = this.data?.bookingstatus || undefined;
     this.selectedPatientValue = this.data.patientid || -1;
-    this.isInPatient = this.data?.isinpatient;
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue, { disabled: true });
     this.formGroup.controls['patientPhone'].setValue(this.data?.patientPhone);
     this.formGroup.controls['diseaseid'].setValue(this.selectedDiseaseValue);
@@ -96,6 +99,8 @@ export class OnlineBookingComponent implements OnInit {
     this.formGroup.controls['generalinstruction'].setValue(this.data.generalinstruction ? this.data.generalinstruction : '');
     this.selectedAppointmentDate = this.data.appointmentdate ? new Date(this.data.appointmentdate) : undefined;
     this.formGroup.controls['appointmentdate'].setValue(this.selectedAppointmentDate);
+    this.selectedDischargeDate = this.data.dischargedate ? new Date(this.data.dischargedate) : undefined;
+    this.formGroup.controls['dischargedate'].setValue(this.selectedDischargeDate);
     this.formGroup.controls['pr'].setValue(this.data?.pr);
     this.formGroup.controls['temprature'].setValue(this.data?.temprature);
     this.formGroup.controls['bp'].setValue(this.data?.bp);
@@ -130,7 +135,19 @@ export class OnlineBookingComponent implements OnInit {
       this.formGroup.controls['appointmentdate'].setValue($event);
     }
   }
+  dischargeDateChange($event) {
+    this.selectedDischargeDate = $event;
+    if (!this.isValidDischargeDate) {
+      return;
+    }
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['dischargedate'].setValue($event);
+    }
+  }
   onSubmit(patientBooking: PatientBooking) {
+    if (!this.isValidDischargeDate) {
+      return;
+    }
     if (this.data && this.data.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
     }
@@ -140,7 +157,6 @@ export class OnlineBookingComponent implements OnInit {
       return;
     }
     this.bookingService.savePatient(patientBooking).subscribe(savedData => {
-      debugger;
       this.data = savedData;
     });
   }
@@ -162,10 +178,22 @@ export class OnlineBookingComponent implements OnInit {
   }
   //Ends Input for patient Intrim Bills
   //Disable tabs based on Patient Type and Bookign Id
-  get enableInPatientTabs(): boolean {
+  get inPatientSpecific(): boolean {
     return (this.data?.bookingid > 0 && this.data?.isinpatient) || this.isInPatient;
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
+  private get isValidDischargeDate(): boolean {
+    const bookingStatus = this.formGroup.controls['bookingstatus']?.value;
+    if (!this.inPatientSpecific || (bookingStatus !== BookingStatus.Discharged && !this.selectedDischargeDate)) {
+      return true;
+    }
+    const isValidDischargeDate = this.bookingService.validateDischargeDate(
+      this.selectedBookingValue,
+      this.selectedAppointmentDate,
+      this.selectedDischargeDate
+    );
+    return isValidDischargeDate;
+  }
   private validateDropDown(): boolean {
     if (!this.formGroup.controls['diseaseid']?.value || this.formGroup.controls['diseaseid'].value === '-1') {
       this.formGroup.controls['diseaseid'].setErrors({ incorrect: true });

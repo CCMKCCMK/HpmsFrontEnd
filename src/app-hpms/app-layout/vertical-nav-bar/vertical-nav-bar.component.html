@@ -3,23 +3,25 @@
     <clr-vertical-nav [clrVerticalNavCollapsible]="true" class="vertical-nav-height">
         <div *ngFor="let menuItem of toolBarItems">
             <ng-container *ngIf="menuItem.node && menuItem.node.length > 0">
-                <clr-vertical-nav-group routerLinkActive="active" [class.active]="isActiveTab(menuItem)"
-                    title="{{ menuItem.title }}" (click)="setSelecteMenu(menuItem)">
-                    <clr-icon *ngIf="menuItem.icon" [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}
+                <clr-vertical-nav-group routerLinkActive="active" [ngClass]="{active: menuItem.path===selectedMenuPath}"
+                    title="{{ menuItem.title }}">
+                    <clr-icon *ngIf="menuItem.icon" [attr.shape]="menuItem.icon" clrVerticalNavIcon></clr-icon> {{
+                    menuItem.title }}
                     <clr-vertical-nav-group-children>
-                        <a clrVerticalNavLink *ngFor="let menu of menuItem.node" [routerLink]="[menu.path]"
-                            title="{{ menuItem.title }}">
+                        <a clrVerticalNavLink *ngFor="let menu of menuItem.node"
+                            [ngClass]="{active:  menu.path===selectedMenuPath}" [routerLink]="[menu.path]"
+                            title="{{ menuItem.title }}" (click)="setSelecteMenu(menu)">
                             <clr-icon *ngIf="menu.icon" [attr.shape]="menu.icon"></clr-icon> {{ menu.title }}
                         </a>
                     </clr-vertical-nav-group-children>
                 </clr-vertical-nav-group>
             </ng-container>
-            <!-- <div class="nav-divider"></div> -->
             <a *ngIf="!menuItem.node || menuItem.node.length === 0" (click)="setSelecteMenu(menuItem)"
-                [ngClass]="{active: isActiveTab(menuItem)}" clrVerticalNavLink [routerLink]="[menuItem.path]"
+                [ngClass]="{active: menuItem.path===selectedMenuPath}" clrVerticalNavLink [routerLink]="[menuItem.path]"
                 title="{{ menuItem.title }}">
-                <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}
+                <clr-icon [attr.shape]="menuItem.icon" clrVerticalNavIcon></clr-icon> {{ menuItem.title }}
             </a>
+
         </div>
     </clr-vertical-nav>
 </ng-template>

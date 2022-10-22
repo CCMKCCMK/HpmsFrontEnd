@@ -12,8 +12,43 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink>Booking Details</button>
+    <button clrTabLink (click)="tabClick(0)">Out Patient Details</button>
     <clr-tab-content *clrIfActive="true">
+      <div class="clr-row">
+        <div class="clr-col-md-12">
+          <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Medical Bills'"
+            (searchClick)="searchClick($event)">
+          </hpms-filter-items>
+        </div>
+      </div>
+
+      <div class="clr-row">
+        <div class="clr-col-md-12">
+          <div class="card">
+            <div class="card-header">Out Patient Bookings</div>
+            <div class="card-block">
+              <div class="card-title">
+                <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+                  New Out Patient Booking
+                  <clr-icon shape="plus"></clr-icon>
+                </button>
+              </div>
+              <div class="card-text">
+                <hpms-grid *ngIf="columnDefinition.length > 0 && allPatientDetails && allPatientDetails.length > 0"
+                  [dataSource]="allPatientDetails" [enableEditContextMenu]="true"
+                  (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition"
+                  [contextMenuItems]="contextMenuItems">
+                </hpms-grid>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
+    <button clrTabLink id="InPatient" (click)="tabClick(1)">In Patient Details</button>
+    <clr-tab-content id="InPatientContent" *clrIfActive>
       <div class="clr-row">
         <div class="clr-col-md-8">
           <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Appointment Date'"
@@ -26,15 +61,14 @@
           </button>
         </div>
       </div>
-
       <div class="clr-row">
         <div class="clr-col-md-12">
           <div class="card">
-            <div class="card-header">Patient Bookings</div>
+            <div class="card-header">In Patient Bookings</div>
             <div class="card-block">
               <div class="card-title">
                 <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
-                  New Booking
+                  New In Patient Booking
                   <clr-icon shape="plus"></clr-icon>
                 </button>
               </div>
@@ -82,7 +116,7 @@
   [modalId]="'displayUpdateBooking'" [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
   [cancelText]="'Close'" [modalSize]="'xl'">
   <div class="clr-row">
-    <div class="clr-col-md-8">
+    <div class="clr-col-md-4">
       <clr-select-container>
         <label>Select Appointment Status</label>
         <select clrSelect name="bookingstatus" [(ngModel)]="selectedBookingValue">
@@ -91,7 +125,12 @@
         </select>
       </clr-select-container>
     </div>
-    <div class="clr-col-md-8">
+    <div class="clr-col-md-4" *ngIf="displayDischargeDate">
+      <hpms-custom-date-picker [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
+        (dateChange)="dischargeDateChange($event)">
+      </hpms-custom-date-picker>
+    </div>
+    <div class="clr-col-md-4">
       <button class="btn btn-sm btn-primary-outline pull-right" (click)="updatePatientBooking()">
         <clr-icon shape="refresh"></clr-icon> Update Booking Status
       </button>
