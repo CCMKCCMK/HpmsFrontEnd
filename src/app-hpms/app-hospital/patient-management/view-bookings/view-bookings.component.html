@@ -15,12 +15,18 @@
     <button clrTabLink (click)="tabClick(0)">Out Patient Details</button>
     <clr-tab-content *clrIfActive="true">
       <div class="clr-row">
-        <div class="clr-col-md-12">
-          <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Medical Bills'"
-            (searchClick)="searchClick($event)">
-          </hpms-filter-items>
+        <div class="clr-col-md-8">
+          <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Appointment Date'"
+            [selectedDate]="selectedAppointmentDate" (dateChange)="appointmentDateChange($event)">
+          </hpms-custom-date-picker>
+        </div>
+        <div class="clr-col-md-4">
+          <button (click)="searchItems()" class="btn btn-sm btn-outline pull-right">
+            <clr-icon shape="search"></clr-icon>
+          </button>
         </div>
       </div>
+
 
       <div class="clr-row">
         <div class="clr-col-md-12">
@@ -50,15 +56,10 @@
     <button clrTabLink id="InPatient" (click)="tabClick(1)">In Patient Details</button>
     <clr-tab-content id="InPatientContent" *clrIfActive>
       <div class="clr-row">
-        <div class="clr-col-md-8">
-          <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Appointment Date'"
-            [selectedDate]="selectedAppointmentDate" (dateChange)="appointmentDateChange($event)">
-          </hpms-custom-date-picker>
-        </div>
-        <div class="clr-col-md-4">
-          <button (click)="searchItems()" class="btn btn-sm btn-outline pull-right">
-            <clr-icon shape="search"></clr-icon>
-          </button>
+        <div class="clr-col-md-12">
+          <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search In Patients'"
+            (searchClick)="searchClick($event)">
+          </hpms-filter-items>
         </div>
       </div>
       <div class="clr-row">

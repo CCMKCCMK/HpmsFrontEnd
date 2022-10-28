@@ -123,7 +123,8 @@ export enum FilterInterval {
 }
 export enum AppDateFormatt {
   IST = 'dd-MM-yyyy',
-  EST = 'MM-dd-yyyy'
+  EST = 'MM-dd-yyyy',
+  ESTYYY = 'yyyy-MM-dd'
 }
 export enum PrintConfig {
   DefaultFontSize = '8'

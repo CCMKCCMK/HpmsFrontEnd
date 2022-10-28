@@ -10,7 +10,7 @@
                     <clr-vertical-nav-group-children>
                         <a clrVerticalNavLink *ngFor="let menu of menuItem.node"
                             [ngClass]="{active:  menu.path===selectedMenuPath}" [routerLink]="[menu.path]"
-                            title="{{ menuItem.title }}" (click)="setSelecteMenu(menu)">
+                            title="{{ menu.title }}" (click)="setSelecteMenu(menu)">
                             <clr-icon *ngIf="menu.icon" [attr.shape]="menu.icon"></clr-icon> {{ menu.title }}
                         </a>
                     </clr-vertical-nav-group-children>

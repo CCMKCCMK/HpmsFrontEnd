@@ -17,7 +17,7 @@ export class FieldHelperService {
   getDateRangeValue(days: number): string {
     const dateValue = new Date();
     dateValue.setDate(dateValue.getDate() + days);
-    return this.datePipe.transform(dateValue, AppDateFormatt.EST);
+    return this.datePipe.transform(dateValue, AppDateFormatt.ESTYYY);
   }
   formatDateValue(dateValue: any) {
     if (!dateValue) {

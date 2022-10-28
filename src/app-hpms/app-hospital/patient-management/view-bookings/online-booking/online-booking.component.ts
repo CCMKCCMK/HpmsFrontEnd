@@ -15,7 +15,6 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
-import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 
 @Component({
@@ -51,8 +50,7 @@ export class OnlineBookingComponent implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private formBuilderService: HpmsFormBuilderService,
     private fieldHelperService: FieldHelperService,
-    private routeAccessPermissionService: RouteAccessPermissionService,
-    private snackBarService: SnackBarService
+    private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }

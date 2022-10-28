@@ -73,9 +73,8 @@
           <label>SPO2</label>
           <input type="text" clrInput formControlName="spo2" placeholder="Spo2" />
         </clr-input-container>
-        <clr-toggle-wrapper>
-          <input type="checkbox" clrToggle formControlName="isinpatient" name="isInPatient" required
-            [(ngModel)]="isInPatient" />
+        <clr-toggle-wrapper hidden>
+          <input type="checkbox" clrToggle formControlName="isinpatient" name="isInPatient" [(ngModel)]="isInPatient" />
           <label><strong>In Patient</strong></label>
         </clr-toggle-wrapper>
         <div class="clr-row" *ngIf="inPatientSpecific">
