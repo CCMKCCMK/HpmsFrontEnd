@@ -23,8 +23,8 @@
                             <clr-accordion-content *clrIfExpanded>
                                 <div class="clr-row">
                                     <div class="clr-col-md-6">
-                                        <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Appointment Date'"
-                                            [selectedDate]="selectedAppointmentDate"
+                                        <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
+                                            [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
                                             (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
                                     </div>
                                     <div class="clr-col-md-6">

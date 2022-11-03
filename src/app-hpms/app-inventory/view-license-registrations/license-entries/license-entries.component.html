@@ -28,8 +28,9 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <hpms-custom-date-picker [isRequired]="true" formControlName="renewaldate" [placeholder]="'Renewal Date'"
-        [selectedDate]="renewalDate" (dateChange)="renewalDateChange($event)"></hpms-custom-date-picker>
+      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="renewaldate"
+        [placeholder]="'Renewal Date'" [selectedDate]="renewalDate" (dateChange)="renewalDateChange($event)">
+      </hpms-custom-date-picker>
     </div>
     <div class="clr-col-md-4">
       <clr-toggle-wrapper class="lr-checkbox">

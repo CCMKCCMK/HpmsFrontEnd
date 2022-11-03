@@ -8,11 +8,8 @@
         <div class="card-text">
           <div class="clr-row">
             <div class="clr-col-md-4">
-              <hpms-custom-date-picker
-                [placeholder]="'Expiry Date'"
-                [selectedDate]="expiryDate"
-                (dateChange)="expiryDateChange($event)"
-              ></hpms-custom-date-picker>
+              <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Expiry Date'"
+                [selectedDate]="expiryDate" (dateChange)="expiryDateChange($event)"></hpms-custom-date-picker>
             </div>
             <div class="clr-col-md-4">
               <clr-input-container>
@@ -32,12 +29,8 @@
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-grid
-      *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
-      [enableEditContextMenu]="false"
-      [dataSource]="gridData"
-      [columns]="columnDefinition"
-    >
+    <hpms-grid *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0" [enableEditContextMenu]="false"
+      [dataSource]="gridData" [columns]="columnDefinition">
     </hpms-grid>
   </div>
 </div>

@@ -2,24 +2,19 @@
   <div class="clr-col-lg-12 clr-col-md-12 clr-col-12">
     <div class="card">
       <div class="card-header">
-        <clr-icon shape="export" *ngIf="allowExport" title="Export Report to Excel" (click)="exportToExcel()"></clr-icon>
+        <clr-icon shape="export" *ngIf="allowExport" title="Export Report to Excel" (click)="exportToExcel()">
+        </clr-icon>
       </div>
       <div class="card-block">
         <div class="card-text">
           <div class="clr-row">
             <div class="clr-col-md-4">
-              <hpms-custom-date-picker
-                [placeholder]="'Start Date'"
-                [selectedDate]="startDate"
-                (dateChange)="startDateChange($event)"
-              ></hpms-custom-date-picker>
+              <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Start Date'" [selectedDate]="startDate"
+                (dateChange)="startDateChange($event)"></hpms-custom-date-picker>
             </div>
             <div class="clr-col-md-4">
-              <hpms-custom-date-picker
-                [placeholder]="'End Date'"
-                [selectedDate]="endDate"
-                (dateChange)="endDateChange($event)"
-              ></hpms-custom-date-picker>
+              <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'End Date'" [selectedDate]="endDate"
+                (dateChange)="endDateChange($event)"></hpms-custom-date-picker>
             </div>
             <div class="clr-col-md-4">
               <button class="btn btn-sm btn-primary search-button-margin" (click)="searchClick()">
@@ -34,12 +29,8 @@
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-grid
-      *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
-      [enableEditContextMenu]="false"
-      [dataSource]="gridData"
-      [columns]="columnDefinition"
-    >
+    <hpms-grid *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0" [enableEditContextMenu]="false"
+      [dataSource]="gridData" [columns]="columnDefinition">
     </hpms-grid>
   </div>
 </div>

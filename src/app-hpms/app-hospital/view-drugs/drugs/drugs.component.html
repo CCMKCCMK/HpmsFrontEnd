@@ -1,7 +1,9 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+      <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
     </div>
   </div>
   <div class="clr-row">
@@ -13,45 +15,35 @@
             <clr-input-container>
               <label>Medicine Name</label>
               <input clrInput placeholder="Medicine Name" type="text" formControlName="drugName" />
-              <clr-control-error *ngIf="!formGroup.controls['drugName'].valid && formGroup.controls['drugName'].touched">
+              <clr-control-error
+                *ngIf="!formGroup.controls['drugName'].valid && formGroup.controls['drugName'].touched">
                 {{ getErrorMessage() }}
               </clr-control-error>
             </clr-input-container>
           </div>
           <div class="clr-col-md-4">
-            <hpms-custom-date-picker
-              [isRequired]="true"
-              formControlName="orderDate"
-              [placeholder]="'Order Date'"
-              [selectedDate]="selectedOrderDate"
-              (dateChange)="orderDateChange($event)"
-            ></hpms-custom-date-picker>
+            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" [alloWTimeStamp]="false"
+              formControlName="orderDate" [placeholder]="'Order Date'" [selectedDate]="selectedOrderDate"
+              (dateChange)="orderDateChange($event)"></hpms-custom-date-picker>
           </div>
           <div class="clr-col-md-4">
-            <hpms-custom-date-picker
-              [isRequired]="true"
-              formControlName="manufactureDate"
-              [placeholder]="'Manufactured Date'"
-              [selectedDate]="selectedManufacturingDate"
-              (dateChange)="manufacturedChange($event)"
-            ></hpms-custom-date-picker>
+            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="manufactureDate"
+              [placeholder]="'Manufactured Date'" [selectedDate]="selectedManufacturingDate"
+              (dateChange)="manufacturedChange($event)"></hpms-custom-date-picker>
           </div>
         </div>
         <div class="clr-row">
           <div class="clr-col-md-4">
-            <hpms-custom-date-picker
-              [isRequired]="true"
-              formControlName="expiryDate"
-              [placeholder]="'Exipry Date'"
-              [selectedDate]="selectedExpiryDate"
-              (dateChange)="expiryDateChange($event)"
-            ></hpms-custom-date-picker>
+            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="expiryDate"
+              [placeholder]="'Exipry Date'" [selectedDate]="selectedExpiryDate" (dateChange)="expiryDateChange($event)">
+            </hpms-custom-date-picker>
           </div>
           <div class="clr-col-md-4">
             <clr-input-container>
               <label>Purchase Price</label>
               <input clrInput placeholder="Purchase Price" type="text" formControlName="buyingPrice" />
-              <clr-control-error *ngIf="!formGroup.controls['buyingPrice'].valid && formGroup.controls['buyingPrice'].touched">
+              <clr-control-error
+                *ngIf="!formGroup.controls['buyingPrice'].valid && formGroup.controls['buyingPrice'].touched">
                 {{ getErrorMessage() }}
               </clr-control-error>
             </clr-input-container>
@@ -60,7 +52,8 @@
             <clr-input-container>
               <label>MRP</label>
               <input clrInput placeholder="Selling Price" type="text" formControlName="sellingPrice" />
-              <clr-control-error *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
+              <clr-control-error
+                *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
                 {{ getErrorMessage() }}
               </clr-control-error>
             </clr-input-container>
@@ -71,19 +64,20 @@
             <clr-input-container>
               <label>Order Count</label>
               <input clrInput placeholder="Order Count" type="number" formControlName="availableOrder" />
-              <clr-control-error *ngIf="!formGroup.controls['availableOrder'].valid && formGroup.controls['availableOrder'].touched">
+              <clr-control-error
+                *ngIf="!formGroup.controls['availableOrder'].valid && formGroup.controls['availableOrder'].touched">
                 {{ getErrorMessage() }}
               </clr-control-error>
             </clr-input-container>
           </div>
           <div class="clr-col-md-4" *ngIf="isEditItem">
             <clr-input-container>
-              <label
-                >Order Count <clr-icon *ngIf="existingOrder" title="Existing Order in store" shape="briefcase"></clr-icon
-                >{{ existingOrder }}
+              <label>Order Count <clr-icon *ngIf="existingOrder" title="Existing Order in store" shape="briefcase">
+                </clr-icon>{{ existingOrder }}
               </label>
               <input clrInput placeholder="Order Count" type="number" formControlName="newOrder" />
-              <clr-control-error *ngIf="!formGroup.controls['newOrder'].valid && formGroup.controls['newOrder'].touched">
+              <clr-control-error
+                *ngIf="!formGroup.controls['newOrder'].valid && formGroup.controls['newOrder'].touched">
                 {{ getErrorMessage() }}
               </clr-control-error>
             </clr-input-container>
@@ -92,7 +86,8 @@
             <clr-input-container>
               <label>Rack Number</label>
               <input clrInput placeholder="Rack Number" type="text" formControlName="rackNumber" />
-              <clr-control-error *ngIf="!formGroup.controls['rackNumber'].valid && formGroup.controls['rackNumber'].touched">
+              <clr-control-error
+                *ngIf="!formGroup.controls['rackNumber'].valid && formGroup.controls['rackNumber'].touched">
                 {{ getErrorMessage() }}
               </clr-control-error>
             </clr-input-container>
@@ -113,12 +108,8 @@
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Vendor Details</legend>
         <div class="control-group">
-          <hpms-app-select-search
-            [dataSource]="allVendors"
-            [optionKeys]="vendorKeys"
-            [defaultSelectedItem]="selectedVendor"
-            (OnSelectedItemChange)="OnSelectedVendorChange($event)"
-          >
+          <hpms-app-select-search [dataSource]="allVendors" [optionKeys]="vendorKeys"
+            [defaultSelectedItem]="selectedVendor" (OnSelectedItemChange)="OnSelectedVendorChange($event)">
           </hpms-app-select-search>
         </div>
       </fieldset>
@@ -127,14 +118,9 @@
         <div class="control-group">
           <div class="clr-row">
             <div class="clr-col-md-12">
-              <hpms-app-select-search
-                [dataSource]="allTaxDetails"
-                [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }"
-                [defaultSelectedItem]="selectedTax"
-                [allowMultiSelect]="true"
-                [placeHolder]="'Select Tax'"
-                (OnSelectedItemChange)="onTaxChange($event)"
-              >
+              <hpms-app-select-search [dataSource]="allTaxDetails"
+                [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }" [defaultSelectedItem]="selectedTax"
+                [allowMultiSelect]="true" [placeHolder]="'Select Tax'" (OnSelectedItemChange)="onTaxChange($event)">
               </hpms-app-select-search>
             </div>
           </div>

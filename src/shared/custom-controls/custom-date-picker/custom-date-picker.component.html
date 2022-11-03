@@ -1,6 +1,6 @@
 <clr-date-container>
   <label>{{placeholder}}</label>
-  <input type="date" [attr.disabled]="disableDate ? true : null" placeholder="{{placeholder}}" clrDate name="demo"
-    [(ngModel)]="selectedDate" [min]="min" [max]="max" (clrDateChange)="onModelValueChange($event)"
-    (change)="onModelValueChange($event)">
+  <input type="date" [attr.disabled]="disableDate ? true : null" placeholder="{{placeholder}}" clrDate
+    name="customDatePicker" [(ngModel)]="selectedDate" [min]="min" [max]="max" (clrDateChange)="onValueChange($event)"
+    (change)="onInputChange($event)">
 </clr-date-container>

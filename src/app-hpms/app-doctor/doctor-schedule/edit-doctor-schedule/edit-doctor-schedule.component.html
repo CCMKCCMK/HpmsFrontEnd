@@ -17,13 +17,9 @@
             {{ getErrorMessage() }}
         </clr-control-error>
     </clr-textarea-container>
-    <div class="clr-row">
-        <div class="clr-col-md-6">
-            <hpms-custom-date-picker [isRequired]="true" formControlName="scheduledon" [placeholder]="'Scheduled On'"
-                [selectedDate]="selectedScheduleDate" (dateChange)="scheduledOnChange($event)">
-            </hpms-custom-date-picker>
-        </div>
-    </div>
+    <hpms-custom-date-picker [isRequired]="true" formControlName="scheduledon" [placeholder]="'Scheduled On'"
+        [selectedDate]="selectedScheduleDate" (dateChange)="scheduledOnChange($event)">
+    </hpms-custom-date-picker>
     <clr-toggle-wrapper>
         <input type="checkbox" clrToggle name="isActive" formControlName="sendremainder" [(ngModel)]="sendRemainder" />
         <label>Send Remainder</label>

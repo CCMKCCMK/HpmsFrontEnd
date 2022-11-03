@@ -1,4 +1,8 @@
+import { DatePipe } from '@angular/common';
+import { AppDateFormatt } from 'app-hpms/constants/App.Enums';
+
 export abstract class Extension {
+  private static datePipe = new DatePipe('en-Us');
   public static isValidObject(data: any): boolean {
     if (data === undefined || !Boolean(data)) {
       return false;
@@ -8,7 +12,7 @@ export abstract class Extension {
     }
     return true;
   }
-  public static ToEstDate(data: any): string {
+  public static ToEstDate(data: any): any {
     let dateValue = new Date();
     if (data) {
       const dateNumber = Date.parse(data);
@@ -27,7 +31,22 @@ export abstract class Extension {
     if (mm < 10) {
       monthValue = '0' + mm.toString();
     }
-    const formattedDate = monthValue + '/' + dayValue + '/' + yyyy;
+    let hour = ('0' + dateValue.getHours()).slice(-2);
+    let minute = ('0' + dateValue.getMinutes()).slice(-2);
+    let seconds = ('0' + dateValue.getSeconds()).slice(-2);
+    //MM/dd/yyyy HH:mm:ss
+    const formattedDate = monthValue + '/' + dayValue + '/' + yyyy; //+ ' ' + hour + ':' + minute + ':' + seconds;
+    return formattedDate;
+  }
+  public static ToEstDateWithTime(data: any): any {
+    let dateValue = new Date();
+    if (data) {
+      const dateNumber = Date.parse(data);
+      if (!isNaN(dateNumber)) {
+        dateValue = new Date(dateNumber);
+      }
+    }
+    const formattedDate = this.datePipe.transform(dateValue, AppDateFormatt.ESTWithTime);
     return formattedDate;
   }
   public static ToNativeDate(data: any): Date {

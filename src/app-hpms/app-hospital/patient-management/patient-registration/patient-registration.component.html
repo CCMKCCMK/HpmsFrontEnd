@@ -24,8 +24,9 @@
             {{ getErrorMessage() }}
           </clr-control-error>
         </clr-select-container>
-        <hpms-custom-date-picker [isRequired]="true" formControlName="dob" [placeholder]="'Date of Birth'"
-          [selectedDate]="selectedDob" (dateChange)="dobChange($event)"></hpms-custom-date-picker>
+        <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="dob"
+          [placeholder]="'Date of Birth'" [selectedDate]="selectedDob" (dateChange)="dobChange($event)">
+        </hpms-custom-date-picker>
 
         <clr-input-container>
           <label>Age</label>

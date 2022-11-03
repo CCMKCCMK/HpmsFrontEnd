@@ -27,8 +27,9 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <hpms-custom-date-picker [isRequired]="true" formControlName="manufacturigdate" [placeholder]="'Purchase Date'"
-        [selectedDate]="purchaseDate" (dateChange)="purchaseDateChange($event)"></hpms-custom-date-picker>
+      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="manufacturigdate"
+        [placeholder]="'Purchase Date'" [selectedDate]="purchaseDate" (dateChange)="purchaseDateChange($event)">
+      </hpms-custom-date-picker>
     </div>
     <div class="clr-col-md-4">
       <clr-input-container>
@@ -57,8 +58,9 @@
       </clr-toggle-wrapper>
     </div>
     <div class="clr-col-md-4">
-      <hpms-custom-date-picker [isRequired]="true" formControlName="faulteddate" [placeholder]="'Faulted On'"
-        [selectedDate]="faultedDate" (dateChange)="faultedDateChange($event)"></hpms-custom-date-picker>
+      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="faulteddate"
+        [placeholder]="'Faulted On'" [selectedDate]="faultedDate" (dateChange)="faultedDateChange($event)">
+      </hpms-custom-date-picker>
     </div>
   </div>
   <div class="clr-row">

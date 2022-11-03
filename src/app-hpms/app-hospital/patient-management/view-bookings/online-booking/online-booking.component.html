@@ -41,14 +41,10 @@
             {{ getErrorMessage() }}
           </clr-control-error>
         </clr-select-container>
-        <div class="clr-row">
-          <div class="clr-col-md-6">
-            <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
-              [min]="appDateFieldConfig.fieldMinDate" [max]="appDateFieldConfig.fieldMaxDate"
-              [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
-              (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
-          </div>
-        </div>
+        <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
+          [min]="appDateFieldConfig.fieldMinDate" [max]="appDateFieldConfig.fieldMaxDate"
+          [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
+          (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
         <clr-input-container>
           <label>Consulting Fee</label>
           <input clrInput placeholder="Consulting Fee" type="number" min="50" formControlName="consultingfee" />

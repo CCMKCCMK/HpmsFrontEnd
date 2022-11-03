@@ -12,22 +12,14 @@
     <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
         <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
     </button>
-    <div class="clr-row">
-        <div class="clr-col-md-6">
-            <hpms-custom-date-picker [isRequired]="true" formControlName="surgerytime"
-                [min]="surgeryStartTime.fieldMinDate" [max]="surgeryStartTime.fieldMaxDate"
-                [placeholder]="'Surgery Start Time'" [selectedDate]="selectedSurgeryStartTime"
-                (dateChange)="surgeryStartDateChange($event)"></hpms-custom-date-picker>
-        </div>
-    </div>
-    <div class="clr-row">
-        <div class="clr-col-md-6">
-            <hpms-custom-date-picker formControlName="surgeryEndtime" [min]="surgeryEndTime.fieldMinDate"
-                [max]="surgeryEndTime.fieldMaxDate" [placeholder]="'Sugery End Time'"
-                [selectedDate]="selectedSurgeryEndTime" (dateChange)="surgeryEndDateChange($event)">
-            </hpms-custom-date-picker>
-        </div>
-    </div>
+    <hpms-custom-date-picker [isRequired]="true" formControlName="surgerytime" [min]="surgeryStartTime.fieldMinDate"
+        [max]="surgeryStartTime.fieldMaxDate" [placeholder]="'Surgery Start Time'"
+        [selectedDate]="selectedSurgeryStartTime" (dateChange)="surgeryStartDateChange($event)">
+    </hpms-custom-date-picker>
+    <hpms-custom-date-picker formControlName="surgeryEndtime" [min]="surgeryEndTime.fieldMinDate"
+        [max]="surgeryEndTime.fieldMaxDate" [placeholder]="'Sugery End Time'" [selectedDate]="selectedSurgeryEndTime"
+        (dateChange)="surgeryEndDateChange($event)">
+    </hpms-custom-date-picker>
     <clr-toggle-wrapper>
         <label>Surgery Finished</label>
         <input type="checkbox" clrToggle name="surgeryFinished" formControlName="surgeryFinished"

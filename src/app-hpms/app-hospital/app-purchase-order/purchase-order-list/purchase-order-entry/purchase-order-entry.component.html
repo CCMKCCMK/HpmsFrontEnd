@@ -1,14 +1,12 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <clr-icon shape="floppy"></clr-icon> Save
+  </button>
   <div class="clr-row">
     <div class="clr-col-md-4">
       <label>Vendor </label>
-      <hpms-app-select-search
-        [dataSource]="allVendors"
-        [optionKeys]="vendorKeys"
-        [defaultSelectedItem]="selectedVendor"
-        (OnSelectedItemChange)="OnSelectedVendorChange($event)"
-      >
+      <hpms-app-select-search [dataSource]="allVendors" [optionKeys]="vendorKeys" [defaultSelectedItem]="selectedVendor"
+        (OnSelectedItemChange)="OnSelectedVendorChange($event)">
       </hpms-app-select-search>
     </div>
     <div class="clr-col-md-4">
@@ -22,22 +20,15 @@
     </div>
 
     <div class="clr-col-md-4">
-      <hpms-custom-date-picker
-        [isRequired]="true"
-        formControlName="orderdate"
-        [placeholder]="'Order Date'"
-        [selectedDate]="orderDate"
-        (dateChange)="orderDateChange($event)"
-      ></hpms-custom-date-picker>
+      <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="orderdate"
+        [placeholder]="'Order Date'" [selectedDate]="orderDate" (dateChange)="orderDateChange($event)">
+      </hpms-custom-date-picker>
     </div>
   </div>
   <div class="clr-row" *ngIf="displayDetails">
     <div class="clr-col-md-12">
-      <hpms-purchase-order-details
-        [formGroup]="formGroup"
-        [purchaseOrderDetailList]="purchaseOrderDetails"
-        [isEdit]="isEdit"
-      ></hpms-purchase-order-details>
+      <hpms-purchase-order-details [formGroup]="formGroup" [purchaseOrderDetailList]="purchaseOrderDetails"
+        [isEdit]="isEdit"></hpms-purchase-order-details>
     </div>
   </div>
   <div class="clr-row">

@@ -10,6 +10,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 export class FilterItemsComponent {
   @Input() filterList: any[] = []; // Example{id:number,text:'data'}
   @Input() filterTitle = 'Filter items';
+  @Input() alloWTimeStamp: boolean = false;
   @Output() searchClick = new EventEmitter();
   selectedFilterId: any;
   selectedFilterDate: any;
