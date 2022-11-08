@@ -27,7 +27,8 @@
               "src/styles.scss",
               "node_modules/angular-calendar/css/angular-calendar.css",
               "node_modules/@clr/icons/clr-icons.min.css",
-              "node_modules/@clr/ui/clr-ui.min.css"
+              "node_modules/@clr/ui/clr-ui.min.css",
+              "node_modules/jqwidgets-ng/jqwidgets/styles/jqx.base.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.min.js",

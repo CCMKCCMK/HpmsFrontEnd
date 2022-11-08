@@ -1,7 +1,9 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>Save</button>
+      <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon>Save
+      </button>
     </div>
   </div>
   <div class="clr-row">
@@ -19,19 +21,21 @@
         <clr-input-container>
           <label>Display Name</label>
           <input clrInput placeholder="Display Name" type="text" formControlName="displayName" />
-          <clr-control-error *ngIf="!formGroup.controls['displayName'].valid && formGroup.controls['displayName'].touched">
+          <clr-control-error
+            *ngIf="!formGroup.controls['displayName'].valid && formGroup.controls['displayName'].touched">
             {{ getErrorMessage() }}
           </clr-control-error>
         </clr-input-container>
         <clr-input-container>
           <label>Selling Price</label>
           <input clrInput placeholder="Selling Price" type="text" formControlName="sellingPrice" />
-          <clr-control-error *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
+          <clr-control-error
+            *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
             {{ getErrorMessage() }}
           </clr-control-error>
         </clr-input-container>
-        <p>
-          Normal Value
+        <p *ngIf="displayEditor">
+          <strong>Normal Value</strong>
           <hpms-rich-texteditor [htmlContent]="htmlContent" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
         </p>
       </fieldset>
@@ -42,14 +46,9 @@
         <div class="control-group">
           <div class="clr-row">
             <div class="clr-col-md-12" *ngIf="allTaxDetails && allTaxDetails.length > 0">
-              <hpms-app-select-search
-                [allowMultiSelect]="'true'"
-                [dataSource]="allTaxDetails"
-                [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }"
-                [defaultSelectedItem]="selectedTax"
-                [placeHolder]="'Select Tax'"
-                (OnSelectedItemChange)="onTaxChange($event)"
-              >
+              <hpms-app-select-search [allowMultiSelect]="'true'" [dataSource]="allTaxDetails"
+                [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }" [defaultSelectedItem]="selectedTax"
+                [placeHolder]="'Select Tax'" (OnSelectedItemChange)="onTaxChange($event)">
               </hpms-app-select-search>
             </div>
           </div>

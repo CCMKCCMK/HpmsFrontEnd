@@ -16,6 +16,7 @@ import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model'
 import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 import { BookingStatus } from '@shared/constants/booking-status.enum';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-online-booking',
@@ -50,7 +51,8 @@ export class OnlineBookingComponent implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private formBuilderService: HpmsFormBuilderService,
     private fieldHelperService: FieldHelperService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private helperService: HelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }
@@ -72,7 +74,7 @@ export class OnlineBookingComponent implements OnInit {
       this.bookingService.getAllDiagnostics(),
       this.patientRegistrationService.getPatientList()
     ]).subscribe(response => {
-      this.bookingStatusList = this.bookingService.getBookingStatus();
+      this.bookingStatusList = this.bookingService.getBookingStatus(this.isInPatient);
       this.allDoctors = response[0] || [];
       this.allDiagnostics = response[1];
       this.allPatients = Extension.isValidObject(response[2]) ? response[2] : undefined;
@@ -133,6 +135,9 @@ export class OnlineBookingComponent implements OnInit {
       this.formGroup.controls['appointmentdate'].setValue($event);
     }
   }
+  get getWidth(): any {
+    return this.helperService.getWidth;
+  }
   dischargeDateChange($event) {
     this.selectedDischargeDate = $event;
     if (!this.isValidDischargeDate) {
@@ -177,7 +182,7 @@ export class OnlineBookingComponent implements OnInit {
   //Ends Input for patient Intrim Bills
   //Disable tabs based on Patient Type and Bookign Id
   get inPatientSpecific(): boolean {
-    return (this.data?.bookingid > 0 && this.data?.isinpatient) || this.isInPatient;
+    return this.data?.bookingid > 0 && this.isInPatient;
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
   private get isValidDischargeDate(): boolean {

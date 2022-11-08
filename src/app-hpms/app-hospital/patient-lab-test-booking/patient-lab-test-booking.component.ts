@@ -39,7 +39,7 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
 
   ngOnInit() {
     const defaultValue = this.fieldHelperService.formatDateValue(new Date());
-    this.bookingStatusList = this.patientLabTestBookingService.getBookingStatus();
+    this.bookingStatusList = this.patientLabTestBookingService.getLabBookingStatus();
     this.loadDefaults(defaultValue);
   }
   onGridRowSelect(selectedRow: any) {

@@ -41,6 +41,7 @@ import { PrescriptionRequestComponent } from './hospital-prescription-management
 import { PrescriptionRequestEditComponent } from './hospital-prescription-management/prescription-request-edit/prescription-request-edit.component';
 import { AppPatientBillModule } from 'app-hpms/app-patient-bill/app-patient-bill.module';
 import { AppInPatientManagementModule } from 'app-hpms/app-in-patient-management/app-in-patient-management.module';
+import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -58,7 +59,8 @@ const modules = [
   AppHpmsQrCodeModule,
   TranslateModule,
   AppInPatientManagementModule,
-  AppPatientBillModule
+  AppPatientBillModule,
+  AppJqUiWidgetsModule
 ];
 const components = [
   HpmsHomeComponent,

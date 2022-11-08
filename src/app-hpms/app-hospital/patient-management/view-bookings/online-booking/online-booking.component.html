@@ -10,86 +10,96 @@
             </button>
           </div>
         </div>
-        <hpms-app-select-search [disabled]="isBookingSaved" [dataSource]="allPatients"
-          [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedPatientValue"
-          [placeHolder]="'Select Patient'" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
-        </hpms-app-select-search>
-        <hpms-app-select-search [dataSource]="allDiagnostics"
-          [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
-          [defaultSelectedItem]="selectedDiseaseValue" [placeHolder]="'Select Diagnosis'"
-          (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
-        </hpms-app-select-search>
-        <clr-select-container>
-          <label>Select a Doctor</label>
-          <select clrSelect name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult">
-            <option value="-1">None</option>
-            <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
-          </select>
-          <clr-control-error
-            *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-select-container>
-        <clr-select-container>
-          <label>Select Appointment Status</label>
-          <select clrSelect name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
-            <option value="-1">None</option>
-            <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
-          </select>
-          <clr-control-error
-            *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-select-container>
-        <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
-          [min]="appDateFieldConfig.fieldMinDate" [max]="appDateFieldConfig.fieldMaxDate"
-          [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
-          (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
-        <clr-input-container>
-          <label>Consulting Fee</label>
-          <input clrInput placeholder="Consulting Fee" type="number" min="50" formControlName="consultingfee" />
-          <clr-control-error
-            *ngIf="!formGroup.controls['consultingfee'].valid && formGroup.controls['consultingfee'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-input-container>
-        <clr-input-container>
-          <label>PR</label>
-          <input type="text" clrInput formControlName="pr" placeholder="PR" />
-        </clr-input-container>
-        <clr-input-container>
-          <label>Temprature</label>
-          <input type="text" clrInput formControlName="temprature" placeholder="Temprature" />
-        </clr-input-container>
-        <clr-input-container>
-          <label>BP</label>
-          <input type="text" clrInput formControlName="bp" placeholder="BP" />
-        </clr-input-container>
-        <clr-input-container>
-          <label>SPO2</label>
-          <input type="text" clrInput formControlName="spo2" placeholder="Spo2" />
-        </clr-input-container>
-        <clr-toggle-wrapper hidden>
-          <input type="checkbox" clrToggle formControlName="isinpatient" name="isInPatient" [(ngModel)]="isInPatient" />
-          <label><strong>In Patient</strong></label>
-        </clr-toggle-wrapper>
-        <div class="clr-row" *ngIf="inPatientSpecific">
-          <div class="clr-col-md-6">
-            <hpms-custom-date-picker formControlName="dischargedate" [min]="selectedAppointmentDate"
-              [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
+        <jqxSplitter #mainSplitter [width]="getWidth" [height]="480"
+          [panels]="[{ size: '50%', collapsible: false },{ size: '50%', collapsible: false }]">
+          <div class="splitter-panel split-panel-margin">
+            <hpms-app-select-search [disabled]="isBookingSaved" [dataSource]="allPatients"
+              [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedPatientValue"
+              [placeHolder]="'Select Patient'" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
+            </hpms-app-select-search>
+            <hpms-app-select-search [dataSource]="allDiagnostics"
+              [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
+              [defaultSelectedItem]="selectedDiseaseValue" [placeHolder]="'Select Diagnosis'"
+              (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
+            </hpms-app-select-search>
+            <clr-select-container>
+              <label>Select a Doctor</label>
+              <select clrSelect name="doctortoconsult" [(ngModel)]="selectedDoctorValue"
+                formControlName="doctortoconsult">
+                <option value="-1">None</option>
+                <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
+              </select>
+              <clr-control-error
+                *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
+                {{ getErrorMessage() }}
+              </clr-control-error>
+            </clr-select-container>
+            <clr-select-container>
+              <label>Select Appointment Status</label>
+              <select clrSelect name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
+                <option value="-1">None</option>
+                <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
+              </select>
+              <clr-control-error
+                *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
+                {{ getErrorMessage() }}
+              </clr-control-error>
+            </clr-select-container>
+            <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
+              [min]="appDateFieldConfig.fieldMinDate" [max]="appDateFieldConfig.fieldMaxDate"
+              [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
+              (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
+            <clr-input-container>
+              <label>Consulting Fee</label>
+              <input clrInput placeholder="Consulting Fee" type="number" min="50" formControlName="consultingfee" />
+              <clr-control-error
+                *ngIf="!formGroup.controls['consultingfee'].valid && formGroup.controls['consultingfee'].touched">
+                {{ getErrorMessage() }}
+              </clr-control-error>
+            </clr-input-container>
+            <clr-input-container>
+              <label>Consulting Room</label>
+              <input type="text" clrInput formControlName="consultingroom" placeholder="Consulting Room" />
+            </clr-input-container>
+          </div>
+          <div class="splitter-panel split-panel-margin">
+
+            <clr-input-container>
+              <label>PR</label>
+              <input type="text" clrInput formControlName="pr" placeholder="PR" />
+            </clr-input-container>
+            <clr-input-container>
+              <label>Temprature</label>
+              <input type="text" clrInput formControlName="temprature" placeholder="Temprature" />
+            </clr-input-container>
+            <clr-input-container>
+              <label>BP</label>
+              <input type="text" clrInput formControlName="bp" placeholder="BP" />
+            </clr-input-container>
+            <clr-input-container>
+              <label>SPO2</label>
+              <input type="text" clrInput formControlName="spo2" placeholder="Spo2" />
+            </clr-input-container>
+            <clr-toggle-wrapper>
+              <input type="checkbox" clrToggle disabled formControlName="isinpatient" name="isInPatient"
+                [(ngModel)]="isInPatient" />
+              <label><strong>In Patient</strong></label>
+            </clr-toggle-wrapper>
+            <hpms-custom-date-picker *ngIf="inPatientSpecific" formControlName="dischargedate"
+              [min]="selectedAppointmentDate" [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
               (dateChange)="dischargeDateChange($event)">
             </hpms-custom-date-picker>
+
+            <clr-textarea-container>
+              <label>Consulting Notes</label>
+              <textarea clrTextarea placeholder="Consulting Notes" formControlName="generalinstruction"></textarea>
+            </clr-textarea-container>
           </div>
-        </div>
-        <clr-input-container>
-          <label>Consulting Room</label>
-          <input type="text" clrInput [readonly]="isInPatient" formControlName="consultingroom"
-            placeholder="Consulting Room" />
-        </clr-input-container>
-        <clr-textarea-container>
-          <label>Consulting Notes</label>
-          <textarea clrTextarea placeholder="Consulting Notes" formControlName="generalinstruction"></textarea>
-        </clr-textarea-container>
+        </jqxSplitter>
+
+
+
+
 
       </form>
     </clr-tab-content>

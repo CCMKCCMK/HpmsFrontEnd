@@ -76,7 +76,7 @@ export class PatientLabTestBookingService {
       })
     );
   }
-  getBookingStatus() {
-    return this.helperService.getBookingStatus();
+  getLabBookingStatus() {
+    return this.helperService.getLabBookingStatus();
   }
 }

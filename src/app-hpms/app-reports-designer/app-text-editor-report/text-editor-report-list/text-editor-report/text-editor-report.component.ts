@@ -25,6 +25,7 @@ export class TextEditorReportComponent implements OnInit {
   private _useDoctorSignature: boolean = false;
   private _patientSignatureUrl = '';
   private _doctorSignatureUrl = '';
+  private _displayEditor = false;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -61,11 +62,15 @@ export class TextEditorReportComponent implements OnInit {
     return HpmsGlobalConstant.requiredAlert;
   }
   OnSelectedTemplateChange($event: RichTextReportTemplate) {
+    this.displayEditor = false;
     if ($event && $event.rtid > 0) {
       this.textEditorReportTemplateService.getHtmlStringById($event.rtid).subscribe(htmlString => {
         this.htmlString = htmlString;
         this.formGroup.controls['htmlstring'].setValue(this.htmlString);
       });
+      setTimeout(() => {
+        this.displayEditor = true;
+      }, 1000);
     }
   }
   onHtmlOutput($event) {
@@ -111,6 +116,12 @@ export class TextEditorReportComponent implements OnInit {
   }
   get useDoctorSign() {
     return this._useDoctorSignature;
+  }
+  get displayEditor() {
+    return this._displayEditor;
+  }
+  set displayEditor(value) {
+    this._displayEditor = value;
   }
   print() {
     const reportName = this.formGroup.controls['reportname']?.value;

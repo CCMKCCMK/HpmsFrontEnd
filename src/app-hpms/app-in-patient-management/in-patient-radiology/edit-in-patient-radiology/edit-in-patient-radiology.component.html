@@ -12,9 +12,9 @@
             {{ getErrorMessage() }}
         </clr-control-error>
     </clr-input-container>
-    <div class="clr-row">
+    <div class="clr-row" *ngIf="displayEditor">
         <div class="clr-col-md-12">
-            <p><label>Findings</label></p>
+            <p><strong>Findings</strong></p>
             <br /><br />
             <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
         </div>

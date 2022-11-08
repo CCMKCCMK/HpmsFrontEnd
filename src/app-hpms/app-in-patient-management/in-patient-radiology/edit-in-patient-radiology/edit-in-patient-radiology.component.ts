@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { InPatientRadiology } from 'app-hpms/app-in-patient-management/model/in-patient-radiology.map';
@@ -13,13 +13,14 @@ import { InPatientRadiologyService } from '../services/in-patient-radiology.serv
   styleUrls: ['./edit-in-patient-radiology.component.scss'],
   providers: [InPatientRadiologyService]
 })
-export class EditInPatientRadiologyComponent implements OnInit {
+export class EditInPatientRadiologyComponent implements OnInit, AfterViewInit {
   @Input() patientId: number;
   data: InPatientRadiology = <InPatientRadiology>{};
   selectedDoctorValue: string;
   selectedReportDate: any;
   formGroup: UntypedFormGroup;
   htmlString: string;
+  displayEditor = false;
 
   @Input() set dataSource(value: any) {
     this.data = value;
@@ -33,6 +34,11 @@ export class EditInPatientRadiologyComponent implements OnInit {
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageInPatient);
+  }
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      this.displayEditor = true;
+    }, 500);
   }
   ngOnInit() {
     this.createForm();

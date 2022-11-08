@@ -68,7 +68,7 @@ export class EditPatientLabTestBookingComponent implements OnInit {
         }, 300);
       }
     });
-    this.bookingStatusList = this.patientLabTestBookingService.getBookingStatus();
+    this.bookingStatusList = this.patientLabTestBookingService.getLabBookingStatus();
   }
   editLabTestBookingForm() {
     this.selectedDoctorValue = this.data?.doctortoconsult;

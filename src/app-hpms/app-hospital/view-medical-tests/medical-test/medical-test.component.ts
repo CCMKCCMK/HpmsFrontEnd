@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output, AfterViewInit } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { MedicalTestService } from '../services/medical-test.service';
 import { LabMedicalTests } from '../model/lab-medical-tests';
@@ -15,18 +15,19 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
   styleUrls: ['./medical-test.component.scss'],
   providers: [TaxMasterService]
 })
-export class MedicalTestComponent implements OnInit {
-  formGroup: UntypedFormGroup;
-  allTaxDetails: TaxMaster[] = [];
-  selectedTax: number[];
-  columnDefinition: GridColumns[] = [];
-  htmlContent = '';
-  data: LabMedicalTests = <LabMedicalTests>{};
+export class MedicalTestComponent implements OnInit, AfterViewInit {
   @Input() set dataSource(value: any) {
     this.data = value;
     this.loadDefault();
   }
   @Output() closeEdit = new EventEmitter<boolean>();
+  formGroup: UntypedFormGroup;
+  allTaxDetails: TaxMaster[] = [];
+  selectedTax: number[];
+  columnDefinition: GridColumns[] = [];
+  htmlContent = '';
+  displayEditor = false;
+  data: LabMedicalTests = <LabMedicalTests>{};
   constructor(
     private formBuilderService: HpmsFormBuilderService,
     private medicalTestService: MedicalTestService,
@@ -38,6 +39,12 @@ export class MedicalTestComponent implements OnInit {
 
   ngOnInit() {
     this.loadDefault();
+  }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      this.displayEditor = true;
+    }, 500);
   }
   dataForm() {
     this.htmlContent = this.data.normalValue ? this.data.normalValue : '';

@@ -3,6 +3,10 @@ export enum BookingStatus {
   Confirmed = 'Confirmed',
   InProgress = 'InProgress',
   Cancelled = 'Cancelled',
+  ReportGenerated = 'Report Generated',
+  ReportIssued = 'Report Issued',
   Completed = 'Completed',
-  Discharged = 'Discharged'
+  Discharged = 'Discharged',
+  ShiftedToIcu = 'Shifted To Icu',
+  ShiftedToWard = 'Shifted To Ward'
 }

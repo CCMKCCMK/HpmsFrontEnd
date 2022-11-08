@@ -88,14 +88,18 @@ export class HelperService {
     return this.getLocalStorage(GlobalConstant.accessToken);
   }
 
-  getBookingStatus(): string[] {
+  getBookingStatus(isInPatient: boolean): string[] {
+    const bookingStatusList: string[] = isInPatient
+      ? [BookingStatus.Admitted, BookingStatus.ShiftedToIcu, BookingStatus.ShiftedToWard, BookingStatus.Discharged]
+      : [BookingStatus.Confirmed, BookingStatus.InProgress, BookingStatus.Cancelled, BookingStatus.Completed];
+    return bookingStatusList;
+  }
+  getLabBookingStatus(): string[] {
     const bookingStatusList: string[] = [
-      BookingStatus.Admitted,
       BookingStatus.Confirmed,
       BookingStatus.InProgress,
-      BookingStatus.Completed,
-      BookingStatus.Completed,
-      BookingStatus.Discharged
+      BookingStatus.ReportGenerated,
+      BookingStatus.ReportIssued
     ];
     return bookingStatusList;
   }
@@ -136,6 +140,13 @@ export class HelperService {
   get loggedInAsDoctor(): boolean {
     const isDoctor = this.getLocalStorage(StorageKey.UserRole)?.toLowerCase() === 'doctor';
     return isDoctor;
+  }
+  get getWidth(): any {
+    if (document.body.offsetWidth < 850) {
+      return '90%';
+    }
+
+    return 850;
   }
   getLocalStorage(key: string): string {
     const storageItem = localStorage.getItem(key);

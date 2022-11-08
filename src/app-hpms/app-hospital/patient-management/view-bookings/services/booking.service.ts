@@ -98,8 +98,8 @@ export class BookingService {
   getAllDiagnostics() {
     return this.adminDashboardService.getDiseases();
   }
-  getBookingStatus() {
-    return this.helperService.getBookingStatus();
+  getBookingStatus(isInpatient: boolean) {
+    return this.helperService.getBookingStatus(isInpatient);
   }
   getAllDrugs(): Observable<any[]> {
     return this.drugsService.loadDrugsDdl();

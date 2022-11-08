@@ -53,7 +53,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
 
   ngOnInit() {
     const defaultValue = this.fieldHelperService.formatDateValue(new Date());
-    this.bookingStatusList = this.bookingService.getBookingStatus();
+    this.bookingStatusList = this.bookingService.getBookingStatus(this.isInPatient);
     this.loadDefaults(defaultValue);
   }
   onGridRowSelect(selectedRow: any) {

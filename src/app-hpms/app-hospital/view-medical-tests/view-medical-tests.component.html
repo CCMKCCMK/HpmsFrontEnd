@@ -10,25 +10,16 @@
           </button>
         </div>
         <div class="card-text">
-          <hpms-grid
-            *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
-            [dataSource]="allGridData"
-            (gridRowSelect)="onGridRowSelect($event)"
-            [columns]="columnDefinition"
-          >
+          <hpms-grid *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
+            [dataSource]="allGridData" (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition">
           </hpms-grid>
         </div>
       </div>
     </div>
   </div>
 </div>
-<hpms-sliding-modal
-  [displayModal]="displayModal"
-  [modalId]="'testModel'"
-  [modalTitle]="'Medical Test'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose()"
->
-  <hpms-medical-test *ngIf="displayModal" [dataSource]="editItem" (closeEdit)="onModalClose($event)"></hpms-medical-test>
+<hpms-sliding-modal [displayModal]="displayModal" [modalId]="'testModel'" [modalTitle]="'Medical Test'"
+  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose()">
+  <hpms-medical-test *ngIf="displayModal" [dataSource]="editItem" (closeEdit)="onModalClose($event)">
+  </hpms-medical-test>
 </hpms-sliding-modal>

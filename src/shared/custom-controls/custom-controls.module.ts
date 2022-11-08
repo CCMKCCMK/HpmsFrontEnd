@@ -17,9 +17,9 @@ import { TreeListComponent } from './tree-list/tree-list.component';
 import { CameraFileUploadComponent } from './camera-file-upload/camera-file-upload.component';
 import { SignaturePadComponent } from './signature-pad/signature-pad.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { DpDatePickerModule } from 'ng2-date-picker';
 import { CustomDatePickerComponent } from './custom-date-picker/custom-date-picker.component';
 import { AccessControlDirective } from './custom-directives/access-control-directive';
+import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 @NgModule({
   declarations: [
     HpmsGridComponent,
@@ -45,7 +45,7 @@ import { AccessControlDirective } from './custom-directives/access-control-direc
     ClarityModule,
     SnotifyModule,
     TranslateModule,
-    DpDatePickerModule
+    AppJqUiWidgetsModule
   ],
   providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],
   exports: [
