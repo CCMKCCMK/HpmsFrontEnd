@@ -146,7 +146,7 @@ export class HelperService {
       return '90%';
     }
 
-    return 850;
+    return '99.5%';
   }
   getLocalStorage(key: string): string {
     const storageItem = localStorage.getItem(key);
@@ -157,7 +157,7 @@ export class HelperService {
     this.disableChatWindow();
     localStorage.removeItem(StorageKey.UserRole);
     localStorage.removeItem(StorageKey.UserMenu);
-    localStorage.removeItem(StorageKey.UserId);
+    localStorage.removeItem(StorageKey.LoginUserEmailId);
     localStorage.removeItem(StorageKey.UserName);
     localStorage.removeItem(StorageKey.GeneralSettings);
     localStorage.removeItem(GlobalConstant.accessToken);

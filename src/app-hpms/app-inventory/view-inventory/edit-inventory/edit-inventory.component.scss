@@ -1,19 +1,6 @@
-:host::ng-deep {
-  .ivy-select {
-    hpms-app-select-search {
-      div {
-        .app-select-position {
-          margin-top: 2rem !important;
-        }
-      }
-    }
-  }
-  .ivy-checkbox {
-    label {
-      margin-top: 2.5rem !important;
-    }
-  }
-}
 .scanner-margin {
-  margin-top: 4.3rem;
+  margin-top: 3rem;
+}
+.ivy-checkbox {
+  margin-top: 1.5rem;
 }

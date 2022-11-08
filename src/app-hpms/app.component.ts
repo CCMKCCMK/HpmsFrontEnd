@@ -50,7 +50,7 @@ export class AppComponent implements OnInit {
   }
 
   get userId() {
-    return this.helperService.getLocalStorage(StorageKey.UserId);
+    return this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
   }
 
   get hasActiveToken() {

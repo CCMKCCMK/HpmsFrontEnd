@@ -1,9 +1,9 @@
 <div class="clr-control-container app-select-container" *ngIf="dataSource && dataSource.length > 0">
   <div class="clr-input-wrapper">
     <label class="app-select-font">{{placeHolder}}</label>
-    <jqxComboBox #hpmsComboBox (onSelect)="onSelect($event)" [width]="150" [height]="30" [selectedIndex]="0"
-      [displayMember]="optionKeys.textField" [valueMember]="optionKeys.valueField" [source]="dataSource"
-      [animationType]="'fade'" [multiSelect]="allowMultiSelect">
+    <jqxComboBox #hpmsComboBox (onSelect)="onSelect($event)" [width]="150" [height]="30"
+      [selectedIndex]="selectedItemIndex" [displayMember]="optionKeys.textField" [valueMember]="optionKeys.valueField"
+      [source]="dataSource" [animationType]="'fade'" [multiSelect]="allowMultiSelect">
     </jqxComboBox>
   </div>
 </div>

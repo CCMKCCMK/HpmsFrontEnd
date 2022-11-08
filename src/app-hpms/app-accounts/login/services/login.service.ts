@@ -115,7 +115,6 @@ export class LoginService {
     this.helperService.userName = responseData?.userName;
     this.helperService.appGeneralSettings = responseData?.generalSettings;
     this.helperService.setLocalStorage(StorageKey.UserRole, responseData?.role);
-    this.helperService.setLocalStorage(StorageKey.UserId, responseData?.userId);
     this.helperService.setLocalStorage(StorageKey.UserName, responseData?.userName);
     this.helperService.setLocalStorage(StorageKey.IsRootUser, responseData?.isRootUser);
     setTimeout(() => {

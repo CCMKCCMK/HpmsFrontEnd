@@ -48,7 +48,7 @@ export class ChangePasswordComponent implements OnInit {
       );
       return;
     }
-    changePassword['loginId'] = this.changePasswordService?.loginId;
+    changePassword['loginEmailId'] = this.changePasswordService?.loginUserEmailId;
     this.changePasswordService.changePassword(changePassword).subscribe(() => {
       this.close();
       this.helperService.clearLocalStorage();

@@ -110,6 +110,9 @@ export class EditWardComponent implements OnInit {
     return parseInt(this.formGroup?.controls['wardtype']?.value);
   }
 
+  get getWidth(): any {
+    return this.helperService.getWidth;
+  }
   get chargePerDay(): number {
     return parseInt(this.formGroup?.controls['chargeperday']?.value);
   }

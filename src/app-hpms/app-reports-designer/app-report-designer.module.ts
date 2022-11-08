@@ -16,6 +16,7 @@ import { AppReportDesignerRoutingModule } from './app-report-designer.routing.mo
 import { FormPdfExportComponent } from './hpms-reports-designer/form-pdf-export/form-pdf-export.component';
 import { AngularFormioPdfModule } from 'angular-formio-pdf';
 import { TranslateModule } from '@ngx-translate/core';
+import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -26,7 +27,8 @@ const modules = [
   AngularFormioPdfModule,
   CustomControlsModule,
   AppReportDesignerRoutingModule,
-  TranslateModule
+  TranslateModule,
+  AppJqUiWidgetsModule
 ];
 const components = [
   HpmsReportsDesignerComponent,

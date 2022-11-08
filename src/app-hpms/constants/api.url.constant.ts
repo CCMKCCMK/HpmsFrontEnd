@@ -253,6 +253,10 @@ export const ApiUrl = {
     UserScreenPermission: {
       save: 'userScreenPermission/save',
       all: 'userScreenPermission/all?loginEmailId='
+    },
+    RoleScreenPermission: {
+      save: 'RoleScreenPermission/save',
+      all: 'RoleScreenPermission/all?roleId='
     }
   },
   PrescriptionTemplateManagement: {

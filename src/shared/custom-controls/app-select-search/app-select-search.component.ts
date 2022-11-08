@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ViewChild, AfterViewInit } from '@angular/core';
 import { AppSelectOptionKeys } from '../model/app-select-option-keys';
 import { jqxComboBoxComponent } from 'jqwidgets-ng/jqxcombobox';
 @Component({
@@ -6,7 +6,7 @@ import { jqxComboBoxComponent } from 'jqwidgets-ng/jqxcombobox';
   templateUrl: './app-select-search.component.html',
   styleUrls: ['./app-select-search.component.scss']
 })
-export class AppSelectSearchComponent implements OnInit, AfterViewInit {
+export class AppSelectSearchComponent implements AfterViewInit {
   @ViewChild('hpmsComboBox', { static: false }) hpmsComboBox: jqxComboBoxComponent;
   @Input() placeHolder = '';
   @Input() dataSource: any[] = [];
@@ -14,13 +14,13 @@ export class AppSelectSearchComponent implements OnInit, AfterViewInit {
   @Input() optionKeys: AppSelectOptionKeys;
   private count = 0;
   ngAfterViewInit(): void {
-    // this.hpmsComboBox.selectItem('United States');
-    // this.hpmsComboBox.selectItem('Germany');
+    setTimeout(() => {
+      this.setSelectedItems();
+    }, 900);
   }
   @Input() set defaultSelectedItem(value: any) {
     if (value) {
       this._defaultSelectedItem = value;
-      this.setSelectedItems();
     }
   }
 
@@ -28,12 +28,11 @@ export class AppSelectSearchComponent implements OnInit, AfterViewInit {
   selectedItemIndex: any;
   _defaultSelectedItem: any;
   constructor() {}
-
-  ngOnInit() {}
   private setSelectedItems() {
     if (this._defaultSelectedItem && this.dataSource?.length > 0) {
       const itemIndex = this.dataSource.findIndex(x => x[this.optionKeys.valueField] === this._defaultSelectedItem);
       this.selectedItemIndex = itemIndex;
+      // this.hpmsComboBox.selectIndex(itemIndex);
     }
   }
   onSelect($event: any) {

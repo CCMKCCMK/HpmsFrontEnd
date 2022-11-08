@@ -14,8 +14,8 @@
     </div>
     <div class="clr-col-md-4 ivy-select">
       <hpms-app-select-search *ngIf="inventoryTypeList && inventoryTypeList.length > 0" [dataSource]="inventoryTypeList"
-        [optionKeys]="{ textField: 'name', valueField: 'ivytypeid' }" [defaultSelectedItem]="selectedInventoryType"
-        (OnSelectedItemChange)="onSelectedInventoryType($event)">
+        [placeHolder]="'Inventory Type'" [optionKeys]="{ textField: 'name', valueField: 'ivytypeid' }"
+        [defaultSelectedItem]="selectedInventoryType" (OnSelectedItemChange)="onSelectedInventoryType($event)">
       </hpms-app-select-search>
     </div>
     <div class="clr-col-md-4">
@@ -47,8 +47,8 @@
   <div class="clr-row">
     <div class="clr-col-md-4 ivy-select">
       <hpms-app-select-search *ngIf="vendorList && vendorList.length > 0" [dataSource]="vendorList"
-        [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedVendor"
-        (OnSelectedItemChange)="onSelectedVendor($event)">
+        [placeHolder]="'Vendor'" [optionKeys]="{ textField: 'text', valueField: 'value' }"
+        [defaultSelectedItem]="selectedVendor" (OnSelectedItemChange)="onSelectedVendor($event)">
       </hpms-app-select-search>
     </div>
     <div class="clr-col-md-4">

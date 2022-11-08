@@ -15,6 +15,7 @@ import { PatientMtpComponent } from './patient-mtp/patient-mtp.component';
 import { PatientMtpEditComponent } from './patient-mtp/patient-mtp-edit/patient-mtp-edit.component';
 import { PatientNurseMapComponent } from './patient-nurse-map/patient-nurse-map.component';
 import { EditPatientNurseMapComponent } from './patient-nurse-map/edit-patient-nurse-map/edit-patient-nurse-map.component';
+import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 
 const modules = [
   CommonModule,
@@ -23,7 +24,8 @@ const modules = [
   CustomControlsModule,
   AppLayoutModule,
   TranslateModule,
-  AppRichTextEditorModule
+  AppRichTextEditorModule,
+  AppJqUiWidgetsModule
 ];
 
 const components = [

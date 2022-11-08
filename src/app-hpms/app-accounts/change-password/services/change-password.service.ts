@@ -34,9 +34,9 @@ export class ChangePasswordService {
     return this.languageService.translate('accounts.changePassword.successNotification');
   }
 
-  get loginId(): number {
-    const loginId = this.helperService.getLocalStorage(StorageKey.UserId);
-    return loginId ? parseInt(loginId, 10) : 0;
+  get loginUserEmailId(): string {
+    const loginUserEmailId = this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
+    return loginUserEmailId;
   }
   displayChangePassword(value: boolean) {
     this._showChangePassword$.next(value);

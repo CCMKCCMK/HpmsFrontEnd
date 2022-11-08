@@ -16,7 +16,7 @@ export class InstantNotificationSignalRService {
   constructor(private helperService: HelperService, private snackBarService: SnackBarService, private configService: ConfigService) {}
 
   initialize() {
-    this.loginUser = this.helperService.getLocalStorage(StorageKey.UserId);
+    this.loginUser = this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
     this.createConnection();
     this.registerOnServerEvents();
     this.startConnection();
@@ -50,7 +50,6 @@ export class InstantNotificationSignalRService {
 
   private registerOnServerEvents(): void {
     this._hubConnection.on(this.loginUser, (response: SignalRNotificationResponse) => {
-      debugger;
       this.snackBarService.infoNotification('Alert', response?.data);
     });
     this._hubConnection.onclose(() => {

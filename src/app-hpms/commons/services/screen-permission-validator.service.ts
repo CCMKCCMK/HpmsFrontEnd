@@ -1,69 +1,68 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { HelperService } from '@shared/services/helper.service';
+import { RoleScreenPermission } from 'app-hpms/app-permission/models/role-screen-permission.model';
 import { UserScreenPermission } from 'app-hpms/app-permission/models/user-screen-permission.model';
+import { RoleScreenPermissionService } from 'app-hpms/app-permission/services/role-screen-permission.service';
 import { UserScreenPermissionService } from 'app-hpms/app-permission/services/user-screen-permission.service';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
+import { forkJoin, of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 @Injectable({ providedIn: 'root' })
 export class ScreenPermissionValidatorService {
   userScreenPermissions: UserScreenPermission[] = [];
+  roleScreenPermissions: RoleScreenPermission[] = [];
   constructor(
     private userScreenPermissionService: UserScreenPermissionService,
+    private roleScreenPermissionService: RoleScreenPermissionService,
     private helperService: HelperService,
     private router: Router
   ) {}
   initOnLoad() {
-    const userId = this.helperService.getLocalStorage(StorageKey.UserId);
-    return this.userScreenPermissionService.getMenusByUserLoginEmail(userId).pipe(
+    if (this.helperService.isSpecialUser) {
+      return of([]);
+    }
+    const userId = this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
+    const userRole = this.helperService.getLocalStorage(StorageKey.UserRole);
+    return forkJoin([
+      this.userScreenPermissionService.getMenusByUserLoginEmail(userId),
+      this.roleScreenPermissionService.getMenusByRole(userRole)
+    ]).pipe(
       tap(permissions => {
-        this.userScreenPermissions = permissions;
+        this.userScreenPermissions = permissions?.length > 0 ? permissions[0] : [];
+        this.roleScreenPermissions = permissions?.length >= 1 ? permissions[1] : [];
       })
     );
   }
 
   get hasEditAccess(): boolean {
-    if (this.helperService.isSpecialUser) {
-      return this.helperService.isSpecialUser;
-    }
-    if (this.userScreenPermissions) {
-      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.editAccess);
-      return hasPermission;
-    }
-    return false;
+    return this.getAssignedPermission('editAccess');
   }
   get hasDeleteAccess(): boolean {
-    if (this.helperService.isSpecialUser) {
-      return this.helperService.isSpecialUser;
-    }
-    if (this.userScreenPermissions) {
-      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.deleteAccess);
-      return hasPermission;
-    }
-    return false;
+    return this.getAssignedPermission('deleteAccess');
   }
   get hasReadAccess(): boolean {
-    if (this.helperService.isSpecialUser) {
-      return this.helperService.isSpecialUser;
-    }
-    if (this.userScreenPermissions) {
-      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.readAccess);
-      return hasPermission;
-    }
-    return false;
+    return this.getAssignedPermission('readAccess');
   }
   get hasWriteAccess(): boolean {
-    if (this.helperService.isSpecialUser) {
-      return this.helperService.isSpecialUser;
-    }
-    if (this.userScreenPermissions) {
-      const hasPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x?.writeAccess);
-      return hasPermission;
-    }
-    return false;
+    return this.getAssignedPermission('writeAccess');
   }
   private get currentRouteUrl(): string {
     const urlInfo = this.router.url || '';
     return urlInfo;
+  }
+  private getAssignedPermission(accessKey: string) {
+    if (this.helperService.isSpecialUser) {
+      return this.helperService.isSpecialUser;
+    }
+    if (this.userScreenPermissions?.length > 0) {
+      const hasUserScreenPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x[accessKey]);
+      return hasUserScreenPermission;
+    }
+    if (this.roleScreenPermissions?.length > 0) {
+      const hasRoleScreenPermission = this.roleScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routepath) > -1 && x[accessKey]);
+      return hasRoleScreenPermission;
+    }
+    return false;
   }
 }

@@ -11,8 +11,17 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { ManageDoctorsComponent } from './manage-doctors/manage-doctors.component';
+import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, TranslateModule, AppDoctorRoutingModule];
+const modules = [
+  CommonModule,
+  FormsModule,
+  ReactiveFormsModule,
+  CustomControlsModule,
+  TranslateModule,
+  AppDoctorRoutingModule,
+  AppJqUiWidgetsModule
+];
 const components = [
   DoctorManagementComponent,
   DoctorScheduleComponent,

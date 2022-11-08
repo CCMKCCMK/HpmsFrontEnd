@@ -13,6 +13,7 @@ import { AppInventoryRoutingModule } from './app-inventory.routing.module';
 import { LicenseEntriesComponent } from './view-license-registrations/license-entries/license-entries.component';
 import { ViewLicenseRegistrationsComponent } from './view-license-registrations/view-license-registrations.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 const modules = [
   CommonModule,
   FormsModule,
@@ -20,7 +21,8 @@ const modules = [
   CustomControlsModule,
   AppLayoutModule,
   AppInventoryRoutingModule,
-  TranslateModule
+  TranslateModule,
+  AppJqUiWidgetsModule
 ];
 @NgModule({
   declarations: [

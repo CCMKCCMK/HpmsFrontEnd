@@ -22,21 +22,21 @@
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
         <span clrDropdownItem title="{{ userName }}">{{ userName }}</span>
         <span clrDropdownItem (click)="changePassword()" title="Change Password">
-          <clr-icon shape="lock"></clr-icon> Change Password
+          <clr-icon shape="lock" class="header-icon-color"></clr-icon> Change Password
         </span>
         <span addItemByPermission *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientBooking')"
           title="Patient Booking">
-          <clr-icon shape="video-camera"></clr-icon> New Patient Booking
+          <clr-icon shape="video-camera" class="header-icon-color"></clr-icon> New Patient Booking
         </span>
         <span addItemByPermission *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientHistory')"
           title="Patient History">
-          <clr-icon shape="video-camera"></clr-icon> View Patient History
+          <clr-icon shape="video-camera" class="header-icon-color"></clr-icon> View Patient History
         </span>
         <span clrDropdownItem (click)="about()" title="About">
-          <clr-icon shape="tablet"></clr-icon> About
+          <clr-icon shape="tablet" class="header-icon-color"></clr-icon> About
         </span>
         <span clrDropdownItem (click)="logout()" title="Sign Out">
-          <clr-icon shape="logout"></clr-icon> Log out
+          <clr-icon shape="logout" class="header-icon-color"></clr-icon> Log out
         </span>
       </clr-dropdown-menu>
     </clr-dropdown>

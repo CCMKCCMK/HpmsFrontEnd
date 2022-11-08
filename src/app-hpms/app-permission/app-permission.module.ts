@@ -12,6 +12,8 @@ import { UserRoleMappingService } from './services/user-role-mapping.service';
 import { MenuTreeService } from './services/menu-tree.service';
 import { UserScreenPermissionComponent } from './components/user-screen-permission/user-screen-permission.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
+import { RoleScreenPermissionComponent } from './components/role-screen-permission/role-screen-permission.component';
 
 const modules = [
   CommonModule,
@@ -20,10 +22,17 @@ const modules = [
   CustomControlsModule,
   AppLayoutModule,
   AppPermissionRoutingModule,
-  TranslateModule
+  TranslateModule,
+  AppJqUiWidgetsModule
 ];
 @NgModule({
-  declarations: [UserPermissionMappingComponent, RolePermissionMappingComponent, PermissionHomeComponent, UserScreenPermissionComponent],
+  declarations: [
+    UserPermissionMappingComponent,
+    RolePermissionMappingComponent,
+    PermissionHomeComponent,
+    UserScreenPermissionComponent,
+    RoleScreenPermissionComponent
+  ],
   imports: modules,
   providers: [UserMappingService, MenuTreeService, UserRoleMappingService]
 })
