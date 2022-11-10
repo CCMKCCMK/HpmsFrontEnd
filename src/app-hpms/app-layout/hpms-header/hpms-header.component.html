@@ -24,6 +24,9 @@
         <span clrDropdownItem (click)="changePassword()" title="Change Password">
           <clr-icon shape="lock" class="header-icon-color"></clr-icon> Change Password
         </span>
+        <span clrDropdownItem (click)="loadDashboard()" title="My Dashboard">
+          <clr-icon shape="applications" class="header-icon-color"></clr-icon> My Dashboard
+        </span>
         <span addItemByPermission *ngIf="enableScanner" clrDropdownItem (click)="OpenScanner('PatientBooking')"
           title="Patient Booking">
           <clr-icon shape="video-camera" class="header-icon-color"></clr-icon> New Patient Booking

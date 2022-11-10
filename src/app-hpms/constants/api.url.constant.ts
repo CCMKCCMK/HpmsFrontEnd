@@ -517,5 +517,18 @@ export const ApiUrl = {
       billReport: 'patientIntrimBills/billReport/{filterBy}?value=',
       delete: 'patientIntrimBills/delete/'
     }
+  },
+  ApplicationDashboard: {
+    Dashboard: {
+      getInPatientInfo: 'dashboard/getInPatientInfo/',
+      getOutPatientInfo: 'dashboard/getOutPatientInfo/',
+      getMedicalBillingInfo: 'dashboard/getMedicalBillingInfo/',
+      getLabBillingInfo: 'dashboard/getLabBillingInfo/',
+      getScheduledSurgeyInfo: 'dashboard/getScheduledSurgeyInfo/',
+      getAvailableBedInfo: 'dashboard/getAvailableBedInfo/',
+      getNewAdmissionsInfo: 'dashboard/getNewAdmissionsInfo/',
+      getMtpInfo: 'dashboard/getMtpInfo/',
+      getExpiredMedicineInfo: 'dashboard/getExpiredMedicineInfo/'
+    }
   }
 };

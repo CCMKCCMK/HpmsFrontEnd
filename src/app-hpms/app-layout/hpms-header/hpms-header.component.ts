@@ -39,6 +39,10 @@ export class HpmsHeaderComponent implements OnInit {
     this.helperService.clearLocalStorage();
     this.helperService.redirectToURL(GlobalConstant.loginRoute);
   }
+
+  loadDashboard() {
+    this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
+  }
   about() {
     this._showAbout = false;
     setTimeout(() => {

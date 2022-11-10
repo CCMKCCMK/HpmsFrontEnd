@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AdminDashBoardComponent } from './admin-dash-board.component';
+import { DashboardHomeComponent } from './dashboard-home.component';
 
-describe('AdminDashBoardComponent', () => {
-  let component: AdminDashBoardComponent;
-  let fixture: ComponentFixture<AdminDashBoardComponent>;
+describe('DashboardHomeComponent', () => {
+  let component: DashboardHomeComponent;
+  let fixture: ComponentFixture<DashboardHomeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AdminDashBoardComponent ]
+      declarations: [ DashboardHomeComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AdminDashBoardComponent);
+    fixture = TestBed.createComponent(DashboardHomeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

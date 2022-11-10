@@ -1,10 +1,8 @@
-<div class="main-container">
-  <hpms-header [activeMenu]="'hpmsAdmin'"></hpms-header>
-  <div class="content-container">
-    <hpms-vertical-nav-bar [toolBarItems]="toolBarItems"></hpms-vertical-nav-bar>
-    <div class="content-area">
-      <router-outlet></router-outlet>
-    </div>
+<hpms-header [activeMenu]="'hpmsAdmin'"></hpms-header>
+<div class="content-container">
+  <hpms-vertical-nav-bar [toolBarItems]="toolBarItems"></hpms-vertical-nav-bar>
+  <div class="content-area">
+    <router-outlet></router-outlet>
   </div>
-  <hpms-footer></hpms-footer>
 </div>
+<hpms-footer></hpms-footer>

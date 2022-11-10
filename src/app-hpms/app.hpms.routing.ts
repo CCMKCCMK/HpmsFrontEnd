@@ -13,6 +13,12 @@ const routes: Routes = [
     data: { preload: true }
   },
   {
+    path: GlobalConstant.hpmsDahboard,
+    loadChildren: () => import('./app-dashboard/app-dashboard.module').then(m => m.AppDashboardModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
+  {
     path: GlobalConstant.hpmsAdmin,
     loadChildren: () => import('./app-admin/app-admin.module').then(m => m.AppAdminModule),
     canActivate: [AuthGuard],

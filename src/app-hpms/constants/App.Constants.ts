@@ -3,6 +3,8 @@ export const GlobalConstant = {
   accessToken: 'accessToken',
   loginRoute: './login',
   externalUiLoginRoute: './externalUiLogin',
+  hpmsDahboard: 'hpmsDahboard',
+  hpmsDahboardHome: 'hpmsDahboard/dashboardHome',
   hpmsHospitalHome: 'hpmsHospitalHome',
   hpmsAdmin: 'hpmsAdmin',
   hpmsReports: 'hpmsReports',

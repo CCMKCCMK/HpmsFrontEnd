@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'hpms-dashboard-widget',
@@ -6,10 +6,16 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./dashboard-widget.component.scss']
 })
 export class DashboardWidgetComponent implements OnInit {
+  @Input() count: number = 0;
+  @Input() widgetIcon: string = '';
+  @Input() widgetTitle: string = '';
+  @Input() widgetFooter: string = '';
+  @Input() actionButtonText: string = 'Action';
+  @Output() widgetClick = new EventEmitter<any>();
+  constructor() {}
 
-  constructor() { }
-
-  ngOnInit(): void {
+  ngOnInit(): void {}
+  widgetActionClick() {
+    this.widgetClick.emit({});
   }
-
 }

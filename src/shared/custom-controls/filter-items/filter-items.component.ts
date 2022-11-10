@@ -18,7 +18,12 @@ export class FilterItemsComponent {
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
   private emitWithEmpty = [QueryFilterAttribute.weekly, QueryFilterAttribute.monthly, QueryFilterAttribute.daily];
   private isDateFilter = false;
-  private dateFilters = [QueryFilterAttribute.createdDate, QueryFilterAttribute.appointmentDate, QueryFilterAttribute.expiryDate];
+  private dateFilters = [
+    QueryFilterAttribute.createdDate,
+    QueryFilterAttribute.appointmentDate,
+    QueryFilterAttribute.expiryDate,
+    QueryFilterAttribute.dischargeDate
+  ];
 
   constructor(private fieldHelperService: FieldHelperService) {}
   selectChange() {

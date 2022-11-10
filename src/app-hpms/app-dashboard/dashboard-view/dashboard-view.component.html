@@ -1,0 +1,79 @@
+<ng-container *ngIf="loadDashBoard">
+    <div class="clr-row">
+        <div class="clr-col-md-2"><strong>My Dashboard</strong></div>
+        <div class="clr-col-md-10">
+            <hpms-custom-date-picker class=" pull-right" [isRequired]="true" [placeholder]="'Filter By Date'"
+                [selectedDate]="filterDate" (dateChange)="dateFilterChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <hpms-dashboard-widget [count]="inPatientInfo.count" [widgetIcon]="inPatientInfo.widgetIcon"
+                [widgetTitle]="inPatientInfo.widgetTitle" [widgetFooter]="inPatientInfo.widgetFooter"
+                [actionButtonText]="inPatientInfo.actionButtonText">
+            </hpms-dashboard-widget>
+        </div>
+        <div class="clr-col-md-4">
+            <hpms-dashboard-widget [count]="outPatientInfo.count" [widgetIcon]="outPatientInfo.widgetIcon"
+                [widgetTitle]="outPatientInfo.widgetTitle" [widgetFooter]="outPatientInfo.widgetFooter"
+                [actionButtonText]="outPatientInfo.actionButtonText">
+            </hpms-dashboard-widget>
+        </div>
+        <div class="clr-col-md-4">
+            <hpms-dashboard-widget [count]="availableBedInfo.count" [widgetIcon]="availableBedInfo.widgetIcon"
+                [widgetTitle]="availableBedInfo.widgetTitle" [widgetFooter]="availableBedInfo.widgetFooter"
+                [actionButtonText]="availableBedInfo.actionButtonText">
+            </hpms-dashboard-widget>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <hpms-dashboard-widget [count]="medicalBillInfo.count" [widgetIcon]="medicalBillInfo.widgetIcon"
+                [widgetTitle]="medicalBillInfo.widgetTitle" [widgetFooter]="medicalBillInfo.widgetFooter"
+                [actionButtonText]="medicalBillInfo.actionButtonText">
+            </hpms-dashboard-widget>
+        </div>
+        <div class="clr-col-md-4">
+            <hpms-dashboard-widget [count]="labBillInfo.count" [widgetIcon]="labBillInfo.widgetIcon"
+                [widgetTitle]="labBillInfo.widgetTitle" [widgetFooter]="labBillInfo.widgetFooter"
+                [actionButtonText]="labBillInfo.actionButtonText">
+            </hpms-dashboard-widget>
+        </div>
+
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <div class="card card-5">
+                <div class="card-block">
+                    <h4 class="card-title">Expired Medicine List</h4>
+                    <hr />
+                    <jqxListBox [width]="'100%'" [height]='181' [source]='expiredMedicineList'>
+                    </jqxListBox>
+                </div>
+            </div>
+            <div class="clr-col-md-4"></div>
+        </div>
+        <div class="clr-col-md-4">
+            <div class="card card-5">
+                <div class="card-block">
+                    <h4 class="card-title">New Admissions</h4>
+                    <hr />
+                    <jqxListBox [width]="'100%'" [height]='181' [source]='newAdmissionList'>
+                    </jqxListBox>
+                </div>
+            </div>
+        </div>
+        <div class="clr-col-md-4">
+            <div class="card card-5">
+                <div class="card-block">
+                    <h4 class="card-title">Patients MTP</h4>
+                    <hr />
+                    <jqxListBox [width]="'100%'" [height]='181' [source]='mtpInfoList'>
+                    </jqxListBox>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</ng-container>

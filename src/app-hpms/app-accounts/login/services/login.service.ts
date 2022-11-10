@@ -83,7 +83,7 @@ export class LoginService {
         map(menus => {
           this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(menus));
           setTimeout(() => {
-            this.helperService.redirectToURL(this.menuService.defaultRoute);
+            this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
             if (this.menuService.defaultRoute === GlobalConstant.loginRoute) {
               this.helperService.disableChatWindow();
             } else {

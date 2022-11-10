@@ -41,7 +41,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   private _displayHistory = false;
   private _displayUpdateBooking = false;
   private bookingView: BookingView = BookingView.OP;
-  private queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.createdDate;
+  private queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
   constructor(
     private bookingService: BookingService,
     private fieldHelperService: FieldHelperService,
@@ -65,6 +65,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.OpenEvents();
   }
   searchItems() {
+    this.queryFilterAttribute = QueryFilterAttribute.appointmentDate;
     this.filterValue = this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date(this.selectedAppointmentDate));
     this.loadPatientBooking();
   }
