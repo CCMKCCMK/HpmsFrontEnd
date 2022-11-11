@@ -194,7 +194,7 @@ export const InPatientSearchFilters: any[] = [
     text: 'Patient Id'
   },
   {
-    id: QueryFilterAttribute.createdDate,
+    id: QueryFilterAttribute.appointmentDate,
     text: 'Admission Date'
   },
   {

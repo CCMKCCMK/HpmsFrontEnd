@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { HelperService } from '@shared/services/helper.service';
-import { forkJoin } from 'rxjs';
+import { PermissionService } from 'app-hpms/services/permission.service';
+import { forkJoin, of } from 'rxjs';
 import { ApplicationDashboardDetail } from '../model/application-dashboard-detail';
 import { ApplicationDashboardWidget } from '../model/application-dashboard-widget';
 import { DashboardService } from '../services/dashboard.service';
@@ -26,6 +27,7 @@ export class DashboardViewComponent implements OnInit {
   constructor(
     private dashboardService: DashboardService,
     private helperService: HelperService,
+    private permissionService: PermissionService,
     private fieldHelperService: FieldHelperService
   ) {}
 
@@ -34,6 +36,21 @@ export class DashboardViewComponent implements OnInit {
   }
   get loadDashBoard(): boolean {
     return this._loadWidgets;
+  }
+  get isDoctor(): boolean {
+    return this.permissionService.isDoctor;
+  }
+  get isAdmin(): boolean {
+    return this.permissionService.isAdmin;
+  }
+  get isStaffNurse(): boolean {
+    return this.permissionService.isStaffNurse;
+  }
+  get isPatient(): boolean {
+    return this.permissionService.isPatient;
+  }
+  get isSpecialUser(): boolean {
+    return this.helperService.isSpecialUser;
   }
   get expiredMedicineList(): string[] {
     if (!this.expiredMedicineInfos.hasOwnProperty('length') || this.expiredMedicineInfos?.length <= 0) {
@@ -77,6 +94,24 @@ export class DashboardViewComponent implements OnInit {
   }
   private loadDashboardWidget() {
     this._loadWidgets = false;
+    let dashboardApis = [
+      this.dashboardService.getInPatientInfo(this.filterDate),
+      this.dashboardService.getOutPatientInfo(this.filterDate),
+      this.dashboardService.getAvailableBedInfo(),
+      this.dashboardService.getLabBillingInfo(this.filterDate),
+      this.dashboardService.getMedicalBillingInfo(this.filterDate),
+      this.dashboardService.getScheduledSurgeyInfo(this.filterDate)
+    ];
+    if (this.isPatient) {
+      dashboardApis = [
+        of(<ApplicationDashboardWidget>{}),
+        of(<ApplicationDashboardWidget>{}),
+        of(<ApplicationDashboardWidget>{}),
+        this.dashboardService.getLabBillingInfo(this.filterDate),
+        this.dashboardService.getMedicalBillingInfo(this.filterDate),
+        of(<ApplicationDashboardWidget>{})
+      ];
+    }
     forkJoin([
       this.dashboardService.getInPatientInfo(this.filterDate),
       this.dashboardService.getOutPatientInfo(this.filterDate),
@@ -95,9 +130,14 @@ export class DashboardViewComponent implements OnInit {
     });
   }
   private initListWidgets() {
+    if (this.isDoctor || this.isAdmin) {
+      this._loadWidgets = true;
+      return;
+    }
+    const expiryMedicineApi = this.isDoctor ? of([]) : this.dashboardService.getExpiredMedicineInfo(this.filterDate);
     forkJoin([
       this.dashboardService.getNewAdmissionsInfo(this.filterDate),
-      this.dashboardService.getExpiredMedicineInfo(this.filterDate),
+      expiryMedicineApi,
       this.dashboardService.getMtpInfo(this.filterDate)
     ]).subscribe(responseArray => {
       this.newAdmissionsInfos = responseArray[0];

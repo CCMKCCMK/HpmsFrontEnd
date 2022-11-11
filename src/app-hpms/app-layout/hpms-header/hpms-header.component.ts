@@ -5,6 +5,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { QrScannerService } from '@shared/app-hpms-qr-code/services/qr-scanner.service';
 import { ChangePasswordService } from 'app-hpms/app-accounts/change-password/services/change-password.service';
 import { RootROUTES } from 'app-hpms/constants/route.constant';
+import { PermissionService } from 'app-hpms/services/permission.service';
 @Component({
   selector: 'hpms-header',
   templateUrl: './hpms-header.component.html',
@@ -24,6 +25,7 @@ export class HpmsHeaderComponent implements OnInit {
     private menuService: MenuService,
     private helperService: HelperService,
     private qrScannerService: QrScannerService,
+    private permissionService: PermissionService,
     private changePasswordService: ChangePasswordService
   ) {}
 
@@ -59,6 +61,21 @@ export class HpmsHeaderComponent implements OnInit {
     return this.helperService?.userName;
   }
 
+  get isDoctor(): boolean {
+    return this.permissionService.isDoctor;
+  }
+  get isAdmin(): boolean {
+    return this.permissionService.isAdmin;
+  }
+  get isStaffNurse(): boolean {
+    return this.permissionService.isStaffNurse;
+  }
+  get isPatient(): boolean {
+    return this.permissionService.isPatient;
+  }
+  get isSpecialUser(): boolean {
+    return this.helperService.isSpecialUser;
+  }
   get activeMenuPath() {
     return this._activeMenuPath;
   }
