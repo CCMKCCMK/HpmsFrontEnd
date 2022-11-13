@@ -8,7 +8,6 @@ import { ClarityModule } from '@clr/angular';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { AppTemplatesRoutingModule } from './app-template-routing.module';
-import { AppHospitalModule } from 'app-hpms/app-hospital/app-hospital.module';
 import { AppAdminModule } from 'app-hpms/app-admin/app-admin.module';
 import { LaboratoryBillTemplateComponent } from './components/view-laboratory-bill-template/laboratory-bill-template/laboratory-bill-template.component';
 import { MedicalBillTemplateComponent } from './components/view-medical-bill-template/medical-bill-template/medical-bill-template.component';
@@ -16,6 +15,7 @@ import { ViewMedicalBillTemplateComponent } from './components/view-medical-bill
 import { ViewLaboratoryBillTemplateComponent } from './components/view-laboratory-bill-template/view-laboratory-bill-template.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
+import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
 
 @NgModule({
   declarations: [
@@ -35,7 +35,7 @@ import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
     ClarityModule,
     CustomControlsModule,
     AppTemplatesRoutingModule,
-    AppHospitalModule,
+    AppBillingModule,
     AppAdminModule,
     TranslateModule,
     AppJqUiWidgetsModule

@@ -36,6 +36,7 @@ export const ApiUrl = {
   getDrug: 'drugs/drugs/',
   saveDrugs: 'drugs/saveDrugs',
   deleteDrug: 'drugs/deleteDrugs/',
+  validateAddNewDrug: 'drugs/validateAddNewDrug/',
   getAllPrescription: 'doctorPrescription/allPrescription/',
   savePrescription: 'doctorPrescription/savePrescription',
   getPrescription: 'doctorPrescription/prescription/',

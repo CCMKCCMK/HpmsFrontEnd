@@ -7,8 +7,8 @@ import { catchError, map } from 'rxjs/operators';
 import { LaboratoryBillsConstants } from '../constants/laboratory-bills-constants';
 import { LaboratoryBilling, LaboratoryBillingDetails } from '../model/laboratory-billing';
 import { Observable } from 'rxjs';
-import { MedicalTestService } from 'app-hpms/app-hospital/view-medical-tests/services/medical-test.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { MedicalTestService } from 'app-hpms/app-billing/view-medical-tests/services/medical-test.service';
 
 @Injectable()
 export class LaboratoryBillsService {

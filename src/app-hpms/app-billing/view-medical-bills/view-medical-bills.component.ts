@@ -129,8 +129,8 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   get patientId(): number {
     return this._patientId;
   }
-  get hideFilters() {
-    return this._patientId > 0;
+  get isFromPatientDetails() {
+    return Boolean(this._patientId) && this._patientId > 0;
   }
   onModalClose($event) {
     this._showBill = false;

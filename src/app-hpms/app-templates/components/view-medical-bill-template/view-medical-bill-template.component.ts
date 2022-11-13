@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
-import { DrugsService } from 'app-hpms/app-hospital/view-drugs/services/drugs.service';
+import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
+import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';

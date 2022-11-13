@@ -2,7 +2,6 @@ import { PrescriptionTemplateService } from './services/prescription-template.se
 import { Component, OnInit } from '@angular/core';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { PrescriptionTemplate } from './prescription-template/model/prescription-template';
@@ -13,6 +12,7 @@ import { Extension } from '@shared/extensions/extension';
 import { PrescriptionTemplateSearch } from 'app-hpms/constants/query-filter.constant';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 
 @Component({
   selector: 'hpms-view-prescription-template',

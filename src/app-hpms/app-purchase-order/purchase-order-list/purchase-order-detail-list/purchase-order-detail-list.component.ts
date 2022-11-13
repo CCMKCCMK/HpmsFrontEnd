@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { GridContextMenu } from '@shared/custom-controls/model/grid-contex-menu.model';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
+import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { concatMap, tap } from 'rxjs/operators';

@@ -1,4 +1,4 @@
-<div class="clr-row" *ngIf="hideFilters">
+<div class="clr-row" *ngIf="!isFromPatientDetails">
   <div class="clr-col-md-12">
     <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Laboratory Bills'"
       (searchClick)="searchClick($event)"></hpms-filter-items>

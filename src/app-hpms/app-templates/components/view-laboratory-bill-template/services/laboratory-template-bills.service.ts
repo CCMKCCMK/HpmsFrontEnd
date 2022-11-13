@@ -5,11 +5,11 @@ import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { MedicalTestService } from 'app-hpms/app-hospital/view-medical-tests/services/medical-test.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { LaboratoryBillTemplate } from '../laboratory-bill-template/model/laboratory-bill-template';
 import { LaboratoryBillTemplateConstants } from '../constants/laboratory-bill-template-constants';
 import { LaboratoryBillTemplateDetail } from '../laboratory-bill-template/model/laboratory-bill-template-detail';
+import { MedicalTestService } from 'app-hpms/app-billing/view-medical-tests/services/medical-test.service';
 
 @Injectable()
 export class LaboratoryTemplateBillsService {

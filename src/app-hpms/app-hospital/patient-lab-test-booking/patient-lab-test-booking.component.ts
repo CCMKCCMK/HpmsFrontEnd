@@ -6,8 +6,8 @@ import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-m
 import { AppointmentStatus, FilterInterval, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { concatMap, filter } from 'rxjs/operators';
-import { HpmsCalendar } from '../patient-management/view-bookings/booking-calendar/model/hpms-calendar.model';
-import { BookingConstants } from '../patient-management/view-bookings/constants/booking.constants';
+import { HpmsCalendar } from '../../app-in-patient-management/patient-management/view-bookings/booking-calendar/model/hpms-calendar.model';
+import { BookingConstants } from '../../app-in-patient-management/patient-management/view-bookings/constants/booking.constants';
 import { PatientLabTestBooking } from './model/patient-lab-test-booking.model';
 import { PatientLabTestBookingService } from './services/patient-lab-test-booking.service';
 

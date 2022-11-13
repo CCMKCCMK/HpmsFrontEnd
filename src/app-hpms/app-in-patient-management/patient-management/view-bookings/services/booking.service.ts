@@ -9,13 +9,13 @@ import { Observable, of } from 'rxjs';
 import { PatientBooking } from '../online-booking/models/patient-booking';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
-import { DrugsService } from 'app-hpms/app-hospital/view-drugs/services/drugs.service';
-import { MedicalTestService } from 'app-hpms/app-hospital/view-medical-tests/services/medical-test.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { PatientBookingFilter } from '../online-booking/models/patient-booking-filter.model';
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { CompareBy } from '@shared/constants/compare-by.enum';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
+import { MedicalTestService } from 'app-hpms/app-billing/view-medical-tests/services/medical-test.service';
 @Injectable()
 export class BookingService {
   constructor(

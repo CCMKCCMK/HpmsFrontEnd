@@ -56,6 +56,15 @@ export class DrugsService {
       })
     );
   }
+
+  validateAddNewDrug(drugId: number, medicineCount: number): Observable<InvoiceDropDown[]> {
+    const url = ApiUrl.validateAddNewDrug + drugId + '/' + medicineCount;
+    return this.baseService.get(url).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, DrugsConstants.message.error.validationError);
+      })
+    );
+  }
   deleteDrug(drugId) {
     return this.baseService.delete(ApiUrl.deleteDrug + drugId).pipe(
       map(() => {

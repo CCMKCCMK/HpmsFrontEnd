@@ -8,10 +8,9 @@ import { BaseService } from '@shared/services/base.service';
 import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
-import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
-import { DrugsService } from 'app-hpms/app-hospital/view-drugs/services/drugs.service';
 import { PrescriptionTemplate } from '../prescription-template/model/prescription-template';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
+import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 
 @Injectable()
 export class PrescriptionTemplateService {
@@ -21,8 +20,7 @@ export class PrescriptionTemplateService {
     private snackBarService: SnackBarService,
     private drugFrequencyService: DrugFrequencyService,
     private helperService: HelperService,
-    private drugsService: DrugsService,
-    private adminDashboardService: AdminDashboardService
+    private drugsService: DrugsService
   ) {}
   save(data: PrescriptionTemplate) {
     return this.baseService.post(ApiUrl.PrescriptionTemplateManagement.PrecriptionTemplate.save, data).pipe(

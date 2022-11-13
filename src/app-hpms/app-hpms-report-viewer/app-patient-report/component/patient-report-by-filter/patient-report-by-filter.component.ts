@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ExcelService } from '@shared/services/excel.service';
-import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
+import { PatientBooking } from 'app-hpms/app-in-patient-management/patient-management/view-bookings/online-booking/models/patient-booking';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { SearchListPatinetReport } from 'app-hpms/constants/query-filter.constant';

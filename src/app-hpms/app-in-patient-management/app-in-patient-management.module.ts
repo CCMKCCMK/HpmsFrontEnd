@@ -16,12 +16,24 @@ import { PatientMtpEditComponent } from './patient-mtp/patient-mtp-edit/patient-
 import { PatientNurseMapComponent } from './patient-nurse-map/patient-nurse-map.component';
 import { EditPatientNurseMapComponent } from './patient-nurse-map/edit-patient-nurse-map/edit-patient-nurse-map.component';
 import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
+import { PatientManagementComponent } from './patient-management/patient-management.component';
+import { PatientRegistrationComponent } from './patient-management/patient-registration/patient-registration.component';
+import { BookingCalendarComponent } from './patient-management/view-bookings/booking-calendar/booking-calendar.component';
+import { OnlineBookingComponent } from './patient-management/view-bookings/online-booking/online-booking.component';
+import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
+import { PatientBookingQueueComponent } from './patient-management/view-bookings/patient-booking-queue/patient-booking-queue.component';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
 const modules = [
   CommonModule,
   FormsModule,
   ReactiveFormsModule,
   CustomControlsModule,
+  CalendarModule.forRoot({
+    provide: DateAdapter,
+    useFactory: adapterFactory
+  }),
   AppLayoutModule,
   TranslateModule,
   AppRichTextEditorModule,
@@ -38,7 +50,13 @@ const components = [
   PatientMtpComponent,
   PatientMtpEditComponent,
   PatientNurseMapComponent,
-  EditPatientNurseMapComponent
+  EditPatientNurseMapComponent,
+  BookingCalendarComponent,
+  PatientManagementComponent,
+  PatientRegistrationComponent,
+  OnlineBookingComponent,
+  ViewBookingsComponent,
+  PatientBookingQueueComponent
 ];
 
 @NgModule({

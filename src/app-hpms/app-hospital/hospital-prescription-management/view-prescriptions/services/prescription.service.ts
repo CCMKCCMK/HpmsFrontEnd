@@ -7,11 +7,11 @@ import { catchError, map } from 'rxjs/operators';
 import { PrescriptionConstants } from '../constants/prescription-constants';
 import { DoctorsPrescription } from '../prescription/model/doctor-prescription';
 import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
-import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-management/patient-registration/services/patient-registration.service';
-import { DrugsService } from 'app-hpms/app-hospital/view-drugs/services/drugs.service';
+import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { Observable, of } from 'rxjs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { DoctorsPrescriptionDetail } from '../prescription/model/doctors-prescription-detail';
+import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 
 @Injectable()
 export class PrescriptionService {

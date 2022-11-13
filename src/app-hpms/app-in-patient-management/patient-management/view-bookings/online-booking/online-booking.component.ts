@@ -8,7 +8,7 @@ import { Disease } from 'app-hpms/app-admin/prescription-management/disease/Dise
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
-import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-management/patient-registration/services/patient-registration.service';
+import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { Extension } from '@shared/extensions/extension';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';

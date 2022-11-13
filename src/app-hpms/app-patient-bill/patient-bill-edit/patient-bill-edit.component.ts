@@ -4,7 +4,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BillEntityType } from 'app-hpms/app-admin/prescription-management/bill-entity-type-config/model/billEntityType';
 import { BillEntityTypeConfigService } from 'app-hpms/app-admin/prescription-management/bill-entity-type-config/service/bill-entity-type-config.service';
-import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-management/patient-registration/services/patient-registration.service';
+import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { of } from 'rxjs';
 import { concatMap, tap } from 'rxjs/operators';

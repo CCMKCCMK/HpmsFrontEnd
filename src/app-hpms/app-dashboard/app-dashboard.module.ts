@@ -5,7 +5,6 @@ import { DashboardWidgetComponent } from './dashboard-widget/dashboard-widget.co
 import { DashboardViewComponent } from './dashboard-view/dashboard-view.component';
 import { DashboardService } from './services/dashboard.service';
 import { AppDashboardRoutingModule } from './dashboard-routing.module';
-import { ClarityModule } from '@clr/angular';
 import { DashboardHomeComponent } from './dashboard-home/dashboard-home.component';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';

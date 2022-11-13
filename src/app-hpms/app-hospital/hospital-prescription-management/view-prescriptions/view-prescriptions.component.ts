@@ -11,15 +11,15 @@ import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants'
 import { forkJoin } from 'rxjs';
 import { Extension } from '@shared/extensions/extension';
 import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
-import { MedicalBilling } from 'app-hpms/app-hospital/view-medical-bills/model/medical-billing';
-import { MedicalBillService } from 'app-hpms/app-hospital/view-medical-bills/services/medical-bill.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { PrescriptionPrintHelperService } from './services/prescription-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { HelperService } from '@shared/services/helper.service';
 import { PermissionService } from 'app-hpms/services/permission.service';
+import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
+import { MedicalBilling } from 'app-hpms/app-billing/view-medical-bills/model/medical-billing';
+import { MedicalBillService } from 'app-hpms/app-billing/view-medical-bills/services/medical-bill.service';
 
 @Component({
   selector: 'hpms-view-prescriptions',

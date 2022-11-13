@@ -8,7 +8,6 @@ import { concatMap, delay, filter, tap } from 'rxjs/operators';
 import { CommonSearch } from 'app-hpms/constants/query-filter.constant';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
-import { PdfHelperService } from '../htmlt-pdf/pdf-helper.service';
 import { Extension } from '@shared/extensions/extension';
 import { LabMedicalTests } from '../view-medical-tests/model/lab-medical-tests';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
@@ -17,6 +16,7 @@ import { LaboratoryBillPrintHelperService } from './services/laboratory-bill-pri
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { PermissionService } from 'app-hpms/services/permission.service';
+import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 
 @Component({
   selector: 'hpms-view-laboratory-bills',
@@ -152,8 +152,8 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   get patientId(): number {
     return this._patientId;
   }
-  get hideFilters() {
-    return this._patientId > 0;
+  get isFromPatientDetails() {
+    return Boolean(this._patientId) && this._patientId > 0;
   }
 
   get enableEditContextMenu(): boolean {

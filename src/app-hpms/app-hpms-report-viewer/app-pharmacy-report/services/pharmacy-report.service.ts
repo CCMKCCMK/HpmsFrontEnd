@@ -4,7 +4,7 @@ import { ExcelConfig } from '@shared/models/excel.config.model';
 import { BaseService } from '@shared/services/base.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
+import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { PeriodicReport } from 'app-hpms/app-hpms-report-viewer/model/periodic-report.model';
 import { ReportRequest } from 'app-hpms/app-hpms-report-viewer/model/report-request.model';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';

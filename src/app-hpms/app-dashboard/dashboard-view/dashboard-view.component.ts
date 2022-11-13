@@ -112,14 +112,7 @@ export class DashboardViewComponent implements OnInit {
         of(<ApplicationDashboardWidget>{})
       ];
     }
-    forkJoin([
-      this.dashboardService.getInPatientInfo(this.filterDate),
-      this.dashboardService.getOutPatientInfo(this.filterDate),
-      this.dashboardService.getAvailableBedInfo(),
-      this.dashboardService.getLabBillingInfo(this.filterDate),
-      this.dashboardService.getMedicalBillingInfo(this.filterDate),
-      this.dashboardService.getScheduledSurgeyInfo(this.filterDate)
-    ]).subscribe(responseArray => {
+    forkJoin(dashboardApis).subscribe(responseArray => {
       this.inPatientInfo = responseArray[0];
       this.outPatientInfo = responseArray[1];
       this.availableBedInfo = responseArray[2];

@@ -6,7 +6,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
-import { PatientRegistrationService } from 'app-hpms/app-hospital/patient-management/patient-registration/services/patient-registration.service';
+import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';

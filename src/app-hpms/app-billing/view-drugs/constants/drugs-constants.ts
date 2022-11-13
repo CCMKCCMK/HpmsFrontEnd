@@ -24,7 +24,8 @@ export const DrugsConstants = {
       drugTaxDeleteError: 'Unable to delete tax',
       selectDrugTaxError: 'Please select tax',
       alreaydDrugTaxMappedError: 'Selected tax already mapped',
-      selectDrugDosageError: 'Please select drug dosage'
+      selectDrugDosageError: 'Please select drug dosage',
+      validationError: 'Invalid Item'
     }
   }
 };

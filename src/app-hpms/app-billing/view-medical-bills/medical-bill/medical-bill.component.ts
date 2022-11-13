@@ -8,7 +8,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { MedicalBillConstants } from '../constants/medical-bill-constants';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
-import { PatientBooking } from 'app-hpms/app-hospital/patient-management/view-bookings/online-booking/models/patient-booking';
+import { PatientBooking } from 'app-hpms/app-in-patient-management/patient-management/view-bookings/online-booking/models/patient-booking';
 import { MedicalBillTemplate } from 'app-hpms/app-templates/components/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
@@ -17,6 +17,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
 import { MedicalBillPrintHelperService } from '../services/medical-bill-print-helper.service';
 import { filter } from 'rxjs/operators';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -59,7 +60,8 @@ export class MedicalBillComponent implements OnInit {
     private snackBarService: SnackBarService,
     private medicalBillPrintHelperService: MedicalBillPrintHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private fieldHelperService: FieldHelperService
+    private fieldHelperService: FieldHelperService,
+    private drugsService: DrugsService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
   }
@@ -134,8 +136,10 @@ export class MedicalBillComponent implements OnInit {
       this.snackBarService.infoNotification('Medicine', MedicalBillConstants.message.error.inValidQuantity);
       return;
     }
-    this.addNewRow();
-    this.quantity = 0;
+    this.drugsService.validateAddNewDrug(this.selectedDrug?.id, this.quantity).subscribe(() => {
+      this.addNewRow();
+      this.quantity = 0;
+    });
   }
   calculateMedicinePrice() {
     if (this.selectedDrug?.sellingPrice && this.quantity > 0) {

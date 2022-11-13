@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ExcelService } from '@shared/services/excel.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
+import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { of } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -15,7 +15,11 @@ import { PharmacyReportService } from '../../services/pharmacy-report.service';
 })
 export class MedicineStockReportComponent extends BaseFields implements OnInit {
   gridData: Drugs[];
-  constructor(private pharmacyReportService: PharmacyReportService, private excelService: ExcelService, private snackBarService: SnackBarService) {
+  constructor(
+    private pharmacyReportService: PharmacyReportService,
+    private excelService: ExcelService,
+    private snackBarService: SnackBarService
+  ) {
     super();
   }
 
@@ -33,7 +37,7 @@ export class MedicineStockReportComponent extends BaseFields implements OnInit {
       const execlConfig = this.pharmacyReportService.getExcelConfig(this.columnDefinition, this.gridData);
       this.excelService.generateExcel(execlConfig);
     } else {
-      this.snackBarService.errorNotification("No Data", "There is no records to export.")
+      this.snackBarService.errorNotification('No Data', 'There is no records to export.');
     }
   }
   private loadGrid() {

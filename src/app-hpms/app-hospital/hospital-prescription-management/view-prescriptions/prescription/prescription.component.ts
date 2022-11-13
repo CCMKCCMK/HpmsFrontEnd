@@ -12,12 +12,13 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 import { Extension } from '@shared/extensions/extension';
-import { Drugs } from 'app-hpms/app-hospital/view-drugs/drugs/model/drugs';
 import { PrescriptionTemplate } from '../../../../app-templates/components/view-prescription-template/prescription-template/model/prescription-template';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
+import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
+import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 
 @Component({
   selector: 'hpms-prescription',
@@ -62,7 +63,8 @@ export class PrescriptionComponent implements OnInit {
     private formBuilderService: HpmsFormBuilderService,
     private prescriptionService: PrescriptionService,
     private snackBarService: SnackBarService,
-    private pdfHelperService: PdfHelperService
+    private pdfHelperService: PdfHelperService,
+    private drugsService: DrugsService
   ) {}
   onPrint() {
     this.pdfHelperService.openPrescription(this.editPrescription.prescId).subscribe();
@@ -142,8 +144,10 @@ export class PrescriptionComponent implements OnInit {
       this.snackBarService.infoNotification('Prescription', PrescriptionConstants.message.error.inValidQuantity);
       return;
     }
-    this.addNewRow();
-    this.resetEntryAfterAdd();
+    this.drugsService.validateAddNewDrug(this.selectedDrug?.id, this.quantity).subscribe(() => {
+      this.addNewRow();
+      this.resetEntryAfterAdd();
+    });
   }
 
   OnSelectedItemMedicineChange($event) {
