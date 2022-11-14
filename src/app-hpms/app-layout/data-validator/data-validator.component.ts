@@ -5,6 +5,7 @@ import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/s
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
 import { RootROUTES } from 'app-hpms/constants/route.constant';
+import { PermissionService } from 'app-hpms/services/permission.service';
 import { forkJoin, of } from 'rxjs';
 
 @Component({
@@ -45,7 +46,8 @@ export class DataValidatorComponent implements OnInit {
     private pharmacyManagementService: PharmacyManagementService,
     private labManagementService: LabManagementService,
     private drugDosageService: DrugDosageService,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private permissionService: PermissionService
   ) {}
 
   ngOnInit(): void {
@@ -64,7 +66,7 @@ export class DataValidatorComponent implements OnInit {
   }
   get opened() {
     this._opened = this.predefinedData.some(x => !x.hasData);
-    return this._opened;
+    return !this.permissionService?.isPatient && this._opened;
   }
   private get hospitalReq() {
     return this.helperService?.appGeneralSettings?.hasHospital ? this.hospitalManagementService.get(0) : of({});
