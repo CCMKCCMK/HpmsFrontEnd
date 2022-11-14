@@ -24,7 +24,7 @@ export class DoctorScheduleService {
     );
   }
   getAll(queryFilterAttribute: QueryFilterAttribute, filterValue: string): Observable<DoctorsSchedule[]> {
-    const url = ApiUrl.Doctor.DoctorsSchedule.all.replace('{filterBy}', queryFilterAttribute.toString()) + filterValue;
+    const url = ApiUrl.Doctor.DoctorsSchedule.all + queryFilterAttribute + '?value=' + filterValue;
     return this.baseService.get<DoctorsSchedule[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);

@@ -73,8 +73,8 @@ export class EditDoctorServiceMapComponent implements OnInit {
   }
   private loadDefaults() {
     forkJoin([this.doctorManagementService.getAll(), this.hospitalSupportedService.getAll()]).subscribe(responses => {
-      this.allDoctors = Extension.isValidObject(responses[0]) ? responses[0] : undefined;
-      this.allSupportedService = Extension.isValidObject(responses[1]) ? responses[1] : undefined;
+      this.allDoctors = Extension.isValidObject(responses[0]) ? responses[0] : [];
+      this.allSupportedService = Extension.isValidObject(responses[1]) ? responses[1] : [];
     });
     if (this.data?.dsrid > 0) {
       this.editDataForm();

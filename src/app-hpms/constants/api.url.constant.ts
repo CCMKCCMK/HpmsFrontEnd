@@ -400,7 +400,7 @@ export const ApiUrl = {
     DoctorsSchedule: {
       save: 'doctorsSchedule/save',
       get: 'doctorsSchedule/get/',
-      all: 'doctorsSchedule/all',
+      all: 'doctorsSchedule/all/',
       delete: 'doctorsSchedule/delete/'
     },
     DoctorsServicesMap: {

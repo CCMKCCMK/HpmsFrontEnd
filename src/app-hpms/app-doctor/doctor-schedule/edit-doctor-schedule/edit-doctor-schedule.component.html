@@ -2,13 +2,11 @@
     <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
         <clr-icon shape="floppy"></clr-icon> Save
     </button>
-    <clr-input-container>
-        <label> Name</label>
-        <input clrInput placeholder="Name" type="text" formControlName="name" />
-        <clr-control-error *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
-            {{ getErrorMessage() }}
-        </clr-control-error>
-    </clr-input-container>
+    <hpms-app-select-search [dataSource]="allDoctors" [optionKeys]="{ textField: 'name', valueField: 'docid' }"
+        [defaultSelectedItem]="selectedDoctorValue" [placeHolder]="'Select Doctor'"
+        (OnSelectedItemChange)="onSelectedDoctorChange($event)">
+    </hpms-app-select-search>
+
     <clr-textarea-container>
         <label>Description</label>
         <textarea clrTextarea formControlName="scheduledescription" name="Description"></textarea>

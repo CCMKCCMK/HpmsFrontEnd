@@ -6,6 +6,9 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DoctorsSchedule } from 'app-hpms/app-doctor/model/doctors-schedule.model';
 import { DoctorScheduleService } from '../services/doctor-schedule.service';
+import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
+import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
+import { Extension } from '@shared/extensions/extension';
 @Component({
   selector: 'hpms-edit-doctor-schedule',
   templateUrl: './edit-doctor-schedule.component.html',
@@ -13,16 +16,19 @@ import { DoctorScheduleService } from '../services/doctor-schedule.service';
   providers: [DoctorScheduleService]
 })
 export class EditDoctorScheduleComponent implements OnInit {
-  formGroup: UntypedFormGroup;
-  data: DoctorsSchedule = <DoctorsSchedule>{};
-  selectedScheduleDate: any;
-  sendRemainder: boolean;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
   }
   @Output() closeEdit = new EventEmitter<boolean>();
+  formGroup: UntypedFormGroup;
+  data: DoctorsSchedule = <DoctorsSchedule>{};
+  selectedScheduleDate: any;
+  sendRemainder: boolean;
+  selectedDoctorValue: DoctorsMaster;
+  allDoctors: DoctorsMaster[] = [];
   constructor(
+    private doctorManagementService: DoctorManagementService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private doctorScheduleService: DoctorScheduleService,
     private routeAccessPermissionService: RouteAccessPermissionService
@@ -55,6 +61,13 @@ export class EditDoctorScheduleComponent implements OnInit {
       this.formGroup.controls['scheduledon'].setValue($event);
     }
   }
+
+  onSelectedDoctorChange($event: DoctorsMaster) {
+    const selectedDoctor = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['name'].patchValue(selectedDoctor?.name);
+    }
+  }
   onSubmit(data: DoctorsSchedule) {
     data.id = this.data?.id || 0;
     if (!this.formGroup.valid) {
@@ -64,6 +77,9 @@ export class EditDoctorScheduleComponent implements OnInit {
     this.doctorScheduleService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
   private loadDefaults() {
+    this.doctorManagementService.getAll().subscribe(response => {
+      this.allDoctors = Extension.isValidObject(response) ? response : [];
+    });
     if (this.data?.id > 0) {
       this.editDataForm();
     }
