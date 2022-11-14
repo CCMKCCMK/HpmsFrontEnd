@@ -59,7 +59,7 @@
           <label>Custom Id</label>
           <input clrInput placeholder="Custom Id" type="text" formControlName="customid" />
         </clr-input-container>
-        <clr-password-container>
+        <clr-password-container *ngIf="isEditPatient">
           <label class="clr-sr-only">Password</label>
           <input type="password" name="patientpassword" readonly clrPassword placeholder="Password"
             formControlName="patientPassword" />

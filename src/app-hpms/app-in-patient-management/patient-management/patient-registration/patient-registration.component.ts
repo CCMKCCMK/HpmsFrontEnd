@@ -88,6 +88,9 @@ export class PatientRegistrationComponent implements OnInit {
       this.closeEdit.emit(true);
     });
   }
+  isEditPatient(): boolean {
+    return this.data?.patientid > 0;
+  }
 
   dobChange($event) {
     this.selectedDob = $event;
