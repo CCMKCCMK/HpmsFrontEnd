@@ -46,8 +46,8 @@ export class DashboardViewComponent implements OnInit {
   get isStaffNurse(): boolean {
     return this.permissionService.isStaffNurse;
   }
-  get isPatient(): boolean {
-    return this.permissionService.isPatient;
+  get isPatientReceiption(): boolean {
+    return this.permissionService.isPatient || this.permissionService.isReception;
   }
   get isSpecialUser(): boolean {
     return this.helperService.isSpecialUser;
@@ -102,16 +102,6 @@ export class DashboardViewComponent implements OnInit {
       this.dashboardService.getMedicalBillingInfo(this.filterDate),
       this.dashboardService.getScheduledSurgeyInfo(this.filterDate)
     ];
-    if (this.isPatient) {
-      dashboardApis = [
-        of(<ApplicationDashboardWidget>{}),
-        of(<ApplicationDashboardWidget>{}),
-        of(<ApplicationDashboardWidget>{}),
-        this.dashboardService.getLabBillingInfo(this.filterDate),
-        this.dashboardService.getMedicalBillingInfo(this.filterDate),
-        of(<ApplicationDashboardWidget>{})
-      ];
-    }
     forkJoin(dashboardApis).subscribe(responseArray => {
       this.inPatientInfo = responseArray[0];
       this.outPatientInfo = responseArray[1];

@@ -32,7 +32,7 @@ export class EditHospitalFloorComponent implements OnInit {
     private hospitalFloorService: HospitalFloorService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageWard);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.wardHome);
   }
 
   ngOnInit() {

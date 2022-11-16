@@ -125,7 +125,7 @@ export class HelperService {
   }
   get isSpecialUser(): boolean {
     const storageItem = this.getLocalStorage(StorageKey.IsRootUser);
-    return Boolean(storageItem);
+    return Boolean(storageItem) && storageItem.toLowerCase() === 'true';
   }
   setLocalStorage(key: string, value: any) {
     localStorage.setItem(key, value);

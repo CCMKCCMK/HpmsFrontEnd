@@ -5,7 +5,9 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BillEntityType } from 'app-hpms/app-admin/prescription-management/bill-entity-type-config/model/billEntityType';
 import { BillEntityTypeConfigService } from 'app-hpms/app-admin/prescription-management/bill-entity-type-config/service/bill-entity-type-config.service';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
+import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { of } from 'rxjs';
 import { concatMap, tap } from 'rxjs/operators';
 import { PatientIntrimBillPrint } from '../model/patient-intrim-bill-print-model';
@@ -49,8 +51,11 @@ export class PatientBillEditComponent implements OnInit {
     private fieldHelperService: FieldHelperService,
     private patientIntrimBillPrintService: PatientIntrimBillPrintService,
     private patientRegistrationService: PatientRegistrationService,
-    private snackBarService: SnackBarService
-  ) {}
+    private snackBarService: SnackBarService,
+    private routeAccessPermissionService: RouteAccessPermissionService
+  ) {
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
+  }
   ngOnInit(): void {
     this.loadBillEntityTypes().subscribe();
   }

@@ -26,7 +26,7 @@ export class EditHospitalBlockComponent implements OnInit {
     private hospitalBlockService: HospitalBlockService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageWard);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.wardHome);
   }
 
   ngOnInit() {

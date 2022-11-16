@@ -26,7 +26,7 @@ export class EditOperationTheaterComponent implements OnInit {
     private operationTheaterService: OperationTheaterService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageWard);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.operationTheater);
   }
 
   ngOnInit() {

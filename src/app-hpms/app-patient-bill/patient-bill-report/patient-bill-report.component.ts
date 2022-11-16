@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ExcelService } from '@shared/services/excel.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { QueryFilterAttribute, RoutePaths } from 'app-hpms/constants/App.Enums';
+import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpdel';
 import { PatientIntrimBillService } from '../services/patient-intrim-bill.service';
 
@@ -19,9 +20,11 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   constructor(
     private fieldHelperService: FieldHelperService,
     private excelService: ExcelService,
-    private patientIntrimBillService: PatientIntrimBillService
+    private patientIntrimBillService: PatientIntrimBillService,
+    private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     super();
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientIntrimReport);
   }
 
   ngOnInit(): void {

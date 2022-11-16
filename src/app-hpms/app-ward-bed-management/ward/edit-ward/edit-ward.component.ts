@@ -45,7 +45,7 @@ export class EditWardComponent implements OnInit {
     private routeAccessPermissionService: RouteAccessPermissionService,
     private helperService: HelperService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageWard);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.wardHome);
   }
 
   ngOnInit() {

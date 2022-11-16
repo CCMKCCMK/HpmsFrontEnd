@@ -24,7 +24,7 @@ export class RouteAccessPermissionService extends RoutePermissionHelper {
     if (!this.flatRouteItems || this.flatRouteItems.length === 0) {
       this.setMenus();
     }
-    const hasRoute = this.flatRouteItems && this.flatRouteItems.some(x => x.path === routeName);
+    const hasRoute = this.flatRouteItems && this.flatRouteItems.some(x => x.path === routeName || x.title === routeName);
     if (!hasRoute) {
       this._hasPermission$.next(false);
     }
