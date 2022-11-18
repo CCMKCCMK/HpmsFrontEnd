@@ -1,6 +1,6 @@
 .grid-size {
   width: 100%;
-  height: calc(100vh - 12.5rem) !important;
+  max-height: calc(100vh - 12.5rem) !important;
 }
 .grid-action-column {
   text-align: center;

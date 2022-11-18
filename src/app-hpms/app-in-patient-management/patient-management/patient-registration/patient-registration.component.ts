@@ -11,6 +11,7 @@ import { QrCodeConfig, RoutePaths } from 'app-hpms/constants/App.Enums';
 import { PatientCardPrintHelperService } from './services/patient-card.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { HelperService } from '@shared/services/helper.service';
+import { PatientSaveResponse } from './model/patient-save-response.model';
 
 @Component({
   selector: 'hpms-patient-registration',
@@ -55,9 +56,9 @@ export class PatientRegistrationComponent implements OnInit {
     this.calculateAge();
     this.formGroup.controls['patientaddress'].setValue(this.data?.patientaddress);
     this.formGroup.controls['contact'].setValue(this.data?.contact);
-    this.formGroup.controls['patientemailid'].setValue(this.data?.patientemailid);
     this.formGroup.controls['customid'].setValue(this.data?.customid);
-    this.formGroup.controls['patientPassword'].setValue(this.helperService.getPatientLoginPassword(this.data?.patientid));
+    const loginCredentials = this.helperService.getPatientLoginCredentials(this.data?.patientid, this.data?.patientname);
+    this.setPatientLoginCredentails(loginCredentials?.username, loginCredentials?.password);
   }
   loadDefaults() {
     this.genderList = this.patientRegistrationService.genders;
@@ -77,15 +78,17 @@ export class PatientRegistrationComponent implements OnInit {
     if (this.data !== undefined && this.data.patientid > 0) {
       data.patientid = this.data.patientid;
     }
-    data.patienttype = 'IN';
     if (!this.formGroup.valid) {
       return;
     }
-    this.patientRegistrationService.save(data).subscribe(res => {
-      if (res > 0) {
-        this.data.patientid = res;
+    this.patientRegistrationService.save(data).subscribe((res: PatientSaveResponse) => {
+      if (res?.patientId > 0) {
+        this.data.patientid = res?.patientId;
+        this.data.patientemailid = res?.userMembershipLogin?.username;
+        this.data.patientPassword = res?.userMembershipLogin?.password;
+        this.setPatientLoginCredentails(res?.userMembershipLogin?.username, res?.userMembershipLogin?.password);
       }
-      this.closeEdit.emit(true);
+      this.closeEdit.emit(false);
     });
   }
   isEditPatient(): boolean {
@@ -115,7 +118,7 @@ export class PatientRegistrationComponent implements OnInit {
     }
   }
   get qrCodeContent() {
-    if (!this.data?.patientid || this.data?.patientid <= 0) {
+    if (!this.isEditPatient) {
       return '';
     }
     const patientId = this.data?.patientid;
@@ -130,5 +133,9 @@ export class PatientRegistrationComponent implements OnInit {
   }
   downloadQrCode() {
     this.patientCardPrintHelperService.printSingleCard(this.data, PrintAction.open);
+  }
+  private setPatientLoginCredentails(userName, password) {
+    this.formGroup.controls['patientemailid'].setValue(userName);
+    this.formGroup.controls['patientPassword'].setValue(password);
   }
 }

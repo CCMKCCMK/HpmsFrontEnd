@@ -2,10 +2,6 @@ import { QueryFilterAttribute } from './App.Enums';
 
 export const SearchListPatinet: any[] = [
   {
-    id: QueryFilterAttribute.email,
-    text: 'Email'
-  },
-  {
     id: QueryFilterAttribute.mobileno,
     text: 'Mobile Number'
   },

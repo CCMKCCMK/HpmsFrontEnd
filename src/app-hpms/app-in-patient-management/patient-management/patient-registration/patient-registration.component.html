@@ -47,8 +47,8 @@
             {{ getErrorMessage() }}
           </clr-control-error>
         </clr-input-container>
-        <clr-input-container>
-          <label>Email</label>
+        <clr-input-container *ngIf="isEditPatient">
+          <label>Login Email Id</label>
           <input clrInput placeholder="Email" type="text" formControlName="patientemailid" />
           <clr-control-error
             *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched">

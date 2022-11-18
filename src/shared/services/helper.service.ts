@@ -11,6 +11,7 @@ import { ConfigService } from './config-service';
 import { GeneralSettings } from 'app-hpms/app-accounts/model/general-settings.model';
 import { environment } from '@environments/environment';
 import { BookingStatus } from '@shared/constants/booking-status.enum';
+import { UserMembershipLogin } from '@shared/models/user-membership-login';
 
 @Injectable({ providedIn: 'root' })
 export class HelperService {
@@ -202,16 +203,13 @@ export class HelperService {
     const datePipe = new DatePipe('en-Us');
     return datePipe.transform(dateValue, AppDateFormatt.EST);
   }
-  getPatientLoginUserName(id, patientName) {
+  getPatientLoginCredentials(id, patientName): UserMembershipLogin {
     var userNamePrefix = patientName.substring(0, 2);
     var userNameSuffix = patientName.length === 2 ? '' : patientName.substring(patientName.length - 2);
-    const userName =
-      HpmsAppPrefix.PatientIdPrefix + id + userNamePrefix + userNameSuffix + userNameSuffix + PatientUserCredentails.UserNameSuffix;
-    return userName;
-  }
-  getPatientLoginPassword(id) {
-    const userName =
+    const userName = HpmsAppPrefix.PatientIdPrefix + id + userNamePrefix + userNameSuffix + PatientUserCredentails.UserNameSuffix;
+    const password =
       PatientUserCredentails.DefaultPasswordPrefix + HpmsAppPrefix.PatientIdPrefix + id + PatientUserCredentails.DefaultPasswordSuffix;
-    return userName;
+
+    return { username: userName.toLowerCase(), password: password };
   }
 }
