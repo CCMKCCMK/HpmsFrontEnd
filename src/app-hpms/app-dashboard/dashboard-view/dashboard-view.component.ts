@@ -43,11 +43,12 @@ export class DashboardViewComponent implements OnInit {
   get isAdmin(): boolean {
     return this.permissionService.isAdmin;
   }
-  get isStaffNurse(): boolean {
-    return this.permissionService.isStaffNurse;
+
+  get isPatient(): boolean {
+    return this.permissionService.isPatient;
   }
-  get isPatientReceiption(): boolean {
-    return this.permissionService.isPatient || this.permissionService.isReception;
+  get isNurseOrReceiption(): boolean {
+    return this.permissionService.isStaffNurse || this.permissionService.isReception;
   }
   get isSpecialUser(): boolean {
     return this.helperService.isSpecialUser;
