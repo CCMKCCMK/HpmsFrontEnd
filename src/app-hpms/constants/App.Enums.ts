@@ -15,7 +15,7 @@ export enum StorageKey {
 export enum AppRoles {
   Admin = 'Admin',
   Doctor = 'Doctor',
-  StaffNurse = 'StaffNurse',
+  StaffNurse = 'Staff',
   Reception = 'Receiption',
   User = 'User',
   OnlineConsultingUser = 'OnlineConsultingUser',
