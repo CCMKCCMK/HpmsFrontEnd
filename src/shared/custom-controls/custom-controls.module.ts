@@ -61,7 +61,8 @@ import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
     ClarityModule,
     CameraFileUploadComponent,
     SignaturePadComponent,
-    CustomDatePickerComponent
+    CustomDatePickerComponent,
+    AccessControlDirective
   ]
 })
 export class CustomControlsModule {}
