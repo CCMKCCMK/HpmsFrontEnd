@@ -7,7 +7,8 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { BillEntityType } from '../model/billEntityType';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
-@Injectable()
+
+@Injectable({ providedIn: 'root' })
 export class BillEntityTypeConfigService {
   private datas: BillEntityType[];
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}

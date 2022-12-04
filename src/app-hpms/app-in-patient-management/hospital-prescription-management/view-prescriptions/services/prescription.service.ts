@@ -13,7 +13,7 @@ import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { DoctorsPrescriptionDetail } from '../prescription/model/doctors-prescription-detail';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PrescriptionService {
   private _drugFrequencies: any[] = [];
   constructor(

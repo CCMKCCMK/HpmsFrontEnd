@@ -11,7 +11,7 @@ import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpd
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ExcelConfig } from '@shared/models/excel.config.model';
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PatientIntrimBillService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: PatientIntrimBill) {

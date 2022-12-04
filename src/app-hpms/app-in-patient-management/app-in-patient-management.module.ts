@@ -22,8 +22,14 @@ import { BookingCalendarComponent } from './patient-management/view-bookings/boo
 import { OnlineBookingComponent } from './patient-management/view-bookings/online-booking/online-booking.component';
 import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
 import { PatientBookingQueueComponent } from './patient-management/view-bookings/patient-booking-queue/patient-booking-queue.component';
+import { PrescriptionRequestComponent } from './hospital-prescription-management/prescription-request/prescription-request.component';
+import { PrescriptionRequestEditComponent } from './hospital-prescription-management/prescription-request-edit/prescription-request-edit.component';
+import { ViewPrescriptionsComponent } from './hospital-prescription-management/view-prescriptions/view-prescriptions.component';
+import { PrescriptionComponent } from './hospital-prescription-management/view-prescriptions/prescription/prescription.component';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
+import { ViewPatientHistoryComponent } from './view-patient-history/view-patient-history.component';
 
 const modules = [
   CommonModule,
@@ -37,7 +43,8 @@ const modules = [
   AppLayoutModule,
   TranslateModule,
   AppRichTextEditorModule,
-  AppJqUiWidgetsModule
+  AppJqUiWidgetsModule,
+  AppBillingModule
 ];
 
 const components = [
@@ -56,7 +63,12 @@ const components = [
   PatientRegistrationComponent,
   OnlineBookingComponent,
   ViewBookingsComponent,
-  PatientBookingQueueComponent
+  PatientBookingQueueComponent,
+  PrescriptionRequestComponent,
+  PrescriptionRequestEditComponent,
+  PrescriptionComponent,
+  ViewPrescriptionsComponent,
+  ViewPatientHistoryComponent
 ];
 
 @NgModule({

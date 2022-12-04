@@ -10,7 +10,7 @@ import { MedicalBilling, MedicalBillingDetails } from '../model/medical-billing'
 import { Observable, of } from 'rxjs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class MedicalBillService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(medicalBilling: MedicalBilling): Observable<any> {

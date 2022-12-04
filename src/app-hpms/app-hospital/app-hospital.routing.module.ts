@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HpmsHomeComponent } from './hpms-home.component';
 import { PatientManagementComponent } from '../app-in-patient-management/patient-management/patient-management.component';
-import { ViewPrescriptionsComponent } from './hospital-prescription-management/view-prescriptions/view-prescriptions.component';
 import { ViewBookingsComponent } from '../app-in-patient-management/patient-management/view-bookings/view-bookings.component';
 import { PageNotFoundComponent } from 'app-hpms/page-not-found/page-not-found.component';
 import { PatientBookingQueueComponent } from '../app-in-patient-management/patient-management/view-bookings/patient-booking-queue/patient-booking-queue.component';
@@ -15,6 +14,7 @@ import { ViewDrugsComponent } from 'app-hpms/app-billing/view-drugs/view-drugs.c
 import { ViewLaboratoryBillsComponent } from 'app-hpms/app-billing/view-laboratory-bills/view-laboratory-bills.component';
 import { ViewMedicalBillsComponent } from 'app-hpms/app-billing/view-medical-bills/view-medical-bills.component';
 import { ViewMedicalTestsComponent } from 'app-hpms/app-billing/view-medical-tests/view-medical-tests.component';
+import { ViewPrescriptionsComponent } from 'app-hpms/app-in-patient-management/hospital-prescription-management/view-prescriptions/view-prescriptions.component';
 export const HospitalRouting: Routes = [
   {
     path: '',

@@ -8,7 +8,6 @@ import { concatMap, delay, filter, tap } from 'rxjs/operators';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { forkJoin } from 'rxjs';
-import { DoctorsPrescription } from 'app-hpms/app-hospital/hospital-prescription-management/view-prescriptions/prescription/model/doctor-prescription';
 import { AppointmentStatus, FilterInterval, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { HpmsCalendar } from './booking-calendar/model/hpms-calendar.model';
@@ -17,6 +16,7 @@ import { InPatientSearchFilters } from 'app-hpms/constants/query-filter.constant
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { LaboratoryBilling } from 'app-hpms/app-billing/view-laboratory-bills/model/laboratory-billing';
 import { MedicalBilling } from 'app-hpms/app-billing/view-medical-bills/model/medical-billing';
+import { DoctorsPrescription } from 'app-hpms/app-in-patient-management/hospital-prescription-management/view-prescriptions/prescription/model/doctor-prescription';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',

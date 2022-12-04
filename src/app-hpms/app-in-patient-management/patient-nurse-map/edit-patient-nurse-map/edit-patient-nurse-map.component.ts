@@ -5,10 +5,10 @@ import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-op
 import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
-import { DoctorsPrescription } from 'app-hpms/app-hospital/hospital-prescription-management/view-prescriptions/prescription/model/doctor-prescription';
-import { DoctorsPrescriptionDetail } from 'app-hpms/app-hospital/hospital-prescription-management/view-prescriptions/prescription/model/doctors-prescription-detail';
-import { PrescriptionService } from 'app-hpms/app-hospital/hospital-prescription-management/view-prescriptions/services/prescription.service';
 import { WorkShift } from 'app-hpms/app-in-patient-management/constants/work-shift.enum';
+import { DoctorsPrescription } from 'app-hpms/app-in-patient-management/hospital-prescription-management/view-prescriptions/prescription/model/doctor-prescription';
+import { DoctorsPrescriptionDetail } from 'app-hpms/app-in-patient-management/hospital-prescription-management/view-prescriptions/prescription/model/doctors-prescription-detail';
+import { PrescriptionService } from 'app-hpms/app-in-patient-management/hospital-prescription-management/view-prescriptions/services/prescription.service';
 import { InPatientMedicineSchedule } from 'app-hpms/app-in-patient-management/model/in-patient-medicine-schedule.model';
 import { InPatientNurseMap } from 'app-hpms/app-in-patient-management/model/in-patient-nurse-map.model';
 import { QueryFilterAttribute, RoutePaths } from 'app-hpms/constants/App.Enums';

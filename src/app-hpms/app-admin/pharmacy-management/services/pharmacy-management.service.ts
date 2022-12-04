@@ -8,7 +8,7 @@ import { Observable, of } from 'rxjs';
 import { PharmacyManagementConstant } from '../constants/pharmacy-management.constant';
 import { PharmacyRegistration } from '../model/pharmacy-registration.model';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PharmacyManagementService {
   private _data: PharmacyRegistration;
   private pharmacyRegistration: PharmacyRegistration[] = [];

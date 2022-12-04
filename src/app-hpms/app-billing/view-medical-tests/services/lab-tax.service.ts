@@ -8,7 +8,7 @@ import { of, Observable } from 'rxjs';
 import { LabTax } from '../model/lab-tax.model';
 import { MedicalTestConstants } from '../constants/medical-test-constants';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LabTaxService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: LabTax) {

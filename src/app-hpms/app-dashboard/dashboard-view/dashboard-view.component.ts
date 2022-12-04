@@ -38,17 +38,17 @@ export class DashboardViewComponent implements OnInit {
     return this._loadWidgets;
   }
   get isDoctor(): boolean {
-    return this.permissionService.isDoctor;
+    return !this.isSpecialUser && this.permissionService.isDoctor;
   }
   get isAdmin(): boolean {
-    return this.permissionService.isAdmin;
+    return !this.isSpecialUser && this.permissionService.isAdmin;
   }
 
   get isPatient(): boolean {
-    return this.permissionService.isPatient;
+    return !this.isSpecialUser && this.permissionService.isPatient;
   }
   get isNurseOrReceiption(): boolean {
-    return this.permissionService.isStaffNurse || this.permissionService.isReception;
+    return !this.isSpecialUser && (this.permissionService.isStaffNurse || this.permissionService.isReception);
   }
   get isSpecialUser(): boolean {
     return this.helperService.isSpecialUser;

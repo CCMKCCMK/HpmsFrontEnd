@@ -11,7 +11,7 @@ import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/s
 import { HpmsAppPrefix } from 'app-hpms/constants/App.Enums';
 import { LaboratoryBilling } from '../model/laboratory-billing';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LaboratoryBillPrintHelperService {
   private printData: PrintData = <PrintData>{
     detailsWidth: ['*', 'auto', 'auto']

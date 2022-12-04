@@ -10,7 +10,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
 import { PatientIntrimBillPrint } from '../model/patient-intrim-bill-print-model';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PatientIntrimBIllPrintService {
   private printData: PrintData = <PrintData>{
     detailsWidth: ['*', 'auto', 'auto', 'auto']

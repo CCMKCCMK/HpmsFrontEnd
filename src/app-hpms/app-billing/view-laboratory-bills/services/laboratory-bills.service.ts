@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { MedicalTestService } from 'app-hpms/app-billing/view-medical-tests/services/medical-test.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LaboratoryBillsService {
   constructor(
     private baseService: BaseService,

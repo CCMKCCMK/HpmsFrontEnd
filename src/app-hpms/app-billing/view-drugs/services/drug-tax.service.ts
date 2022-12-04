@@ -8,7 +8,7 @@ import { DrugsConstants } from '../constants/drugs-constants';
 import { DrugTax } from '../drugs/model/drug-tax.model';
 import { of } from 'rxjs';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DrugTaxService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: DrugTax) {

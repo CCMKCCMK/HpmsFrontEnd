@@ -11,7 +11,7 @@ import { HospitalManagementService } from 'app-hpms/app-admin/hospital-managemen
 import { HpmsAppPrefix } from 'app-hpms/constants/App.Enums';
 import { DoctorsPrescription } from '../prescription/model/doctor-prescription';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PrescriptionPrintHelperService {
   private printData: PrintData = <PrintData>{
     detailsWidth: ['*', 'auto', 'auto', 'auto']

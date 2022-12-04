@@ -11,7 +11,7 @@ import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-managemen
 import { HpmsAppPrefix } from 'app-hpms/constants/App.Enums';
 import { MedicalBilling } from '../model/medical-billing';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class MedicalBillPrintHelperService {
   private printData: PrintData = <PrintData>{ detailsWidth: ['*', 'auto', 'auto', 'auto', 'auto'] };
   private action: PrintAction;
