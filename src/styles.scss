@@ -144,20 +144,71 @@ legend.form-fs-border {
   margin-left: 0.5rem;
   margin-top: 0.5rem;
 }
-// @media screen and (min-width: 768px) {
-//   body {
-//     width: fit-content;
-//   }
-// }
-
-// @media screen and (max-width: 768px) {
-//   body {
-//     width: auto;
-//   }
-// }
 body > div > div > div.formio-dialog-content > div.component-edit-container > div:nth-child(1) > div:nth-child(2) > div > a {
   display: none !important;
 }
 .btn {
   box-shadow: 0 19px 38px rgba(0, 0, 0, 0.3), 0 15px 12px rgba(0, 0, 0, 0.22);
+}
+
+@media screen and (max-width: 768px) {
+  .main-container .header .branding {
+    max-width: 7rem !important;
+  }
+
+  .main-container.open-hamburger-menu .header .branding {
+    z-index: auto !important;
+  }
+
+  .main-container .header-hamburger-trigger {
+    position: absolute;
+    left: 2.5rem;
+  }
+
+  .main-container .header-hamburger-trigger,
+  .main-container .header-overflow-trigger,
+  .header,
+  .header .branding,
+  .header .divider,
+  .header .header-actions,
+  .header .search,
+  .header .search-box,
+  .header .settings,
+  header .branding,
+  header .divider,
+  header .header-actions,
+  header .search,
+  header .search-box,
+  header .settings header,
+  .header .branding > .nav-link,
+  .header .branding > a,
+  header .branding > .nav-link,
+  header .branding > a {
+    height: 2rem !important;
+  }
+
+  .main-container .header .branding {
+    max-width: 10rem !important;
+  }
+
+  .main-container .header-overflow-trigger::after {
+    top: 0.2083335rem;
+  }
+}
+@media screen and (max-width: 992px) {
+  .main-container.open-hamburger-menu .clr-nav-close,
+  .main-container .subnav.sub-menu .clr-nav-close {
+    position: fixed;
+    top: 0;
+    right: -70px;
+    left: auto;
+    z-index: 1039;
+    transition: transform 0.6s ease;
+    width: 60px;
+    height: 40px;
+  }
+  .main-container .subnav.sub-menu .clr-nav-close {
+    right: 0px;
+    left: -70px;
+  }
 }
