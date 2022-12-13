@@ -7,7 +7,9 @@
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "build-dev": "node --max_old_space_size=10240 ./node_modules/@angular/cli/bin/ng build --configuration=development",
+    "build-prod": "node --max_old_space_size=10240 ./node_modules/@angular/cli/bin/ng build --configuration=production"
   },
   "private": true,
   "dependencies": {
