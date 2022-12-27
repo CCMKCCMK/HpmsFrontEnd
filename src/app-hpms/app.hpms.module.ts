@@ -21,11 +21,13 @@ import { ConfigService } from '@shared/services/config-service';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { AppHpmsLanguageModule } from './app-hpms-language/app-hpms-language.module';
+import { AppLayoutModule } from './app-layout/app-layout.module';
 
 registerLocaleData(locale);
 
 @NgModule({
   imports: [
+    AppLayoutModule,
     BrowserModule,
     CommonModule,
     BrowserAnimationsModule,

@@ -13,6 +13,7 @@ import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
+import { HeaderMenuService } from 'app-hpms/app-layout/services/header-menu.service';
 
 @Injectable()
 export class LoginService {
@@ -24,7 +25,8 @@ export class LoginService {
     private snackBarService: SnackBarService,
     private menuService: MenuService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
-    private screenPermissionValidatorService: ScreenPermissionValidatorService
+    private screenPermissionValidatorService: ScreenPermissionValidatorService,
+    private headerMenuService: HeaderMenuService
   ) {}
   checkPassword(control) {
     const enteredPassword = control.value;
@@ -54,6 +56,8 @@ export class LoginService {
   }
 
   authenticate(userLogin: UserLogin) {
+    userLogin.username = userLogin.username.trim();
+    userLogin.password = userLogin.password.trim();
     if (this.alreadyLocked) {
       this.showLockedMessage();
       return of({});
@@ -120,6 +124,7 @@ export class LoginService {
     setTimeout(() => {
       this.instantNotificationSignalRService.initialize();
     }, 500);
+    this.headerMenuService.displayHeaderNav(true);
   }
   private showLockedMessage() {
     this.snackBarService.errorNotificationUniversel(

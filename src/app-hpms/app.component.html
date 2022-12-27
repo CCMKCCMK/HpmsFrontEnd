@@ -1,4 +1,5 @@
 <clr-main-container #container>
+  <hpms-header></hpms-header>
   <router-outlet></router-outlet>
   <hpms-loader></hpms-loader>
   <hpms-confirmation></hpms-confirmation>
@@ -6,6 +7,6 @@
   <hpms-pdf-viewer></hpms-pdf-viewer>
   <hpms-screen-permission-modal></hpms-screen-permission-modal>
   <hpms-language-options class="hide-language"></hpms-language-options>
-  <ng-chat *ngIf="chatEnabled" [adapter]="adapter" [groupAdapter]="adapter" [isCollapsed]="true" [userId]="userId"
-    [title]="'Users'" [isViewportOnMobileEnabled]="true" viewportWidthCalculationEnabled="true"></ng-chat>
 </clr-main-container>
+<ng-chat *ngIf="chatEnabled" [adapter]="adapter" [groupAdapter]="adapter" [isCollapsed]="true" [userId]="userId"
+  [title]="'Users'" [isViewportOnMobileEnabled]="true" viewportWidthCalculationEnabled="true"></ng-chat>

@@ -2,6 +2,9 @@
 @import '~@ng-select/ng-select/themes/default.theme.css';
 $fa-font-path: '~font-awesome/fonts';
 @import '~font-awesome/scss/font-awesome';
+:host {
+  display: contents;
+}
 @mixin quantity-price-input {
   width: 4rem;
   margin-top: -0.4rem !important;
