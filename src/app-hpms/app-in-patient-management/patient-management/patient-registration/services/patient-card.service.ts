@@ -40,6 +40,7 @@ export class PatientCardPrintHelperService {
         printingCard.logo = header?.imageUrl;
         printingCard.footer = header?.certification;
         printingCard.qrContent = this.getQrCodeContent(data);
+        printingCard.name = data?.patientname;
         printingCard.useQr = true;
         printingCards.push(printingCard);
       });

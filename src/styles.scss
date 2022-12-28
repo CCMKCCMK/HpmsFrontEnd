@@ -2,8 +2,8 @@
 @import '~@ng-select/ng-select/themes/default.theme.css';
 $fa-font-path: '~font-awesome/fonts';
 @import '~font-awesome/scss/font-awesome';
-:host {
-  display: contents;
+.content-container {
+  height: calc(100vh - 2rem);
 }
 @mixin quantity-price-input {
   width: 4rem;

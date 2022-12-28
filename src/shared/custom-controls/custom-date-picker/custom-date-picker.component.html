@@ -1,6 +1,6 @@
-<clr-date-container>
-  <label>{{placeholder}}</label>
-  <input type="date" [attr.disabled]="disableDate ? true : null" placeholder="{{placeholder}}" clrDate readonly
-    autocomplete="off" name="customDatePicker" [(ngModel)]="selectedDate" [min]="min" [max]="max"
-    (clrDateChange)="onValueChange($event)" (change)="onInputChange($event)">
-</clr-date-container>
+<clr-input-container>
+  <label title="{{dateFormat}}">{{ placeholder }}</label>
+  <input title="{{dateFormat}}" [attr.disabled]="disableDate ? true : null" autocomplete="off" clrInput
+    [(ngModel)]="selectedDate" class="txt-date " placeholder="{{ placeholder }}" [dpDayPicker]="datePickerConfig"
+    (close)="onModelValueChange()" />
+</clr-input-container>

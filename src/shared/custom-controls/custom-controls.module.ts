@@ -19,7 +19,9 @@ import { SignaturePadComponent } from './signature-pad/signature-pad.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { CustomDatePickerComponent } from './custom-date-picker/custom-date-picker.component';
 import { AccessControlDirective } from './custom-directives/access-control-directive';
+import { DpDatePickerModule } from 'ng2-date-picker';
 import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
+
 @NgModule({
   declarations: [
     HpmsGridComponent,
@@ -45,6 +47,7 @@ import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
     ClarityModule,
     SnotifyModule,
     TranslateModule,
+    DpDatePickerModule,
     AppJqUiWidgetsModule
   ],
   providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],
