@@ -30,6 +30,9 @@ export class FilterItemsComponent {
     this.isDateFilter = this.hasDateAttribute();
   }
   searchItemClick() {
+    if (this.filterValue?.length > 2) {
+      return;
+    }
     if (this.emitWithEmpty.indexOf(parseInt(this.selectedFilterId)) > -1) {
       this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
       this.resetValues();
