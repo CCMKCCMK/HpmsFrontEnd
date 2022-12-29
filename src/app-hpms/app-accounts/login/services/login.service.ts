@@ -25,8 +25,7 @@ export class LoginService {
     private snackBarService: SnackBarService,
     private menuService: MenuService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
-    private screenPermissionValidatorService: ScreenPermissionValidatorService,
-    private headerMenuService: HeaderMenuService
+    private screenPermissionValidatorService: ScreenPermissionValidatorService
   ) {}
   checkPassword(control) {
     const enteredPassword = control.value;
@@ -97,7 +96,9 @@ export class LoginService {
         }),
         concatMap(() => this.screenPermissionValidatorService.initOnLoad()),
         catchError(err => {
-          this.inValidAttemptCount++;
+          if (err?.status !== 0) {
+            this.inValidAttemptCount++;
+          }
           this.helperService.disableChatWindow();
           return this.helperService.catchHttpError(err, '');
         })
@@ -124,7 +125,6 @@ export class LoginService {
     setTimeout(() => {
       this.instantNotificationSignalRService.initialize();
     }, 500);
-    this.headerMenuService.displayHeaderNav(true);
   }
   private showLockedMessage() {
     this.snackBarService.errorNotificationUniversel(

@@ -16,14 +16,14 @@ export class BaseService {
 
   getHtml<T>(url: string): Observable<any> {
     const headers: HttpHeaders = new HttpHeaders({ Accept: 'text/html' });
-    return this.http.get(this.apiUrl(url) + url, { headers: headers, responseType: 'text' });
+    return this.http.get(this.apiUrl + url, { headers: headers, responseType: 'text' });
   }
   get<T>(url: string): Observable<T> {
-    return this.http.get<T>(this.apiUrl(url) + url, { observe: 'body' });
+    return this.http.get<T>(this.apiUrl + url, { observe: 'body' });
   }
 
   getUsingParams<T>(url: string, params: HttpParams): Observable<T> {
-    return this.http.get<T>(this.apiUrl(url) + url, { observe: 'body', params: params });
+    return this.http.get<T>(this.apiUrl + url, { observe: 'body', params: params });
   }
 
   getJson<T>(filePath: string): Observable<T> {
@@ -36,7 +36,7 @@ export class BaseService {
     headers.append('Accept-Language', 'pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3');
     headers.append('Accept-Encoding', 'gzip, deflate');
 
-    return this.http.get(this.apiUrl(url) + url, {
+    return this.http.get(this.apiUrl+ url, {
       headers: headers,
       responseType: 'blob'
     });
@@ -47,20 +47,20 @@ export class BaseService {
     headers.append('Accept-Language', 'pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3');
     headers.append('Accept-Encoding', 'gzip, deflate');
 
-    return this.http.post(this.apiUrl(url) + url, postBody, {
+    return this.http.post(this.apiUrl+ url, postBody, {
       headers: headers,
       responseType: 'blob'
     });
   }
   postData(url: string) {
-    return this.http.post(this.apiUrl(url) + url, {}).pipe(
+    return this.http.post(this.apiUrl + url, {}).pipe(
       map((res: Response) => {
         return this.handleResponse(res);
       })
     );
   }
   post(url: string, postBody: any) {
-    return this.http.post(this.apiUrl(url) + url, postBody).pipe(
+    return this.http.post(this.apiUrl+ url, postBody).pipe(
       map((res: Response) => {
         return this.handleResponse(res);
       })
@@ -73,13 +73,13 @@ export class BaseService {
    * @param postBody JSON text
    */
   postWithResponseObserve(url: string, postBody: any) {
-    return this.http.post(this.apiUrl(url) + url, postBody, {
+    return this.http.post(this.apiUrl + url, postBody, {
       observe: 'response'
     });
   }
 
   delete(url: string) {
-    return this.http.delete(this.apiUrl(url) + url).pipe(
+    return this.http.delete(this.apiUrl + url).pipe(
       map((res: Response) => {
         return this.handleResponse(res);
       })
@@ -87,10 +87,10 @@ export class BaseService {
   }
 
   deleteWithResponseObserve(url: string) {
-    return this.http.delete(this.apiUrl(url) + url, { observe: 'response' });
+    return this.http.delete(this.apiUrl + url, { observe: 'response' });
   }
   patch(url: string, payload: any) {
-    return this.http.patch(this.apiUrl(url) + url, payload).pipe(
+    return this.http.patch(this.apiUrl + url, payload).pipe(
       map((res: Response) => {
         return this.handleResponse(res);
       })
@@ -98,7 +98,7 @@ export class BaseService {
   }
 
   put(url: string, payload: any) {
-    return this.http.put(this.apiUrl(url) + url, payload).pipe(
+    return this.http.put(this.apiUrl + url, payload).pipe(
       map((res: Response) => {
         return this.handleResponse(res);
       })
@@ -106,7 +106,7 @@ export class BaseService {
   }
 
   putWithResponseObserve(url: string, payload: any) {
-    return this.http.put(this.apiUrl(url) + url, payload, { observe: 'response' });
+    return this.http.put(this.apiUrl + url, payload, { observe: 'response' });
   }
 
   getFormData(headers: HttpHeaders) {
@@ -121,7 +121,7 @@ export class BaseService {
       const head = new HttpHeaders();
       this.getFormData(head);
       return this.http
-        .post(this.apiUrl(url) + url, formData, {
+        .post(this.apiUrl + url, formData, {
           headers: head,
           reportProgress: true
         })
@@ -149,11 +149,8 @@ export class BaseService {
   get notificationUrl(): string {
     return this.configService.configuration?.apiBaseUrl;
   }
-  private apiUrl(endpointUrl: string): string {
-    //replace base url for authentication api
-    const baseApiUrl =
-      endpointUrl?.indexOf('authapi') > -1 ? this.configService.configuration?.authApiUrl : this.configService.configuration?.apiBaseUrl;
-    return baseApiUrl;
+  private get apiUrl(): string {
+    return this.configService.configuration?.apiBaseUrl;
   }
   private handleResponse(res: Response): any {
     return res as any;

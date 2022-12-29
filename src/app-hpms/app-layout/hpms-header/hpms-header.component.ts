@@ -105,7 +105,7 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
     this.activeMenuSub = this.headerMenuService.activeRoutePath$
       .pipe(filter(x => Boolean(x)))
       .subscribe(routePath => (this._activeMenuPath = routePath));
-    this.displayHeaderSub = this.headerMenuService.displayHeaderNav$.pipe(delay(600)).subscribe(x => {
+    this.displayHeaderSub = this.headerMenuService.displayHeaderNav$.pipe(delay(1800)).subscribe(x => {
       this._displayHeader = x;
     });
   }
