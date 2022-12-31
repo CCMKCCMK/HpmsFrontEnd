@@ -1,19 +1,38 @@
 {
-    
-      "viewCaseSheet":{
-        "columnConfig": [
-         {
-            "name": "name",
-            "displayName": "Name"            
-          },
-          {
-            "name": "contact",
-            "displayName": "Contact"            
-          },               
-          {
-            "name": "description",
-            "displayName": "Description"                 
-          }
-        ]
+  "viewCaseSheet": {
+    "columnConfig": [
+      {
+        "name": "name",
+        "displayName": "Name"
+      },
+      {
+        "name": "contact",
+        "displayName": "Contact"
+      },
+      {
+        "name": "description",
+        "displayName": "Description"
       }
+    ]
+  },
+  "viewCaseSheetDetails": {
+    "columnConfig": [
+      {
+        "name": "name",
+        "displayName": "Name"
+      },
+      {
+        "name": "notes",
+        "displayName": "Notes"
+      },
+      {
+        "name": "Upload Date",
+        "displayName": "uploadDate"
+      },
+      {
+        "name": "leafDate",
+        "displayName": "File Date"
+      }
+    ]
+  }
 }

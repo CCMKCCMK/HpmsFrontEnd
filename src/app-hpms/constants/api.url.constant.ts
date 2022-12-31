@@ -50,7 +50,7 @@ export const ApiUrl = {
   getAllMedicalBill: 'medicalBilling/allMedicalBill/',
   saveMedicalBill: 'medicalBilling/saveMedicalBill',
   getMedicalBill: 'medicalBilling/medicalBill/',
-  getMedicalBillByPrescription: 'medicalBilling/medicalBillByPrescription/',  
+  getMedicalBillByPrescription: 'medicalBilling/medicalBillByPrescription/',
   getMedicalBillFromBillTemplate: 'medicalBilling/medicalBillFromBillTemplate/',
   deleteMedicalBill: 'medicalBilling/deleteMedicalBill/',
   getAllMedicalBillDetail: 'medicalBillDetails/allMedicalBillDetails/',
@@ -91,9 +91,15 @@ export const ApiUrl = {
     },
     CaseSheet: {
       save: 'patientCaseSheet/save',
-      get: 'patientCaseSheet/get/{id}',
+      get: 'patientCaseSheet/get/',
       all: 'patientCaseSheet/all',
-      delete: 'patientCaseSheet/delete/{id}'
+      delete: 'patientCaseSheet/delete/'
+    },
+    CaseSheetDetails: {
+      save: 'patientCaseSheetDetails/save',
+      get: 'patientCaseSheetDetails/get/',
+      all: 'patientCaseSheetDetails/allDetailsByCaseSheet/',
+      delete: 'patientCaseSheetDetails/delete/'
     }
   },
   TaxMaster: {

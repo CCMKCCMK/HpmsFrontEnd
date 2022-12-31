@@ -273,6 +273,18 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+
+  getPatientCaseSheetDetailsForm() {
+    const formGroup = this.formBuilder.group({
+      name: ['', [Validators.required]],
+      csid: [0],
+      csdid: [0],
+      notes: [''],
+      leafDate: [''],
+      uploadDate: ['']
+    });
+    return formGroup;
+  }
   getSchedulerConfigForm() {
     const formGroup = this.formBuilder.group({
       shid: [0],

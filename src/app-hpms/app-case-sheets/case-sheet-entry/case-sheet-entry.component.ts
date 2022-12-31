@@ -81,22 +81,19 @@ export class CaseSheetEntryComponent implements OnInit {
         this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
         return;
       }
-      data.urlData = null;
-      data.capturedImages = this.cameraCapturedImages;
-      data.fileName = data.name + '.png';
     } else {
       if (!this.urlData || this.fileName) {
         this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
         return;
       }
-      data.urlData = this.urlData;
-      data.capturedImages = null;
-      data.fileName = this.fileName;
     }
-    this.patientCaseSheetService.save(data).subscribe(() => this.closeEdit.emit(true));
+    this.patientCaseSheetService.save(data).subscribe(() => this.closeEdit.emit(false));
   }
   get useCameraUpload() {
     return this._useCameraUpload;
+  }
+  get caseSheetId() {
+    return this.data?.csid;
   }
   private loadDefaults() {
     if (this.data && this.data.csid > 0) {
