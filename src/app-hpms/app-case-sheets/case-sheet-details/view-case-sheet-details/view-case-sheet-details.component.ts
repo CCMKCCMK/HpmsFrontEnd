@@ -13,7 +13,8 @@ import { PatientCaseSheetDetailsService } from '../service/patient-case-sheet-de
 @Component({
   selector: 'hpms-view-case-sheet-details',
   templateUrl: './view-case-sheet-details.component.html',
-  styleUrls: ['./view-case-sheet-details.component.scss']
+  styleUrls: ['./view-case-sheet-details.component.scss'],
+  providers: [PatientCaseSheetDetailsService]
 })
 export class ViewCaseSheetDetailsComponent extends BaseFields implements OnInit {
   @Input() set caseSheetId(value: number) {

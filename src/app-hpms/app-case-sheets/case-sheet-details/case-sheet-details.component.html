@@ -1,7 +1,15 @@
 <ng-container>
-    <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <form [formGroup]="formGroup">
+        <div class="clr-row" *ngIf="enableSave">
+            <div class="clr-col-md-12">
+                <button type="button" (click)="onSubmit(formGroup.value)"
+                    class="btn btn-sm btn-primary-outline pull-right">
+                    <clr-icon shape="floppy"></clr-icon> Save Case Sheet File
+                </button>
+            </div>
+        </div>
         <div class="clr-row">
-            <div class="clr-col-md-2">
+            <div class="clr-col-md-4">
                 <clr-input-container>
                     <label>Name</label>
                     <input clrInput placeholder="Name" type="text" formControlName="name" />
@@ -10,26 +18,31 @@
                     </clr-control-error>
                 </clr-input-container>
             </div>
-            <div class="clr-col-md-2">
+            <div class="clr-col-md-4">
                 <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Document Date'"
                     [selectedDate]="selectedDocumentDate" (dateChange)="documentDateChange($event)">
                 </hpms-custom-date-picker>
             </div>
-            <div class="clr-col-md-2">
+            <div class="clr-col-md-4">
                 <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Upload Date'"
                     [selectedDate]="selectedUploadDate" (dateChange)="uploadDateChange($event)">
                 </hpms-custom-date-picker>
             </div>
-            <div class="clr-col-md-3">
+
+        </div>
+        <div class="clr-row">
+            <div class="clr-col-md-12">
                 <clr-textarea-container>
                     <label>Notes</label>
                     <textarea clrTextarea placeholder="Notes" formControlName="notes"></textarea>
                 </clr-textarea-container>
             </div>
-            <div class="clr-col-md-3">
+        </div>
+        <div class="clr-row">
+            <div class="clr-col-md-12">
                 <clr-toggle-wrapper class="cs-checkbox">
-                    <input type="checkbox" clrToggle id="useCameraUpload" name="useCameraUpload" #useCameraUpload
-                        (change)="onCameraUploadChange($event)" />
+                    <input type="checkbox" clrToggle id="useCameraUploadInput" name="useCameraUploadInput"
+                        #useCameraUploadInput (change)="onCameraUploadChange($event)" />
                     <label>Use Camera Upload</label>
                 </clr-toggle-wrapper>
                 <div *ngIf="!useCameraUpload">
@@ -42,13 +55,6 @@
                 </div>
                 <hpms-camera-file-upload *ngIf="useCameraUpload" [displayVideo]="useCameraUpload"
                     (selectedItems)="capturedItems($event)"></hpms-camera-file-upload>
-            </div>
-        </div>
-        <div class="clr-row">
-            <div class="clr-col-md-12">
-                <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
-                    <clr-icon shape="floppy"></clr-icon> Save
-                </button>
             </div>
         </div>
     </form>

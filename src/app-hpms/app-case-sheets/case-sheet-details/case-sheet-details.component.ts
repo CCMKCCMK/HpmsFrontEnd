@@ -11,12 +11,14 @@ import { PatientCaseSheetDetailsService } from './service/patient-case-sheet-det
 @Component({
   selector: 'hpms-case-sheet-details',
   templateUrl: './case-sheet-details.component.html',
-  styleUrls: ['./case-sheet-details.component.scss']
+  styleUrls: ['./case-sheet-details.component.scss'],
+  providers: [PatientCaseSheetDetailsService]
 })
 export class CaseSheetDetailsComponent {
   @Input() set caseSheetId(value: number) {
     this._caseSheetId = value;
     if (this._caseSheetId && this._caseSheetId > 0) {
+      this.cameraManagerService.resetCamera();
       this.createForm();
     }
   }
@@ -37,17 +39,10 @@ export class CaseSheetDetailsComponent {
     private cameraManagerService: CameraManagerService
   ) {}
 
-  // editDataForm() {
-  //   this.formGroup.controls['name'].setValue(this.data?.name);
-  //   this.formGroup.controls['csid'].setValue(this.data?.csid);
-  //   this.formGroup.controls['csdid'].setValue(this.data.csdid);
-  //   this.formGroup.controls['notes'].setValue(this.data?.notes);
-  //   this.formGroup.controls['leafDate'].setValue(this.data?.leafDate);
-  //   this.formGroup.controls['uploadDate'].setValue(this.data?.uploadDate);
-  // }
   createForm() {
-    this.formGroup = this.hpmsFormBuilderService.getPatientCaseSheetForm();
+    this.formGroup = this.hpmsFormBuilderService.getPatientCaseSheetDetailsForm();
   }
+
   onSubmit(data: PatientCaseSheetDetails) {
     if (!this.formGroup.valid || !this.data) {
       return;
@@ -55,8 +50,7 @@ export class CaseSheetDetailsComponent {
     if (this._caseSheetId > 0) {
       data.csid = this._caseSheetId;
     }
-    const isCameraUpload = document.getElementById('useCameraUpload') as any;
-    if (isCameraUpload?.checked) {
+    if (this.useCameraUpload) {
       if (this.cameraCapturedImages?.length === 0) {
         this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
         return;
@@ -97,15 +91,20 @@ export class CaseSheetDetailsComponent {
   get caseSheetId() {
     return this._caseSheetId;
   }
+  get enableSave() {
+    return this.formGroup?.valid;
+  }
   onCameraUploadChange($event) {
     if (!$event?.target?.checked) {
-      this.cameraManagerService.invoke(CameraActions.Stop);
+      this.cameraManagerService.resetCamera();
       setTimeout(() => {
         this._useCameraUpload = false;
-      }, 200);
+      }, 800);
       return;
     }
-    this._useCameraUpload = true;
+    setTimeout(() => {
+      this._useCameraUpload = true;
+    }, 800);
   }
 
   chooseFile(files) {
@@ -129,6 +128,5 @@ export class CaseSheetDetailsComponent {
   }
   capturedItems($event) {
     this.cameraCapturedImages = $event;
-    this._useCameraUpload = false;
   }
 }

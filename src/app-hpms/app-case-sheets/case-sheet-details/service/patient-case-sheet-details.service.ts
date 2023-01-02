@@ -29,8 +29,9 @@ export class PatientCaseSheetDetailsService {
     );
   }
   getAll(caseSheetId: number): Observable<PatientCaseSheetDetails[]> {
+    const apiUrl = ApiUrl.PatientManagement.CaseSheetDetails.all + caseSheetId;
     return this.baseService
-      .get<PatientCaseSheetDetails[]>(ApiUrl.PatientManagement.CaseSheetDetails.all)
+      .get<PatientCaseSheetDetails[]>(apiUrl)
       .pipe(catchError(err => this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.allCaseSheetFetchError)));
   }
   get(id): Observable<PatientCaseSheetDetails> {

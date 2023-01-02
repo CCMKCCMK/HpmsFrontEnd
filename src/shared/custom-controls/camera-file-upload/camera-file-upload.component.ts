@@ -41,7 +41,6 @@ export class CameraFileUploadComponent implements AfterViewInit {
   }
 
   public capture() {
-    let context = this.canvas.nativeElement.getContext('2d').drawImage(this.video.nativeElement, 0, 0, 640, 480);
     this.captures.push(this.canvas.nativeElement.toDataURL('image/png'));
   }
   upload() {

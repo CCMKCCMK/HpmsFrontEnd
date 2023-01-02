@@ -280,8 +280,8 @@ export class HpmsFormBuilderService {
       csid: [0],
       csdid: [0],
       notes: [''],
-      leafDate: [''],
-      uploadDate: ['']
+      leafDate: ['', [Validators.required]],
+      uploadDate: ['', [Validators.required]]
     });
     return formGroup;
   }

@@ -36,6 +36,13 @@
 </form>
 <div class="clr-row" *ngIf="caseSheetId > 0">
   <div class="clr-col-md-12">
-    <hpms-case-sheet-details [caseSheetId]="caseSheetId"></hpms-case-sheet-details>
+    <clr-accordion>
+      <clr-accordion-panel>
+        <clr-accordion-title>Add/Edit Case Sheet Files</clr-accordion-title>
+        <clr-accordion-content *clrIfExpanded>
+          <hpms-case-sheet-details [caseSheetId]="caseSheetId"></hpms-case-sheet-details>
+        </clr-accordion-content>
+      </clr-accordion-panel>
+    </clr-accordion>
   </div>
 </div>
