@@ -4,5 +4,7 @@ export interface PatientCaseSheet {
   contact?: string;
   name?: string;
   description?: string;
+  patientCsUniqId?: string;
+  fileDate?: Date;
   isdeleted?: boolean;
 }

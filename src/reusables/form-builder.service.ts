@@ -269,7 +269,9 @@ export class HpmsFormBuilderService {
       csid: [0],
       patientid: [''],
       contact: [''],
-      description: ['']
+      description: [''],
+      patientCsUniqId: ['', [Validators.required]],
+      fileDate: ['', [Validators.required]]
     });
     return formGroup;
   }

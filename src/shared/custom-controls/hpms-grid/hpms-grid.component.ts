@@ -68,6 +68,12 @@ export class HpmsGridComponent implements OnInit {
     }
   }
   private appendCustomContextMenu(): void {
+    if (this.showOnlyDeleteMenu && this.contextMenuItems?.length > 0) {
+      this.contextMenuItems.forEach(data => {
+        this.defaultContextMenus.push(data);
+      });
+      return;
+    }
     if (!this.enableEditContextMenu) {
       this.defaultContextMenus = this.contextMenuItems;
       return;

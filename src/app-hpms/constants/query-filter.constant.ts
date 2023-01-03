@@ -198,3 +198,13 @@ export const InPatientSearchFilters: any[] = [
     text: 'Discharge Date'
   }
 ];
+export const PatientCaseSheetFilters: any[] = [
+  {
+    id: QueryFilterAttribute.patientUniqueId,
+    text: 'Unique Id'
+  },
+  {
+    id: QueryFilterAttribute.patientid,
+    text: 'Patient Id'
+  }
+];

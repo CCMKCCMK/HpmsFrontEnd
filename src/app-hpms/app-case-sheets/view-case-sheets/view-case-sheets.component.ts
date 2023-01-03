@@ -4,6 +4,8 @@ import { CameraManagerService } from '@shared/custom-controls/camera-file-upload
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { Extension } from '@shared/extensions/extension';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { CommonSearch, PatientCaseSheetFilters } from 'app-hpms/constants/query-filter.constant';
 import { concatMap, filter } from 'rxjs/operators';
 import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
@@ -19,6 +21,7 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
   allGridData: PatientCaseSheet[] = [];
   editData: PatientCaseSheet = <PatientCaseSheet>{};
   displayModal = false;
+  queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
   constructor(
     private patientCaseSheetService: PatientCaseSheetService,
     private confirmDialogService: ConfirmDialogService,
@@ -29,6 +32,15 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
 
   ngOnInit() {
     this.defineGridConfig();
+    this.loadGrid();
+    const searchList = CommonSearch.concat(PatientCaseSheetFilters);
+    this.searchList = searchList;
+  }
+
+  searchClick($event) {
+    const filterKey = parseInt($event.id, 10);
+    this.queryFilterAttribute = <QueryFilterAttribute>filterKey;
+    this.filterValue = $event.value;
     this.loadGrid();
   }
 
@@ -76,7 +88,7 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
     });
   }
   private loadGrid() {
-    this.patientCaseSheetService.getAll().subscribe(response => {
+    this.patientCaseSheetService.getAll(this.queryFilterAttribute, this.filterValue).subscribe(response => {
       this.allGridData = Extension.isValidObject(response) ? response : undefined;
     });
   }

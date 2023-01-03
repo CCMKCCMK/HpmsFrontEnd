@@ -91,8 +91,8 @@ export class CaseSheetDetailsComponent {
   get caseSheetId() {
     return this._caseSheetId;
   }
-  get enableSave() {
-    return this.formGroup?.valid;
+  get enableSave(): boolean {
+    return Boolean(this.formGroup?.valid) === true;
   }
   onCameraUploadChange($event) {
     if (!$event?.target?.checked) {

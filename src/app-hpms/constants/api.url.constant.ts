@@ -92,7 +92,7 @@ export const ApiUrl = {
     CaseSheet: {
       save: 'patientCaseSheet/save',
       get: 'patientCaseSheet/get/',
-      all: 'patientCaseSheet/all',
+      all: 'patientCaseSheet/allPatientCaseSheet',
       delete: 'patientCaseSheet/delete/'
     },
     CaseSheetDetails: {

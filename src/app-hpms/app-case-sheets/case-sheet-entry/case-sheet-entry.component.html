@@ -26,7 +26,18 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-12">
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Patient Unique Id</label>
+        <input clrInput placeholder="Patient Unique Id" type="text" formControlName="patientCsUniqId" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'File Date'"
+        [selectedDate]="selectedFileDate" (dateChange)="fileDateChange($event)">
+      </hpms-custom-date-picker>
+    </div>
+    <div class="clr-col-md-4">
       <clr-textarea-container>
         <label>Description</label>
         <textarea clrTextarea placeholder="Description" formControlName="description"></textarea>
@@ -36,13 +47,8 @@
 </form>
 <div class="clr-row" *ngIf="caseSheetId > 0">
   <div class="clr-col-md-12">
-    <clr-accordion>
-      <clr-accordion-panel>
-        <clr-accordion-title>Add/Edit Case Sheet Files</clr-accordion-title>
-        <clr-accordion-content *clrIfExpanded>
-          <hpms-case-sheet-details [caseSheetId]="caseSheetId"></hpms-case-sheet-details>
-        </clr-accordion-content>
-      </clr-accordion-panel>
-    </clr-accordion>
+    <hr />
+    <h4 class="title-h4">Add/Edit Case Sheet File</h4>
+    <hpms-case-sheet-details [caseSheetId]="caseSheetId"></hpms-case-sheet-details>
   </div>
 </div>

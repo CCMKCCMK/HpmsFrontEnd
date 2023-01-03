@@ -8,6 +8,7 @@ import { Observable, of } from 'rxjs';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
 import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { FileHelperService } from '@shared/services/file-helper.service';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 @Injectable()
 export class PatientCaseSheetService {
   private _data: PatientCaseSheet;
@@ -28,8 +29,9 @@ export class PatientCaseSheetService {
       })
     );
   }
-  getAll(): Observable<PatientCaseSheet[]> {
-    return this.baseService.get<PatientCaseSheet[]>(ApiUrl.PatientManagement.CaseSheet.all).pipe(
+  getAll(queryFilterAttribute: QueryFilterAttribute, filterValue: any): Observable<PatientCaseSheet[]> {
+    const apiUrl = ApiUrl.PatientManagement.CaseSheet.all + queryFilterAttribute + '/' + filterValue;
+    return this.baseService.get<PatientCaseSheet[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.allCaseSheetFetchError);
       })

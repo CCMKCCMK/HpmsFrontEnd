@@ -1,10 +1,10 @@
 <ng-container>
     <form [formGroup]="formGroup">
-        <div class="clr-row" *ngIf="enableSave">
+        <div class="clr-row">
             <div class="clr-col-md-12">
-                <button type="button" (click)="onSubmit(formGroup.value)"
+                <button type="button" [disabled]="!enableSave" (click)="onSubmit(formGroup.value)"
                     class="btn btn-sm btn-primary-outline pull-right">
-                    <clr-icon shape="floppy"></clr-icon> Save Case Sheet File
+                    <clr-icon shape="plus"></clr-icon> Add Case Sheet File
                 </button>
             </div>
         </div>
@@ -61,6 +61,7 @@
 </ng-container>
 <div class="clr-row">
     <div class="clr-col-md-12">
+        <hr />
         <hpms-view-case-sheet-details [caseSheetId]="caseSheetId"></hpms-view-case-sheet-details>
     </div>
 </div>

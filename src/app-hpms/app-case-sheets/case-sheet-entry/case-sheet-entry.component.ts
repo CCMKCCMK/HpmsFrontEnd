@@ -3,6 +3,7 @@ import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { CameraActions } from '@shared/custom-controls/camera-file-upload/model/camera-actions';
 import { CameraManagerService } from '@shared/custom-controls/camera-file-upload/service/camera-manager.service';
+import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -20,6 +21,7 @@ import { PatientCaseSheetService } from '../services/patient-case-sheet.service'
 export class CaseSheetEntryComponent implements OnInit {
   formGroup: UntypedFormGroup;
   data: PatientCaseSheet = <PatientCaseSheet>{};
+  selectedFileDate: any;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -36,6 +38,7 @@ export class CaseSheetEntryComponent implements OnInit {
     private patientCaseSheetService: PatientCaseSheetService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private snackBarService: SnackBarService,
+    private fieldHelperService: FieldHelperService,
     private cameraManagerService: CameraManagerService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.caseSheets);
@@ -56,17 +59,27 @@ export class CaseSheetEntryComponent implements OnInit {
     this._useCameraUpload = true;
   }
   editDataForm() {
-    this.formGroup.controls['name'].setValue(this.data.name ? this.data.name : '');
-    this.formGroup.controls['csid'].setValue(this.data.csid ? this.data.csid : '');
-    this.formGroup.controls['patientid'].setValue(this.data.patientid ? this.data.patientid : '');
-    this.formGroup.controls['contact'].setValue(this.data.contact ? this.data.contact : '');
-    this.formGroup.controls['description'].setValue(this.data.contact ? this.data.description : '');
+    this.selectedFileDate = this.fieldHelperService.formatDateValue(this.data?.fileDate);
+    this.formGroup.controls['name'].setValue(this.data?.name);
+    this.formGroup.controls['csid'].setValue(this.data?.csid);
+    this.formGroup.controls['patientid'].setValue(this.data?.patientid);
+    this.formGroup.controls['contact'].setValue(this.data?.contact);
+    this.formGroup.controls['description'].setValue(this.data?.description);
+    this.formGroup.controls['patientCsUniqId'].setValue(this.data?.patientCsUniqId);
+    this.formGroup.controls['fileDate'].setValue(this.selectedFileDate);
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getPatientCaseSheetForm();
   }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
+  }
+
+  fileDateChange($event) {
+    this.selectedFileDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['fileDate'].setValue($event);
+    }
   }
   onSubmit(data: PatientCaseSheet) {
     if (!this.formGroup.valid || !this.data) {
@@ -75,8 +88,7 @@ export class CaseSheetEntryComponent implements OnInit {
     if (this.data?.csid > 0) {
       data.csid = this.data.csid;
     }
-    const isCameraUpload = document.getElementById('useCameraUpload') as any;
-    if (isCameraUpload?.checked) {
+    if (this._useCameraUpload) {
       if (this.cameraCapturedImages?.length === 0) {
         this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
         return;
