@@ -20,9 +20,10 @@ export class PatientCaseSheetService {
   ) {}
   save(data: PatientCaseSheet) {
     return this.baseService.post(ApiUrl.PatientManagement.CaseSheet.save, data).pipe(
-      map(() => {
+      map(caseSheetId => {
         this._data = data;
         this.snackBarService.successNotification('Case Sheet', PatientCaseSheetConstant.message.success.saveCaseSheet);
+        return caseSheetId;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.saveCaseSheetError);

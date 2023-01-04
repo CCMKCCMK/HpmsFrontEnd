@@ -1,14 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { CameraActions } from '@shared/custom-controls/camera-file-upload/model/camera-actions';
-import { CameraManagerService } from '@shared/custom-controls/camera-file-upload/service/camera-manager.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
-import { SnackBarService } from '@shared/services/snack.bar.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
-import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
 import { PatientCaseSheetService } from '../services/patient-case-sheet.service';
 
@@ -27,19 +23,11 @@ export class CaseSheetEntryComponent implements OnInit {
     this.ngOnInit();
   }
   @Output() closeEdit = new EventEmitter<boolean>();
-  fileData: any;
-  urlData: any;
-  private _useCameraUpload: boolean = false;
-
-  private cameraCapturedImages: any = [];
-  private fileName = '';
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private patientCaseSheetService: PatientCaseSheetService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private snackBarService: SnackBarService,
-    private fieldHelperService: FieldHelperService,
-    private cameraManagerService: CameraManagerService
+    private fieldHelperService: FieldHelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.caseSheets);
   }
@@ -47,16 +35,6 @@ export class CaseSheetEntryComponent implements OnInit {
   ngOnInit() {
     this.createForm();
     this.loadDefaults();
-  }
-  onCameraUploadChange($event) {
-    if (!$event?.target?.checked) {
-      this.cameraManagerService.invoke(CameraActions.Stop);
-      setTimeout(() => {
-        this._useCameraUpload = false;
-      }, 200);
-      return;
-    }
-    this._useCameraUpload = true;
   }
   editDataForm() {
     this.selectedFileDate = this.fieldHelperService.formatDateValue(this.data?.fileDate);
@@ -88,21 +66,10 @@ export class CaseSheetEntryComponent implements OnInit {
     if (this.data?.csid > 0) {
       data.csid = this.data.csid;
     }
-    if (this._useCameraUpload) {
-      if (this.cameraCapturedImages?.length === 0) {
-        this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
-        return;
-      }
-    } else {
-      if (!this.urlData || this.fileName) {
-        this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
-        return;
-      }
-    }
-    this.patientCaseSheetService.save(data).subscribe(() => this.closeEdit.emit(false));
-  }
-  get useCameraUpload() {
-    return this._useCameraUpload;
+    this.patientCaseSheetService.save(data).subscribe(caseSheetId => {
+      this.data.csid = caseSheetId;
+      this.closeEdit.emit(false);
+    });
   }
   get caseSheetId() {
     return this.data?.csid;
@@ -111,28 +78,5 @@ export class CaseSheetEntryComponent implements OnInit {
     if (this.data && this.data.csid > 0) {
       this.editDataForm();
     }
-  }
-  chooseFile(files) {
-    if (files.length === 0) {
-      return;
-    }
-    const mimeType = files[0].type;
-    this.fileName = files[0]?.name;
-    const supportedFileTypes = ['image', 'pdf'];
-    const hasSupportedFile = supportedFileTypes.find(x => mimeType.indexOf(x) > -1);
-    if (!hasSupportedFile) {
-      this.snackBarService.errorNotification('Case Sheet', 'Only images & pdfs are supported.');
-      return;
-    }
-    const reader = new FileReader();
-    this.fileData = files;
-    reader.readAsDataURL(files[0]);
-    reader.onload = _event => {
-      this.urlData = reader.result;
-    };
-  }
-  capturedItems($event) {
-    this.cameraCapturedImages = $event;
-    this._useCameraUpload = false;
   }
 }
