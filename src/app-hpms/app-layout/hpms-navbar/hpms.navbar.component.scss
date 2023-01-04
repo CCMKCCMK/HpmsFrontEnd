@@ -4,3 +4,31 @@
     cursor: pointer !important;
   }
 }
+
+// for-phone-only
+@media (max-width: 599px) {
+  #hpmsNav {
+    clr-icon {
+      margin-bottom: 1rem;
+      position: inherit;
+    }
+  }
+}
+// for-tablet-portrait-up
+@media (min-width: 600px) {
+  #hpmsNav {
+    clr-icon {
+      margin-bottom: 1rem;
+      position: inherit;
+    }
+  }
+}
+//for-tablet-landscape-up,desktop and lasrge desktop
+@media (min-width: 900px) {
+  #hpmsNav {
+    clr-icon {
+      margin-bottom: 0;
+      position: relative;
+    }
+  }
+}

@@ -2,6 +2,10 @@
 @import '~@ng-select/ng-select/themes/default.theme.css';
 $fa-font-path: '~font-awesome/fonts';
 @import '~font-awesome/scss/font-awesome';
+
+.main-container {
+  height: auto;
+}
 .content-container {
   height: calc(100vh - 2rem);
 }
@@ -156,4 +160,17 @@ body > div > div > div.formio-dialog-content > div.component-edit-container > di
 .title-h4 {
   text-shadow: 0 13.36px 8.896px #0072a3, 0 -2px 1px #aeffb4;
   color: #0072a3;
+}
+//CSS Applies above 768 pixel
+@media screen and (min-width: 768px) {
+  .main-container {
+    width: fit-content !important;
+  }
+}
+
+//CSS Applies above 1200 pixel
+@media screen and (min-width: 1200px) {
+  .main-container {
+    width: 100% !important;
+  }
 }
