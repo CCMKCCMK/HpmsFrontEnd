@@ -64,6 +64,9 @@
       <clr-input-container>
         <label>District</label>
         <input clrInput placeholder="District" type="text" formControlName="district" />
+        <clr-control-error *ngIf="!formGroup.controls['district'].valid && formGroup.controls['district'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
       </clr-input-container>
     </div>
     <div class="clr-col-md-4">
