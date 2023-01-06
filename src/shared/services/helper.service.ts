@@ -193,6 +193,9 @@ export class HelperService {
   getGenderList(): string[] {
     return ['Male', 'Female', 'Transgender'];
   }
+  getAffectedHabbitList(): string[] {
+    return ['Smoking', 'Drinking', 'HyperTension', 'Diabetics'];
+  }
   getPatientTypes(): string[] {
     return ['IN', 'OUT'];
   }

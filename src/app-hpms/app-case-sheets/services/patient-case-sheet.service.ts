@@ -62,6 +62,13 @@ export class PatientCaseSheetService {
     );
   }
 
+  get genders() {
+    return this.helperService.getGenderList();
+  }
+
+  get addictedToList() {
+    return this.helperService.getAffectedHabbitList();
+  }
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.patientGridSettings).pipe(
       map((response: any) => {

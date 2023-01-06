@@ -271,7 +271,18 @@ export class HpmsFormBuilderService {
       contact: [''],
       description: [''],
       patientCsUniqId: ['', [Validators.required]],
-      fileDate: ['', [Validators.required]]
+      fileDate: ['', [Validators.required]],
+      dob: ['', [Validators.required]],
+      age: ['', [Validators.required]],
+      sex: ['', [Validators.required]],
+      address: ['', [Validators.required]],
+      district: ['', [Validators.required]],
+      state: [''],
+      height: [''],
+      weight: [''],
+      patientAddictedTo: [''],
+      allergicTo: [''],
+      service: ['']
     });
     return formGroup;
   }

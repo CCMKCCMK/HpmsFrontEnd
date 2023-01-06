@@ -104,18 +104,10 @@ export class PatientRegistrationComponent implements OnInit {
       });
     }
   }
+
   calculateAge() {
-    var dateValue = this.formGroup?.controls?.dob?.value;
-    if (dateValue) {
-      var today = new Date();
-      var birthDate = new Date(dateValue);
-      var age = today.getFullYear() - birthDate.getFullYear();
-      var m = today.getMonth() - birthDate.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-        age -= 1;
-      }
-      this.formGroup.controls['age'].setValue(age);
-    }
+    var age = this.fieldHelperService.calculateAge(this.formGroup?.controls?.dob?.value);
+    this.formGroup.controls['age'].setValue(age);
   }
   get qrCodeContent() {
     if (!this.isEditPatient) {

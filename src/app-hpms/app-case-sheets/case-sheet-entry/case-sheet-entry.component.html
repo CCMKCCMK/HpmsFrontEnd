@@ -27,20 +27,105 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
+      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Date of Birth'"
+        [selectedDate]="selectedDob" (dateChange)="dobChange($event)">
+      </hpms-custom-date-picker>
+    </div>
+    <div class="clr-col-md-4">
       <clr-input-container>
-        <label>Patient Unique Id</label>
-        <input clrInput placeholder="Patient Unique Id" type="text" formControlName="patientCsUniqId" />
+        <label>Age</label>
+        <input clrInput placeholder="Age" type="text" readonly formControlName="age" />
       </clr-input-container>
     </div>
     <div class="clr-col-md-4">
-      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'File Date'"
+      <clr-select-container>
+        <label>Select a Gender</label>
+        <select clrSelect name="options" [(ngModel)]="selectedGender" formControlName="sex">
+          <option value="-1">None</option>
+          <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
+        </select>
+        <clr-control-error *ngIf="!formGroup.controls['sex'].valid && formGroup.controls['sex'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-select-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-textarea-container>
+        <label>Address</label>
+        <textarea clrTextarea placeholder="Address" formControlName="address"></textarea>
+        <clr-control-error *ngIf="!formGroup.controls['address'].valid && formGroup.controls['address'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-textarea-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>District</label>
+        <input clrInput placeholder="District" type="text" formControlName="district" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>State</label>
+        <input clrInput placeholder="State" type="text" formControlName="state" />
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Height</label>
+        <input clrInput placeholder="Height" type="number" formControlName="height" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Weight</label>
+        <input clrInput placeholder="Weight" type="number" formControlName="weight" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <clr-select-container>
+        <label>Existing Disorder</label>
+        <select clrSelect name="options" [(ngModel)]="selectedDisorder" formControlName="patientAddictedTo">
+          <option value="-1">None</option>
+          <option *ngFor="let item of addictedList" [ngValue]="item">{{ item }}</option>
+        </select>
+      </clr-select-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label>Alergic To</label>
+        <input clrInput placeholder="Allergic To" type="text" formControlName="allergicTo" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-6">
+      <clr-input-container>
+        <label>Service</label>
+        <input clrInput placeholder="Service" type="text" formControlName="service" />
+      </clr-input-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Patient Unique Id/OP Id</label>
+        <input clrInput placeholder="Patient Unique Id/OP Id" type="text" formControlName="patientCsUniqId" />
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Date & Time'"
         [selectedDate]="selectedFileDate" (dateChange)="fileDateChange($event)">
       </hpms-custom-date-picker>
     </div>
     <div class="clr-col-md-4">
       <clr-textarea-container>
-        <label>Description</label>
-        <textarea clrTextarea placeholder="Description" formControlName="description"></textarea>
+        <label>Diagnosis</label>
+        <textarea clrTextarea placeholder="Diagnosis" formControlName="description"></textarea>
       </clr-textarea-container>
     </div>
   </div>

@@ -15,14 +15,19 @@ import { PatientCaseSheetService } from '../services/patient-case-sheet.service'
   providers: [PatientCaseSheetService]
 })
 export class CaseSheetEntryComponent implements OnInit {
-  formGroup: UntypedFormGroup;
-  data: PatientCaseSheet = <PatientCaseSheet>{};
-  selectedFileDate: any;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
   }
   @Output() closeEdit = new EventEmitter<boolean>();
+  formGroup: UntypedFormGroup;
+  data: PatientCaseSheet = <PatientCaseSheet>{};
+  selectedFileDate: any;
+  selectedDob: any;
+  selectedGender: string;
+  selectedDisorder: string;
+  genderList: String[] = [];
+  addictedList: String[] = [];
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private patientCaseSheetService: PatientCaseSheetService,
@@ -33,10 +38,15 @@ export class CaseSheetEntryComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.genderList = this.patientCaseSheetService.genders;
+    this.addictedList = this.patientCaseSheetService.addictedToList;
     this.createForm();
     this.loadDefaults();
   }
   editDataForm() {
+    this.selectedGender = this.data?.sex;
+    const selectedDob = this.data?.dob;
+    this.selectedDob = this.fieldHelperService.formatDateValue(selectedDob);
     this.selectedFileDate = this.fieldHelperService.formatDateValue(this.data?.fileDate);
     this.formGroup.controls['name'].setValue(this.data?.name);
     this.formGroup.controls['csid'].setValue(this.data?.csid);
@@ -45,6 +55,17 @@ export class CaseSheetEntryComponent implements OnInit {
     this.formGroup.controls['description'].setValue(this.data?.description);
     this.formGroup.controls['patientCsUniqId'].setValue(this.data?.patientCsUniqId);
     this.formGroup.controls['fileDate'].setValue(this.selectedFileDate);
+    this.formGroup.controls['fileDate'].setValue(this.selectedFileDate);
+    this.formGroup.controls['age'].setValue(this.data?.age);
+    this.formGroup.controls['sex'].setValue(this.data?.sex);
+    this.formGroup.controls['address'].setValue(this.data?.address);
+    this.formGroup.controls['district'].setValue(this.data?.district);
+    this.formGroup.controls['state'].setValue(this.data?.state);
+    this.formGroup.controls['height'].setValue(this.data?.height);
+    this.formGroup.controls['weight'].setValue(this.data?.weight);
+    this.formGroup.controls['patientAddictedTo'].setValue(this.data?.patientAddictedTo);
+    this.formGroup.controls['allergicTo'].setValue(this.data?.allergicTo);
+    this.formGroup.controls['service'].setValue(this.data?.service);
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getPatientCaseSheetForm();
@@ -58,6 +79,20 @@ export class CaseSheetEntryComponent implements OnInit {
     if (this.formGroup?.controls) {
       this.formGroup.controls['fileDate'].setValue($event);
     }
+  }
+
+  dobChange($event) {
+    this.selectedDob = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['dob'].setValue($event);
+      setTimeout(() => {
+        this.calculateAge();
+      });
+    }
+  }
+  calculateAge() {
+    var age = this.fieldHelperService.calculateAge(this.formGroup?.controls?.dob?.value);
+    this.formGroup.controls['age'].setValue(age);
   }
   onSubmit(data: PatientCaseSheet) {
     if (!this.formGroup.valid || !this.data) {

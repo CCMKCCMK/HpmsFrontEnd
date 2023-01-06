@@ -44,4 +44,17 @@ export class FieldHelperService {
     }
     return null;
   }
+
+  calculateAge(dateValue) {
+    if (dateValue) {
+      var today = new Date();
+      var birthDate = new Date(dateValue);
+      var age = today.getFullYear() - birthDate.getFullYear();
+      var m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age -= 1;
+      }
+      return age;
+    }
+  }
 }
