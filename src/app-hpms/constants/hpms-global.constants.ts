@@ -1,5 +1,5 @@
 export const HpmsGlobalConstant = {
-  requiredAlert: 'app.message.requiredMsg',
+  requiredAlert: 'Required Field *',
   editorConfig: {
     toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
     heading: {

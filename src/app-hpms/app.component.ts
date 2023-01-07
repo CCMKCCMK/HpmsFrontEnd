@@ -39,7 +39,6 @@ export class AppComponent implements OnInit {
       setTimeout(() => {
         this.helperService.enableChatWindow();
       }, 1000);
-      this.helperService.redirectToURL(this.menuService.defaultRoute);
       return;
     }
     if (!this.hasActiveToken) {

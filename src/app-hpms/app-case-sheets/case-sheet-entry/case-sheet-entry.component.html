@@ -1,4 +1,4 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+<form class="clr-form" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
     <clr-icon shape="floppy"></clr-icon> Save
   </button>
@@ -6,7 +6,7 @@
     <div class="clr-col-md-4">
       <clr-input-container>
         <label>Name</label>
-        <input clrInput placeholder="Name" type="text" formControlName="name" />
+        <input clrInput placeholder="Name" size="25" type="text" formControlName="name" />
         <clr-control-error *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
@@ -15,13 +15,13 @@
     <div class="clr-col-md-4">
       <clr-input-container>
         <label>Patient Id</label>
-        <input clrInput placeholder="Patient Id" type="text" formControlName="patientid" />
+        <input clrInput placeholder="Patient Id" size="25" type="text" formControlName="patientid" />
       </clr-input-container>
     </div>
     <div class="clr-col-md-4">
       <clr-input-container>
         <label>Contact</label>
-        <input clrInput placeholder="Contact" type="text" formControlName="contact" />
+        <input clrInput placeholder="Contact" size="25" type="text" formControlName="contact" />
       </clr-input-container>
     </div>
   </div>
@@ -34,7 +34,7 @@
     <div class="clr-col-md-4">
       <clr-input-container>
         <label>Age</label>
-        <input clrInput placeholder="Age" type="text" readonly formControlName="age" />
+        <input clrInput placeholder="Age" size="25" type="text" readonly formControlName="age" />
       </clr-input-container>
     </div>
     <div class="clr-col-md-4">
@@ -63,7 +63,7 @@
     <div class="clr-col-md-4">
       <clr-input-container>
         <label>District</label>
-        <input clrInput placeholder="District" type="text" formControlName="district" />
+        <input clrInput placeholder="District" size="25" type="text" formControlName="district" />
         <clr-control-error *ngIf="!formGroup.controls['district'].valid && formGroup.controls['district'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
@@ -72,7 +72,7 @@
     <div class="clr-col-md-4">
       <clr-input-container>
         <label>State</label>
-        <input clrInput placeholder="State" type="text" formControlName="state" />
+        <input clrInput placeholder="State" size="25" type="text" formControlName="state" />
       </clr-input-container>
     </div>
   </div>
@@ -100,36 +100,40 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
-      <clr-input-container>
-        <label>Alergic To</label>
-        <input clrInput placeholder="Allergic To" type="text" formControlName="allergicTo" />
-      </clr-input-container>
+    <div class="clr-col-md-4">
+      <clr-textarea-container class="clr-col-md-12">
+        <label>Allergic To</label>
+        <textarea clrTextarea placeholder="Allergic To" formControlName="allergicTo"></textarea>
+      </clr-textarea-container>
     </div>
-    <div class="clr-col-md-6">
-      <clr-input-container>
+    <div class="clr-col-md-4">
+      <clr-textarea-container class="clr-col-md-12">
         <label>Service</label>
-        <input clrInput placeholder="Service" type="text" formControlName="service" />
-      </clr-input-container>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Patient Unique Id/OP Id</label>
-        <input clrInput placeholder="Patient Unique Id/OP Id" type="text" formControlName="patientCsUniqId" />
-      </clr-input-container>
-    </div>
-    <div class="clr-col-md-4">
-      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Date & Time'"
-        [selectedDate]="selectedFileDate" (dateChange)="fileDateChange($event)">
-      </hpms-custom-date-picker>
+        <textarea clrTextarea placeholder="Service" formControlName="service"></textarea>
+      </clr-textarea-container>
     </div>
     <div class="clr-col-md-4">
       <clr-textarea-container>
         <label>Diagnosis</label>
         <textarea clrTextarea placeholder="Diagnosis" formControlName="description"></textarea>
       </clr-textarea-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <clr-input-container>
+        <label>Patient Unique Id/OP Id</label>
+        <input clrInput placeholder="Patient Unique Id/OP Id" size="20" type="text" formControlName="patientCsUniqId" />
+        <clr-control-error
+          *ngIf="!formGroup.controls['patientCsUniqId'].valid && formGroup.controls['patientCsUniqId'].touched">
+          {{ getErrorMessage() }}
+        </clr-control-error>
+      </clr-input-container>
+    </div>
+    <div class="clr-col-md-4">
+      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Date & Time'"
+        [selectedDate]="selectedFileDate" (dateChange)="fileDateChange($event)">
+      </hpms-custom-date-picker>
     </div>
   </div>
 </form>
