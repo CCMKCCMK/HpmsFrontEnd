@@ -1,12 +1,10 @@
-<div class="clr-control-container app-select-container" *ngIf="dataSource && dataSource.length > 0">
-  <div class="clr-input-wrapper">
-    <label class="app-select-font">{{placeHolder}}</label>
-    <ng-select class="app-select-position" [items]="dataSource" appendTo="body" bindLabel="{{ optionKeys.textField }}"
-      bindValue="{{ optionKeys.valueField }}" (change)="onChange($event)" [multiple]="allowMultiSelect"
-      [(ngModel)]="selectedItem" [searchable]="true" [virtualScroll]="true" [clearable]="true">
-      <ng-template ng-option-tmp let-item="item">
-        <div [title]="item[optionKeys.textField]">{{ item[optionKeys.textField] }}</div>
-      </ng-template>
-    </ng-select>
-  </div>
+<div class=" app-select-container" *ngIf="dataSource && dataSource.length > 0">
+  <ng-select class="app-select-position" [placeholder]="placeHolder" [items]="dataSource" appendTo="body"
+    bindLabel="{{ optionKeys.textField }}" bindValue="{{ optionKeys.valueField }}" (change)="onChange($event)"
+    [multiple]="allowMultiSelect" [(ngModel)]="selectedItem" [searchable]="true" [virtualScroll]="true"
+    [clearable]="true">
+    <ng-template ng-option-tmp let-item="item">
+      <div [title]="item[optionKeys.textField]">{{ item[optionKeys.textField] }}</div>
+    </ng-template>
+  </ng-select>
 </div>

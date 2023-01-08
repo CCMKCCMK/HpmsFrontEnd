@@ -1,5 +1,6 @@
 @import '../node_modules/ng-snotify/styles/material.scss';
-@import '~@ng-select/ng-select/themes/default.theme.css';
+@import '~@ng-select/ng-select/themes/material.theme.css';
+@import '~@angular/cdk/overlay-prebuilt.css';
 $fa-font-path: '~font-awesome/fonts';
 @import '~font-awesome/scss/font-awesome';
 

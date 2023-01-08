@@ -1,20 +1,17 @@
-.app-select-position {
-  width: 94%;
-  bottom: 0.4rem;
-  border-bottom: 1px solid slategrey;
-}
-:host::ng-deep {
-  .ng-select {
-    .ng-select-container {
-      border: none !important;
-      border-radius: 0 !important;
-    }
-  }
-}
 .app-select-font {
   font-weight: bold;
   font-size: 0.65rem;
 }
-.app-select-container {
-  width: 94%;
+:host::ng-deep {
+  .ng-select {
+    .ng-select-container {
+      .ng-value-container {
+        .ng-placeholder {
+          font-weight: bold;
+          color: black;
+          font-size: 0.65rem;
+        }
+      }
+    }
+  }
 }

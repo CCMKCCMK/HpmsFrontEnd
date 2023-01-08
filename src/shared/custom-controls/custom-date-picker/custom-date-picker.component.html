@@ -2,5 +2,5 @@
   <label title="{{dateFormat}}">{{ placeholder }}</label>
   <input title="{{dateFormat}}" [attr.disabled]="disableDate ? true : null" autocomplete="off" clrInput
     [(ngModel)]="selectedDate" class="txt-date " placeholder="{{ placeholder }}" [dpDayPicker]="datePickerConfig"
-    (close)="onModelValueChange()" />
+    theme="dp-material" (close)="onModelValueChange()" />
 </clr-input-container>
