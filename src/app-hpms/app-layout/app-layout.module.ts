@@ -11,7 +11,6 @@ import { AccountModule } from 'app-hpms/app-accounts/account.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { HpmsNavbarComponent } from './hpms-navbar/hpms.navbar.component';
 import { VerticalNavBarComponent } from './vertical-nav-bar/vertical-nav-bar.component';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 const components = [
   HpmsFooterComponent,
   HpmsNavbarComponent,
@@ -21,7 +20,7 @@ const components = [
   DataValidatorComponent
 ];
 @NgModule({
-  imports: [CommonModule, RouterModule, ClarityModule, AppHpmsQrCodeModule, AccountModule, TranslateModule, AppJqUiWidgetsModule],
+  imports: [CommonModule, RouterModule, ClarityModule, AppHpmsQrCodeModule, AccountModule, TranslateModule],
   declarations: components,
   exports: components
 })

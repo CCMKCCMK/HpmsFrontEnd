@@ -1,3 +1,2 @@
-<jqxEditor #hpmsTextEditor [width]="getWidth" [height]="400" [toolbarPosition]="'top'" [tools]="tools"
-  [createCommand]="createCommand" (onChange)="Change($event)">
-</jqxEditor>
+<angular-editor [config]="richTextEditorConfig.editorConfig" [(ngModel)]="htmlContent"
+  (ngModelChange)="onHtmlOutput($event)"></angular-editor>

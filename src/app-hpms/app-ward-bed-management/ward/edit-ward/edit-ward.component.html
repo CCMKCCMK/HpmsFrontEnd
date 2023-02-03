@@ -1,76 +1,78 @@
-<jqxSplitter #mainSplitter [width]="getWidth" [height]="500"
-    [panels]="[{ size: '20%', collapsible: false },{ size: '80%', collapsible: false }]">
-    <div class="splitter-panel split-panel-margin">
-        <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-            <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
-            </button>
-            <clr-select-container>
-                <label>Select Block</label>
-                <select clrSelect name="blockid" (change)="hospitalBlockChange($event.target)"
-                    [ngModelOptions]="{ standalone: true }" [(ngModel)]="selectedBlock">
-                    <option value="-1">None</option>
-                    <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }}
-                    </option>
-                </select>
-            </clr-select-container>
-            <clr-select-container>
-                <label>Select Floor</label>
-                <select clrSelect name="floorid" (change)="hospitalFloorChange($event.target)"
-                    [ngModelOptions]="{ standalone: true }" [(ngModel)]="selectedFloor">
-                    <option value="-1">None</option>
-                    <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}
-                    </option>
-                </select>
-            </clr-select-container>
-            <clr-input-container>
-                <label>Ward Name/No</label>
-                <input clrInput placeholder="Ward Name/No" type="text" formControlName="wardname" />
-                <clr-control-error
-                    *ngIf="!formGroup.controls['wardname'].valid && formGroup.controls['wardname'].touched">
-                    {{ getErrorMessage() | translate }}
-                </clr-control-error>
-            </clr-input-container>
-            <clr-select-container>
-                <label>Ward Type</label>
-                <select clrSelect name="wardtype" formControlName="wardtype" [(ngModel)]="selectedWardType">
-                    <option *ngFor="let item of enumKeys" [ngValue]="item">{{ wardTypes[item] }}
-                    </option>
-                </select>
-            </clr-select-container>
-            <clr-input-container>
-                <label>Max Beds</label>
-                <input clrInput placeholder="Maximum Beds" [attr.disabled]="isEdit ? true : null" type="number"
-                    formControlName="maxbeds" />
-                <clr-control-error
-                    *ngIf="!formGroup.controls['maxbeds'].valid && formGroup.controls['maxbeds'].touched">
-                    {{ getErrorMessage() | translate }}
-                </clr-control-error>
-            </clr-input-container>
-            <clr-input-container *ngIf="isEdit">
-                <label>Additional Beds</label>
-                <input clrInput placeholder="Additional Beds" type="number" (keyup)="addNewBeds($event.target.value)" />
-            </clr-input-container>
-            <clr-input-container>
-                <label>Charge Per Day</label>
-                <input clrInput placeholder="Charge Per Day" type="number" formControlName="chargeperday" />
-                <clr-control-error
-                    *ngIf="!formGroup.controls['chargeperday'].valid && formGroup.controls['chargeperday'].touched">
-                    {{ getErrorMessage() | translate }}
-                </clr-control-error>
-            </clr-input-container>
-            <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required
-                    [(ngModel)]="isActive" />
-                <label>Is Active</label>
-            </clr-toggle-wrapper>
-        </form>
-    </div>
-    <div class="splitter-panel split-panel-margin">
-        <div *ngIf="editBeds">
-            <hpms-edit-bed [editBeds]="true" [selectedBlock]="selectedBlock" [selectedFloor]="selectedFloor"
-                [selectedWard]="wardId" [maxBeds]="maxBeds" [wardType]="wardType" [chargePerDay]="chargePerDay">
-            </hpms-edit-bed>
+<fieldset class="form-fs-border">
+    <div class="clr-row">
+        <div class="clr-col-md-6">
+            <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+                <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+                    <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+                </button>
+                <clr-select-container>
+                    <label>Select Block</label>
+                    <select clrSelect name="blockid" (change)="hospitalBlockChange($event.target)"
+                        [ngModelOptions]="{ standalone: true }" [(ngModel)]="selectedBlock">
+                        <option value="-1">None</option>
+                        <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }}
+                        </option>
+                    </select>
+                </clr-select-container>
+                <clr-select-container>
+                    <label>Select Floor</label>
+                    <select clrSelect name="floorid" (change)="hospitalFloorChange($event.target)"
+                        [ngModelOptions]="{ standalone: true }" [(ngModel)]="selectedFloor">
+                        <option value="-1">None</option>
+                        <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}
+                        </option>
+                    </select>
+                </clr-select-container>
+                <clr-input-container>
+                    <label>Ward Name/No</label>
+                    <input clrInput placeholder="Ward Name/No" type="text" formControlName="wardname" />
+                    <clr-control-error
+                        *ngIf="!formGroup.controls['wardname'].valid && formGroup.controls['wardname'].touched">
+                        {{ getErrorMessage() | translate }}
+                    </clr-control-error>
+                </clr-input-container>
+                <clr-select-container>
+                    <label>Ward Type</label>
+                    <select clrSelect name="wardtype" formControlName="wardtype" [(ngModel)]="selectedWardType">
+                        <option *ngFor="let item of enumKeys" [ngValue]="item">{{ wardTypes[item] }}
+                        </option>
+                    </select>
+                </clr-select-container>
+                <clr-input-container>
+                    <label>Max Beds</label>
+                    <input clrInput placeholder="Maximum Beds" [attr.disabled]="isEdit ? true : null" type="number"
+                        formControlName="maxbeds" />
+                    <clr-control-error
+                        *ngIf="!formGroup.controls['maxbeds'].valid && formGroup.controls['maxbeds'].touched">
+                        {{ getErrorMessage() | translate }}
+                    </clr-control-error>
+                </clr-input-container>
+                <clr-input-container *ngIf="isEdit">
+                    <label>Additional Beds</label>
+                    <input clrInput placeholder="Additional Beds" type="number"
+                        (keyup)="addNewBeds($event.target.value)" />
+                </clr-input-container>
+                <clr-input-container>
+                    <label>Charge Per Day</label>
+                    <input clrInput placeholder="Charge Per Day" type="number" formControlName="chargeperday" />
+                    <clr-control-error
+                        *ngIf="!formGroup.controls['chargeperday'].valid && formGroup.controls['chargeperday'].touched">
+                        {{ getErrorMessage() | translate }}
+                    </clr-control-error>
+                </clr-input-container>
+                <clr-toggle-wrapper>
+                    <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required
+                        [(ngModel)]="isActive" />
+                    <label>Is Active</label>
+                </clr-toggle-wrapper>
+            </form>
+        </div>
+        <div class="clr-col-md-6">
+            <div *ngIf="editBeds">
+                <hpms-edit-bed [editBeds]="true" [selectedBlock]="selectedBlock" [selectedFloor]="selectedFloor"
+                    [selectedWard]="wardId" [maxBeds]="maxBeds" [wardType]="wardType" [chargePerDay]="chargePerDay">
+                </hpms-edit-bed>
+            </div>
         </div>
     </div>
-</jqxSplitter>
+</fieldset>

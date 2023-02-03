@@ -24,7 +24,6 @@ import { OpscheduledPatientsComponent } from './available-patients/opscheduled-p
 import { AvailablePatientsComponent } from './available-patients/available-patients.component';
 import { PatientOperationTheaterMapComponent } from './patient-operation-theater-map/patient-operation-theater-map.component';
 import { PatientOperationTheaterMapEditComponent } from './patient-operation-theater-map/patient-operation-theater-map-edit/patient-operation-theater-map-edit.component';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 const modules = [
   CommonModule,
   FormsModule,
@@ -32,8 +31,7 @@ const modules = [
   CustomControlsModule,
   AppLayoutModule,
   AppWardBedManagementRoutingModule,
-  TranslateModule,
-  AppJqUiWidgetsModule
+  TranslateModule
 ];
 
 const components = [

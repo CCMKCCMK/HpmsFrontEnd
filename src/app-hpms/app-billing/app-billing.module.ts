@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -28,6 +27,6 @@ const componentDec = [
 @NgModule({
   declarations: componentDec,
   exports: componentDec,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, TranslateModule, AppJqUiWidgetsModule]
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, TranslateModule]
 })
 export class AppBillingModule {}

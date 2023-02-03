@@ -20,7 +20,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CustomDatePickerComponent } from './custom-date-picker/custom-date-picker.component';
 import { AccessControlDirective } from './custom-directives/access-control-directive';
 import { DpDatePickerModule } from 'ng2-date-picker';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
+import { DashboardWidgetCardComponent } from './dashboard-widget-card/dashboard-widget-card.component';
 
 @NgModule({
   declarations: [
@@ -37,7 +37,8 @@ import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
     CameraFileUploadComponent,
     SignaturePadComponent,
     CustomDatePickerComponent,
-    AccessControlDirective
+    AccessControlDirective,
+    DashboardWidgetCardComponent
   ],
   imports: [
     CommonModule,
@@ -47,8 +48,7 @@ import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
     ClarityModule,
     SnotifyModule,
     TranslateModule,
-    DpDatePickerModule,
-    AppJqUiWidgetsModule
+    DpDatePickerModule
   ],
   providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],
   exports: [
@@ -65,7 +65,8 @@ import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
     CameraFileUploadComponent,
     SignaturePadComponent,
     CustomDatePickerComponent,
-    AccessControlDirective
+    AccessControlDirective,
+    DashboardWidgetCardComponent
   ]
 })
 export class CustomControlsModule {}

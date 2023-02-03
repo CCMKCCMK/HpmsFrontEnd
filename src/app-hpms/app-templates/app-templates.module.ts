@@ -14,7 +14,6 @@ import { MedicalBillTemplateComponent } from './components/view-medical-bill-tem
 import { ViewMedicalBillTemplateComponent } from './components/view-medical-bill-template/view-medical-bill-template.component';
 import { ViewLaboratoryBillTemplateComponent } from './components/view-laboratory-bill-template/view-laboratory-bill-template.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
 
 @NgModule({
@@ -37,8 +36,7 @@ import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
     AppTemplatesRoutingModule,
     AppBillingModule,
     AppAdminModule,
-    TranslateModule,
-    AppJqUiWidgetsModule
+    TranslateModule
   ]
 })
 export class AppTemplatesModule {}

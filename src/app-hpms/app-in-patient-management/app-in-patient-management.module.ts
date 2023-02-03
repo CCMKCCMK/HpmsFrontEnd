@@ -15,7 +15,6 @@ import { PatientMtpComponent } from './patient-mtp/patient-mtp.component';
 import { PatientMtpEditComponent } from './patient-mtp/patient-mtp-edit/patient-mtp-edit.component';
 import { PatientNurseMapComponent } from './patient-nurse-map/patient-nurse-map.component';
 import { EditPatientNurseMapComponent } from './patient-nurse-map/edit-patient-nurse-map/edit-patient-nurse-map.component';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 import { PatientManagementComponent } from './patient-management/patient-management.component';
 import { PatientRegistrationComponent } from './patient-management/patient-registration/patient-registration.component';
 import { BookingCalendarComponent } from './patient-management/view-bookings/booking-calendar/booking-calendar.component';
@@ -43,7 +42,6 @@ const modules = [
   AppLayoutModule,
   TranslateModule,
   AppRichTextEditorModule,
-  AppJqUiWidgetsModule,
   AppBillingModule
 ];
 

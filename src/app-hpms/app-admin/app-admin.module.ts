@@ -22,7 +22,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SupportedServicesComponent } from './hospital-management/supported-services/supported-services.component';
 import { EditSupportedServicesComponent } from './hospital-management/supported-services/edit-supported-services/edit-supported-services.component';
 import { BillEntityTypeConfigComponent } from './prescription-management/bill-entity-type-config/bill-entity-type-config.component';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 
 const modules = [
   CommonModule,
@@ -31,8 +30,7 @@ const modules = [
   CustomControlsModule,
   AppLayoutModule,
   AppAdminRouteConfigModule,
-  TranslateModule,
-  AppJqUiWidgetsModule
+  TranslateModule
 ];
 const components = [
   AdminComponent,

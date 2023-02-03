@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 import { DashboardWidgetComponent } from './dashboard-widget/dashboard-widget.component';
 import { DashboardViewComponent } from './dashboard-view/dashboard-view.component';
 import { DashboardService } from './services/dashboard.service';
@@ -21,7 +20,6 @@ const componentDec = [DashboardHomeComponent, DashboardWidgetComponent, Dashboar
     CustomControlsModule,
     AppLayoutModule,
     TranslateModule,
-    AppJqUiWidgetsModule,
     AppDashboardRoutingModule
   ],
   providers: [DashboardService]

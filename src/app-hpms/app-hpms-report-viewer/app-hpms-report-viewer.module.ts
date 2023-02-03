@@ -10,7 +10,6 @@ import { AppPatientReportModule } from './app-patient-report/app-patient-report.
 import { AppPharmacyReportModule } from './app-pharmacy-report/app-pharmacy-report.module';
 import { ClarityModule } from '@clr/angular';
 import { TranslateModule } from '@ngx-translate/core';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 
 @NgModule({
   declarations: [ReportViewerHomeComponent],
@@ -25,8 +24,7 @@ import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
     AppLaboratoryReportModule,
     AppPatientReportModule,
     AppPharmacyReportModule,
-    TranslateModule,
-    AppJqUiWidgetsModule
+    TranslateModule
   ]
 })
 export class AppHpmsReportViewerModule {}

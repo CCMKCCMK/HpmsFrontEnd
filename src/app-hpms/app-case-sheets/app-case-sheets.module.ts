@@ -6,18 +6,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppCaseSheetsRoutingModule } from './app-case-sheets-routing.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 import { CaseSheetDetailsComponent } from './case-sheet-details/case-sheet-details.component';
 import { ViewCaseSheetDetailsComponent } from './case-sheet-details/view-case-sheet-details/view-case-sheet-details.component';
-const modules = [
-  CommonModule,
-  FormsModule,
-  ReactiveFormsModule,
-  CustomControlsModule,
-  AppCaseSheetsRoutingModule,
-  TranslateModule,
-  AppJqUiWidgetsModule
-];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppCaseSheetsRoutingModule, TranslateModule];
 const components = [ViewCaseSheetsComponent, CaseSheetEntryComponent, CaseSheetDetailsComponent, ViewCaseSheetDetailsComponent];
 @NgModule({
   declarations: components,

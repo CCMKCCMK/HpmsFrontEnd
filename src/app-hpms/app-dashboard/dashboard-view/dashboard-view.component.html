@@ -10,37 +10,19 @@
     <ng-container *ngIf="isAdmin || isSpecialUser">
         <ng-container *ngTemplateOutlet="paitentBedCounts"></ng-container>
         <ng-container *ngTemplateOutlet="billCounts"></ng-container>
+
         <div class="clr-row">
             <div class="clr-col-md-4">
-                <div class="card card-5">
-                    <div class="card-block">
-                        <h4 class="card-title">Expired Medicine List</h4>
-                        <hr />
-                        <jqxListBox [width]="'100%'" [height]='181' [source]='expiredMedicineList'>
-                        </jqxListBox>
-                    </div>
-                </div>
-                <div class="clr-col-md-4"></div>
+                <hpms-dashboard-widget-card [title]="'Expired Medicine List'"
+                    [source]='expiredMedicineList'></hpms-dashboard-widget-card>
             </div>
             <div class="clr-col-md-4">
-                <div class="card card-5">
-                    <div class="card-block">
-                        <h4 class="card-title">New Admissions</h4>
-                        <hr />
-                        <jqxListBox [width]="'100%'" [height]='181' [source]='newAdmissionList'>
-                        </jqxListBox>
-                    </div>
-                </div>
+                <hpms-dashboard-widget-card [title]="'New Admissions'"
+                    [source]='newAdmissionList'></hpms-dashboard-widget-card>
             </div>
             <div class="clr-col-md-4">
-                <div class="card card-5">
-                    <div class="card-block">
-                        <h4 class="card-title">Patients MTP</h4>
-                        <hr />
-                        <jqxListBox [width]="'100%'" [height]='181' [source]='mtpInfoList'>
-                        </jqxListBox>
-                    </div>
-                </div>
+                <hpms-dashboard-widget-card [title]="'Patients MTP'"
+                    [source]='mtpInfoList'></hpms-dashboard-widget-card>
             </div>
 
         </div>
@@ -49,24 +31,12 @@
         <ng-container *ngTemplateOutlet="paitentBedCounts"></ng-container>
         <div class="clr-row">
             <div class="clr-col-md-6">
-                <div class="card card-5">
-                    <div class="card-block">
-                        <h4 class="card-title">New Admissions</h4>
-                        <hr />
-                        <jqxListBox [width]="'100%'" [height]='181' [source]='newAdmissionList'>
-                        </jqxListBox>
-                    </div>
-                </div>
+                <hpms-dashboard-widget-card [title]="'New Admissions'"
+                    [source]='newAdmissionList'></hpms-dashboard-widget-card>
             </div>
             <div class="clr-col-md-6">
-                <div class="card card-5">
-                    <div class="card-block">
-                        <h4 class="card-title">Patients MTP</h4>
-                        <hr />
-                        <jqxListBox [width]="'100%'" [height]='181' [source]='mtpInfoList'>
-                        </jqxListBox>
-                    </div>
-                </div>
+                <hpms-dashboard-widget-card [title]="'Patients MTP'"
+                    [source]='mtpInfoList'></hpms-dashboard-widget-card>
             </div>
 
         </div>

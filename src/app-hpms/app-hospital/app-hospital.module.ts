@@ -21,7 +21,6 @@ import { EditPatientLabTestBookingComponent } from './patient-lab-test-booking/e
 import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
 import { AppPatientBillModule } from 'app-hpms/app-patient-bill/app-patient-bill.module';
 import { AppInPatientManagementModule } from 'app-hpms/app-in-patient-management/app-in-patient-management.module';
-import { AppJqUiWidgetsModule } from '@shared/app-jquiwidgets.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -39,8 +38,7 @@ const modules = [
   AppHpmsQrCodeModule,
   TranslateModule,
   AppInPatientManagementModule,
-  AppPatientBillModule,
-  AppJqUiWidgetsModule
+  AppPatientBillModule
 ];
 const components = [
   HpmsHomeComponent,
