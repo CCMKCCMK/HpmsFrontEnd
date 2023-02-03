@@ -66,7 +66,9 @@ export class LoginComponent implements OnInit {
   get emailIsAlreadyUsingError() {
     return this.languageService.translate('accounts.login.errMessage5');
   }
-
+  get isValidForm() {
+    return this.formGroup.valid;
+  }
   onSubmit(userLogin: UserLogin) {
     if (!this.formGroup.valid) {
       return;

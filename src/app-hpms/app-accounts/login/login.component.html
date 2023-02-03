@@ -1,39 +1,25 @@
-<ng-container *ngTemplateOutlet="loginForm"></ng-container>
-<ng-template #loginForm>
-  <div class="wrapper">
-    <div class="container">
-      <div class="col-left">
-        <div class="login-text">
-          <h2>POIGAI</h2>
-          <p>
-            A digital solution to solve complex real world problem in managing hospital and patient details.
-          </p>
-        </div>
-      </div>
-      <div class="col-right">
-        <div class="login-form">
-          <h2>Login</h2>
-          <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-            <p>
-              <input type="email" clrInput name="email" placeholder="{{'accounts.login.lblUsername'|translate}}"
-                formControlName="username" />
-            </p>
-            <p>
-              <clr-password-container>
-                <label class="clr-sr-only">{{"accounts.login.lblPassword"|translate}}</label>
-                <input type="password" name="password" clrPassword
-                  placeholder="{{'accounts.login.lblPassword'|translate}}" formControlName="password" />
-              </clr-password-container>
-            </p>
-            <p>
-              <button type="submit" class="btn btn-primary">{{"accounts.login.btnSignIn"|translate}}</button>
-            </p>
-          </form>
-        </div>
-      </div>
-    </div>
-    <div class="credit">
-      <div innerHTML="{{'accounts.login.headerWelcome' | translate:param}}"></div>
-    </div>
+<div class="container">
+  <h2>POIGAI</h2>
+  <div class="intro-text">
+    <h3>Sign in</h3>
+    <p>A digital solution to solve complex real world problem in managing hospital and patient details.</p>
   </div>
-</ng-template>
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="inputs">
+      <div class="input">
+        <input type="email" name="email" formControlName="username" />
+        <label for="email">
+          Email
+        </label>
+      </div>
+      <div class="input">
+        <input type="password" formControlName="password" />
+        <label for="password">
+          Password
+        </label>
+      </div>
+    </div>
+    <button type="submit" [disabled]="isValidForm?null:true">{{"accounts.login.btnSignIn"|translate}}</button>
+  </form>
+  <p class="join-link">Welcome to VIGO Health Care</p>
+</div>
