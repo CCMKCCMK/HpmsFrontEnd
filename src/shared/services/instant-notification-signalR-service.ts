@@ -6,6 +6,7 @@ import { SignalRNotificationResponse } from '@shared/models/signalR-notification
 import { SnackBarService } from './snack.bar.service';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { ConfigService } from './config-service';
+import { Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -15,11 +16,12 @@ export class InstantNotificationSignalRService {
   private loginUser: string = '';
   constructor(private helperService: HelperService, private snackBarService: SnackBarService, private configService: ConfigService) {}
 
-  initialize() {
+  initialize(): Observable<any> {
     this.loginUser = this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
     this.createConnection();
     this.registerOnServerEvents();
     this.startConnection();
+    return of({});
   }
 
   public stop() {

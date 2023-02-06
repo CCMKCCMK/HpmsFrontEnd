@@ -15,6 +15,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
 import { HeaderMenuService } from 'app-hpms/app-layout/services/header-menu.service';
 import { AppSettingsService } from 'app-hpms/services/app-settings.service';
+import { delay } from 'rxjs/internal/operators/delay';
 
 @Injectable()
 export class LoginService {
@@ -88,7 +89,6 @@ export class LoginService {
         map(menus => {
           this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(menus));
           setTimeout(() => {
-            this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
             if (this.menuService.defaultRoute === GlobalConstant.loginRoute) {
               this.helperService.disableChatWindow();
             } else {
@@ -103,9 +103,12 @@ export class LoginService {
           }
           this.helperService.disableChatWindow();
           return this.helperService.catchHttpError(err, '');
-        })
+        }),
+        delay(500),
+        concatMap(() => this.appSettingsService.initApplicationSettings()),
+        concatMap(() => this.instantNotificationSignalRService.initialize())
       )
-      .subscribe();
+      .subscribe(() => this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome));
   }
   unLock(userLogin: UserLogin) {
     return this.baseService.get(ApiUrl.unlock + userLogin.username).pipe(
@@ -124,10 +127,6 @@ export class LoginService {
     this.helperService.setLocalStorage(StorageKey.UserRole, responseData?.role);
     this.helperService.setLocalStorage(StorageKey.UserName, responseData?.userName);
     this.helperService.setLocalStorage(StorageKey.IsRootUser, responseData?.isRootUser);
-    setTimeout(() => {
-      this.appSettingsService.initApplicationSettings();
-      this.instantNotificationSignalRService.initialize();
-    }, 500);
   }
   private showLockedMessage() {
     this.snackBarService.errorNotificationUniversel(
