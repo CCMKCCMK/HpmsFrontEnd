@@ -3,10 +3,12 @@ import { Injectable } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { AppDateFormatt } from 'app-hpms/constants/App.Enums';
 import { CompareBy } from '@shared/constants/compare-by.enum';
+import { AppSettingsService } from 'app-hpms/services/app-settings.service';
 
 @Injectable({ providedIn: 'root' })
 export class FieldHelperService {
   private datePipe = new DatePipe('en-Us');
+  constructor(private appSettingsService: AppSettingsService) {}
   get dateControlConfig(): DateFieldConfig {
     const fieldConfig: DateFieldConfig = {
       fieldMinDate: this.formatDateValue(new Date(1950, 1, 1)),
@@ -19,11 +21,18 @@ export class FieldHelperService {
     dateValue.setDate(dateValue.getDate() + days);
     return this.datePipe.transform(dateValue, AppDateFormatt.ESTYYY);
   }
-  formatDateValue(dateValue: any) {
+
+  formatDateValueToEst(dateValue: any) {
     if (!dateValue) {
       return dateValue;
     }
     return this.datePipe.transform(dateValue, AppDateFormatt.EST);
+  }
+  formatDateValue(dateValue: any) {
+    if (!dateValue) {
+      return dateValue;
+    }
+    return this.datePipe.transform(dateValue, this.appSettingsService?.applicationSettings?.displayDateFormat);
   }
   formatFixedPoint(num: number, places?: number): number {
     if (!num) {
@@ -36,8 +45,8 @@ export class FieldHelperService {
     return Math.round(num * factor) / factor;
   }
   compareDate(startDate: any, endDate: any, compareBy: CompareBy): any {
-    startDate = Date.parse(this.formatDateValue(startDate));
-    endDate = Date.parse(this.formatDateValue(endDate));
+    startDate = Date.parse(this.formatDateValueToEst(startDate));
+    endDate = Date.parse(this.formatDateValueToEst(endDate));
     switch (compareBy) {
       case CompareBy.GreaterThan:
         return endDate > startDate;

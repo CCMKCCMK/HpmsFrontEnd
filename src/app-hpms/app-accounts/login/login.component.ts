@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { environment } from '@environments/environment';
+import { AppSettingsService } from 'app-hpms/services/app-settings.service';
 import { LanguageService } from '@shared/services/language.service';
 import { emailregex } from 'app-hpms/constants/App.Constants';
 import { UserLogin } from '../model/user-login';

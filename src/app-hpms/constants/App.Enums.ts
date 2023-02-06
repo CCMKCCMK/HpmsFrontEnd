@@ -132,7 +132,7 @@ export enum AppDateFormatt {
   IST = 'dd-MM-yyyy',
   EST = 'MM-dd-yyyy',
   ESTYYY = 'yyyy-MM-dd',
-  ESTWithTime = 'MM/dd/yyyy HH:mm:ss'
+  ESTWithTime = 'MM-dd-yyyy HH:mm:ss'
 }
 export enum PrintConfig {
   DefaultFontSize = '8'

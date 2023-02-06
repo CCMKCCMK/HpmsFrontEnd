@@ -10,6 +10,10 @@
         "displayName": "Contact"
       },
       {
+        "name": "fileDate",
+        "displayName": "Date"
+      },
+      {
         "name": "description",
         "displayName": "Description"
       }

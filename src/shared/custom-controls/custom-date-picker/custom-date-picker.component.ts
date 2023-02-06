@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Extension } from '@shared/extensions/extension';
+import { AppSettingsService } from 'app-hpms/services/app-settings.service';
 import { AppDateFormatt } from 'app-hpms/constants/App.Enums';
 import { CustomControlValueAccessor } from '../custom-control-value-accessor';
 import { CustomDatePicker } from './model/custom-date-picker.model';
@@ -28,6 +29,9 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Input() alloWTimeStamp: boolean = true;
   @Output() dateChange = new EventEmitter();
   private _datePickerConfig: CustomDatePicker;
+  constructor(private appSettingsService: AppSettingsService) {
+    super();
+  }
   ngOnInit() {
     this.initDefaultConfig();
   }
@@ -40,7 +44,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     return this._datePickerConfig;
   }
   get dateFormat() {
-    return AppDateFormatt.EST;
+    return this.appSettingsService?.applicationSettings?.displayDateFormat;
   }
   private initDefaultConfig() {
     if (!this._datePickerConfig) {
@@ -49,7 +53,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
         closeOnSelect: true,
         minDate: this.min,
         maxDate: this.max,
-        format: 'yyyy-MM-DD'
+        format: this.appSettingsService?.applicationSettings?.displayDateFormat
       };
       if (this.appendTo) {
         this._datePickerConfig['appendTo'] = this.appendTo;

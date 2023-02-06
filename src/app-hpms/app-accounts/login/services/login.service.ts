@@ -14,6 +14,7 @@ import { InstantNotificationSignalRService } from '@shared/services/instant-noti
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
 import { HeaderMenuService } from 'app-hpms/app-layout/services/header-menu.service';
+import { AppSettingsService } from 'app-hpms/services/app-settings.service';
 
 @Injectable()
 export class LoginService {
@@ -25,7 +26,8 @@ export class LoginService {
     private snackBarService: SnackBarService,
     private menuService: MenuService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
-    private screenPermissionValidatorService: ScreenPermissionValidatorService
+    private screenPermissionValidatorService: ScreenPermissionValidatorService,
+    private appSettingsService: AppSettingsService
   ) {}
   checkPassword(control) {
     const enteredPassword = control.value;
@@ -123,6 +125,7 @@ export class LoginService {
     this.helperService.setLocalStorage(StorageKey.UserName, responseData?.userName);
     this.helperService.setLocalStorage(StorageKey.IsRootUser, responseData?.isRootUser);
     setTimeout(() => {
+      this.appSettingsService.initApplicationSettings();
       this.instantNotificationSignalRService.initialize();
     }, 500);
   }

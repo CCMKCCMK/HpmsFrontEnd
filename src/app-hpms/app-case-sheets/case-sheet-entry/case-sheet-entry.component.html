@@ -4,31 +4,38 @@
   </button>
   <div class="clr-row">
     <div class="clr-col-md-4">
+      <hpms-app-select-search [dataSource]="allPatients" [optionKeys]="{ textField: 'text', valueField: 'value' }"
+        [defaultSelectedItem]="selectedPatientValue" [placeHolder]="'Select Patient'"
+        (OnSelectedItemChange)="OnSelectedPatientChange($event)">
+      </hpms-app-select-search>
+
+    </div>
+    <div class="clr-col-md-3">
       <clr-input-container>
         <label>Name</label>
-        <input clrInput placeholder="Name" size="25" type="text" formControlName="name" />
+        <input clrInput placeholder="Name" size="20" type="text" formControlName="name" />
         <clr-control-error *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
           {{ getErrorMessage() }}
         </clr-control-error>
       </clr-input-container>
     </div>
-    <div class="clr-col-md-4">
+    <!-- <div class="clr-col-md-2">
       <clr-input-container>
         <label>Patient Id</label>
-        <input clrInput placeholder="Patient Id" size="25" type="text" formControlName="patientid" />
+        <input clrInput placeholder="Patient Id" size="10" type="text" formControlName="patientid" />
       </clr-input-container>
-    </div>
-    <div class="clr-col-md-4">
+    </div> -->
+    <div class="clr-col-md-2">
       <clr-input-container>
         <label>Contact</label>
-        <input clrInput placeholder="Contact" size="25" type="text" formControlName="contact" />
+        <input clrInput placeholder="Contact" size="12" type="text" formControlName="contact" />
       </clr-input-container>
     </div>
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Date of Birth'"
-        [selectedDate]="selectedDob" (dateChange)="dobChange($event)">
+      <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Date of Birth'" [selectedDate]="selectedDob"
+        (dateChange)="dobChange($event)">
       </hpms-custom-date-picker>
     </div>
     <div class="clr-col-md-4">
@@ -61,19 +68,22 @@
       </clr-textarea-container>
     </div>
     <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>District</label>
-        <input clrInput placeholder="District" size="25" type="text" formControlName="district" />
-        <clr-control-error *ngIf="!formGroup.controls['district'].valid && formGroup.controls['district'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+      <clr-select-container>
+        <label>Select a District</label>
+        <select clrSelect name="options" [(ngModel)]="selectedDistrict" formControlName="district">
+          <option value="-1">None</option>
+          <option *ngFor="let item of districts" [ngValue]="item">{{ item }}</option>
+        </select>
+      </clr-select-container>
     </div>
     <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>State</label>
-        <input clrInput placeholder="State" size="25" type="text" formControlName="state" />
-      </clr-input-container>
+      <clr-select-container>
+        <label>Select State</label>
+        <select clrSelect name="options" [(ngModel)]="selectedState" formControlName="state">
+          <option value="-1">None</option>
+          <option *ngFor="let item of states" [ngValue]="item">{{ item }}</option>
+        </select>
+      </clr-select-container>
     </div>
   </div>
   <div class="clr-row">
@@ -90,13 +100,10 @@
       </clr-input-container>
     </div>
     <div class="clr-col-md-4">
-      <clr-select-container>
-        <label>Existing Disorder</label>
-        <select clrSelect name="options" [(ngModel)]="selectedDisorder" formControlName="patientAddictedTo">
-          <option value="-1">None</option>
-          <option *ngFor="let item of addictedList" [ngValue]="item">{{ item }}</option>
-        </select>
-      </clr-select-container>
+      <hpms-app-select-search [dataSource]="allDiagnostics"
+        [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }" [defaultSelectedItem]="selectedDisorder"
+        [placeHolder]="'Existing Disorder'" (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
+      </hpms-app-select-search>
     </div>
   </div>
   <div class="clr-row">

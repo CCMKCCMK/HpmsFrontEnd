@@ -4,6 +4,7 @@
 }
 :host::ng-deep {
   .ng-select {
+    padding-bottom: 0 !important;
     .ng-select-container {
       .ng-value-container {
         .ng-placeholder {
@@ -14,4 +15,7 @@
       }
     }
   }
+}
+.app-select-container {
+  margin-top: 0.3rem;
 }

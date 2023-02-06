@@ -1,10 +1,17 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
+import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { Disease } from 'app-hpms/app-admin/prescription-management/disease/Disease';
+import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
+import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
+import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { DropDownSettingsService } from 'app-hpms/services/dropdown-settings.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { forkJoin } from 'rxjs';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
 import { PatientCaseSheetService } from '../services/patient-case-sheet.service';
 
@@ -26,31 +33,43 @@ export class CaseSheetEntryComponent implements OnInit {
   selectedDob: any;
   selectedGender: string;
   selectedDisorder: string;
-  genderList: String[] = [];
-  addictedList: String[] = [];
+  selectedDistrict: string;
+  selectedState: string;
+  selectedPatientValue: string;
+  genderList: string[] = [];
+  allDiagnostics: Disease[] = [];
+  districts: string[] = [];
+  states: string[] = [];
+  allPatients: PatientDropdown[] = [];
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private patientCaseSheetService: PatientCaseSheetService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private fieldHelperService: FieldHelperService
+    private adminDashboardService: AdminDashboardService,
+    private fieldHelperService: FieldHelperService,
+    private drowpdownSettingsService: DropDownSettingsService,
+    private patientRegistrationService: PatientRegistrationService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.caseSheets);
   }
 
   ngOnInit() {
     this.genderList = this.patientCaseSheetService.genders;
-    this.addictedList = this.patientCaseSheetService.addictedToList;
     this.createForm();
     this.loadDefaults();
   }
   editDataForm() {
     this.selectedGender = this.data?.sex;
     const selectedDob = this.data?.dob;
+    this.selectedDistrict = this.data?.district;
+    this.selectedState = this.data?.state;
+    this.selectedDisorder = this.data?.patientAddictedTo;
+    this.selectedPatientValue = this.data?.patientid;
     this.selectedDob = this.fieldHelperService.formatDateValue(selectedDob);
     this.selectedFileDate = this.fieldHelperService.formatDateValue(this.data?.fileDate);
     this.formGroup.controls['name'].setValue(this.data?.name);
     this.formGroup.controls['csid'].setValue(this.data?.csid);
-    this.formGroup.controls['patientid'].setValue(this.data?.patientid);
+    this.formGroup.controls['patientid'].setValue(this.selectedPatientValue);
     this.formGroup.controls['contact'].setValue(this.data?.contact);
     this.formGroup.controls['description'].setValue(this.data?.description);
     this.formGroup.controls['patientCsUniqId'].setValue(this.data?.patientCsUniqId);
@@ -59,11 +78,11 @@ export class CaseSheetEntryComponent implements OnInit {
     this.formGroup.controls['age'].setValue(this.data?.age);
     this.formGroup.controls['sex'].setValue(this.data?.sex);
     this.formGroup.controls['address'].setValue(this.data?.address);
-    this.formGroup.controls['district'].setValue(this.data?.district);
-    this.formGroup.controls['state'].setValue(this.data?.state);
+    this.formGroup.controls['district'].setValue(this.selectedDistrict);
+    this.formGroup.controls['state'].setValue(this.selectedState);
     this.formGroup.controls['height'].setValue(this.data?.height);
     this.formGroup.controls['weight'].setValue(this.data?.weight);
-    this.formGroup.controls['patientAddictedTo'].setValue(this.data?.patientAddictedTo);
+    this.formGroup.controls['patientAddictedTo'].setValue(this.selectedDisorder);
     this.formGroup.controls['allergicTo'].setValue(this.data?.allergicTo);
     this.formGroup.controls['service'].setValue(this.data?.service);
   }
@@ -91,8 +110,23 @@ export class CaseSheetEntryComponent implements OnInit {
     }
   }
   calculateAge() {
-    var age = this.fieldHelperService.calculateAge(this.formGroup?.controls?.dob?.value);
-    this.formGroup.controls['age'].setValue(age);
+    const dobValue = this.formGroup?.controls?.dob?.value;
+    if (dobValue) {
+      var age = this.fieldHelperService.calculateAge(dobValue);
+      this.formGroup.controls['age'].setValue(age);
+    }
+  }
+  OnSelectedDiseaseChange($event: Disease) {
+    if ($event) {
+      this.formGroup.controls['patientAddictedTo'].setValue($event?.diseaseId);
+    }
+  }
+
+  OnSelectedPatientChange($event: PatientDropdown) {
+    if ($event) {
+      this.formGroup.controls['patientid'].setValue($event.value);
+      this.formGroup.controls['name'].setValue($event.text);
+    }
   }
   onSubmit(data: PatientCaseSheet) {
     if (!this.formGroup.valid || !this.data) {
@@ -110,6 +144,17 @@ export class CaseSheetEntryComponent implements OnInit {
     return this.data?.csid;
   }
   private loadDefaults() {
+    forkJoin([
+      this.drowpdownSettingsService.loadSettings(),
+      this.adminDashboardService.getDiseases(),
+      this.patientRegistrationService.getPatientList()
+    ]).subscribe(responseData => {
+      this.districts = responseData[0]?.districts;
+      this.states = responseData[0].states;
+      const diseaseNames = responseData[1];
+      this.allDiagnostics = diseaseNames;
+      this.allPatients = Extension.isValidObject(responseData[2]) ? responseData[2] : undefined;
+    });
     if (this.data && this.data.csid > 0) {
       this.editDataForm();
     }

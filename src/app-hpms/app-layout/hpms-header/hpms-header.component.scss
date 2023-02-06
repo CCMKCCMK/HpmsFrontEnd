@@ -1,6 +1,9 @@
 :host::ng-deep {
   .header {
     cursor: pointer !important;
+    .header-nav {
+      display: flex !important;
+    }
   }
 }
 .header-icon-color {
