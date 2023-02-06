@@ -97,16 +97,16 @@ export class LoginService {
           }, 500);
         }),
         concatMap(() => this.screenPermissionValidatorService.initOnLoad()),
+        delay(500),
+        concatMap(() => this.appSettingsService.initApplicationSettings()),
+        concatMap(() => this.instantNotificationSignalRService.initialize()),
         catchError(err => {
           if (err?.status !== 0) {
             this.inValidAttemptCount++;
           }
           this.helperService.disableChatWindow();
           return this.helperService.catchHttpError(err, '');
-        }),
-        delay(500),
-        concatMap(() => this.appSettingsService.initApplicationSettings()),
-        concatMap(() => this.instantNotificationSignalRService.initialize())
+        })
       )
       .subscribe(() => this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome));
   }
