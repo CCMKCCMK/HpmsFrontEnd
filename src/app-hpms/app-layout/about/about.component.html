@@ -1,8 +1,9 @@
 <clr-modal [clrModalOpen]="opened" [clrModalClosable]="false" [clrModalStaticBackdrop]="true" [clrModalSize]="'lg'">
   <h4 class="modal-title">About {{ productName }} {{ version }}</h4>
-  <div class="modal-body">
+  <div class="modal-body" *ngIf="opened">
     <p class="about-text">
-      Vigo health is the trusted web app to manage hospital and patient information, storing health records to keep track of all patient
+      Vigo health is the trusted web app to manage hospital and patient information, storing health records to keep
+      track of all patient
       details in centralised system .
     </p>
     <p class="about-text">Highly secure system to manage Pateint prescription,medical bill,laboratory bill...etc .</p>

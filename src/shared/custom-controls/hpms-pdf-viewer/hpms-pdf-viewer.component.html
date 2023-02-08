@@ -1,5 +1,5 @@
 <clr-modal [clrModalOpen]="showPdf" [clrModalClosable]="false" [clrModalStaticBackdrop]="true" [clrModalSize]="'xl'">
-  <div class="modal-body">
+  <div class="modal-body" *ngIf="showPdf">
     <iframe width="100%" height="580" [src]="url | safe: 'resourceUrl'"></iframe>
   </div>
   <div class="modal-footer">

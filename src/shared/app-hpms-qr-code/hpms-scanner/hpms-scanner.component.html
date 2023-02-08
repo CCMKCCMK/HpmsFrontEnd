@@ -6,11 +6,11 @@
     <clr-icon aria-hidden="true" shape="qr-code"></clr-icon>
     Scan QR Code
   </h4>
-  <div class="modal-body">
+  <div class="modal-body" *ngIf="scannerEnabled && opened">
     <!-- <zxing-scanner #scanner *ngIf="scannerEnabled" [enable]="scannerEnabled" (camerasNotFound)="camerasNotFoundHandler($event)"
       [autofocusEnabled]="'true'" (scanSuccess)="scanSuccessHandler($event)" (scanError)="scanErrorHandler($event)"
       (scanFailure)="scanFailureHandler($event)" (scanComplete)="scanCompleteHandler($event)"
       [formats]="allowedFormats"></zxing-scanner> -->
-    <zxing-scanner #scanner *ngIf="scannerEnabled && opened" (scanSuccess)="scanSuccessHandler($event)"></zxing-scanner>
+    <zxing-scanner #scanner (scanSuccess)="scanSuccessHandler($event)"></zxing-scanner>
   </div>
 </clr-modal>

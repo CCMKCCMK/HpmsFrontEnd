@@ -1,12 +1,7 @@
-<clr-modal
-  [(clrModalOpen)]="open"
-  [clrModalClosable]="false"
-  [clrModalSize]="'lg'"
-  [clrModalStaticBackdrop]="true"
-  class="permission-error"
->
+<clr-modal [(clrModalOpen)]="open" [clrModalClosable]="false" [clrModalSize]="'lg'" [clrModalStaticBackdrop]="true"
+  class="permission-error">
   <h4 class="modal-title">Access Denied</h4>
-  <div class="modal-body">
+  <div class="modal-body" *ngIf="open">
     <p>
       <clr-icon aria-hidden="true" shape="ban" class="ban-icon-image"></clr-icon>
     </p>

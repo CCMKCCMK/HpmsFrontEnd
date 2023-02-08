@@ -1,17 +1,16 @@
-<clr-modal class="ui-dialog" [(clrModalOpen)]="showPopup" [clrModalClosable]="false">
-    <h3 class="modal-title">{{ title }}</h3>
-    <div class="modal-body">
-      <p>
-        <strong [innerHTML]="message"></strong>
-      </p>
-    </div>
-    <div class="modal-footer">
-      <button #cancel type="button" class="btn btn-outline" (click)="onCancelClick($event)">
+<clr-modal [(clrModalOpen)]="showPopup" [clrModalClosable]="false">
+  <h3 class="modal-title">{{ title }}</h3>
+  <div class="modal-body" *ngIf="showPopup">
+    <p>
+      <strong [innerHTML]="message"></strong>
+    </p>
+  </div>
+  <div class="modal-footer">
+    <button #cancel type="button" class="btn btn-outline" (click)="onCancelClick($event)">
       Cancel
-      </button>
-      <button #ok type="button" class="btn btn-primary" pctrAutoFocus (click)="onOkClick($event)">
-       Ok
-      </button>
-    </div>
-  </clr-modal>
-  
+    </button>
+    <button #ok type="button" class="btn btn-primary" pctrAutoFocus (click)="onOkClick($event)">
+      Ok
+    </button>
+  </div>
+</clr-modal>
