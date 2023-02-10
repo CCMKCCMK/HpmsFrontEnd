@@ -65,14 +65,14 @@
                       </hpms-app-select-search>
                     </td>
                     <td class="details-input-column-one">
-                      <clr-input-container>
+                      <clr-input-container style="margin-top: 2.2rem !important;">
                         <input class="details-input-value-one" [(ngModel)]="quantity"
                           [ngModelOptions]="{ standalone: true }" clrInput placeholder="Quantity" type="number"
                           min="1" />
                       </clr-input-container>
                     </td>
                     <td class="presc-column">
-                      <clr-select-container class="frequency-margin">
+                      <clr-select-container class="frequency-margin mrgn-bill-item-select">
                         <select clrSelect name="frequency" [(ngModel)]="selectedFrequency"
                           [ngModelOptions]="{ standalone: true }">
                           <option value="-1" selected>None</option>
@@ -82,14 +82,14 @@
                       </clr-select-container>
                     </td>
                     <td class="presc-column">
-                      <clr-textarea-container class="instruction-margin">
+                      <clr-textarea-container class="instruction-margin mrgn-bill-item-input">
                         <textarea clrTextarea placeholder="Instructions" [(ngModel)]="instructions"
                           [ngModelOptions]="{ standalone: true }"></textarea>
                       </clr-textarea-container>
                     </td>
                     <td class="btn-remove-column">
-                      <button type="button" title="Add new Drug" class="btn btn-sm btn-primary-outline pull-right"
-                        (click)="addDrug()">
+                      <button type="button" title="Add new Drug"
+                        class="btn btn-sm btn-primary-outline pull-right mrgn-bill-item-btn" (click)="addDrug()">
                         <clr-icon shape="plus"></clr-icon>
                         Add New Drug
                       </button>

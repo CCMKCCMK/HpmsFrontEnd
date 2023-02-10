@@ -60,15 +60,15 @@
                         </hpms-app-select-search>
                       </td>
                       <td class="details-input-column-one">
-                        <clr-input-container>
+                        <clr-input-container class="mrgn-bill-item-input">
                           <input clrInput class="details-input-value-one" placeholder="Quantity" type="number"
                             (input)="calculateMedicinePrice()" [(ngModel)]="quantity"
                             [ngModelOptions]="{ standalone: true }" />
                         </clr-input-container>
                       </td>
                       <td class="btn-remove-column">
-                        <button type="button" title="Add new Drug" class="btn btn-sm btn-primary pull-right"
-                          (click)="addRowItem()">
+                        <button type="button" title="Add new Drug"
+                          class="btn btn-sm btn-primary pull-right mrgn-bill-item-btn" (click)="addRowItem()">
                           <clr-icon shape="plus"></clr-icon>
                           Add New Drug
                         </button>

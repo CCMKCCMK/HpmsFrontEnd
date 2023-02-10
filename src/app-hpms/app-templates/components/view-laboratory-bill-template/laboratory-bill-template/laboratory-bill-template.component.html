@@ -18,7 +18,8 @@
                   <clr-input-container>
                     <label>Name</label>
                     <input clrInput placeholder="Name" type="text" formControlName="templateName" />
-                    <clr-control-error *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched">
+                    <clr-control-error
+                      *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched">
                       {{ getErrorMessage() }}
                     </clr-control-error>
                   </clr-input-container>
@@ -31,28 +32,20 @@
                   <table class="table">
                     <tbody>
                       <td class="item-Select-column">
-                        <hpms-app-select-search
-                          [dataSource]="allTests"
-                          [optionKeys]="optionKeys"
-                          (OnSelectedItemChange)="OnSelectedTestItemChange($event)"
-                        >
+                        <hpms-app-select-search [dataSource]="allTests" [optionKeys]="optionKeys"
+                          (OnSelectedItemChange)="OnSelectedTestItemChange($event)">
                         </hpms-app-select-search>
                       </td>
                       <td class="details-input-column-one">
-                        <clr-input-container>
-                          <input
-                            clrInput
-                            class="details-input-value-one"
-                            placeholder="Test Result"
-                            type="text"
-                            formControlName="testResult"
-                            (input)="calculateTestPrice()"
-                            [ngModelOptions]="{ standalone: true }"
-                          />
+                        <clr-input-container class="mrgn-bill-item-input">
+                          <input clrInput class="details-input-value-one" placeholder="Test Result" type="text"
+                            formControlName="testResult" (input)="calculateTestPrice()"
+                            [ngModelOptions]="{ standalone: true }" />
                         </clr-input-container>
                       </td>
                       <td class="btn-remove-column">
-                        <button type="button" title="Add new Test" class="btn btn-sm btn-primary pull-right" (click)="addRowItem()">
+                        <button type="button" title="Add new Test"
+                          class="btn btn-sm btn-primary pull-right mrgn-bill-item-btn" (click)="addRowItem()">
                           <clr-icon shape="plus"></clr-icon>
                           Add New Test
                         </button>
@@ -73,14 +66,11 @@
                       </tr>
                     </thead>
                     <tbody formArrayName="laboratoryBillDetailTemplates">
-                      <tr *ngFor="let item of laboratoryBillDetailTemplates.controls; let pointIndex = index" [formGroupName]="pointIndex">
+                      <tr *ngFor="let item of laboratoryBillDetailTemplates.controls; let pointIndex = index"
+                        [formGroupName]="pointIndex">
                         <td class="btn-remove-column">
-                          <button
-                            type="button"
-                            title="Remove Test"
-                            class="btn btn-icon btn-danger-outline"
-                            (click)="deleteRowItem(pointIndex)"
-                          >
+                          <button type="button" title="Remove Test" class="btn btn-icon btn-danger-outline"
+                            (click)="deleteRowItem(pointIndex)">
                             <clr-icon shape="times-circle"></clr-icon>
                           </button>
                         </td>
