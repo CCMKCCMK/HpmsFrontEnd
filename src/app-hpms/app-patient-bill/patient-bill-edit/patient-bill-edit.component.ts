@@ -12,17 +12,14 @@ import { of } from 'rxjs';
 import { concatMap, tap } from 'rxjs/operators';
 import { PatientIntrimBillPrint } from '../model/patient-intrim-bill-print-model';
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
-import {
-  PatientIntrimBIllPrintService,
-  PatientIntrimBIllPrintService as PatientIntrimBillPrintService
-} from '../services/patient-intrim-bill-print-helper-service';
+import { PatientIntrimBillPrintService } from '../services/patient-intrim-bill-print-helper-service';
 import { PatientIntrimBillService } from '../services/patient-intrim-bill.service';
 
 @Component({
   selector: 'hpms-patient-bill-edit',
   templateUrl: './patient-bill-edit.component.html',
   styleUrls: ['./patient-bill-edit.component.scss'],
-  providers: [PatientIntrimBillService, BillEntityTypeConfigService, PatientIntrimBIllPrintService]
+  providers: [PatientIntrimBillService, BillEntityTypeConfigService, PatientIntrimBillPrintService]
 })
 export class PatientBillEditComponent implements OnInit {
   @Input() set patientId(value: number) {

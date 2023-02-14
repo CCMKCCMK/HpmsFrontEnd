@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { Extension } from '@shared/extensions/extension';
 import { ExcelService } from '@shared/services/excel.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
+import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { QueryFilterAttribute, RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpdel';
@@ -17,25 +20,55 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   selectedAppointmentDate: string = '';
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
   patientIntrimBillReport: PatientIntrimBillReport[] = [];
+  allPatients: PatientDropdown[] = [];
+  selectedPatientValue: string;
+  private _showNewBill = false;
+  private _displayIntrimBillItems = false;
   constructor(
     private fieldHelperService: FieldHelperService,
     private excelService: ExcelService,
     private patientIntrimBillService: PatientIntrimBillService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private patientRegistrationService: PatientRegistrationService
   ) {
     super();
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientIntrimReport);
   }
 
   ngOnInit(): void {
+    this.patientRegistrationService.getPatientList().subscribe(patientDdl => {
+      this.allPatients = Extension.isValidObject(patientDdl) ? patientDdl : undefined;
+    });
     this.defineGridConfig();
   }
   appointmentDateChange($event) {
+    this.resetBillDefault();
     this.selectedAppointmentDate = $event;
   }
   searchItems() {
+    this.resetBillDefault();
     this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date(this.selectedAppointmentDate));
     this.loadReport();
+  }
+
+  OnSelectedPatientChange($event: PatientDropdown) {
+    if ($event) {
+      this.selectedPatientValue = $event.value;
+      this._displayIntrimBillItems = true;
+    }
+  }
+  addNewIntrimBill() {
+    this._showNewBill = true;
+    this._displayIntrimBillItems = false;
+  }
+
+  addNewBill($event) {
+    if ($event.target.checked) {
+      this._showNewBill = false;
+    }
+    setTimeout(() => {
+      this._showNewBill = $event.target.checked;
+    }, 500);
   }
   loadReport() {
     this.patientIntrimBillReport = [];
@@ -43,8 +76,23 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
       .getIntrimBillReport(this.selectedAppointmentDate)
       .subscribe(data => (this.patientIntrimBillReport = data));
   }
+  get showNewBill(): boolean {
+    return this._showNewBill;
+  }
+  set showNewBill(value: boolean) {
+    this._showNewBill = value;
+  }
+  get selectedPatientId(): number {
+    return this.selectedPatientValue ? parseInt(this.selectedPatientValue) : 0;
+  }
+  get billAppointmentDate() {
+    return this.fieldHelperService.formatDateValue(new Date());
+  }
   get hasGridData(): boolean {
     return this.patientIntrimBillReport?.length > 0;
+  }
+  get displayIntrimBillItems() {
+    return this._displayIntrimBillItems;
   }
   get grandTotal(): number {
     let total = 0.0;
@@ -55,7 +103,9 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
       return total;
     }
   }
-
+  onModalClose($event) {
+    this.resetBillDefault();
+  }
   exportToExcel() {
     if (this.columnDefinition?.length > 0 && this.patientIntrimBillReport?.length > 0) {
       const execlConfig = this.patientIntrimBillService.getExcelConfig(
@@ -71,5 +121,9 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
     this.patientIntrimBillService.getReportGridSettings().subscribe(columnConfig => {
       this.columnDefinition = columnConfig;
     });
+  }
+  private resetBillDefault() {
+    this._showNewBill = false;
+    this._displayIntrimBillItems = false;
   }
 }

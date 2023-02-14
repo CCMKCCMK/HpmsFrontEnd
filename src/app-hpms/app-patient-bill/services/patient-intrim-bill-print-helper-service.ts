@@ -11,7 +11,7 @@ import { HospitalManagementService } from 'app-hpms/app-admin/hospital-managemen
 import { PatientIntrimBillPrint } from '../model/patient-intrim-bill-print-model';
 
 @Injectable({ providedIn: 'root' })
-export class PatientIntrimBIllPrintService {
+export class PatientIntrimBillPrintService {
   private printData: PrintData = <PrintData>{
     detailsWidth: ['*', 'auto', 'auto', 'auto']
   };

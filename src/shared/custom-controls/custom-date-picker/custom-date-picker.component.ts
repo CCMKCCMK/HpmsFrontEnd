@@ -20,7 +20,9 @@ import { CustomDatePicker } from './model/custom-date-picker.model';
 })
 export class CustomDatePickerComponent extends CustomControlValueAccessor implements OnInit {
   @Input() isRequired: boolean = false;
-  @Input() selectedDate: any;
+  @Input() set selectedDate(value: any) {
+    this._selectedDate = value;
+  }
   @Input() min: any;
   @Input() max: any;
   @Input() placeholder: string;
@@ -29,6 +31,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Input() alloWTimeStamp: boolean = true;
   @Output() dateChange = new EventEmitter();
   private _datePickerConfig: CustomDatePicker;
+  private _selectedDate: any;
   constructor(private appSettingsService: AppSettingsService) {
     super();
   }
@@ -45,6 +48,9 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   }
   get dateFormat() {
     return this.appSettingsService?.applicationSettings?.displayDateFormat;
+  }
+  get selectedDate() {
+    return this._selectedDate;
   }
   private initDefaultConfig() {
     if (!this._datePickerConfig) {

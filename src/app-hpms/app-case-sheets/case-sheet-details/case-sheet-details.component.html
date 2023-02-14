@@ -18,11 +18,11 @@
                     </clr-control-error>
                 </clr-input-container>
             </div>
-            <div class="clr-col-md-4">
+            <!-- <div class="clr-col-md-4">
                 <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Document Date'"
                     [selectedDate]="selectedDocumentDate" (dateChange)="documentDateChange($event)">
                 </hpms-custom-date-picker>
-            </div>
+            </div> -->
             <div class="clr-col-md-4">
                 <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Upload Date'"
                     [selectedDate]="selectedUploadDate" (dateChange)="uploadDateChange($event)">
@@ -49,8 +49,7 @@
                     <button type="button" class="btn btn-icon" (click)="fileInput.click()">
                         <clr-icon shape="upload"></clr-icon>
                     </button>
-                    <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file"
-                        id="file" />
+                    <input hidden (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
                     <img class="logo-preview logo-margin" [src]="urlData" *ngIf="urlData" />
                 </div>
                 <hpms-camera-file-upload *ngIf="useCameraUpload" [displayVideo]="useCameraUpload"

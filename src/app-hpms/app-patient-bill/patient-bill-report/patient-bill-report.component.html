@@ -1,6 +1,6 @@
 <div class="clr-row">
     <div class="clr-col-md-6">
-        <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Appointment Date'"
+        <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Intrim Bill Date'"
             [selectedDate]="selectedAppointmentDate" (dateChange)="appointmentDateChange($event)">
         </hpms-custom-date-picker>
     </div>
@@ -12,6 +12,14 @@
             *ngIf="patientIntrimBillReport && patientIntrimBillReport.length > 0" (click)="exportToExcel()">
             <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
         </button>
+    </div>
+</div>
+<div class="clr-row">
+    <div class="clr-col-md-12">
+        <clr-toggle-wrapper class="pull-right">
+            <input type="checkbox" clrToggle name="showNewBill" (change)="addNewBill($event)" />
+            <label>Add New Bill</label>
+        </clr-toggle-wrapper>
     </div>
 </div>
 <hr *ngIf="hasGridData" />
@@ -35,3 +43,20 @@
         No records found
     </div>
 </div>
+<hpms-sliding-modal *ngIf="showNewBill" [modalId]="'intrimBillNew'" [displayModal]="showNewBill"
+    [modalTitle]="'New Intrim Bill'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <hpms-app-select-search [dataSource]="allPatients" [optionKeys]="{ textField: 'text', valueField: 'value' }"
+                [defaultSelectedItem]="selectedPatientValue" [placeHolder]="'Select Patient'"
+                (OnSelectedItemChange)="OnSelectedPatientChange($event)">
+            </hpms-app-select-search>
+        </div>
+    </div>
+    <div class="clr-row" *ngIf="displayIntrimBillItems">
+        <div class="clr-col-md-12">
+            <hpms-patient-bill-edit [patientId]="selectedPatientId" [bookingId]="0"
+                [appointmentDate]="billAppointmentDate"></hpms-patient-bill-edit>
+        </div>
+    </div>
+</hpms-sliding-modal>

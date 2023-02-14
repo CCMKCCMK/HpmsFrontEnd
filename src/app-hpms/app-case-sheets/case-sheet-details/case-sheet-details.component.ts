@@ -23,7 +23,7 @@ export class CaseSheetDetailsComponent {
     }
   }
   selectedUploadDate: any;
-  selectedDocumentDate: any;
+  // selectedDocumentDate: any;
   fileData: any;
   urlData: any;
   data: PatientCaseSheetDetails = <PatientCaseSheetDetails>{};
@@ -55,14 +55,16 @@ export class CaseSheetDetailsComponent {
         this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
         return;
       }
+
       data.urlData = null;
       data.capturedImages = this.cameraCapturedImages;
       data.fileName = data.name + '.png';
     } else {
-      if (!this.urlData || this.fileName) {
+      if (!this.urlData || !this.fileName) {
         this.snackBarService.errorNotification('', PatientCaseSheetConstant.message.error.noCaseSheetsFound);
         return;
       }
+      data['leafDate'] = new Date().toDateString();
       data.urlData = this.urlData;
       data.capturedImages = null;
       data.fileName = this.fileName;
@@ -72,12 +74,12 @@ export class CaseSheetDetailsComponent {
       this.formGroup.reset(this.formGroup.value);
     });
   }
-  documentDateChange($event) {
-    this.selectedDocumentDate = $event;
-    if (this.formGroup?.controls) {
-      this.formGroup.controls['leafDate'].setValue($event);
-    }
-  }
+  // documentDateChange($event) {
+  //   this.selectedDocumentDate = $event;
+  //   if (this.formGroup?.controls) {
+  //     this.formGroup.controls['leafDate'].setValue($event);
+  //   }
+  // }
 
   uploadDateChange($event) {
     this.selectedUploadDate = $event;
@@ -113,7 +115,7 @@ export class CaseSheetDetailsComponent {
     }
     const mimeType = files[0].type;
     this.fileName = files[0]?.name;
-    const supportedFileTypes = ['image', 'pdf'];
+    const supportedFileTypes = ['image', 'pdf', 'zip'];
     const hasSupportedFile = supportedFileTypes.find(x => mimeType.indexOf(x) > -1);
     if (!hasSupportedFile) {
       this.snackBarService.errorNotification('Case Sheet', 'Only images & pdfs are supported.');

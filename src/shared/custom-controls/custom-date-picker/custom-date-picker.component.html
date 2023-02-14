@@ -1,6 +1,6 @@
 <clr-input-container>
   <label title="{{dateFormat}}">{{ placeholder }}</label>
-  <input title="{{dateFormat}}" [attr.disabled]="disableDate ? true : null" autocomplete="off" clrInput
-    [(ngModel)]="selectedDate" class="txt-date " placeholder="{{ placeholder }}" [dpDayPicker]="datePickerConfig"
-    theme="dp-material" (close)="onModelValueChange()" />
+  <input [attr.disabled]="disableDate ? true : null" autocomplete="off" clrInput [(ngModel)]="selectedDate"
+    class="txt-date " placeholder="{{ dateFormat }}" [dpDayPicker]="datePickerConfig" theme="dp-material"
+    (close)="onModelValueChange()" />
 </clr-input-container>
