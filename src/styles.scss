@@ -3,6 +3,24 @@
 @import '~@angular/cdk/overlay-prebuilt.css';
 $fa-font-path: '~font-awesome/fonts';
 @import '~font-awesome/scss/font-awesome';
+@import 'tailwindcss/base';
+@layer base {
+  /* Override default scroll width & look */
+  ::-webkit-scrollbar {
+    @apply w-1;
+  }
+
+  ::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 6px #cbcbcd;
+    -webkit-box-shadow: inset 0 0 6px #cbcbcd;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #a1a1a4;
+  }
+}
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
 
 .main-container {
   height: auto;
