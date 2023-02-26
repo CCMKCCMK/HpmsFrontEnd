@@ -11,15 +11,6 @@ input[type='email'] {
   border-radius: 4px;
   resize: vertical;
   outline: unset !important;
-  &:focus {
-    outline: unset !important;
-  }
-  &:focus-visible {
-    outline: unset !important;
-  }
-  &:active {
-    outline: unset !important;
-  }
 }
 
 label {
