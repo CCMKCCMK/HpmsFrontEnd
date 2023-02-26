@@ -1,5 +1,5 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <button type="submit" class="btn btn-primary-outline pull-right">
         <clr-icon shape="floppy"></clr-icon> Save
     </button>
     <hpms-custom-date-picker [isRequired]="true" formControlName="scheduletime" [placeholder]="'Schedule Time'"
@@ -59,7 +59,7 @@
                         </hpms-app-select-search>
                     </td>
                     <td class="btn-remove-column">
-                        <button type="button" title="Add new Test" class="btn btn-sm btn-primary pull-right"
+                        <button type="button" title="Add new Test" class="btn btn-primary pull-right"
                             (click)="addRowItem()">
                             <clr-icon shape="plus"></clr-icon>
                             Add New Test

@@ -3,8 +3,8 @@ import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { catchError, map, tap } from 'rxjs/operators';
-import { Observable, of } from 'rxjs';
+import { catchError, concatMap, map, tap } from 'rxjs/operators';
+import { from, Observable, of } from 'rxjs';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
 import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { FileHelperService } from '@shared/services/file-helper.service';
@@ -23,6 +23,24 @@ export class PatientCaseSheetService {
       map(caseSheetId => {
         this._data = data;
         this.snackBarService.successNotification('Case Sheet', PatientCaseSheetConstant.message.success.saveCaseSheet);
+        return caseSheetId;
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.saveCaseSheetError);
+      })
+    );
+  }
+  saveMultipleCaseSheets(datas: PatientCaseSheet[]): Observable<any> {
+    let savedItemCount = 0;
+    return from(datas).pipe(
+      concatMap(item => this.baseService.post(ApiUrl.PatientManagement.CaseSheet.save, item)),
+      tap(() => {
+        savedItemCount++;
+      }),
+      map(caseSheetId => {
+        if (savedItemCount === datas?.length) {
+          this.snackBarService.successNotification('Case Sheet', PatientCaseSheetConstant.message.success.saveCaseSheet);
+        }
         return caseSheetId;
       }),
       catchError(err => {

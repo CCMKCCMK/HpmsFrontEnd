@@ -11,6 +11,7 @@ import { HpmsPdfViewerComponent } from './hpms-pdf-viewer/hpms-pdf-viewer.compon
 import { ToastDefaults, SnotifyService, SnotifyModule } from 'ng-snotify';
 import { ClarityModule } from '@clr/angular';
 import { ConfirmationComponent } from './confirmation/confirmation.component';
+import { HotTableModule } from '@handsontable/angular';
 import { GridColumnFilterPipe } from 'reusables/custompipes/grid-column-filter.pipe';
 import { SafePipe } from 'reusables/custompipes/safe.pipe';
 import { TreeListComponent } from './tree-list/tree-list.component';
@@ -21,6 +22,7 @@ import { CustomDatePickerComponent } from './custom-date-picker/custom-date-pick
 import { AccessControlDirective } from './custom-directives/access-control-directive';
 import { DpDatePickerModule } from 'ng2-date-picker';
 import { DashboardWidgetCardComponent } from './dashboard-widget-card/dashboard-widget-card.component';
+import { ExcelTableComponent } from './excel-table/excel-table.component';
 
 @NgModule({
   declarations: [
@@ -38,7 +40,8 @@ import { DashboardWidgetCardComponent } from './dashboard-widget-card/dashboard-
     SignaturePadComponent,
     CustomDatePickerComponent,
     AccessControlDirective,
-    DashboardWidgetCardComponent
+    DashboardWidgetCardComponent,
+    ExcelTableComponent
   ],
   imports: [
     CommonModule,
@@ -48,7 +51,8 @@ import { DashboardWidgetCardComponent } from './dashboard-widget-card/dashboard-
     ClarityModule,
     SnotifyModule,
     TranslateModule,
-    DpDatePickerModule
+    DpDatePickerModule,
+    HotTableModule
   ],
   providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],
   exports: [
@@ -66,7 +70,8 @@ import { DashboardWidgetCardComponent } from './dashboard-widget-card/dashboard-
     SignaturePadComponent,
     CustomDatePickerComponent,
     AccessControlDirective,
-    DashboardWidgetCardComponent
+    DashboardWidgetCardComponent,
+    ExcelTableComponent
   ]
 })
 export class CustomControlsModule {}

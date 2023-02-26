@@ -3,7 +3,7 @@
     <button clrTabLink (click)="onModalClose({id:'disease'})">Diagnosis</button>
     <clr-tab-content *clrIfActive="true">
       <p>
-        <button (click)="openDiseaseDialog(true)" class="btn btn-sm btn-primary pull-right">
+        <button (click)="openDiseaseDialog(true)" class="btn btn-primary pull-right">
           New Diagnosis <clr-icon shape="plus"></clr-icon>
         </button>
       </p>
@@ -16,7 +16,7 @@
     <button clrTabLink (click)="onModalClose({id:'drugDosase'})">Drug Dosage</button>
     <clr-tab-content *clrIfActive>
       <p>
-        <button (click)="openDrugDosageDialog(true)" class="btn btn-sm btn-primary pull-right">
+        <button (click)="openDrugDosageDialog(true)" class="btn btn-primary pull-right">
           New Drug Dosage
           <clr-icon shape="plus"></clr-icon>
         </button>
@@ -33,7 +33,7 @@
 
     <clr-tab-content *clrIfActive>
       <p>
-        <button (click)="openDrugFrequencyDialog(true)" class="btn btn-sm btn-primary pull-right">
+        <button (click)="openDrugFrequencyDialog(true)" class="btn btn-primary pull-right">
           New Drug Frequency
           <clr-icon shape="plus"></clr-icon>
         </button>
@@ -49,7 +49,7 @@
 
     <clr-tab-content *clrIfActive>
       <p>
-        <button (click)="openBillTypeEntityDialog(true)" class="btn btn-sm btn-primary pull-right">
+        <button (click)="openBillTypeEntityDialog(true)" class="btn btn-primary pull-right">
           New Entity
           <clr-icon shape="plus"></clr-icon>
         </button>
@@ -63,19 +63,19 @@
 </clr-tabs>
 
 <hpms-sliding-modal [modalId]="'disease'" [displayModal]="modalId === 'disease'" [modalTitle]="'Disease'"
-  [cancelText]="'Close'" [modalSize]="'sm'" (onModalClose)="onModalClose($event)">
+  [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
   <hpms-disease *ngIf="modalId === 'disease'" [dataSource]="diseaseData"></hpms-disease>
 </hpms-sliding-modal>
 <hpms-sliding-modal [modalId]="'drugDosase'" [displayModal]="modalId === 'drugDosase'" [modalTitle]="'Drug Dosage'"
-  [cancelText]="'Close'" [modalSize]="'sm'" (onModalClose)="onModalClose($event)">
+  [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
   <hpms-drug-dosage *ngIf="modalId === 'drugDosase'" [dataSource]="drugDosageData"></hpms-drug-dosage>
 </hpms-sliding-modal>
 <hpms-sliding-modal [modalId]="'drugFrequency'" [displayModal]="modalId === 'drugFrequency'"
-  [modalTitle]="'Drug Frequency'" [cancelText]="'Close'" [modalSize]="'sm'" (onModalClose)="onModalClose($event)">
+  [modalTitle]="'Drug Frequency'" [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
   <hpms-drug-frequency *ngIf="modalId === 'drugFrequency'" [dataSource]="drugFrequencyData"></hpms-drug-frequency>
 </hpms-sliding-modal>
 <hpms-sliding-modal [modalId]="'billEntity'" [displayModal]="modalId === 'billEntity'" [modalTitle]="'Bill Entity'"
-  [cancelText]="'Close'" [modalSize]="'sm'" (onModalClose)="onModalClose($event)">
+  [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
   <hpms-bill-entity-type-config *ngIf="modalId === 'billEntity'">
   </hpms-bill-entity-type-config>
 </hpms-sliding-modal>

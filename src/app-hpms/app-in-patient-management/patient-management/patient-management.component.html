@@ -10,19 +10,19 @@
       <div class="card-header">Manage Patient Details</div>
       <div class="card-block">
         <div class="card-title">
-          <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+          <button (click)="openDialog(true)" class="btn btn-primary pull-right">
             New Patient
             <clr-icon shape="plus"></clr-icon>
           </button>
-          <button (click)="OpenScanner('PatientBooking')" class="btn btn-sm btn-success-outline pull-right">
+          <button (click)="OpenScanner('PatientBooking')" class="btn btn-success-outline pull-right">
             New Booking
             <clr-icon shape="video-camera"></clr-icon>
           </button>
-          <button (click)="OpenScanner('PatientHistory')" class="btn btn-sm btn-success-outline pull-right">
+          <button (click)="OpenScanner('PatientHistory')" class="btn btn-success-outline pull-right">
             View History
             <clr-icon shape="video-camera"></clr-icon>
           </button>
-          <button (click)="DownloadCards()" class="btn btn-sm btn-success-outline pull-right"
+          <button (click)="DownloadCards()" class="btn btn-success-outline pull-right"
             *ngIf="allGridData && allGridData.length > 0">
             Download Cards
             <clr-icon shape="download"></clr-icon>

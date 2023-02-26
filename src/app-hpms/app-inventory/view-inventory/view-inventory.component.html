@@ -1,6 +1,6 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+    <button (click)="openDialog(true)" class="btn btn-primary pull-right">
       New Inventory
       <clr-icon shape="plus"></clr-icon>
     </button>
@@ -13,12 +13,8 @@
       <div class="card-block">
         <div class="card-text">
           <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-            <hpms-grid
-              (gridRowSelect)="onGridRowSelect($event)"
-              [dataSource]="allGridData"
-              [contextMenuItems]="contextMenuItems"
-              [columns]="columnDefinition"
-            >
+            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
+              [contextMenuItems]="contextMenuItems" [columns]="columnDefinition">
             </hpms-grid>
           </div>
         </div>
@@ -26,14 +22,7 @@
     </div>
   </div>
 </div>
-<hpms-sliding-modal
-  *ngIf="displayModal"
-  [modalId]="'inventory'"
-  [displayModal]="displayModal"
-  [modalTitle]="'Inventory'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose($event)"
->
+<hpms-sliding-modal *ngIf="displayModal" [modalId]="'inventory'" [displayModal]="displayModal"
+  [modalTitle]="'Inventory'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
   <hpms-edit-inventory [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-edit-inventory>
 </hpms-sliding-modal>

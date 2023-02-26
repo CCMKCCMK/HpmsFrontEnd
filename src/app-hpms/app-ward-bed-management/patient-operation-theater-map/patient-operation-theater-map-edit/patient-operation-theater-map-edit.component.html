@@ -9,7 +9,7 @@
     </select>
 </clr-select-container>
 <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+    <button type="submit" class="btn btn-primary-outline pull-right">
         <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
     </button>
     <hpms-custom-date-picker [isRequired]="true" formControlName="surgerytime" [min]="surgeryStartTime.fieldMinDate"

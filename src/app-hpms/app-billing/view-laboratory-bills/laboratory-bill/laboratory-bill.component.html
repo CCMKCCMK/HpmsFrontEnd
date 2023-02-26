@@ -8,14 +8,14 @@
             <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
               <div class="clr-row">
                 <div class="clr-col-md-12">
-                  <button *ngIf="billTotal > 0" class="btn btn-sm btn-info-outline" type="button">Grand Total :{{
+                  <button *ngIf="billTotal > 0" class="btn btn-info-outline" type="button">Grand Total :{{
                     billTotal | number: '1.2-2' }}</button>
-                  <button type="button" *ngIf="editItem && editItem.billId > 0"
-                    class="btn btn-sm btn-info-outline pull-right" (click)="onPrint()">
+                  <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
+                    (click)="onPrint()">
                     <clr-icon shape="printer"></clr-icon>
                     Print
                   </button>
-                  <button type="submit" class="btn btn-sm btn-primary-outline pull-right" [disabled]="allowSave">
+                  <button type="submit" class="btn btn-primary-outline pull-right" [disabled]="allowSave">
                     <clr-icon shape="floppy"></clr-icon> Save
                   </button>
                 </div>
@@ -66,8 +66,8 @@
                         </clr-input-container>
                       </td>
                       <td class="btn-remove-column">
-                        <button type="button" title="Add new Test"
-                          class="btn btn-sm btn-primary pull-right mrgn-bill-item-btn" (click)="addRowItem()">
+                        <button type="button" title="Add new Test" class="btn btn-primary pull-right mrgn-bill-item-btn"
+                          (click)="addRowItem()">
                           <clr-icon shape="plus"></clr-icon>
                           Add New Test
                         </button>

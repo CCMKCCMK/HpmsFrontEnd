@@ -73,7 +73,7 @@ export class CaseSheetEntryComponent implements OnInit {
     this.formGroup.controls['contact'].setValue(this.data?.contact);
     this.formGroup.controls['description'].setValue(this.data?.description);
     this.formGroup.controls['patientCsUniqId'].setValue(this.data?.patientCsUniqId);
-    this.formGroup.controls['fileDate'].setValue(this.selectedFileDate);
+    this.formGroup.controls['dob'].setValue(this.selectedDob);
     this.formGroup.controls['fileDate'].setValue(this.selectedFileDate);
     this.formGroup.controls['age'].setValue(this.data?.age);
     this.formGroup.controls['sex'].setValue(this.data?.sex);

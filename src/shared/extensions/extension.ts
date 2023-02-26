@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { AppDateFormatt } from 'app-hpms/constants/App.Enums';
+import * as moment from 'moment';
 
 export abstract class Extension {
   private static datePipe = new DatePipe('en-Us');
@@ -12,31 +13,24 @@ export abstract class Extension {
     }
     return true;
   }
-  public static ToEstDate(data: any): any {
-    let dateValue = new Date();
-    if (data) {
-      const dateNumber = Date.parse(data);
-      if (!isNaN(dateNumber)) {
-        dateValue = new Date(dateNumber);
-      }
+
+  public static ConvertToEstDate(dateValue: any, format: string = 'MM/DD/yyyy'): any {
+    if (!dateValue) {
+      return dateValue;
     }
-    let dd = dateValue.getDate();
-    let mm = dateValue.getMonth() + 1;
-    const yyyy = dateValue.getFullYear();
-    let dayValue = dd.toString();
-    if (dd < 10) {
-      dayValue = '0' + dd.toString();
+    const convertedDate = moment(dateValue, 'DD/MM/YYYY');
+    if (!convertedDate.isValid()) {
+      return '';
     }
-    let monthValue = mm.toString();
-    if (mm < 10) {
-      monthValue = '0' + mm.toString();
+    return convertedDate.format(format);
+  }
+
+  public static ToEstDate(dateValue: any, format: string = 'MM/DD/yyyy'): any {
+    if (!dateValue) {
+      return dateValue;
     }
-    let hour = ('0' + dateValue.getHours()).slice(-2);
-    let minute = ('0' + dateValue.getMinutes()).slice(-2);
-    let seconds = ('0' + dateValue.getSeconds()).slice(-2);
-    //MM/dd/yyyy HH:mm:ss
-    const formattedDate = monthValue + '/' + dayValue + '/' + yyyy; //+ ' ' + hour + ':' + minute + ':' + seconds;
-    return formattedDate;
+    const convertedDate = moment(dateValue);
+    return convertedDate.format(format);
   }
   public static ToEstDateWithTime(data: any): any {
     let dateValue = new Date();

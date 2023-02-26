@@ -8,24 +8,19 @@
         <div class="card-text">
           <div class="clr-row" (keyup.enter)="searchItemClick()">
             <div class="clr-col-md-4">
-              <clr-select-container>
-                <label>Choose Filter</label>
-                <select clrSelect name="options" [(ngModel)]="selectedFilterId" (change)="selectChange()">
-                  <option value="-1">None</option>
-                  <option *ngFor="let item of filterList" value="{{ item.id }}">{{ item.text }}</option>
-                </select>
-              </clr-select-container>
+              <select name="options" [(ngModel)]="selectedFilterId" (change)="selectChange()">
+                <option value="-1">None</option>
+                <option *ngFor="let item of filterList" value="{{ item.id }}">{{ item.text }}</option>
+              </select>
             </div>
             <div class="clr-col-md-4">
               <hpms-custom-date-picker *ngIf="displayDateBox" [alloWTimeStamp]="alloWTimeStamp" [placeholder]="'Date'"
                 [selectedDate]="selectedFilterDate" (dateChange)="filterDateChange($event)"></hpms-custom-date-picker>
-              <clr-input-container *ngIf="!displayDateBox" class="filter-value">
-                <input clrInput placeholder="Start typing 3 letters and search..." [(ngModel)]="filterValue"
-                  #filterText />
-              </clr-input-container>
+              <input *ngIf="!displayDateBox" type="text" placeholder="Start typing 3 letters and search..."
+                [(ngModel)]="filterValue" #filterText />
             </div>
             <div class="clr-col-md-4">
-              <button (click)="searchItemClick()" class="btn btn-outline btn-sm pull-right filter-button">
+              <button (click)="searchItemClick()" class="btn btn-outline pull-right filter-button">
                 <clr-icon shape="search"></clr-icon>
               </button>
             </div>

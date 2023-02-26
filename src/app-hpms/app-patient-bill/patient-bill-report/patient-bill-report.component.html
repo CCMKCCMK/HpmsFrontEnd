@@ -5,11 +5,11 @@
         </hpms-custom-date-picker>
     </div>
     <div class="clr-col-md-6">
-        <button (click)="searchItems()" class="btn btn-sm btn-outline pull-right">
+        <button (click)="searchItems()" class="btn btn-outline pull-right">
             <clr-icon shape="search"></clr-icon>
         </button>
-        <button class="btn btn-sm btn-primary pull-right"
-            *ngIf="patientIntrimBillReport && patientIntrimBillReport.length > 0" (click)="exportToExcel()">
+        <button class="btn btn-primary pull-right" *ngIf="patientIntrimBillReport && patientIntrimBillReport.length > 0"
+            (click)="exportToExcel()">
             <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
         </button>
     </div>
@@ -25,7 +25,7 @@
 <hr *ngIf="hasGridData" />
 <div class="clr-row" *ngIf="hasGridData">
     <div class="clr-col-md-12">
-        <button class="btn btn-sm btn-info-outline" type="button">Grand Total :{{ grandTotal | number: '1.2-2'
+        <button class="btn btn-info-outline" type="button">Grand Total :{{ grandTotal | number: '1.2-2'
             }}</button>
     </div>
 </div>

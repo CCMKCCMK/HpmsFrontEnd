@@ -6,11 +6,11 @@
 </div>
 <div class="clr-row">
     <div class="clr-col-md-12">
-        <button class="btn btn-sm btn-primary pull-right" *ngIf="allGridData && allGridData.length > 0"
+        <button class="btn btn-primary pull-right" *ngIf="allGridData && allGridData.length > 0"
             (click)="exportToExcel()">
             <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
         </button>
-        <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+        <button (click)="openDialog(true)" class="btn btn-primary pull-right">
             New Mtp
             <clr-icon shape="plus"></clr-icon>
         </button>

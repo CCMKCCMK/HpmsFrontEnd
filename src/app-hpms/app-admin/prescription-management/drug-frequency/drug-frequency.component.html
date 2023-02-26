@@ -1,10 +1,19 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-  <clr-input-container>
-    <label>Frequency</label>
-    <input clrInput placeholder="Frequency" type="text" formControlName="frequency" />
-    <clr-control-error *ngIf="!formGroup.controls['frequency'].valid && formGroup.controls['frequency'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
+
+  <div class="clr-row">
+    <div class="clr-col-md-4">Frequency</div>
+    <div class="clr-col-md-8">
+      <input placeholder="Frequency" type="text" formControlName="frequency" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['frequency'].valid && formGroup.controls['frequency'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>
+        Save</button>
+    </div>
+  </div>
 </form>

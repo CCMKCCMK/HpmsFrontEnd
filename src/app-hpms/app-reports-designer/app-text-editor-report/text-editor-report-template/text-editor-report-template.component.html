@@ -1,19 +1,16 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-app-select-search
-      [dataSource]="allTemplates"
-      [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
-      [placeHolder]="'Select Template to edit'"
-      (OnSelectedItemChange)="OnSelectedTemplateChange($event)"
-    >
+    <hpms-app-select-search [dataSource]="allTemplates" [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
+      [placeHolder]="'Select Template to edit'" (OnSelectedItemChange)="OnSelectedTemplateChange($event)">
     </hpms-app-select-search>
   </div>
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12">
     <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-      <button type="submit" class="btn btn-sm btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-      <button type="button" *ngIf="enableReportPrint" class="btn btn-sm btn-primary-outline pull-right" (click)="print()">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>
+        Save</button>
+      <button type="button" *ngIf="enableReportPrint" class="btn btn-primary-outline pull-right" (click)="print()">
         <clr-icon shape="download"></clr-icon>Download
       </button>
       <div class="clr-row">
@@ -21,7 +18,8 @@
           <clr-input-container>
             <label>Template Name</label>
             <input clrInput size="40" placeholder="Template Name" type="text" formControlName="templatename" />
-            <clr-control-error *ngIf="!formGroup.controls['templatename'].valid && formGroup.controls['templatename'].touched">
+            <clr-control-error
+              *ngIf="!formGroup.controls['templatename'].valid && formGroup.controls['templatename'].touched">
               {{ getErrorMessage() }}
             </clr-control-error>
           </clr-input-container>

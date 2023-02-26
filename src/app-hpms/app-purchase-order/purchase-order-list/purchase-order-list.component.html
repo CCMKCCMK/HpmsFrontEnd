@@ -8,16 +8,12 @@
         <clr-accordion-content *clrIfExpanded>
           <div class="clr-row">
             <div class="clr-col-md-8">
-              <hpms-app-select-search
-                [dataSource]="allVendors"
-                [optionKeys]="vendorKeys"
-                [defaultSelectedItem]="selectedVendor"
-                (OnSelectedItemChange)="OnSelectedVendorChange($event)"
-              >
+              <hpms-app-select-search [dataSource]="allVendors" [optionKeys]="vendorKeys"
+                [defaultSelectedItem]="selectedVendor" (OnSelectedItemChange)="OnSelectedVendorChange($event)">
               </hpms-app-select-search>
             </div>
             <div class="clr-col-md-4">
-              <button (click)="searchItems()" class="btn btn-sm btn-outline pull-right">
+              <button (click)="searchItems()" class="btn btn-outline pull-right">
                 <clr-icon shape="search"></clr-icon>
               </button>
             </div>
@@ -29,7 +25,7 @@
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <button (click)="openDialog(true)" class="btn btn-sm btn-primary pull-right">
+    <button (click)="openDialog(true)" class="btn btn-primary pull-right">
       New Purchase Order
       <clr-icon shape="plus"></clr-icon>
     </button>
@@ -42,21 +38,15 @@
       <div class="card-block">
         <div class="card-text">
           <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
+            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
+              [columns]="columnDefinition"> </hpms-grid>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
-<hpms-sliding-modal
-  *ngIf="displayModal"
-  [modalId]="'purchaseOrder'"
-  [displayModal]="displayModal"
-  [modalTitle]="'Purchase Order'"
-  [cancelText]="'Close'"
-  [modalSize]="'xl'"
-  (onModalClose)="onModalClose($event)"
->
+<hpms-sliding-modal *ngIf="displayModal" [modalId]="'purchaseOrder'" [displayModal]="displayModal"
+  [modalTitle]="'Purchase Order'" [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-purchase-order-entry [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-purchase-order-entry>
 </hpms-sliding-modal>

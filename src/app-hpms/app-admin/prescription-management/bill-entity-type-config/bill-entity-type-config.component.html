@@ -1,24 +1,40 @@
 <form clrForm clrLayout="compact" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-    </button>
-    <clr-input-container>
-        <label>Entity Type</label>
-        <input clrInput placeholder="Entity Type" type="text" formControlName="entitytype" />
-        <clr-control-error *ngIf="!formGroup.controls['entitytype'].valid && formGroup.controls['entitytype'].touched">
-            {{ getErrorMessage() }}
-        </clr-control-error>
-    </clr-input-container>
-    <clr-input-container>
-        <label>Charge</label>
-        <input clrInput placeholder="Charge" type="text" formControlName="charge" />
-        <clr-control-error *ngIf="!formGroup.controls['charge'].valid && formGroup.controls['charge'].touched">
-            {{ getErrorMessage() }}
-        </clr-control-error>
-    </clr-input-container>
-    <clr-toggle-wrapper>
-        <input type="checkbox" clrToggle name="isdeleted" formControlName="isdeleted" required
-            [(ngModel)]="isDeleted" />
-        <label>Is Active</label>
-    </clr-toggle-wrapper>
+    <div class="clr-row">
+        <div class="clr-col-md-4">Entity Type</div>
+        <div class="clr-col-md-8">
+            <input placeholder="Entity Type" type="text" formControlName="entitytype" />
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['entitytype'].valid && formGroup.controls['entitytype'].touched">
+                {{ getErrorMessage() }}
+            </span>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">Charge</div>
+        <div class="clr-col-md-8">
+            <input placeholder="Charge" type="text" formControlName="charge" />
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['charge'].valid && formGroup.controls['charge'].touched">
+                {{ getErrorMessage() }}
+            </span>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">Is Active</div>
+        <div class="clr-col-md-8">
+            <clr-toggle-wrapper>
+                <input type="checkbox" clrToggle name="isdeleted" formControlName="isdeleted" required
+                    [(ngModel)]="isDeleted" />
+
+            </clr-toggle-wrapper>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>
+                Save</button>
+        </div>
+    </div>
+
+
 </form>

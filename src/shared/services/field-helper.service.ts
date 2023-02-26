@@ -4,6 +4,8 @@ import { DatePipe } from '@angular/common';
 import { AppDateFormatt } from 'app-hpms/constants/App.Enums';
 import { CompareBy } from '@shared/constants/compare-by.enum';
 import { AppSettingsService } from 'app-hpms/services/app-settings.service';
+import * as moment from 'moment';
+import { Extension } from '@shared/extensions/extension';
 
 @Injectable({ providedIn: 'root' })
 export class FieldHelperService {
@@ -23,10 +25,7 @@ export class FieldHelperService {
   }
 
   formatDateValueToEst(dateValue: any) {
-    if (!dateValue) {
-      return dateValue;
-    }
-    return this.datePipe.transform(dateValue, AppDateFormatt.EST);
+    return Extension.ToEstDate(dateValue);
   }
   formatDateValue(dateValue: any) {
     if (!dateValue) {

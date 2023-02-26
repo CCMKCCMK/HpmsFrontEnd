@@ -66,6 +66,7 @@ export class LoginService {
     }
     let userRole = '';
     let isRootUser = false;
+    let loginError = false;
     if (this.inValidAttemptCount === environment.lockUserOnNNumberOfAttempt) {
       this.alreadyLocked = true;
       this.showLockedMessage();
@@ -101,6 +102,7 @@ export class LoginService {
         concatMap(() => this.appSettingsService.initApplicationSettings()),
         concatMap(() => this.instantNotificationSignalRService.initialize()),
         catchError(err => {
+          loginError = true;
           if (err?.status !== 0) {
             this.inValidAttemptCount++;
           }
@@ -108,7 +110,11 @@ export class LoginService {
           return this.helperService.catchHttpError(err, '');
         })
       )
-      .subscribe(() => this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome));
+      .subscribe(() => {
+        if (!loginError) {
+          this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
+        }
+      });
   }
   unLock(userLogin: UserLogin) {
     return this.baseService.get(ApiUrl.unlock + userLogin.username).pipe(

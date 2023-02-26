@@ -1,5 +1,5 @@
 <div *ngIf="beds.length>0" class="bed-container">
-    <button *ngIf="editBeds" type="button" class="btn btn-sm btn-primary-outline pull-right" (click)="saveBeds()"
+    <button *ngIf="editBeds" type="button" class="btn btn-primary-outline pull-right" (click)="saveBeds()"
         [attr.disabled]="disableSave ? true : null">
         <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
     </button>

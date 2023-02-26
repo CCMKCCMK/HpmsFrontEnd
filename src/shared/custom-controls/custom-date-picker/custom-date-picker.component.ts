@@ -40,14 +40,16 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   }
   onModelValueChange() {
     const cloneDate = JSON.stringify(this.selectedDate);
+    debugger;
     const nativeDate = Extension.ToEstDate(cloneDate);
+
     this.dateChange.emit(nativeDate);
   }
   get datePickerConfig(): CustomDatePicker {
     return this._datePickerConfig;
   }
   get dateFormat() {
-    return this.appSettingsService?.applicationSettings?.displayDateFormat;
+    return this.appSettingsService?.applicationSettings?.datePcikerDateFormat;
   }
   get selectedDate() {
     return this._selectedDate;
@@ -59,7 +61,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
         closeOnSelect: true,
         minDate: this.min,
         maxDate: this.max,
-        format: this.appSettingsService?.applicationSettings?.displayDateFormat
+        format: this.appSettingsService?.applicationSettings?.datePcikerDateFormat
       };
       if (this.appendTo) {
         this._datePickerConfig['appendTo'] = this.appendTo;

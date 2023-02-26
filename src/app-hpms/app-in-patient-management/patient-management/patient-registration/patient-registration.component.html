@@ -3,7 +3,7 @@
     <button clrTabLink>Patient Details</button>
     <clr-tab-content *clrIfActive="true">
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-        <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+        <button type="submit" class="btn btn-primary-outline pull-right">
           <clr-icon shape="floppy"></clr-icon> Save
         </button>
         <clr-input-container>
@@ -65,7 +65,7 @@
             formControlName="patientPassword" />
         </clr-password-container>
         <p *ngIf="qrCodeContent">
-          <span class="btn btn-sm btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
+          <span class="btn btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
             <clr-icon shape="download"></clr-icon>
           </span>
           <br />

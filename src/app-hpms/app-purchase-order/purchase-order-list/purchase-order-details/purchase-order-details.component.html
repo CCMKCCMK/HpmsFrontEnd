@@ -1,7 +1,7 @@
 <div [formGroup]="formGroup">
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="button" title="Add Row" class="btn btn-sm btn-primary pull-right" (click)="addRow()">
+      <button type="button" title="Add Row" class="btn btn-primary pull-right" (click)="addRow()">
         <clr-icon shape="plus"></clr-icon>
         Add Row
       </button>
@@ -35,7 +35,7 @@
           <tr *ngFor="let item of purchaseOrderDetailFormArray.controls; let pointIndex = index"
             [formGroupName]="pointIndex">
             <td class="btn-remove-column">
-              <button type="button" title="Remove Row" class="btn btn-sm btn-icon btn-danger-outline"
+              <button type="button" title="Remove Row" class="btn btn-icon btn-danger-outline"
                 (click)="removeRow(pointIndex)">
                 <clr-icon shape="times-circle"></clr-icon>
               </button>

@@ -5,8 +5,7 @@
         </hpms-app-select-search>
     </div>
     <div class="clr-col-md-4" *ngIf="dataSource && dataSource.length > 0">
-        <button type="button" class="btn btn-sm btn-primary-outline" (click)="savePermission()"
-            [disabled]="disableSave">
+        <button type="button" class="btn btn-primary-outline" (click)="savePermission()" [disabled]="disableSave">
             <clr-icon shape="floppy"></clr-icon> Save
         </button>
     </div>

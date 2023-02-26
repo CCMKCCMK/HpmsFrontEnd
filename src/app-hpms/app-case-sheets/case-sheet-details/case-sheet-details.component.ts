@@ -115,10 +115,10 @@ export class CaseSheetDetailsComponent {
     }
     const mimeType = files[0].type;
     this.fileName = files[0]?.name;
-    const supportedFileTypes = ['image', 'pdf', 'zip'];
+    const supportedFileTypes = ['image', 'pdf', 'zip', 'rar'];
     const hasSupportedFile = supportedFileTypes.find(x => mimeType.indexOf(x) > -1);
     if (!hasSupportedFile) {
-      this.snackBarService.errorNotification('Case Sheet', 'Only images & pdfs are supported.');
+      this.snackBarService.errorNotification('Case Sheet', 'Only image, pdf,zip & rar are supported.');
       return;
     }
     const reader = new FileReader();

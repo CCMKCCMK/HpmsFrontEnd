@@ -1,61 +1,63 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
-    <clr-icon shape="floppy"></clr-icon> Save
-  </button>
+
   <div class="clr-row">
-    <div class="clr-col-md-6">
-      <clr-input-container>
-        <label>Scheduler Name</label>
-        <input clrInput placeholder="Name" type="text" formControlName="schedulername" />
-        <clr-control-error
-          *ngIf="!formGroup.controls['schedulername'].valid && formGroup.controls['schedulername'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
-    </div>
-    <div class="clr-col-md-6">
-      <clr-input-container>
-        <label>Email To</label>
-        <input clrInput placeholder="Email To" type="text" formControlName="tomailid" />
-        <clr-control-error *ngIf="!formGroup.controls['tomailid'].valid && formGroup.controls['tomailid'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+    <div class="clr-col-md-4">Name</div>
+    <div class="clr-col-md-8">
+      <input placeholder="Name" type="text" formControlName="schedulername" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['schedulername'].valid && formGroup.controls['schedulername'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
-      <clr-input-container>
-        <label>Mail CC</label>
-        <input clrInput placeholder="Mail CC" type="text" formControlName="ccmailid" />
-      </clr-input-container>
-    </div>
-    <div class="clr-col-md-6">
-      <clr-input-container>
-        <label>Email BCC</label>
-        <input clrInput placeholder="Email BCC" type="text" formControlName="bccmailid" />
-        <clr-control-error *ngIf="!formGroup.controls['bccmailid'].valid && formGroup.controls['bccmailid'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+    <div class="clr-col-md-4">Email To</div>
+    <div class="clr-col-md-8">
+      <input placeholder="Email To" type="text" formControlName="tomailid" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['tomailid'].valid && formGroup.controls['tomailid'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
-      <clr-input-container>
-        <label>Mail Subject</label>
-        <input clrInput placeholder="Mail Subject" type="text" formControlName="mailsubject" />
-        <clr-control-error
-          *ngIf="!formGroup.controls['mailsubject'].valid && formGroup.controls['mailsubject'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+    <div class="clr-col-md-4">Mail CC</div>
+    <div class="clr-col-md-8">
+      <input placeholder="Mail CC" type="text" formControlName="ccmailid" />
     </div>
-    <div class="clr-col-md-6">
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">Email BCC</div>
+    <div class="clr-col-md-8">
+      <input placeholder="Email BCC" type="text" formControlName="bccmailid" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">Mail Subject</div>
+    <div class="clr-col-md-8">
+      <input placeholder="Mail Subject" type="text" formControlName="mailsubject" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['mailsubject'].valid && formGroup.controls['mailsubject'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      Is Enabled
+    </div>
+    <div class="clr-col-md-8">
       <clr-toggle-wrapper class="lr-checkbox">
         <input type="checkbox" clrToggle name="isenabled" formControlName="isenabled" [(ngModel)]="isenabled" />
-        <label>Is Enabled</label>
+
       </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
     </div>
   </div>
 </form>

@@ -1,5 +1,5 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-sm btn-primary-outline pull-right">
+  <button type="submit" class="btn btn-primary-outline pull-right">
     <clr-icon shape="floppy"></clr-icon> Save
   </button>
   <div class="clr-row">
@@ -39,7 +39,7 @@
       </clr-toggle-wrapper>
     </div>
     <div class="clr-col-md-4">
-      <button type="button" class="btn btn-sm btn-primary-outline file-upload-margin" (click)="fileInput.click()">
+      <button type="button" class="btn btn-primary-outline file-upload-margin" (click)="fileInput.click()">
         Choose Scanned File
       </button>
       <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />

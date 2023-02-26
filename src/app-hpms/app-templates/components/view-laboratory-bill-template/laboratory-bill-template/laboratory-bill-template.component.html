@@ -8,7 +8,7 @@
             <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
               <div class="clr-row">
                 <div class="clr-col-md-12">
-                  <button type="submit" class="btn btn-sm btn-primary-outline pull-right" [disabled]="allowSave">
+                  <button type="submit" class="btn btn-primary-outline pull-right" [disabled]="allowSave">
                     <clr-icon shape="floppy"></clr-icon> Save
                   </button>
                 </div>
@@ -44,8 +44,8 @@
                         </clr-input-container>
                       </td>
                       <td class="btn-remove-column">
-                        <button type="button" title="Add new Test"
-                          class="btn btn-sm btn-primary pull-right mrgn-bill-item-btn" (click)="addRowItem()">
+                        <button type="button" title="Add new Test" class="btn btn-primary pull-right mrgn-bill-item-btn"
+                          (click)="addRowItem()">
                           <clr-icon shape="plus"></clr-icon>
                           Add New Test
                         </button>
