@@ -40,9 +40,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   }
   onModelValueChange() {
     const cloneDate = JSON.stringify(this.selectedDate);
-    debugger;
     const nativeDate = Extension.ToEstDate(cloneDate);
-
     this.dateChange.emit(nativeDate);
   }
   get datePickerConfig(): CustomDatePicker {

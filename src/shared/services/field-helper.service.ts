@@ -24,8 +24,8 @@ export class FieldHelperService {
     return this.datePipe.transform(dateValue, AppDateFormatt.ESTYYY);
   }
 
-  formatDateValueToEst(dateValue: any) {
-    return Extension.ToEstDate(dateValue);
+  formatDateValueToEst(dateValue: any, format: string = 'MM/DD/yyyy') {
+    return Extension.ToEstDate(dateValue, format);
   }
   formatDateValue(dateValue: any) {
     if (!dateValue) {

@@ -1,31 +1,56 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-  <clr-input-container>
-    <label>Name</label>
-    <input clrInput placeholder="Name" type="text" formControlName="name" />
-    <clr-control-error *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-textarea-container>
-    <label>Address</label>
-    <textarea clrTextarea placeholder="Address" formControlName="address"></textarea>
-    <clr-control-error *ngIf="!formGroup.controls['address'].valid && formGroup.controls['address'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-textarea-container>
-  <clr-input-container>
-    <label>Phone</label>
-    <input clrInput placeholder="Phone" type="text" formControlName="phone" />
-    <clr-control-error *ngIf="!formGroup.controls['phone'].valid && formGroup.controls['phone'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-input-container>
-    <label>Email</label>
-    <input clrInput placeholder="Email" type="text" formControlName="email" />
-    <clr-control-error *ngIf="!formGroup.controls['email'].valid && formGroup.controls['email'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Name</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Name" type="text" formControlName="name" />
+      <span class="required-validation" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Address</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea clrTextarea placeholder="Address" formControlName="address"></textarea>
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['address'].valid && formGroup.controls['address'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Phone</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Phone" type="text" formControlName="phone" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['phone'].valid && formGroup.controls['phone'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Email</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Email" type="text" formControlName="email" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['email'].valid && formGroup.controls['email'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>
+        Save</button>
+    </div>
+  </div>
+
 </form>

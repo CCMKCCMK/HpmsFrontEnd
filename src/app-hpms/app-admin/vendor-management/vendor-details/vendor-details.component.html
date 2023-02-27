@@ -1,35 +1,54 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-primary-outline pull-right">
-    <clr-icon shape="floppy"></clr-icon> Save
-  </button>
-  <clr-input-container>
-    <label>Name</label>
-    <input clrInput placeholder="Name" type="text" formControlName="vendorname" />
-    <clr-control-error *ngIf="!formGroup.controls['vendorname'].valid && formGroup.controls['vendorname'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-input-container>
-    <label>Phone</label>
-    <input clrInput placeholder="Phone" type="text" formControlName="vendorphone" />
-    <clr-control-error *ngIf="!formGroup.controls['vendorphone'].valid && formGroup.controls['vendorphone'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-textarea-container>
-    <label>Address</label>
-    <textarea clrTextarea placeholder="Address" formControlName="vendoraddress"></textarea>
-    <clr-control-error
-      *ngIf="!formGroup.controls['vendoraddress'].valid && formGroup.controls['vendoraddress'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-textarea-container>
-  <clr-textarea-container>
-    <label>Notes</label>
-    <textarea clrTextarea placeholder="Notes" formControlName="vendornotes"></textarea>
-  </clr-textarea-container>
-  <clr-toggle-wrapper>
-    <input type="checkbox" clrToggle name="isactive" formControlName="isactive" [(ngModel)]="isActive" />
-    <label>Is Active</label>
-  </clr-toggle-wrapper>
+
+  <div class="clr-row">
+    <div class="clr-col-md-4"><label>Name</label></div>
+    <div class="clr-col-md-8"><input placeholder="Name" type="text" formControlName="vendorname" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['vendorname'].valid && formGroup.controls['vendorname'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4"><label>Phone</label></div>
+    <div class="clr-col-md-8"><input placeholder="Phone" type="text" formControlName="vendorphone" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['vendorphone'].valid && formGroup.controls['vendorphone'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4"><label>Address</label></div>
+    <div class="clr-col-md-8"><textarea placeholder="Address" formControlName="vendoraddress"></textarea>
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['vendoraddress'].valid && formGroup.controls['vendoraddress'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4"><label>Notes</label></div>
+    <div class="clr-col-md-8"><textarea placeholder="Notes" formControlName="vendornotes"></textarea>
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['vendornotes'].valid && formGroup.controls['vendornotes'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4"><label>Is Active</label></div>
+    <div class="clr-col-md-8">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isactive" formControlName="isactive" [(ngModel)]="isActive" />
+      </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
+    </div>
+  </div>
 </form>

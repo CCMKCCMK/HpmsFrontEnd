@@ -39,31 +39,36 @@ export class ScreenPermissionValidatorService {
   }
 
   get hasEditAccess(): boolean {
-    return this.getAssignedPermission('editAccess');
+    return this.getAssignedPermission(this.currentRouteUrl, 'editAccess');
   }
   get hasDeleteAccess(): boolean {
-    return this.getAssignedPermission('deleteAccess');
+    return this.getAssignedPermission(this.currentRouteUrl, 'deleteAccess');
   }
   get hasReadAccess(): boolean {
-    return this.getAssignedPermission('readAccess');
+    return this.getAssignedPermission(this.currentRouteUrl, 'readAccess');
   }
   get hasWriteAccess(): boolean {
-    return this.getAssignedPermission('writeAccess');
+    return this.getAssignedPermission(this.currentRouteUrl, 'writeAccess');
+  }
+  get hasPatientBookingAccess(): boolean {
+    const bookingUrl = 'patientBooking';
+    const bookingAccess = this.getAssignedPermission(bookingUrl, 'writeAccess');
+    return bookingAccess;
   }
   private get currentRouteUrl(): string {
     const urlInfo = this.router.url || '';
     return urlInfo;
   }
-  private getAssignedPermission(accessKey: string) {
+  private getAssignedPermission(currentRouteUrl: string, accessKey: string) {
     if (this.helperService.isSpecialUser) {
       return this.helperService.isSpecialUser;
     }
     if (this.userScreenPermissions?.length > 0) {
-      const hasUserScreenPermission = this.userScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routePath) > -1 && x[accessKey]);
+      const hasUserScreenPermission = this.userScreenPermissions.some(x => currentRouteUrl.indexOf(x.routePath) > -1 && x[accessKey]);
       return hasUserScreenPermission;
     }
     if (this.roleScreenPermissions?.length > 0) {
-      const hasRoleScreenPermission = this.roleScreenPermissions.some(x => this.currentRouteUrl.indexOf(x.routepath) > -1 && x[accessKey]);
+      const hasRoleScreenPermission = this.roleScreenPermissions.some(x => currentRouteUrl.indexOf(x.routepath) > -1 && x[accessKey]);
       return hasRoleScreenPermission;
     }
     return false;

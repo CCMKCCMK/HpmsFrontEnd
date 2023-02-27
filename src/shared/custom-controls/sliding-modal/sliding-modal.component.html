@@ -8,7 +8,7 @@
       {{ modalTitle | translate }}
     </h4>
 
-    <div class="modal-body" *ngIf="opened">
+    <div class="modal-body position-relative overflow-y-auto" *ngIf="opened">
       <ng-content></ng-content>
     </div>
     <div class="modal-footer">

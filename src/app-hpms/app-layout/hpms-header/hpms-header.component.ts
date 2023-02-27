@@ -9,6 +9,7 @@ import { PermissionService } from 'app-hpms/services/permission.service';
 import { HeaderMenuService } from '../services/header-menu.service';
 import { delay, filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
+import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
 @Component({
   selector: 'hpms-header',
   templateUrl: './hpms-header.component.html',
@@ -23,14 +24,14 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   private masterDataRoute = RootROUTES[1]?.path;
   private activeMenuSub: Subscription;
   private displayHeaderSub: Subscription;
-  @Input() enableScanner: boolean = true;
   constructor(
     private headerMenuService: HeaderMenuService,
     private menuService: MenuService,
     private helperService: HelperService,
     private qrScannerService: QrScannerService,
     private permissionService: PermissionService,
-    private changePasswordService: ChangePasswordService
+    private changePasswordService: ChangePasswordService,
+    private screenPermissionValidatorService: ScreenPermissionValidatorService
   ) {}
 
   ngOnInit() {
@@ -65,6 +66,9 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   }
   get userName(): string {
     return this.helperService?.userName;
+  }
+  get hasPatientBookingAccess(): boolean {
+    return this.screenPermissionValidatorService.hasPatientBookingAccess;
   }
 
   get isDoctor(): boolean {

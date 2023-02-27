@@ -1,6 +1,13 @@
 <div class="card card-5">
-    <h4 class="card-header">{{title}}</h4>
+    <h4 class="card-header">{{title}} <span *ngIf="itemCount>0">({{itemCount}})</span></h4>
+    <h4 class="card-title" *ngIf="itemCount>0">
+        <p>
+            <input type="text" placeholder="Search..." (keyup)="filterList($event)" />
+        </p>
+    </h4>
+
     <div class="card-block  card-body-height">
+
         <p *ngFor="let item of source">
             {{item}}
         </p>

@@ -1,60 +1,104 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-primary-outline pull-right">
-    <clr-icon shape="floppy"></clr-icon> Save
-  </button>
-  <clr-input-container>
-    <label>Name</label>
-    <input clrInput placeholder="Name" type="text" formControlName="name" />
-    <clr-control-error *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-input-container>
-    <label>Qualification</label>
-    <input clrInput placeholder="Qualification" type="text" formControlName="qualification" />
-    <clr-control-error
-      *ngIf="!formGroup.controls['qualification'].valid && formGroup.controls['qualification'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-input-container>
-    <label>Login Email Id</label>
-    <input clrInput placeholder="Login Email Id" type="email" formControlName="loginEmailId" />
-    <clr-control-error *ngIf="!formGroup.controls['loginEmailId'].valid && formGroup.controls['loginEmailId'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-input-container>
-    <label>Contact</label>
-    <input clrInput placeholder="Contact" type="text" formControlName="contact" />
-    <clr-control-error *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-input-container>
-    <label>Specilization</label>
-    <input clrInput placeholder="Specilization" type="text" formControlName="specilization" />
-    <clr-control-error
-      *ngIf="!formGroup.controls['specilization'].valid && formGroup.controls['specilization'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-input-container>
-    <label>Reg No</label>
-    <input clrInput placeholder="Reg No" type="text" formControlName="regno" />
-    <clr-control-error *ngIf="!formGroup.controls['regno'].valid && formGroup.controls['regno'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-input-container>
-    <label>Fee</label>
-    <input clrInput placeholder="Fee" type="number" formControlName="fee" />
-    <clr-control-error *ngIf="!formGroup.controls['fee'].valid && formGroup.controls['fee'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-toggle-wrapper>
-    <input type="checkbox" clrToggle name="isactive" formControlName="isactive" required [(ngModel)]="isActive" />
-    <label>Is Active</label>
-  </clr-toggle-wrapper>
+
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Name</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Name" type="text" formControlName="name" />
+      <span class="required-validation" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Qualification</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Qualification" type="text" formControlName="qualification" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['qualification'].valid && formGroup.controls['qualification'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Login Email Id</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Login Email Id" type="email" formControlName="loginEmailId" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['loginEmailId'].valid && formGroup.controls['loginEmailId'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Contact</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Contact" type="text" formControlName="contact" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Specilization</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Specilization" type="text" formControlName="specilization" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['specilization'].valid && formGroup.controls['specilization'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Reg No</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Reg No" type="text" formControlName="regno" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['regno'].valid && formGroup.controls['regno'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Fee</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Fee" type="text" formControlName="fee" />
+      <span class="required-validation" *ngIf="!formGroup.controls['fee'].valid && formGroup.controls['fee'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Is Active</label>
+    </div>
+    <div class="clr-col-md-8">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isactive" formControlName="isactive" required [(ngModel)]="isActive" />
+
+      </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row">
+
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
+    </div>
+  </div>
 </form>

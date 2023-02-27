@@ -4,80 +4,129 @@
     <clr-tab-content *clrIfActive="true">
       <div class="container-fluid hpms-conatiner">
         <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-          <clr-input-container>
-            <label>Name</label>
-            <input clrInput placeholder="Name" type="text" formControlName="hospitalName" />
-            <clr-control-error
-              *ngIf="!formGroup.controls['hospitalName'].valid && formGroup.controls['hospitalName'].touched">
-              {{ getErrorMessage() }}
-            </clr-control-error>
-          </clr-input-container>
-
-          <clr-input-container>
-            <label>Managed By</label>
-            <input clrInput placeholder="Managed By" type="text" formControlName="managedBy" />
-            <clr-control-error
-              *ngIf="!formGroup.controls['managedBy'].valid && formGroup.controls['managedBy'].touched">
-              {{ getErrorMessage() }}
-            </clr-control-error>
-          </clr-input-container>
-          <clr-toggle-wrapper>
-            <input type="checkbox" clrToggle name="isoCertified" formControlName="isoCertified" required
-              [(ngModel)]="isoCertified" />
-            <label>ISO Certified</label>
-          </clr-toggle-wrapper>
-          <div>
-            <br />
-            <button type="button" (click)="fileInput.click()">Choose Hospital Logo</button>
-            <input hidden accept="image/*" (change)="preview(fileInput.files)" #fileInput type="file" id="file" />
-            <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
-            <br />
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Name</label>
+            </div>
+            <div class="clr-col-md-8">
+              <input placeholder="Name" type="text" formControlName="hospitalName" />
+              <span class="required-validation"
+                *ngIf="!formGroup.controls['hospitalName'].valid && formGroup.controls['hospitalName'].touched">
+                {{ getErrorMessage() }}
+              </span>
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Managed By</label>
+            </div>
+            <div class="clr-col-md-8">
+              <input placeholder="Managed By" type="text" formControlName="managedBy" />
+              <span class="required-validation"
+                *ngIf="!formGroup.controls['managedBy'].valid && formGroup.controls['managedBy'].touched">
+                {{ getErrorMessage() }}
+              </span>
+            </div>
           </div>
 
-          <clr-textarea-container>
-            <label>Address</label>
-            <textarea clrTextarea placeholder="Address" formControlName="hospitalAddress"></textarea>
-            <clr-control-error
-              *ngIf="!formGroup.controls['hospitalAddress'].valid && formGroup.controls['hospitalAddress'].touched">
-              {{ getErrorMessage() }}
-            </clr-control-error>
-          </clr-textarea-container>
-          <clr-input-container>
-            <label>Contact</label>
-            <input clrInput placeholder="Contact" type="text" formControlName="contact" />
-            <clr-control-error *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
-              {{ getErrorMessage() }}
-            </clr-control-error>
-          </clr-input-container>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>ISO Certified</label>
+            </div>
+            <div class="clr-col-md-8">
+              <clr-toggle-wrapper>
+                <input type="checkbox" clrToggle name="isoCertified" formControlName="isoCertified" required
+                  [(ngModel)]="isoCertified" />
+              </clr-toggle-wrapper>
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Choose Hospital Logo</label>
+            </div>
+            <div class="clr-col-md-8">
+              <br />
+              <button type="button" (click)="fileInput.click()"></button>
+              <input hidden accept="image/*" (change)="preview(fileInput.files)" #fileInput type="file" id="file" />
+              <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
+              <br />
+            </div>
+          </div>
 
-          <clr-input-container>
-            <label>Email</label>
-            <input clrInput placeholder="Email" type="text" formControlName="emailId" />
-            <clr-control-error *ngIf="!formGroup.controls['emailId'].valid && formGroup.controls['emailId'].touched">
-              {{ getErrorMessage() }}
-            </clr-control-error>
-          </clr-input-container>
-          <clr-input-container>
-            <label>Quote</label>
-            <input clrInput placeholder="Quote" type="text" formControlName="quote1" />
-          </clr-input-container>
-          <clr-input-container>
-            <label>Additional Quote </label>
-            <input clrInput placeholder="Additional Quote" type="text" formControlName="quote2" />
-          </clr-input-container>
-          <clr-toggle-wrapper>
-            <input type="checkbox" clrToggle name="isActive" formControlName="isActive" [(ngModel)]="isActive" />
-            <label>Is Active</label>
-          </clr-toggle-wrapper>
-          <clr-input-container>
-            <label>Certification</label>
-            <input clrInput placeholder="Certification" type="text" formControlName="certification" />
-          </clr-input-container>
-          <section>
-            <button class="btn btn-primary-outline">
-              <clr-icon shape="floppy"></clr-icon> Save
-            </button>
-          </section>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Address</label>
+            </div>
+            <div class="clr-col-md-8">
+
+              <textarea placeholder="Address" formControlName="hospitalAddress"></textarea>
+              <span class="required-validation"
+                *ngIf="!formGroup.controls['hospitalAddress'].valid && formGroup.controls['hospitalAddress'].touched">
+                {{ getErrorMessage() }}
+              </span>
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Contact</label>
+            </div>
+            <div class="clr-col-md-8">
+              <input type="text" placeholder="Contact" formControlName="contact" />
+              <span class="required-validation"
+                *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+                {{ getErrorMessage() }}
+              </span>
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Email</label>
+            </div>
+            <div class="clr-col-md-8">
+              <input type="text" placeholder="Email" formControlName="emailId" />
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Quote</label>
+            </div>
+            <div class="clr-col-md-8">
+              <input type="text" placeholder="Quote" formControlName="quote1" />
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Additional Quote</label>
+            </div>
+            <div class="clr-col-md-8">
+              <input type="text" placeholder="Additional Quote" formControlName="quote2" />
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Is Active</label>
+            </div>
+            <div class="clr-col-md-8">
+              <clr-toggle-wrapper>
+                <input type="checkbox" clrToggle name="isActive" formControlName="isActive" [(ngModel)]="isActive" />
+              </clr-toggle-wrapper>
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-4">
+              <label>Certification</label>
+            </div>
+            <div class="clr-col-md-8">
+              <input type="text" placeholder="Certification" formControlName="certification" />
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-12">
+              <button class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> Save
+              </button>
+            </div>
+          </div>
         </form>
       </div>
     </clr-tab-content>

@@ -86,11 +86,11 @@ export class DashboardViewComponent implements OnInit {
     return newAdmissionList;
   }
   ngOnInit(): void {
-    this.filterDate = this.fieldHelperService.formatDateValueToEst(new Date());
+    this.filterDate = this.fieldHelperService.formatDateValueToEst(new Date(), 'MM-DD-yyyy');
     this.loadDashboardWidget();
   }
   dateFilterChange($event) {
-    this.filterDate = this.fieldHelperService.formatDateValueToEst($event);
+    this.filterDate = this.fieldHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
     this.loadDashboardWidget();
   }
   private loadDashboardWidget() {

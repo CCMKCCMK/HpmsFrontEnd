@@ -187,3 +187,42 @@ body > div > div > div.formio-dialog-content > div.component-edit-container > di
     width: 100% !important;
   }
 }
+clr-modal {
+  .modal-body {
+    > .modal-body-content {
+      height: calc(54vh);
+
+      &.apply-border {
+        border: 1px solid #ccc;
+      }
+
+      &.position-relative {
+        position: relative;
+      }
+
+      &.overflow-auto {
+        overflow: auto;
+      }
+
+      &.overflow-y-auto {
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+    }
+
+    &.overflow-y-auto {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    overflow: hidden;
+  }
+
+  &.modal-expanded {
+    .modal-body {
+      > .modal-body-content {
+        height: calc(100%) !important;
+      }
+    }
+  }
+}

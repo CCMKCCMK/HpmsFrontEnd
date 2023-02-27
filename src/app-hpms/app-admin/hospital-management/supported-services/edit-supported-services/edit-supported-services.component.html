@@ -1,19 +1,33 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-primary-outline pull-right">
-    <clr-icon shape="floppy"></clr-icon> Save
-  </button>
-  <clr-input-container>
-    <label> Name</label>
-    <input clrInput placeholder="Name" type="text" formControlName="servicename" />
-    <clr-control-error *ngIf="!formGroup.controls['servicename'].valid && formGroup.controls['servicename'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
-  <clr-input-container>
-    <label> Fees</label>
-    <input clrInput placeholder="Fees" type="number" formControlName="fees" />
-    <clr-control-error *ngIf="!formGroup.controls['fees'].valid && formGroup.controls['fees'].touched">
-      {{ getErrorMessage() }}
-    </clr-control-error>
-  </clr-input-container>
+
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Name</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Name" type="text" formControlName="servicename" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['servicename'].valid && formGroup.controls['servicename'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Charge</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Charge" type="number" formControlName="fees" />
+      <span class="required-validation" *ngIf="!formGroup.controls['fees'].valid && formGroup.controls['fees'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
+    </div>
+  </div>
 </form>
