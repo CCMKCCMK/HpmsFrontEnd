@@ -178,6 +178,7 @@
       {
         "name": "occupieddate",
         "displayName": "Occupied Date",
+        "type": "date",
         "disableSorting": false
       },
       {
@@ -203,6 +204,7 @@
       {
         "name": "vaccateddate",
         "displayName": "Vaccated Date",
+        "type": "date",
         "disableSorting": false
       },
       {
