@@ -1,49 +1,69 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-primary-outline pull-right">
-    <clr-icon shape="floppy"></clr-icon> Save
-  </button>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Name</label>
-        <input clrInput placeholder="Name" type="text" formControlName="licensename" />
-        <clr-control-error
-          *ngIf="!formGroup.controls['licensename'].valid && formGroup.controls['licensename'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+      <label>Name</label>
     </div>
-    <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Issuing Authority</label>
-        <input clrInput placeholder="Issuing Authority" type="text" formControlName="issuingauthority" />
-      </clr-input-container>
-    </div>
-    <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Remainder Days</label>
-        <input clrInput placeholder="Remainder Days" type="number" formControlName="remainderdays" />
-      </clr-input-container>
+    <div class="clr-col-md-8">
+      <input placeholder="Name" type="text" formControlName="licensename" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['licensename'].valid && formGroup.controls['licensename'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Issuing Authority</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Issuing Authority" type="text" formControlName="issuingauthority" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Remainder Days</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Remainder Days" type="number" formControlName="remainderdays" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Renewal Date</label>
+    </div>
+    <div class="clr-col-md-8">
       <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="renewaldate"
         [placeholder]="'Renewal Date'" [selectedDate]="renewalDate" (dateChange)="renewalDateChange($event)">
       </hpms-custom-date-picker>
     </div>
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Is Renewed</label>
+    </div>
+    <div class="clr-col-md-8">
       <clr-toggle-wrapper class="lr-checkbox">
         <input type="checkbox" clrToggle name="isrenewed" formControlName="isrenewed" [(ngModel)]="isRenewed" />
-        <label>Is Renewed</label>
       </clr-toggle-wrapper>
     </div>
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-4">
+      Choose Scanned File
+    </div>
+    <div class="clr-col-md-8">
       <button type="button" class="btn btn-primary-outline file-upload-margin" (click)="fileInput.click()">
-        Choose Scanned File
+        <clr-icon shape="cloud"></clr-icon>
       </button>
       <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
       <img class="logo-preview logo-margin" [src]="urlData" *ngIf="urlData" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
     </div>
   </div>
 </form>

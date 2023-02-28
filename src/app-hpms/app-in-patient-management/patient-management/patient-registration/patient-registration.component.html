@@ -3,74 +3,127 @@
     <button clrTabLink>Patient Details</button>
     <clr-tab-content *clrIfActive="true">
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-        <button type="submit" class="btn btn-primary-outline pull-right">
-          <clr-icon shape="floppy"></clr-icon> Save
-        </button>
-        <clr-input-container>
-          <label>Name</label>
-          <input clrInput placeholder="Name" type="text" formControlName="patientname" />
-          <clr-control-error
-            *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-input-container>
-        <clr-select-container>
-          <label>Select a Gender</label>
-          <select clrSelect name="options" [(ngModel)]="selectedGender" formControlName="gender">
-            <option value="-1">None</option>
-            <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
-          </select>
-          <clr-control-error *ngIf="!formGroup.controls['gender'].valid && formGroup.controls['gender'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-select-container>
-        <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="dob"
-          [placeholder]="'Date of Birth'" [selectedDate]="selectedDob" (dateChange)="dobChange($event)">
-        </hpms-custom-date-picker>
 
-        <clr-input-container>
-          <label>Age</label>
-          <input clrInput placeholder="Age" type="text" readonly formControlName="age" />
-        </clr-input-container>
-        <clr-textarea-container>
-          <label>Patient Address</label>
-          <textarea clrTextarea placeholder="Patient Address" formControlName="patientaddress"></textarea>
-          <clr-control-error
-            *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-textarea-container>
-        <clr-input-container>
-          <label>Contact</label>
-          <input clrInput placeholder="Contact" type="text" formControlName="contact" />
-          <clr-control-error *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-input-container>
-        <clr-input-container *ngIf="isEditPatient">
-          <label>Login Email Id</label>
-          <input clrInput placeholder="Email" type="text" formControlName="patientemailid" />
-          <clr-control-error
-            *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-input-container>
-        <clr-input-container>
-          <label>Custom Id</label>
-          <input clrInput placeholder="Custom Id" type="text" formControlName="customid" />
-        </clr-input-container>
-        <clr-password-container *ngIf="isEditPatient">
-          <label class="clr-sr-only">Password</label>
-          <input type="password" name="patientpassword" readonly clrPassword placeholder="Password"
-            formControlName="patientPassword" />
-        </clr-password-container>
-        <p *ngIf="qrCodeContent">
-          <span class="btn btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
-            <clr-icon shape="download"></clr-icon>
-          </span>
-          <br />
-          <hpms-qr-code-generator [text]="qrCodeContent"></hpms-qr-code-generator>
-        </p>
+        <div class="clr-row">
+          <div class="clr-col-md-4">
+            <label>Name</label>
+          </div>
+          <div class="clr-col-md-8">
+            <input placeholder="Name" type="text" formControlName="patientname" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched">
+              {{ getErrorMessage() }}
+            </span>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-4">
+            <label>Select a Gender</label>
+          </div>
+          <div class="clr-col-md-8">
+            <select name="options" [(ngModel)]="selectedGender" formControlName="gender">
+              <option value="-1">None</option>
+              <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
+            </select>
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['gender'].valid && formGroup.controls['gender'].touched">
+              {{ getErrorMessage() }}
+            </span>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-4">
+            <label>Date of Birth</label>
+          </div>
+          <div class="clr-col-md-8">
+            <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="dob"
+              [placeholder]="'Date of Birth'" [selectedDate]="selectedDob" (dateChange)="dobChange($event)">
+            </hpms-custom-date-picker>
+          </div>
+        </div>
+
+        <div class="clr-row">
+          <div class="clr-col-md-4">
+            <label>Age</label>
+          </div>
+          <div class="clr-col-md-8">
+            <input placeholder="Age" type="text" readonly formControlName="age" />
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-4">
+            <label>Patient Address</label>
+          </div>
+          <div class="clr-col-md-8">
+            <textarea placeholder="Patient Address" formControlName="patientaddress"></textarea>
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched">
+              {{ getErrorMessage() }}
+            </span>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-4">
+            <label>Contact</label>
+          </div>
+          <div class="clr-col-md-8">
+            <input placeholder="Contact" type="text" formControlName="contact" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+              {{ getErrorMessage() }}
+            </span>
+          </div>
+        </div>
+        <div class="clr-row" *ngIf="isEditPatient">
+          <div class="clr-col-md-4">
+            <label>Login Email Id</label>
+          </div>
+          <div class="clr-col-md-8">
+            <input placeholder="Email" type="text" formControlName="patientemailid" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched">
+              {{ getErrorMessage() }}
+            </span>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-4">
+            <label>Custom Id</label>
+          </div>
+          <div class="clr-col-md-8">
+            <input placeholder="Custom Id" type="text" formControlName="customid" />
+          </div>
+        </div>
+        <div class="clr-row" *ngIf="isEditPatient">
+          <div class="clr-col-md-4">
+            <label class="clr-sr-only">Password</label>
+          </div>
+          <div class="clr-col-md-8">
+            <input type="password" name="patientpassword" readonly placeholder="Password"
+              formControlName="patientPassword" />
+          </div>
+        </div>
+        <div class="clr-row" *ngIf="qrCodeContent">
+          <div class="clr-col-md-4">
+            Download Qr Code
+          </div>
+          <div class="clr-col-md-8">
+            <p>
+              <span class="btn btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
+                <clr-icon shape="download"></clr-icon>
+              </span>
+              <br />
+              <hpms-qr-code-generator [text]="qrCodeContent"></hpms-qr-code-generator>
+            </p>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right">
+              <clr-icon shape="floppy"></clr-icon> Save
+            </button>
+          </div>
+        </div>
       </form>
     </clr-tab-content>
   </clr-tab>

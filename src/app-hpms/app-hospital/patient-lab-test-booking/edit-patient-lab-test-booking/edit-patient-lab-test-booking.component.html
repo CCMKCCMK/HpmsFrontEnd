@@ -1,19 +1,21 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
+
     <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> Save
-            </button>
+        <div class="clr-col-md-4">
+            <label>Select Patient</label>
         </div>
-    </div>
-    <div class="clr-row">
-        <div class="clr-col-md-6">
+        <div class="clr-col-md-8">
             <hpms-app-select-search [disabled]="isEditBooking" [dataSource]="allPatients"
                 [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedPatientValue"
                 [placeHolder]="'Select Patient'" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
             </hpms-app-select-search>
         </div>
-        <div class="clr-col-md-6">
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Appointment Date</label>
+        </div>
+        <div class="clr-col-md-8">
             <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
                 [min]="appDateFieldConfig.fieldMinDate" [max]="appDateFieldConfig.fieldMaxDate"
                 [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
@@ -21,61 +23,75 @@
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
-            <clr-select-container>
-                <label>Doctor Reference</label>
-                <select clrSelect name="doctortoconsult" [(ngModel)]="selectedDoctorValue"
-                    formControlName="doctortoconsult">
-                    <option value="-1">None</option>
-                    <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
-                </select>
-                <clr-control-error
-                    *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
-                    {{ getErrorMessage() }}
-                </clr-control-error>
-            </clr-select-container>
+        <div class="clr-col-md-4">
+            <label>Doctor Reference</label>
         </div>
-        <div class="clr-col-md-6">
-            <clr-select-container>
-                <label>Select Appointment Status</label>
-                <select clrSelect name="bookingstatus" [(ngModel)]="selectedBookingValue"
-                    formControlName="bookingstatus">
-                    <option value="-1">None</option>
-                    <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
-                </select>
-                <clr-control-error
-                    *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
-                    {{ getErrorMessage() }}
-                </clr-control-error>
-            </clr-select-container>
+        <div class="clr-col-md-8">
+
+            <select name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult">
+                <option value="-1">None</option>
+                <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
+            </select>
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
+                {{ getErrorMessage() }}
+            </span>
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
-            <clr-input-container>
-                <label>Test Fee</label>
-                <input clrInput placeholder="Test Fee" type="number" min="50" formControlName="testfee" />
-            </clr-input-container>
-            <clr-control-error *ngIf="!formGroup.controls['testfee'].valid && formGroup.controls['testfee'].touched">
-                {{ getErrorMessage() }}
-            </clr-control-error>
+        <div class="clr-col-md-4">
+            <label>Select Appointment Status</label>
         </div>
-        <div class="clr-col-md-6">
-            <clr-input-container>
-                <label>Cubical</label>
-                <input clrInput placeholder="Cubical" type="text" formControlName="cubical" />
-            </clr-input-container>
-            <clr-control-error *ngIf="!formGroup.controls['cubical'].valid && formGroup.controls['cubical'].touched">
+        <div class="clr-col-md-8">
+
+            <select name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
+                <option value="-1">None</option>
+                <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
+            </select>
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
                 {{ getErrorMessage() }}
-            </clr-control-error>
+            </span>
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-10">
-            <clr-textarea-container>
-                <label>Consulting Notes</label>
-                <textarea clrTextarea placeholder="Consulting Notes" formControlName="generalinstruction"></textarea>
-            </clr-textarea-container>
+        <div class="clr-col-md-4">
+            <label>Test Fee</label>
+        </div>
+        <div class="clr-col-md-8">
+
+            <input placeholder="Test Fee" type="number" min="50" formControlName="testfee" />
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['testfee'].valid && formGroup.controls['testfee'].touched">
+                {{ getErrorMessage() }}
+            </span>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Cubical</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Cubical" type="text" formControlName="cubical" />
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['cubical'].valid && formGroup.controls['cubical'].touched">
+                {{ getErrorMessage() }}
+            </span>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Consulting Notes</label>
+        </div>
+        <div class="clr-col-md-8">
+            <textarea placeholder="Consulting Notes" formControlName="generalinstruction"></textarea>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> Save
+            </button>
         </div>
     </div>
 </form>

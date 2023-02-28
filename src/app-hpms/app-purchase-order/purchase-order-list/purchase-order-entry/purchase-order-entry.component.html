@@ -5,21 +5,30 @@
   <div class="clr-row">
     <div class="clr-col-md-4">
       <label>Vendor </label>
+    </div>
+    <div class="clr-col-md-8">
       <hpms-app-select-search [dataSource]="allVendors" [optionKeys]="vendorKeys" [defaultSelectedItem]="selectedVendor"
         (OnSelectedItemChange)="OnSelectedVendorChange($event)">
       </hpms-app-select-search>
     </div>
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Order Id</label>
-        <input clrInput placeholder="Order Id" type="text" formControlName="orderid" />
-        <clr-control-error *ngIf="!formGroup.controls['orderid'].valid && formGroup.controls['orderid'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+      <label>Order Id</label>
     </div>
-
+    <div class="clr-col-md-8">
+      <input placeholder="Order Id" type="text" formControlName="orderid" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['orderid'].valid && formGroup.controls['orderid'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Order Date</label>
+    </div>
+    <div class="clr-col-md-8">
       <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="orderdate"
         [placeholder]="'Order Date'" [selectedDate]="orderDate" (dateChange)="orderDateChange($event)">
       </hpms-custom-date-picker>
@@ -32,64 +41,79 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
-      <p>
-        <clr-textarea-container>
-          <label>Comments</label>
-          <textarea clrTextarea size="14" placeholder="Comments" formControlName="comments"></textarea>
-        </clr-textarea-container>
-      </p>
-      <p>
-        <clr-input-container>
-          <label>Free Count</label>
-          <input clrInput size="14" placeholder="Free Count" type="number" formControlName="freecount" />
-        </clr-input-container>
-      </p>
-      <p>
-        <clr-input-container>
-          <label>Discount Percent</label>
-          <input clrInput size="14" placeholder="Discount Percent" type="number" formControlName="discountpercent" />
-        </clr-input-container>
-      </p>
-      <p>
-        <clr-input-container>
-          <label>Discount Value</label>
-          <input clrInput size="14" placeholder="Discount Value" type="number" formControlName="discountvalue" />
-        </clr-input-container>
-      </p>
+    <div class="clr-col-md-4">
+      <label>Comments</label>
     </div>
-    <div class="clr-col-md-6">
-      <p>
-        <clr-input-container>
-          <label>Sub Total</label>
-          <input clrInput size="14" placeholder="Sub Total" type="number" formControlName="subtotal" />
-          <clr-control-error *ngIf="!formGroup.controls['subtotal'].valid && formGroup.controls['subtotal'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-input-container>
-      </p>
-      <p>
-        <clr-input-container>
-          <label>Tax</label>
-          <input clrInput size="14" placeholder="Tax" type="number" formControlName="tax" />
-          <clr-control-error *ngIf="!formGroup.controls['tax'].valid && formGroup.controls['tax'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-input-container>
-      </p>
-      <p>
-        <clr-input-container>
-          <label>Shipping</label>
-          <input clrInput size="14" placeholder="Shipping" type="number" formControlName="shippingcharge" />
-        </clr-input-container>
-      </p>
-      <p>
-        <clr-input-container>
-          <label>Others</label>
-          <input clrInput size="14" placeholder="Others" type="number" formControlName="othercharges" />
-        </clr-input-container>
-      </p>
-      <p>Total:{{ total }}</p>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Comments" formControlName="comments"></textarea>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Free Count</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Free Count" type="number" formControlName="freecount" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Discount Percent</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Discount Percent" type="number" formControlName="discountpercent" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Discount Value</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Discount Value" type="number" formControlName="discountvalue" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Sub Total</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Sub Total" type="number" formControlName="subtotal" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['subtotal'].valid && formGroup.controls['subtotal'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Tax</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Tax" type="number" formControlName="tax" />
+      <span class="required-validation" *ngIf="!formGroup.controls['tax'].valid && formGroup.controls['tax'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Shipping</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Shipping" type="number" formControlName="shippingcharge" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Others</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Others" type="number" formControlName="othercharges" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <strong>Total:{{ total }}</strong>
     </div>
   </div>
 </form>

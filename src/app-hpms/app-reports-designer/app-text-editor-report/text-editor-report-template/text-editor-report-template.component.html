@@ -14,15 +14,15 @@
         <clr-icon shape="download"></clr-icon>Download
       </button>
       <div class="clr-row">
-        <div class="clr-col-md-6">
-          <clr-input-container>
-            <label>Template Name</label>
-            <input clrInput size="40" placeholder="Template Name" type="text" formControlName="templatename" />
-            <clr-control-error
-              *ngIf="!formGroup.controls['templatename'].valid && formGroup.controls['templatename'].touched">
-              {{ getErrorMessage() }}
-            </clr-control-error>
-          </clr-input-container>
+        <div class="clr-col-md-4">
+          <label>Template Name</label>
+        </div>
+        <div class="clr-col-md-8">
+          <input size="40" placeholder="Template Name" type="text" formControlName="templatename" />
+          <span class="required-validation"
+            *ngIf="!formGroup.controls['templatename'].valid && formGroup.controls['templatename'].touched">
+            {{ getErrorMessage() }}
+          </span>
         </div>
       </div>
       <div class="clr-row">

@@ -8,9 +8,7 @@
         <clr-accordion-content *clrIfExpanded>
           <div class="clr-row">
             <div class="clr-col-md-8">
-              <clr-input-container>
-                <input clrInput placeholder="Medicine Name" type="text" (input)="selectedItem($event.target)" />
-              </clr-input-container>
+              <input placeholder="Medicine Name" type="text" (input)="selectedItem($event.target)" />
             </div>
             <div class="clr-col-md-4">
               <button (click)="searchItems()" class="btn btn-outline pull-right">
@@ -46,21 +44,24 @@
     <br />
     <br />
     <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Quantity</label>
-        <input clrInput [(ngModel)]="medicineToMove.movedMedicine" [ngModelOptions]="{ standalone: true }"
-          placeholder="Quantity" type="number" />
-      </clr-input-container>
+      <label>Quantity</label>
     </div>
-    <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Rack Number</label>
-        <input clrInput [(ngModel)]="medicineToMove.rackNumber" [ngModelOptions]="{ standalone: true }"
-          placeholder="Rack Number" type="text" />
-      </clr-input-container>
+    <div class="clr-col-md-8">
+      <input [(ngModel)]="medicineToMove.movedMedicine" [ngModelOptions]="{ standalone: true }" placeholder="Quantity"
+        type="number" />
     </div>
-
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Rack Number</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input [(ngModel)]="medicineToMove.rackNumber" [ngModelOptions]="{ standalone: true }" placeholder="Rack Number"
+        type="text" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
       <button type="button" class="btn btn-primary-outline pull-right" (click)="moveMedicine()">
         <clr-icon shape="switch"></clr-icon> Move
       </button>

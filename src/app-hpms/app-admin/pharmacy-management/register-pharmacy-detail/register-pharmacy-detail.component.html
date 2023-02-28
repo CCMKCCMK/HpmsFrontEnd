@@ -15,7 +15,7 @@
       <label>Address</label>
     </div>
     <div class="clr-col-md-8">
-      <textarea clrTextarea placeholder="Address" formControlName="address"></textarea>
+      <textarea placeholder="Address" formControlName="address"></textarea>
       <span class="required-validation"
         *ngIf="!formGroup.controls['address'].valid && formGroup.controls['address'].touched">
         {{ getErrorMessage() }}

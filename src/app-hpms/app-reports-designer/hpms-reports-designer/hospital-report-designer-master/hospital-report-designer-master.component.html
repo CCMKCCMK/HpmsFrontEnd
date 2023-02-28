@@ -24,25 +24,27 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
-      <clr-input-container>
-        <label>Report Name</label>
-        <input clrInput placeholder="Report Name" type="text" formControlName="reportName" />
-      </clr-input-container>
+    <div class="clr-col-md-4">
+      <label>Report Name</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Report Name" type="text" formControlName="reportName" />
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
-      <clr-textarea-container>
-        <label>Report Description</label>
-        <textarea clrTextarea placeholder="Report Description" formControlName="reportDesription"></textarea>
-      </clr-textarea-container>
+    <div class="clr-col-md-4">
+      <label>Report Description</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Report Description" formControlName="reportDesription"></textarea>
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-6">
+    <div class="clr-col-md-4">
+      <label>Is Active</label>
+    </div>
+    <div class="clr-col-md-8">
       <clr-toggle-wrapper>
-        <label>Is Active</label>
         <input type="checkbox" clrToggle name="isActive" formControlName="isActive" [(ngModel)]="isActive" />
       </clr-toggle-wrapper>
     </div>

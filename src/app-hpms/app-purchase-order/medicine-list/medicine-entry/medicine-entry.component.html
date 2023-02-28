@@ -1,33 +1,39 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-primary-outline pull-right">
-    <clr-icon shape="floppy"></clr-icon> Save
-  </button>
   <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Name</label>
+    </div>
     <div class="clr-col-md-8">
-      <clr-input-container>
-        <label>Name</label>
-        <input clrInput placeholder="Name" type="text" formControlName="medicinename" />
-        <clr-control-error
-          *ngIf="!formGroup.controls['medicinename'].valid && formGroup.controls['medicinename'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+      <input placeholder="Name" type="text" formControlName="medicinename" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['medicinename'].valid && formGroup.controls['medicinename'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
   </div>
   <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Comments</label>
+    </div>
     <div class="clr-col-md-8">
-      <clr-textarea-container>
-        <label>Comments</label>
-        <textarea clrTextarea placeholder="Comments" formControlName="comments"></textarea>
-      </clr-textarea-container>
+      <textarea placeholder="Comments" formControlName="comments"></textarea>
     </div>
   </div>
   <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Is Active</label>
+    </div>
     <div class="clr-col-md-8">
       <clr-toggle-wrapper>
         <input type="checkbox" clrToggle name="isactive" formControlName="isactive" />
-        <label>Is Active</label>
       </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
     </div>
   </div>
 </form>

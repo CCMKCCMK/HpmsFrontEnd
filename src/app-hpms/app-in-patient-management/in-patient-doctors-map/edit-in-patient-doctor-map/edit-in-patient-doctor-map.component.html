@@ -1,34 +1,44 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-    </button>
+
     <div class="clr-row">
-        <div class="clr-col-md-6">
+        <div class="clr-col-md-4">
+            <label>Schedule Date</label>
+        </div>
+        <div class="clr-col-md-8">
             <hpms-custom-date-picker [isRequired]="true" formControlName="scheduletime" [placeholder]="'Schedule Date'"
                 [selectedDate]="selectedScheduleDate" (dateChange)="scheduledOnChange($event)">
             </hpms-custom-date-picker>
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
-            <clr-select-container>
-                <label>Doctor</label>
-                <select clrSelect name="dsrid" [(ngModel)]="selectedDoctorValue" formControlName="dsrid">
-                    <option value="-1">None</option>
-                    <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
-                </select>
-                <clr-control-error *ngIf="!formGroup.controls['dsrid'].valid && formGroup.controls['dsrid'].touched">
-                    {{ getErrorMessage() }}
-                </clr-control-error>
-            </clr-select-container>
+        <div class="clr-col-md-4">
+            <label>Doctor</label>
+        </div>
+        <div class="clr-col-md-8">
+            <select name="dsrid" [(ngModel)]="selectedDoctorValue" formControlName="dsrid">
+                <option value="-1">None</option>
+                <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
+            </select>
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['dsrid'].valid && formGroup.controls['dsrid'].touched">
+                {{ getErrorMessage() }}
+            </span>
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
-            <clr-textarea-container>
-                <label>Description</label>
-                <textarea clrTextarea placeholder="Description" formControlName="notes"></textarea>
-            </clr-textarea-container>
+        <div class="clr-col-md-4">
+            <label>Description</label>
+        </div>
+        <div class="clr-col-md-8">
+            <textarea placeholder="Description" formControlName="notes"></textarea>
+        </div>
+    </div>
+
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> Save
+            </button>
         </div>
     </div>
 </form>

@@ -6,25 +6,34 @@
     <clr-icon shape="download"></clr-icon> Download
   </button>
   <div class="clr-row">
-    <div class="clr-col-md-3">
-      <clr-input-container>
-        <label>Name</label>
-        <input clrInput placeholder="Name" type="text" formControlName="reportname" />
-        <clr-control-error *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+    <div class="clr-col-md-4">
+      <label>Name</label>
     </div>
-    <div class="clr-col-md-3">
-      <clr-input-container>
-        <label>Contact</label>
-        <input clrInput placeholder="Contact" type="text" formControlName="contact" />
-        <clr-control-error *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+    <div class="clr-col-md-8">
+      <input placeholder="Name" type="text" formControlName="reportname" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-col-md-6 report-select" *ngIf="!isEdit">
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Contact</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Contact" type="text" formControlName="contact" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row" *ngIf="!isEdit">
+    <div class="clr-col-md-4">
+      <label>Select Template</label>
+    </div>
+    <div class="clr-col-md-8">
       <hpms-app-select-search [dataSource]="allTemplates"
         [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }" [placeHolder]="'Select Template'"
         (OnSelectedItemChange)="OnSelectedTemplateChange($event)">

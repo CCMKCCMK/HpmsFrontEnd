@@ -1,41 +1,79 @@
-<clr-select-container>
-    <label>Select Operation Theater</label>
-    <select clrSelect name="theaterId" [attr.disabled]="isEditForm ? true : null"
-        (change)="operationTheaterChange($event.target)" [ngModelOptions]="{ standalone: true }"
-        [(ngModel)]="selectedOperationTheater">
-        <option value="-1">None</option>
-        <option *ngFor="let item of operationTheaters" [ngValue]="item.optid">{{ item.theatername }}
-        </option>
-    </select>
-</clr-select-container>
+<div class="clr-row">
+    <div class="clr-col-md-4">
+        <label>Select Operation Theater</label>
+    </div>
+    <div class="clr-col-md-8">
+        <select name="theaterId" [attr.disabled]="isEditForm ? true : null"
+            (change)="operationTheaterChange($event.target)" [ngModelOptions]="{ standalone: true }"
+            [(ngModel)]="selectedOperationTheater">
+            <option value="-1">None</option>
+            <option *ngFor="let item of operationTheaters" [ngValue]="item.optid">{{ item.theatername }}
+            </option>
+        </select>
+    </div>
+</div>
 <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
-    </button>
-    <hpms-custom-date-picker [isRequired]="true" formControlName="surgerytime" [min]="surgeryStartTime.fieldMinDate"
-        [max]="surgeryStartTime.fieldMaxDate" [placeholder]="'Surgery Start Time'"
-        [selectedDate]="selectedSurgeryStartTime" (dateChange)="surgeryStartDateChange($event)">
-    </hpms-custom-date-picker>
-    <hpms-custom-date-picker formControlName="surgeryEndtime" [min]="surgeryEndTime.fieldMinDate"
-        [max]="surgeryEndTime.fieldMaxDate" [placeholder]="'Sugery End Time'" [selectedDate]="selectedSurgeryEndTime"
-        (dateChange)="surgeryEndDateChange($event)">
-    </hpms-custom-date-picker>
-    <clr-toggle-wrapper>
-        <label>Surgery Finished</label>
-        <input type="checkbox" clrToggle name="surgeryFinished" formControlName="surgeryFinished"
-            [(ngModel)]="surgeryFinished" />
-    </clr-toggle-wrapper>
-    <clr-toggle-wrapper>
-        <label>Shifted To Ward</label>
-        <input type="checkbox" clrToggle name="shiftedToWard" formControlName="shiftedToWard"
-            [(ngModel)]="shiftedToWard" />
-    </clr-toggle-wrapper>
-    <clr-input-container>
-        <label>Surgery Procedure</label>
-        <input clrInput placeholder="Surgery Procedure" type="text" formControlName="surgeryProcedure" />
-        <clr-control-error
-            *ngIf="!formGroup.controls['surgeryProcedure'].valid && formGroup.controls['surgeryProcedure'].touched">
-            {{ getErrorMessage() | translate }}
-        </clr-control-error>
-    </clr-input-container>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Surgery Start Time</label>
+        </div>
+        <div class="clr-col-md-8">
+            <hpms-custom-date-picker [isRequired]="true" formControlName="surgerytime"
+                [min]="surgeryStartTime.fieldMinDate" [max]="surgeryStartTime.fieldMaxDate"
+                [placeholder]="'Surgery Start Time'" [selectedDate]="selectedSurgeryStartTime"
+                (dateChange)="surgeryStartDateChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Sugery End Time</label>
+        </div>
+        <div class="clr-col-md-8">
+            <hpms-custom-date-picker formControlName="surgeryEndtime" [min]="surgeryEndTime.fieldMinDate"
+                [max]="surgeryEndTime.fieldMaxDate" [placeholder]="'Sugery End Time'"
+                [selectedDate]="selectedSurgeryEndTime" (dateChange)="surgeryEndDateChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Surgery Finished</label>
+        </div>
+        <div class="clr-col-md-8">
+            <clr-toggle-wrapper>
+                <input type="checkbox" clrToggle name="surgeryFinished" formControlName="surgeryFinished"
+                    [(ngModel)]="surgeryFinished" />
+            </clr-toggle-wrapper>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Shifted To Ward</label>
+        </div>
+        <div class="clr-col-md-8">
+            <clr-toggle-wrapper>
+                <input type="checkbox" clrToggle name="shiftedToWard" formControlName="shiftedToWard"
+                    [(ngModel)]="shiftedToWard" />
+            </clr-toggle-wrapper>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Surgery Procedure</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Surgery Procedure" type="text" formControlName="surgeryProcedure" />
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['surgeryProcedure'].valid && formGroup.controls['surgeryProcedure'].touched">
+                {{ getErrorMessage() | translate }}
+            </span>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-12"><button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+            </button>
+        </div>
+    </div>
 </form>

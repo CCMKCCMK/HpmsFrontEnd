@@ -12,9 +12,7 @@
                 [selectedDate]="expiryDate" (dateChange)="expiryDateChange($event)"></hpms-custom-date-picker>
             </div>
             <div class="clr-col-md-4">
-              <clr-input-container>
-                <input type="number" clrInput placeholder="Expires in Days( Example:5)" [(ngModel)]="expiryDays" />
-              </clr-input-container>
+              <input type="number" placeholder="Expires in Days( Example:5)" [(ngModel)]="expiryDays" />
             </div>
             <div class="clr-col-md-4">
               <button class="btn btn-primary search-button-margin" (click)="searchClick()">

@@ -1,84 +1,117 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <button type="submit" class="btn btn-primary-outline pull-right">
-    <clr-icon shape="floppy"></clr-icon> Save
-  </button>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Name</label>
-        <input clrInput placeholder="Name" type="text" formControlName="itemname" />
-        <clr-control-error *ngIf="!formGroup.controls['itemname'].valid && formGroup.controls['itemname'].touched">
-          {{ getErrorMessage() }}
-        </clr-control-error>
-      </clr-input-container>
+      <label>Name</label>
     </div>
-    <div class="clr-col-md-4 ivy-select">
+    <div class="clr-col-md-8">
+      <input placeholder="Name" type="text" formControlName="itemname" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['itemname'].valid && formGroup.controls['itemname'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Inventory Type</label>
+    </div>
+    <div class="clr-col-md-8">
       <hpms-app-select-search *ngIf="inventoryTypeList && inventoryTypeList.length > 0" [dataSource]="inventoryTypeList"
         [placeHolder]="'Inventory Type'" [optionKeys]="{ textField: 'name', valueField: 'ivytypeid' }"
         [defaultSelectedItem]="selectedInventoryType" (OnSelectedItemChange)="onSelectedInventoryType($event)">
       </hpms-app-select-search>
     </div>
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Price</label>
-        <input clrInput placeholder="Price" type="text" formControlName="buyingprice" />
-      </clr-input-container>
+      <label>Price</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Price" type="text" formControlName="buyingprice" />
     </div>
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Purchase Date</label>
+    </div>
+    <div class="clr-col-md-8">
       <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="manufacturigdate"
         [placeholder]="'Purchase Date'" [selectedDate]="purchaseDate" (dateChange)="purchaseDateChange($event)">
       </hpms-custom-date-picker>
     </div>
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Warrenty In No. of Months</label>
-        <input clrInput placeholder="Warrenty In Year" type="number" formControlName="warrentyperiod" />
-      </clr-input-container>
+      <label>Warrenty In No. of Months</label>
     </div>
-    <div class="clr-col-md-4">
-      <clr-input-container>
-        <label>Guarrenty In No. of Months</label>
-        <input clrInput placeholder="Guarrenty In Year" type="number" formControlName="guarretyperiod" />
-      </clr-input-container>
+    <div class="clr-col-md-8">
+      <input placeholder="Warrenty In Year" type="number" formControlName="warrentyperiod" />
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-4 ivy-select">
+    <div class="clr-col-md-4">
+      <label>Guarrenty In No. of Months</label>
+
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Guarrenty In Year" type="number" formControlName="guarretyperiod" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Vendor</label>
+    </div>
+    <div class="clr-col-md-8">
       <hpms-app-select-search *ngIf="vendorList && vendorList.length > 0" [dataSource]="vendorList"
         [placeHolder]="'Vendor'" [optionKeys]="{ textField: 'text', valueField: 'value' }"
         [defaultSelectedItem]="selectedVendor" (OnSelectedItemChange)="onSelectedVendor($event)">
       </hpms-app-select-search>
     </div>
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Is Faulted</label>
+    </div>
+    <div class="clr-col-md-8">
       <clr-toggle-wrapper class="ivy-checkbox">
         <input type="checkbox" clrToggle name="isfaulted" formControlName="isfaulted" [(ngModel)]="isFaulted" />
-        <label>Is Faulted</label>
       </clr-toggle-wrapper>
     </div>
+  </div>
+  <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Faulted On</label>
+    </div>
+    <div class="clr-col-md-8">
       <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="faulteddate"
         [placeholder]="'Faulted On'" [selectedDate]="faultedDate" (dateChange)="faultedDateChange($event)">
       </hpms-custom-date-picker>
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-3">
-      <clr-textarea-container>
-        <label>Repair Solution</label>
-        <textarea clrTextarea placeholder="Repair Solution" formControlName="repairsolution"></textarea>
-      </clr-textarea-container>
+    <div class="clr-col-md-4">
+      <label>Repair Solution</label>
     </div>
-    <div class="clr-col-md-3">
-      <clr-textarea-container>
-        <label>Notes</label>
-        <textarea clrTextarea placeholder="Notes" formControlName="description"></textarea>
-      </clr-textarea-container>
+    <div class="clr-col-md-8">
+
+      <textarea placeholder="Repair Solution" formControlName="repairsolution"></textarea>
     </div>
-    <div class="clr-col-md-6">
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Notes</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Notes" formControlName="description"></textarea>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      Capture Files
+    </div>
+    <div class="clr-col-md-8">
       <button type="button" class="btn btn-primary-outline scanner-margin" *ngIf="!allowCamera" (click)="openCamera()">
-        <clr-icon shape="video-camera"></clr-icon>Capture Files
+        <clr-icon shape="video-camera"></clr-icon>
       </button>
     </div>
   </div>
@@ -86,6 +119,13 @@
     <div class="clr-col-md-12">
       <hpms-camera-file-upload [displayVideo]="allowCamera" (selectedItems)="onCaptureItems($event)">
       </hpms-camera-file-upload>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
     </div>
   </div>
 </form>

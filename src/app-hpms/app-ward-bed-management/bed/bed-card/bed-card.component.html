@@ -1,29 +1,39 @@
 <span class="card clickable {{data.bedCss}}" (click)="selectBed()">
     <div class="card-block">
-        <p class="card-text">
-            <clr-input-container>
-                <input clrInput [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width"
-                    placeholder="Bed No" type="text" [(ngModel)]="data.bedno" (change)="setBedNo($event)" />
-            </clr-input-container>
-            <clr-input-container>
-                <input clrInput [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width"
+
+        <div class="clr-row">
+            <div class="clr-col-md-10">
+                <input [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width" placeholder="Bed No"
+                    type="text" [(ngModel)]="data.bedno" (change)="setBedNo($event)" />
+            </div>
+        </div>
+        <div class="clr-row">
+            <div class="clr-col-md-10">
+                <input [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width"
                     placeholder="Custom Price" type="number" [(ngModel)]="data.chargeperday"
                     (change)="setCustomPrice($event)" />
-            </clr-input-container>
-            <clr-select-container>
+            </div>
+        </div>
+        <div class="clr-row">
+            <div class="clr-col-md-10">
                 <label>Bed Type</label>
-                <select clrSelect [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width"
-                    name="bedType" [(ngModel)]="selectedBedType" (change)="bedTypeChange($event.target)">
+                <select [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width" name="bedType"
+                    [(ngModel)]="selectedBedType" (change)="bedTypeChange($event.target)">
                     <option *ngFor="let item of enumKeys" [ngValue]="item">{{ bedTypes[item] }}
                     </option>
                 </select>
-            </clr-select-container>
-            <clr-toggle-wrapper>
-                <input type="checkbox" [attr.disabled]="!editBeds ? true : null" clrToggle name="isActive"
-                    [(ngModel)]="isActive" (change)="setStatus($event)" />
-                <label>Is Active</label>
-            </clr-toggle-wrapper>
-        </p>
+            </div>
+        </div>
+        <div class="clr-row">
+            <div class="clr-col-md-10">
+                <clr-toggle-wrapper>
+                    <input type="checkbox" [attr.disabled]="!editBeds ? true : null" clrToggle name="isActive"
+                        [(ngModel)]="isActive" (change)="setStatus($event)" />
+                    <label>Is Active</label>
+                </clr-toggle-wrapper>
+            </div>
+        </div>
+
     </div>
     <div class="card-img">
         <img src="assets/img/icons/bed.png" alt="bed" />

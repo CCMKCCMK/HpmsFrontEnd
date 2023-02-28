@@ -10,16 +10,15 @@
     <div class="clr-col-md-8">
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Drug Details</legend>
+
         <div class="clr-row">
           <div class="clr-col-md-4">
-            <clr-input-container>
-              <label>Medicine Name</label>
-              <input clrInput placeholder="Medicine Name" type="text" formControlName="drugName" />
-              <clr-control-error
-                *ngIf="!formGroup.controls['drugName'].valid && formGroup.controls['drugName'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-input-container>
+            <label>Medicine Name</label>
+            <input placeholder="Medicine Name" type="text" formControlName="drugName" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['drugName'].valid && formGroup.controls['drugName'].touched">
+              {{ getErrorMessage() }}
+            </span>
           </div>
           <div class="clr-col-md-4">
             <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" [alloWTimeStamp]="false"
@@ -39,67 +38,56 @@
             </hpms-custom-date-picker>
           </div>
           <div class="clr-col-md-4">
-            <clr-input-container>
-              <label>Purchase Price</label>
-              <input clrInput placeholder="Purchase Price" type="text" formControlName="buyingPrice" />
-              <clr-control-error
-                *ngIf="!formGroup.controls['buyingPrice'].valid && formGroup.controls['buyingPrice'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-input-container>
+            <label>Purchase Price</label>
+            <input placeholder="Purchase Price" type="text" formControlName="buyingPrice" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['buyingPrice'].valid && formGroup.controls['buyingPrice'].touched">
+              {{ getErrorMessage() }}
+            </span>
           </div>
           <div class="clr-col-md-4">
-            <clr-input-container>
-              <label>MRP</label>
-              <input clrInput placeholder="Selling Price" type="text" formControlName="sellingPrice" />
-              <clr-control-error
-                *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-input-container>
+            <label>MRP</label>
+            <input placeholder="MRP" type="text" formControlName="sellingPrice" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
+              {{ getErrorMessage() }}
+            </span>
           </div>
         </div>
         <div class="clr-row">
           <div class="clr-col-md-4" *ngIf="!isEditItem">
-            <clr-input-container>
-              <label>Order Count</label>
-              <input clrInput placeholder="Order Count" type="number" formControlName="availableOrder" />
-              <clr-control-error
-                *ngIf="!formGroup.controls['availableOrder'].valid && formGroup.controls['availableOrder'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-input-container>
+            <label>Order Count</label>
+            <input placeholder="Order Count" type="text" formControlName="availableOrder" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['availableOrder'].valid && formGroup.controls['availableOrder'].touched">
+              {{ getErrorMessage() }}
+            </span>
           </div>
           <div class="clr-col-md-4" *ngIf="isEditItem">
-            <clr-input-container>
-              <label>Order Count <clr-icon *ngIf="existingOrder" title="Existing Order in store" shape="briefcase">
-                </clr-icon>{{ existingOrder }}
-              </label>
-              <input clrInput placeholder="Order Count" type="number" formControlName="newOrder" />
-              <clr-control-error
-                *ngIf="!formGroup.controls['newOrder'].valid && formGroup.controls['newOrder'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-input-container>
+            <label>Order Count <clr-icon *ngIf="existingOrder" title="Existing Order in store" shape="briefcase">
+              </clr-icon>{{ existingOrder }}
+            </label>
+            <input placeholder="Order Count" type="text" formControlName="newOrder" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['newOrder'].valid && formGroup.controls['newOrder'].touched">
+              {{ getErrorMessage() }}
+            </span>
           </div>
           <div class="clr-col-md-4">
-            <clr-input-container>
-              <label>Rack Number</label>
-              <input clrInput placeholder="Rack Number" type="text" formControlName="rackNumber" />
-              <clr-control-error
-                *ngIf="!formGroup.controls['rackNumber'].valid && formGroup.controls['rackNumber'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-input-container>
+            <label>Rack Number</label>
+            <input placeholder="Rack Number" type="text" formControlName="rackNumber" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['rackNumber'].valid && formGroup.controls['rackNumber'].touched">
+              {{ getErrorMessage() }}
+            </span>
           </div>
           <div class="clr-col-md-4">
-            <clr-input-container>
-              <label>Batch Number</label>
-              <input clrInput placeholder="Batch Number" type="text" formControlName="batchno" />
-              <clr-control-error *ngIf="!formGroup.controls['batchno'].valid && formGroup.controls['batchno'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-input-container>
+            <label>Batch Number</label>
+            <input placeholder="Batch Number" type="text" formControlName="batchno" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['batchno'].valid && formGroup.controls['batchno'].touched">
+              {{ getErrorMessage() }}
+            </span>
           </div>
         </div>
       </fieldset>

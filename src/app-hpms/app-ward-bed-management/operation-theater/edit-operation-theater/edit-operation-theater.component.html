@@ -1,13 +1,21 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
-    </button>
-    <clr-input-container>
-        <label>Theater Name</label>
-        <input clrInput placeholder="Name" type="text" formControlName="theatername" />
-        <clr-control-error
-            *ngIf="!formGroup.controls['theatername'].valid && formGroup.controls['theatername'].touched">
-            {{ getErrorMessage() | translate }}
-        </clr-control-error>
-    </clr-input-container>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Theater Name</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Name" type="text" formControlName="theatername" />
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['theatername'].valid && formGroup.controls['theatername'].touched">
+                {{ getErrorMessage() | translate }}
+            </span>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+            </button>
+        </div>
+    </div>
 </form>

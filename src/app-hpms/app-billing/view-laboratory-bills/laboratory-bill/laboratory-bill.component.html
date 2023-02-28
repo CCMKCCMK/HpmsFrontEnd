@@ -22,24 +22,20 @@
               </div>
               <div class="clr-row">
                 <div class="clr-col-md-6">
-                  <clr-input-container>
-                    <label>Name</label>
-                    <input clrInput placeholder="Name" type="text" formControlName="billName" />
-                    <clr-control-error
-                      *ngIf="!formGroup.controls['billName'].valid && formGroup.controls['billName'].touched">
-                      {{ getErrorMessage() }}
-                    </clr-control-error>
-                  </clr-input-container>
+                  <label>Name</label>
+                  <input placeholder="Name" type="text" formControlName="billName" />
+                  <span class="required-validation"
+                    *ngIf="!formGroup.controls['billName'].valid && formGroup.controls['billName'].touched">
+                    {{ getErrorMessage() }}
+                  </span>
                 </div>
                 <div class="clr-col-md-6">
-                  <clr-input-container>
-                    <label>Contact</label>
-                    <input clrInput placeholder="Contact" type="text" formControlName="contact" />
-                    <clr-control-error
-                      *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
-                      {{ getErrorMessage() }}
-                    </clr-control-error>
-                  </clr-input-container>
+                  <label>Contact</label>
+                  <input placeholder="Contact" type="text" formControlName="contact" />
+                  <span class="required-validation"
+                    *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+                    {{ getErrorMessage() }}
+                  </span>
                 </div>
               </div>
               <div class="clr-row" *ngIf="isDetailsLoaded">
@@ -60,10 +56,10 @@
                         </hpms-app-select-search>
                       </td>
                       <td class="details-input-column-one">
-                        <clr-input-container class="mrgn-bill-item-input">
-                          <input clrInput class="details-input-value-one" placeholder="Test Result" type="text"
+                        <div class="mrgn-bill-item-input">
+                          <input class="details-input-value-one" placeholder="Test Result" type="text"
                             [(ngModel)]="testResult" [ngModelOptions]="{ standalone: true }" />
-                        </clr-input-container>
+                        </div>
                       </td>
                       <td class="btn-remove-column">
                         <button type="button" title="Add new Test" class="btn btn-primary pull-right mrgn-bill-item-btn"

@@ -1,43 +1,45 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon>Save
-      </button>
-    </div>
-  </div>
-  <div class="clr-row">
     <div class="clr-col-md-9">
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Test Details</legend>
-
-        <clr-input-container>
-          <label>Test Name</label>
-          <input clrInput placeholder="Test Name" type="text" formControlName="testName" />
-          <clr-control-error *ngIf="!formGroup.controls['testName'].valid && formGroup.controls['testName'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-input-container>
-        <clr-input-container>
-          <label>Display Name</label>
-          <input clrInput placeholder="Display Name" type="text" formControlName="displayName" />
-          <clr-control-error
-            *ngIf="!formGroup.controls['displayName'].valid && formGroup.controls['displayName'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-input-container>
-        <clr-input-container>
-          <label>Selling Price</label>
-          <input clrInput placeholder="Selling Price" type="text" formControlName="sellingPrice" />
-          <clr-control-error
-            *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
-            {{ getErrorMessage() }}
-          </clr-control-error>
-        </clr-input-container>
-        <p *ngIf="displayEditor">
-          <strong>Normal Value</strong>
-          <hpms-rich-texteditor [htmlContent]="htmlContent" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
-        </p>
+        <div class="clr-row">
+          <div class="clr-col-md-4"><label>Test Name</label></div>
+          <div class="clr-col-md-8">
+            <input placeholder="Test Name" type="text" formControlName="testName" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['testName'].valid && formGroup.controls['testName'].touched">
+              {{ getErrorMessage() }}
+            </span>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-4"><label>Display Name</label></div>
+          <div class="clr-col-md-8">
+            <input placeholder="Display Name" type="text" formControlName="displayName" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['displayName'].valid && formGroup.controls['displayName'].touched">
+              {{ getErrorMessage() }}
+            </span>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-4"><label>Selling Price</label></div>
+          <div class="clr-col-md-8">
+            <input placeholder="Selling Price" type="text" formControlName="sellingPrice" />
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
+              {{ getErrorMessage() }}
+            </span>
+          </div>
+        </div>
+        <div class="clr-row" *ngIf="displayEditor">
+          <div class="clr-col-md-4"><strong>Normal Value</strong></div>
+          <div class="clr-col-md-8">
+            <hpms-rich-texteditor [htmlContent]="htmlContent"
+              (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
+          </div>
+        </div>
       </fieldset>
     </div>
     <div class="clr-col-md-3 tax-details">
@@ -54,6 +56,13 @@
           </div>
         </div>
       </fieldset>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon>Save
+      </button>
     </div>
   </div>
 </form>

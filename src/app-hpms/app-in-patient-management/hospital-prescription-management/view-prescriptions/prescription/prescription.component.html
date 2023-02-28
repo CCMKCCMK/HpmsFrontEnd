@@ -29,22 +29,27 @@
             </button>
           </div>
         </div>
+
         <div class="clr-row">
-          <div class="clr-col-md-6">
-            <clr-select-container>
-              <label>Select a Doctor</label>
-              <select clrSelect name="doctorName" formControlName="doctorName" [(ngModel)]="selectedDoctorValue">
-                <option value="-1">None</option>
-                <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
-              </select>
-              <clr-control-error
-                *ngIf="!formGroup.controls['doctorName'].valid && formGroup.controls['doctorName'].touched">
-                {{ getErrorMessage() }}
-              </clr-control-error>
-            </clr-select-container>
+          <div class="clr-col-md-4">
+            <label>Select a Doctor</label>
           </div>
-          <div class="clr-col-md-6">
+          <div class="clr-col-md-8">
+            <select name="doctorName" formControlName="doctorName" [(ngModel)]="selectedDoctorValue">
+              <option value="-1">None</option>
+              <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
+            </select>
+            <span class="required-validation"
+              *ngIf="!formGroup.controls['doctorName'].valid && formGroup.controls['doctorName'].touched">
+              {{ getErrorMessage() }}
+            </span>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-4">
             <label><strong>Select a Patient</strong></label>
+          </div>
+          <div class="clr-col-md-8">
             <hpms-app-select-search [dataSource]="allPatients" [optionKeys]="{ textField: 'text', valueField: 'value' }"
               [defaultSelectedItem]="selectedPatientValue" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
             </hpms-app-select-search>
@@ -71,26 +76,25 @@
                     </hpms-app-select-search>
                   </td>
                   <td class="details-input-column-one">
-                    <clr-input-container style="margin-top: 2.2rem !important;">
+                    <div style="margin-top: 2.2rem !important;">
                       <input class="details-input-value-one" [(ngModel)]="quantity"
-                        [ngModelOptions]="{ standalone: true }" clrInput placeholder="Quantity" type="number" min="1" />
-                    </clr-input-container>
+                        [ngModelOptions]="{ standalone: true }" placeholder="Quantity" type="number" min="1" />
+                    </div>
                   </td>
                   <td class="presc-column">
-                    <clr-select-container class="frequency-margin mrgn-bill-item-select">
-                      <select clrSelect name="frequency" [(ngModel)]="selectedFrequency"
-                        [ngModelOptions]="{ standalone: true }">
+                    <div class="frequency-margin mrgn-bill-item-select">
+                      <select name="frequency" [(ngModel)]="selectedFrequency" [ngModelOptions]="{ standalone: true }">
                         <option value="-1" selected>None</option>
                         <option *ngFor="let item of allFrequency" [ngValue]="item.frequency">{{ item.frequency }}
                         </option>
                       </select>
-                    </clr-select-container>
+                    </div>
                   </td>
                   <td class="presc-column">
-                    <clr-textarea-container class="instruction-margin mrgn-bill-item-input">
-                      <textarea clrTextarea placeholder="Instructions" [(ngModel)]="instructions"
+                    <div class="instruction-margin mrgn-bill-item-input">
+                      <textarea placeholder="Instructions" [(ngModel)]="instructions"
                         [ngModelOptions]="{ standalone: true }"></textarea>
-                    </clr-textarea-container>
+                    </div>
                   </td>
                   <td class="btn-remove-column">
                     <button type="button" title="Add new Drug" class="btn btn-primary pull-right mrgn-bill-item-btn"
@@ -136,9 +140,9 @@
                     {{ item?.value['frequency'] }}
                   </td>
                   <td class="presc-column">
-                    <clr-textarea-container class="instruction-margin">
-                      <textarea clrTextarea placeholder="Instructions" formControlName="instructions"></textarea>
-                    </clr-textarea-container>
+                    <div class="instruction-margin">
+                      <textarea placeholder="Instructions" formControlName="instructions"></textarea>
+                    </div>
                   </td>
                 </tr>
               </tbody>

@@ -1,76 +1,100 @@
 <div class="clr-row">
     <div class="clr-col-md-4">
-        <clr-select-container>
-            <label>Select Block</label>
-            <select clrSelect name="blockid" [attr.disabled]="isEditForm ? true : null"
-                (change)="hospitalBlockChange($event.target)" [ngModelOptions]="{ standalone: true }"
-                [(ngModel)]="selectedBlock">
-                <option value="-1">None</option>
-                <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }}
-                </option>
-            </select>
-        </clr-select-container>
-
+        <label>Select Block</label>
+        <select name="blockid" [attr.disabled]="isEditForm ? true : null" (change)="hospitalBlockChange($event.target)"
+            [ngModelOptions]="{ standalone: true }" [(ngModel)]="selectedBlock">
+            <option value="-1">None</option>
+            <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }}
+            </option>
+        </select>
     </div>
     <div class="clr-col-md-4">
-        <clr-select-container>
-            <label>Select Floor</label>
-            <select clrSelect name="floorid" [attr.disabled]="isEditForm ? true : null"
-                (change)="hospitalFloorChange($event.target)" [ngModelOptions]="{ standalone: true }"
-                [(ngModel)]="selectedFloor">
-                <option value="-1">None</option>
-                <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}
-                </option>
-            </select>
-        </clr-select-container>
+        <label>Select Floor</label>
+        <select name="floorid" [attr.disabled]="isEditForm ? true : null" (change)="hospitalFloorChange($event.target)"
+            [ngModelOptions]="{ standalone: true }" [(ngModel)]="selectedFloor">
+            <option value="-1">None</option>
+            <option *ngFor="let item of hospitalFloors" [ngValue]="item.floorid">{{ item.floorname }}
+            </option>
+        </select>
     </div>
     <div class="clr-col-md-4">
-        <clr-select-container>
-            <label>Select Ward</label>
-            <select clrSelect name="wardid" [attr.disabled]="isEditForm ? true : null"
-                (change)="hospitalWardChange($event.target)" [ngModelOptions]="{ standalone: true }"
-                [(ngModel)]="selectedWard">
-                <option value="-1">None</option>
-                <option *ngFor="let item of wards" [ngValue]="item.wardid">{{ item.wardname }}
-                </option>
-            </select>
-        </clr-select-container>
+        <label>Select Ward</label>
+        <select name="wardid" [attr.disabled]="isEditForm ? true : null" (change)="hospitalWardChange($event.target)"
+            [ngModelOptions]="{ standalone: true }" [(ngModel)]="selectedWard">
+            <option value="-1">None</option>
+            <option *ngFor="let item of wards" [ngValue]="item.wardid">{{ item.wardname }}
+            </option>
+        </select>
     </div>
 </div>
 <div *ngIf="loadBeds">
     <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-        <button type="submit" class="btn btn-primary-outline pull-right">
-            <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
-        </button>
-        <hpms-custom-date-picker [isRequired]="true" formControlName="occupieddate"
-            [min]="admissionDateFieldConfig.fieldMinDate" [max]="admissionDateFieldConfig.fieldMaxDate"
-            [placeholder]="'Admitted Date'" [selectedDate]="selectedAdmissionDate"
-            (dateChange)="admissionDateChange($event)">
-        </hpms-custom-date-picker>
-        <hpms-custom-date-picker formControlName="vaccateddate" [min]="dischDateFieldConfig.fieldMinDate"
-            [max]="dischDateFieldConfig.fieldMaxDate" [placeholder]="'Discharge Date'"
-            [selectedDate]="selectedDischargeDate" (dateChange)="dischargeDateChange($event)">
-        </hpms-custom-date-picker>
-        <clr-toggle-wrapper>
-            <label>Use CUstom Charge</label>
-            <input type="checkbox" clrToggle name="usecustomecharge" formControlName="usecustomecharge"
-                [(ngModel)]="useCustomCharge" />
+        <div class="clr-row">
+            <div class="clr-col-md-12">
+                <button type="submit" class="btn btn-primary-outline pull-right">
+                    <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+                </button>
+            </div>
+        </div>
+        <div class="clr-row">
+            <div class="clr-col-md-4">
+                <label>Admitted Date</label>
+            </div>
+            <div class="clr-col-md-8">
+                <hpms-custom-date-picker [isRequired]="true" formControlName="occupieddate"
+                    [min]="admissionDateFieldConfig.fieldMinDate" [max]="admissionDateFieldConfig.fieldMaxDate"
+                    [placeholder]="'Admitted Date'" [selectedDate]="selectedAdmissionDate"
+                    (dateChange)="admissionDateChange($event)">
+                </hpms-custom-date-picker>
+            </div>
+        </div>
 
-        </clr-toggle-wrapper>
-        <clr-input-container>
-            <label>Charge Per Day</label>
-            <input clrInput placeholder="Charge Per Day" type="text" formControlName="chargeperday" />
-            <clr-control-error
-                *ngIf="!formGroup.controls['chargeperday'].valid && formGroup.controls['chargeperday'].touched">
-                {{ getErrorMessage() | translate }}
-            </clr-control-error>
-        </clr-input-container>
-        <clr-toggle-wrapper>
-            <label>Is Vaccated</label>
-            <input type="checkbox" clrToggle name="isvaccated" formControlName="isvaccated" [(ngModel)]="isvaccated" />
+        <div class="clr-row">
+            <div class="clr-col-md-4">
+                <label>Discharge Date</label>
+            </div>
+            <div class="clr-col-md-8">
+                <hpms-custom-date-picker formControlName="vaccateddate" [min]="dischDateFieldConfig.fieldMinDate"
+                    [max]="dischDateFieldConfig.fieldMaxDate" [placeholder]="'Discharge Date'"
+                    [selectedDate]="selectedDischargeDate" (dateChange)="dischargeDateChange($event)">
+                </hpms-custom-date-picker>
+            </div>
+        </div>
 
-        </clr-toggle-wrapper>
-
+        <div class="clr-row">
+            <div class="clr-col-md-4">
+                <label>Use CUstom Charge</label>
+            </div>
+            <div class="clr-col-md-8">
+                <clr-toggle-wrapper>
+                    <input type="checkbox" clrToggle name="usecustomecharge" formControlName="usecustomecharge"
+                        [(ngModel)]="useCustomCharge" />
+                </clr-toggle-wrapper>
+            </div>
+        </div>
+        <div class="clr-row">
+            <div class="clr-col-md-4">
+                <label>Charge Per Day</label>
+            </div>
+            <div class="clr-col-md-8">
+                <input placeholder="Charge Per Day" type="text" formControlName="chargeperday" />
+                <span class="required-validation"
+                    *ngIf="!formGroup.controls['chargeperday'].valid && formGroup.controls['chargeperday'].touched">
+                    {{ getErrorMessage() | translate }}
+                </span>
+            </div>
+        </div>
+        <div class="clr-row">
+            <div class="clr-col-md-4">
+                <label>Is Vaccated</label>
+            </div>
+            <div class="clr-col-md-8">
+                <clr-toggle-wrapper>
+                    <input type="checkbox" clrToggle name="isvaccated" formControlName="isvaccated"
+                        [(ngModel)]="isvaccated" />
+                </clr-toggle-wrapper>
+            </div>
+        </div>
         <div class="clr-row">
             <div class="clr-col-md-12">
                 <hpms-edit-bed [editBeds]="false" [selectedBlock]="selectedBlock" [selectedFloor]="selectedFloor"

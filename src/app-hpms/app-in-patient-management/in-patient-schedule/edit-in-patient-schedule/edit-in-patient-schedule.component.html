@@ -1,9 +1,9 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-    </button>
     <div class="clr-row">
-        <div class="clr-col-md-6">
+        <div class="clr-col-md-4">
+            <label> Admission Date</label>
+        </div>
+        <div class="clr-col-md-8">
             <hpms-custom-date-picker [isRequired]="true" formControlName="admissiondate"
                 [placeholder]="'Admission Date'" [selectedDate]="selectedAdmissionDate"
                 (dateChange)="admissionDateOnChange($event)">
@@ -12,7 +12,10 @@
 
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
+        <div class="clr-col-md-4">
+            <label> Select Diagnosis</label>
+        </div>
+        <div class="clr-col-md-8">
             <hpms-app-select-search [dataSource]="allDiagnostics"
                 [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
                 [defaultSelectedItem]="selectedDiagnosis" [placeHolder]="'Select Diagnosis'"
@@ -22,39 +25,44 @@
 
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
-            <clr-textarea-container>
-                <label>Findings</label>
-                <textarea clrTextarea placeholder="Findings" formControlName="findings"></textarea>
-            </clr-textarea-container>
+        <div class="clr-col-md-4">
+            <label>Findings</label>
+        </div>
+        <div class="clr-col-md-8">
+            <textarea placeholder="Findings" formControlName="findings"></textarea>
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
-            <clr-textarea-container>
-                <label>Summary</label>
-                <textarea clrTextarea placeholder="Summary" formControlName="summary"></textarea>
-            </clr-textarea-container>
+        <div class="clr-col-md-4">
+            <label>Summary</label>
+        </div>
+        <div class="clr-col-md-8">
+            <textarea placeholder="Summary" formControlName="summary"></textarea>
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
-            <clr-textarea-container>
-                <label>Surgery Procedure</label>
-                <textarea clrTextarea placeholder="Surgery Procedure" formControlName="surgeryprocedure"></textarea>
-            </clr-textarea-container>
+        <div class="clr-col-md-4">
+            <label>Surgery Procedure</label>
+        </div>
+        <div class="clr-col-md-8">
+            <textarea placeholder="Surgery Procedure" formControlName="surgeryprocedure"></textarea>
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
+        <div class="clr-col-md-4">
+            <label>Is Discharged</label>
+        </div>
+        <div class="clr-col-md-8">
             <clr-toggle-wrapper>
                 <input type="checkbox" clrToggle name="isdischarged" formControlName="isdischarged" />
-                <label>Is Discharged</label>
             </clr-toggle-wrapper>
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
+        <div class="clr-col-md-4">
+            <label> Discharge Date</label>
+        </div>
+        <div class="clr-col-md-8">
             <hpms-custom-date-picker [isRequired]="true" formControlName="dischargedate"
                 [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
                 (dateChange)="dischargeDateOnChange($event)">
@@ -63,20 +71,26 @@
 
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
-            <clr-input-container>
-                <label>Predecited Bill Amount</label>
-                <input clrInput placeholder="Predecited Bill Amount" type="number"
-                    formControlName="predecitedbillamount" />
-            </clr-input-container>
+        <div class="clr-col-md-4">
+            <label>Predecited Bill Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Predecited Bill Amount" type="number" formControlName="predecitedbillamount" />
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-6">
-            <clr-input-container>
-                <label>Final Bill Amount</label>
-                <input clrInput placeholder="Final Bill Amount" type="number" formControlName="finalbillamount" />
-            </clr-input-container>
+        <div class="clr-col-md-4">
+            <label>Final Bill Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Final Bill Amount" type="number" formControlName="finalbillamount" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> Save
+            </button>
         </div>
     </div>
 </form>

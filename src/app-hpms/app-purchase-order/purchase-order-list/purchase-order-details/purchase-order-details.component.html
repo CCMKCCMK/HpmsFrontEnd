@@ -48,9 +48,7 @@
               </hpms-app-select-search>
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput size="7" placeholder="Batch No" type="text" formControlName="batchno" />
-              </clr-input-container>
+              <input placeholder="Batch No" type="text" formControlName="batchno" />
             </td>
             <td class="left">
               <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
@@ -65,71 +63,44 @@
               </hpms-custom-date-picker>
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Quantity" type="number" formControlName="quantity"
-                  (input)="updateTotal(item)" />
-              </clr-input-container>
+              <input placeholder="Quantity" type="number" formControlName="quantity" (input)="updateTotal(item)" />
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Unit Price" type="number" formControlName="unitprice"
-                  (input)="updateTotal(item)" />
-              </clr-input-container>
+              <input placeholder="Unit Price" type="number" formControlName="unitprice" (input)="updateTotal(item)" />
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Total" type="number" readonly formControlName="totalPrice" />
-              </clr-input-container>
+              <input placeholder="Total" type="number" readonly formControlName="totalPrice" />
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="MRP" type="number" formControlName="mrp"
-                  (input)="updateBreakUpPrice(item)" />
-              </clr-input-container>
+              <input placeholder="MRP" type="number" formControlName="mrp" (input)="updateBreakUpPrice(item)" />
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
-                  (input)="updateBreakUpPrice(item)" />
-              </clr-input-container>
+              <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
+                (input)="updateBreakUpPrice(item)" />
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
-              </clr-input-container>
+              <input placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Rack Number" type="text" formControlName="rackNumber" />
-              </clr-input-container>
+              <input placeholder="Rack Number" type="text" formControlName="rackNumber" />
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Strength" type="text" formControlName="strength" />
-              </clr-input-container>
+              <input placeholder="Strength" type="text" formControlName="strength" />
             </td>
             <td class="left">
-              <clr-select-container>
-                <select clrSelect formControlName="dosagepower">
-                  <option value="-1">None</option>
-                  <option *ngFor="let item of allDosages" [ngValue]="item.dosagePower">{{ item.dosagePower }}</option>
-                </select>
-              </clr-select-container>
+              <select formControlName="dosagepower">
+                <option value="-1">None</option>
+                <option *ngFor="let item of allDosages" [ngValue]="item.dosagePower">{{ item.dosagePower }}</option>
+              </select>
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Free Count" type="number" formControlName="freecount" />
-              </clr-input-container>
+              <input placeholder="Free Count" type="number" formControlName="freecount" />
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Discount Percent" type="number" formControlName="discountpercent" />
-              </clr-input-container>
+              <input placeholder="Discount Percent" type="number" formControlName="discountpercent" />
             </td>
             <td class="left">
-              <clr-input-container>
-                <input clrInput placeholder="Discount Value" type="number" formControlName="discountvalue" />
-              </clr-input-container>
+              <input placeholder="Discount Value" type="number" formControlName="discountvalue" />
             </td>
           </tr>
         </tbody>

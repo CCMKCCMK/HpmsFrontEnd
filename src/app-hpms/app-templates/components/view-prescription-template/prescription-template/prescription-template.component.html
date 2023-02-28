@@ -37,14 +37,14 @@
             </div>
             <div class="clr-row">
               <div class="clr-col-md-8">
-                <clr-input-container>
+                <div>
                   <label>Template Name</label>
-                  <input clrInput placeholder="Template Name" type="text" formControlName="templateName" />
-                  <clr-control-error
+                  <input placeholder="Template Name" type="text" formControlName="templateName" />
+                  <span class="required-validation"
                     *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched">
                     {{ getErrorMessage() }}
-                  </clr-control-error>
-                </clr-input-container>
+                  </span>
+                </div>
               </div>
               <div class="clr-col-md-4" id="isActive">
                 <clr-toggle-wrapper>
@@ -65,27 +65,26 @@
                       </hpms-app-select-search>
                     </td>
                     <td class="details-input-column-one">
-                      <clr-input-container style="margin-top: 2.2rem !important;">
+                      <div style="margin-top: 2.2rem !important;">
                         <input class="details-input-value-one" [(ngModel)]="quantity"
-                          [ngModelOptions]="{ standalone: true }" clrInput placeholder="Quantity" type="number"
-                          min="1" />
-                      </clr-input-container>
+                          [ngModelOptions]="{ standalone: true }" placeholder="Quantity" type="number" min="1" />
+                      </div>
                     </td>
                     <td class="presc-column">
-                      <clr-select-container class="frequency-margin mrgn-bill-item-select">
-                        <select clrSelect name="frequency" [(ngModel)]="selectedFrequency"
+                      <div class="frequency-margin mrgn-bill-item-select">
+                        <select name="frequency" [(ngModel)]="selectedFrequency"
                           [ngModelOptions]="{ standalone: true }">
                           <option value="-1" selected>None</option>
                           <option *ngFor="let item of allFrequency" [ngValue]="item.frequency">{{ item.frequency }}
                           </option>
                         </select>
-                      </clr-select-container>
+                      </div>
                     </td>
                     <td class="presc-column">
-                      <clr-textarea-container class="instruction-margin mrgn-bill-item-input">
-                        <textarea clrTextarea placeholder="Instructions" [(ngModel)]="instructions"
+                      <div class="instruction-margin mrgn-bill-item-input">
+                        <textarea placeholder="Instructions" [(ngModel)]="instructions"
                           [ngModelOptions]="{ standalone: true }"></textarea>
-                      </clr-textarea-container>
+                      </div>
                     </td>
                     <td class="btn-remove-column">
                       <button type="button" title="Add new Drug"
@@ -129,9 +128,9 @@
                         {{ item?.value['frequency'] }}
                       </td>
                       <td class="presc-column">
-                        <clr-textarea-container class="instruction-margin">
-                          <textarea clrTextarea placeholder="Instructions" formControlName="instructions"></textarea>
-                        </clr-textarea-container>
+                        <div class="instruction-margin">
+                          <textarea placeholder="Instructions" formControlName="instructions"></textarea>
+                        </div>
                       </td>
                     </tr>
                   </tbody>

@@ -26,22 +26,14 @@
         </hpms-app-select-search>
     </div>
     <div class="clr-col-md-1">
-        <clr-input-container>
-            <input class="clr-input-container-col" clrInput placeholder="Quantity" size="10" type="number" min="1"
-                [(ngModel)]="quantity" (change)="calculateAmount()" />
-        </clr-input-container>
+        <input placeholder="Quantity" size="10" type="number" min="1" [(ngModel)]="quantity"
+            (change)="calculateAmount()" />
     </div>
     <div class="clr-col-md-2">
-        <clr-input-container>
-            <input class="clr-input-container-col" disabled clrInput placeholder="Price" size="3" type="number"
-                [(ngModel)]="price" />
-        </clr-input-container>
+        <input disabled placeholder="Price" size="3" type="number" [(ngModel)]="price" />
     </div>
     <div class="clr-col-md-2">
-        <clr-input-container>
-            <input class="clr-input-container-col" disabled clrInput placeholder="Amount" size="3" type="number"
-                [(ngModel)]="amount" />
-        </clr-input-container>
+        <input disabled placeholder="Amount" size="3" type="number" [(ngModel)]="amount" />
     </div>
     <div class="clr-col-md-2">
         <button type="button" class="btn btn-primary-outline pull-right action-add-button" (click)="addItem()">
