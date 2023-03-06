@@ -82,8 +82,8 @@ export class MedicalBillComponent implements OnInit {
       }
     });
   }
-  onPrint() {
-    this.medicalBillPrintHelperService.print(this.editItem, PrintAction.open);
+  onPrint($event: PrintAction) {
+    this.medicalBillPrintHelperService.print(this.editItem, $event);
   }
   editItemForm() {
     this.formGroup.controls['billName'].setValue(this.editItem.billName ? this.editItem.billName.toString() : '');

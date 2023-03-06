@@ -11,8 +11,13 @@
                   <button *ngIf="billTotal > 0" class="btn btn-info-outline" type="button">Grand Total :{{
                     billTotal | number: '1.2-2' }}</button>
                   <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
-                    (click)="onPrint()">
+                    (click)="onPrint(2)">
                     <clr-icon shape="printer"></clr-icon>
+                    Print
+                  </button>
+                  <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
+                    (click)="onPrint(0)">
+                    <clr-icon shape="download"></clr-icon>
                     Print
                   </button>
                   <button type="submit" class="btn btn-primary-outline pull-right" [disabled]="allowSave">

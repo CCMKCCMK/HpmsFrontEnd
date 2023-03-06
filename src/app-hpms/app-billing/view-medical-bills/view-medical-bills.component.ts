@@ -84,7 +84,11 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
       return;
     }
     if (selectedRow.action === ContextMenuConstants.Ids.ViewPatientMedicalBilling) {
-      this.openPrintDialog();
+      this.openPrintDialog(PrintAction.open);
+      return;
+    }
+    if (selectedRow.action === ContextMenuConstants.Ids.DownloadFile) {
+      this.openPrintDialog(PrintAction.download);
       return;
     }
     this.openDialog(false);
@@ -100,11 +104,11 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   get enableEditContextMenu(): boolean {
     return !this.permissionService.isPatient;
   }
-  openPrintDialog() {
+  openPrintDialog($event: PrintAction) {
     if (this.editItem.billId && this.editItem.billId > 0) {
       this.loadMedicalBillDetailById().subscribe(details => {
         this.editItem.medicalBillingDetails = details;
-        this.medicalBillPrintHelperService.print(this.editItem, PrintAction.open);
+        this.medicalBillPrintHelperService.print(this.editItem, $event);
       });
     }
   }

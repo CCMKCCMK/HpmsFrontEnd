@@ -27,10 +27,18 @@ export class HpmsInvoicePrintingService {
   print(printAction: PrintAction, fileName?: string) {
     if (printAction === PrintAction.download) {
       pdfMake.createPdf(this.docDefinition).download(fileName);
+      return;
     }
     if (printAction === PrintAction.print) {
       pdfMake.createPdf(this.docDefinition).print();
+      return;
     }
+    const pdfDocGenerator = pdfMake.createPdf(this.docDefinition);
+    // pdfDocGenerator.getBlob(blob => {
+    //   const newBlob = new Blob([blob], { type: 'application/pdf' });
+    //   var fileURL = URL.createObjectURL(newBlob);
+    //   window.open(fileURL);
+    // });
     pdfMake.createPdf(this.docDefinition).open();
   }
   setDocumentStyle() {

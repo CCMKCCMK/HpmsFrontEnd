@@ -92,7 +92,11 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
       return;
     }
     if (selectedRow.action === ContextMenuConstants.Ids.ViewPatientLaboratoryBilling) {
-      this.openBillPrintDialog();
+      this.openBillPrintDialog(PrintAction.open);
+      return;
+    }
+    if (selectedRow.action === ContextMenuConstants.Ids.DownloadFile) {
+      this.openBillPrintDialog(PrintAction.download);
       return;
     }
     if (selectedRow.action === ContextMenuConstants.Ids.PrintPatientLaboratoryReport) {
@@ -108,11 +112,11 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
       this.setGrandTotal();
     });
   }
-  openBillPrintDialog() {
+  openBillPrintDialog($event: PrintAction) {
     if (this.editItem.billId && this.editItem.billId > 0) {
       this.loadLabBillDetailById().subscribe(detail => {
         this.editItem.laboratoryBillingDetails = detail;
-        this.laboratoryBillPrintHelperService.print(this.editItem, PrintAction.open);
+        this.laboratoryBillPrintHelperService.print(this.editItem, $event);
       });
       return;
     }

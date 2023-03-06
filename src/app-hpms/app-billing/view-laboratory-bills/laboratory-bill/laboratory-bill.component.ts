@@ -78,8 +78,8 @@ export class LaboratoryBillComponent implements OnInit {
       }
     });
   }
-  onPrint() {
-    this.laboratoryBillPrintHelperService.print(this.editItem, PrintAction.open);
+  onPrint($event: PrintAction) {
+    this.laboratoryBillPrintHelperService.print(this.editItem, $event);
   }
   editItemForm() {
     this.formGroup.controls['billName'].setValue(this.editItem.billName ? this.editItem.billName.toString() : '');

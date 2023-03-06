@@ -101,6 +101,12 @@ export class HpmsContextMenuService {
         text: 'View Medical Bill',
         title: 'View Patient Medical Bill',
         id: ContextMenuConstants.Ids.ViewPatientMedicalBilling
+      },
+      {
+        icon: 'download',
+        text: 'Download Medical Bill',
+        title: 'Download Patient Medical Bill',
+        id: ContextMenuConstants.Ids.DownloadFile
       }
     ];
     return contextMenu;
@@ -112,6 +118,12 @@ export class HpmsContextMenuService {
         text: 'View Laboratory Bill',
         title: 'View Laboratory Bill',
         id: ContextMenuConstants.Ids.ViewPatientLaboratoryBilling
+      },
+      {
+        icon: 'download',
+        text: 'Download Laboratory Bill',
+        title: 'Download Laboratory Bill',
+        id: ContextMenuConstants.Ids.DownloadFile
       },
       {
         icon: 'printer',
