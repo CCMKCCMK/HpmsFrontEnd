@@ -32,6 +32,8 @@ export class CaseSheetDetailsComponent {
   private _caseSheetId: number;
   private cameraCapturedImages: any = [];
   private fileName = '';
+  private imageFiles = ['jpg', 'jpeg', 'png'];
+  private supportedFileTypes = ['jpg', 'jpeg', 'png', 'pdf', 'zip', 'rar'];
   constructor(
     private patientCaseSheetDetailsService: PatientCaseSheetDetailsService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
@@ -113,10 +115,9 @@ export class CaseSheetDetailsComponent {
     if (files.length === 0) {
       return;
     }
-    const mimeType = files[0].type;
+    //  const mimeType = files[0].type;
     this.fileName = files[0]?.name;
-    const supportedFileTypes = ['image', 'pdf', 'zip', 'rar'];
-    const hasSupportedFile = supportedFileTypes.find(x => mimeType.indexOf(x) > -1);
+    const hasSupportedFile = this.supportedFileTypes.find(x => this.fileName.indexOf(x) > -1);
     if (!hasSupportedFile) {
       this.snackBarService.errorNotification('Case Sheet', 'Only image, pdf,zip & rar are supported.');
       return;
@@ -130,5 +131,9 @@ export class CaseSheetDetailsComponent {
   }
   capturedItems($event) {
     this.cameraCapturedImages = $event;
+  }
+  get isImage(): boolean {
+    const isImage = this.imageFiles.some(x => this.fileName.indexOf(x) > -1);
+    return isImage;
   }
 }

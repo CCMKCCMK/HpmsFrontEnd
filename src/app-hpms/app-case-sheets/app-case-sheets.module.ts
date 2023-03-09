@@ -9,13 +9,15 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CaseSheetDetailsComponent } from './case-sheet-details/case-sheet-details.component';
 import { ViewCaseSheetDetailsComponent } from './case-sheet-details/view-case-sheet-details/view-case-sheet-details.component';
 import { CaseSheetMultipleEntryComponent } from './case-sheet-multiple-entry/case-sheet-multiple-entry.component';
+import { CaseSheetUploadComponent } from './case-sheet-upload/case-sheet-upload.component';
 const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppCaseSheetsRoutingModule, TranslateModule];
 const components = [
   ViewCaseSheetsComponent,
   CaseSheetEntryComponent,
   CaseSheetDetailsComponent,
   ViewCaseSheetDetailsComponent,
-  CaseSheetMultipleEntryComponent
+  CaseSheetMultipleEntryComponent,
+  CaseSheetUploadComponent
 ];
 @NgModule({
   declarations: components,

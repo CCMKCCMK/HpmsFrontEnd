@@ -1,11 +1,11 @@
 export interface PatientCaseSheetDetails {
   csdid: number;
   csid: number;
-  fileStorePath: string;
+  fileStorePath?: string;
   name: string;
-  notes: string;
+  notes?: string;
   leafDate: string | null;
-  uploadDate: string | null;
+  uploadDate?: string | null;
   fileData?: any;
   urlData?: string;
   capturedImages?: any[];

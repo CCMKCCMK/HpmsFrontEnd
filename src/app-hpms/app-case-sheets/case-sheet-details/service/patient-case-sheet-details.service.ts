@@ -29,6 +29,18 @@ export class PatientCaseSheetDetailsService {
       })
     );
   }
+  saveWithProgress(data: PatientCaseSheetDetails) {
+    return this.baseService.postDataWithFile(ApiUrl.PatientManagement.CaseSheetDetails.saveByOpId, data).pipe(
+      map(caseSheetId => {
+        this._data = data;
+        this.snackBarService.successNotification('Case Sheet', PatientCaseSheetConstant.message.success.saveCaseSheet);
+        return caseSheetId;
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.saveCaseSheetError);
+      })
+    );
+  }
   getAll(caseSheetId: number): Observable<PatientCaseSheetDetails[]> {
     const apiUrl = ApiUrl.PatientManagement.CaseSheetDetails.all + caseSheetId;
     return this.baseService

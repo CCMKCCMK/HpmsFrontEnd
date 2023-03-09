@@ -98,6 +98,7 @@ export const ApiUrl = {
     },
     CaseSheetDetails: {
       save: 'patientCaseSheetDetails/save',
+      saveByOpId: 'patientCaseSheetDetails/saveByOpId',
       get: 'patientCaseSheetDetails/get/',
       all: 'patientCaseSheetDetails/allDetailsByCaseSheet/',
       delete: 'patientCaseSheetDetails/delete/'

@@ -36,7 +36,7 @@ export class BaseService {
     headers.append('Accept-Language', 'pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3');
     headers.append('Accept-Encoding', 'gzip, deflate');
 
-    return this.http.get(this.apiUrl+ url, {
+    return this.http.get(this.apiUrl + url, {
       headers: headers,
       responseType: 'blob'
     });
@@ -47,7 +47,7 @@ export class BaseService {
     headers.append('Accept-Language', 'pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3');
     headers.append('Accept-Encoding', 'gzip, deflate');
 
-    return this.http.post(this.apiUrl+ url, postBody, {
+    return this.http.post(this.apiUrl + url, postBody, {
       headers: headers,
       responseType: 'blob'
     });
@@ -60,7 +60,7 @@ export class BaseService {
     );
   }
   post(url: string, postBody: any) {
-    return this.http.post(this.apiUrl+ url, postBody).pipe(
+    return this.http.post(this.apiUrl + url, postBody).pipe(
       map((res: Response) => {
         return this.handleResponse(res);
       })
@@ -111,6 +111,21 @@ export class BaseService {
 
   getFormData(headers: HttpHeaders) {
     headers['Content-Type'] = 'multipart/form-data';
+  }
+
+  postDataWithFile(url: string, postBody: any) {
+    const head = new HttpHeaders();
+    this.getFormData(head);
+    return this.http
+      .post(this.apiUrl + url, postBody, {
+        headers: head,
+        reportProgress: true
+      })
+      .pipe(
+        map((res: Response) => {
+          return this.handleResponse(res);
+        })
+      );
   }
   upload(url: string, file) {
     const formData: FormData = new FormData();

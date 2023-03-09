@@ -58,7 +58,7 @@
                         <clr-icon shape="upload"></clr-icon>
                     </button>
                     <input hidden (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
-                    <img class="logo-preview logo-margin" [src]="urlData" *ngIf="urlData" />
+                    <img class="logo-preview logo-margin" [src]="urlData" *ngIf="isImage" />
                 </div>
                 <hpms-camera-file-upload *ngIf="useCameraUpload" [displayVideo]="useCameraUpload"
                     (selectedItems)="capturedItems($event)"></hpms-camera-file-upload>
