@@ -28,6 +28,6 @@ export class VerticalNavBarComponent {
   logout() {
     this.helperService.clearLocalStorage();
     this.instantNotificationSignalRService.stop();
-    this.helperService.redirectToURL(GlobalConstant.loginRoute);
+    this.helperService.logOut(GlobalConstant.loginRoute);
   }
 }

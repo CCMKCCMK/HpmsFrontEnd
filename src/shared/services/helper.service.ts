@@ -80,7 +80,17 @@ export class HelperService {
   redirectToURL(url: string) {
     this.router.navigate([url]);
   }
-
+  logOut(url: string) {
+    this.router.navigate([url]).then(() => {
+      this.reloadCurrentRoute();
+    });
+  }
+  reloadCurrentRoute() {
+    let currentUrl = this.router.url;
+    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+      this.router.navigate([currentUrl]);
+    });
+  }
   setAccessToken(token: string) {
     this.setLocalStorage(GlobalConstant.accessToken, token);
   }

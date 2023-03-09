@@ -46,7 +46,7 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
     this._displayHeader = false;
     this.headerMenuService.displayHeaderNav(false);
     this.helperService.clearLocalStorage();
-    this.helperService.redirectToURL(GlobalConstant.loginRoute);
+    this.helperService.logOut(GlobalConstant.loginRoute);
   }
 
   loadDashboard() {

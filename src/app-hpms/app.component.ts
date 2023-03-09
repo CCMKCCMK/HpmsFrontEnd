@@ -44,7 +44,7 @@ export class AppComponent implements OnInit {
     }
     if (!this.hasActiveToken) {
       this.helperService.clearLocalStorage();
-      this.helperService.redirectToURL(GlobalConstant.loginRoute);
+      this.helperService.logOut(GlobalConstant.loginRoute);
       this.instantNotificationSignalRService.stop();
     }
   }

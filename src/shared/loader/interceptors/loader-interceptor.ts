@@ -37,6 +37,6 @@ export class LoaderInterceptor implements HttpInterceptor {
     );
   }
   logout() {
-    this.helperService.redirectToURL(GlobalConstant.loginRoute);
+    this.helperService.logOut(GlobalConstant.loginRoute);
   }
 }
