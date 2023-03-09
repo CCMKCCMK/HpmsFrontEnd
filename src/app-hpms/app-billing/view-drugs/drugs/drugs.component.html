@@ -21,11 +21,13 @@
             </span>
           </div>
           <div class="clr-col-md-4">
+            <label>Order Date</label>
             <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" [alloWTimeStamp]="false"
               formControlName="orderDate" [placeholder]="'Order Date'" [selectedDate]="selectedOrderDate"
               (dateChange)="orderDateChange($event)"></hpms-custom-date-picker>
           </div>
           <div class="clr-col-md-4">
+            <label>Manufactured Date</label>
             <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="manufactureDate"
               [placeholder]="'Manufactured Date'" [selectedDate]="selectedManufacturingDate"
               (dateChange)="manufacturedChange($event)"></hpms-custom-date-picker>
@@ -33,6 +35,7 @@
         </div>
         <div class="clr-row">
           <div class="clr-col-md-4">
+            <label>Exipry Date</label>
             <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="expiryDate"
               [placeholder]="'Exipry Date'" [selectedDate]="selectedExpiryDate" (dateChange)="expiryDateChange($event)">
             </hpms-custom-date-picker>
@@ -106,6 +109,7 @@
         <div class="control-group">
           <div class="clr-row">
             <div class="clr-col-md-12">
+              <label>Select Tax</label>
               <hpms-app-select-search [dataSource]="allTaxDetails"
                 [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }" [defaultSelectedItem]="selectedTax"
                 [allowMultiSelect]="true" [placeHolder]="'Select Tax'" (OnSelectedItemChange)="onTaxChange($event)">
