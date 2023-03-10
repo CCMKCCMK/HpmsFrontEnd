@@ -58,7 +58,6 @@ export class LoginService {
   }
 
   authenticate(userLogin: UserLogin) {
-    this.menuService.menus = [];
     userLogin.username = userLogin.username.trim();
     userLogin.password = userLogin.password.trim();
     if (this.alreadyLocked) {
@@ -127,11 +126,10 @@ export class LoginService {
   }
 
   private setLoginData(responseData: LoginResponse) {
-    this.menuService.menus = responseData?.menus;
     this.helperService.setAccessToken(responseData?.token);
     this.helperService.userName = responseData?.userName;
     this.helperService.appGeneralSettings = responseData?.generalSettings;
-    this.helperService.setLocalStorage(StorageKey.UserMenu, responseData?.menus);
+    this.helperService.userMenus = responseData?.menus;
     this.helperService.setLocalStorage(StorageKey.UserRole, responseData?.role);
     this.helperService.setLocalStorage(StorageKey.UserName, responseData?.userName);
     this.helperService.setLocalStorage(StorageKey.IsRootUser, responseData?.isRootUser);

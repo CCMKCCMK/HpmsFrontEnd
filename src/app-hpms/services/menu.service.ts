@@ -4,22 +4,19 @@ import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Injectable({ providedIn: 'root' })
 export class MenuService {
-  private menuItems: RouteData[];
   constructor(private helperService: HelperService) {}
-  set menus(menus: RouteData[]) {
-    this.menuItems = menus;
-  }
+
   get menus(): RouteData[] {
-    return this.menuItems;
+    const userMenus = this.helperService.userMenus;
+    return userMenus;
   }
   getModuleMenus(rootUrl: string): RouteData[] {
-    const menus = this.menus || this.helperService.getUserMenus();
-    const nestedMenus = menus.find(menu => rootUrl.indexOf(menu.path) > -1);
+    const menus = this.menus;
+    const nestedMenus = this.menus.find(menu => rootUrl.indexOf(menu.path) > -1);
     return nestedMenus?.node;
   }
   getRootMenus(): RouteData[] {
-    const menus = this.menus || this.helperService.getUserMenus();
-    return menus;
+    return this.menus;
   }
   get defaultRoute() {
     const rootMenu = this.getRootMenus();

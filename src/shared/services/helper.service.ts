@@ -130,16 +130,20 @@ export class HelperService {
     }
     return domainName;
   }
-  getUserMenus(): RouteData[] {
-    const storageItem = this.getLocalStorage(StorageKey.UserMenu);
-    return storageItem ? JSON.parse(storageItem) : undefined;
-  }
   get isSpecialUser(): boolean {
     const storageItem = this.getLocalStorage(StorageKey.IsRootUser);
     return Boolean(storageItem) && storageItem.toLowerCase() === 'true';
   }
   setLocalStorage(key: string, value: any) {
     localStorage.setItem(key, value);
+  }
+
+  set userMenus(value: RouteData[]) {
+    localStorage.setItem(StorageKey.UserMenu, JSON.stringify(value));
+  }
+  get userMenus(): RouteData[] {
+    const storageItem = localStorage.getItem(StorageKey.UserMenu);
+    return storageItem ? (JSON.parse(storageItem) as RouteData[]) : [];
   }
   set appGeneralSettings(value: GeneralSettings) {
     localStorage.setItem(StorageKey.GeneralSettings, JSON.stringify(value));

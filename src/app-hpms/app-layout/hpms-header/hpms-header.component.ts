@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MenuService } from 'app-hpms/services/menu.service';
 import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
@@ -91,9 +91,6 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
     return this._displayHeader;
   }
   get menuItems() {
-    if (!this._menuItems || this._menuItems?.length <= 0) {
-      this._menuItems = this.menuService.getRootMenus();
-    }
     return this._menuItems;
   }
   get activeMenuPath() {
@@ -111,6 +108,7 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
       .subscribe(routePath => (this._activeMenuPath = routePath));
     this.displayHeaderSub = this.headerMenuService.displayHeaderNav$.pipe(delay(1000)).subscribe(x => {
       this._displayHeader = x;
+      this._menuItems = this.helperService.userMenus;
     });
   }
   ngOnDestroy(): void {

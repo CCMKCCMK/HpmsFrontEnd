@@ -30,7 +30,7 @@ export class RouteAccessPermissionService extends RoutePermissionHelper {
     }
   }
   private setMenus() {
-    const menus = this.helperService.getUserMenus();
+    const menus = this.helperService.userMenus;
     if (menus) {
       this.convertHierarchyRouteToFlattRoute(menus);
     }
