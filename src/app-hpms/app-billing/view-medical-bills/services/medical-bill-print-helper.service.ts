@@ -6,9 +6,14 @@ import { PrintData } from '@reusables/printables/models/print-data.model';
 import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-detail-additional-rows.model';
 import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
+import { ThermalPrintBody } from '@reusables/thermal-printing/model/thermal-print-body.model';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
+import { ThermalPrintFooter } from '@reusables/thermal-printing/model/thermal-print-footer.model';
+import { ThermalPrintHeader } from '@reusables/thermal-printing/model/thermal-print-header.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { HpmsAppPrefix } from 'app-hpms/constants/App.Enums';
+import { tap, map } from 'rxjs/operators';
 import { MedicalBilling } from '../model/medical-billing';
 
 @Injectable({ providedIn: 'root' })
@@ -21,6 +26,41 @@ export class MedicalBillPrintHelperService {
     private pharmacyManagementService: PharmacyManagementService,
     private fieldHelperService: FieldHelperService
   ) {}
+  getThermalPrint(data: MedicalBilling) {
+    this.data = data;
+    const thermalPrintData: ThermalPrintData = <ThermalPrintData>{
+      header: <ThermalPrintHeader>{},
+      footer: <ThermalPrintFooter>{},
+      thermalPrintBody: <ThermalPrintBody>{}
+    };
+    return this.pharmacyManagementService.getAll().pipe(
+      tap(data => {
+        const header = data[0];
+        thermalPrintData.header.title = header?.name;
+        thermalPrintData.header.address = header?.address;
+        thermalPrintData.header.phone = header?.phone;
+        thermalPrintData.header.email = header?.email;
+        thermalPrintData.thermalPrintBody.isTable = true;
+        thermalPrintData.thermalPrintBody.columnHeaders = [
+          { name: 'Name', alignment: 'left' },
+          { name: 'Q.', alignment: 'center' },
+          { name: '₹', alignment: 'right' }
+        ];
+        const rows = [];
+        let total = 0.0;
+        this.data.medicalBillingDetails.forEach(billDetail => {
+          const columns = [billDetail.drugName, billDetail?.quantity.toString(), billDetail?.itemCost.toFixed(2)];
+          total += billDetail?.itemCost;
+          rows.push(columns);
+        });
+        rows.push(['Sub Total', '', total.toFixed(2)]);
+        thermalPrintData.thermalPrintBody.rows = rows;
+      }),
+      map(() => {
+        return thermalPrintData;
+      })
+    );
+  }
   print(data: MedicalBilling, action: PrintAction) {
     this.data = data;
     this.action = action;

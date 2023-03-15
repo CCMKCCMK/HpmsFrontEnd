@@ -13,6 +13,7 @@ import { ViewDrugsComponent } from './view-drugs/view-drugs.component';
 import { ViewLaboratoryBillsComponent } from './view-laboratory-bills/view-laboratory-bills.component';
 import { ViewMedicalBillsComponent } from './view-medical-bills/view-medical-bills.component';
 import { ViewMedicalTestsComponent } from './view-medical-tests/view-medical-tests.component';
+import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-printing.module';
 const componentDec = [
   DrugsComponent,
   MedicalTestComponent,
@@ -27,6 +28,6 @@ const componentDec = [
 @NgModule({
   declarations: componentDec,
   exports: componentDec,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, TranslateModule]
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, TranslateModule, ThermalPrintingModule]
 })
 export class AppBillingModule {}

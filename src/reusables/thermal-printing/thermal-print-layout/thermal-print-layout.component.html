@@ -1,0 +1,45 @@
+<div class="thermal-print" #thermalprint id="thermalprint">
+    <img src="../../../assets/img/client-logo/uh logo2.png" alt="Logo" />
+    <p style="margin: 0;">
+        <ng-container *ngIf="dataSource.header.title">
+            <h4 style="margin: 0;">{{dataSource.header.title}}</h4>
+        </ng-container>
+        <ng-container *ngIf="dataSource.header.title2">{{dataSource.header.title2}}</ng-container>
+        <span *ngIf="dataSource.header.address"
+            style="white-space: pre-wrap;"><br />{{dataSource.header.address}}</span>
+        <ng-container *ngIf="dataSource.header.pincode"><br />
+            {{dataSource.header.pincode}}</ng-container>
+        <ng-container *ngIf="dataSource.header.phone"><br /><strong>{{dataSource.header.phone}}</strong></ng-container>
+        <ng-container *ngIf="dataSource.header.email"><br /><strong>{{dataSource.header.email}}</strong></ng-container>
+    </p>
+    <div *ngIf="!dataSource.thermalPrintBody.isTable">
+        <ng-container select="selector" *ngFor="let item of dataSource.thermalPrintBody.printData">
+            <p [style.font-weight]="item.bold ? true :false"
+                [style.text-align]="item.alignment ? item.alignment :'left'">
+                {{item.data}}
+            </p>
+        </ng-container>
+    </div>
+    <table *ngIf="dataSource.thermalPrintBody.isTable">
+        <thead>
+            <tr>
+                <th *ngFor="let headerColumn of dataSource.thermalPrintBody.columnHeaders"
+                    [style.font-weight]="headerColumn.bold ? true :false"
+                    [style.text-align]="headerColumn.alignment ? headerColumn.alignment :'left'">{{headerColumn.name}}
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let rowItem of dataSource.thermalPrintBody.rows">
+                <td *ngFor="let columnArrayItem of rowItem;let columnIndex=index;"
+                    [style.font-weight]="dataSource.thermalPrintBody.columnHeaders[columnIndex].bold ? true :false"
+                    [style.text-align]="dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment ? dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment :'left'">
+                    {{columnArrayItem}}
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <p style="text-align: left;margin: 0;">wishing you speedy recovery ! </p>
+</div>
+<button id="btnPrint" class="hidden-print" (click)="printReceipt()">Print</button>

@@ -183,7 +183,7 @@ export class HelperService {
     return true;
     // return AppConstants.emailRegularExpression.test(String(email).toLowerCase());
   }
-  catchHttpError(error, defaultValue): Observable<any> {
+  catchHttpError(error, defaultValue?: any): Observable<any> {
     let message = '';
     if (error.status && error.status === HttpStatusCodes.NotFound) {
       message = defaultValue;

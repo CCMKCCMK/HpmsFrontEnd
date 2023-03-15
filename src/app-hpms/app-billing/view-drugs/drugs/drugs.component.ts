@@ -50,7 +50,7 @@ export class DrugsComponent implements OnInit {
   allVendors: SelectModel[] = [];
   selectedVendor: number;
   vendorKeys: AppSelectOptionKeys = { textField: 'text', valueField: 'value' };
-  private _orderBeforeEdit = 0;
+  private _orderBeforeEdit = 0.0;
   constructor(
     private drugsService: DrugsService,
     private formBuilderService: HpmsFormBuilderService,
@@ -123,7 +123,7 @@ export class DrugsComponent implements OnInit {
     });
   }
   get existingOrder() {
-    return this.formGroup ? this.formGroup?.controls['availableOrder']?.value : '';
+    return this.formGroup ? this.formGroup?.controls['availableOrder']?.value : 0;
   }
   onTaxChange($event: TaxMaster[]) {
     this.selectedTax = $event?.length > 0 ? $event.map(x => x.taxId) : [];

@@ -16,6 +16,7 @@ import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-managemen
 import { MedicalBillPrintHelperService } from './services/medical-bill-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { PermissionService } from 'app-hpms/services/permission.service';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 
 @Component({
   selector: 'hpms-view-medical-bills',
@@ -41,7 +42,9 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.createdDate;
   grandTotal: number;
   private _showBill = false;
+  private _showThermalPrint = false;
   private _patientId: number;
+  private _thermalPrintData: ThermalPrintData;
   constructor(
     private medicalBillService: MedicalBillService,
     private fieldHelperService: FieldHelperService,
@@ -73,23 +76,25 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     this.actionType = selectedRow.action;
     this.editItem = selectedRow.data as MedicalBilling;
     this.editItem.isEdit = true;
-    if (selectedRow.action === MedicalBillConstants.action.delete) {
-      this.confirmDialogService
-        .confirmDialog(MedicalBillConstants.message.confirmation.deletHeader, MedicalBillConstants.message.confirmation.deleteMessage)
-        .pipe(
-          filter(value => value),
-          concatMap(() => this.medicalBillService.delete(this.editItem.billId))
-        )
-        .subscribe(() => this.loadByDate());
-      return;
-    }
-    if (selectedRow.action === ContextMenuConstants.Ids.ViewPatientMedicalBilling) {
-      this.openPrintDialog(PrintAction.open);
-      return;
-    }
-    if (selectedRow.action === ContextMenuConstants.Ids.DownloadFile) {
-      this.openPrintDialog(PrintAction.download);
-      return;
+    switch (selectedRow.action) {
+      case MedicalBillConstants.action.delete:
+        this.confirmDialogService
+          .confirmDialog(MedicalBillConstants.message.confirmation.deletHeader, MedicalBillConstants.message.confirmation.deleteMessage)
+          .pipe(
+            filter(value => value),
+            concatMap(() => this.medicalBillService.delete(this.editItem.billId))
+          )
+          .subscribe(() => this.loadByDate());
+        return;
+      case ContextMenuConstants.Ids.ViewPatientMedicalBilling:
+        this.openPrintDialog(PrintAction.open);
+        return;
+      case ContextMenuConstants.Ids.DownloadFile:
+        this.openPrintDialog(PrintAction.download);
+        return;
+      case ContextMenuConstants.Ids.ThermalPrint:
+        this.openThermailPrint();
+        return;
     }
     this.openDialog(false);
   }
@@ -104,6 +109,12 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   get enableEditContextMenu(): boolean {
     return !this.permissionService.isPatient;
   }
+  get showThermalPrint(): boolean {
+    return this._showThermalPrint;
+  }
+  get thermalPrintData(): ThermalPrintData {
+    return this._thermalPrintData;
+  }
   openPrintDialog($event: PrintAction) {
     if (this.editItem.billId && this.editItem.billId > 0) {
       this.loadMedicalBillDetailById().subscribe(details => {
@@ -111,6 +122,20 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
         this.medicalBillPrintHelperService.print(this.editItem, $event);
       });
     }
+  }
+  openThermailPrint() {
+    this._showThermalPrint = false;
+    this.loadMedicalBillDetailById()
+      .pipe(
+        tap(details => {
+          this.editItem.medicalBillingDetails = details;
+        }),
+        concatMap(() => this.medicalBillPrintHelperService.getThermalPrint(this.editItem))
+      )
+      .subscribe(data => {
+        this._thermalPrintData = data;
+        this._showThermalPrint = true;
+      });
   }
   openDialog(isNew: boolean): void {
     if (isNew) {
@@ -140,6 +165,9 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     this._showBill = false;
     if ($event?.id === 'mbillModel') {
       this.loadByDate();
+    }
+    if ($event?.id === 'thermalPrintBillModel') {
+      this._showThermalPrint = false;
     }
   }
   private initilize() {

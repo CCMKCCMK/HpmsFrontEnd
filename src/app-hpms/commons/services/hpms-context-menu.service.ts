@@ -107,6 +107,12 @@ export class HpmsContextMenuService {
         text: 'Download Medical Bill',
         title: 'Download Patient Medical Bill',
         id: ContextMenuConstants.Ids.DownloadFile
+      },
+      {
+        icon: 'printer',
+        text: 'Thermal Print Medical Bill',
+        title: 'Thermal Print Medical Bill',
+        id: ContextMenuConstants.Ids.ThermalPrint
       }
     ];
     return contextMenu;
