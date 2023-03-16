@@ -13,6 +13,11 @@
           "type": "date",
           "disableSorting": false
         },
+        {
+          "name": "patientToken",
+          "displayName": "Token #",
+          "disableSorting": false
+        },
         { "name": "consultingfee", "displayName": "Consulting Fee" },
         {
           "name": "diseasename",

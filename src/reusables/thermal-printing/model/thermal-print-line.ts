@@ -5,4 +5,5 @@ export interface ThermalPrintLine {
   fontSize?: number;
   isBarCodeText?: boolean;
   isUnderLine?: boolean;
+  fontStyle?: string;
 }

@@ -1,8 +1,8 @@
 <div class="thermal-print" #thermalprint id="thermalprint">
     <img src="../../../assets/img/client-logo/uh logo2.png" alt="Logo" />
-    <p style="margin: 0;">
+    <p style="margin: 0;border-top: 1px solid;border-bottom: 1px solid;max-width: 155px;">
         <ng-container *ngIf="dataSource.header.title">
-            <h4 style="margin: 0;">{{dataSource.header.title}}</h4>
+            <h5 style="margin: 0;">{{dataSource.header.title}}</h5>
         </ng-container>
         <ng-container *ngIf="dataSource.header.title2">{{dataSource.header.title2}}</ng-container>
         <span *ngIf="dataSource.header.address"
@@ -13,18 +13,21 @@
         <ng-container *ngIf="dataSource.header.email"><br /><strong>{{dataSource.header.email}}</strong></ng-container>
     </p>
     <div *ngIf="!dataSource.thermalPrintBody.isTable">
-        <ng-container select="selector" *ngFor="let item of dataSource.thermalPrintBody.printData">
-            <p [style.font-weight]="item.bold ? true :false" [style.font-size.px ]="item.fontSize?item.fontSize:12"
-                [style.text-align]="item.alignment ? item.alignment :'left'">
+        <ng-container *ngFor="let item of dataSource.thermalPrintBody.printData">
+            <p [style.font-weight]="item.bold ? 'bold' :'normal'"
+                [style.font-size.px]="item.fontSize>0?item.fontSize:12"
+                [style.text-align]="item.alignment ? item.alignment :'left'"
+                [style.font-style]="item.fontStyle ? item.fontStyle :'normal'" style="margin-top:0.3rem;">
                 {{item.data}}
             </p>
         </ng-container>
+
     </div>
     <table *ngIf="dataSource.thermalPrintBody.isTable">
         <thead>
             <tr>
                 <th *ngFor="let headerColumn of dataSource.thermalPrintBody.columnHeaders"
-                    [style.font-weight]="headerColumn.bold ? true :false"
+                    [style.font-weight]="headerColumn.bold ? 'bold' :'normal'"
                     [style.text-align]="headerColumn.alignment ? headerColumn.alignment :'left'">{{headerColumn.name}}
                 </th>
             </tr>
@@ -32,7 +35,7 @@
         <tbody>
             <tr *ngFor="let rowItem of dataSource.thermalPrintBody.rows">
                 <td *ngFor="let columnArrayItem of rowItem;let columnIndex=index;"
-                    [style.font-weight]="dataSource.thermalPrintBody.columnHeaders[columnIndex].bold ? true :false"
+                    [style.font-weight]="dataSource.thermalPrintBody.columnHeaders[columnIndex].bold ? 'bold' :'normal'"
                     [style.text-align]="dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment ? dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment :'left'">
                     {{columnArrayItem}}
                 </td>

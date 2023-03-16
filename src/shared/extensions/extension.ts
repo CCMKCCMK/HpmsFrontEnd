@@ -25,12 +25,12 @@ export abstract class Extension {
     return convertedDate.format(format);
   }
 
-  public static ToEstDate(dateValue: any, format: string = 'MM/DD/yyyy'): any {
+  public static ToEstDate(dateValue: string, format: string = 'MM/DD/yyyy'): any {
     if (!dateValue) {
       return dateValue;
     }
     const convertedDate = moment(dateValue);
-    return convertedDate.format(format);
+    return convertedDate.isValid() ? convertedDate.format(format) : dateValue;
   }
   public static ToEstDateWithTime(data: any): any {
     let dateValue = new Date();

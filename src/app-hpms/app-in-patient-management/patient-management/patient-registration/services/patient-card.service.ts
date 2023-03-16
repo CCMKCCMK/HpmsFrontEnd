@@ -2,8 +2,13 @@ import { Injectable } from '@angular/core';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { HpmsCardPrintingService } from '@reusables/printables/hpms-patient-card-printing.service';
 import { PrintingCard } from '@reusables/printables/models/print-card-model';
+import { ThermalPrintBody } from '@reusables/thermal-printing/model/thermal-print-body.model';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
+import { ThermalPrintFooter } from '@reusables/thermal-printing/model/thermal-print-footer.model';
+import { ThermalPrintHeader } from '@reusables/thermal-printing/model/thermal-print-header.model';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
 import { QrCodeConfig } from 'app-hpms/constants/App.Enums';
+import { map, tap } from 'rxjs/operators';
 import { PatientRegistration } from '../model/patient-registration.model';
 
 @Injectable()
@@ -47,6 +52,49 @@ export class PatientCardPrintHelperService {
       const fileName = `patient_cards_${new Date().toString()}.pdf`;
       this.hpmsPrintingService.printMultipleCards(printingCards, action, fileName);
     });
+  }
+  printPatientToken(name: string, token: string, appointmentDate: any) {
+    const thermalPrintData: ThermalPrintData = <ThermalPrintData>{
+      header: <ThermalPrintHeader>{},
+      footer: <ThermalPrintFooter>{},
+      thermalPrintBody: <ThermalPrintBody>{}
+    };
+    return this.hospitalManagementService.get(0).pipe(
+      tap(header => {
+        thermalPrintData.header.title = header?.hospitalName;
+        thermalPrintData.header.address = header?.hospitalAddress;
+        thermalPrintData.header.phone = header?.contact;
+        thermalPrintData.header.email = header?.emailId;
+        thermalPrintData.thermalPrintBody.isTable = false;
+        thermalPrintData.thermalPrintBody.printData = [
+          {
+            data: name,
+            bold: true,
+            alignment: 'left',
+            fontSize: 16,
+            isBarCodeText: false
+          },
+          {
+            data: 'TOKEN # ' + token,
+            bold: true,
+            alignment: 'left',
+            fontSize: 16,
+            isBarCodeText: false
+          },
+          {
+            data: appointmentDate,
+            bold: true,
+            alignment: 'left',
+            fontSize: 12,
+            isBarCodeText: false,
+            fontStyle: 'italic'
+          }
+        ];
+      }),
+      map(() => {
+        return thermalPrintData;
+      })
+    );
   }
   private getQrCodeContent(data: PatientRegistration) {
     if (!data?.patientid || data?.patientid <= 0) {

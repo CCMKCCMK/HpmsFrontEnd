@@ -66,7 +66,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   searchItems() {
     this.queryFilterAttribute = QueryFilterAttribute.appointmentDate;
-    this.filterValue = this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date(this.selectedAppointmentDate));
+    this.filterValue = this.selectedAppointmentDate;
     this.loadPatientBooking();
   }
   loadPatientBooking() {

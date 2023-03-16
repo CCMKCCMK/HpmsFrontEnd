@@ -39,8 +39,10 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     this.initDefaultConfig();
   }
   onModelValueChange() {
-    const cloneDate = JSON.stringify(this.selectedDate);
-    const nativeDate = Extension.ToEstDate(cloneDate);
+    if (this.isIstDateFormat(this.dateFormat)) {
+      this.convertSelectedDate(this.selectedDate);
+    }
+    const nativeDate = Extension.ToEstDate(this.selectedDate, this.dateFormat);
     this.dateChange.emit(nativeDate);
   }
   get datePickerConfig(): CustomDatePicker {
@@ -54,18 +56,41 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   }
   private initDefaultConfig() {
     if (!this._datePickerConfig) {
-      this._datePickerConfig = {
-        mode: 'day',
-        closeOnSelect: true,
-        minDate: this.min,
-        maxDate: this.max,
-        format: this.appSettingsService?.applicationSettings?.datePcikerDateFormat
-      };
-      if (this.appendTo) {
-        this._datePickerConfig['appendTo'] = this.appendTo;
+      if (!this.appSettingsService?.applicationSettings?.datePcikerDateFormat) {
+        this.appSettingsService.initApplicationSettings().subscribe(() => {
+          const dateFormat = this.appSettingsService?.applicationSettings?.datePcikerDateFormat;
+          this._datePickerConfig = {
+            mode: 'day',
+            closeOnSelect: true,
+            minDate: this.min,
+            maxDate: this.max,
+            format: dateFormat
+          };
+          if (this.isIstDateFormat(dateFormat)) {
+            this.convertSelectedDate(this.selectedDate);
+          }
+          this.selectedDate = Extension.ToEstDate(this.selectedDate, dateFormat);
+          this.dateChange.emit(this.selectedDate);
+          if (this.appendTo) {
+            this._datePickerConfig['appendTo'] = this.appendTo;
+          }
+          this._datePickerConfig['selectedDate'] = this.selectedDate;
+          this._datePickerConfig['required'] = this.isRequired;
+        });
       }
-      this._datePickerConfig['selectedDate'] = this.selectedDate;
-      this._datePickerConfig['required'] = this.isRequired;
     }
+  }
+  convertSelectedDate(dateString) {
+    //  Convert a "dd/MM/yyyy" string into a Date object
+    let d = dateString.split('/');
+    let dateValue = new Date(d[2] + '/' + d[1] + '/' + d[0]);
+    this.selectedDate = dateValue;
+  }
+  isIstDateFormat(dateFormat: string) {
+    if (!dateFormat) {
+      return false;
+    }
+    const dateFormatUpper = dateFormat.toUpperCase();
+    return dateFormatUpper.startsWith('DD');
   }
 }

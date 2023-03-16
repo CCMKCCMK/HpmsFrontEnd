@@ -29,6 +29,7 @@ import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
 import { ViewPatientHistoryComponent } from './view-patient-history/view-patient-history.component';
+import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-printing.module';
 
 const modules = [
   CommonModule,
@@ -42,7 +43,8 @@ const modules = [
   AppLayoutModule,
   TranslateModule,
   AppRichTextEditorModule,
-  AppBillingModule
+  AppBillingModule,
+  ThermalPrintingModule
 ];
 
 const components = [

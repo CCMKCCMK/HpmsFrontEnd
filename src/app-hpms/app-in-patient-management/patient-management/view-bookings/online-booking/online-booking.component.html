@@ -71,7 +71,18 @@
                 (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
             </div>
           </div>
-
+          <div class="clr-row" *ngIf="!inPatientSpecific">
+            <div class="clr-col-md-4">
+              <label>Patient Token</label>
+            </div>
+            <div class="clr-col-md-8">
+              <input placeholder="Patient Token" type="text" formControlName="patientToken" />
+              <span class="required-validation"
+                *ngIf="!formGroup.controls['patientToken'].valid && formGroup.controls['patientToken'].touched">
+                {{ getErrorMessage() }}
+              </span>
+            </div>
+          </div>
           <div class="clr-row">
             <div class="clr-col-md-4">
               <label>Consulting Fee</label>
@@ -135,13 +146,13 @@
               </clr-toggle-wrapper>
             </div>
           </div>
-          <div class="clr-row">
+          <div class="clr-row" *ngIf="inPatientSpecific">
             <div class="clr-col-md-4">
               <label>Discharge Date</label>
             </div>
             <div class="clr-col-md-8">
-              <hpms-custom-date-picker *ngIf="inPatientSpecific" formControlName="dischargedate"
-                [min]="selectedAppointmentDate" [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
+              <hpms-custom-date-picker formControlName="dischargedate" [min]="selectedAppointmentDate"
+                [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
                 (dateChange)="dischargeDateChange($event)">
               </hpms-custom-date-picker>
             </div>
@@ -160,6 +171,10 @@
           <div class="clr-col-md-12">
             <button type="submit" class="btn btn-primary-outline pull-right">
               <clr-icon shape="floppy"></clr-icon> Save
+            </button>
+            <button type="button" class="btn btn-primary-outline pull-right" (click)="printToken()"
+              [disabled]="!hasPatientToken">
+              <clr-icon shape="copy"></clr-icon> Print Token
             </button>
           </div>
         </div>
@@ -224,3 +239,8 @@
 <div class="clr-row" *ngIf="!hasData">
   <div class="clr-col-md-9">Patient details not available for booking.</div>
 </div>
+<hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'thermalPrintBillModel'" [modalTitle]="'Print Token'"
+  [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"
+    (closeEdit)="onModalClose($event)"></hpms-thermal-print-layout>
+</hpms-sliding-modal>

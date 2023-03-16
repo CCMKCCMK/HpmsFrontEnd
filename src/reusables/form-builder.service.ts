@@ -28,6 +28,7 @@ export class HpmsFormBuilderService {
       consultingfee: [50, Validators.min(10)],
       diseaseid: [''],
       doctortoconsult: ['', [Validators.required]],
+      patientToken: ['', [Validators.required]],
       generalinstruction: [''],
       pr: [''],
       temprature: [''],

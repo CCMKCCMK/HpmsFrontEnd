@@ -17,12 +17,14 @@ import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/s
 import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { HelperService } from '@shared/services/helper.service';
+import { PatientCardPrintHelperService } from '../../patient-registration/services/patient-card.service';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 
 @Component({
   selector: 'hpms-online-booking',
   templateUrl: './online-booking.component.html',
   styleUrls: ['./online-booking.component.scss'],
-  providers: [BookingService, PatientRegistrationService]
+  providers: [BookingService, PatientRegistrationService, PatientCardPrintHelperService]
 })
 export class OnlineBookingComponent implements OnInit {
   formGroup: UntypedFormGroup;
@@ -40,6 +42,8 @@ export class OnlineBookingComponent implements OnInit {
   selectedDischargeDate: any;
   data: PatientBooking = <PatientBooking>{};
   isInPatient: boolean;
+  private _showThermalPrint = false;
+  private _thermalPrintData: ThermalPrintData;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -49,6 +53,7 @@ export class OnlineBookingComponent implements OnInit {
     private doctorManagementService: DoctorManagementService,
     private bookingService: BookingService,
     private patientRegistrationService: PatientRegistrationService,
+    private patientCardPrintHelperService: PatientCardPrintHelperService,
     private formBuilderService: HpmsFormBuilderService,
     private fieldHelperService: FieldHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
@@ -107,6 +112,7 @@ export class OnlineBookingComponent implements OnInit {
     this.formGroup.controls['spo2'].setValue(this.data?.spo2);
     this.formGroup.controls['isinpatient'].setValue(this.isInPatient);
     this.formGroup.controls['consultingroom'].setValue(this.data?.consultingroom);
+    this.formGroup.controls['patientToken'].setValue(this.data?.patientToken);
   }
   createForm() {
     this.formGroup = this.formBuilderService.getOnlineBookingForm();
@@ -114,12 +120,22 @@ export class OnlineBookingComponent implements OnInit {
   get isBookingSaved(): boolean {
     return this.data?.bookingid > 0;
   }
+  get hasPatientToken(): boolean {
+    return (
+      this.formGroup &&
+      this.formGroup?.controls &&
+      this.formGroup?.controls['patientToken']?.value &&
+      this.formGroup?.controls['appointmentdate']?.value &&
+      this.data?.bookingid > 0
+    );
+  }
 
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
   OnSelectedPatientChange($event: PatientDropdown) {
     if ($event) {
+      this.data['patientName'] = $event?.text;
       this.formGroup.controls['patientid'].setValue($event.value);
       this.formGroup.controls['patientPhone'].setValue($event.contact);
     }
@@ -146,6 +162,22 @@ export class OnlineBookingComponent implements OnInit {
     if (this.formGroup?.controls) {
       this.formGroup.controls['dischargedate'].setValue($event);
     }
+  }
+  printToken() {
+    this._showThermalPrint = false;
+    this.patientCardPrintHelperService
+      .printPatientToken(
+        this.patientName,
+        this.formGroup?.controls['patientToken']?.value,
+        this.formGroup?.controls['appointmentdate']?.value
+      )
+      .subscribe(data => {
+        this._thermalPrintData = data;
+        this._showThermalPrint = true;
+      });
+  }
+  onModalClose($event) {
+    this._showThermalPrint = false;
   }
   onSubmit(patientBooking: PatientBooking) {
     if (!this.isValidDischargeDate) {
@@ -178,6 +210,12 @@ export class OnlineBookingComponent implements OnInit {
   }
   get appointmentDate() {
     return this.data?.appointmentdate;
+  }
+  get showThermalPrint() {
+    return this._showThermalPrint;
+  }
+  get thermalPrintData() {
+    return this._thermalPrintData;
   }
   //Ends Input for patient Intrim Bills
   //Disable tabs based on Patient Type and Bookign Id

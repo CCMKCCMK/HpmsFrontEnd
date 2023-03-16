@@ -10,6 +10,7 @@ export interface PatientBooking {
   diseaseid: number | null;
   diseasename: string;
   doctortoconsult: string;
+  patientToken: string;
   consultingfee: number | null;
   createddate: string | null;
   generalinstruction: string;
