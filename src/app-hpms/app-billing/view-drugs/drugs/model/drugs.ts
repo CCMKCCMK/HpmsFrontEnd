@@ -7,8 +7,8 @@ export interface Drugs {
   isExpired?: boolean;
   buyingPrice?: number;
   sellingPrice?: number;
-  availableOrder?: number;
-  newOrder?: number;
+  availableOrder?: any;
+  newOrder?: any;
   rackNumber?: string | null;
   strength?: string | null;
   dosagepower?: string | null;

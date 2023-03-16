@@ -71,7 +71,7 @@ export class DrugsComponent implements OnInit {
     this.selectedOrderDate = this.data.orderDate ? new Date(this.data.orderDate) : new Date();
     this.selectedTax = this.data?.taxIds;
     this.selectedVendor = this.data?.vendorid;
-    this._orderBeforeEdit = this.data?.availableOrder;
+    this._orderBeforeEdit = parseInt(this.data?.availableOrder);
     this.formGroup.controls['drugName'].setValue(this.data.drugName ? this.data.drugName : '');
     this.formGroup.controls['manufactureDate'].setValue(this.selectedManufacturingDate);
     this.formGroup.controls['expiryDate'].setValue(this.selectedExpiryDate);
@@ -148,7 +148,7 @@ export class DrugsComponent implements OnInit {
     drug.vendorid = this.selectedVendor;
     drug.drugId = this.data.drugId;
     if (this.data && this.data.drugId > 0) {
-      const newOrder = drug?.newOrder + (this._orderBeforeEdit < 0 ? 0 : this._orderBeforeEdit);
+      const newOrder = parseInt(drug?.newOrder) + (this._orderBeforeEdit < 0 ? 0 : this._orderBeforeEdit);
       drug.availableOrder = newOrder;
       this.formGroup.controls['availableOrder'].setValue(newOrder);
     }
