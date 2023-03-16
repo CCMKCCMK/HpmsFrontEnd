@@ -67,8 +67,9 @@
             </span>
           </div>
           <div class="clr-col-md-4" *ngIf="isEditItem">
-            <label>Order Count <clr-icon *ngIf="existingOrder" title="Existing Order in store" shape="briefcase">
-              </clr-icon>{{ existingOrder }}
+            <label title="Existing Order in store {{ existingOrder }}">Order Count <clr-icon *ngIf="existingOrder"
+                shape="briefcase">
+              </clr-icon> {{ existingOrder }}
             </label>
             <input placeholder="Order Count" type="text" formControlName="newOrder" />
             <span class="required-validation"
