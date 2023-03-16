@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Extension } from '@shared/extensions/extension';
 import { AppSettingsService } from 'app-hpms/services/app-settings.service';
-import { AppDateFormatt } from 'app-hpms/constants/App.Enums';
 import { CustomControlValueAccessor } from '../custom-control-value-accessor';
 import { CustomDatePicker } from './model/custom-date-picker.model';
 
