@@ -18,6 +18,7 @@ import { MedicalBillPrintHelperService } from '../services/medical-bill-print-he
 import { filter } from 'rxjs/operators';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -26,16 +27,6 @@ import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.ser
   providers: [MedicalBillService]
 })
 export class MedicalBillComponent implements OnInit {
-  editItem: MedicalBilling = <MedicalBilling>{};
-  allDrugs: InvoiceDropDown[] = [];
-  formGroup: UntypedFormGroup;
-  allPatients: PatientBooking[] = [];
-  optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
-  isDetailsLoaded = false;
-  quantity: number = 0;
-  itemCost: number = 0;
-  private selectedDrug: InvoiceDropDown;
-  private _fromPrescription = false;
   @Input() patientId: number;
   @Input() patientName: string;
   @Input() set fromPrescription(value: boolean) {
@@ -53,6 +44,19 @@ export class MedicalBillComponent implements OnInit {
     this.createMedicalBillFromTemplate(value.templateId);
   }
   @Output() closeEdit = new EventEmitter<boolean>();
+
+  editItem: MedicalBilling = <MedicalBilling>{};
+  allDrugs: InvoiceDropDown[] = [];
+  formGroup: UntypedFormGroup;
+  allPatients: PatientBooking[] = [];
+  optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
+  isDetailsLoaded = false;
+  quantity: number = 0;
+  itemCost: number = 0;
+  private selectedDrug: InvoiceDropDown;
+  private _fromPrescription = false;
+  private _showThermalPrint = false;
+  private _thermalPrintData: ThermalPrintData;
   constructor(
     private formBuilder: UntypedFormBuilder,
     private formBuilderService: HpmsFormBuilderService,
@@ -178,7 +182,17 @@ export class MedicalBillComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
+  onThermalPrint() {
+    this._showThermalPrint = false;
+    this.medicalBillPrintHelperService.getThermalPrint(this.editItem).subscribe(data => {
+      this._thermalPrintData = data;
+      this._showThermalPrint = true;
+    });
+  }
 
+  onModalClose($event) {
+    this._showThermalPrint = false;
+  }
   onSubmit(medicalBill: MedicalBilling) {
     medicalBill.createdDate = medicalBill.billDate = new Date();
     if (this.editItem !== undefined && this.editItem.isEdit) {

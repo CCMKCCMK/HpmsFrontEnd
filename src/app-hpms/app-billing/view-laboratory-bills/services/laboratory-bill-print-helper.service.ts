@@ -6,9 +6,14 @@ import { PrintData } from '@reusables/printables/models/print-data.model';
 import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-detail-additional-rows.model';
 import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
+import { ThermalPrintBody } from '@reusables/thermal-printing/model/thermal-print-body.model';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
+import { ThermalPrintFooter } from '@reusables/thermal-printing/model/thermal-print-footer.model';
+import { ThermalPrintHeader } from '@reusables/thermal-printing/model/thermal-print-header.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
 import { HpmsAppPrefix } from 'app-hpms/constants/App.Enums';
+import { map, tap } from 'rxjs/operators';
 import { LaboratoryBilling } from '../model/laboratory-billing';
 
 @Injectable({ providedIn: 'root' })
@@ -27,6 +32,41 @@ export class LaboratoryBillPrintHelperService {
     this.data = data;
     this.action = action;
     this.loadHeaderAndPrint();
+  }
+
+  getThermalPrint(data: LaboratoryBilling) {
+    this.data = data;
+    const thermalPrintData: ThermalPrintData = <ThermalPrintData>{
+      header: <ThermalPrintHeader>{},
+      footer: <ThermalPrintFooter>{},
+      thermalPrintBody: <ThermalPrintBody>{}
+    };
+    return this.labManagementService.getAll().pipe(
+      tap(data => {
+        const header = data[0];
+        thermalPrintData.header.title = header?.labName;
+        thermalPrintData.header.address = header?.labAddress;
+        thermalPrintData.header.phone = header?.phone;
+        thermalPrintData.header.email = header?.email;
+        thermalPrintData.thermalPrintBody.isTable = true;
+        thermalPrintData.thermalPrintBody.columnHeaders = [
+          { name: 'Name', alignment: 'left' },
+          { name: '₹', alignment: 'right' }
+        ];
+        const rows = [];
+        let total = 0.0;
+        this.data.laboratoryBillingDetails.forEach(billDetail => {
+          const columns = [billDetail.testName, billDetail?.itemCost.toFixed(2)];
+          total += billDetail?.itemCost;
+          rows.push(columns);
+        });
+        rows.push(['Sub Total', total.toFixed(2)]);
+        thermalPrintData.thermalPrintBody.rows = rows;
+      }),
+      map(() => {
+        return thermalPrintData;
+      })
+    );
   }
   private loadHeaderAndPrint() {
     this.labManagementService.getAll().subscribe(data => {

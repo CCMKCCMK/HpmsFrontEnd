@@ -35,9 +35,7 @@
           </div>
           <div class="card-block">
             <div class="card-text">
-              <p class="short-cut-font">
-                <i> Allows to create new laboratory bill entering test result and price.</i>
-              </p>
+              <i> Allows to create new laboratory bill entering test result and price.</i>
             </div>
           </div>
         </div>
@@ -73,4 +71,9 @@
 <hpms-sliding-modal [displayModal]="showMedicalTest" [modalId]="'testModel'" [modalTitle]="'Medical Test'"
   [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-medical-test *ngIf="showMedicalTest" [dataSource]="test" (closeEdit)="onModalClose($event)"></hpms-medical-test>
+</hpms-sliding-modal>
+<hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'thermalPrintBillModel'"
+  [modalTitle]="'Thermal Bill Print'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"
+    (closeEdit)="onModalClose($event)"></hpms-thermal-print-layout>
 </hpms-sliding-modal>

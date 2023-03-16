@@ -16,6 +16,11 @@
                     Print
                   </button>
                   <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
+                    (click)="onThermalPrint()">
+                    <clr-icon shape="copy"></clr-icon>
+                    Thermal Print
+                  </button>
+                  <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
                     (click)="onPrint(0)">
                     <clr-icon shape="download"></clr-icon>
                     Print

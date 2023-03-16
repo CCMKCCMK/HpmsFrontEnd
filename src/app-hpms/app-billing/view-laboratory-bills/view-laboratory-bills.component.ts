@@ -17,6 +17,7 @@ import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/s
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { PermissionService } from 'app-hpms/services/permission.service';
 import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 
 @Component({
   selector: 'hpms-view-laboratory-bills',
@@ -45,6 +46,8 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   private _showBill = false;
   private _showMedicalTest = false;
   private _patientId: number;
+  private _showThermalPrint = false;
+  private _thermalPrintData: ThermalPrintData;
   constructor(
     private laboratoryBillsService: LaboratoryBillsService,
     private fieldHelperService: FieldHelperService,
@@ -78,32 +81,50 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
     this.actionType = selectedRow.action;
     this.editItem = selectedRow.data as LaboratoryBilling;
     this.editItem.isEdit = true;
-    if (selectedRow.action === LaboratoryBillsConstants.action.delete) {
-      this.confirmDialogService
-        .confirmDialog(
-          LaboratoryBillsConstants.message.confirmation.deleteHeader,
-          LaboratoryBillsConstants.message.confirmation.deleteMessage
-        )
-        .pipe(
-          filter(value => value),
-          concatMap(() => this.laboratoryBillsService.delete(this.editItem.billId))
-        )
-        .subscribe(() => this.loadByDate());
-      return;
+    switch (selectedRow.action) {
+      case LaboratoryBillsConstants.action.delete:
+        this.confirmDialogService
+          .confirmDialog(
+            LaboratoryBillsConstants.message.confirmation.deleteHeader,
+            LaboratoryBillsConstants.message.confirmation.deleteMessage
+          )
+          .pipe(
+            filter(value => value),
+            concatMap(() => this.laboratoryBillsService.delete(this.editItem.billId))
+          )
+          .subscribe(() => this.loadByDate());
+        break;
+      case ContextMenuConstants.Ids.ViewPatientLaboratoryBilling:
+        this.openBillPrintDialog(PrintAction.open);
+        break;
+      case ContextMenuConstants.Ids.DownloadFile:
+        this.openBillPrintDialog(PrintAction.download);
+        break;
+      case ContextMenuConstants.Ids.PrintPatientLaboratoryReport:
+        this.openReportPrintDialog();
+        break;
+      case ContextMenuConstants.Ids.ThermalPrint:
+        this.openThermailPrint();
+        break;
+      default:
+        this.openDialog(false);
+        break;
     }
-    if (selectedRow.action === ContextMenuConstants.Ids.ViewPatientLaboratoryBilling) {
-      this.openBillPrintDialog(PrintAction.open);
-      return;
-    }
-    if (selectedRow.action === ContextMenuConstants.Ids.DownloadFile) {
-      this.openBillPrintDialog(PrintAction.download);
-      return;
-    }
-    if (selectedRow.action === ContextMenuConstants.Ids.PrintPatientLaboratoryReport) {
-      this.openReportPrintDialog();
-      return;
-    }
-    this.openDialog(false);
+  }
+
+  openThermailPrint() {
+    this._showThermalPrint = false;
+    this.loadLabBillDetailById()
+      .pipe(
+        tap(details => {
+          this.editItem.laboratoryBillingDetails = details;
+        }),
+        concatMap(() => this.laboratoryBillPrintHelperService.getThermalPrint(this.editItem))
+      )
+      .subscribe(data => {
+        this._thermalPrintData = data;
+        this._showThermalPrint = true;
+      });
   }
   loadLaboratoryBill() {
     this.allGridData = [];
@@ -160,6 +181,12 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
     return Boolean(this._patientId) && this._patientId > 0;
   }
 
+  get showThermalPrint(): boolean {
+    return this._showThermalPrint;
+  }
+  get thermalPrintData(): ThermalPrintData {
+    return this._thermalPrintData;
+  }
   get enableEditContextMenu(): boolean {
     return !this.permissionService.isPatient;
   }

@@ -85,18 +85,20 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
             concatMap(() => this.medicalBillService.delete(this.editItem.billId))
           )
           .subscribe(() => this.loadByDate());
-        return;
+        break;
       case ContextMenuConstants.Ids.ViewPatientMedicalBilling:
         this.openPrintDialog(PrintAction.open);
-        return;
+        break;
       case ContextMenuConstants.Ids.DownloadFile:
         this.openPrintDialog(PrintAction.download);
-        return;
+        break;
       case ContextMenuConstants.Ids.ThermalPrint:
         this.openThermailPrint();
-        return;
+        break;
+      default:
+        this.openDialog(false);
+        break;
     }
-    this.openDialog(false);
   }
 
   loadMedicalBill() {

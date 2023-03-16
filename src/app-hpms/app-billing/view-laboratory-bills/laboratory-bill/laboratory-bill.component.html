@@ -20,6 +20,11 @@
                     <clr-icon shape="download"></clr-icon>
                     Print
                   </button>
+                  <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
+                    (click)="onThermalPrint()">
+                    <clr-icon shape="copy"></clr-icon>
+                    Thermal Print
+                  </button>
                   <button type="submit" class="btn btn-primary-outline pull-right" [disabled]="allowSave">
                     <clr-icon shape="floppy"></clr-icon> Save
                   </button>
@@ -129,3 +134,8 @@
     </div>
   </div>
 </div>
+<hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'thermalPrintBillModel'"
+  [modalTitle]="'Thermal Bill Print'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"
+    (closeEdit)="onModalClose($event)"></hpms-thermal-print-layout>
+</hpms-sliding-modal>

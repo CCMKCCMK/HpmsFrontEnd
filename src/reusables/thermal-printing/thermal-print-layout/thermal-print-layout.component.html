@@ -14,7 +14,7 @@
     </p>
     <div *ngIf="!dataSource.thermalPrintBody.isTable">
         <ng-container select="selector" *ngFor="let item of dataSource.thermalPrintBody.printData">
-            <p [style.font-weight]="item.bold ? true :false"
+            <p [style.font-weight]="item.bold ? true :false" [style.font-size.px ]="item.fontSize?item.fontSize:12"
                 [style.text-align]="item.alignment ? item.alignment :'left'">
                 {{item.data}}
             </p>

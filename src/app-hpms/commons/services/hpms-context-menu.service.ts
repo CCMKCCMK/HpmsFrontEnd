@@ -109,7 +109,7 @@ export class HpmsContextMenuService {
         id: ContextMenuConstants.Ids.DownloadFile
       },
       {
-        icon: 'printer',
+        icon: 'copy',
         text: 'Thermal Print Medical Bill',
         title: 'Thermal Print Medical Bill',
         id: ContextMenuConstants.Ids.ThermalPrint
@@ -136,6 +136,12 @@ export class HpmsContextMenuService {
         text: 'Print Laboratory Report',
         title: 'Print Laboratory Report',
         id: ContextMenuConstants.Ids.PrintPatientLaboratoryReport
+      },
+      {
+        icon: 'copy',
+        text: 'Thermal Print Medical Bill',
+        title: 'Thermal Print Medical Bill',
+        id: ContextMenuConstants.Ids.ThermalPrint
       }
     ];
     return contextMenu;

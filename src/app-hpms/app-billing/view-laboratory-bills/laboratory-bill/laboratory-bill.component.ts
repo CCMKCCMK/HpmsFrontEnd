@@ -17,6 +17,7 @@ import { LaboratoryBillPrintHelperService } from '../services/laboratory-bill-pr
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { LabMedicalTests } from 'app-hpms/app-billing/view-medical-tests/model/lab-medical-tests';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 @Component({
   selector: 'hpms-laboratory-bill',
   templateUrl: './laboratory-bill.component.html',
@@ -24,18 +25,6 @@ import { LabMedicalTests } from 'app-hpms/app-billing/view-medical-tests/model/l
   providers: [LaboratoryBillsService]
 })
 export class LaboratoryBillComponent implements OnInit {
-  test: LabMedicalTests = <LabMedicalTests>{};
-  editItem: LaboratoryBilling = <LaboratoryBilling>{};
-  allTests: InvoiceDropDown[] = [];
-  formGroup: UntypedFormGroup;
-  optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
-  allPatients: PatientBooking[] = [];
-  billDetails: LaboratoryBillingDetails[];
-  isDetailsLoaded = false;
-  itemCost: number = 0;
-  testResult: string = '';
-  private selectedTest: InvoiceDropDown;
-  private _fromTemplate = false;
   @Input() patientId: number;
   @Input() patientName: string;
   @Input() set dataSource(value: LaboratoryBilling) {
@@ -50,6 +39,20 @@ export class LaboratoryBillComponent implements OnInit {
     this.createLaboratoryBillFromTemplate(value?.templateId);
   }
   @Output() closeEdit = new EventEmitter<boolean>();
+  test: LabMedicalTests = <LabMedicalTests>{};
+  editItem: LaboratoryBilling = <LaboratoryBilling>{};
+  allTests: InvoiceDropDown[] = [];
+  formGroup: UntypedFormGroup;
+  optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
+  allPatients: PatientBooking[] = [];
+  billDetails: LaboratoryBillingDetails[];
+  isDetailsLoaded = false;
+  itemCost: number = 0;
+  testResult: string = '';
+  private selectedTest: InvoiceDropDown;
+  private _fromTemplate = false;
+  private _showThermalPrint = false;
+  private _thermalPrintData: ThermalPrintData;
   constructor(
     private formBuilder: UntypedFormBuilder,
     private laboratoryBillsService: LaboratoryBillsService,
@@ -80,6 +83,13 @@ export class LaboratoryBillComponent implements OnInit {
   }
   onPrint($event: PrintAction) {
     this.laboratoryBillPrintHelperService.print(this.editItem, $event);
+  }
+  onThermalPrint() {
+    this._showThermalPrint = false;
+    this.laboratoryBillPrintHelperService.getThermalPrint(this.editItem).subscribe(data => {
+      this._thermalPrintData = data;
+      this._showThermalPrint = true;
+    });
   }
   editItemForm() {
     this.formGroup.controls['billName'].setValue(this.editItem.billName ? this.editItem.billName.toString() : '');
@@ -138,6 +148,13 @@ export class LaboratoryBillComponent implements OnInit {
   deleteRowItem(index) {
     this.laboratoryBillingDetails.removeAt(index);
   }
+
+  get showThermalPrint(): boolean {
+    return this._showThermalPrint;
+  }
+  get thermalPrintData(): ThermalPrintData {
+    return this._thermalPrintData;
+  }
   ///////// This is new ////////
   get laboratoryBillingDetails() {
     return this.formGroup.get('laboratoryBillingDetails') as UntypedFormArray;
@@ -145,6 +162,9 @@ export class LaboratoryBillComponent implements OnInit {
   ///////////End ////////////////
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
+  }
+  onModalClose($event) {
+    this._showThermalPrint = false;
   }
   onSubmit(laboratoryBilling: LaboratoryBilling) {
     laboratoryBilling.createdDate = laboratoryBilling.billDate = new Date();
