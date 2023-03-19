@@ -56,28 +56,31 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   private initDefaultConfig() {
     if (!this._datePickerConfig) {
       if (!this.appSettingsService?.applicationSettings?.datePcikerDateFormat) {
-        this.appSettingsService.initApplicationSettings().subscribe(() => {
-          const dateFormat = this.appSettingsService?.applicationSettings?.datePcikerDateFormat;
-          this._datePickerConfig = {
-            mode: 'day',
-            closeOnSelect: true,
-            minDate: this.min,
-            maxDate: this.max,
-            format: dateFormat
-          };
-          if (this.isIstDateFormat(dateFormat)) {
-            this.convertSelectedDate(this.selectedDate);
-          }
-          this.selectedDate = Extension.ToEstDate(this.selectedDate, dateFormat);
-          this.dateChange.emit(this.selectedDate);
-          if (this.appendTo) {
-            this._datePickerConfig['appendTo'] = this.appendTo;
-          }
-          this._datePickerConfig['selectedDate'] = this.selectedDate;
-          this._datePickerConfig['required'] = this.isRequired;
-        });
+        this.appSettingsService.initApplicationSettings().subscribe(() => this.setDatePickerConfig());
+        return;
       }
+      this.setDatePickerConfig();
     }
+  }
+  private setDatePickerConfig() {
+    const dateFormat = this.appSettingsService?.applicationSettings?.datePcikerDateFormat;
+    this._datePickerConfig = {
+      mode: 'day',
+      closeOnSelect: true,
+      minDate: this.min,
+      maxDate: this.max,
+      format: dateFormat
+    };
+    if (this.isIstDateFormat(dateFormat)) {
+      this.convertSelectedDate(this.selectedDate);
+    }
+    this.selectedDate = Extension.ToEstDate(this.selectedDate, dateFormat);
+    this.dateChange.emit(this.selectedDate);
+    if (this.appendTo) {
+      this._datePickerConfig['appendTo'] = this.appendTo;
+    }
+    this._datePickerConfig['selectedDate'] = this.selectedDate;
+    this._datePickerConfig['required'] = this.isRequired;
   }
   convertSelectedDate(dateString) {
     //  Convert a "dd/MM/yyyy" string into a Date object

@@ -83,4 +83,7 @@ export class DrugsService {
       })
     );
   }
+  displayErrorNotification(title, body) {
+    this.snackBarService.errorNotification(title, body);
+  }
 }

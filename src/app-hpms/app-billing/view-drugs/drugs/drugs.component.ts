@@ -7,10 +7,9 @@ import { DrugTax } from './model/drug-tax.model';
 import { TaxMasterService } from 'app-hpms/app-admin/admin/tax-master/service/tax-master.service';
 import { TaxMaster } from 'app-hpms/app-admin/admin/tax-master/model/tax-master.model';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
-import { map, tap } from 'rxjs/operators';
+import { tap } from 'rxjs/operators';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DrugDosage } from 'app-hpms/app-admin/prescription-management/model/drug-dosage.model';
-import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/services/vendor-management.service';
@@ -23,7 +22,7 @@ import { forkJoin } from 'rxjs';
   selector: 'hpms-drugs',
   templateUrl: './drugs.component.html',
   styleUrls: ['./drugs.component.scss'],
-  providers: [DrugsService, TaxMasterService, DrugDosageService, VendorManagementService]
+  providers: [DrugsService, TaxMasterService, VendorManagementService]
 })
 export class DrugsComponent implements OnInit {
   @Input() set dataSource(value: any) {
@@ -54,7 +53,6 @@ export class DrugsComponent implements OnInit {
   constructor(
     private drugsService: DrugsService,
     private formBuilderService: HpmsFormBuilderService,
-    private drugDosageService: DrugDosageService,
     private taxMasterService: TaxMasterService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private vendorManagementService: VendorManagementService
@@ -108,9 +106,15 @@ export class DrugsComponent implements OnInit {
   }
   onSubmit(drug: Drugs) {
     this.setDrugDataBeforSave(drug);
-
     if (!this.formGroup.valid) {
       return;
+    }
+    if (this.data?.drugId <= 0) {
+      const availableOrder = parseInt(this.formGroup.controls['availableOrder']?.value);
+      if (availableOrder <= 0) {
+        this.drugsService.displayErrorNotification('', 'Please enter valid order count');
+        return;
+      }
     }
     this.drugsService.saveDrugs(drug).subscribe(() => {
       if (this.data?.drugId > 0) {
@@ -148,7 +152,8 @@ export class DrugsComponent implements OnInit {
     drug.vendorid = this.selectedVendor;
     drug.drugId = this.data.drugId;
     if (this.data && this.data.drugId > 0) {
-      const newOrder = parseInt(drug?.newOrder) + (this._orderBeforeEdit < 0 ? 0 : this._orderBeforeEdit);
+      const validNewOrder = parseInt(drug?.newOrder) > 0 ? parseInt(drug?.newOrder) : 0;
+      const newOrder = validNewOrder + (this._orderBeforeEdit < 0 ? 0 : this._orderBeforeEdit);
       drug.availableOrder = newOrder;
       this.formGroup.controls['availableOrder'].setValue(newOrder);
     }

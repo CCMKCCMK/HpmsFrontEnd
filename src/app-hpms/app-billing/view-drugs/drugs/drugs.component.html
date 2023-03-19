@@ -72,10 +72,7 @@
               </clr-icon> {{ existingOrder }}
             </label>
             <input placeholder="Order Count" type="text" formControlName="newOrder" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['newOrder'].valid && formGroup.controls['newOrder'].touched">
-              {{ getErrorMessage() }}
-            </span>
+
           </div>
           <div class="clr-col-md-4">
             <label>Rack Number</label>
