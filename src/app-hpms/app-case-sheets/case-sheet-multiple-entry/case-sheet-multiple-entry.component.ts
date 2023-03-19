@@ -76,8 +76,8 @@ export class CaseSheetMultipleEntryComponent implements OnInit {
     if (hasValidData) {
       const postData = [];
       this.editRows.forEach(rowItem => {
-        const fileDate = Extension.ConvertToEstDate(rowItem['fileDate']);
-        const dateOfBirth = Extension.ConvertToEstDate(rowItem['dob']);
+        const fileDate = Extension.ToEstDate(rowItem['fileDate']);
+        const dateOfBirth = Extension.ToEstDate(rowItem['dob']);
         const dataItem = {
           name: rowItem['name'],
           csid: 0,

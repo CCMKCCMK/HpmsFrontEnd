@@ -69,7 +69,7 @@ export class DrugsComponent implements OnInit {
     this.selectedOrderDate = this.data.orderDate ? new Date(this.data.orderDate) : new Date();
     this.selectedTax = this.data?.taxIds;
     this.selectedVendor = this.data?.vendorid;
-    this._orderBeforeEdit = parseInt(this.data?.availableOrder);
+    this._orderBeforeEdit = this.data?.availableOrder ? parseInt(this.data?.availableOrder) : 0;
     this.formGroup.controls['drugName'].setValue(this.data.drugName ? this.data.drugName : '');
     this.formGroup.controls['manufactureDate'].setValue(this.selectedManufacturingDate);
     this.formGroup.controls['expiryDate'].setValue(this.selectedExpiryDate);
@@ -109,7 +109,7 @@ export class DrugsComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    if (this.data?.drugId <= 0) {
+    if (!drug?.drugId || drug?.drugId <= 0) {
       const availableOrder = parseInt(this.formGroup.controls['availableOrder']?.value);
       if (availableOrder <= 0) {
         this.drugsService.displayErrorNotification('', 'Please enter valid order count');

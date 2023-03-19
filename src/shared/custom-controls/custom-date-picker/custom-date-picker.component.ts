@@ -74,8 +74,6 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     if (this.isIstDateFormat(dateFormat)) {
       this.convertSelectedDate(this.selectedDate);
     }
-    this.selectedDate = Extension.ToEstDate(this.selectedDate, dateFormat);
-    this.dateChange.emit(this.selectedDate);
     if (this.appendTo) {
       this._datePickerConfig['appendTo'] = this.appendTo;
     }
