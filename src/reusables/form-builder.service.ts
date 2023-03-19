@@ -12,7 +12,7 @@ export class HpmsFormBuilderService {
       orderDate: ['', [Validators.required]],
       buyingPrice: ['', [Validators.required]],
       sellingPrice: ['', [Validators.required]],
-      availableOrder: [0],
+      availableOrder: [1],
       newOrder: [0],
       rackNumber: ['', [Validators.required]],
       batchno: ['', [Validators.required]]
