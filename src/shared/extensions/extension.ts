@@ -13,18 +13,6 @@ export abstract class Extension {
     }
     return true;
   }
-
-  public static ConvertToEstDate(dateValue: any, format: string = 'MM/DD/yyyy'): any {
-    if (!dateValue) {
-      return dateValue;
-    }
-    const convertedDate = moment(dateValue, 'DD/MM/YYYY');
-    if (!convertedDate.isValid()) {
-      return '';
-    }
-    return convertedDate.format(format);
-  }
-
   public static ToEstDate(dateValue: string, format: string = 'MM/DD/yyyy'): any {
     if (!dateValue) {
       return dateValue;
