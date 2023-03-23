@@ -202,9 +202,5 @@ export const PatientCaseSheetFilters: any[] = [
   {
     id: QueryFilterAttribute.patientUniqueId,
     text: 'Unique Id'
-  },
-  {
-    id: QueryFilterAttribute.patientid,
-    text: 'Patient Id'
   }
 ];

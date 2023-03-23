@@ -7,6 +7,7 @@ import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { CommonSearch, PatientCaseSheetFilters } from 'app-hpms/constants/query-filter.constant';
 import { concatMap, filter } from 'rxjs/operators';
+import { PatientCaseSheetDetailsService } from '../case-sheet-details/service/patient-case-sheet-details.service';
 import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
 import { PatientCaseSheetService } from '../services/patient-case-sheet.service';
@@ -15,15 +16,17 @@ import { PatientCaseSheetService } from '../services/patient-case-sheet.service'
   selector: 'hpms-view-case-sheets',
   templateUrl: './view-case-sheets.component.html',
   styleUrls: ['./view-case-sheets.component.scss'],
-  providers: [PatientCaseSheetService]
+  providers: [PatientCaseSheetService, PatientCaseSheetDetailsService]
 })
 export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
   allGridData: PatientCaseSheet[] = [];
   editData: PatientCaseSheet = <PatientCaseSheet>{};
   displayModal = false;
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
+  _totalUploadedRecords: number;
   constructor(
     private patientCaseSheetService: PatientCaseSheetService,
+    private patientCaseSheetDetailsService: PatientCaseSheetDetailsService,
     private confirmDialogService: ConfirmDialogService,
     private cameraManagerService: CameraManagerService
   ) {
@@ -81,7 +84,12 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
       this.loadGrid();
     }
   }
-
+  getTotalUploadedSheets() {
+    this.patientCaseSheetDetailsService.getTotalUploadedSheets().subscribe(recordCount => (this._totalUploadedRecords = recordCount));
+  }
+  get totalUploadedRecords() {
+    return this._totalUploadedRecords;
+  }
   private defineGridConfig() {
     this.patientCaseSheetService.getGridSettings().subscribe(columnConfig => {
       this.columnDefinition = columnConfig;

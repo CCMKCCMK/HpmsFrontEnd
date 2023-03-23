@@ -10,6 +10,11 @@
       New Entry
       <clr-icon shape="plus"></clr-icon>
     </button>
+    <button (click)="getTotalUploadedSheets()" class="btn btn-primary-outline pull-right">
+      Total Uploaded Sheets
+      <clr-icon shape="refresh"></clr-icon>
+      <span *ngIf="totalUploadedRecords>0" class="total-count"><strong>{{totalUploadedRecords}}</strong></span>
+    </button>
   </div>
 </div>
 <div class="clr-row">

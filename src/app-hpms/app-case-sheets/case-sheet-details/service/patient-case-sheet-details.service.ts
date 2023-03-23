@@ -59,6 +59,14 @@ export class PatientCaseSheetDetailsService {
       })
     );
   }
+  getTotalUploadedSheets() {
+    const url = ApiUrl.PatientManagement.CaseSheetDetails.getTotalUploadedSheets;
+    return this.baseService.get<number>(url).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PatientCaseSheetConstant.message.error.allCaseSheetFetchError);
+      })
+    );
+  }
   delete(id) {
     const url = ApiUrl.PatientManagement.CaseSheetDetails.delete + id;
     return this.baseService.delete(url).pipe(
