@@ -56,7 +56,8 @@ export enum QueryFilterAttribute {
   id = 29,
   bookingId = 30,
   dischargeDate = 31,
-  patientUniqueId = 32
+  patientUniqueId = 32,
+  notUploadedCaseSheet = 33
 }
 export enum ConfirmDialogResponse {
   ok = 'ok',

@@ -6,8 +6,20 @@
         "displayName": "Name"
       },
       {
+        "name": "patientCsUniqId",
+        "displayName": "Unique Id"
+      },
+      {
         "name": "contact",
         "displayName": "Contact"
+      },
+      {
+        "name": "address",
+        "displayName": "Address"
+      },
+      {
+        "name": "district",
+        "displayName": "District"
       },
       {
         "name": "fileDate",

@@ -84,6 +84,11 @@ export class ViewCaseSheetsComponent extends BaseFields implements OnInit {
       this.loadGrid();
     }
   }
+  loadNotUploadedSheets() {
+    this.queryFilterAttribute = QueryFilterAttribute.notUploadedCaseSheet;
+    this.allGridData = [];
+    this.loadGrid();
+  }
   getTotalUploadedSheets() {
     this.patientCaseSheetDetailsService.getTotalUploadedSheets().subscribe(recordCount => (this._totalUploadedRecords = recordCount));
   }
