@@ -7,104 +7,96 @@
       </button>
     </div>
   </div>
-  <div class="clr-row" formArrayName="purchaseOrderDetails">
-    <div class="clr-col-md-12 po-order-overflow">
-      <table class="table">
-        <thead>
-          <tr>
-            <th class="btn-remove-column">Action</th>
-            <th class="left">Name</th>
-            <th class="left">Batch #</th>
-            <th class="left">Manufacturing Date</th>
-            <th class="left">Expiry Date</th>
-            <th class="left">Quantity</th>
-            <th class="left">Unit Price</th>
-            <th class="left">Total Price</th>
-            <th class="left">MRP/Unit</th>
-            <th class="left">Conversion Factor</th>
-            <th class="left">Breakup Price(Conversion with MRP)</th>
-            <th class="left">Rack Number</th>
-            <th class="left">Strength</th>
-            <th class="left">Dosage Power</th>
-            <th class="left">Free Count</th>
-            <th class="left">Discount Percent</th>
-            <th class="left">Discount Value</th>
-          </tr>
-        </thead>
-        <tbody *ngIf="loadDetails">
-          <tr *ngFor="let item of purchaseOrderDetailFormArray.controls; let pointIndex = index"
-            [formGroupName]="pointIndex">
-            <td class="btn-remove-column">
-              <button type="button" title="Remove Row" class="btn btn-icon btn-danger-outline"
-                (click)="removeRow(pointIndex)">
-                <clr-icon shape="times-circle"></clr-icon>
-              </button>
-            </td>
-            <td class="left medicine-col-size">
-              <hpms-app-select-search [dataSource]="allMedicines"
-                [optionKeys]="{ textField: 'medicinename', valueField: 'mid' }"
-                [defaultSelectedItem]="getSelectedItem('medicineId', pointIndex)"
-                (OnSelectedItemChange)="OnSelectedMedicineChange($event, pointIndex)">
-              </hpms-app-select-search>
-            </td>
-            <td class="left">
-              <input placeholder="Batch No" type="text" formControlName="batchno" />
-            </td>
-            <td class="left">
-              <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
-                [selectedDate]="getManufacturingDate(pointIndex)" formControlName="manufacturedate"
-                [placeholder]="'Manufacturing Date'" (dateChange)="manufactureDateChange(pointIndex, $event)">
-              </hpms-custom-date-picker>
-            </td>
-            <td class="left">
-              <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
-                [selectedDate]="getExpiryDate(pointIndex)" formControlName="expirydate" [placeholder]="'Expiry Date'"
-                (dateChange)="expiryDateChange(pointIndex, $event)">
-              </hpms-custom-date-picker>
-            </td>
-            <td class="left">
-              <input placeholder="Quantity" type="number" formControlName="quantity" (input)="updateTotal(item)" />
-            </td>
-            <td class="left">
-              <input placeholder="Unit Price" type="number" formControlName="unitprice" (input)="updateTotal(item)" />
-            </td>
-            <td class="left">
-              <input placeholder="Total" type="number" readonly formControlName="totalPrice" />
-            </td>
-            <td class="left">
-              <input placeholder="MRP" type="number" formControlName="mrp" (input)="updateBreakUpPrice(item)" />
-            </td>
-            <td class="left">
-              <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
-                (input)="updateBreakUpPrice(item)" />
-            </td>
-            <td class="left">
-              <input placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
-            </td>
-            <td class="left">
-              <input placeholder="Rack Number" type="text" formControlName="rackNumber" />
-            </td>
-            <td class="left">
-              <input placeholder="Strength" type="text" formControlName="strength" />
-            </td>
-            <td class="left">
-              <select formControlName="dosagepower">
-                <option value="-1">None</option>
-                <option *ngFor="let item of allDosages" [ngValue]="item.dosagePower">{{ item.dosagePower }}</option>
-              </select>
-            </td>
-            <td class="left">
-              <input placeholder="Free Count" type="number" formControlName="freecount" />
-            </td>
-            <td class="left">
-              <input placeholder="Discount Percent" type="number" formControlName="discountpercent" />
-            </td>
-            <td class="left">
-              <input placeholder="Discount Value" type="number" formControlName="discountvalue" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="clr-row po-order-overflow" formArrayName="purchaseOrderDetails">
+    <div id="poTitle">
+      <div class="btn-item-action">Action</div>
+      <div class="medicine-col-size">Name</div>
+      <div>Batch #</div>
+      <div>Manufacturing Date</div>
+      <div>Expiry Date</div>
+      <div>Quantity</div>
+      <div>Unit Price</div>
+      <div>Total Price</div>
+      <div>MRP/Unit</div>
+      <div>Conversion Factor</div>
+      <div>Breakup Price(Conversion widiv MRP)</div>
+      <div>Rack Number</div>
+      <div>Strength</div>
+      <div>Dosage Power</div>
+      <div>Free Count</div>
+      <div>Discount Percent</div>
+      <div>Discount Value</div>
+    </div>
+    <div class="item-rows" *ngFor="let item of purchaseOrderDetailFormArray.controls; let pointIndex = index"
+      [formGroupName]="pointIndex">
+      <div class="btn-item-action">
+        <button type="button" title="Remove Row" class="btn btn-icon btn-danger-outline"
+          (click)="removeRow(pointIndex)">
+          <clr-icon shape="times-circle"></clr-icon>
+        </button>
+      </div>
+      <div class="medicine-col-size">
+        <hpms-app-select-search [dataSource]="allMedicines"
+          [optionKeys]="{ textField: 'medicinename', valueField: 'mid' }"
+          [defaultSelectedItem]="getSelectedItem('medicineId', pointIndex)"
+          (OnSelectedItemChange)="OnSelectedMedicineChange($event, pointIndex)">
+        </hpms-app-select-search>
+      </div>
+      <div>
+        <input placeholder="Batch No" type="text" formControlName="batchno" />
+      </div>
+      <div>
+        <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
+          [selectedDate]="getManufacturingDate(pointIndex)" formControlName="manufacturedate"
+          [placeholder]="'Manufacturing Date'" (dateChange)="manufactureDateChange(pointIndex, $event)">
+        </hpms-custom-date-picker>
+      </div>
+      <div>
+        <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [selectedDate]="getExpiryDate(pointIndex)"
+          formControlName="expirydate" [placeholder]="'Expiry Date'"
+          (dateChange)="expiryDateChange(pointIndex, $event)">
+        </hpms-custom-date-picker>
+      </div>
+      <div>
+        <input placeholder="Quantity" type="number" formControlName="quantity" (input)="updateTotal(item)" />
+      </div>
+      <div>
+        <input placeholder="Unit Price" type="number" formControlName="unitprice" (input)="updateTotal(item)" />
+      </div>
+      <div>
+        <input placeholder="Total" type="number" readonly formControlName="totalPrice" />
+      </div>
+      <div>
+        <input placeholder="MRP" type="number" formControlName="mrp" (input)="updateBreakUpPrice(item)" />
+      </div>
+      <div>
+        <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
+          (input)="updateBreakUpPrice(item)" />
+      </div>
+      <div>
+        <input placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
+      </div>
+      <div>
+        <input placeholder="Rack Number" type="text" formControlName="rackNumber" />
+      </div>
+      <div>
+        <input placeholder="Strength" type="text" formControlName="strength" />
+      </div>
+      <div>
+        <select formControlName="dosagepower">
+          <option value="-1">None</option>
+          <option *ngFor="let item of allDosages" [ngValue]="item.dosagePower">{{ item.dosagePower }}</option>
+        </select>
+      </div>
+      <div>
+        <input placeholder="Free Count" type="number" formControlName="freecount" />
+      </div>
+      <div>
+        <input placeholder="Discount Percent" type="number" formControlName="discountpercent" />
+      </div>
+      <div>
+        <input placeholder="Discount Value" type="number" formControlName="discountvalue" />
+      </div>
     </div>
   </div>
 </div>
