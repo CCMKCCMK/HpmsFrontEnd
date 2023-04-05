@@ -128,7 +128,9 @@ export class PurchaseOrderService {
         freecount: [0],
         discountpercent: [0],
         discountvalue: [0],
-        totalPrice: [0]
+        totalPrice: [0],
+        gstPercent: [0],
+        gstValue: [0]
       })
     );
   }

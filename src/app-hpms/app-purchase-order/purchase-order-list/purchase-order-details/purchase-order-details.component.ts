@@ -68,8 +68,24 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
       return;
     }
     const totalPrice = unitPrice * quantity;
-    rowControl.controls.totalPrice.setValue(totalPrice);
+    rowControl.controls.totalPrice.setValue(totalPrice?.toFixed(2));
     this.updateBreakUpPrice(rowControl);
+  }
+  updateDiscountValue(rowControl) {
+    const unitPrice = rowControl?.controls?.unitprice?.value;
+    const quantity = rowControl?.controls?.quantity?.value;
+    const discountpercent = rowControl?.controls?.discountpercent?.value;
+    if (!unitPrice || !quantity || unitPrice <= 0 || quantity <= 0) {
+      return;
+    }
+    let discountvalue;
+    if (discountpercent > 0) {
+      let percentageValue = discountpercent / 100;
+      discountvalue = unitPrice * percentageValue;
+      const totalPrice = (unitPrice - discountvalue) * quantity;
+      rowControl.controls.totalPrice.setValue(totalPrice?.toFixed(2));
+      rowControl.controls.discountvalue.setValue(discountvalue?.toFixed(2));
+    }
   }
   updateBreakUpPrice(rowControl) {
     const unitPriceMrp = rowControl?.controls?.mrp?.value;
@@ -165,6 +181,8 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
       this.purchaseOrderDetailFormArray.controls[index]['controls'].discountvalue.setValue(
         this.purchaseOrderDetailList[index]?.discountvalue
       );
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].gstPercent.setValue(this.purchaseOrderDetailList[index]?.gstPercent);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].gstValue.setValue(this.purchaseOrderDetailList[index]?.gstValue);
     }
   }
   getManufacturingDate(index: number) {

@@ -19,4 +19,6 @@ export interface PurchaseOrderDetails {
   freecount?: number;
   discountpercent?: number;
   discountvalue?: number;
+  gstPercent?: number;
+  gstValue?: number;
 }
