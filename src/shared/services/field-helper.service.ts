@@ -21,17 +21,15 @@ export class FieldHelperService {
   getDateRangeValue(days: number): string {
     const dateValue = new Date();
     dateValue.setDate(dateValue.getDate() + days);
-    return this.datePipe.transform(dateValue, AppDateFormatt.ESTYYY);
+    const convertedDate = moment(dateValue);
+    return convertedDate.format(AppDateFormatt.ESTYYY);
   }
 
   formatDateValueToEst(dateValue: any, format: string = 'MM/DD/yyyy') {
     return Extension.ToEstDate(dateValue, format);
   }
   formatDateValue(dateValue: any) {
-    if (!dateValue) {
-      return dateValue;
-    }
-    return this.datePipe.transform(dateValue, this.appSettingsService?.applicationSettings?.displayDateFormat);
+    return Extension.ToFormattedDate(dateValue, this.appSettingsService?.applicationSettings?.displayDateFormat);
   }
   formatFixedPoint(num: number, places?: number): number {
     if (!num) {

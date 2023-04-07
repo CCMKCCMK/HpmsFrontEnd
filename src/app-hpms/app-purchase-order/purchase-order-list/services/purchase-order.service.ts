@@ -115,7 +115,7 @@ export class PurchaseOrderService {
         batchno: ['', [Validators.required]],
         drugname: [''],
         orderdate: [''],
-        manufacturedate: [0, [Validators.required]],
+        manufacturedate: [''],
         expirydate: ['', [Validators.required]],
         quantity: [0, [Validators.required]],
         unitprice: [0, [Validators.required]],
@@ -130,7 +130,8 @@ export class PurchaseOrderService {
         discountvalue: [0],
         totalPrice: [0],
         gstPercent: [0],
-        gstValue: [0]
+        gstValue: [0],
+        amount: [0]
       })
     );
   }

@@ -2,3 +2,19 @@
 //   border-bottom: linear-gradient(to bottom, transparent 95%, var(--clr-forms-focused-color, #0072a3) 95%) no-repeat !important;
 //   background: linear-gradient(to bottom, transparent 95%, var(--clr-forms-focused-color, #0072a3) 95%) no-repeat !important;
 // }
+.date-input {
+  z-index: 100;
+}
+.masked-date-display {
+  visibility: hidden;
+  position: absolute;
+  bottom: 0;
+  z-index: 99;
+}
+
+.masked-date-hidden {
+  visibility: visible;
+  z-index: 101;
+  position: relative;
+  bottom: 2.5rem;
+}

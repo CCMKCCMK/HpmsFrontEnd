@@ -16,11 +16,11 @@
       <div>Expiry Date</div>
       <div>MRP/Unit</div>
       <div>Quantity</div>
+      <div>Base(Unit Price)</div>
       <div>Free Count</div>
       <div>Discount Percent</div>
       <div>Discount Value</div>
-      <div>Base(Unit Price)</div>
-      <div>Total Price</div>
+      <div>Base Price</div>
       <div>Conversion Factor</div>
       <div>Breakup Price(Conversion widiv MRP)</div>
       <div>Rack Number</div>
@@ -28,6 +28,7 @@
       <div>Dosage Power</div>
       <div>GST (%)</div>
       <div>GST</div>
+      <div>Amount</div>
     </div>
     <div class="item-rows" *ngFor="let item of purchaseOrderDetailFormArray.controls; let pointIndex = index"
       [formGroupName]="pointIndex">
@@ -60,10 +61,14 @@
         </hpms-custom-date-picker>
       </div>
       <div>
-        <input placeholder="MRP" type="number" formControlName="mrp" (input)="updateBreakUpPrice(item)" />
+        <input placeholder="MRP" type="number" formControlName="mrp" />
       </div>
       <div>
         <input placeholder="Quantity" type="number" formControlName="quantity" (input)="updateTotal(item)" />
+      </div>
+      <div>
+        <input placeholder="Base(Unit Price)" type="number" formControlName="unitprice"
+          (input)="updateBreakUpPrice(item)" />
       </div>
       <div>
         <input placeholder="Free Count" type="number" formControlName="freecount" />
@@ -73,17 +78,13 @@
           (input)="updateDiscountValue(item)" />
       </div>
       <div>
-        <input placeholder="Discount Value" type="number" formControlName="discountvalue" />
+        <input placeholder="Discount Amount" readonly type="number" formControlName="discountvalue" />
       </div>
       <div>
-        <input placeholder="Base(Unit Price)" type="number" formControlName="unitprice" (input)="updateTotal(item)" />
+        <input placeholder="Base Price" type="number" readonly formControlName="totalPrice" />
       </div>
       <div>
-        <input placeholder="Total" type="number" readonly formControlName="totalPrice" />
-      </div>
-      <div>
-        <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
-          (input)="updateBreakUpPrice(item)" />
+        <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor" />
       </div>
       <div>
         <input placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
@@ -101,10 +102,13 @@
         </select>
       </div>
       <div>
-        <input placeholder="GST (%)" type="number" formControlName="gstPercent" />
+        <input placeholder="GST (%)" type="number" formControlName="gstPercent" (input)="updateGstAndTotal(item)" />
       </div>
       <div>
         <input placeholder="GST" readonly type="number" formControlName="gstValue" />
+      </div>
+      <div>
+        <input placeholder="Amount" readonly type="number" formControlName="amount" />
       </div>
     </div>
   </div>
