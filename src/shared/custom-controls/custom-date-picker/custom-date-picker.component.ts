@@ -56,7 +56,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     return this.appSettingsService?.applicationSettings?.datePcikerDateFormat;
   }
   get selectedDate() {
-    return this._selectedDate;
+    return this._selectedDate || '';
   }
   get maskedDateCss() {
     return this._maskedDateCss;
@@ -115,8 +115,9 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     this._maskedDateCss = 'masked-date-display';
     const maskedDate = `${this._selectedDate}`;
     this.selectedIstDate = Extension.ToIstDate(maskedDate);
+    this.selectedIstDate = this.selectedIstDate === 'undefined' ? '' : this.selectedIstDate;
     setTimeout(() => {
-      this.input.nativeElement.value = this.selectedIstDate;
+      this.input.nativeElement.value = this.selectedIstDate || '';
     }, 200);
   }
 }
