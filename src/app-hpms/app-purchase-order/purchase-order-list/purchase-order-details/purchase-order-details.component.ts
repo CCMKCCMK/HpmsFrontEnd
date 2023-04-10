@@ -58,57 +58,20 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
   getSelectedItem(key: string, rowIndex: number) {
     return this.selectedRowItems.length > 0 && rowIndex < this.selectedRowItems.length ? this.selectedRowItems[rowIndex][key] : null;
   }
-  updateTotal(rowControl) {
-    const unitPrice = rowControl?.controls?.unitprice?.value;
-    const quantity = rowControl?.controls?.quantity?.value;
-    if (!unitPrice || !quantity || unitPrice <= 0 || quantity <= 0) {
-      return;
-    }
-    const totalPrice = unitPrice * quantity;
-    rowControl.controls.totalPrice.setValue(totalPrice?.toFixed(2));
+  calculateRowDataValues(rowControl) {
+    this.setTotalAndDiscountPrice(rowControl);
     this.updateBreakUpPrice(rowControl);
     this.updateGstAndTotal(rowControl);
   }
-  updateDiscountValue(rowControl) {
-    const unitPrice = rowControl?.controls?.unitprice?.value;
-    const quantity = rowControl?.controls?.quantity?.value;
-    const discountpercent = rowControl?.controls?.discountpercent?.value;
-    if (!unitPrice || !quantity || unitPrice <= 0 || quantity <= 0) {
-      return;
-    }
-    if (discountpercent > 0) {
-      const totalPrice = unitPrice * quantity;
-      let percentageValue = discountpercent / 100;
-      let discountvalue = totalPrice * percentageValue;
-      rowControl.controls.discountvalue.setValue(discountvalue?.toFixed(2));
-    }
-    this.updateGstAndTotal(rowControl);
-  }
 
-  updateGstAndTotal(rowControl) {
-    const unitPrice = rowControl?.controls?.unitprice?.value;
-    const quantity = rowControl?.controls?.quantity?.value;
-    const gstPercent = rowControl?.controls?.gstPercent?.value;
-    if (!unitPrice || !quantity || unitPrice <= 0 || quantity <= 0) {
-      return;
-    }
-    let gstValue;
-    const totalPrice = unitPrice * quantity;
-    if (gstPercent > 0) {
-      let percentageValue = gstPercent / 100;
-      gstValue = totalPrice * percentageValue;
-      const amount = totalPrice + gstValue;
-      rowControl.controls.amount.setValue(amount?.toFixed(2));
-      rowControl.controls.gstValue.setValue(gstValue?.toFixed(2));
-    }
-  }
   updateBreakUpPrice(rowControl) {
     const unitPrice = rowControl?.controls?.unitprice?.value;
     const conversionFactor = rowControl?.controls?.conversionfactor?.value;
     if (!unitPrice || !conversionFactor || unitPrice <= 0 || conversionFactor <= 0) {
       return;
     }
-    const breakupprice = unitPrice / conversionFactor;
+    let breakupprice = unitPrice / conversionFactor;
+    breakupprice = parseFloat(breakupprice.toFixed(2));
     rowControl.controls.breakupprice.setValue(breakupprice);
   }
 
@@ -137,6 +100,21 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
   expiryDateChange(rowIndex, $event) {
     this.purchaseOrderDetailFormArray.controls[rowIndex]['controls']['expirydate'].setValue($event);
   }
+  getManufacturingDate(index: number) {
+    const manufactureDate =
+      index < this.purchaseOrderDetailList?.length
+        ? this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.manufacturedate)
+        : '';
+    return manufactureDate;
+  }
+  getExpiryDate(index: number) {
+    const expirydate =
+      index < this.purchaseOrderDetailList?.length
+        ? this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.expirydate)
+        : '';
+    return expirydate;
+  }
+
   private loadDefaults() {
     forkJoin([this.drugDosageService.getAll(), this.medicineMasterService.getAll()]).subscribe(datas => {
       this.allDosages = Extension.isValidObject(datas[0]) ? datas[0] : undefined;
@@ -201,19 +179,37 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
       this.purchaseOrderDetailFormArray.controls[index]['amount'].gstValue.setValue(this.purchaseOrderDetailList[index]?.amount);
     }
   }
-  getManufacturingDate(index: number) {
-    const manufactureDate =
-      index < this.purchaseOrderDetailList?.length
-        ? this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.manufacturedate)
-        : '';
-    return manufactureDate;
+  private updateGstAndTotal(rowControl) {
+    const totalPrice = rowControl?.controls?.totalPrice?.value;
+    const gstPercent = rowControl?.controls?.gstPercent?.value;
+    if (!totalPrice || totalPrice <= 0) {
+      return;
+    }
+    let gstValue;
+
+    if (gstPercent > 0) {
+      let percentageValue = gstPercent / 100;
+      gstValue = totalPrice * percentageValue;
+      const amount = totalPrice + gstValue;
+      rowControl.controls.amount.setValue(parseFloat(amount?.toFixed(2)));
+      rowControl.controls.gstValue.setValue(parseFloat(gstValue?.toFixed(2)));
+    }
   }
-  getExpiryDate(index: number) {
-    const expirydate =
-      index < this.purchaseOrderDetailList?.length
-        ? this.fieldHelperService.formatDateValue(this.purchaseOrderDetailList[index]?.expirydate)
-        : '';
-    return expirydate;
+  private setTotalAndDiscountPrice(rowControl) {
+    const unitPrice = rowControl?.controls?.unitprice?.value;
+    const quantity = rowControl?.controls?.quantity?.value;
+    if (!unitPrice || !quantity || unitPrice <= 0 || quantity <= 0) {
+      return;
+    }
+    let totalPrice = unitPrice * quantity;
+    const discountpercent = rowControl?.controls?.discountpercent?.value;
+    if (discountpercent > 0) {
+      const percentageValue = discountpercent / 100;
+      const discountvalue = totalPrice * percentageValue;
+      totalPrice = totalPrice - discountvalue;
+    }
+    const totalPriceNumber = parseFloat(totalPrice?.toFixed(2));
+    rowControl.controls.totalPrice.setValue(totalPriceNumber);
   }
   private addPoDetailsDefaultRows() {
     for (let index = 0; index < 2; index++) {
@@ -231,9 +227,9 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
     });
   }
   private calculatePoTotals() {
+    const quantity = this.purchaseOrderDetailFormArray?.length;
+    this.setTotal('totalquantity', quantity);
     this.subscription = this.purchaseOrderDetailFormArray.valueChanges.subscribe(data => {
-      const quantity = data.reduce((a, b) => a + +b?.quantity, 0);
-      this.setTotal('totalquantity', quantity);
       const totalPrice = data.reduce((a, b) => a + +b?.totalPrice, 0);
       this.setTotal('subtotal', totalPrice);
       const freecount = data.reduce((a, b) => a + +b?.freecount, 0);
@@ -244,6 +240,12 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
         a + +b?.discountvalue;
       }, 0);
       this.setTotal('discountvalue', discountvalue);
+      const gstValue = data.reduce((a, b) => a + +b?.gstValue, 0);
+      this.setTotal('tax', gstValue);
+      const gstPercent = data.reduce((a, b) => a + +b?.gstPercent, 0);
+      this.setTotal('taxPercent', gstPercent);
+      const grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
+      this.setTotal('grandTotal', grandTotal);
     });
   }
   private setTotal(key: string, value: any) {

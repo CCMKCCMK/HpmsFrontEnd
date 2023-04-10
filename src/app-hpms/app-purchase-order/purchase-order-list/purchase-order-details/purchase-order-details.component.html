@@ -64,18 +64,18 @@
         <input placeholder="MRP" type="number" formControlName="mrp" />
       </div>
       <div>
-        <input placeholder="Quantity" type="number" formControlName="quantity" (input)="updateTotal(item)" />
+        <input placeholder="Quantity" type="number" formControlName="quantity" (input)="calculateRowDataValues(item)" />
       </div>
       <div>
         <input placeholder="Base(Unit Price)" type="number" formControlName="unitprice"
-          (input)="updateBreakUpPrice(item)" />
+          (input)="calculateRowDataValues(item)" />
       </div>
       <div>
         <input placeholder="Free Count" type="number" formControlName="freecount" />
       </div>
       <div>
         <input placeholder="Discount Percent" type="number" formControlName="discountpercent"
-          (input)="updateDiscountValue(item)" />
+          (input)="calculateRowDataValues(item)" />
       </div>
       <div>
         <input placeholder="Discount Amount" readonly type="number" formControlName="discountvalue" />
@@ -84,7 +84,8 @@
         <input placeholder="Base Price" type="number" readonly formControlName="totalPrice" />
       </div>
       <div>
-        <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor" />
+        <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
+          (input)="updateBreakUpPrice(item)" />
       </div>
       <div>
         <input placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
@@ -102,7 +103,8 @@
         </select>
       </div>
       <div>
-        <input placeholder="GST (%)" type="number" formControlName="gstPercent" (input)="updateGstAndTotal(item)" />
+        <input placeholder="GST (%)" type="number" formControlName="gstPercent"
+          (input)="calculateRowDataValues(item)" />
       </div>
       <div>
         <input placeholder="GST" readonly type="number" formControlName="gstValue" />

@@ -345,6 +345,7 @@ export class HpmsFormBuilderService {
       comments: ['', [Validators.required]],
       totalquantity: [0, [Validators.required]],
       subtotal: [0, [Validators.required]],
+      taxPercent: [0],
       tax: [0],
       grandTotal: [0],
       shippingcharge: [0],
