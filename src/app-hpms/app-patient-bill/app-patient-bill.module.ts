@@ -5,8 +5,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { PatientBillReportComponent } from './patient-bill-report/patient-bill-report.component';
+import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, TranslateModule];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, TranslateModule, AppRichTextEditorModule];
 const declarations = [PatientBillEditComponent, PatientBillReportComponent];
 @NgModule({
   declarations: declarations,

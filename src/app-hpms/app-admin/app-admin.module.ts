@@ -22,6 +22,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SupportedServicesComponent } from './hospital-management/supported-services/supported-services.component';
 import { EditSupportedServicesComponent } from './hospital-management/supported-services/edit-supported-services/edit-supported-services.component';
 import { BillEntityTypeConfigComponent } from './prescription-management/bill-entity-type-config/bill-entity-type-config.component';
+import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 
 const modules = [
   CommonModule,
@@ -30,7 +31,8 @@ const modules = [
   CustomControlsModule,
   AppLayoutModule,
   AppAdminRouteConfigModule,
-  TranslateModule
+  TranslateModule,
+  AppRichTextEditorModule
 ];
 const components = [
   AdminComponent,

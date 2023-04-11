@@ -11,7 +11,16 @@ import { AppPurchaseOrderRoutingModule } from './app-purchase-order-routing.modu
 import { PurchaseOrderDetailsComponent } from './purchase-order-list/purchase-order-details/purchase-order-details.component';
 import { PurchaseOrderDetailListComponent } from './purchase-order-list/purchase-order-detail-list/purchase-order-detail-list.component';
 import { TranslateModule } from '@ngx-translate/core';
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppPurchaseOrderRoutingModule, TranslateModule];
+import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
+const modules = [
+  CommonModule,
+  FormsModule,
+  ReactiveFormsModule,
+  CustomControlsModule,
+  AppRichTextEditorModule,
+  AppPurchaseOrderRoutingModule,
+  TranslateModule
+];
 @NgModule({
   declarations: [
     PurchaseOrderListComponent,

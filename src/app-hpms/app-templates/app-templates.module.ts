@@ -15,6 +15,7 @@ import { ViewMedicalBillTemplateComponent } from './components/view-medical-bill
 import { ViewLaboratoryBillTemplateComponent } from './components/view-laboratory-bill-template/view-laboratory-bill-template.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
+import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 
 @NgModule({
   declarations: [
@@ -36,7 +37,8 @@ import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
     AppTemplatesRoutingModule,
     AppBillingModule,
     AppAdminModule,
-    TranslateModule
+    TranslateModule,
+    AppRichTextEditorModule
   ]
 })
 export class AppTemplatesModule {}

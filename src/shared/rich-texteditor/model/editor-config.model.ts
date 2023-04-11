@@ -4,8 +4,8 @@ export class RichTextEditorConfig {
   editorConfig: AngularEditorConfig = {
     editable: true,
     spellcheck: true,
-    height: 'auto',
-    minHeight: '0',
+    height: '20rem',
+    minHeight: '20rem',
     maxHeight: 'auto',
     width: 'auto',
     minWidth: '0',

@@ -10,7 +10,8 @@ import { CaseSheetDetailsComponent } from './case-sheet-details/case-sheet-detai
 import { ViewCaseSheetDetailsComponent } from './case-sheet-details/view-case-sheet-details/view-case-sheet-details.component';
 import { CaseSheetMultipleEntryComponent } from './case-sheet-multiple-entry/case-sheet-multiple-entry.component';
 import { CaseSheetUploadComponent } from './case-sheet-upload/case-sheet-upload.component';
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppCaseSheetsRoutingModule, TranslateModule];
+import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppCaseSheetsRoutingModule, AppRichTextEditorModule];
 const components = [
   ViewCaseSheetsComponent,
   CaseSheetEntryComponent,
