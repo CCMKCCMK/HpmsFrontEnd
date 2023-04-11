@@ -84,14 +84,14 @@ export class HpmsInvoicePrintingService {
       content.push({
         image: this._printData?.header?.logo,
         fit: [50, 50],
-        margin: [0, -15],
+        margin: [0, -8],
         alignment: 'center'
       });
     }
     content.push(
       {
         text: '',
-        margin: [0, -15]
+        margin: [0, -8]
       },
       {
         text: this._printData?.header?.title,
