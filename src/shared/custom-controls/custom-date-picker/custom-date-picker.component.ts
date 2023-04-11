@@ -21,10 +21,8 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Input() isRequired: boolean = false;
   @Input() set selectedDate(value: any) {
     if (value) {
-      setTimeout(() => {
-        this._selectedDate = value;
-        this.updateSelectedIstDate();
-      }, 500);
+      this._selectedDate = value;
+      this.updateSelectedIstDate();
     }
   }
   @Input() min: any;
@@ -47,6 +45,9 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     this.initDefaultConfig();
   }
   onModelValueChange() {
+    if (!this.selectedDate) {
+      return;
+    }
     if (this.isIstDateFormat(this.dateFormat)) {
       this.convertSelectedDate(this.selectedDate);
     }

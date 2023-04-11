@@ -31,7 +31,6 @@ export abstract class Extension {
       format = 'DD-MM-YYYY';
     }
     const convertedDate = moment(dateValue);
-    console.log(format);
     const fomattedDate = convertedDate.isValid() ? convertedDate.format(format) : dateValue;
     return fomattedDate;
   }

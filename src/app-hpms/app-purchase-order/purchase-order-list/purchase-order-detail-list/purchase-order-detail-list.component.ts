@@ -83,6 +83,7 @@ export class PurchaseOrderDetailListComponent extends BaseFields implements OnIn
   private mapPoDetailsToDrugs() {
     this.medicineToMove.drugId = this.purchaseOrderDetail.drugid;
     this.medicineToMove.movedMedicine = this.purchaseOrderDetail?.quantity;
+    this.medicineToMove.sellingPrice = this.purchaseOrderDetail?.mrp;
     this.medicineToMove.rackNumber = this.purchaseOrderDetail?.rackNumber;
   }
   private get hasValidData(): boolean {

@@ -53,6 +53,15 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Selling Price (MRP)</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input [(ngModel)]="medicineToMove.sellingPrice" readonly [ngModelOptions]="{ standalone: true }"
+        placeholder="Selling Price (MRP)" type="number" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
       <label>Rack Number</label>
     </div>
     <div class="clr-col-md-8">
