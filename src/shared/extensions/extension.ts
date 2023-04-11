@@ -13,25 +13,34 @@ export abstract class Extension {
     }
     return true;
   }
-  public static ToFormattedDate(dateValue: string, format: string = 'MM/DD/yyyy'): any {
+  public static ToFormattedDate(dateValue: string, format: string = 'MM-DD-YYYY'): any {
     if (!dateValue) {
       return dateValue;
+    }
+    if (!format) {
+      format = 'MM-DD-YYYY';
     }
     const convertedDate = moment(dateValue);
     return convertedDate.isValid() ? convertedDate.format(format) : dateValue;
   }
-  public static ToIstDate(dateValue: string): any {
+  public static ToIstDate(dateValue: string, format: string = 'DD-MM-YYYY'): any {
     if (!dateValue) {
       return dateValue;
     }
-    const format: string = 'DD/MM/YYYY';
+    if (!format) {
+      format = 'DD-MM-YYYY';
+    }
     const convertedDate = moment(dateValue);
-    var fomattedDate = convertedDate.isValid() ? convertedDate.format(format) : dateValue;
+    console.log(format);
+    const fomattedDate = convertedDate.isValid() ? convertedDate.format(format) : dateValue;
     return fomattedDate;
   }
-  public static ToEstDate(dateValue: string, format: string = 'MM/DD/yyyy'): any {
+  public static ToEstDate(dateValue: string, format: string = 'MM-DD-YYYY'): any {
     if (!dateValue) {
       return dateValue;
+    }
+    if (!format) {
+      format = 'MM-DD-YYYY';
     }
     const convertedDate = moment(dateValue);
     return convertedDate.isValid() ? convertedDate.format(format) : dateValue;

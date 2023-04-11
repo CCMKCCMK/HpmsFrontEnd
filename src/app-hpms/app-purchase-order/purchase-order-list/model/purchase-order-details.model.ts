@@ -20,6 +20,7 @@ export interface PurchaseOrderDetails {
   discountpercent?: number;
   discountvalue?: number;
   gstPercent?: number;
+  totalPrice?: number;
   gstValue?: number;
   amount?: number;
 }

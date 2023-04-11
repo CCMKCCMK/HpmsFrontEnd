@@ -20,7 +20,12 @@ import { CustomDatePicker } from './model/custom-date-picker.model';
 export class CustomDatePickerComponent extends CustomControlValueAccessor implements OnInit {
   @Input() isRequired: boolean = false;
   @Input() set selectedDate(value: any) {
-    this._selectedDate = value;
+    if (value) {
+      setTimeout(() => {
+        this._selectedDate = value;
+        this.updateSelectedIstDate();
+      }, 500);
+    }
   }
   @Input() min: any;
   @Input() max: any;
@@ -113,11 +118,13 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
 
   private updateSelectedIstDate() {
     this._maskedDateCss = 'masked-date-display';
-    const maskedDate = `${this._selectedDate}`;
-    this.selectedIstDate = Extension.ToIstDate(maskedDate);
-    this.selectedIstDate = this.selectedIstDate === 'undefined' ? '' : this.selectedIstDate;
-    setTimeout(() => {
-      this.input.nativeElement.value = this.selectedIstDate || '';
-    }, 200);
+    if (this.selectedDate) {
+      const maskedDate = `${this.selectedDate}`;
+      this.selectedIstDate = Extension.ToIstDate(maskedDate, this.appSettingsService?.applicationSettings?.displayDateFormat);
+      this.selectedIstDate = this.selectedIstDate === 'undefined' ? '' : this.selectedIstDate;
+      setTimeout(() => {
+        this.input.nativeElement.value = this.selectedIstDate || '';
+      }, 200);
+    }
   }
 }

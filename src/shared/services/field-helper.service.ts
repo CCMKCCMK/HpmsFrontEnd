@@ -28,8 +28,11 @@ export class FieldHelperService {
   formatDateValueToEst(dateValue: any, format: string = 'MM/DD/yyyy') {
     return Extension.ToEstDate(dateValue, format);
   }
-  formatDateValue(dateValue: any) {
+  formatToDisplayDateValue(dateValue: any) {
     return Extension.ToFormattedDate(dateValue, this.appSettingsService?.applicationSettings?.displayDateFormat);
+  }
+  formatDateValue(dateValue: any) {
+    return Extension.ToFormattedDate(dateValue, this.appSettingsService?.applicationSettings?.datePcikerDateFormat);
   }
   formatFixedPoint(num: number, places?: number): number {
     if (!num) {

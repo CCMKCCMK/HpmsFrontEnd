@@ -10,7 +10,7 @@ export class GridColumnFilterPipe implements PipeTransform {
     if (!data) return data;
     if (columnType && columnType.toLowerCase() === 'date') {
       const dateValue = new Date(data);
-      return this.fieldHelperService.formatDateValue(dateValue);
+      return this.fieldHelperService.formatToDisplayDateValue(dateValue);
     }
     return data;
   }

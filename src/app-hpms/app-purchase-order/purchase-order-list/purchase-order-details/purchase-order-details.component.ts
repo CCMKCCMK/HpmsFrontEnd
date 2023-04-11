@@ -31,16 +31,21 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
   @Input() set formGroup(value: UntypedFormGroup) {
     this._loadDetails = false;
     this._formGroup = value;
-    this.addPoDetailsDefaultRows();
   }
   @Input() purchaseOrderDetailList: PurchaseOrderDetails[];
-  @Input() isEdit: boolean;
+  @Input() set isEdit(value: boolean) {
+    this._isEdit = value;
+    if (!value) {
+      this.addPoDetailsDefaultRows();
+    }
+  }
   allMedicines: MedicineMaster[];
   selectedRowItems: SelectedPurchaseOrderDetail[] = [];
   allDosages: DrugDosage[] = [];
   private _formGroup: UntypedFormGroup;
   private _loadDetails = false;
   private subscription: Subscription;
+  private _isEdit: boolean;
   constructor(
     private purchaseOrderService: PurchaseOrderService,
     private medicineMasterService: MedicineMasterService,
@@ -77,6 +82,7 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
 
   removeRow(rowIndex) {
     this.purchaseOrderDetailFormArray.removeAt(rowIndex);
+    this.calculatePoTotals();
   }
   get loadDetails(): boolean {
     return this._loadDetails;
@@ -86,6 +92,9 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
   }
   get purchaseOrderDetailFormArray(): UntypedFormArray {
     return this.formGroup.get('purchaseOrderDetails') as UntypedFormArray;
+  }
+  get isEdit(): boolean {
+    return this._isEdit;
   }
   OnSelectedMedicineChange($event: MedicineMaster, rowIndex: number) {
     const hasValidMedicine = this.hasValidMedicine($event?.mid, rowIndex);
@@ -138,10 +147,8 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
     return true;
   }
   private setEditItem() {
-    for (let index = 0; index < this.purchaseOrderDetailList.length; index++) {
-      if (index > this.purchaseOrderDetailFormArray.length - 1) {
-        this.addRow();
-      }
+    for (let index = 0; index <= this.purchaseOrderDetailList.length - 1; index++) {
+      this.addRow();
       this.setDefaultSelectedItemsOnEdit(this.purchaseOrderDetailList[index]);
       this.purchaseOrderDetailFormArray.controls[index]['controls'].drugid.setValue(this.purchaseOrderDetailList[index].drugid);
       this.purchaseOrderDetailFormArray.controls[index]['controls'].drugname.setValue(this.purchaseOrderDetailList[index]?.drugname);
@@ -176,8 +183,10 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
       );
       this.purchaseOrderDetailFormArray.controls[index]['controls'].gstPercent.setValue(this.purchaseOrderDetailList[index]?.gstPercent);
       this.purchaseOrderDetailFormArray.controls[index]['controls'].gstValue.setValue(this.purchaseOrderDetailList[index]?.gstValue);
-      this.purchaseOrderDetailFormArray.controls[index]['amount'].gstValue.setValue(this.purchaseOrderDetailList[index]?.amount);
+      this.purchaseOrderDetailFormArray.controls[index]['controls'].amount.setValue(this.purchaseOrderDetailList[index]?.amount);
+      this.calculateRowDataValues(this.purchaseOrderDetailFormArray.controls[index]);
     }
+    this.updateFormProps(this.purchaseOrderDetailList);
   }
   private updateGstAndTotal(rowControl) {
     const totalPrice = rowControl?.controls?.totalPrice?.value;
@@ -207,6 +216,7 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
       const percentageValue = discountpercent / 100;
       const discountvalue = totalPrice * percentageValue;
       totalPrice = totalPrice - discountvalue;
+      rowControl.controls.discountvalue.setValue(parseFloat(discountvalue?.toFixed(2)));
     }
     const totalPriceNumber = parseFloat(totalPrice?.toFixed(2));
     rowControl.controls.totalPrice.setValue(totalPriceNumber);
@@ -228,33 +238,45 @@ export class PurchaseOrderDetailsComponent implements OnInit, OnDestroy {
   }
   private calculatePoTotals() {
     const quantity = this.purchaseOrderDetailFormArray?.length;
-    this.setTotal('totalquantity', quantity);
+    if (!quantity || quantity === 0) {
+      return;
+    }
     this.subscription = this.purchaseOrderDetailFormArray.valueChanges.subscribe(data => {
-      const totalPrice = data.reduce((a, b) => a + +b?.totalPrice, 0);
-      this.setTotal('subtotal', totalPrice);
-      const freecount = data.reduce((a, b) => a + +b?.freecount, 0);
-      this.setTotal('freecount', freecount);
-      const discountpercent = data.reduce((a, b) => a + +b?.discountpercent, 0);
-      this.setTotal('discountpercent', discountpercent);
-      const discountvalue = data.reduce((a, b) => {
-        a + +b?.discountvalue;
-      }, 0);
-      this.setTotal('discountvalue', discountvalue);
-      const gstValue = data.reduce((a, b) => a + +b?.gstValue, 0);
-      this.setTotal('tax', gstValue);
-      const gstPercent = data.reduce((a, b) => a + +b?.gstPercent, 0);
-      this.setTotal('taxPercent', gstPercent);
-      const grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
-      this.setTotal('grandTotal', grandTotal);
+      // if (calculateRowData) {
+      //   data?.forEach(item => {
+      //     this.calculateRowDataValues(item);
+      //   });
+      // }
+      this.updateFormProps(data);
     });
   }
-  private setTotal(key: string, value: any) {
+  private updateFormProps(data: any[]) {
+    const dataItems = data?.filter(x => x?.amount > 0);
+    const dataQuantity = dataItems?.length || 0;
+    this.setParentFormValues('totalquantity', dataQuantity);
+    const totalPrice = data.reduce((a, b) => a + +b?.totalPrice, 0);
+    this.setParentFormValues('subtotal', totalPrice);
+    const freecount = data.reduce((a, b) => a + +b?.freecount, 0);
+    this.setParentFormValues('freecount', freecount);
+    const discountpercent = data.reduce((a, b) => a + +b?.discountpercent, 0);
+    this.setParentFormValues('discountpercent', discountpercent);
+    const discountvalue = data.reduce((a, b) => a + +b?.discountvalue, 0);
+    this.setParentFormValues('discountvalue', discountvalue);
+    const gstValue = data.reduce((a, b) => a + +b?.gstValue, 0);
+    this.setParentFormValues('tax', gstValue);
+    let gstPercent = data.reduce((a, b) => a + +b?.gstPercent, 0);
+    gstPercent = gstPercent / dataQuantity;
+    this.setParentFormValues('taxPercent', gstPercent);
+    const grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
+    this.setParentFormValues('grandTotal', grandTotal);
+  }
+  private setParentFormValues(key: string, value: any) {
     if (key && value) {
       this.formGroup.controls[key].setValue(value);
     }
   }
 
   ngOnDestroy() {
-    this.subscription.unsubscribe();
+    this.subscription?.unsubscribe();
   }
 }
