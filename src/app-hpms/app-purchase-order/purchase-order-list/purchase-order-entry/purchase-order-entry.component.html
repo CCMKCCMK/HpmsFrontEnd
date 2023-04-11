@@ -91,13 +91,18 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Tax %</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Tax %" type="number" readonly formControlName="taxPercent" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
       <label>Tax</label>
     </div>
     <div class="clr-col-md-8">
-      <input placeholder="Tax" type="number" formControlName="tax" />
-      <span class="required-validation" *ngIf="!formGroup.controls['tax'].valid && formGroup.controls['tax'].touched">
-        {{ getErrorMessage() }}
-      </span>
+      <input placeholder="Tax" type="number" readonly formControlName="tax" />
     </div>
   </div>
   <div class="clr-row">
@@ -117,8 +122,11 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-12">
-      <strong>Total:{{ total }}</strong>
+    <div class="clr-col-md-4">
+      <label>Net Total</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Net Total" type="number" readonly formControlName="grandTotal" />
     </div>
   </div>
 </form>
