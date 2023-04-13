@@ -2,30 +2,31 @@
     <div class="card-block">
 
         <div class="clr-row">
-            <div class="clr-col-md-10">
-                <input [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width" placeholder="Bed No"
-                    type="text" [(ngModel)]="data.bedno" (change)="setBedNo($event)" />
+            <div class="clr-col-md-12">
+                <input title="{{data.bedno}}" [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width"
+                    placeholder="Bed No" type="text" [(ngModel)]="data.bedno" (change)="setBedNo($event)" />
             </div>
         </div>
         <div class="clr-row">
-            <div class="clr-col-md-10">
-                <input [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width"
-                    placeholder="Custom Price" type="number" [(ngModel)]="data.chargeperday"
-                    (change)="setCustomPrice($event)" />
+            <div class="clr-col-md-12">
+                <input title="{{data.chargeperday}}" [attr.disabled]="!editBeds ? true : null"
+                    class="hpms-ward-conrtol-width" placeholder="Custom Price" type="number"
+                    [(ngModel)]="data.chargeperday" (change)="setCustomPrice($event)" />
             </div>
         </div>
         <div class="clr-row">
-            <div class="clr-col-md-10">
+            <div class="clr-col-md-12">
                 <label>Bed Type</label>
-                <select [attr.disabled]="!editBeds ? true : null" class="hpms-ward-conrtol-width" name="bedType"
-                    [(ngModel)]="selectedBedType" (change)="bedTypeChange($event.target)">
+                <select title="selectedBedType" [attr.disabled]="!editBeds ? true : null"
+                    class="hpms-ward-conrtol-width" name="bedType" [(ngModel)]="selectedBedType"
+                    (change)="bedTypeChange($event.target)">
                     <option *ngFor="let item of enumKeys" [ngValue]="item">{{ bedTypes[item] }}
                     </option>
                 </select>
             </div>
         </div>
         <div class="clr-row">
-            <div class="clr-col-md-10">
+            <div class="clr-col-md-12">
                 <clr-toggle-wrapper>
                     <input type="checkbox" [attr.disabled]="!editBeds ? true : null" clrToggle name="isActive"
                         [(ngModel)]="isActive" (change)="setStatus($event)" />

@@ -26,7 +26,8 @@ export class RichTexteditorComponent {
   exportToPdf() {
     var html = htmlToPdfmake(this.htmlContent);
     const documentDefinition = { content: html };
-    pdfMake.createPdf(documentDefinition).download();
+    const reportName = 'report_' + new Date().toDateString() + '.pdf';
+    pdfMake.createPdf(documentDefinition).download(reportName);
   }
   get hasExportData(): boolean {
     return Boolean(this.htmlContent);

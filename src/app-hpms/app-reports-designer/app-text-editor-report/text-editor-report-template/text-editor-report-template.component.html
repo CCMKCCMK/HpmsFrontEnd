@@ -10,9 +10,7 @@
     <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
       <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>
         Save</button>
-      <button type="button" *ngIf="enableReportPrint" class="btn btn-primary-outline pull-right" (click)="print()">
-        <clr-icon shape="download"></clr-icon>Download
-      </button>
+
       <div class="clr-row">
         <div class="clr-col-md-4">
           <label>Template Name</label>
