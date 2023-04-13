@@ -4,17 +4,16 @@ import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-op
 import { Role } from 'app-hpms/app-admin/admin/role/Role';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { UserRoleMenuPermission } from './model/user-role-menu-permission.model';
-import { MenuTreeService } from 'app-hpms/app-permission/services/menu-tree.service';
 import { forkJoin } from 'rxjs';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-permission-helper.service';
+import { ApplicationMenuService } from 'app-hpms/services/application-menu.service';
 
 @Component({
   selector: 'hpms-role-permission-mapping',
   templateUrl: './role-permission-mapping.component.html',
-  styleUrls: ['./role-permission-mapping.component.scss'],
-  providers: [MenuTreeService]
+  styleUrls: ['./role-permission-mapping.component.scss']
 })
 export class RolePermissionMappingComponent extends RoutePermissionHelper implements OnInit {
   optionKeys: AppSelectOptionKeys = { valueField: 'roleId', textField: 'roleName' };
@@ -28,7 +27,7 @@ export class RolePermissionMappingComponent extends RoutePermissionHelper implem
   private maxHierarchyDepth = 4;
   constructor(
     private userRoleMappingService: UserRoleMappingService,
-    private menuTreeService: MenuTreeService,
+    private applicationMenuService: ApplicationMenuService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     super();
@@ -79,7 +78,7 @@ export class RolePermissionMappingComponent extends RoutePermissionHelper implem
     return !this.selectedRole || !this.selectedMenus || this.selectedMenus.length === 0;
   }
   private loadDefaults() {
-    forkJoin([this.menuTreeService.getMenus(), this.userRoleMappingService.getRoles()]).subscribe(response => {
+    forkJoin([this.applicationMenuService.applicationMenus(), this.userRoleMappingService.getRoles()]).subscribe(response => {
       this.dataSource = response[0];
       this.roleList = response[1];
       this.loadMenuList = true;

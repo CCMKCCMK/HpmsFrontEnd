@@ -3,12 +3,16 @@
     cursor: pointer !important;
     .header-nav {
       display: flex !important;
+      .nav-link {
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+      }
     }
   }
 }
 .header-icon-color {
   color: #666 !important;
 }
-.header-action-margin {
-  margin-left: 14rem;
+.header-nav-link-mrgn {
+  margin-left: 0.2rem;
 }

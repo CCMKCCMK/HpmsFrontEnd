@@ -1,25 +1,23 @@
 <div id="bookingQueue" *ngIf="openModal">
   <clr-modal [clrModalOpen]="openModal" [clrModalClosable]="false" [clrModalStaticBackdrop]="true"
     [clrModalSize]="'xl'">
-    <h2 class="modal-title text-underline">Patient Appointment Status</h2>
+    <h2 class="modal-title text-underline">TODAY'S BOOKING</h2>
     <div class="modal-body">
       <div *ngIf="allPatientDetails && allPatientDetails.length > 0">
         <div class="clr-row">
-          <div class="clr-col-md-3"><strong>Name</strong></div>
-          <div class="clr-col-md-3"><strong>Consulting Doctor</strong></div>
-          <div class="clr-col-md-2"><strong>Consulting Room</strong></div>
-          <div class="clr-col-md-2"><strong>Date</strong></div>
-          <div class="clr-col-md-2"><strong>Status</strong></div>
+          <div class="clr-col-md-3 animate-charcter"><strong>Name</strong></div>
+          <div class="clr-col-md-3 animate-charcter"><strong>Consulting Doctor</strong></div>
+          <div class="clr-col-md-2 animate-charcter"><strong>Consulting Room</strong></div>
+          <div class="clr-col-md-2 animate-charcter"><strong>Token</strong></div>
+          <div class="clr-col-md-2 animate-charcter"><strong>Status</strong></div>
           <hr class="booking-hr" />
         </div>
-        <div class="row-detail">
-          <div class="clr-row" *ngFor="let patient of allPatientDetails">
-            <div class="clr-col-md-3">{{ patient.patientName }}</div>
-            <div class="clr-col-md-3">{{ patient.doctortoconsult }}</div>
-            <div class="clr-col-md-2">{{ patient.consultingroom }}</div>
-            <div class="clr-col-md-2">{{ patient.appointmentdate | hpmsDatePipe }}</div>
-            <div class="clr-col-md-2">{{ patient.bookingstatus }}</div>
-          </div>
+        <div class="clr-row title" *ngFor="let item of allPatientDetails">
+          <div class="clr-col-md-3 title-word title-word-1 ">{{ item.patientName }}</div>
+          <div class="clr-col-md-3 title-word title-word-2">{{ item.doctortoconsult }}</div>
+          <div class="clr-col-md-2 title-word title-word-3">{{ item.consultingroom }}</div>
+          <div class="clr-col-md-2 title-word title-word-4">{{ item.patientToken}}</div>
+          <div class="clr-col-md-2 title-word title-word-1">{{ item.bookingstatus }}</div>
         </div>
       </div>
     </div>

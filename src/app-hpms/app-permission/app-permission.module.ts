@@ -9,7 +9,6 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { UserMappingService } from './services/user-mapping.service';
 import { UserRoleMappingService } from './services/user-role-mapping.service';
-import { MenuTreeService } from './services/menu-tree.service';
 import { UserScreenPermissionComponent } from './components/user-screen-permission/user-screen-permission.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { RoleScreenPermissionComponent } from './components/role-screen-permission/role-screen-permission.component';
@@ -32,6 +31,6 @@ const modules = [
     RoleScreenPermissionComponent
   ],
   imports: modules,
-  providers: [UserMappingService, MenuTreeService, UserRoleMappingService]
+  providers: [UserMappingService, UserRoleMappingService]
 })
 export class AppPermissionModule {}

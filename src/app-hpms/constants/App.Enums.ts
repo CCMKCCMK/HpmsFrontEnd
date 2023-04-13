@@ -88,7 +88,7 @@ export enum RoutePaths {
   userScreenPermission = 'userScreenPermission',
   roleScreenPermission = 'roleScreenPermission',
   pharmacyReport = 'pharmacyReport',
-  laboratoryReport = 'Laboratory Report',
+  laboratoryReport = 'laboratoryReport',
   patientReport = 'patientReport',
   prescriptionTemplate = 'prescriptionTemplate',
   mBillTemplate = 'mBillTemplate',
@@ -121,6 +121,7 @@ export enum QrCodeScannerType {
 }
 export enum AppointmentStatus {
   Confirmed = 'confirmed',
+  Inprogress = 'inprogress',
   Cancelled = 'cancelled',
   Completed = 'completed'
 }

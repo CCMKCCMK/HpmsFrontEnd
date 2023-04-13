@@ -4,18 +4,17 @@ import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-op
 import { delay, tap } from 'rxjs/operators';
 import { UserMenuPermission } from './model/user-menu-permission';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
-import { MenuTreeService } from 'app-hpms/app-permission/services/menu-tree.service';
 import { forkJoin } from 'rxjs';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-permission-helper.service';
 import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
+import { ApplicationMenuService } from 'app-hpms/services/application-menu.service';
 
 @Component({
   selector: 'hpms-user-permission-mapping',
   templateUrl: './user-permission-mapping.component.html',
-  styleUrls: ['./user-permission-mapping.component.scss'],
-  providers: [MenuTreeService]
+  styleUrls: ['./user-permission-mapping.component.scss']
 })
 export class UserPermissionMappingComponent extends RoutePermissionHelper implements OnInit {
   optionKeys: AppSelectOptionKeys = { valueField: 'email', textField: 'name' };
@@ -28,7 +27,7 @@ export class UserPermissionMappingComponent extends RoutePermissionHelper implem
   private maxHierarchyDepth = 4;
   constructor(
     private userMappingService: UserMappingService,
-    private menuTreeService: MenuTreeService,
+    private applicationMenuService: ApplicationMenuService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     super();
@@ -82,7 +81,7 @@ export class UserPermissionMappingComponent extends RoutePermissionHelper implem
     return !this.selectedUser || !this.selectedMenus || this.selectedMenus.length === 0;
   }
   private loadDefaults() {
-    forkJoin([this.menuTreeService.getMenus(), this.userMappingService.getUsers()]).subscribe(response => {
+    forkJoin([this.applicationMenuService.applicationMenus(), this.userMappingService.getUsers()]).subscribe(response => {
       this.dataSource = response[0];
       this.userList = response[1];
       this.loadMenuList = true;

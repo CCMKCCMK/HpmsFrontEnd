@@ -35,7 +35,8 @@
               <label>Select a Doctor</label>
             </div>
             <div class="clr-col-md-8">
-              <select name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult">
+              <select name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult"
+                (change)="onSelectedDoctorChange()">
                 <option value="-1">None</option>
                 <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
               </select>
@@ -45,6 +46,9 @@
               </span>
             </div>
           </div>
+        </fieldset>
+        <fieldset class="form-fs-border">
+          <legend class="form-fs-border">Appointment Details</legend>
           <div class="clr-row">
             <div class="clr-col-md-4">
               <label>Select Appointment Status</label>
@@ -103,6 +107,9 @@
               <input type="text" formControlName="consultingroom" placeholder="Consulting Room" />
             </div>
           </div>
+        </fieldset>
+        <fieldset class="form-fs-border">
+          <legend class="form-fs-border">Patient Health Data</legend>
           <div class="clr-row">
             <div class="clr-col-md-4">
               <label>PR</label>
@@ -135,6 +142,9 @@
               <input type="text" formControlName="spo2" placeholder="Spo2" />
             </div>
           </div>
+        </fieldset>
+        <fieldset class="form-fs-border">
+          <legend class="form-fs-border">Other Details</legend>
           <div class="clr-row">
             <div class="clr-col-md-4">
               <label>In Patient</label>

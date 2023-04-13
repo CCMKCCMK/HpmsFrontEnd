@@ -45,7 +45,11 @@ export class PatientBookingQueueComponent extends BaseFields implements OnInit, 
     this.allPatientDetails = [];
     this.bookingService.loadPatientList(QueryFilterAttribute.appointmentDate, this.selectedAppointmentDate).subscribe(bookingList => {
       const patientBookingList = Extension.isValidObject(bookingList)
-        ? bookingList.filter(x => x.bookingstatus === AppointmentStatus.Confirmed)
+        ? bookingList.filter(
+            x =>
+              x.bookingstatus?.toLowerCase() === AppointmentStatus.Confirmed.toLowerCase() ||
+              x.bookingstatus?.toLowerCase() === AppointmentStatus.Inprogress.toLowerCase()
+          )
         : [];
       this.allPatientDetails = patientBookingList;
     });

@@ -151,6 +151,14 @@ export class OnlineBookingComponent implements OnInit {
       this.formGroup.controls['appointmentdate'].setValue($event);
     }
   }
+  onSelectedDoctorChange() {
+    const doctor = this.allDoctors?.find(x => x.name === this.selectedDoctorValue);
+    if (doctor) {
+      if (this.formGroup?.controls) {
+        this.formGroup.controls['consultingfee'].setValue(doctor.fee);
+      }
+    }
+  }
   get getWidth(): any {
     return this.helperService.getWidth;
   }
