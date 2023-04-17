@@ -55,6 +55,12 @@ const routes: Routes = [
     data: { preload: true }
   },
   {
+    path: GlobalConstant.hpmsBilling,
+    loadChildren: () => import('./app-billing/app-billing.module').then(m => m.AppBillingModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
+  {
     path: GlobalConstant.hpmsInventory,
     loadChildren: () => import('./app-inventory/app-inventory.module').then(m => m.AppInventoryModule),
     canActivate: [AuthGuard],

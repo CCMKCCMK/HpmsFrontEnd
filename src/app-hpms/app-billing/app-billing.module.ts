@@ -15,7 +15,10 @@ import { ViewMedicalBillsComponent } from './view-medical-bills/view-medical-bil
 import { ViewMedicalTestsComponent } from './view-medical-tests/view-medical-tests.component';
 import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-printing.module';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
+import { BillingHomeComponent } from './billing-home/billing-home.component';
+import { AppBillingRoutingModule } from './app-billing-routing-module';
 const componentDec = [
+  BillingHomeComponent,
   DrugsComponent,
   MedicalTestComponent,
   LaboratoryBillComponent,
@@ -37,7 +40,8 @@ const componentDec = [
     AppLayoutModule,
     TranslateModule,
     ThermalPrintingModule,
-    AppRichTextEditorModule
+    AppRichTextEditorModule,
+    AppBillingRoutingModule
   ]
 })
 export class AppBillingModule {}

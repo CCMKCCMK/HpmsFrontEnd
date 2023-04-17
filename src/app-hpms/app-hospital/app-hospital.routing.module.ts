@@ -11,8 +11,6 @@ import { PatientMtpComponent } from 'app-hpms/app-in-patient-management/patient-
 import { PatientBillReportComponent } from 'app-hpms/app-patient-bill/patient-bill-report/patient-bill-report.component';
 import { PharmacyStockComponent } from 'app-hpms/app-billing/view-drugs/pharmacy-stock/pharmacy-stock.component';
 import { ViewDrugsComponent } from 'app-hpms/app-billing/view-drugs/view-drugs.component';
-import { ViewLaboratoryBillsComponent } from 'app-hpms/app-billing/view-laboratory-bills/view-laboratory-bills.component';
-import { ViewMedicalBillsComponent } from 'app-hpms/app-billing/view-medical-bills/view-medical-bills.component';
 import { ViewMedicalTestsComponent } from 'app-hpms/app-billing/view-medical-tests/view-medical-tests.component';
 import { ViewPrescriptionsComponent } from 'app-hpms/app-in-patient-management/hospital-prescription-management/view-prescriptions/view-prescriptions.component';
 export const HospitalRouting: Routes = [
@@ -28,9 +26,7 @@ export const HospitalRouting: Routes = [
       { path: 'patientRegistration', component: PatientManagementComponent },
       { path: 'patientBooking', component: ViewBookingsComponent },
       { path: 'patinetBookingQueue', component: PatientBookingQueueComponent },
-      { path: 'medicalBilling', component: ViewMedicalBillsComponent },
       { path: 'prescription', component: ViewPrescriptionsComponent },
-      { path: 'laboratoryBill', component: ViewLaboratoryBillsComponent },
       { path: 'drugs', component: ViewDrugsComponent },
       { path: 'pharmacyStock', component: PharmacyStockComponent },
       { path: 'medicalTest', component: ViewMedicalTestsComponent },
