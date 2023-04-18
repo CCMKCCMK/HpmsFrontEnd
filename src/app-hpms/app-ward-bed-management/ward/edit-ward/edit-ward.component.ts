@@ -101,7 +101,7 @@ export class EditWardComponent implements OnInit {
     this.wardBedDesignerService.updateNewBeds(newBed);
   }
   get maxBeds(): number {
-    return parseInt(this.formGroup?.controls['maxbeds']?.value);
+    return this.data ? parseInt(this.formGroup?.controls['maxbeds']?.value) : 0;
   }
   get editBeds(): boolean {
     return this.data?.wardid > 0 && Boolean(this.formGroup?.controls['maxbeds']?.value);

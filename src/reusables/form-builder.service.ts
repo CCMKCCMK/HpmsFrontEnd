@@ -513,7 +513,7 @@ export class HpmsFormBuilderService {
       wardid: [0],
       wardname: [''],
       wardtype: [''],
-      maxbeds: [1],
+      maxbeds: [0],
       chargeperday: [250],
       isActive: [true]
     });
