@@ -62,7 +62,7 @@
               <thead>
                 <tr>
                   <th class="item-Select-column">Medicine Name</th>
-                  <th class="details-input-column-one">Quantity</th>
+                  <th class="quantity-col">Quantity</th>
                   <th class="presc-column">Frequency</th>
                   <th class="presc-column">Instructions</th>
                   <th class="btn-remove-column"></th>
@@ -75,10 +75,10 @@
                       (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
                     </hpms-app-select-search>
                   </td>
-                  <td class="details-input-column-one">
+                  <td class="quantity-col">
                     <div style="margin-top: 2.2rem !important;">
-                      <input class="details-input-value-one" [(ngModel)]="quantity"
-                        [ngModelOptions]="{ standalone: true }" placeholder="Quantity" type="number" min="1" />
+                      <input [(ngModel)]="quantity" [ngModelOptions]="{ standalone: true }" placeholder="Quantity"
+                        type="number" min="1" />
                     </div>
                   </td>
                   <td class="presc-column">
@@ -116,7 +116,7 @@
                 <tr>
                   <th class="btn-remove-column">Action</th>
                   <th class="item-column">Medicine Name</th>
-                  <th class="details-input-column-one">Quantity</th>
+                  <th class="quantity-col">Quantity</th>
                   <th class="presc-column">Frequency</th>
                   <th class="presc-column">Instructions</th>
                 </tr>
@@ -133,7 +133,7 @@
                   <td class="item-column">
                     {{ getMedicineNameById(item) }}
                   </td>
-                  <td class="details-input-column-one">
+                  <td class="quantity-col">
                     {{ item?.value['medicineCount'] }}
                   </td>
                   <td class="presc-column">

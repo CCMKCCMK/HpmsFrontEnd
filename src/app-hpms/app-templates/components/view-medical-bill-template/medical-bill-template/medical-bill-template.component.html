@@ -36,11 +36,10 @@
                           (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
                         </hpms-app-select-search>
                       </td>
-                      <td class="details-input-column-one">
+                      <td class="quantity-col">
                         <div class="mrgn-bill-item-input">
-                          <input class="details-input-value-one" placeholder="Quantity" type="number"
-                            (input)="calculateMedicinePrice()" [(ngModel)]="quantity"
-                            [ngModelOptions]="{ standalone: true }" />
+                          <input placeholder="Quantity" type="number" (input)="calculateMedicinePrice()"
+                            [(ngModel)]="quantity" [ngModelOptions]="{ standalone: true }" />
                         </div>
                       </td>
                       <td class="btn-remove-column">
@@ -61,7 +60,7 @@
                       <tr>
                         <th class="btn-remove-column">Action</th>
                         <th class="item-column">Medicine Name</th>
-                        <th class="details-input-column-one">Quantity</th>
+                        <th class="quantity-col">Quantity</th>
                         <th class="details-input-column-one">Price</th>
                       </tr>
                     </thead>
@@ -77,10 +76,10 @@
                         <td class="item-column">
                           {{ getMedicineNameById(item) }}
                         </td>
-                        <td class="details-input-column-one">
+                        <td class="quantity-col">
                           <div>
-                            <input class="details-input-value-one" placeholder="Quantity" type="number"
-                              (input)="calculatePrice(pointIndex)" formControlName="quantity" />
+                            <input placeholder="Quantity" type="number" (input)="calculatePrice(pointIndex)"
+                              formControlName="quantity" />
                           </div>
                         </td>
                         <td class="details-input-column-one">

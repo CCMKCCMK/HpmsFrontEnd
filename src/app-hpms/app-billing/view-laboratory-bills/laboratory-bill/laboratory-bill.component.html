@@ -55,7 +55,7 @@
                     <thead>
                       <tr>
                         <th class="item-Select-column">Test Name</th>
-                        <th class="details-input-column-one">Test Result</th>
+                        <th class="quantity-col">Test Result</th>
                         <th class="btn-remove-column">Action</th>
                       </tr>
                     </thead>
@@ -65,10 +65,10 @@
                           (OnSelectedItemChange)="OnSelectedTestItemChange($event)">
                         </hpms-app-select-search>
                       </td>
-                      <td class="details-input-column-one">
+                      <td class="quantity-col">
                         <div class="mrgn-bill-item-input">
-                          <input class="details-input-value-one" placeholder="Test Result" type="text"
-                            [(ngModel)]="testResult" [ngModelOptions]="{ standalone: true }" />
+                          <input placeholder="Test Result" type="text" [(ngModel)]="testResult"
+                            [ngModelOptions]="{ standalone: true }" />
                         </div>
                       </td>
                       <td class="btn-remove-column">
@@ -106,7 +106,7 @@
                         <td class="item-column">
                           {{ getTestNameById(item) }}
                         </td>
-                        <td class="details-input-column-one">
+                        <td class="quantity-col">
                           {{ item?.value['testResult'] }}
                         </td>
                         <td class="details-input-column-one">

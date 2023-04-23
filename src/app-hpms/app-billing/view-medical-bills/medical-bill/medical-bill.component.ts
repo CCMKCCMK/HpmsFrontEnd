@@ -216,12 +216,11 @@ export class MedicalBillComponent implements OnInit {
     return !this._fromPrescription;
   }
   get displayRowList(): boolean {
-    return this.medicalBillingDetails && this.medicalBillingDetails.controls && this.medicalBillingDetails.controls.length > 0;
+    return this.medicalBillingDetails?.controls?.length > 0;
   }
   get allowSave() {
-    const allRows = this.medicalBillingDetails && this.medicalBillingDetails.controls && this.medicalBillingDetails.length > 0;
     let isValidItem = true;
-    if (allRows) {
+    if (this.displayRowList) {
       for (let index = 0; index < this.medicalBillingDetails.controls.length; index++) {
         if (!this.medicalBillingDetails.controls[index].valid) {
           isValidItem = false;
@@ -229,7 +228,7 @@ export class MedicalBillComponent implements OnInit {
         }
       }
     }
-    return this.formGroup.valid && allRows && isValidItem ? undefined : 'disabled';
+    return this.formGroup.valid && this.displayRowList && isValidItem ? undefined : 'disabled';
   }
   get billTotal() {
     if (!this.medicalBillingDetails?.controls || this.medicalBillingDetails?.controls?.length === 0) {

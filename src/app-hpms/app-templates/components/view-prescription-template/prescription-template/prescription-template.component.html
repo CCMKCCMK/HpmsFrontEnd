@@ -64,10 +64,10 @@
                         (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
                       </hpms-app-select-search>
                     </td>
-                    <td class="details-input-column-one">
+                    <td class="quantity-col">
                       <div style="margin-top: 2.2rem !important;">
-                        <input class="details-input-value-one" [(ngModel)]="quantity"
-                          [ngModelOptions]="{ standalone: true }" placeholder="Quantity" type="number" min="1" />
+                        <input [(ngModel)]="quantity" [ngModelOptions]="{ standalone: true }" placeholder="Quantity"
+                          type="number" min="1" />
                       </div>
                     </td>
                     <td class="presc-column">

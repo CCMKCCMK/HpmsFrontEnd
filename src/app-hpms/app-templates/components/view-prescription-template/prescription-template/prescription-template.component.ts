@@ -184,8 +184,7 @@ export class PrescriptionTemplateComponent implements OnInit {
     return this.allDrugs && this.allDrugs.length > 0 && this.allFrequency && this.allFrequency.length > 0;
   }
   get allowSave() {
-    const allRows =
-      this.prescriptionTemplateDetails && this.prescriptionTemplateDetails.controls && this.prescriptionTemplateDetails.length > 0;
+    const allRows = this.prescriptionTemplateDetails?.controls?.length > 0;
     let isValidItem = true;
     if (allRows) {
       for (let index = 0; index < this.prescriptionTemplateDetails.controls.length; index++) {

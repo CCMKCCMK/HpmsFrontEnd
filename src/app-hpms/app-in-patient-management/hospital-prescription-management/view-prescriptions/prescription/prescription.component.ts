@@ -201,9 +201,7 @@ export class PrescriptionComponent implements OnInit {
     this.prescriptionService.save(prescription).subscribe(() => this.closeEdit.emit(true));
   }
   get displayRowList(): boolean {
-    return (
-      this.doctorsPrescriptionDetails && this.doctorsPrescriptionDetails.controls && this.doctorsPrescriptionDetails.controls.length > 0
-    );
+    return this.doctorsPrescriptionDetails?.controls?.length > 0;
   }
   private setPatientInfo(prescription: DoctorsPrescription) {
     prescription.patientId = this.editPrescription?.patientId;
@@ -256,10 +254,8 @@ export class PrescriptionComponent implements OnInit {
     return this.allDrugs && this.allDrugs.length > 0 && this.allFrequency && this.allFrequency.length > 0;
   }
   get allowSave() {
-    const allRows =
-      this.doctorsPrescriptionDetails && this.doctorsPrescriptionDetails.controls && this.doctorsPrescriptionDetails.length > 0;
     let isValidItem = true;
-    if (allRows) {
+    if (this.displayRowList) {
       for (let index = 0; index < this.doctorsPrescriptionDetails.controls.length; index++) {
         if (!this.doctorsPrescriptionDetails.controls[index].valid) {
           isValidItem = false;
@@ -267,7 +263,7 @@ export class PrescriptionComponent implements OnInit {
         }
       }
     }
-    return this.formGroup.valid && allRows && isValidItem ? undefined : 'disabled';
+    return this.formGroup.valid && this.displayRowList && isValidItem ? undefined : 'disabled';
   }
   private openModal(modalId: string) {
     setTimeout(() => {

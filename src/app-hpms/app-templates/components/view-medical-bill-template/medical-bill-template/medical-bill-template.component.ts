@@ -157,9 +157,7 @@ export class MedicalBillTemplateComponent implements OnInit {
     return this.allDrugs && this.allDrugs.length > 0;
   }
   get displayRowList(): boolean {
-    return (
-      this.medicallBillDetailTemplates && this.medicallBillDetailTemplates.controls && this.medicallBillDetailTemplates.controls.length > 0
-    );
+    return this.medicallBillDetailTemplates?.controls?.length > 0;
   }
   get allowSave() {
     let isValidItem = true;
