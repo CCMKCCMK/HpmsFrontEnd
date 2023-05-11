@@ -1,10 +1,11 @@
 {
   "projects": {
-    "default": "usha-nursing-home",
+    "default": "shyam-hospital",
     "vinayaga": "vinayahapolyclinic",
     "shyamhospital": "shyam-hospital",
     "ushanurshinghome": "usha-nursing-home",
-    "sdl": "sumerakadental"
+    "sumeraka": "sumerakadental"
   },
-  "targets": {}
+  "targets": {},
+  "etags": {}
 }
