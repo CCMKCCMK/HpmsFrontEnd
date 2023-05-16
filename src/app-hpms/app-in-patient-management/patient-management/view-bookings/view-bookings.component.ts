@@ -52,9 +52,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    const defaultValue = this.fieldHelperService.formatDateValue(new Date());
+    this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.bookingStatusList = this.bookingService.getBookingStatus(this.isInPatient);
-    this.loadDefaults(defaultValue);
+    this.loadDefaults();
   }
   onGridRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
@@ -136,6 +136,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.bookingView = $event;
     this.queryFilterAttribute = this.isInPatient ? QueryFilterAttribute.name : QueryFilterAttribute.appointmentDate;
     this.filterValue = '';
+    this.loadDefaults();
   }
   dischargeDateChange($event) {
     this.selectedDischargeDate = $event;
@@ -171,10 +172,14 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.filterValue = $event.value;
     this.loadPatientBooking();
   }
-  private loadDefaults(filterVaule) {
+  private loadDefaults() {
     this.contextMenuItems = this.hpmsContextMenuService.PatientBooking;
-    this.selectedAppointmentDate = filterVaule;
-    this.searchList = InPatientSearchFilters;
+    this.selectedAppointmentDate = this.filterValue;
+    let filterList = InPatientSearchFilters;
+    if (!this.isInPatient) {
+      filterList = InPatientSearchFilters.filter(x => !(x.text.indexOf('Discharge') > -1));
+    }
+    this.searchList = filterList;
     this.defineGridConfig();
     this.loadPatientBooking();
   }

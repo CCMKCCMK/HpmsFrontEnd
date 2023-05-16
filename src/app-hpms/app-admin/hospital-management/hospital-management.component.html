@@ -46,7 +46,9 @@
             </div>
             <div class="clr-col-md-8">
               <br />
-              <button type="button" (click)="fileInput.click()"></button>
+              <button type="button" class="btn btn-primary-outline" (click)="fileInput.click()">
+                <clr-icon shape="upload"></clr-icon>
+              </button>
               <input hidden accept="image/*" (change)="preview(fileInput.files)" #fileInput type="file" id="file" />
               <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
               <br />
