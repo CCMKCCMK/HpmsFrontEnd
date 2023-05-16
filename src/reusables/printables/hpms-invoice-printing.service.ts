@@ -3,17 +3,20 @@ import { PrintData } from './models/print-data.model';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { PrintAction } from './constants/print-action';
-import { PrintConfig } from 'app-hpms/constants/App.Enums';
+import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
 @Injectable({ providedIn: 'root' })
 export class HpmsInvoicePrintingService {
   private _printData: PrintData;
-  private defaultFontSize = parseInt(PrintConfig.DefaultFontSize);
+  private defaultFontSize = 8;
   private docDefinition: any = {
     watermark: { text: '', color: 'blue', opacity: 0.2, bold: false, italics: false, angle: 45, fontSize: 25 },
     content: [],
     styles: {}
   };
+  constructor(appCustomSettingsService: AppCustomSettingsService) {
+    this.defaultFontSize = appCustomSettingsService?.settings?.invoiceDefaultFontSize;
+  }
   defineDocument(data: PrintData) {
     this._printData = data;
     this.setDocumentWaterMark();

@@ -9,7 +9,7 @@ export const ApiUrl = {
   doctorAppGridSettings: './assets/json/doctor-app-grid-config.json',
   inPatientAppGridSettings: './assets/json/in-patient-app-grid-config.json',
   wardAppGridSettings: './assets/json/ward-app-grid-config.json',
-  headerSettings: './assets/json/header.json',
+  appCustomSettings: './assets/json/app-custom-settings.json',
   dropdownSettings: './assets/json/dropdown-settings.json',
   login: 'authentication/login',
   lock: 'authentication/lock?loginEmailId=',

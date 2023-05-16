@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { PrintAction } from '@reusables/printables/constants/print-action';
-import { HpmsPrintingService } from '@reusables/printables/hpms-printing.service';
 import { PrintData } from '@reusables/printables/models/print-data.model';
 import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-detail-additional-rows.model';
 import { PrintDetailColumn } from '@reusables/printables/models/print-detail-column.model';
 import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
-import { HpmsAppPrefix, QrCodeConfig } from 'app-hpms/constants/App.Enums';
+import { QrCodeConfig } from 'app-hpms/constants/App.Enums';
 import { PatientRegistration } from '../model/patient-registration.model';
+import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 
 @Injectable()
 export class MultiplePatientCardPrintService {
@@ -17,7 +17,7 @@ export class MultiplePatientCardPrintService {
   };
   private action: PrintAction;
   private data: PatientRegistration;
-  constructor(private hpmsPrintingService: HpmsPrintingService, private hospitalManagementService: HospitalManagementService) {}
+  constructor(private hospitalManagementService: HospitalManagementService, private appCustomSettingsService: AppCustomSettingsService) {}
   printAllCards(allPatients: PatientRegistration[], action: PrintAction) {
     allPatients.forEach(patient => {
       this.setSingleCard(patient, action);
@@ -53,7 +53,12 @@ export class MultiplePatientCardPrintService {
     const detailColumn: PrintDetailColumn[] = [{ qr: this.qrCodeContent, fit: '50', margin: [0, 10, 0, 70] }];
     const detailColumn1: PrintDetailColumn[] = [
       { text: 'ID:', bold: true, width: '*', alignment: 'left', margin: [40, -35, 0, 0] },
-      { text: HpmsAppPrefix.PatientIdPrefix + this.data?.patientid.toString(), width: '*', alignment: 'left', margin: [0, -135, 0, 0] }
+      {
+        text: this.appCustomSettingsService?.settings?.patientIdPrefix + this.data?.patientid.toString(),
+        width: '*',
+        alignment: 'left',
+        margin: [0, -135, 0, 0]
+      }
     ];
     const detailColumn2: PrintDetailColumn[] = [
       { text: 'Name:', bold: true, width: '*', alignment: 'left', margin: [40, -35, 0, 0] },

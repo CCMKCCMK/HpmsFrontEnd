@@ -10,24 +10,30 @@ import { HospitalManagementService } from 'app-hpms/app-admin/hospital-managemen
 import { QrCodeConfig } from 'app-hpms/constants/App.Enums';
 import { map, tap } from 'rxjs/operators';
 import { PatientRegistration } from '../model/patient-registration.model';
+import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 
 @Injectable()
 export class PatientCardPrintHelperService {
   private action: PrintAction;
   private data: PatientRegistration;
-  constructor(private hpmsPrintingService: HpmsCardPrintingService, private hospitalManagementService: HospitalManagementService) {}
+  constructor(
+    private hpmsPrintingService: HpmsCardPrintingService,
+    private hospitalManagementService: HospitalManagementService,
+    private appCustomSettingsService: AppCustomSettingsService
+  ) {}
   printSingleCard(data: PatientRegistration, action: PrintAction) {
     this.data = data;
     this.action = action;
     const printingCard: PrintingCard = <PrintingCard>{};
     this.hospitalManagementService.get(0).subscribe(header => {
       printingCard.header = header?.hospitalName;
-      printingCard.subHeader = header?.hospitalName;
+      printingCard.subHeader = header?.hospitalAddress;
       printingCard.phone = header?.contact;
       printingCard.email = header?.emailId;
       printingCard.logo = header?.imageUrl;
       printingCard.footer = header?.certification;
       printingCard.qrContent = this.getQrCodeContent(data);
+      printingCard.name = this.getPatientNameId(data);
       printingCard.useQr = true;
       const fileName = `patient_${this.data?.patientid}_${this.data?.patientname}.pdf`;
       this.hpmsPrintingService.printMultipleCards([printingCard], action, fileName);
@@ -39,13 +45,13 @@ export class PatientCardPrintHelperService {
       datas.forEach(data => {
         const printingCard: PrintingCard = <PrintingCard>{};
         printingCard.header = header?.hospitalName;
-        printingCard.subHeader = header?.hospitalName;
+        printingCard.subHeader = header?.hospitalAddress;
         printingCard.phone = header?.contact;
         printingCard.email = header?.emailId;
         printingCard.logo = header?.imageUrl;
         printingCard.footer = header?.certification;
         printingCard.qrContent = this.getQrCodeContent(data);
-        printingCard.name = data?.patientname;
+        printingCard.name = this.getPatientNameId(data);
         printingCard.useQr = true;
         printingCards.push(printingCard);
       });
@@ -95,6 +101,13 @@ export class PatientCardPrintHelperService {
         return thermalPrintData;
       })
     );
+  }
+  private getPatientNameId(data: PatientRegistration) {
+    if (!data?.patientid || data?.patientid <= 0) {
+      return '';
+    }
+    const patientId = data?.patientname + ' / ' + this.appCustomSettingsService?.settings?.patientIdPrefix + data?.patientid;
+    return patientId;
   }
   private getQrCodeContent(data: PatientRegistration) {
     if (!data?.patientid || data?.patientid <= 0) {

@@ -8,6 +8,10 @@ export const SearchListPatinet: any[] = [
   {
     id: QueryFilterAttribute.firstname,
     text: 'Name'
+  },
+  {
+    id: QueryFilterAttribute.patientUniqueId,
+    text: 'Patient Id'
   }
 ];
 export const CommonSearch: any[] = [

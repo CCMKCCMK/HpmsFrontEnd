@@ -136,15 +136,6 @@ export enum AppDateFormatt {
   ESTYYY = 'yyyy-MM-dd',
   ESTWithTime = 'MM-dd-yyyy HH:mm:ss'
 }
-export enum PrintConfig {
-  DefaultFontSize = '8'
-}
-export enum HpmsAppPrefix {
-  PatientIdPrefix = 'PTID',
-  MedicalBillPrefix = 'MB',
-  LaboratoryBillPrefix = 'LB'
-}
-
 export enum PatientUserCredentails {
   UserNameSuffix = '@hpms.com',
   DefaultPasswordPrefix = 'Hpms@',

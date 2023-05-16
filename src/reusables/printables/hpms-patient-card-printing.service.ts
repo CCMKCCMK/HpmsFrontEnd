@@ -18,6 +18,7 @@ export class HpmsCardPrintingService {
         //Columns Array
         columns: documentColumns
       });
+      debugger;
 
       contentRow.push(doctCurrentRow);
     }
@@ -25,12 +26,13 @@ export class HpmsCardPrintingService {
       content: contentRow,
       styles: {
         header: {
-          fontSize: 14,
+          fontSize: 12,
           bold: true,
           margin: [0, 0, 0, 10]
         },
         tableQrCard: {
-          margin: [0, 15, 0, 15]
+          //margin between rows and columns
+          margin: [0, 5, 0, 5]
         },
         titleWeight: {
           bold: true
@@ -56,22 +58,22 @@ export class HpmsCardPrintingService {
         rightPanelArray.push({ image: printingCard?.logo, alignment: 'center', fit: [75, 75] });
       }
       if (printingCard?.header) {
-        rightPanelArray.push({ text: printingCard?.header, fontSize: 14 });
+        rightPanelArray.push({ text: printingCard?.header + '\n\n', bold: true, alignment: 'left', fontSize: 10 });
       }
-      if (printingCard?.title) {
-        rightPanelArray.push({ text: printingCard?.title, fontSize: 10 });
+      if (printingCard?.subHeader) {
+        rightPanelArray.push({ text: printingCard?.subHeader + '\n\n', alignment: 'left', fontSize: 8 });
       }
       if (printingCard?.phone) {
-        rightPanelArray.push({ text: printingCard?.phone, fontSize: 10 });
+        rightPanelArray.push({ text: printingCard?.phone, alignment: 'left', fontSize: 8, italics: true });
       }
       if (printingCard?.email) {
-        rightPanelArray.push({ text: printingCard?.email, fontSize: 10 });
+        rightPanelArray.push({ text: printingCard?.email, alignment: 'left', fontSize: 8, italics: true });
       }
       if (printingCard?.website) {
-        rightPanelArray.push({ text: printingCard?.website, fontSize: 10 });
+        rightPanelArray.push({ text: printingCard?.website, alignment: 'left', fontSize: 6, italics: true });
       }
       if (printingCard?.footer) {
-        rightPanelArray.push({ text: printingCard?.footer, italics: true, fontSize: 8 });
+        rightPanelArray.push({ text: printingCard?.footer, alignment: 'left', italics: true, fontSize: 6 });
       }
       const columnData = {
         style: 'tableQrCard',

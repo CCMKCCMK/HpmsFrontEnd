@@ -1,0 +1,8 @@
+{
+  "medicalBillPrefix": "UH-MB-CG-",
+  "labBillPrefix": "UH-LR-CG-",
+  "intereimBillPrefix": "UH-IB-CG-",
+  "patientIdPrefix": "UH-PT-CG-",
+  "prescriptionPrefix": "UH-PTPRE-CG-",
+  "invoiceDefaultFontSize": 8
+}

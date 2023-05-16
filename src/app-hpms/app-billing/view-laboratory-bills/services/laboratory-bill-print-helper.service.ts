@@ -12,9 +12,9 @@ import { ThermalPrintFooter } from '@reusables/thermal-printing/model/thermal-pr
 import { ThermalPrintHeader } from '@reusables/thermal-printing/model/thermal-print-header.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
-import { HpmsAppPrefix } from 'app-hpms/constants/App.Enums';
 import { map, tap } from 'rxjs/operators';
 import { LaboratoryBilling } from '../model/laboratory-billing';
+import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 
 @Injectable({ providedIn: 'root' })
 export class LaboratoryBillPrintHelperService {
@@ -26,7 +26,8 @@ export class LaboratoryBillPrintHelperService {
   constructor(
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private labManagementService: LabManagementService,
-    private fieldHelperService: FieldHelperService
+    private fieldHelperService: FieldHelperService,
+    private appCustomSettingsService: AppCustomSettingsService
   ) {}
   print(data: LaboratoryBilling, action: PrintAction) {
     this.data = data;
@@ -118,7 +119,7 @@ export class LaboratoryBillPrintHelperService {
     this.printData.details = details;
     const detailColumn1 = [
       { text: 'Bill # :', width: '*', bold: true, alignment: 'left' },
-      { text: HpmsAppPrefix.LaboratoryBillPrefix + this.data?.billId.toString(), width: '*', alignment: 'left' },
+      { text: this.appCustomSettingsService?.settings?.labBillPrefix + this.data?.billId.toString(), width: '*', alignment: 'left' },
       { text: 'Name :', width: '*', bold: true, alignment: 'left' },
       { text: this.data?.billName, width: '*', alignment: 'left' }
     ];

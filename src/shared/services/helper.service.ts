@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, of, Observable } from 'rxjs';
 import { SnackBarService } from './snack.bar.service';
 import { DatePipe } from '@angular/common';
-import { AppDateFormatt, HpmsAppPrefix, HttpStatusCodes, PatientUserCredentails, StorageKey } from 'app-hpms/constants/App.Enums';
+import { AppDateFormatt, HttpStatusCodes, PatientUserCredentails, StorageKey } from 'app-hpms/constants/App.Enums';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { ChatService } from './chat.service';
@@ -12,6 +12,7 @@ import { GeneralSettings } from 'app-hpms/app-accounts/model/general-settings.mo
 import { environment } from '@environments/environment';
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { UserMembershipLogin } from '@shared/models/user-membership-login';
+import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 
 @Injectable({ providedIn: 'root' })
 export class HelperService {
@@ -22,7 +23,8 @@ export class HelperService {
     private router: Router,
     private snackBarService: SnackBarService,
     private chatService: ChatService,
-    private configService: ConfigService
+    private configService: ConfigService,
+    private appCustomSettingsService: AppCustomSettingsService
   ) {}
 
   // return the global window object
@@ -221,9 +223,17 @@ export class HelperService {
   getPatientLoginCredentials(id, patientName): UserMembershipLogin {
     var userNamePrefix = patientName.substring(0, 2);
     var userNameSuffix = patientName.length === 2 ? '' : patientName.substring(patientName.length - 2);
-    const userName = HpmsAppPrefix.PatientIdPrefix + id + userNamePrefix + userNameSuffix + PatientUserCredentails.UserNameSuffix;
+    const userName =
+      this.appCustomSettingsService?.settings?.patientIdPrefix +
+      id +
+      userNamePrefix +
+      userNameSuffix +
+      PatientUserCredentails.UserNameSuffix;
     const password =
-      PatientUserCredentails.DefaultPasswordPrefix + HpmsAppPrefix.PatientIdPrefix + id + PatientUserCredentails.DefaultPasswordSuffix;
+      PatientUserCredentails.DefaultPasswordPrefix +
+      this.appCustomSettingsService?.settings?.patientIdPrefix +
+      id +
+      PatientUserCredentails.DefaultPasswordSuffix;
 
     return { username: userName.toLowerCase(), password: password };
   }

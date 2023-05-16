@@ -8,8 +8,8 @@ import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
-import { HpmsAppPrefix } from 'app-hpms/constants/App.Enums';
 import { DoctorsPrescription } from '../prescription/model/doctor-prescription';
+import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 
 @Injectable({ providedIn: 'root' })
 export class PrescriptionPrintHelperService {
@@ -21,7 +21,8 @@ export class PrescriptionPrintHelperService {
   constructor(
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private hospitalManagementService: HospitalManagementService,
-    private fieldHelperService: FieldHelperService
+    private fieldHelperService: FieldHelperService,
+    private appCustomSettingsService: AppCustomSettingsService
   ) {}
   print(data: DoctorsPrescription, action: PrintAction) {
     this.data = data;
@@ -90,7 +91,7 @@ export class PrescriptionPrintHelperService {
     const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [];
     const detailColumn1 = [
       { text: 'Patient # :', width: '25%', bold: true, alignment: 'left' },
-      { text: HpmsAppPrefix.PatientIdPrefix + this.data?.patientId.toString(), width: '*', alignment: 'left' },
+      { text: this.appCustomSettingsService?.settings?.patientIdPrefix + this.data?.patientId.toString(), width: '*', alignment: 'left' },
       { text: 'Patient Name :', width: '25%', bold: true, alignment: 'left' },
       { text: this.data?.patientName, width: '25%', alignment: 'left' }
     ];
