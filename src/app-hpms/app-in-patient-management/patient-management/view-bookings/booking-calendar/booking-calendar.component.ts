@@ -55,6 +55,9 @@ export class BookingCalendarComponent {
   get allPatientDetails(): PatientBooking[] {
     return this._allPatientDetails || [];
   }
+  get hasBooking(): boolean {
+    return this.allPatientDetails?.length > 0;
+  }
   dayClicked({ date, events }: { date: Date; events: CalendarEvent[] }): void {
     if (isSameMonth(date, this.viewDate)) {
       this.viewDate = date;
@@ -66,7 +69,7 @@ export class BookingCalendarComponent {
     }
   }
   parsePatientDetails() {
-    if (this.allPatientDetails && this.allPatientDetails.length > 0) {
+    if (this.allPatientDetails?.length > 0) {
       for (let index = 0; index < this.allPatientDetails.length; index++) {
         const appointmentDate = this.fieldHelperService.formatDateValue(this.allPatientDetails[index].appointmentdate);
         const title = this.allPatientDetails[index].patientName + ' booked appointment on ' + appointmentDate;
