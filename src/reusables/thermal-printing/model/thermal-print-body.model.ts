@@ -5,5 +5,5 @@ export interface ThermalPrintBody {
   isTable: boolean;
   printData?: ThermalPrintLine[];
   columnHeaders: ThermalPrintColumnHeader[];
-  rows: any[];
+  rows: any[][];
 }

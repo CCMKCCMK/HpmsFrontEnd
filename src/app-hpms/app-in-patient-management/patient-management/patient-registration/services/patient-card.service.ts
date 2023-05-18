@@ -59,7 +59,7 @@ export class PatientCardPrintHelperService {
       this.hpmsPrintingService.printMultipleCards(printingCards, action, fileName);
     });
   }
-  printPatientToken(name: string, token: string, appointmentDate: any) {
+  printPatientToken(name: string, token: string, appointmentDate: any, doctorName: string, fee: number) {
     const thermalPrintData: ThermalPrintData = <ThermalPrintData>{
       header: <ThermalPrintHeader>{},
       footer: <ThermalPrintFooter>{},
@@ -71,31 +71,39 @@ export class PatientCardPrintHelperService {
         thermalPrintData.header.address = header?.hospitalAddress;
         thermalPrintData.header.phone = header?.contact;
         thermalPrintData.header.email = header?.emailId;
-        thermalPrintData.thermalPrintBody.isTable = false;
-        thermalPrintData.thermalPrintBody.printData = [
+        thermalPrintData.thermalPrintBody.isTable = true;
+        thermalPrintData.thermalPrintBody.columnHeaders = [
           {
-            data: name,
-            bold: true,
+            name: 'Particulars',
             alignment: 'left',
-            fontSize: 16,
-            isBarCodeText: false
-          },
-          {
-            data: 'TOKEN # ' + token,
-            bold: true,
-            alignment: 'left',
-            fontSize: 16,
-            isBarCodeText: false
-          },
-          {
-            data: appointmentDate,
-            bold: true,
-            alignment: 'left',
-            fontSize: 12,
-            isBarCodeText: false,
-            fontStyle: 'italic'
+            bold: true
           }
         ];
+        thermalPrintData.thermalPrintBody.rows = [[name], ['Dr .' + doctorName], ['TOKEN # ' + token], [appointmentDate], [fee]];
+        // thermalPrintData.thermalPrintBody.printData = [
+        //   {
+        //     data: name,
+        //     bold: true,
+        //     alignment: 'left',
+        //     fontSize: 16,
+        //     isBarCodeText: false
+        //   },
+        //   {
+        //     data: 'TOKEN # ' + token,
+        //     bold: true,
+        //     alignment: 'left',
+        //     fontSize: 16,
+        //     isBarCodeText: false
+        //   },
+        //   {
+        //     data: appointmentDate,
+        //     bold: true,
+        //     alignment: 'left',
+        //     fontSize: 12,
+        //     isBarCodeText: false,
+        //     fontStyle: 'italic'
+        //   }
+        // ];
       }),
       map(() => {
         return thermalPrintData;

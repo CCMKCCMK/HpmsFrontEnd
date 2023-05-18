@@ -9,14 +9,14 @@ td,
 th,
 tr,
 table {
-  border-top: 1px solid black;
+  border-top: 1px solid #ccc;
   border-collapse: collapse;
 }
 
 td,
 th {
-  width: 40px;
-  max-width: 40px;
+  width: 12rem;
+  max-width: 12rem;
 }
 
 td.description,

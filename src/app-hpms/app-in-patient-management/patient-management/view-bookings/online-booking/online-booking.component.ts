@@ -176,8 +176,10 @@ export class OnlineBookingComponent implements OnInit {
     this.patientCardPrintHelperService
       .printPatientToken(
         this.patientName,
-        this.formGroup?.controls['patientToken']?.value,
-        this.formGroup?.controls['appointmentdate']?.value
+        this.data?.patientToken,
+        this.fieldHelperService.formatDateValue(this.data?.appointmentdate),
+        this.selectedDoctorValue,
+        this.data?.consultingfee
       )
       .subscribe(data => {
         this._thermalPrintData = data;
