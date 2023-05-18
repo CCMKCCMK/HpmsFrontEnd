@@ -17,11 +17,13 @@ import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { LaboratoryBilling } from 'app-hpms/app-billing/view-laboratory-bills/model/laboratory-billing';
 import { MedicalBilling } from 'app-hpms/app-billing/view-medical-bills/model/medical-billing';
 import { DoctorsPrescription } from 'app-hpms/app-in-patient-management/hospital-prescription-management/view-prescriptions/prescription/model/doctor-prescription';
+import { PatientCardPrintHelperService } from '../patient-registration/services/patient-card.service';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
   styleUrls: ['./view-bookings.component.scss'],
-  providers: [BookingService]
+  providers: [BookingService, PatientCardPrintHelperService]
 })
 export class ViewBookingsComponent extends BaseFields implements OnInit {
   allPatientDetails: PatientBooking[] = [];
@@ -37,16 +39,19 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   private _showPrescription = false;
   private _showMedicalBill = false;
   private _showLaboratoryBill = false;
-  private _displayBooking = false;
+  private _displayBookingPopout = false;
   private _displayHistory = false;
   private _displayUpdateBooking = false;
+  private _showthermalPrint = false;
   private bookingView: BookingView = BookingView.OP;
   private queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
+  private _thermalPrintData: ThermalPrintData;
   constructor(
     private bookingService: BookingService,
     private fieldHelperService: FieldHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private patientCardPrintHelperService: PatientCardPrintHelperService
   ) {
     super();
   }
@@ -60,6 +65,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     if (!selectedRow.action) {
       return;
     }
+    this._thermalPrintData = null;
     this.actionType = selectedRow.action;
     this.editPatient = selectedRow.data as PatientBooking;
     this.OpenEvents();
@@ -118,7 +124,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     return this.editPatient?.patientid;
   }
   get displayBooking(): boolean {
-    return this._displayBooking;
+    return this._displayBookingPopout;
   }
   get displayHistory(): boolean {
     return this._displayHistory;
@@ -131,6 +137,12 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   get displayDischargeDate(): boolean {
     return this.isInPatient && this.selectedBookingValue === BookingStatus.Discharged;
+  }
+  get thermalPrintData(): ThermalPrintData {
+    return this._thermalPrintData;
+  }
+  get showThermalPrint() {
+    return this._showthermalPrint;
   }
   tabClick($event: BookingView) {
     this.bookingView = $event;
@@ -160,6 +172,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
         break;
       case 'patientHistory':
         this._displayHistory = false;
+        break;
+      case 'thermalPrintBillModel':
+        this._showthermalPrint = false;
         break;
     }
   }
@@ -226,6 +241,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
       case ContextMenuConstants.Ids.UpdatePatientBookingStatus:
         this.openUpdateBookingStatus();
         break;
+      case ContextMenuConstants.Ids.ThermalPrint:
+        this.printToken();
+        break;
     }
   }
   private openPrescription() {
@@ -278,6 +296,20 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
       this._displayHistory = true;
     }, 300);
   }
+  private printToken() {
+    this.patientCardPrintHelperService
+      .printPatientToken(
+        this.editPatient?.patientName,
+        this.editPatient?.patientToken,
+        this.fieldHelperService.formatDateValue(this.editPatient?.appointmentdate),
+        this.editPatient?.doctortoconsult,
+        this.editPatient?.consultingfee
+      )
+      .subscribe(data => {
+        this._thermalPrintData = data;
+        this._showthermalPrint = true;
+      });
+  }
   private openUpdateBookingStatus() {
     if (!this.isValidDischargeDate) {
       return;
@@ -304,11 +336,11 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   private openModal() {
     setTimeout(() => {
-      this._displayBooking = true;
+      this._displayBookingPopout = true;
     }, 300);
   }
   private refreshBookingOnModalClose() {
-    this._displayBooking = false;
+    this._displayBookingPopout = false;
     this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date());
     this.loadPatientBooking();
   }

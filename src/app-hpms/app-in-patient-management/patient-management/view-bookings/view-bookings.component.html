@@ -133,3 +133,8 @@
     </div>
   </div>
 </hpms-sliding-modal>
+<hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'thermalPrintBillModel'" [modalTitle]="'Print Token'"
+  [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"
+    (closeEdit)="onModalClose($event)"></hpms-thermal-print-layout>
+</hpms-sliding-modal>

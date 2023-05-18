@@ -39,6 +39,12 @@ export class HpmsContextMenuService {
         text: 'Update Patient Booking Status',
         title: 'Update Patient Booking Status',
         id: ContextMenuConstants.Ids.UpdatePatientBookingStatus
+      },
+      {
+        icon: 'copy',
+        text: 'Print Token',
+        title: 'Print Token',
+        id: ContextMenuConstants.Ids.ThermalPrint
       }
     ];
     return contextMenu;
