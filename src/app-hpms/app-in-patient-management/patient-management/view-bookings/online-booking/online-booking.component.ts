@@ -44,6 +44,7 @@ export class OnlineBookingComponent implements OnInit {
   isInPatient: boolean;
   private _showThermalPrint = false;
   private _thermalPrintData: ThermalPrintData;
+  private _bookingSaved: boolean = false;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -121,13 +122,7 @@ export class OnlineBookingComponent implements OnInit {
     return this.data?.bookingid > 0;
   }
   get hasPatientToken(): boolean {
-    return (
-      this.formGroup &&
-      this.formGroup?.controls &&
-      this.formGroup?.controls['patientToken']?.value &&
-      this.formGroup?.controls['appointmentdate']?.value &&
-      this.data?.bookingid > 0
-    );
+    return this.data?.bookingid > 0 || this._bookingSaved;
   }
 
   getErrorMessage() {
@@ -176,10 +171,10 @@ export class OnlineBookingComponent implements OnInit {
     this.patientCardPrintHelperService
       .printPatientToken(
         this.patientName,
-        this.data?.patientToken,
-        this.fieldHelperService.formatDateValue(this.data?.appointmentdate),
+        this.formGroup.controls['patientToken']?.value,
+        this.fieldHelperService.formatDateValue(this.selectedAppointmentDate),
         this.selectedDoctorValue,
-        this.data?.consultingfee
+        this.formGroup.controls['consultingfee']?.value
       )
       .subscribe(data => {
         this._thermalPrintData = data;
@@ -202,6 +197,7 @@ export class OnlineBookingComponent implements OnInit {
       return;
     }
     this.bookingService.savePatient(patientBooking).subscribe(savedData => {
+      this._bookingSaved = true;
       this.data = savedData;
     });
   }
@@ -213,7 +209,8 @@ export class OnlineBookingComponent implements OnInit {
     return this.data?.patientid;
   }
   get patientName(): string {
-    return this.data?.patientName;
+    const patient = this.allPatients?.find(x => x?.value === this.selectedPatientValue);
+    return this.data?.patientName || patient?.text;
   }
   get bookingId() {
     return this.data?.bookingid;
