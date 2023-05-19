@@ -46,6 +46,7 @@ export class TextEditorReportComponent implements OnInit {
     this.loadDefaults();
   }
   editDataForm() {
+    this.displayEditor = true;
     this.formGroup.controls['reportname'].setValue(this.data?.reportname);
     this.formGroup.controls['contact'].setValue(this.data?.contact);
     this.htmlString = this.data?.htmlstring;

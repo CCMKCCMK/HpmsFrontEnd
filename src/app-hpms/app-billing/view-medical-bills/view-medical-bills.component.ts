@@ -58,6 +58,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
+    this.patientId = 0;
     this.loadFilters();
     this.initilize();
     this.loadByDate();

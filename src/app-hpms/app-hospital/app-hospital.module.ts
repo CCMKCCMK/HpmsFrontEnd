@@ -19,7 +19,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { PatientLabTestBookingComponent } from './patient-lab-test-booking/patient-lab-test-booking.component';
 import { EditPatientLabTestBookingComponent } from './patient-lab-test-booking/edit-patient-lab-test-booking/edit-patient-lab-test-booking.component';
 import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
-import { AppPatientBillModule } from 'app-hpms/app-patient-bill/app-patient-bill.module';
 import { AppInPatientManagementModule } from 'app-hpms/app-in-patient-management/app-in-patient-management.module';
 const modules = [
   CommonModule,
@@ -37,8 +36,7 @@ const modules = [
   AppAdminModule,
   AppHpmsQrCodeModule,
   TranslateModule,
-  AppInPatientManagementModule,
-  AppPatientBillModule
+  AppInPatientManagementModule
 ];
 const components = [
   HpmsHomeComponent,

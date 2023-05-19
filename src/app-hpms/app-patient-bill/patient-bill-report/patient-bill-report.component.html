@@ -14,7 +14,7 @@
         </button>
     </div>
 </div>
-<div class="clr-row">
+<div class="clr-row" *ngIf="showAddBill">
     <div class="clr-col-md-12">
         <clr-toggle-wrapper class="pull-right">
             <input type="checkbox" clrToggle name="showNewBill" (change)="addNewBill($event)" />

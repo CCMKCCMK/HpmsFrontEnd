@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Extension } from '@shared/extensions/extension';
 import { ExcelService } from '@shared/services/excel.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
@@ -9,6 +9,7 @@ import { QueryFilterAttribute, RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpdel';
 import { PatientIntrimBillService } from '../services/patient-intrim-bill.service';
+import { EventEmitter } from 'stream';
 
 @Component({
   selector: 'hpms-patient-bill-report',
@@ -22,6 +23,7 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   patientIntrimBillReport: PatientIntrimBillReport[] = [];
   allPatients: PatientDropdown[] = [];
   selectedPatientValue: string;
+  @Input() showAddBill: boolean = true;
   private _showNewBill = false;
   private _displayIntrimBillItems = false;
   constructor(
