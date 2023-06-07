@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { environment } from '@environments/environment';
-import { AppSettingsService } from 'app-hpms/services/app-settings.service';
 import { LanguageService } from '@shared/services/language.service';
 import { emailregex } from 'app-hpms/constants/App.Constants';
 import { UserLogin } from '../model/user-login';
 import { LoginService } from './services/login.service';
+import { UserSettingsPreloaderService } from '@shared/services/user-settings-pre-loader.service';
 
 @Component({
   selector: 'hpms-login',
@@ -18,9 +18,15 @@ export class LoginComponent implements OnInit {
   titleAlert = '';
   userLogin: UserLogin;
   param = { productName: environment.productName };
-  constructor(private formBuilder: UntypedFormBuilder, private loginService: LoginService, private languageService: LanguageService) {}
+  constructor(
+    private formBuilder: UntypedFormBuilder,
+    private loginService: LoginService,
+    private languageService: LanguageService,
+    private userSettingsPreloaderService: UserSettingsPreloaderService
+  ) {}
 
   ngOnInit() {
+    this.userSettingsPreloaderService.init().subscribe();
     this.createForm();
   }
 

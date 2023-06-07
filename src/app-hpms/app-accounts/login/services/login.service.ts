@@ -7,14 +7,9 @@ import { Injectable } from '@angular/core';
 import { UserLogin } from 'app-hpms/app-accounts/model/user-login';
 import { LoginResponse } from 'app-hpms/app-accounts/model/LoginResponse';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { MenuService } from 'app-hpms/services/menu.service';
 import { environment } from '@environments/environment';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
-import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
-import { GlobalConstant } from 'app-hpms/constants/App.Constants';
-import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
-import { AppSettingsService } from 'app-hpms/services/app-settings.service';
-import { delay } from 'rxjs/internal/operators/delay';
+import { UserSettingsPreloaderService } from '@shared/services/user-settings-pre-loader.service';
 
 @Injectable()
 export class LoginService {
@@ -24,10 +19,7 @@ export class LoginService {
     private helperService: HelperService,
     private baseService: BaseService,
     private snackBarService: SnackBarService,
-    private menuService: MenuService,
-    private instantNotificationSignalRService: InstantNotificationSignalRService,
-    private screenPermissionValidatorService: ScreenPermissionValidatorService,
-    private appSettingsService: AppSettingsService
+    private userSettingsPreloaderService: UserSettingsPreloaderService
   ) {}
   checkPassword(control) {
     const enteredPassword = control.value;
@@ -88,32 +80,18 @@ export class LoginService {
         }),
         map(menus => {
           this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(menus));
-          setTimeout(() => {
-            if (this.menuService.defaultRoute === GlobalConstant.loginRoute) {
-              this.helperService.disableChatWindow();
-            } else {
-              this.helperService.enableChatWindow();
-            }
-          }, 500);
         }),
-        concatMap(() => this.screenPermissionValidatorService.initOnLoad()),
-        delay(500),
-        concatMap(() => this.appSettingsService.initApplicationSettings()),
-        concatMap(() => this.instantNotificationSignalRService.initialize()),
+        concatMap(() => this.userSettingsPreloaderService.preLoadUserSettings()),
         catchError(err => {
           loginError = true;
           if (err?.status !== 0) {
             this.inValidAttemptCount++;
           }
-          this.helperService.disableChatWindow();
+          this.userSettingsPreloaderService.clrearUserSession();
           return this.helperService.catchHttpError(err, '');
         })
       )
-      .subscribe(() => {
-        if (!loginError) {
-          this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
-        }
-      });
+      .subscribe();
   }
   unLock(userLogin: UserLogin) {
     return this.baseService.get(ApiUrl.unlock + userLogin.username).pipe(
