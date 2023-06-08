@@ -221,3 +221,22 @@ clr-modal {
     }
   }
 }
+@mixin hideHamburgerOnMobileView {
+  cds-internal-close-button {
+    display: none;
+  }
+  .main-container.open-overflow-menu .header-overflow-trigger {
+    display: none;
+  }
+  .main-container.open-hamburger-menu .header-hamburger-trigger {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  @include hideHamburgerOnMobileView();
+}
+
+@media screen and (max-width: 576px) {
+  @include hideHamburgerOnMobileView();
+}
