@@ -15,10 +15,10 @@ import { Extension } from '@shared/extensions/extension';
 import { PrescriptionTemplate } from '../../../../app-templates/components/view-prescription-template/prescription-template/model/prescription-template';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
-import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
-import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
+import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
+import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
 
 @Component({
   selector: 'hpms-prescription',

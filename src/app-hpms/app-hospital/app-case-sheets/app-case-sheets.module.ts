@@ -5,7 +5,6 @@ import { CaseSheetEntryComponent } from './case-sheet-entry/case-sheet-entry.com
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppCaseSheetsRoutingModule } from './app-case-sheets-routing.module';
-import { TranslateModule } from '@ngx-translate/core';
 import { CaseSheetDetailsComponent } from './case-sheet-details/case-sheet-details.component';
 import { ViewCaseSheetDetailsComponent } from './case-sheet-details/view-case-sheet-details/view-case-sheet-details.component';
 import { CaseSheetMultipleEntryComponent } from './case-sheet-multiple-entry/case-sheet-multiple-entry.component';

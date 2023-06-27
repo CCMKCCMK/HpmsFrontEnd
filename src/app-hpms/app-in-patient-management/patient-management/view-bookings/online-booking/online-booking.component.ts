@@ -13,12 +13,12 @@ import { Extension } from '@shared/extensions/extension';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
-import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
-import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { HelperService } from '@shared/services/helper.service';
 import { PatientCardPrintHelperService } from '../../patient-registration/services/patient-card.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
+import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
+import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
 
 @Component({
   selector: 'hpms-online-booking',

@@ -5,9 +5,9 @@ import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
-import { DoctorsSchedule } from 'app-hpms/app-doctor/model/doctors-schedule.model';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { DoctorsSchedule } from '../../model/doctors-schedule.model';
 @Injectable()
 export class DoctorScheduleService {
   private _data: DoctorsSchedule;

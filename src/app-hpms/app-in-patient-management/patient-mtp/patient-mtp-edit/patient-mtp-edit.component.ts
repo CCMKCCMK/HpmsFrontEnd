@@ -1,13 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
-import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { Mtp } from '../model/mtp.model';
 import { InPatientMtpService } from '../services/in-patient-mtp.service';
+import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
+import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
 
 @Component({
   selector: 'hpms-patient-mtp-edit',

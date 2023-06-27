@@ -4,11 +4,11 @@ import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
-import { DoctorsSchedule } from 'app-hpms/app-doctor/model/doctors-schedule.model';
 import { DoctorScheduleService } from '../services/doctor-schedule.service';
-import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
-import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 import { Extension } from '@shared/extensions/extension';
+import { DoctorManagementService } from '../../doctor-management/services/doctor-management.service';
+import { DoctorsMaster } from '../../model/doctors-master.model';
+import { DoctorsSchedule } from '../../model/doctors-schedule.model';
 @Component({
   selector: 'hpms-edit-doctor-schedule',
   templateUrl: './edit-doctor-schedule.component.html',

@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ExcelTableConfig } from '@shared/custom-controls/excel-table/model/excel-table-config';
 import { Extension } from '@shared/extensions/extension';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { PatientCaseSheetService } from '../services/patient-case-sheet.service';
 
 @Component({

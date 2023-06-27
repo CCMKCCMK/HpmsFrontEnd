@@ -5,8 +5,8 @@ import { BaseService } from '@shared/services/base.service';
 import { FileHelperService } from '@shared/services/file-helper.service';
 import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { PatientCaseSheetDetailsService } from 'app-hpms/app-case-sheets/case-sheet-details/service/patient-case-sheet-details.service';
-import { PatientCaseSheetDetails } from 'app-hpms/app-case-sheets/models/patient-case-sheet-details.model';
+import { PatientCaseSheetDetailsService } from '../../case-sheet-details/service/patient-case-sheet-details.service';
+import { PatientCaseSheetDetails } from '../../models/patient-case-sheet-details.model';
 
 @Injectable()
 export class CaseSheetUploadService {

@@ -10,6 +10,7 @@ export const GlobalConstant = {
   hpmsReports: 'hpmsReports',
   hpmsTemplates: 'hpmsTemplates',
   hpmsBilling: 'billingHome',
+  hpmsPatient: 'patientHome',
   hpmsReportDesigner: 'hpmsReportDesigner',
   hpmsPermission: 'hpmsPermission',
   hpmsDoctor: 'hpmsDoctor',

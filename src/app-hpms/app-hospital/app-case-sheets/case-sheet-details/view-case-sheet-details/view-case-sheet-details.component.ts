@@ -2,13 +2,13 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { Extension } from '@shared/extensions/extension';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { PatientCaseSheetConstant } from 'app-hpms/app-case-sheets/constants/patient-case-sheet.constant';
-import { PatientCaseSheetDetails } from 'app-hpms/app-case-sheets/models/patient-case-sheet-details.model';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { concatMap, filter } from 'rxjs/operators';
 import { PatientCaseSheetDetailsService } from '../service/patient-case-sheet-details.service';
+import { PatientCaseSheetConstant } from '../../constants/patient-case-sheet.constant';
+import { PatientCaseSheetDetails } from '../../models/patient-case-sheet-details.model';
 
 @Component({
   selector: 'hpms-view-case-sheet-details',

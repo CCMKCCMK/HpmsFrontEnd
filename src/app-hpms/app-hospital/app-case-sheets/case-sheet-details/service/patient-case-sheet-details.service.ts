@@ -6,8 +6,8 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { FileHelperService } from '@shared/services/file-helper.service';
-import { PatientCaseSheetDetails } from 'app-hpms/app-case-sheets/models/patient-case-sheet-details.model';
-import { PatientCaseSheetConstant } from 'app-hpms/app-case-sheets/constants/patient-case-sheet.constant';
+import { PatientCaseSheetDetails } from '../../models/patient-case-sheet-details.model';
+import { PatientCaseSheetConstant } from '../../constants/patient-case-sheet.constant';
 @Injectable()
 export class PatientCaseSheetDetailsService {
   private _data: PatientCaseSheetDetails;

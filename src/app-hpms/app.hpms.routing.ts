@@ -55,6 +55,12 @@ const routes: Routes = [
     data: { preload: true }
   },
   {
+    path: GlobalConstant.hpmsPatient,
+    loadChildren: () => import('./app-in-patient-management/app-in-patient-management.module').then(m => m.AppInPatientManagementModule),
+    canActivate: [AuthGuard],
+    data: { preload: true }
+  },
+  {
     path: GlobalConstant.hpmsBilling,
     loadChildren: () => import('./app-billing/app-billing.module').then(m => m.AppBillingModule),
     canActivate: [AuthGuard],

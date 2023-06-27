@@ -4,8 +4,6 @@ import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
-import { DoctorManagementService } from 'app-hpms/app-doctor/doctor-management/services/doctor-management.service';
-import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
@@ -14,6 +12,8 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 import { forkJoin } from 'rxjs';
 import { PatientLabTestBooking } from '../model/patient-lab-test-booking.model';
 import { PatientLabTestBookingService } from '../services/patient-lab-test-booking.service';
+import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
+import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
 
 @Component({
   selector: 'hpms-edit-patient-lab-test-booking',

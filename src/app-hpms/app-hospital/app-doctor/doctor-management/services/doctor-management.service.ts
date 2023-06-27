@@ -5,8 +5,8 @@ import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
-import { DoctorsMaster } from 'app-hpms/app-doctor/model/doctors-master.model';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
+import { DoctorsMaster } from '../../model/doctors-master.model';
 @Injectable({ providedIn: 'root' })
 export class DoctorManagementService {
   private _data: DoctorsMaster;
