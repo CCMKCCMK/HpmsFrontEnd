@@ -13,7 +13,7 @@
   </clr-tab>
   <clr-tab>
     <button clrTabLink (click)="tabClick(0)">Out Patient Details</button>
-    <clr-tab-content *clrIfActive="true">
+    <clr-tab-content>
       <div class="clr-row">
         <div class="clr-col-md-12">
           <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Out Patients'"
@@ -49,7 +49,7 @@
   </clr-tab>
   <clr-tab>
     <button clrTabLink id="InPatient" (click)="tabClick(1)">In Patient Details</button>
-    <clr-tab-content id="InPatientContent" *clrIfActive>
+    <clr-tab-content id="InPatientContent">
       <div class="clr-row">
         <div class="clr-col-md-12">
           <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search In Patients'"

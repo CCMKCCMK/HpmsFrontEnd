@@ -7,19 +7,19 @@
   <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
     <div class="inputs">
       <div class="input">
-        <input type="email" name="email" formControlName="username" />
+        <input type="email" id="email" name="email" formControlName="username" />
         <label for="email">
           Email
         </label>
       </div>
       <div class="input">
-        <input type="password" formControlName="password" />
+        <input type="password" id="password" formControlName="password" />
         <label for="password">
           Password
         </label>
       </div>
     </div>
-    <button type="submit" [disabled]="isValidForm?null:true">Login</button>
+    <button type="submit" id="login" [disabled]="isValidForm?null:true">Login</button>
   </form>
   <p class="join-link">Welcome to VIGO Health Care</p>
 </div>

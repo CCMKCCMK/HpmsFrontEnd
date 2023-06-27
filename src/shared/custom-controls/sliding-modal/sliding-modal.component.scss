@@ -2,6 +2,10 @@
   margin-left: 3.5rem;
 }
 :host::ng-deep {
+  // .modal-content {
+  //   height: calc(100vh - 8rem) !important;
+  //   width: 100%;
+  // }
   .modal-title-wrapper {
     width: 100%;
   }

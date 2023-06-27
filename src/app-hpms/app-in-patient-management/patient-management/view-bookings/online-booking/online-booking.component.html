@@ -3,180 +3,193 @@
     <button clrTabLink>Booking Info</button>
     <clr-tab-content *clrIfActive="true">
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Booking Data</legend>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Select Patient</label>
-            </div>
-            <div class="clr-col-md-8">
-              <hpms-app-select-search [disabled]="isBookingSaved" [dataSource]="allPatients"
-                [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedPatientValue"
-                [placeHolder]="'Select Patient'" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
-              </hpms-app-select-search>
-            </div>
-          </div>
+        <clr-accordion>
+          <clr-accordion-panel>
+            <clr-accordion-title>Booking Data</clr-accordion-title>
+            <clr-accordion-content>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Select Patient</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <hpms-app-select-search [disabled]="isBookingSaved" [dataSource]="allPatients"
+                    [optionKeys]="{ textField: 'text', valueField: 'value' }"
+                    [defaultSelectedItem]="selectedPatientValue" [placeHolder]="'Select Patient'"
+                    (OnSelectedItemChange)="OnSelectedPatientChange($event)">
+                  </hpms-app-select-search>
+                </div>
+              </div>
 
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Select Diagnosis</label>
-            </div>
-            <div class="clr-col-md-8">
-              <hpms-app-select-search [dataSource]="allDiagnostics"
-                [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
-                [defaultSelectedItem]="selectedDiseaseValue" [placeHolder]="'Select Diagnosis'"
-                (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
-              </hpms-app-select-search>
-            </div>
-          </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Select Diagnosis</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <hpms-app-select-search [dataSource]="allDiagnostics"
+                    [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
+                    [defaultSelectedItem]="selectedDiseaseValue" [placeHolder]="'Select Diagnosis'"
+                    (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
+                  </hpms-app-select-search>
+                </div>
+              </div>
 
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Select a Doctor</label>
-            </div>
-            <div class="clr-col-md-8">
-              <select name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult"
-                (change)="onSelectedDoctorChange()">
-                <option value="-1">None</option>
-                <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
-              </select>
-              <span class="required-validation"
-                *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
-                {{ getErrorMessage() }}
-              </span>
-            </div>
-          </div>
-        </fieldset>
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Appointment Details</legend>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Select Appointment Status</label>
-            </div>
-            <div class="clr-col-md-8">
-              <select name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
-                <option value="-1">None</option>
-                <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
-              </select>
-              <span class="required-validation"
-                *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
-                {{ getErrorMessage() }}
-              </span>
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Appointment Date</label>
-            </div>
-            <div class="clr-col-md-8">
-              <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
-                [min]="appDateFieldConfig.fieldMinDate" [max]="appDateFieldConfig.fieldMaxDate"
-                [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
-                (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
-            </div>
-          </div>
-          <div class="clr-row" *ngIf="!inPatientSpecific">
-            <div class="clr-col-md-4">
-              <label>Patient Token</label>
-            </div>
-            <div class="clr-col-md-8">
-              <input placeholder="Patient Token" type="text" formControlName="patientToken" />
-              <span class="required-validation"
-                *ngIf="!formGroup.controls['patientToken'].valid && formGroup.controls['patientToken'].touched">
-                {{ getErrorMessage() }}
-              </span>
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Consulting Fee</label>
-            </div>
-            <div class="clr-col-md-8">
-              <input placeholder="Consulting Fee" type="number" min="50" formControlName="consultingfee" />
-              <span class="required-validation"
-                *ngIf="!formGroup.controls['consultingfee'].valid && formGroup.controls['consultingfee'].touched">
-                {{ getErrorMessage() }}
-              </span>
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Consulting Room</label>
-            </div>
-            <div class="clr-col-md-8">
-              <input type="text" formControlName="consultingroom" placeholder="Consulting Room" />
-            </div>
-          </div>
-        </fieldset>
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Patient Health Data</legend>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>PR</label>
-            </div>
-            <div class="clr-col-md-8">
-              <input type="text" formControlName="pr" placeholder="PR" />
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Temprature</label>
-            </div>
-            <div class="clr-col-md-8">
-              <input type="text" formControlName="temprature" placeholder="Temprature" />
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>BP</label>
-            </div>
-            <div class="clr-col-md-8">
-              <input type="text" formControlName="bp" placeholder="BP" />
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>SPO2</label>
-            </div>
-            <div class="clr-col-md-8">
-              <input type="text" formControlName="spo2" placeholder="Spo2" />
-            </div>
-          </div>
-        </fieldset>
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Other Details</legend>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>In Patient</label>
-            </div>
-            <div class="clr-col-md-8">
-              <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle disabled formControlName="isinpatient" name="isInPatient"
-                  [(ngModel)]="isInPatient" />
-              </clr-toggle-wrapper>
-            </div>
-          </div>
-          <div class="clr-row" *ngIf="inPatientSpecific">
-            <div class="clr-col-md-4">
-              <label>Discharge Date</label>
-            </div>
-            <div class="clr-col-md-8">
-              <hpms-custom-date-picker formControlName="dischargedate" [min]="selectedAppointmentDate"
-                [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
-                (dateChange)="dischargeDateChange($event)">
-              </hpms-custom-date-picker>
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Consulting Notes</label>
-            </div>
-            <div class="clr-col-md-8">
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Select a Doctor</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <select name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult"
+                    (change)="onSelectedDoctorChange()">
+                    <option value="-1">None</option>
+                    <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
+                  </select>
+                  <span class="required-validation"
+                    *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+            </clr-accordion-content>
+          </clr-accordion-panel>
 
-              <textarea placeholder="Consulting Notes" formControlName="generalinstruction"></textarea>
-            </div>
-          </div>
-        </fieldset>
+          <clr-accordion-panel>
+            <clr-accordion-title>Appointment Details</clr-accordion-title>
+            <clr-accordion-content>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Select Appointment Status</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <select name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
+                    <option value="-1">None</option>
+                    <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
+                  </select>
+                  <span class="required-validation"
+                    *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Appointment Date</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
+                    [min]="appDateFieldConfig.fieldMinDate" [max]="appDateFieldConfig.fieldMaxDate"
+                    [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
+                    (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
+                </div>
+              </div>
+              <div class="clr-row" *ngIf="!inPatientSpecific">
+                <div class="clr-col-md-4">
+                  <label>Patient Token</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input placeholder="Patient Token" type="text" formControlName="patientToken" />
+                  <span class="required-validation"
+                    *ngIf="!formGroup.controls['patientToken'].valid && formGroup.controls['patientToken'].touched">
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Consulting Fee</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input placeholder="Consulting Fee" type="number" min="50" formControlName="consultingfee" />
+                  <span class="required-validation"
+                    *ngIf="!formGroup.controls['consultingfee'].valid && formGroup.controls['consultingfee'].touched">
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Consulting Room</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input type="text" formControlName="consultingroom" placeholder="Consulting Room" />
+                </div>
+              </div>
+            </clr-accordion-content>
+          </clr-accordion-panel>
+
+          <clr-accordion-panel>
+            <clr-accordion-title>Health Metrics</clr-accordion-title>
+            <clr-accordion-content>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>PR</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input type="text" formControlName="pr" placeholder="PR" />
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Temprature</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input type="text" formControlName="temprature" placeholder="Temprature" />
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>BP</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input type="text" formControlName="bp" placeholder="BP" />
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>SPO2</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input type="text" formControlName="spo2" placeholder="Spo2" />
+                </div>
+              </div>
+            </clr-accordion-content>
+          </clr-accordion-panel>
+          <clr-accordion-panel>
+            <clr-accordion-title>Other Details</clr-accordion-title>
+            <clr-accordion-content>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>In Patient</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <clr-toggle-wrapper>
+                    <input type="checkbox" clrToggle disabled formControlName="isinpatient" name="isInPatient"
+                      [(ngModel)]="isInPatient" />
+                  </clr-toggle-wrapper>
+                </div>
+              </div>
+              <div class="clr-row" *ngIf="inPatientSpecific">
+                <div class="clr-col-md-4">
+                  <label>Discharge Date</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <hpms-custom-date-picker formControlName="dischargedate" [min]="selectedAppointmentDate"
+                    [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
+                    (dateChange)="dischargeDateChange($event)">
+                  </hpms-custom-date-picker>
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Consulting Notes</label>
+                </div>
+                <div class="clr-col-md-8">
+
+                  <textarea placeholder="Consulting Notes" formControlName="generalinstruction"></textarea>
+                </div>
+              </div>
+            </clr-accordion-content>
+          </clr-accordion-panel>
+        </clr-accordion>
         <div class="clr-row">
           <div class="clr-col-md-12">
             <button type="submit" class="btn btn-primary-outline pull-right">

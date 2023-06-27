@@ -76,10 +76,10 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.loadPatientBooking();
   }
   loadPatientBooking() {
+    this.allPatientDetails = [];
     if (!this.filterValue) {
       return;
     }
-    this.allPatientDetails = [];
     this.bookingService.loadPatientList(this.queryFilterAttribute, this.filterValue, this.isInPatient).subscribe(response => {
       if (response) {
         this.allPatientDetails = response as PatientBooking[];
@@ -146,8 +146,8 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   tabClick($event: BookingView) {
     this.bookingView = $event;
-    this.queryFilterAttribute = this.isInPatient ? QueryFilterAttribute.name : QueryFilterAttribute.appointmentDate;
-    this.filterValue = '';
+    //this.queryFilterAttribute = this.isInPatient ? QueryFilterAttribute.name : QueryFilterAttribute.appointmentDate;
+    // this.filterValue = '';
     this.loadDefaults();
   }
   dischargeDateChange($event) {

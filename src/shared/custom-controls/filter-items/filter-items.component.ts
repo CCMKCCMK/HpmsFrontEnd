@@ -35,7 +35,7 @@ export class FilterItemsComponent {
     }
     if (this.emitWithEmpty.indexOf(parseInt(this.selectedFilterId)) > -1) {
       this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
-      this.resetValues();
+      // this.resetValues();
       return;
     }
     if (this.selectedFilterId === '-1' || !this.filterValue) {
@@ -44,7 +44,7 @@ export class FilterItemsComponent {
 
     this.queryFilterAttribute = this.selectedFilterId as QueryFilterAttribute;
     this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
-    this.resetValues();
+    //  this.resetValues();
   }
 
   filterDateChange($event) {
