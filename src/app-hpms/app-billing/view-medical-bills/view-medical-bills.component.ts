@@ -25,6 +25,7 @@ import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-prin
   providers: [MedicalBillService, PharmacyManagementService, MedicalBillPrintHelperService]
 })
 export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
+  @Input() fromBooking: Boolean = false;
   @Input() set patientId(value: number) {
     if (value) {
       this._patientId = value;
@@ -58,6 +59,9 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
+    if (this.fromBooking) {
+      return;
+    }
     this.patientId = 0;
     this.loadFilters();
     this.initilize();

@@ -2,7 +2,7 @@ export interface CustomDatePicker {
   mode?: string;
   format?: string;
   firstDayOfWeek?: string;
-  appendTo?: string;
+  appendTo?: any;
   selectedDate?: string;
   disabled?: boolean;
   allowMultiSelect?: boolean;

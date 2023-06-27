@@ -26,6 +26,7 @@ import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-prin
   providers: [LaboratoryBillsService, LaboratoryBillPrintHelperService, LabManagementService]
 })
 export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
+  @Input() fromBooking: Boolean = false;
   @Input() set patientId(value: number) {
     if (value) {
       this._patientId = value;
@@ -61,6 +62,9 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
+    if (this.fromBooking) {
+      return;
+    }
     this.loadFilters();
     this.initilize();
     this.loadByDate();

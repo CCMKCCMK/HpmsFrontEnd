@@ -116,8 +116,13 @@ export class PatientBillEditComponent implements OnInit {
     this.resetItemProps();
   }
   private get hasAlreadyEntityAdded(): boolean {
-    const hasItem = this.patientIntrimBills?.some(x => x.etid === this.selectedBillEntityType?.etid);
-    return hasItem;
+    const item = this.patientIntrimBills?.find(x => x.etid === this.selectedBillEntityType?.etid);
+    if (!item) {
+      return false;
+    }
+    const bookingDate = this.fieldHelperService.formatDateValue(item.bookingdate);
+    const currentAppointmentDate = this.fieldHelperService.formatDateValue(this._appointmentDate);
+    return bookingDate === currentAppointmentDate;
   }
   private resetItemProps() {
     this.quantity = 0;

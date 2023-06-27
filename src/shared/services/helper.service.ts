@@ -186,6 +186,11 @@ export class HelperService {
   }
   catchHttpError(error, defaultValue?: any): Observable<any> {
     let message = '';
+    if (error.status && error.status === HttpStatusCodes.ServiceNotAvailable) {
+      this.clearLocalStorage();
+      this.logOut(GlobalConstant.loginRoute);
+      return;
+    }
     if (error.status && error.status === HttpStatusCodes.NotFound) {
       message = defaultValue;
     } else {

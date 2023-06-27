@@ -96,9 +96,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     if (this.isIstDateFormat(dateFormat)) {
       this.convertSelectedDate(this.selectedDate);
     }
-    if (this.appendTo) {
-      this._datePickerConfig['appendTo'] = this.appendTo;
-    }
+    this._datePickerConfig['appendTo'] = document.body;
     this._datePickerConfig['selectedDate'] = this.selectedDate;
     this._datePickerConfig['required'] = this.isRequired;
     this.updateSelectedIstDate();

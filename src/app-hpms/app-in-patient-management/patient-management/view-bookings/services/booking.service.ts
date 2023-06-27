@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { catchError, map } from 'rxjs/operators';
+import { catchError, map, tap } from 'rxjs/operators';
 import { HelperService } from '@shared/services/helper.service';
 import { BookingConstants } from '../constants/booking.constants';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { PatientBooking } from '../online-booking/models/patient-booking';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
@@ -46,7 +46,7 @@ export class BookingService {
   savePatient(patientBooking: PatientBooking) {
     patientBooking.appointmentdate = this.helperService.parseDate(patientBooking.appointmentdate);
     return this.baseService.post(ApiUrl.PatientManagement.Booking.save, patientBooking).pipe(
-      map(() => {
+      tap(() => {
         this.snackBarService.successNotification('Patient Booking', BookingConstants.message.success.patientBookingMessage);
       }),
       catchError(err => {

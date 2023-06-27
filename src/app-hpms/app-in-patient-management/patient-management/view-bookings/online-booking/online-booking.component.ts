@@ -196,9 +196,10 @@ export class OnlineBookingComponent implements OnInit {
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }
+    let data = this.data;
     this.bookingService.savePatient(patientBooking).subscribe(savedData => {
       this._bookingSaved = true;
-      this.data = savedData;
+      data = savedData;
     });
   }
   get hasData() {

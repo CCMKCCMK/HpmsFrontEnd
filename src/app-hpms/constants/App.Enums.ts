@@ -64,7 +64,8 @@ export enum ConfirmDialogResponse {
   cancel = 'cancel'
 }
 export enum HttpStatusCodes {
-  NotFound = 404
+  NotFound = 404,
+  ServiceNotAvailable = 0
 }
 export enum RoutePaths {
   medicalBilling = 'medicalBilling',
