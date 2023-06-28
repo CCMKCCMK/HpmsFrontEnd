@@ -186,12 +186,13 @@ export class HelperService {
   }
   catchHttpError(error, defaultValue?: any): Observable<any> {
     let message = '';
-    if (error.status && error.status === HttpStatusCodes.ServiceNotAvailable) {
+    //If api is not available redirect the applciation to login page
+    if (error?.status === HttpStatusCodes.ServiceNotAvailable) {
       this.clearLocalStorage();
-      this.logOut(GlobalConstant.loginRoute);
-      return;
+      window.location.href = window.location.hostname + '/#/login';
+      return of({});
     }
-    if (error.status && error.status === HttpStatusCodes.NotFound) {
+    if (error?.status === HttpStatusCodes.NotFound) {
       message = defaultValue;
     } else {
       const defaultError = 'Error while processing your request, please try again later.';
