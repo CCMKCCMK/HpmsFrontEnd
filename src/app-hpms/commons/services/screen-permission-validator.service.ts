@@ -28,8 +28,8 @@ export class ScreenPermissionValidatorService {
     const userId = this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
     const userRole = this.helperService.getLocalStorage(StorageKey.UserRole);
     return forkJoin([
-      this.userScreenPermissionService.getMenusByUserLoginEmail(userId),
-      this.roleScreenPermissionService.getMenusByRole(userRole)
+      this.userScreenPermissionService.getMenusByUserLoginEmail(userId, true),
+      this.roleScreenPermissionService.getMenusByRole(userRole, true)
     ]).pipe(
       tap(permissions => {
         this.userScreenPermissions = permissions?.length > 0 ? permissions[0] : [];

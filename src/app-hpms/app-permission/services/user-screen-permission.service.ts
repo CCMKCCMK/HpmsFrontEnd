@@ -4,7 +4,7 @@ import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { UserPermissionConstants } from '../components/user-permission-mapping/constants/user-permission.constants';
 import { UserScreenPermission } from '../models/user-screen-permission.model';
@@ -33,11 +33,11 @@ export class UserScreenPermissionService extends RoutePermissionHelper {
       })
     );
   }
-  getMenusByUserLoginEmail(loginEmailId: string): Observable<UserScreenPermission[]> {
+  getMenusByUserLoginEmail(loginEmailId: string, fromValidator?: boolean): Observable<UserScreenPermission[]> {
     const url = ApiUrl.Permission.UserScreenPermission.all + loginEmailId;
     return this.baseService.get<UserScreenPermission[]>(url).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, UserPermissionConstants.message.error.fetchError);
+        return fromValidator ? of([]) : this.helperService.catchHttpError(err, UserPermissionConstants.message.error.fetchError);
       })
     );
   }

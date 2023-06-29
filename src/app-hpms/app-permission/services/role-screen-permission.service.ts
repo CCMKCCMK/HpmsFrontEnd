@@ -4,7 +4,7 @@ import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { UserPermissionConstants } from '../components/user-permission-mapping/constants/user-permission.constants';
 import { RoleScreenPermission } from '../models/role-screen-permission.model';
@@ -30,11 +30,11 @@ export class RoleScreenPermissionService {
       })
     );
   }
-  getMenusByRole(roleId: string): Observable<RoleScreenPermission[]> {
+  getMenusByRole(roleId: string, fromValidator?: boolean): Observable<RoleScreenPermission[]> {
     const url = ApiUrl.Permission.RoleScreenPermission.all + roleId;
     return this.baseService.get<RoleScreenPermission[]>(url).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, UserPermissionConstants.message.error.fetchError);
+        return fromValidator ? of([]) : this.helperService.catchHttpError(err, UserPermissionConstants.message.error.fetchError);
       })
     );
   }
