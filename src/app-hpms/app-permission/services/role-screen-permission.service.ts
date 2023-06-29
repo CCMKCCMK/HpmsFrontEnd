@@ -4,7 +4,6 @@ import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { Observable } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { UserPermissionConstants } from '../components/user-permission-mapping/constants/user-permission.constants';
@@ -38,21 +37,5 @@ export class RoleScreenPermissionService {
         return this.helperService.catchHttpError(err, UserPermissionConstants.message.error.fetchError);
       })
     );
-  }
-  getRoleScreenRoutePaths(): RoleScreenPermission[] {
-    const roleScreenPermissions: RoleScreenPermission[] = [];
-    for (let item in RoutePaths) {
-      roleScreenPermissions.push({
-        hprspid: 0,
-        routepath: item,
-        screenName: RoutePaths[item],
-        deleteAccess: false,
-        editAccess: false,
-        readAccess: false,
-        writeAccess: false,
-        roleid: ''
-      });
-    }
-    return roleScreenPermissions;
   }
 }

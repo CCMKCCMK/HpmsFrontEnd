@@ -21,18 +21,10 @@
                         <clr-accordion-panel>
                             <clr-accordion-title>Filter Lab Test Bookings </clr-accordion-title>
                             <clr-accordion-content *clrIfExpanded>
-                                <div class="clr-row">
-                                    <div class="clr-col-md-6">
-                                        <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
-                                            [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
-                                            (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
-                                    </div>
-                                    <div class="clr-col-md-6">
-                                        <button (click)="searchItems()" class="btn btn-outline pull-right">
-                                            <clr-icon shape="search"></clr-icon>
-                                        </button>
-                                    </div>
-                                </div>
+                                <hpms-filter-items [filterList]="searchList"
+                                    [filterTitle]="'Search Laboratory Appointments'"
+                                    (searchClick)="searchClick($event)">
+                                </hpms-filter-items>
                             </clr-accordion-content>
                         </clr-accordion-panel>
                     </clr-accordion>
@@ -88,4 +80,9 @@
             </button>
         </div>
     </div>
+</hpms-sliding-modal>
+<hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'thermalPrintBillModel'" [modalTitle]="'Print Token'"
+    [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+    <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"
+        (closeEdit)="onModalClose($event)"></hpms-thermal-print-layout>
 </hpms-sliding-modal>

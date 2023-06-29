@@ -14,17 +14,18 @@ import { PatientLabTestBooking } from '../model/patient-lab-test-booking.model';
 import { PatientLabTestBookingService } from '../services/patient-lab-test-booking.service';
 import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
+import { PatientCardPrintHelperService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-card.service';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 
 @Component({
   selector: 'hpms-edit-patient-lab-test-booking',
   templateUrl: './edit-patient-lab-test-booking.component.html',
   styleUrls: ['./edit-patient-lab-test-booking.component.scss'],
-  providers: [PatientLabTestBookingService, PatientRegistrationService]
+  providers: [PatientLabTestBookingService, PatientRegistrationService, PatientCardPrintHelperService]
 })
 export class EditPatientLabTestBookingComponent implements OnInit {
   formGroup: UntypedFormGroup;
   appDateFieldConfig: DateFieldConfig;
-  selectedDiseaseValue: number;
   selectedDoctorValue: string;
   selectedBookingValue: string;
   selectedPatientValue: number;
@@ -32,9 +33,9 @@ export class EditPatientLabTestBookingComponent implements OnInit {
   allDoctors: DoctorsMaster[] = [];
   bookingStatusList: string[] = ['', '', ''];
   selectedAppointmentDate: any;
-  selectedDischargeDate: any;
   data: PatientLabTestBooking = <PatientLabTestBooking>{};
-
+  private _showThermalPrint = false;
+  private _thermalPrintData: ThermalPrintData;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -46,7 +47,8 @@ export class EditPatientLabTestBookingComponent implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private formBuilderService: HpmsFormBuilderService,
     private fieldHelperService: FieldHelperService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private patientCardPrintHelperService: PatientCardPrintHelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.labTestBooking);
   }
@@ -76,6 +78,7 @@ export class EditPatientLabTestBookingComponent implements OnInit {
     this.selectedPatientValue = this.data.patientid || -1;
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue);
     this.formGroup.controls['doctortoconsult'].setValue(this.selectedDoctorValue);
+    this.formGroup.controls['doctortoconsult'].setValue(this.selectedDoctorValue);
     this.formGroup.controls['bookingstatus'].setValue(this.selectedBookingValue);
     this.formGroup.controls['cubical'].setValue(this.data?.cubical);
     this.formGroup.controls['testfee'].setValue(this.data?.testfee);
@@ -87,7 +90,20 @@ export class EditPatientLabTestBookingComponent implements OnInit {
     this.formGroup = this.formBuilderService.getPatientLabTestBookingForm();
   }
   get isEditBooking() {
-    return this.data && this.data?.bookingid > 0;
+    return this.data?.bookingid > 0;
+  }
+  get hasData() {
+    return this.allDoctors?.length > 0 && this.allPatients?.length > 0;
+  }
+  get showThermalPrint() {
+    return this._showThermalPrint;
+  }
+  get thermalPrintData() {
+    return this._thermalPrintData;
+  }
+  get patientName(): string {
+    const patient = this.allPatients?.find(x => x?.value === this.selectedPatientValue);
+    return this.data?.patientName || patient?.text;
   }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
@@ -113,8 +129,24 @@ export class EditPatientLabTestBookingComponent implements OnInit {
     }
     this.patientLabTestBookingService.savePatient(patientBooking).subscribe(() => this.closeEdit.emit(true));
   }
-  get hasData() {
-    return this.allDoctors?.length > 0 && this.allPatients?.length > 0;
+
+  onModalClose($event) {
+    this._showThermalPrint = false;
+  }
+  printToken() {
+    this._showThermalPrint = false;
+    this.patientCardPrintHelperService
+      .printPatientToken(
+        this.patientName,
+        '',
+        this.fieldHelperService.formatDateValue(this.selectedAppointmentDate),
+        this.selectedDoctorValue,
+        this.formGroup.controls['testfee']?.value
+      )
+      .subscribe(data => {
+        this._thermalPrintData = data;
+        this._showThermalPrint = true;
+      });
   }
   private validateDropDown(): boolean {
     if (!this.formGroup.controls['doctortoconsult']?.value || this.formGroup.controls['doctortoconsult'].value === '-1') {

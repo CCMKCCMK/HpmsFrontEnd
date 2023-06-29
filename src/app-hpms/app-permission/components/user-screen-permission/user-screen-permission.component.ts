@@ -23,14 +23,14 @@ export class UserScreenPermissionComponent implements OnInit {
   }
   OnSelectedItemChange($event) {
     this.selectedUser = $event;
-    this.dataSource = this.userScreenPermissionService.getUserScreenRoutePaths();
+    this.dataSource = [];
     this.userScreenPermissionService.getMenusByUserLoginEmail(this.selectedUser.email).subscribe(userScreenPermissions => {
       if (Extension.isValidObject(userScreenPermissions)) {
         this.dataSource = userScreenPermissions;
-        this.updateScreenNames();
       }
     });
   }
+
   savePermission() {
     this.dataSource.forEach(item => {
       item.loginEmailId = this.selectedUser?.email;
@@ -65,11 +65,6 @@ export class UserScreenPermissionComponent implements OnInit {
   private loadDefaults() {
     this.userScreenPermissionService.getUsers().subscribe(response => {
       this.userList = response;
-    });
-  }
-  private updateScreenNames() {
-    this.dataSource.forEach(item => {
-      item['screenName'] = RoutePaths[item?.routePath];
     });
   }
 }

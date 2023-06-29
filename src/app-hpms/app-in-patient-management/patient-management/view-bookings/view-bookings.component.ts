@@ -28,6 +28,7 @@ import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-prin
 export class ViewBookingsComponent extends BaseFields implements OnInit {
   allPatientDetails: PatientBooking[] = [];
   editPatient: PatientBooking = <PatientBooking>{};
+
   contextMenuItems = [];
   prescription: DoctorsPrescription = <DoctorsPrescription>{};
   medicalBillData: MedicalBilling = <MedicalBilling>{};
@@ -314,7 +315,6 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     if (!this.isValidDischargeDate) {
       return;
     }
-    // this.selectedBookingValue = this.editPatient?.bookingstatus;
     this._displayUpdateBooking = false;
     setTimeout(() => {
       this._displayUpdateBooking = true;

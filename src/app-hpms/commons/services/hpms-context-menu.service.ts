@@ -49,7 +49,30 @@ export class HpmsContextMenuService {
     ];
     return contextMenu;
   }
-
+  get PatientLaboratoryBooking(): GridContextMenu[] {
+    const contextMenu: GridContextMenu[] = [
+      { icon: 'history', text: 'View History', title: 'View Patient History', id: ContextMenuConstants.Ids.PatientHistory },
+      {
+        icon: 'plus',
+        text: 'Create Laboratory Bill',
+        title: 'Create Laboratory Bill',
+        id: ContextMenuConstants.Ids.CreatePatientLaboratoryBilling
+      },
+      {
+        icon: 'repeat',
+        text: 'Update Patient Booking Status',
+        title: 'Update Patient Booking Status',
+        id: ContextMenuConstants.Ids.UpdatePatientBookingStatus
+      },
+      {
+        icon: 'copy',
+        text: 'Print Token',
+        title: 'Print Token',
+        id: ContextMenuConstants.Ids.ThermalPrint
+      }
+    ];
+    return contextMenu;
+  }
   get PrescriptionTemplate(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {

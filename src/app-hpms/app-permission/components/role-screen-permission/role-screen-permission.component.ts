@@ -4,7 +4,6 @@ import { Extension } from '@shared/extensions/extension';
 import { Role } from 'app-hpms/app-admin/admin/role/Role';
 import { RoleScreenPermission } from 'app-hpms/app-permission/models/role-screen-permission.model';
 import { RoleScreenPermissionService } from 'app-hpms/app-permission/services/role-screen-permission.service';
-import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
 @Component({
   selector: 'hpms-role-screen-permission',
@@ -23,11 +22,9 @@ export class RoleScreenPermissionComponent implements OnInit {
   }
   OnSelectedItemChange($event) {
     this.selectedRole = $event;
-    this.dataSource = this.roleScreenPermissionService.getRoleScreenRoutePaths();
-    this.roleScreenPermissionService.getMenusByRole(this.selectedRole.roleName).subscribe(userScreenPermissions => {
-      if (Extension.isValidObject(userScreenPermissions)) {
-        this.dataSource = userScreenPermissions;
-        this.updateScreenNames();
+    this.roleScreenPermissionService.getMenusByRole(this.selectedRole.roleName).subscribe(roleScreenPermissions => {
+      if (Extension.isValidObject(roleScreenPermissions)) {
+        this.dataSource = roleScreenPermissions;
       }
     });
   }
@@ -65,11 +62,6 @@ export class RoleScreenPermissionComponent implements OnInit {
   private loadDefaults() {
     this.roleScreenPermissionService.getRoles().subscribe(response => {
       this.roleList = response;
-    });
-  }
-  private updateScreenNames() {
-    this.dataSource.forEach(item => {
-      item['screenName'] = RoutePaths[item?.routepath];
     });
   }
 }

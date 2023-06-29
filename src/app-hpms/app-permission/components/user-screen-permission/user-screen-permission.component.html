@@ -13,7 +13,7 @@
 <div class="clr-row" *ngIf="dataSource && dataSource.length > 0">
   <div class="clr-col-md-2">
     <strong>
-      <clr-icon shape="tablet"></clr-icon> Screen
+      <clr-icon shape="tablet"></clr-icon> Screen Name
     </strong>
   </div>
   <div class="clr-col-md-2">
@@ -44,34 +44,26 @@
   <div class="clr-col-md-2">
     <clr-toggle-wrapper>
       <input type="checkbox" clrToggle name="checkReadAll" required value="false" (change)="changeReadAll($event)" />
-      <label>
-        <clr-icon shape="eye"></clr-icon>
-      </label>
+
     </clr-toggle-wrapper>
   </div>
   <div class="clr-col-md-2">
     <clr-toggle-wrapper>
       <input type="checkbox" clrToggle name="checkWriteAll" required value="false" (change)="changeWriteAll($event)" />
-      <label>
-        <clr-icon shape="pencil"></clr-icon>
-      </label>
+
     </clr-toggle-wrapper>
   </div>
   <div class="clr-col-md-2">
     <clr-toggle-wrapper>
       <input type="checkbox" clrToggle name="checkDeleteAll" required value="false"
         (change)="changeDeleteAll($event)" />
-      <label>
-        <clr-icon shape="trash"></clr-icon>
-      </label>
+
     </clr-toggle-wrapper>
   </div>
   <div class="clr-col-md-2">
     <clr-toggle-wrapper>
       <input type="checkbox" clrToggle name="checkEditAll" required value="false" (change)="changeEditAll($event)" />
-      <label>
-        <clr-icon shape="note"></clr-icon>
-      </label>
+
     </clr-toggle-wrapper>
   </div>
 </div>

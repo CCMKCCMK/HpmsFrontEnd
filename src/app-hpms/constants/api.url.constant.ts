@@ -127,11 +127,12 @@ export const ApiUrl = {
       delete: 'labTax/delete/{id}'
     },
     patientLabTestBooking: {
-      save: 'patientLabTestBooking/save',
-      get: 'patientLabTestBooking/get/{id}',
-      getAll: 'patientLabTestBooking/all',
-      delete: 'patientLabTestBooking/delete/{id}',
-      updateBookingStatus: 'patientLabTestBooking/updateBookingStatus/{bookingId}?status='
+      save: 'patientLaboratoryBooking/save',
+      get: 'patientLaboratoryBooking/get/{id}',
+      getAll: 'patientLaboratoryBooking/all/{filterBy}?value=',
+      getAllHistory: 'patientLaboratoryBooking/allPatientHistory/{patientId}',
+      delete: 'patientLaboratoryBooking/delete/{id}',
+      updateBookingStatus: 'patientLaboratoryBooking/updateBookingStatus/{bookingId}?status='
     }
   },
   LocationUrl: {

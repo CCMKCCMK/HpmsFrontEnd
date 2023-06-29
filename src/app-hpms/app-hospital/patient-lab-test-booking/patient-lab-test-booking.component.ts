@@ -10,29 +10,36 @@ import { HpmsCalendar } from '../../app-in-patient-management/patient-management
 import { BookingConstants } from '../../app-in-patient-management/patient-management/view-bookings/constants/booking.constants';
 import { PatientLabTestBooking } from './model/patient-lab-test-booking.model';
 import { PatientLabTestBookingService } from './services/patient-lab-test-booking.service';
+import { CommonSearch } from 'app-hpms/constants/query-filter.constant';
+import { PatientCardPrintHelperService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-card.service';
+import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 
 @Component({
   selector: 'hpms-patient-lab-test-booking',
   templateUrl: './patient-lab-test-booking.component.html',
   styleUrls: ['./patient-lab-test-booking.component.scss'],
-  providers: [PatientLabTestBookingService]
+  providers: [PatientLabTestBookingService, PatientCardPrintHelperService]
 })
 export class PatientLabTestBookingComponent extends BaseFields implements OnInit {
   allPatientLabTesting: PatientLabTestBooking[] = [];
   editPatientLabTesting: PatientLabTestBooking = <PatientLabTestBooking>{};
-  queryFilter: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
+  queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
   contextMenuItems = [];
   selectedAppointmentDate: string = '';
   bookingStatusList: string[] = [];
   selectedBookingValue: string = AppointmentStatus.Confirmed;
-
   private _displayBooking = false;
+  private _displayHistory = false;
   private _displayUpdateBooking = false;
+  private _showthermalPrint = false;
+  private _thermalPrintData: ThermalPrintData;
   constructor(
     private patientLabTestBookingService: PatientLabTestBookingService,
     private fieldHelperService: FieldHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private patientCardPrintHelperService: PatientCardPrintHelperService
   ) {
     super();
   }
@@ -50,13 +57,15 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
     this.editPatientLabTesting = selectedRow.data as PatientLabTestBooking;
     this.OpenEvents();
   }
-  searchItems() {
-    this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date(this.selectedAppointmentDate));
+  searchClick($event) {
+    const filterKey = parseInt($event.id, 10);
+    this.queryFilterAttribute = <QueryFilterAttribute>filterKey;
+    this.filterValue = $event.value;
     this.loadPatientBooking();
   }
   loadPatientBooking() {
     this.allPatientLabTesting = [];
-    this.patientLabTestBookingService.loadPatientList(this.queryFilter, this.selectedAppointmentDate).subscribe(response => {
+    this.patientLabTestBookingService.loadPatientList(this.queryFilterAttribute, this.selectedAppointmentDate).subscribe(response => {
       if (response) {
         this.allPatientLabTesting = response as PatientLabTestBooking[];
       }
@@ -74,13 +83,13 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
     this.selectedAppointmentDate = $event?.selectedDate;
     switch ($event.view) {
       case FilterInterval.Month:
-        this.queryFilter = QueryFilterAttribute.monthly;
+        this.queryFilterAttribute = QueryFilterAttribute.monthly;
         break;
       case FilterInterval.Week:
-        this.queryFilter = QueryFilterAttribute.weekly;
+        this.queryFilterAttribute = QueryFilterAttribute.weekly;
         break;
       case FilterInterval.Day:
-        this.queryFilter = QueryFilterAttribute.appointmentDate;
+        this.queryFilterAttribute = QueryFilterAttribute.appointmentDate;
         break;
     }
     this.loadPatientBooking();
@@ -90,8 +99,9 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
     this.refreshBookingOnModalClose();
   }
   private loadDefaults(filterVaule) {
-    this.contextMenuItems = this.hpmsContextMenuService.PatientBooking;
+    this.contextMenuItems = this.hpmsContextMenuService.PatientLaboratoryBooking;
     this.selectedAppointmentDate = filterVaule;
+    this.searchList = CommonSearch.filter(x => x.id !== QueryFilterAttribute.mobileno);
     this.defineGridConfig();
     this.loadPatientBooking();
   }
@@ -114,13 +124,37 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
       this._displayUpdateBooking = false;
     });
   }
+
+  get thermalPrintData(): ThermalPrintData {
+    return this._thermalPrintData;
+  }
+  get showThermalPrint() {
+    return this._showthermalPrint;
+  }
+  get displayHistory(): boolean {
+    return this._displayHistory;
+  }
+  private printToken() {
+    this.patientCardPrintHelperService
+      .printPatientToken(
+        this.editPatientLabTesting?.patientName,
+        '',
+        this.fieldHelperService.formatDateValue(this.editPatientLabTesting?.appointmentdate),
+        this.editPatientLabTesting?.doctortoconsult,
+        this.editPatientLabTesting?.testfee
+      )
+      .subscribe(data => {
+        this._thermalPrintData = data;
+        this._showthermalPrint = true;
+      });
+  }
   private OpenEvents() {
     switch (this.actionType) {
       case BookingConstants.action.delete: {
         this.confirmDialogService
           .confirmDialog(
-            'BookingConstants.message.confirmation.deletePatientBookingHeader',
-            'BookingConstants.message.confirmation.deletePatientBookingMessage'
+            GlobalMessageConstants.message.confirmation.deleteHeader,
+            GlobalMessageConstants.message.confirmation.deleteMessage
           )
           .pipe(
             filter(value => value),
@@ -132,9 +166,14 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
       case BookingConstants.action.edit:
         this.openDialog(false);
         break;
-
+      case ContextMenuConstants.Ids.PatientHistory:
+        this.openHistoryDialog();
+        break;
       case ContextMenuConstants.Ids.UpdatePatientBookingStatus:
         this.openUpdateBookingStatus();
+        break;
+      case ContextMenuConstants.Ids.ThermalPrint:
+        this.printToken();
         break;
     }
   }
@@ -158,6 +197,12 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
     this._displayUpdateBooking = false;
     setTimeout(() => {
       this._displayUpdateBooking = true;
+    }, 300);
+  }
+  openHistoryDialog() {
+    this._displayHistory = false;
+    setTimeout(() => {
+      this._displayHistory = true;
     }, 300);
   }
   private defineGridConfig() {
