@@ -78,7 +78,6 @@ export class EditPatientLabTestBookingComponent implements OnInit {
     this.selectedPatientValue = this.data.patientid || -1;
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue);
     this.formGroup.controls['doctortoconsult'].setValue(this.selectedDoctorValue);
-    this.formGroup.controls['doctortoconsult'].setValue(this.selectedDoctorValue);
     this.formGroup.controls['bookingstatus'].setValue(this.selectedBookingValue);
     this.formGroup.controls['cubical'].setValue(this.data?.cubical);
     this.formGroup.controls['testfee'].setValue(this.data?.testfee);
@@ -111,7 +110,6 @@ export class EditPatientLabTestBookingComponent implements OnInit {
   OnSelectedPatientChange($event: PatientDropdown) {
     if ($event) {
       this.formGroup.controls['patientid'].setValue($event.value);
-      this.formGroup.controls['patientPhone'].setValue($event.contact);
     }
   }
   appointmentDateChange($event) {

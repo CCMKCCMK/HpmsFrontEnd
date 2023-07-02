@@ -47,7 +47,7 @@ export class PatientLabTestBookingQueueComponent extends BaseFields implements O
     this.allPatientDetails = [];
     this.bookingService.loadPatientList(QueryFilterAttribute.appointmentDate, this.selectedAppointmentDate).subscribe(bookingList => {
       const patientBookingList = Extension.isValidObject(bookingList)
-        ? bookingList.filter(x => x.bookingstatus === AppointmentStatus.Confirmed)
+        ? bookingList.filter(x => x.bookingstatus?.toLowerCase() === AppointmentStatus.Confirmed)
         : [];
       this.allPatientDetails = patientBookingList;
     });
