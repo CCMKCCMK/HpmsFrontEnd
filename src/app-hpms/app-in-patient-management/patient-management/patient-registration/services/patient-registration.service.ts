@@ -12,14 +12,16 @@ import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model'
 import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { UserRoleMapping } from 'app-hpms/app-permission/models/user-role-mapping';
 import { PatientSaveResponse } from '../model/patient-save-response.model';
+import { DataCacheHelper } from '@shared/services/data-cache-helper';
 @Injectable({ providedIn: 'root' })
-export class PatientRegistrationService {
-  private _patients: PatientRegistration[] = [];
+export class PatientRegistrationService extends DataCacheHelper {
+  private _patientDdl: PatientDropdown[] = [];
   private _patientSaveResponse: PatientSaveResponse = { patientId: 0, userMembershipLogin: { username: '', password: '' } };
-  private _patientId: number;
-  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+  private _patientId: number = 0;
+  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {
+    super();
+  }
   save(data: PatientRegistration): any {
-    this._patients = [];
     this._patientSaveResponse = { patientId: 0, userMembershipLogin: { username: '', password: '' } };
     return this.baseService.post(ApiUrl.PatientManagement.Registration.save, data).pipe(
       tap(patientId => (this._patientId = patientId)),
@@ -38,25 +40,21 @@ export class PatientRegistrationService {
   }
 
   getPatientList(): Observable<PatientDropdown[]> {
+    if (this._patientDdl?.length > 0) {
+      return of(this._patientDdl);
+    }
     return this.baseService.get<PatientDropdown[]>(ApiUrl.PatientManagement.Registration.getPatientList).pipe(
+      tap(response => (this._patientDdl = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.loadPatientRegistrationError);
       })
     );
   }
   getAll(queryFilter?: QueryFilterAttribute, value?: string): Observable<PatientRegistration[]> {
-    if (this._patients && this._patients.length > 0) {
-      return of(this._patients);
-    }
     const filter = queryFilter || QueryFilterAttribute.none;
     let url = ApiUrl.PatientManagement.Registration.getAll.replace('{filterBy}', filter.toString());
     url = url + value;
     return this.baseService.get<PatientRegistration[]>(url).pipe(
-      tap(response => {
-        if (queryFilter === QueryFilterAttribute.none) {
-          this._patients = response;
-        }
-      }),
       catchError(err => {
         return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.loadPatientRegistrationError);
       })
@@ -73,8 +71,14 @@ export class PatientRegistrationService {
   delete(id) {
     const url = ApiUrl.PatientManagement.Registration.delete + id;
     return this.baseService.delete(url).pipe(
-      map(() => {
+      map(response => {
+        this._patientDdl = this.removeItemFromCache({
+          itemList: this._patientDdl,
+          filtetColumn: 'value',
+          filterValue: id
+        });
         this.snackBarService.successNotification('Patient', PatientRegistrationConstants.message.success.deletePatientRegistrationMessage);
+        return response;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.deletePatientRegistrationError);
@@ -98,7 +102,16 @@ export class PatientRegistrationService {
   get patientTypes() {
     return this.helperService.getPatientTypes();
   }
+  private updatePatientDropdownOnSave(patientDetails: PatientRegistration) {
+    this._patientDdl = this.updateItemToCache({
+      itemList: this._patientDdl,
+      item: { text: patientDetails?.patientname, value: this._patientId, contact: patientDetails?.contact },
+      filtetColumn: 'value',
+      filterValue: this._patientId
+    });
+  }
   private savePatientToIdentityMembership(data: PatientRegistration) {
+    this.updatePatientDropdownOnSave(data);
     this._patientSaveResponse.patientId = this._patientId;
     this._patientSaveResponse.userMembershipLogin = this.helperService.getPatientLoginCredentials(this._patientId, data.patientname);
     const userRegistration: UserRegistration = {

@@ -7,15 +7,18 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { BillEntityType } from '../model/billEntityType';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
+import { DataCacheHelper } from '@shared/services/data-cache-helper';
 
 @Injectable({ providedIn: 'root' })
-export class BillEntityTypeConfigService {
-  private datas: BillEntityType[];
-  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+export class BillEntityTypeConfigService extends DataCacheHelper {
+  private _itemList: BillEntityType[] = [];
+  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {
+    super();
+  }
   save(data: BillEntityType) {
     return this.baseService.post(ApiUrl.HpmsMasterManagement.billEntityTypeConfig.save, data).pipe(
-      map(() => {
-        this.datas = undefined;
+      tap(etid => {
+        this.updateBillEntityToCache(data, etid);
         this.snackBarService.successNotification('Save Success', GlobalMessageConstants.message.success.saveSuccessFull);
       }),
       catchError(err => {
@@ -24,11 +27,11 @@ export class BillEntityTypeConfigService {
     );
   }
   getAll(): Observable<BillEntityType[]> {
-    if (this.datas) {
-      return of(this.datas);
+    if (this._itemList?.length > 0) {
+      return of(this._itemList);
     }
     return this.baseService.get<BillEntityType[]>(ApiUrl.HpmsMasterManagement.billEntityTypeConfig.getAll).pipe(
-      tap(response => (this.datas = response)),
+      tap(response => (this._itemList = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
@@ -45,8 +48,14 @@ export class BillEntityTypeConfigService {
   delete(id) {
     const url = ApiUrl.HpmsMasterManagement.billEntityTypeConfig.delete.replace('{id}', id);
     return this.baseService.delete(url).pipe(
-      map(() => {
+      map(response => {
+        this._itemList = this.updateItemToCache({
+          itemList: this._itemList,
+          filtetColumn: 'etid',
+          filterValue: id
+        });
         this.snackBarService.successNotification('Bill Entity Type', GlobalMessageConstants.message.success.deleteSuccessFull);
+        return response;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.deleteError);
@@ -63,5 +72,14 @@ export class BillEntityTypeConfigService {
         return this.helperService.catchHttpError(err, '');
       })
     );
+  }
+
+  private updateBillEntityToCache(data: BillEntityType, id: any) {
+    this._itemList = this.updateItemToCache({
+      itemList: this._itemList,
+      item: data,
+      filtetColumn: 'etid',
+      filterValue: id
+    });
   }
 }

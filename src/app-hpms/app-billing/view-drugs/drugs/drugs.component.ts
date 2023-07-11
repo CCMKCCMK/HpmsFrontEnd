@@ -22,7 +22,7 @@ import { forkJoin } from 'rxjs';
   selector: 'hpms-drugs',
   templateUrl: './drugs.component.html',
   styleUrls: ['./drugs.component.scss'],
-  providers: [DrugsService, TaxMasterService, VendorManagementService]
+  providers: [TaxMasterService, VendorManagementService]
 })
 export class DrugsComponent implements OnInit {
   @Input() set dataSource(value: any) {

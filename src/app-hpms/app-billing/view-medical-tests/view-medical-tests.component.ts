@@ -9,8 +9,7 @@ import { concatMap, filter } from 'rxjs/operators';
 @Component({
   selector: 'hpms-view-medical-tests',
   templateUrl: './view-medical-tests.component.html',
-  styleUrls: ['./view-medical-tests.component.scss'],
-  providers: [MedicalTestService]
+  styleUrls: ['./view-medical-tests.component.scss']
 })
 export class ViewMedicalTestsComponent extends BaseFields implements OnInit {
   allGridData: LabMedicalTests[] = [];

@@ -8,15 +8,19 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { PrescriptionManagementConstants } from '../constants/prescription-management.constant';
 import { DrugDosage } from '../model/drug-dosage.model';
+import { DataCacheHelper } from '@shared/services/data-cache-helper';
 @Injectable()
-export class DrugDosageService {
-  private datas: DrugDosage[];
-  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+export class DrugDosageService extends DataCacheHelper {
+  private _itemList: DrugDosage[] = [];
+  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {
+    super();
+  }
   save(data: DrugDosage) {
     return this.baseService.post(ApiUrl.HpmsMasterManagement.drugDosage.save, data).pipe(
-      map(() => {
-        this.datas = undefined;
+      map(savedItemId => {
+        this.updateDrugsToCache(data, savedItemId);
         this.snackBarService.successNotification('Drug Dosage', PrescriptionManagementConstants.message.success.saveDrugDosage);
+        return savedItemId;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, PrescriptionManagementConstants.message.error.saveDrugDosageError);
@@ -24,11 +28,11 @@ export class DrugDosageService {
     );
   }
   getAll(): Observable<DrugDosage[]> {
-    if (this.datas) {
-      return of(this.datas);
+    if (this._itemList?.length > 0) {
+      return of(this._itemList);
     }
     return this.baseService.get<DrugDosage[]>(ApiUrl.HpmsMasterManagement.drugDosage.getAll).pipe(
-      tap(response => (this.datas = response)),
+      tap(response => (this._itemList = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, PrescriptionManagementConstants.message.error.allDrugDosagesFetchError);
       })
@@ -45,11 +49,13 @@ export class DrugDosageService {
   delete(id) {
     const url = ApiUrl.HpmsMasterManagement.drugDosage.delete.replace('{id}', id);
     return this.baseService.delete(url).pipe(
-      map(() => {
+      map(data => {
+        this._itemList = this.removeItemFromCache({ itemList: this._itemList, filtetColumn: 'dosageId', filterValue: id });
         this.snackBarService.successNotification(
           'Drug Dosage',
           PrescriptionManagementConstants.message.success.drugDosageDeleteSuccessFull
         );
+        return data;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, PrescriptionManagementConstants.message.error.drugDosageDeleteError);
@@ -66,5 +72,13 @@ export class DrugDosageService {
         return this.helperService.catchHttpError(err, '');
       })
     );
+  }
+  private updateDrugsToCache(data: DrugDosage, id: any) {
+    this._itemList = this.updateItemToCache({
+      itemList: this._itemList,
+      item: data,
+      filtetColumn: 'dosageId',
+      filterValue: id
+    });
   }
 }

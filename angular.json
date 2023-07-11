@@ -37,6 +37,23 @@
               "node_modules/@webcomponents/webcomponentsjs/webcomponents-bundle.js",
               "node_modules/@clr/icons/clr-icons.min.js"
             ],
+            "allowedCommonJsDependencies": [
+              "angular-formio",
+              "angular-formio-pdf",
+              "handsontable",
+              "core-js",
+              "formiojs",
+              "kjua-svg",
+              "exceljs",
+              "file-saver",
+              "html2canvas",
+              "moment",
+              "angular-calendar",
+              "date-fns",
+              "lodash",
+              "numbro",
+              "pdfmake"
+            ],
             "vendorChunk": true,
             "extractLicenses": false,
             "buildOptimizer": false,
@@ -78,6 +95,10 @@
                   "maximumError": "10kb"
                 }
               ]
+            },
+            "development": {
+              "buildOptimizer": false,
+              "sourceMap": true
             }
           },
           "defaultConfiguration": ""
@@ -91,8 +112,12 @@
           "configurations": {
             "production": {
               "browserTarget": "HpmsFrontEnd:build:production"
+            },
+            "development": {
+              "browserTarget": "HpmsFrontEnd:build:development"
             }
-          }
+          },
+          "defaultConfiguration": "development"
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",

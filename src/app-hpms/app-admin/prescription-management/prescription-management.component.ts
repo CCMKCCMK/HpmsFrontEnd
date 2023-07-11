@@ -37,7 +37,7 @@ export class PrescriptionManagementComponent implements OnInit {
   diseaseColumnDefinition: GridColumns[] = [];
   allBillEntityType: BillEntityType[] = [];
   billEntityTypeColumnDefinition: GridColumns[] = [];
-  editBillEntityTypee: BillEntityType = <BillEntityType>{};
+  editBillEntityType: BillEntityType = <BillEntityType>{};
   operation = '';
   modalId = '';
   constructor(
@@ -130,13 +130,13 @@ export class PrescriptionManagementComponent implements OnInit {
     }
     this.operation = PrescriptionManagementConstants.module.billTypeEntity;
     this.actionType = selectedRow.action;
-    this.editBillEntityTypee = selectedRow.data as BillEntityType;
+    this.editBillEntityType = selectedRow.data as BillEntityType;
     if (selectedRow.action === GlobalMessageConstants.action.delete) {
       this.confirmDialogService
         .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
         .pipe(
           filter(value => value),
-          concatMap(() => this.billEntityTypeConfigService.delete(this.editBillEntityTypee.etid)),
+          concatMap(() => this.billEntityTypeConfigService.delete(this.editBillEntityType.etid)),
           concatMap(() => this.loadAllBillTypeEntityConfig())
         )
         .subscribe();
@@ -169,7 +169,7 @@ export class PrescriptionManagementComponent implements OnInit {
   openBillTypeEntityDialog(isNew): void {
     this.modalId = '';
     if (isNew) {
-      this.editBillEntityTypee = <BillEntityType>{};
+      this.editBillEntityType = <BillEntityType>{};
     }
     this.openModal('billEntity');
   }
@@ -200,6 +200,7 @@ export class PrescriptionManagementComponent implements OnInit {
     }
   }
   private loadAllDrugDosage() {
+    this.allDrugDosageDetails = [];
     return this.drugDosageService.getAll().pipe(
       map(response => {
         this.allDrugDosageDetails = response;
@@ -207,6 +208,7 @@ export class PrescriptionManagementComponent implements OnInit {
     );
   }
   private loadAllDrugFrequency() {
+    this.allDrugFrequency = [];
     return this.drugFrequencyService.getAll().pipe(
       map(response => {
         this.allDrugFrequency = response;
@@ -214,6 +216,7 @@ export class PrescriptionManagementComponent implements OnInit {
     );
   }
   private loadAllDisease() {
+    this.allDisease = [];
     return this.adminDashboardService.getDiseases().pipe(
       map(response => {
         this.allDisease = response;
@@ -221,6 +224,7 @@ export class PrescriptionManagementComponent implements OnInit {
     );
   }
   private loadAllBillTypeEntityConfig() {
+    this.allBillEntityType = [];
     return this.billEntityTypeConfigService.getAll().pipe(
       map(response => {
         this.allBillEntityType = response;

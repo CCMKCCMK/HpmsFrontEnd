@@ -16,8 +16,20 @@
     <div class="header-actions">
       <clr-dropdown>
         <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
+          <clr-icon shape="bell" badge="info"></clr-icon>
+          <span class="badge badge-info notification-badge">2 <span class="clr-sr-only">items in an info
+              badge</span></span>
+        </button>
+        <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
+          <a href="..." clrDropdownItem>About</a>
+        </clr-dropdown-menu>
+      </clr-dropdown>
+    </div>
+    <div class="header-actions">
+      <clr-dropdown>
+        <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
           <clr-icon shape="cog"></clr-icon>
-          <clr-icon shape="caret down"></clr-icon>
+          <!-- <clr-icon shape="caret down"></clr-icon> -->
         </button>
 
         <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">

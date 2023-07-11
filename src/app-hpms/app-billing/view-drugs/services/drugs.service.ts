@@ -6,16 +6,33 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { Drugs } from '../drugs/model/drugs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { DrugsConstants } from '../constants/drugs-constants';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 import { PrescriptionDrugs } from 'app-hpms/commons/model/prescription-drugs.model';
+import { DataCacheHelper } from '@shared/services/data-cache-helper';
 @Injectable({ providedIn: 'root' })
-export class DrugsService {
-  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+export class DrugsService extends DataCacheHelper {
+  private _pharmacyDrugsDdl: InvoiceDropDown[] = [];
+  private _medicineList: InvoiceDropDown[] = [];
+  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {
+    super();
+  }
   saveDrugs(drug: Drugs) {
     return this.baseService.post(ApiUrl.saveDrugs, drug).pipe(
-      tap(() => {
+      tap(drugId => {
+        const text = drug?.drugName + ' at Rack# ' + drug?.rackNumber + ' Expires ' + drug?.expiryDate;
+        this._pharmacyDrugsDdl = this.updateItemToCache({
+          itemList: this._pharmacyDrugsDdl,
+          item: {
+            id: drugId,
+            text: text,
+            displayName: drug.drugName,
+            sellingPrice: drug.sellingPrice
+          },
+          filtetColumn: 'id',
+          filterValue: drugId
+        });
         this.snackBarService.successNotification('Drug', DrugsConstants.message.success.drugsSavedMessage);
       }),
       catchError(err => {
@@ -34,14 +51,22 @@ export class DrugsService {
     );
   }
   loadMedicines(): Observable<InvoiceDropDown[]> {
+    if (this._medicineList?.length > 0) {
+      return of(this._medicineList);
+    }
     return this.baseService.get<InvoiceDropDown[]>(ApiUrl.MedicineList.all).pipe(
+      tap(response => (this._medicineList = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);
       })
     );
   }
   loadDrugsDdl(): Observable<InvoiceDropDown[]> {
+    if (this._pharmacyDrugsDdl?.length > 0) {
+      return of(this._pharmacyDrugsDdl);
+    }
     return this.baseService.get<InvoiceDropDown[]>(ApiUrl.getDrugsDropDown).pipe(
+      tap(response => (this._pharmacyDrugsDdl = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);
       })
@@ -67,8 +92,14 @@ export class DrugsService {
   }
   deleteDrug(drugId) {
     return this.baseService.delete(ApiUrl.deleteDrug + drugId).pipe(
-      map(() => {
+      map(response => {
+        this._pharmacyDrugsDdl = this.removeItemFromCache({
+          itemList: this._pharmacyDrugsDdl,
+          filtetColumn: 'id',
+          filterValue: drugId
+        });
         this.snackBarService.successNotification('Drug', DrugsConstants.message.success.drugDeleteMessage);
+        return response;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugDeleteError);

@@ -4,15 +4,47 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { map, catchError, tap } from 'rxjs/operators';
 import { HelperService } from '@shared/services/helper.service';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { Role } from '../admin/role/Role';
 import { Disease } from '../prescription-management/disease/Disease';
 import { UserRegistration } from '../admin/user-registration/user-registration';
+import { DataCacheHelper } from '@shared/services/data-cache-helper';
 @Injectable({ providedIn: 'root' })
-export class AdminDashboardService {
+export class AdminDashboardService extends DataCacheHelper {
   private _allUsers: UserRegistration[] = [];
-  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
+  private _itemList: Disease[] = [];
+  constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {
+    super();
+  }
+  saveDisease(disease: Disease) {
+    return this.baseService.post(ApiUrl.saveDiagonistics, disease).pipe(
+      map(savedId => {
+        this.updateDiseaseToCache(disease, savedId);
+        this.snackBarService.successNotificationUniversel(
+          { key: 'admin.admin.message.head.disease' },
+          { key: 'admin.admin.message.success.saveDisease' }
+        );
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, 'admin.admin.message.error.saveDiseaseError');
+      })
+    );
+  }
 
+  saveUser(userRegistration: UserRegistration) {
+    userRegistration.dateOfBirth = this.helperService.parseDate(userRegistration.dateOfBirth);
+    return this.baseService.post(ApiUrl.saveUserToMembershipIdentity, userRegistration).pipe(
+      map(() => {
+        this.snackBarService.successNotificationUniversel(
+          { key: 'admin.admin.message.head.user' },
+          { key: 'admin.admin.message.success.saveUser' }
+        );
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, 'admin.admin.message.error.saveUserError');
+      })
+    );
+  }
   deleteUser(loginEmailId: string) {
     const url = ApiUrl.deleteUser + loginEmailId;
     return this.baseService.delete(url).pipe(
@@ -29,11 +61,17 @@ export class AdminDashboardService {
   }
   deleteDisease(id) {
     return this.baseService.delete(ApiUrl.deleteDiagonistics + id).pipe(
-      map(() => {
+      map(response => {
+        this._itemList = this.updateItemToCache({
+          itemList: this._itemList,
+          filtetColumn: 'diseaseId',
+          filterValue: id
+        });
         this.snackBarService.successNotificationUniversel(
           { key: 'admin.admin.message.head.disease' },
           { key: 'admin.admin.message.success.diseaseSuccessFull' }
         );
+        return response;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, 'admin.admin.message.error.diseaseError');
@@ -48,6 +86,9 @@ export class AdminDashboardService {
     );
   }
   getDiseases(): Observable<Disease[]> {
+    if (this._itemList?.length > 0) {
+      return of(this._itemList);
+    }
     return this.baseService.get<Disease[]>(ApiUrl.getAllDiagnostics).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, 'admin.admin.message.error.allDiseasesFetchError');
@@ -71,5 +112,14 @@ export class AdminDashboardService {
   }
   get users() {
     return this._allUsers;
+  }
+
+  private updateDiseaseToCache(data: Disease, id: any) {
+    this._itemList = this.updateItemToCache({
+      itemList: this._itemList,
+      item: data,
+      filtetColumn: 'diseaseId',
+      filterValue: id
+    });
   }
 }

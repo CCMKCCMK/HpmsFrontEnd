@@ -10,8 +10,7 @@ import { BillEntityTypeConfigService } from './service/bill-entity-type-config.s
 @Component({
   selector: 'hpms-bill-entity-type-config',
   templateUrl: './bill-entity-type-config.component.html',
-  styleUrls: ['./bill-entity-type-config.component.scss'],
-  providers: [BillEntityTypeConfigService]
+  styleUrls: ['./bill-entity-type-config.component.scss']
 })
 export class BillEntityTypeConfigComponent implements OnInit {
   formGroup: UntypedFormGroup;

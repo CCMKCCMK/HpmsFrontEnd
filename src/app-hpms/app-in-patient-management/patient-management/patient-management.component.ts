@@ -19,7 +19,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
   selector: 'hpms-patient-management',
   templateUrl: './patient-management.component.html',
   styleUrls: ['./patient-management.component.scss'],
-  providers: [PatientRegistrationService, PatientCardPrintHelperService]
+  providers: [PatientCardPrintHelperService]
 })
 export class PatientManagementComponent extends BaseFields implements OnInit {
   allGridData: PatientRegistration[] = [];

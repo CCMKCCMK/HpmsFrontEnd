@@ -76,6 +76,6 @@
 </hpms-sliding-modal>
 <hpms-sliding-modal [modalId]="'billEntity'" [displayModal]="modalId === 'billEntity'" [modalTitle]="'Bill Entity'"
   [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
-  <hpms-bill-entity-type-config *ngIf="modalId === 'billEntity'">
+  <hpms-bill-entity-type-config [dataSource]="editBillEntityType" *ngIf="modalId === 'billEntity'">
   </hpms-bill-entity-type-config>
 </hpms-sliding-modal>

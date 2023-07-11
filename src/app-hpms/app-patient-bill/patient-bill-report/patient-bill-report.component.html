@@ -17,7 +17,8 @@
 <div class="clr-row" *ngIf="showAddBill">
     <div class="clr-col-md-12">
         <clr-toggle-wrapper class="pull-right">
-            <input type="checkbox" clrToggle name="showNewBill" (change)="addNewBill($event)" />
+            <input type="checkbox" clrToggle name="showNewBill" [(ngModel)]="showNewBill"
+                [ngModelOptions]="{ standalone: true }" (change)="addNewBill($event)" />
             <label>Add New Bill</label>
         </clr-toggle-wrapper>
     </div>

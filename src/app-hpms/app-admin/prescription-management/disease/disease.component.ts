@@ -1,16 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Disease } from './Disease';
-import { AdminService } from 'app-hpms/app-admin/services/admin.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 
 @Component({
   selector: 'hpms-disease',
   templateUrl: './disease.component.html',
-  styleUrls: ['./disease.component.scss'],
-  providers: [AdminService]
+  styleUrls: ['./disease.component.scss']
 })
 export class DiseaseComponent implements OnInit {
   formGroup: UntypedFormGroup;
@@ -21,7 +20,7 @@ export class DiseaseComponent implements OnInit {
   }
   constructor(
     private formBuilder: UntypedFormBuilder,
-    private adminService: AdminService,
+    private adminDashboardService: AdminDashboardService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.prescriptionManagement);
@@ -52,7 +51,7 @@ export class DiseaseComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.adminService.saveDisease(disease).subscribe(() => {
+    this.adminDashboardService.saveDisease(disease).subscribe(() => {
       if (disease.diseaseId === 0) {
         this.data = {} as Disease;
         this.createForm();

@@ -24,7 +24,7 @@ import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-ma
   selector: 'hpms-online-booking',
   templateUrl: './online-booking.component.html',
   styleUrls: ['./online-booking.component.scss'],
-  providers: [BookingService, PatientRegistrationService, PatientCardPrintHelperService]
+  providers: [BookingService, PatientCardPrintHelperService]
 })
 export class OnlineBookingComponent implements OnInit {
   formGroup: UntypedFormGroup;

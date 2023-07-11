@@ -21,7 +21,7 @@ import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-prin
   selector: 'hpms-edit-patient-lab-test-booking',
   templateUrl: './edit-patient-lab-test-booking.component.html',
   styleUrls: ['./edit-patient-lab-test-booking.component.scss'],
-  providers: [PatientLabTestBookingService, PatientRegistrationService, PatientCardPrintHelperService]
+  providers: [PatientLabTestBookingService, PatientCardPrintHelperService]
 })
 export class EditPatientLabTestBookingComponent implements OnInit {
   formGroup: UntypedFormGroup;

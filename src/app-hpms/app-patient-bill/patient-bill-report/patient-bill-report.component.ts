@@ -125,7 +125,7 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
     });
   }
   private resetBillDefault() {
-    this._showNewBill = false;
+    this.showNewBill = false;
     this._displayIntrimBillItems = false;
   }
 }
