@@ -62,7 +62,7 @@ export class AdminDashboardService extends DataCacheHelper {
   deleteDisease(id) {
     return this.baseService.delete(ApiUrl.deleteDiagonistics + id).pipe(
       map(response => {
-        this._itemList = this.updateItemToCache({
+        this._itemList = this.removeItemFromCache({
           itemList: this._itemList,
           filtetColumn: 'diseaseId',
           filterValue: id

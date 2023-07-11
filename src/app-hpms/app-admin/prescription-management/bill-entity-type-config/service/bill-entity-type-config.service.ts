@@ -49,7 +49,7 @@ export class BillEntityTypeConfigService extends DataCacheHelper {
     const url = ApiUrl.HpmsMasterManagement.billEntityTypeConfig.delete.replace('{id}', id);
     return this.baseService.delete(url).pipe(
       map(response => {
-        this._itemList = this.updateItemToCache({
+        this._itemList = this.removeItemFromCache({
           itemList: this._itemList,
           filtetColumn: 'etid',
           filterValue: id
