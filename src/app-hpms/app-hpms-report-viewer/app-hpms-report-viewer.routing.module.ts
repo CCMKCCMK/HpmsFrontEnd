@@ -4,6 +4,8 @@ import { LaboratoryReportHomeComponent } from './app-laboratory-report/laborator
 import { PatientReportHomeComponent } from './app-patient-report/patient-report-home/patient-report-home.component';
 import { PharmacyReportHomeComponent } from './app-pharmacy-report/pharmacy-report-home/pharmacy-report-home.component';
 import { ReportViewerHomeComponent } from './report-viewer-home/report-viewer-home.component';
+import { PurchaseReportComponent } from './app-pharmacy-report/purchase-report/purchase-report.component';
+import { SalesReportComponent } from './app-pharmacy-report/sales-report/sales-report.component';
 
 export const ReportviewerRouting: Routes = [
   {
@@ -17,7 +19,9 @@ export const ReportviewerRouting: Routes = [
       },
       { path: 'pharmacyReport', component: PharmacyReportHomeComponent },
       { path: 'laboratoryReport', component: LaboratoryReportHomeComponent },
-      { path: 'patientReport', component: PatientReportHomeComponent }
+      { path: 'patientReport', component: PatientReportHomeComponent },
+      { path: 'purchaseReport', component: PurchaseReportComponent },
+      { path: 'salesReport', component: SalesReportComponent }
     ]
   }
 ];

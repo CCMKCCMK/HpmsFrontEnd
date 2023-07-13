@@ -48,6 +48,14 @@ export class PurchaseOrderService {
       })
     );
   }
+  getPurchaseItemsByDate(date: string): Observable<PurchaseOrderMaster[]> {
+    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.purchaseReport + date;
+    return this.baseService.get<PurchaseOrderMaster[]>(uri).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
+      })
+    );
+  }
   getAllDetails(poId: number): Observable<PurchaseOrderDetails[]> {
     const uri = ApiUrl.PurchaseOrder.PurchaseOrderDetails.all + poId;
     return this.baseService.get<PurchaseOrderDetails[]>(uri).pipe(

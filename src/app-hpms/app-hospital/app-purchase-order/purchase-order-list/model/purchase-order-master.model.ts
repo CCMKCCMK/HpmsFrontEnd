@@ -2,6 +2,7 @@ export interface PurchaseOrderMaster {
   poid: number;
   orderid: string;
   vendorid: number;
+  vendorName?: string;
   orderdate: Date;
   item: string;
   comments: string;

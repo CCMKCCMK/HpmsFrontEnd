@@ -9,13 +9,17 @@ import { ClarityModule } from '@clr/angular';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
+import { PurchaseReportComponent } from './purchase-report/purchase-report.component';
+import { SalesReportComponent } from './sales-report/sales-report.component';
 @NgModule({
   declarations: [
     PharmacyPeriodicReportComponent,
     MedicineExpiryReportComponent,
     MedicineStockReportComponent,
     PharmacyReportHomeComponent,
-    PharmacyRackReportComponent
+    PharmacyRackReportComponent,
+    PurchaseReportComponent,
+    SalesReportComponent
   ],
   imports: [CommonModule, FormsModule, ClarityModule, CustomControlsModule, TranslateModule]
 })

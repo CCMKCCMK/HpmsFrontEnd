@@ -107,7 +107,7 @@ export class DrugsService extends DataCacheHelper {
     );
   }
 
-  getGridSettings() {
+  getGridSettings(): Observable<any> {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, '');

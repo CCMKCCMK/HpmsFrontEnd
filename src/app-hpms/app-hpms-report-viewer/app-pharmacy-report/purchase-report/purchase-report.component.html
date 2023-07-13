@@ -1,0 +1,54 @@
+<div class="clr-row">
+    <div class="clr-col-lg-12 clr-col-md-12 clr-col-12">
+        <div class="card">
+            <div class="card-header">
+                <clr-icon *ngIf="purchaseOrders.length > 0" shape="export" title="Export Report to Excel"
+                    (click)="exportToExcel()"></clr-icon>
+            </div>
+            <div class="card-block">
+                <div class="card-text">
+                    <div class="clr-row">
+                        <div class="clr-col-md-9">
+                            <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Purchase Date'"
+                                [selectedDate]="selectedDate"
+                                (dateChange)="onSelectedDateChange($event)"></hpms-custom-date-picker>
+                        </div>
+                        <div class="clr-col-md-3">
+                            <button class="btn btn-primary search-button-margin" (click)="searchClick()">
+                                <clr-icon shape="search"></clr-icon> Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="clr-row">
+    <div class="clr-col-md-12">
+        <clr-stack-view *ngIf="purchaseOrders.length > 0">
+            <clr-stack-header>
+                <button class="stack-action btn btn-sm btn-link" (click)="resetStackView()" type="button">Reset</button>
+            </clr-stack-header>
+            <clr-stack-block #lazyBlock [clrSbExpandable]="true"
+                *ngFor="let purchaseOrder of purchaseOrders; let idx = index"
+                (clrSbExpandedChange)="fetchChildren(purchaseOrder)" [clrStackViewLevel]="1">
+                <clr-stack-label>Vendor Name : {{purchaseOrder.vendorName}}</clr-stack-label>
+                <clr-stack-content> Quantity : {{purchaseOrder.totalquantity}}</clr-stack-content>
+                <clr-stack-content> Total Price : {{purchaseOrder.subtotal}}</clr-stack-content>
+
+                <clr-stack-block *ngIf="purchaseOrderDetails.length == 0" [clrStackViewLevel]="2">
+                    <clr-spinner clrAssertive clrInline>
+                        Loading...
+                    </clr-spinner>
+                </clr-stack-block>
+
+                <clr-stack-block *ngFor="let child of purchaseOrderDetails; let i = index" [clrStackViewLevel]="2">
+                    <clr-stack-label>Medicine Name : {{child.drugname}}</clr-stack-label>
+                    <clr-stack-content> Batch # : {{child.batchno}} </clr-stack-content>
+                    <clr-stack-content> Quantity : {{child.quantity}}</clr-stack-content>
+                </clr-stack-block>
+            </clr-stack-block>
+        </clr-stack-view>
+    </div>
+</div>

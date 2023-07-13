@@ -380,6 +380,7 @@ export const ApiUrl = {
     },
     PurchaseOrderMaster: {
       all: 'purchaseOrderMaster/all/',
+      purchaseReport: 'purchaseOrderMaster/purchaseReport/',
       save: 'purchaseOrderMaster/save',
       get: 'purchaseOrderMaster/get/',
       delete: 'purchaseOrderMaster/delete/'
