@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { HpmsHubAdapter } from '@shared/hpms-hub-adapter/hpms-hub-adapter';
 import { ChatService } from '@shared/services/chat.service';
 import { HelperService } from '@shared/services/helper.service';
@@ -11,7 +11,8 @@ import { concatMap } from 'rxjs/operators';
 @Component({
   selector: 'hpms-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent implements OnInit {
   chatEnabled = false;

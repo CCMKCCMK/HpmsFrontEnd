@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
@@ -19,6 +19,7 @@ import { PatientIntrimBillService } from '../services/patient-intrim-bill.servic
   selector: 'hpms-patient-bill-edit',
   templateUrl: './patient-bill-edit.component.html',
   styleUrls: ['./patient-bill-edit.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [PatientIntrimBillService, BillEntityTypeConfigService, PatientIntrimBillPrintService]
 })
 export class PatientBillEditComponent implements OnInit {

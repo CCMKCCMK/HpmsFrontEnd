@@ -1,9 +1,11 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { LoaderService } from '../services/loader.service';
+import { Observable } from 'rxjs';
 @Component({
   selector: 'hpms-loader',
   templateUrl: './loader.component.html',
-  styleUrls: ['./loader.component.scss']
+  styleUrls: ['./loader.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoaderComponent implements OnInit {
   _isVisible = false;
@@ -17,5 +19,8 @@ export class LoaderComponent implements OnInit {
   }
   get isVisible(): boolean {
     return this._isVisible;
+  }
+  get displayLoader(): Observable<boolean> {
+    return this.loaderService.displayLoader$;
   }
 }

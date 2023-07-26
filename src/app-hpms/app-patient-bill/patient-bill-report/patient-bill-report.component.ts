@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import { Extension } from '@shared/extensions/extension';
 import { ExcelService } from '@shared/services/excel.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
@@ -15,7 +15,8 @@ import { EventEmitter } from 'stream';
   selector: 'hpms-patient-bill-report',
   templateUrl: './patient-bill-report.component.html',
   styleUrls: ['./patient-bill-report.component.scss'],
-  providers: [PatientIntrimBillService]
+  providers: [PatientIntrimBillService],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PatientBillReportComponent extends BaseFields implements OnInit {
   selectedAppointmentDate: string = '';

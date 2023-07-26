@@ -15,7 +15,7 @@ describe('LoaderService', () => {
 
   it('should show loader', () => {
     let isVisible = false;
-    service.loaderState$.subscribe(value => {
+    service.displayLoader$.subscribe(value => {
       isVisible = value;
     });
     service.show();
@@ -24,7 +24,7 @@ describe('LoaderService', () => {
 
   it('should hide loader', () => {
     let isVisible = true;
-    service.loaderState$.subscribe(value => {
+    service.displayLoader$.subscribe(value => {
       isVisible = value;
     });
     service.httpCallCount = 1;
@@ -34,7 +34,7 @@ describe('LoaderService', () => {
 
   it('should not hide loader', () => {
     let isVisible = true;
-    service.loaderState$.subscribe(value => {
+    service.displayLoader$.subscribe(value => {
       isVisible = value;
     });
     service.httpCallCount = 2;

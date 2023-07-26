@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { HeaderMenuService } from 'app-hpms/app-layout/services/header-menu.service';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
@@ -8,7 +8,8 @@ import { MenuService } from 'app-hpms/services/menu.service';
 @Component({
   selector: 'hpms-billing-home',
   templateUrl: './billing-home.component.html',
-  styleUrls: ['./billing-home.component.scss']
+  styleUrls: ['./billing-home.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BillingHomeComponent implements OnInit {
   toolBarItems: RouteData[] = [];
