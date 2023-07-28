@@ -11,8 +11,7 @@ import { concatMap } from 'rxjs/operators';
 @Component({
   selector: 'hpms-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
   chatEnabled = false;

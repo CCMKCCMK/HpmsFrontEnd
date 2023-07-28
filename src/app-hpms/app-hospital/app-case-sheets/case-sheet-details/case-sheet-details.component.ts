@@ -7,6 +7,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PatientCaseSheetConstant } from '../constants/patient-case-sheet.constant';
 import { PatientCaseSheetDetails } from '../models/patient-case-sheet-details.model';
 import { PatientCaseSheetDetailsService } from './service/patient-case-sheet-details.service';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 
 @Component({
   selector: 'hpms-case-sheet-details',
@@ -76,12 +77,10 @@ export class CaseSheetDetailsComponent {
       this.formGroup.reset(this.formGroup.value);
     });
   }
-  // documentDateChange($event) {
-  //   this.selectedDocumentDate = $event;
-  //   if (this.formGroup?.controls) {
-  //     this.formGroup.controls['leafDate'].setValue($event);
-  //   }
-  // }
+
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
+  }
 
   uploadDateChange($event) {
     this.selectedUploadDate = $event;

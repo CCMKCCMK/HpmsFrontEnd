@@ -123,6 +123,9 @@ export class PatientRegistrationComponent implements OnInit {
   get patientId(): number {
     return this.data?.patientid;
   }
+  get patientName(): string {
+    return this.data?.patientname;
+  }
   downloadQrCode() {
     this.patientCardPrintHelperService.printSingleCard(this.data, PrintAction.open);
   }

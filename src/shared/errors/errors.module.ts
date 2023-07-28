@@ -7,10 +7,9 @@ import { ServerErrorsInterceptor } from './server-errors-interceptor/server-erro
 import { ErrorRoutingModule } from './errors-routing/errors-routing.module';
 import { ErrorsComponent } from './errors.component/errors.component';
 import { PageNotfoundComponent } from './page-notfound/page-notfound.component';
-import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
-  imports: [CommonModule, RouterModule, ErrorRoutingModule, TranslateModule],
+  imports: [CommonModule, RouterModule, ErrorRoutingModule],
   declarations: [ErrorsComponent, PageNotfoundComponent],
   providers: [
     {

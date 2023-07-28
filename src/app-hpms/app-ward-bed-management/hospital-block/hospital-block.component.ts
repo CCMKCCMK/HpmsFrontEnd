@@ -13,6 +13,7 @@ import { HospitalBlockService } from './services/hospital-block.service';
   providers: [HospitalBlockService]
 })
 export class HospitalBlockComponent extends BaseFields implements OnInit {
+  contextMenuItems = [];
   allGridData: HospitalBlock[] = [];
   editItem: HospitalBlock = <HospitalBlock>{};
   displayModal: boolean = false;

@@ -4,7 +4,7 @@
       <div class="clr-col-md-12">
         <br />
         <br />
-        <hpms-hospital-header></hpms-hospital-header>
+        <!-- <hpms-hospital-header></hpms-hospital-header> -->
       </div>
     </div>
     <div class="clr-row">
@@ -15,13 +15,15 @@
     </div>
     <div class="clr-row">
       <div class="clr-col-md-12">
-        <formio [options]="formBuilderOptions" [form]="reportFormData" [viewOnly]="true" [submission]="reportFormSubmission"></formio>
+        <formio [options]="formBuilderOptions" [form]="reportFormData" [viewOnly]="true"
+          [submission]="reportFormSubmission"></formio>
       </div>
     </div>
   </div>
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12 pull-right">
-    <hpms-print-item [section]="'printElement'" (sectionChange)="afterPrint()" [fileNameWithExt]="'report.pdf'"></hpms-print-item>
+    <hpms-print-item [section]="'printElement'" (sectionChange)="afterPrint()"
+      [fileNameWithExt]="'report.pdf'"></hpms-print-item>
   </div>
 </div>

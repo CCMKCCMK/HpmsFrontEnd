@@ -8,8 +8,7 @@ import { MenuService } from 'app-hpms/services/menu.service';
 @Component({
   selector: 'hpms-billing-home',
   templateUrl: './billing-home.component.html',
-  styleUrls: ['./billing-home.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./billing-home.component.scss']
 })
 export class BillingHomeComponent implements OnInit {
   toolBarItems: RouteData[] = [];

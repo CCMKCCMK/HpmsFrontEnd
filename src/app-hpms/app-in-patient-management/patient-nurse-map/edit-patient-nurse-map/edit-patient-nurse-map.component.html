@@ -52,7 +52,7 @@
             <input placeholder="Scheduled Hours" type="number" formControlName="scheduledhours" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['scheduledhours'].valid && formGroup.controls['scheduledhours'].touched">
-                {{ getErrorMessage() | translate }}
+                {{ getErrorMessage() }}
             </span>
         </div>
     </div>

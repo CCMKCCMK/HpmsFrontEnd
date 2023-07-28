@@ -13,13 +13,13 @@ import { PharmacyHeaderComponent } from './headers/pharmacy-header/pharmacy-head
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { FormioModule } from 'angular-formio';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
 import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
-import { TranslateModule } from '@ngx-translate/core';
 import { PatientLabTestBookingComponent } from './patient-lab-test-booking/patient-lab-test-booking.component';
 import { EditPatientLabTestBookingComponent } from './patient-lab-test-booking/edit-patient-lab-test-booking/edit-patient-lab-test-booking.component';
 import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
 import { AppInPatientManagementModule } from 'app-hpms/app-in-patient-management/app-in-patient-management.module';
+import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
+import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-printing.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -34,8 +34,8 @@ const modules = [
   CustomControlsModule,
   AppHospitalRoutingModule,
   AppAdminModule,
-  AppHpmsQrCodeModule,
-  TranslateModule,
+  ThermalPrintingModule,
+  AppBillingModule,
   AppInPatientManagementModule
 ];
 const components = [

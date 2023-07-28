@@ -4,8 +4,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
   selector: 'hpms-dashboard-home',
   templateUrl: './dashboard-home.component.html',
-  styleUrls: ['./dashboard-home.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./dashboard-home.component.scss']
 })
 export class DashboardHomeComponent implements OnInit {
   constructor(private headerMenuService: HeaderMenuService) {}

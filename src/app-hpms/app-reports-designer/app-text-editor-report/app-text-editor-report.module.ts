@@ -8,7 +8,6 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { TextEditorReportComponent } from './text-editor-report-list/text-editor-report/text-editor-report.component';
 import { TextEditorReportListComponent } from './text-editor-report-list/text-editor-report-list.component';
-import { TranslateModule } from '@ngx-translate/core';
 
 const modules = [
   CommonModule,
@@ -16,8 +15,7 @@ const modules = [
   ReactiveFormsModule,
   CustomControlsModule,
   AppRichTextEditorModule,
-  AppTextEditorReportRoutingModule,
-  TranslateModule
+  AppTextEditorReportRoutingModule
 ];
 
 @NgModule({

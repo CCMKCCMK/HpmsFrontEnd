@@ -15,7 +15,6 @@ import { HospitalReportDesignerViewComponent } from './hpms-reports-designer/hos
 import { AppReportDesignerRoutingModule } from './app-report-designer.routing.module';
 import { FormPdfExportComponent } from './hpms-reports-designer/form-pdf-export/form-pdf-export.component';
 import { AngularFormioPdfModule } from 'angular-formio-pdf';
-import { TranslateModule } from '@ngx-translate/core';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -26,7 +25,7 @@ const modules = [
   AngularFormioPdfModule,
   CustomControlsModule,
   AppReportDesignerRoutingModule,
-  TranslateModule
+  AppLayoutModule
 ];
 const components = [
   HpmsReportsDesignerComponent,

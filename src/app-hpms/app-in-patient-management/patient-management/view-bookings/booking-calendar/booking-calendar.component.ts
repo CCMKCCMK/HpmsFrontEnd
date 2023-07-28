@@ -23,7 +23,7 @@ const colors: any = {
 
 @Component({
   selector: 'hpms-booking-calendar',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  ,
   templateUrl: './booking-calendar.component.html',
   styleUrls: ['./booking-calendar.component.scss']
 })

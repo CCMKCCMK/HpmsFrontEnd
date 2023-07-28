@@ -10,7 +10,6 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { AppPurchaseOrderRoutingModule } from './app-purchase-order-routing.module';
 import { PurchaseOrderDetailsComponent } from './purchase-order-list/purchase-order-details/purchase-order-details.component';
 import { PurchaseOrderDetailListComponent } from './purchase-order-list/purchase-order-detail-list/purchase-order-detail-list.component';
-import { TranslateModule } from '@ngx-translate/core';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 const modules = [
   CommonModule,
@@ -18,8 +17,7 @@ const modules = [
   ReactiveFormsModule,
   CustomControlsModule,
   AppRichTextEditorModule,
-  AppPurchaseOrderRoutingModule,
-  TranslateModule
+  AppPurchaseOrderRoutingModule
 ];
 @NgModule({
   declarations: [

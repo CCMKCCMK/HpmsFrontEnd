@@ -10,18 +10,9 @@ import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { UserMappingService } from './services/user-mapping.service';
 import { UserRoleMappingService } from './services/user-role-mapping.service';
 import { UserScreenPermissionComponent } from './components/user-screen-permission/user-screen-permission.component';
-import { TranslateModule } from '@ngx-translate/core';
 import { RoleScreenPermissionComponent } from './components/role-screen-permission/role-screen-permission.component';
 
-const modules = [
-  CommonModule,
-  FormsModule,
-  ReactiveFormsModule,
-  CustomControlsModule,
-  AppLayoutModule,
-  AppPermissionRoutingModule,
-  TranslateModule
-];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppPermissionRoutingModule];
 @NgModule({
   declarations: [
     UserPermissionMappingComponent,

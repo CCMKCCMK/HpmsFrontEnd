@@ -175,11 +175,6 @@ export class PrescriptionTemplateComponent implements OnInit {
       })
     );
   }
-  openNewDrugFrequency() {
-    this._modalId = '';
-    this.openModal('frequencyModal');
-  }
-
   get hasData() {
     return this.allDrugs && this.allDrugs.length > 0 && this.allFrequency && this.allFrequency.length > 0;
   }
@@ -195,11 +190,6 @@ export class PrescriptionTemplateComponent implements OnInit {
       }
     }
     return this.formGroup.valid && allRows && isValidItem ? undefined : 'disabled';
-  }
-  private openModal(modalId: string) {
-    setTimeout(() => {
-      this._modalId = modalId;
-    }, 300);
   }
   private resetEntryAfterAdd() {
     this.quantity = 0;

@@ -8,11 +8,10 @@ import { DoctorServiceMapComponent } from './doctor-service-map/doctor-service-m
 import { EditDoctorServiceMapComponent } from './doctor-service-map/edit-doctor-service-map/edit-doctor-service-map.component';
 import { AppDoctorRoutingModule } from './app-doctor.routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { ManageDoctorsComponent } from './manage-doctors/manage-doctors.component';
 
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, TranslateModule, AppDoctorRoutingModule];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppDoctorRoutingModule];
 const components = [
   DoctorManagementComponent,
   DoctorScheduleComponent,

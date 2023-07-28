@@ -36,6 +36,7 @@ export class EditPatientLabTestBookingComponent implements OnInit {
   data: PatientLabTestBooking = <PatientLabTestBooking>{};
   private _showThermalPrint = false;
   private _thermalPrintData: ThermalPrintData;
+  private _bookingSaved = false;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -73,6 +74,7 @@ export class EditPatientLabTestBookingComponent implements OnInit {
     this.bookingStatusList = this.patientLabTestBookingService.getLabBookingStatus();
   }
   editLabTestBookingForm() {
+    this._bookingSaved = true;
     this.selectedDoctorValue = this.data?.doctortoconsult;
     this.selectedBookingValue = this.data?.bookingstatus ? this.data?.bookingstatus : 'confirmed';
     this.selectedPatientValue = this.data.patientid || -1;
@@ -104,6 +106,14 @@ export class EditPatientLabTestBookingComponent implements OnInit {
     const patient = this.allPatients?.find(x => x?.value === this.selectedPatientValue);
     return this.data?.patientName || patient?.text;
   }
+
+  get hasPatientToken(): boolean {
+    return this.data?.bookingid > 0 || this._bookingSaved;
+  }
+  //Input for patient Intrim Bills
+  get patientId(): number {
+    return this.data?.patientid;
+  }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
@@ -119,13 +129,17 @@ export class EditPatientLabTestBookingComponent implements OnInit {
     }
   }
   onSubmit(patientBooking: PatientLabTestBooking) {
+    this._bookingSaved = false;
     if (this.data && this.data.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
     }
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }
-    this.patientLabTestBookingService.savePatient(patientBooking).subscribe(() => this.closeEdit.emit(true));
+    this.patientLabTestBookingService.savePatient(patientBooking).subscribe(() => {
+      this._bookingSaved = true;
+      this.closeEdit.emit(true);
+    });
   }
 
   onModalClose($event) {

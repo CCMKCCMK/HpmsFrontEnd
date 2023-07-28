@@ -12,7 +12,7 @@ import { InventoryDetailsComponent } from './inventory-details/inventory-details
 import { AppInventoryRoutingModule } from './app-inventory.routing.module';
 import { LicenseEntriesComponent } from './view-license-registrations/license-entries/license-entries.component';
 import { ViewLicenseRegistrationsComponent } from './view-license-registrations/view-license-registrations.component';
-import { TranslateModule } from '@ngx-translate/core';
+
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 const modules = [
   CommonModule,
@@ -21,7 +21,6 @@ const modules = [
   CustomControlsModule,
   AppLayoutModule,
   AppInventoryRoutingModule,
-  TranslateModule,
   AppRichTextEditorModule
 ];
 @NgModule({

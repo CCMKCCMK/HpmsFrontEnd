@@ -1,40 +1,38 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>{{'admin.admin.taxMaster.label.taxName' | translate}}</label>
+      <label>{{'admin.admin.taxMaster.label.taxName' }}</label>
     </div>
     <div class="clr-col-md-8">
-      <input placeholder="{{'admin.admin.taxMaster.label.taxName' | translate}}" type="text"
-        formControlName="taxName" />
+      <input placeholder="{{'admin.admin.taxMaster.label.taxName' }}" type="text" formControlName="taxName" />
       <span class="required-validation"
         *ngIf="!formGroup.controls['taxName'].valid && formGroup.controls['taxName'].touched">
-        {{ getErrorMessage() | translate }}
+        {{ getErrorMessage() }}
       </span>
     </div>
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>{{'admin.admin.taxMaster.label.taxDescription' | translate}}</label>
+      <label>{{'admin.admin.taxMaster.label.taxDescription' }}</label>
     </div>
     <div class="clr-col-md-8">
-      <input placeholder="{{'admin.admin.taxMaster.label.taxDescription' | translate}}" type="text"
+      <input placeholder="{{'admin.admin.taxMaster.label.taxDescription' }}" type="text"
         formControlName="taxDescription" />
       <span class="required-validation"
         *ngIf="!formGroup.controls['taxDescription'].valid && formGroup.controls['taxDescription'].touched">
-        {{ getErrorMessage() | translate}}
+        {{ getErrorMessage() }}
       </span>
     </div>
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>{{'admin.admin.taxMaster.label.percentage' | translate}}</label>
+      <label>{{'admin.admin.taxMaster.label.percentage' }}</label>
     </div>
     <div class="clr-col-md-8">
-      <input placeholder="{{'admin.admin.taxMaster.label.percentage' | translate}}" type="number"
-        formControlName="percentage" />
+      <input placeholder="{{'admin.admin.taxMaster.label.percentage' }}" type="number" formControlName="percentage" />
       <span class="required-validation"
         *ngIf="!formGroup.controls['percentage'].valid && formGroup.controls['percentage'].touched">
-        {{ getErrorMessage() | translate}}
+        {{ getErrorMessage() }}
       </span>
     </div>
   </div>
@@ -51,7 +49,7 @@
   <div class="clr-row">
     <div class="clr-col-md-12">
       <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+        <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' }}
       </button>
     </div>
   </div>

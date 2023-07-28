@@ -7,8 +7,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
   selector: 'hpms-ward-home',
   templateUrl: './ward-home.component.html',
-  styleUrls: ['./ward-home.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./ward-home.component.scss']
 })
 export class WardHomeComponent implements OnInit {
   toolBarItems: RouteData[] = [];

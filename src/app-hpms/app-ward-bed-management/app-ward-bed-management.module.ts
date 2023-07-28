@@ -11,7 +11,6 @@ import { PatientBedMapComponent } from './patient-bed-map/patient-bed-map.compon
 import { EditPatientBedMapComponent } from './patient-bed-map/edit-patient-bed-map/edit-patient-bed-map.component';
 import { WardHomeComponent } from './ward-home/ward-home.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { AppWardBedManagementRoutingModule } from './app-ward-bed-management.routing.module';
@@ -32,7 +31,6 @@ const modules = [
   CustomControlsModule,
   AppLayoutModule,
   AppWardBedManagementRoutingModule,
-  TranslateModule,
   AppRichTextEditorModule
 ];
 

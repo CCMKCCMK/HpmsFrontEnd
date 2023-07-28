@@ -8,8 +8,7 @@ import { MenuService } from 'app-hpms/services/menu.service';
 @Component({
   selector: 'hpms-template-home',
   templateUrl: './template-home.component.html',
-  styleUrls: ['./template-home.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./template-home.component.scss']
 })
 export class TemplateHomeComponent implements OnInit {
   toolBarItems: RouteData[] = [];

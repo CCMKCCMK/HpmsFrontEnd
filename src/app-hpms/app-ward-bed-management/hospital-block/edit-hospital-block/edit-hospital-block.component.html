@@ -7,14 +7,14 @@
             <input placeholder="Name" type="text" formControlName="blockname" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['blockname'].valid && formGroup.controls['blockname'].touched">
-                {{ getErrorMessage() | translate }}
+                {{ getErrorMessage() }}
             </span>
         </div>
     </div>
     <div class="clr-row">
         <div class="clr-col-md-12">
             <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+                <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' }}
             </button>
         </div>
     </div>

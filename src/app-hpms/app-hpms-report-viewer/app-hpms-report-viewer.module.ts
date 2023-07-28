@@ -8,8 +8,6 @@ import { AppHpmsReportViewerRoutingModule } from './app-hpms-report-viewer.routi
 import { AppLaboratoryReportModule } from './app-laboratory-report/app-laboratory-report.module';
 import { AppPatientReportModule } from './app-patient-report/app-patient-report.module';
 import { AppPharmacyReportModule } from './app-pharmacy-report/app-pharmacy-report.module';
-import { ClarityModule } from '@clr/angular';
-import { TranslateModule } from '@ngx-translate/core';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 
 @NgModule({
@@ -19,13 +17,11 @@ import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
     AppLayoutModule,
     ReactiveFormsModule,
     FormsModule,
-    ClarityModule,
     CustomControlsModule,
     AppHpmsReportViewerRoutingModule,
     AppLaboratoryReportModule,
     AppPatientReportModule,
     AppPharmacyReportModule,
-    TranslateModule,
     AppRichTextEditorModule
   ]
 })

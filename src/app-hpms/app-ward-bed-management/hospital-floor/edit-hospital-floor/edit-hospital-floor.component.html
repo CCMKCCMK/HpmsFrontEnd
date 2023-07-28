@@ -18,7 +18,7 @@
             <input placeholder="Floor Name/No" type="text" formControlName="floorname" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['floorname'].valid && formGroup.controls['floorname'].touched">
-                {{ getErrorMessage() | translate }}
+                {{ getErrorMessage() }}
             </span>
         </div>
     </div>
@@ -30,7 +30,7 @@
             <input placeholder="Maximum Wards" type="number" formControlName="maxwards" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['maxwards'].valid && formGroup.controls['maxwards'].touched">
-                {{ getErrorMessage() | translate }}
+                {{ getErrorMessage() }}
             </span>
         </div>
     </div>
@@ -48,7 +48,7 @@
     <div class="clr-row">
         <div class="clr-col-md-12">
             <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+                <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' }}
             </button>
         </div>
     </div>

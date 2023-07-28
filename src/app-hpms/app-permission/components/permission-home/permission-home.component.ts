@@ -8,8 +8,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
   selector: 'hpms-permission-home',
   templateUrl: './permission-home.component.html',
-  styleUrls: ['./permission-home.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./permission-home.component.scss']
 })
 export class PermissionHomeComponent implements OnInit {
   toolBarItems: RouteData[] = [];

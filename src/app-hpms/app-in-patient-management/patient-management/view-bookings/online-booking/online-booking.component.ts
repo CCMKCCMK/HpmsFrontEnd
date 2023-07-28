@@ -92,6 +92,7 @@ export class OnlineBookingComponent implements OnInit {
     });
   }
   editPatientForm() {
+    this._bookingSaved = true;
     this.selectedDiseaseValue = this.data?.diseaseid;
     this.selectedDoctorValue = this.data?.doctortoconsult;
     this.selectedBookingValue = this.data?.bookingstatus || undefined;

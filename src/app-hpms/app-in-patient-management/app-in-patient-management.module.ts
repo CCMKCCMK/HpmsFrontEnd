@@ -6,7 +6,6 @@ import { InPatientRadiologyComponent } from './in-patient-radiology/in-patient-r
 import { EditInPatientRadiologyComponent } from './in-patient-radiology/edit-in-patient-radiology/edit-in-patient-radiology.component';
 import { InPatientScheduleComponent } from './in-patient-schedule/in-patient-schedule.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { EditInPatientScheduleComponent } from './in-patient-schedule/edit-in-patient-schedule/edit-in-patient-schedule.component';
@@ -33,6 +32,9 @@ import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-print
 import { AppPatientBillModule } from 'app-hpms/app-patient-bill/app-patient-bill.module';
 import { PatientHomeComponent } from './patient-home/patient-home.component';
 import { AppPatientRoutingModule } from './app-in-patient-management.routing.module';
+import { AppWardBedManagementModule } from 'app-hpms/app-ward-bed-management/app-ward-bed-management.module';
+import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
+import { AppDoctorModule } from 'app-hpms/app-hospital/app-doctor/app-doctor.module';
 
 const modules = [
   CommonModule,
@@ -44,12 +46,14 @@ const modules = [
     useFactory: adapterFactory
   }),
   AppLayoutModule,
-  TranslateModule,
   AppPatientRoutingModule,
   AppRichTextEditorModule,
   AppBillingModule,
   AppPatientBillModule,
-  ThermalPrintingModule
+  ThermalPrintingModule,
+  AppWardBedManagementModule,
+  AppHpmsQrCodeModule,
+  AppDoctorModule
 ];
 
 const components = [

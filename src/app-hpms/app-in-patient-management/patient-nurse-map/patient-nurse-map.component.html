@@ -6,7 +6,7 @@
                 <div class="card-text">
                     <hpms-grid *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
                         [dataSource]="allGridData" (gridRowSelect)="onGridRowSelect($event)"
-                        [columns]="columnDefinition" [contextMenuItems]="contextMenuItems">
+                        [columns]="columnDefinition">
                     </hpms-grid>
                 </div>
             </div>

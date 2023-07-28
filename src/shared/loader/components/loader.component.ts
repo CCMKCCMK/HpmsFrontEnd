@@ -4,8 +4,7 @@ import { Observable } from 'rxjs';
 @Component({
   selector: 'hpms-loader',
   templateUrl: './loader.component.html',
-  styleUrls: ['./loader.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./loader.component.scss']
 })
 export class LoaderComponent implements OnInit {
   _isVisible = false;
@@ -19,8 +18,5 @@ export class LoaderComponent implements OnInit {
   }
   get isVisible(): boolean {
     return this._isVisible;
-  }
-  get displayLoader(): Observable<boolean> {
-    return this.loaderService.displayLoader$;
   }
 }

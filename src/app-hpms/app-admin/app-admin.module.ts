@@ -18,7 +18,6 @@ import { LabRegistrationComponent } from './laboratory-management/lab-registrati
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 import { VendorDetailsComponent } from './vendor-management/vendor-details/vendor-details.component';
-import { TranslateModule } from '@ngx-translate/core';
 import { SupportedServicesComponent } from './hospital-management/supported-services/supported-services.component';
 import { EditSupportedServicesComponent } from './hospital-management/supported-services/edit-supported-services/edit-supported-services.component';
 import { BillEntityTypeConfigComponent } from './prescription-management/bill-entity-type-config/bill-entity-type-config.component';
@@ -31,7 +30,6 @@ const modules = [
   CustomControlsModule,
   AppLayoutModule,
   AppAdminRouteConfigModule,
-  TranslateModule,
   AppRichTextEditorModule
 ];
 const components = [

@@ -7,21 +7,12 @@ import { AppDashboardRoutingModule } from './dashboard-routing.module';
 import { DashboardHomeComponent } from './dashboard-home/dashboard-home.component';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 const componentDec = [DashboardHomeComponent, DashboardWidgetComponent, DashboardViewComponent];
 @NgModule({
   declarations: componentDec,
   exports: componentDec,
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    CustomControlsModule,
-    AppLayoutModule,
-    TranslateModule,
-    AppDashboardRoutingModule
-  ],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppDashboardRoutingModule],
   providers: [DashboardService]
 })
 export class AppDashboardModule {}

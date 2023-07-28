@@ -8,8 +8,7 @@ import { MenuService } from 'app-hpms/services/menu.service';
 @Component({
   selector: 'hpms-report-viewer-home',
   templateUrl: './report-viewer-home.component.html',
-  styleUrls: ['./report-viewer-home.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./report-viewer-home.component.scss']
 })
 export class ReportViewerHomeComponent implements OnInit {
   toolBarItems: RouteData[] = [];

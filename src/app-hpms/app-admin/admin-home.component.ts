@@ -8,8 +8,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
   selector: 'hpms-admin-home',
   templateUrl: './admin-home.component.html',
-  styleUrls: ['./admin-home.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./admin-home.component.scss']
 })
 export class AdminHomeComponent implements OnInit {
   toolBarItems: RouteData[] = [];

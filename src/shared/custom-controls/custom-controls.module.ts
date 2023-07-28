@@ -17,7 +17,6 @@ import { SafePipe } from 'reusables/custompipes/safe.pipe';
 import { TreeListComponent } from './tree-list/tree-list.component';
 import { CameraFileUploadComponent } from './camera-file-upload/camera-file-upload.component';
 import { SignaturePadComponent } from './signature-pad/signature-pad.component';
-import { TranslateModule } from '@ngx-translate/core';
 import { CustomDatePickerComponent } from './custom-date-picker/custom-date-picker.component';
 import { AccessControlDirective } from './custom-directives/access-control-directive';
 import { DpDatePickerModule } from 'ng2-date-picker';
@@ -50,7 +49,6 @@ import { ExcelTableComponent } from './excel-table/excel-table.component';
     NgSelectModule,
     ClarityModule,
     SnotifyModule,
-    TranslateModule,
     DpDatePickerModule,
     HotTableModule
   ],

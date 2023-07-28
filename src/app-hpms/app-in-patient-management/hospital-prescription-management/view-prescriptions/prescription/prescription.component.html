@@ -1,19 +1,4 @@
 <div *ngIf="hasData">
-  <!-- <div class="clr-row">
-    <div class="clr-col-md-2">
-      <clr-dropdown>
-        <button class="btn btn-outline-primary" clrDropdownTrigger>
-          Add Prescription Components
-          <clr-icon shape="caret down"></clr-icon>
-        </button>
-        <clr-dropdown-menu clrPosition="bottom-left" *clrIfOpen>
-          <div clrDropdownItem (click)="openNewDrugFrequency()" title=" Add new frequency to reflect in prescription">
-            New Drug Frequency
-          </div>
-        </clr-dropdown-menu>
-      </clr-dropdown>
-    </div>
-  </div> -->
   <div class="clr-row">
     <div class="clr-col-md-12">
       <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
@@ -154,8 +139,3 @@
     </div>
   </div>
 </div>
-
-<hpms-sliding-modal [displayModal]="modalId === 'frequencyModal'" [modalId]="'frequencyModal'"
-  [modalTitle]="'Frequency'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose()">
-  <hpms-drug-frequency [dataSource]="frequency" *ngIf="modalId === 'frequencyModal'"></hpms-drug-frequency>
-</hpms-sliding-modal>

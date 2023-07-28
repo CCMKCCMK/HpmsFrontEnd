@@ -20,6 +20,6 @@
 </div>
 <hpms-sliding-modal [displayModal]="displayModal" [modalId]="'testModel'" [modalTitle]="'Medical Test'"
   [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose()">
-  <hpms-medical-test *ngIf="displayModal" [dataSource]="editItem" (closeEdit)="onModalClose($event)">
+  <hpms-medical-test *ngIf="displayModal" [dataSource]="editItem">
   </hpms-medical-test>
 </hpms-sliding-modal>

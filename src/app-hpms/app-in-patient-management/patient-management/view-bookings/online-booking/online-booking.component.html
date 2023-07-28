@@ -12,7 +12,7 @@
                   <label>Select Patient</label>
                 </div>
                 <div class="clr-col-md-8">
-                  <hpms-app-select-search [disabled]="isBookingSaved" [dataSource]="allPatients"
+                  <hpms-app-select-search [dataSource]="allPatients"
                     [optionKeys]="{ textField: 'text', valueField: 'value' }"
                     [defaultSelectedItem]="selectedPatientValue" [placeHolder]="'Select Patient'"
                     (OnSelectedItemChange)="OnSelectedPatientChange($event)">

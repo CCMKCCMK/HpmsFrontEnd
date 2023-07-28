@@ -15,8 +15,7 @@ import { EventEmitter } from 'stream';
   selector: 'hpms-patient-bill-report',
   templateUrl: './patient-bill-report.component.html',
   styleUrls: ['./patient-bill-report.component.scss'],
-  providers: [PatientIntrimBillService],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  providers: [PatientIntrimBillService]
 })
 export class PatientBillReportComponent extends BaseFields implements OnInit {
   selectedAppointmentDate: string = '';

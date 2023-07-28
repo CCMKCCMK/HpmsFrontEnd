@@ -36,7 +36,7 @@
                         <input placeholder="Ward Name/No" type="text" formControlName="wardname" />
                         <span class="required-validation"
                             *ngIf="!formGroup.controls['wardname'].valid && formGroup.controls['wardname'].touched">
-                            {{ getErrorMessage() | translate }}
+                            {{ getErrorMessage() }}
                         </span>
                     </div>
                 </div>
@@ -60,7 +60,7 @@
                             formControlName="maxbeds" />
                         <span class="required-validation"
                             *ngIf="!formGroup.controls['maxbeds'].valid && formGroup.controls['maxbeds'].touched">
-                            {{ getErrorMessage() | translate }}
+                            {{ getErrorMessage() }}
                         </span>
                     </div>
                 </div>
@@ -81,7 +81,7 @@
                         <input placeholder="Charge Per Day" type="number" formControlName="chargeperday" />
                         <span class="required-validation"
                             *ngIf="!formGroup.controls['chargeperday'].valid && formGroup.controls['chargeperday'].touched">
-                            {{ getErrorMessage() | translate }}
+                            {{ getErrorMessage() }}
                         </span>
                     </div>
                 </div>
@@ -100,7 +100,7 @@
                 <div class="clr-row">
                     <div class="clr-col-md-12">
                         <button type="submit" class="btn btn-primary-outline pull-right">
-                            <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' | translate}}
+                            <clr-icon shape="floppy"></clr-icon> {{'app.buttons.save' }}
                         </button>
                     </div>
                 </div>

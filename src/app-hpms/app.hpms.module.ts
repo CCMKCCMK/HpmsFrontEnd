@@ -8,7 +8,6 @@ import { HTTP_INTERCEPTORS, HttpClientModule, HttpClient } from '@angular/common
 import { LoaderModule } from '@shared/loader/loader.module';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { CommonModule } from '@angular/common';
-import { ClarityModule } from '@clr/angular';
 import { BrowserModule } from '@angular/platform-browser';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { TokenInterceptor } from './services/token-interceptor ';
@@ -27,15 +26,14 @@ registerLocaleData(locale);
 
 @NgModule({
   imports: [
-    AppLayoutModule,
-    BrowserModule,
     CommonModule,
+    BrowserModule,
     BrowserAnimationsModule,
     FormsModule,
     LoaderModule,
     HttpClientModule,
     RouterModule,
-    ClarityModule,
+    AppLayoutModule,
     CustomControlsModule,
     AppHpmsRoutingModule,
     AppHpmsLanguageModule,

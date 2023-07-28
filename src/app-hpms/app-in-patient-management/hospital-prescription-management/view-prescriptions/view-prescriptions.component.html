@@ -79,10 +79,6 @@
     </div> -->
   </div>
 </div>
-<hpms-sliding-modal [displayModal]="modalId === 'frequencyModal'" [modalId]="'frequencyModal'"
-  [modalTitle]="'Frequency'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
-  <hpms-drug-frequency *ngIf="modalId === 'frequencyModal'" [dataSource]="frequency"></hpms-drug-frequency>
-</hpms-sliding-modal>
 <hpms-sliding-modal [displayModal]="showMedicalBill" [modalId]="'mbillModel'" [modalTitle]="'Medical Bill'"
   [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" [fromPrescription]="true"

@@ -19,7 +19,7 @@ import { PatientIntrimBillService } from '../services/patient-intrim-bill.servic
   selector: 'hpms-patient-bill-edit',
   templateUrl: './patient-bill-edit.component.html',
   styleUrls: ['./patient-bill-edit.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  ,
   providers: [PatientIntrimBillService, BillEntityTypeConfigService, PatientIntrimBillPrintService]
 })
 export class PatientBillEditComponent implements OnInit {

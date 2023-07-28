@@ -9,8 +9,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
   selector: 'hpms-home',
   templateUrl: './hpms-home.component.html',
-  styleUrls: ['./hpms-home.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./hpms-home.component.scss']
 })
 export class HpmsHomeComponent implements OnInit {
   toolBarItems: RouteData[] = [];

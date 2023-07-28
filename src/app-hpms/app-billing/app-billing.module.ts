@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { DrugsComponent } from './view-drugs/drugs/drugs.component';
 import { MedicalTestComponent } from './view-medical-tests/medical-test/medical-test.component';
@@ -38,7 +37,6 @@ const componentDec = [
     ReactiveFormsModule,
     CustomControlsModule,
     AppLayoutModule,
-    TranslateModule,
     ThermalPrintingModule,
     AppRichTextEditorModule,
     AppBillingRoutingModule
