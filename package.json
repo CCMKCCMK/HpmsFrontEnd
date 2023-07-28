@@ -8,6 +8,7 @@
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
+    "start-dev": "node --max_old_space_size=10240 ./node_modules/@angular/cli/bin/ng s -o",
     "build-dev": "node --max_old_space_size=10240 ./node_modules/@angular/cli/bin/ng build --configuration=development",
     "build-prod": "node --max_old_space_size=10240 ./node_modules/@angular/cli/bin/ng build --configuration=production",
     "install:clean": "rm -rf node_modules/ && rm -rf package-lock.json && npm install && npm start"

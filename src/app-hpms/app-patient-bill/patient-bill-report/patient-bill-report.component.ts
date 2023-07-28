@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Extension } from '@shared/extensions/extension';
 import { ExcelService } from '@shared/services/excel.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';

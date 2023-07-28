@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { HeaderMenuService } from 'app-hpms/app-layout/services/header-menu.service';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';

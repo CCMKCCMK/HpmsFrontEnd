@@ -2,7 +2,7 @@
 {
 
 "angularCompilerOptions": { 
-    "strictInjectionParameters": false,
+    "strictInjectionParameters": true,
     "enableIvy": false 
   },
    "compileOnSave": false,

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HpmsHubAdapter } from '@shared/hpms-hub-adapter/hpms-hub-adapter';
 import { ChatService } from '@shared/services/chat.service';
 import { HelperService } from '@shared/services/helper.service';

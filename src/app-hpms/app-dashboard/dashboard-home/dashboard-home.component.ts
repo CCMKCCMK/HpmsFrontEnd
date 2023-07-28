@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HeaderMenuService } from 'app-hpms/app-layout/services/header-menu.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({

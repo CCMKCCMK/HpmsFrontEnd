@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { startOfDay, isSameDay, isSameMonth } from 'date-fns';
 import { Subject } from 'rxjs';
 import { CalendarEvent, CalendarEventAction, CalendarEventTimesChangedEvent, CalendarView } from 'angular-calendar';
@@ -23,7 +23,6 @@ const colors: any = {
 
 @Component({
   selector: 'hpms-booking-calendar',
-  ,
   templateUrl: './booking-calendar.component.html',
   styleUrls: ['./booking-calendar.component.scss']
 })
