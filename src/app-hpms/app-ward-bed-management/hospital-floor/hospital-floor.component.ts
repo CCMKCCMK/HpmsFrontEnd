@@ -18,6 +18,7 @@ export class HospitalFloorComponent extends BaseFields implements OnInit {
   allHospitalBlocks: HospitalBlock[] = [];
   editItem: HospitalFloor = <HospitalFloor>{};
   displayModal: boolean = false;
+  contextMenuItems = [];
   constructor(private hospitalFloorService: HospitalFloorService, private confirmDialogService: ConfirmDialogService) {
     super();
   }

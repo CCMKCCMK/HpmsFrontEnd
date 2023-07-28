@@ -16,6 +16,7 @@ export class OperationTheaterComponent extends BaseFields implements OnInit {
   allGridData: OperationTheater[] = [];
   editItem: OperationTheater = <OperationTheater>{};
   displayModal: boolean = false;
+  contextMenuItems = [];
   constructor(private operationTheaterService: OperationTheaterService, private confirmDialogService: ConfirmDialogService) {
     super();
   }

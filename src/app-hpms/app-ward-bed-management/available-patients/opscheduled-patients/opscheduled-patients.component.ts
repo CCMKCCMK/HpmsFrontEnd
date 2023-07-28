@@ -19,7 +19,7 @@ export class OpscheduledPatientsComponent extends BaseFields implements OnInit {
     this.defineGridConfig();
     this.loadDefault();
   }
-
+  onGridRowSelect($event) {}
   private defineGridConfig() {
     this.patientSurgeryScheduleService.getGridColumns().subscribe(column => {
       this.columnDefinition = column;

@@ -13,6 +13,7 @@ import { HospitalWardService } from './services/hospital-ward.service';
   providers: [HospitalWardService]
 })
 export class WardComponent extends BaseFields implements OnInit {
+  contextMenuItems = [];
   allGridData: Ward[] = [];
   allHospitalBlocks: Ward[] = [];
   editItem: Ward = <Ward>{};

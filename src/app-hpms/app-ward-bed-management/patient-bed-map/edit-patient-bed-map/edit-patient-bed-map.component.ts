@@ -15,6 +15,7 @@ import { HospitalWardService } from 'app-hpms/app-ward-bed-management/ward/servi
 import { concatMap } from 'rxjs/operators';
 import { tap } from 'rxjs/operators';
 import { PatientBedMapService } from '../services/patient-bed-map.service';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 
 @Component({
   selector: 'hpms-edit-patient-bed-map',
@@ -112,6 +113,9 @@ export class EditPatientBedMapComponent implements OnInit {
         this._loadBeds = true;
       }
     }
+  }
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
   }
   onBedChange($event: Bed) {
     if ($event) {

@@ -7,6 +7,7 @@ import { OperationTheaterPatientMap } from 'app-hpms/app-ward-bed-management/mod
 import { OperationTheater } from 'app-hpms/app-ward-bed-management/model/operation-theater.model';
 import { OperationTheaterService } from 'app-hpms/app-ward-bed-management/operation-theater/services/operation-theater.service';
 import { PatientOperationTheaterMapService } from '../services/patient-operation-theater-map.service';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 
 @Component({
   selector: 'hpms-patient-operation-theater-map-edit',
@@ -69,7 +70,9 @@ export class PatientOperationTheaterMapEditComponent implements OnInit {
       this.formGroup.controls['surgeryEndtime'].setValue($event);
     }
   }
-
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
+  }
   onSubmit(data: OperationTheaterPatientMap) {
     const payloadData: OperationTheaterPatientMap = {
       optid: this.selectedOperationTheater,

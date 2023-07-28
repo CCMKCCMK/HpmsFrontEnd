@@ -19,7 +19,7 @@ export class AdmittedPatientsComponent extends BaseFields implements OnInit {
     this.defineGridConfig();
     this.loadDefault();
   }
-
+  onGridRowSelect($event) {}
   private defineGridConfig() {
     this.availablePatientService.getGridColumns().subscribe(column => {
       this.columnDefinition = column;
