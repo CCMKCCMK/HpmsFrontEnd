@@ -100,7 +100,7 @@ export enum RoutePaths {
   configSettings = 'configSettings',
   purchaseOrder = 'purchaseOrder',
   textEditorReport = 'textEditorReport',
-  doctorManagement = 'doctorManagement',
+  doctorHome = 'doctorHome',
   doctorSchedule = 'doctorSchedule',
   labTestBooking = 'labTestBooking',
   labTestBookingQueue = 'labTestBookingQueue',

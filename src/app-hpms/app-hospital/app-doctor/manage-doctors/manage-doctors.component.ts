@@ -9,7 +9,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 })
 export class ManageDoctorsComponent implements OnInit {
   constructor(private routeAccessPermissionService: RouteAccessPermissionService) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.doctorManagement);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.doctorHome);
   }
 
   ngOnInit(): void {}
