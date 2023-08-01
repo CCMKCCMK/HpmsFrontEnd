@@ -11,8 +11,13 @@ export class MenuService {
     return userMenus;
   }
   getModuleMenus(rootUrl: string): RouteData[] {
-    const menus = this.menus;
+    if (!rootUrl) {
+      return [];
+    }
     const nestedMenus = this.menus.find(menu => rootUrl.indexOf(menu.path) > -1);
+    if (!nestedMenus) {
+      return [];
+    }
     return nestedMenus?.node;
   }
   getRootMenus(): RouteData[] {

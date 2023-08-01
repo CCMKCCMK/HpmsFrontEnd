@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { MenuService } from 'app-hpms/services/menu.service';
 import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
@@ -15,7 +15,7 @@ import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/scre
   templateUrl: './hpms-header.component.html',
   styleUrls: ['./hpms-header.component.scss']
 })
-export class HpmsHeaderComponent implements OnInit, OnDestroy {
+export class HpmsHeaderComponent implements OnDestroy {
   _menuItems: any[];
   _activeMenuPath = '';
   collapsed = false;
@@ -32,13 +32,12 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
     private permissionService: PermissionService,
     private changePasswordService: ChangePasswordService,
     private screenPermissionValidatorService: ScreenPermissionValidatorService
-  ) {}
-
-  ngOnInit() {
+  ) {
     this.subscribeActiveMenu();
   }
   onMenuClick(path: string) {
     const childRoute = this.menuService.getDefaultChildRoute(path);
+    this.headerMenuService.setActiveRoute(path);
     this._activeMenuPath = childRoute;
     this.helperService.redirectToURL(childRoute);
   }
@@ -51,6 +50,7 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
 
   loadDashboard() {
     this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
+    this.headerMenuService.setActiveRoute(GlobalConstant.hpmsDahboardHome);
   }
   about() {
     this._showAbout = false;

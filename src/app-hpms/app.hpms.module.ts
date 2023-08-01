@@ -12,7 +12,6 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { TokenInterceptor } from './services/token-interceptor ';
 import { FormsModule } from '@angular/forms';
-import { ScreenPermissionModalComponent } from './screen-permission-modal/screen-permission-modal.component';
 import { registerLocaleData } from '@angular/common';
 import locale from '@angular/common/locales/en';
 import { NgChatModule } from 'ng-chat';
@@ -46,7 +45,7 @@ registerLocaleData(locale);
       }
     })
   ],
-  declarations: [AppComponent, PageNotFoundComponent, ScreenPermissionModalComponent],
+  declarations: [AppComponent, PageNotFoundComponent],
   providers: [
     {
       provide: APP_INITIALIZER,

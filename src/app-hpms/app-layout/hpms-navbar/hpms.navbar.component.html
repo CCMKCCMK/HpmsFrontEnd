@@ -1,4 +1,4 @@
-<nav class="subnav" [clr-nav-level]="2" style="widows: 100vw">
+<nav class="subnav" [clr-nav-level]="2" style="widows: 100vw" *ngIf="toolBarItems.length>0">
   <ul class="nav nav-margin">
     <ng-container *ngTemplateOutlet="recursiveMenu; context: { $implicit: toolBarItems }"> </ng-container>
   </ul>
@@ -8,7 +8,7 @@
   <li class="nav-item" id="hpmsNav" *ngFor="let menuItem of toolBarItems">
     <a class="nav-link" [ngClass]="{
         active: isActiveTab(menuItem)
-      }" [routerLink]="[menuItem.path]" title="{{ menuItem.title }}"
+      }" [routerLink]="[parentPath,menuItem.path]" title="{{ menuItem.title }}"
       *ngIf="!menuItem.node || menuItem.node.length === 0" (click)="setSelecteMenu(menuItem)">
       <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}</a>
     <ng-container *ngIf="menuItem.node && menuItem.node.length > 0">
@@ -21,7 +21,7 @@
         </button>
         <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
           <div>
-            <a clrDropdownItem *ngFor="let menu of menuItem.node" [routerLink]="[menu.path]"
+            <a clrDropdownItem *ngFor="let menu of menuItem.node" [routerLink]="[parentPath,menuItem.path]"
               title="{{ menuItem.title }}">
               <clr-icon *ngIf="menu.icon" [attr.shape]="menu.icon"></clr-icon> {{ menu.title }}</a>
           </div>

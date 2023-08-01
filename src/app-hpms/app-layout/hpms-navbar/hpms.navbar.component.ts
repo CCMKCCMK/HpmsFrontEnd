@@ -10,6 +10,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
   styleUrls: ['./hpms.navbar.component.scss']
 })
 export class HpmsNavbarComponent {
+  @Input() parentPath: string;
   @Input() set toolBarItems(value: RouteData[]) {
     this._toolBarItems = value;
     if (this._toolBarItems && this._toolBarItems.length > 0) {
