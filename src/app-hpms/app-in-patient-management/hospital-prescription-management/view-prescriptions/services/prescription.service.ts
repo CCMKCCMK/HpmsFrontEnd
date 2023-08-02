@@ -39,7 +39,7 @@ export class PrescriptionService {
     return this.patientRegistrationService.getPatientList();
   }
   loadMedicines() {
-    return this.drugsService.loadMedicines();
+    return this.drugsService.loadMedicinesFromMaster();
   }
   loadDrugsByIds(drugIds: number[]) {
     return this.drugsService.loadDrugsByIds(drugIds);

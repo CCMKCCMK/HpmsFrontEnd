@@ -102,7 +102,7 @@ export class BookingService {
     return this.helperService.getBookingStatus(isInpatient);
   }
   getAllDrugs(): Observable<any[]> {
-    return this.drugsService.loadDrugsDdl();
+    return this.drugsService.loadMedicinesFromMaster();
   }
   getAllDrugFrequencies(): Observable<any[]> {
     return this.drugFrequencyService.getAll();

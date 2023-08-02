@@ -399,7 +399,7 @@ export const ApiUrl = {
     ChatHub: 'hpmsHub'
   },
   MedicineList: {
-    all: 'MedicineList/all'
+    all: 'MedicineList/all?loadFromMaster='
   },
   Doctor: {
     DoctorManagement: {
