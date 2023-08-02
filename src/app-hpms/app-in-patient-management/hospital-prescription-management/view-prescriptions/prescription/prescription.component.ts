@@ -16,7 +16,6 @@ import { PrescriptionTemplate } from '../../../../app-templates/components/view-
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
-import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
 
@@ -27,6 +26,14 @@ import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-ma
   providers: [PrescriptionService]
 })
 export class PrescriptionComponent implements OnInit {
+  @Input() fromBooking: Boolean = false;
+  @Input() set patientId(value: number) {
+    this.editPrescription['patientId'] = value;
+  }
+  @Input() set doctorName(value: string) {
+    this.editPrescription['doctorName'] = value;
+    this.setSelectedItemsOnLoad();
+  }
   formGroup: UntypedFormGroup;
   editPrescription: DoctorsPrescription = <DoctorsPrescription>{};
   selectedPatientValue: number;
@@ -63,8 +70,7 @@ export class PrescriptionComponent implements OnInit {
     private formBuilderService: HpmsFormBuilderService,
     private prescriptionService: PrescriptionService,
     private snackBarService: SnackBarService,
-    private pdfHelperService: PdfHelperService,
-    private drugsService: DrugsService
+    private pdfHelperService: PdfHelperService
   ) {}
   onPrint() {
     this.pdfHelperService.openPrescription(this.editPrescription.prescId).subscribe();
@@ -144,10 +150,8 @@ export class PrescriptionComponent implements OnInit {
       this.snackBarService.infoNotification('Prescription', PrescriptionConstants.message.error.inValidQuantity);
       return;
     }
-    this.drugsService.validateAddNewDrug(this.selectedDrug?.id, this.quantity).subscribe(() => {
-      this.addNewRow();
-      this.resetEntryAfterAdd();
-    });
+    this.addNewRow();
+    this.resetEntryAfterAdd();
   }
 
   OnSelectedItemMedicineChange($event) {
@@ -276,9 +280,13 @@ export class PrescriptionComponent implements OnInit {
     this.selectedFrequency = undefined;
   }
   private setSelectedItemsOnLoad() {
-    this.selectedPatientValue = this.editPrescription?.patientId;
-    this.selectedDoctorValue = this.editPrescription?.doctorName;
-    this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
-    this.formGroup.controls['doctorName'].setValue(this.selectedDoctorValue);
+    if (this.editPrescription?.patientId) {
+      this.selectedPatientValue = this.editPrescription?.patientId;
+      this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
+    }
+    if (this.editPrescription?.doctorName) {
+      this.selectedDoctorValue = this.editPrescription?.doctorName;
+      this.formGroup.controls['doctorName'].setValue(this.selectedDoctorValue);
+    }
   }
 }

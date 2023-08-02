@@ -33,7 +33,7 @@ export class EditInPatientRadiologyComponent implements OnInit, AfterViewInit {
     private inPatientRadiologyService: InPatientRadiologyService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageInPatient);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }
   ngAfterViewInit(): void {
     setTimeout(() => {

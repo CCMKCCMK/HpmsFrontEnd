@@ -23,6 +23,6 @@
 </div>
 <hpms-sliding-modal *ngIf="displayModal" [modalId]="'ipDoctorMap'" [displayModal]="displayModal"
     [modalTitle]="'Doctors For I/P'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
-    <hpms-edit-in-patient-doctor-map [dataSource]="editData" [patientId]="patientId" (closeEdit)="onModalClose($event)">
+    <hpms-edit-in-patient-doctor-map [patientId]="patientId" [dataSource]="editData" (closeEdit)="onModalClose($event)">
     </hpms-edit-in-patient-doctor-map>
 </hpms-sliding-modal>

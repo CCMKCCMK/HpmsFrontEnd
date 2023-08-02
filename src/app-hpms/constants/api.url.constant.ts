@@ -443,7 +443,7 @@ export const ApiUrl = {
     InPatientSchedule: {
       save: 'inPatientSchedule/save',
       get: 'inPatientSchedule/get/',
-      all: 'inPatientSchedule/all/{filterBy}?value=',
+      all: 'inPatientSchedule/all',
       delete: 'inPatientSchedule/delete/'
     },
     PatientMtp: {

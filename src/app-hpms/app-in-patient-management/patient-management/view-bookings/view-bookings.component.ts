@@ -90,7 +90,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   openDialog(isNew: boolean): void {
     if (isNew) {
       this.editPatient = <PatientBooking>{};
-      this.editPatient.isinpatient = this.isInPatient;
+      this.editPatient.isInPatient = this.isInPatient;
     }
     this.openModal();
   }

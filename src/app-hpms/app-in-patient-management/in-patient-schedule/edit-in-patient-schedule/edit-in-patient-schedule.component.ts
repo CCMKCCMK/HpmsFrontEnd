@@ -34,7 +34,7 @@ export class EditInPatientScheduleComponent implements OnInit {
     private inPatientScheduleService: InPatientScheduleService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageInPatientMtp);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }
   ngOnInit() {
     this.createForm();
@@ -47,7 +47,7 @@ export class EditInPatientScheduleComponent implements OnInit {
     this.formGroup.controls['patientid'].setValue(this?.patientId);
     this.formGroup.controls['admissiondate'].setValue(this.data?.admissiondate);
     this.formGroup.controls['diagnosis'].setValue(this.data.diagnosis);
-    this.formGroup.controls['findinds'].setValue(this.data?.findinds);
+    this.formGroup.controls['findings'].setValue(this.data?.findinds);
     this.formGroup.controls['summary'].setValue(this.data?.summary);
     this.formGroup.controls['surgeryprocedure'].setValue(this.data?.surgeryprocedure);
     this.formGroup.controls['isdischarged'].setValue(this.data?.isdischarged);

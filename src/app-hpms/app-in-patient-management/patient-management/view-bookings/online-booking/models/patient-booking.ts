@@ -18,6 +18,6 @@ export interface PatientBooking {
   temprature: string;
   bp: string;
   spo2: string;
-  isinpatient?: boolean;
+  isInPatient?: boolean;
   doctorLoginEmailId?: string;
 }

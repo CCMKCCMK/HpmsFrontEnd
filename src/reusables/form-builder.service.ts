@@ -34,7 +34,7 @@ export class HpmsFormBuilderService {
       temprature: [''],
       bp: [''],
       spo2: [''],
-      isinpatient: [false],
+      isInPatient: [false],
       consultingroom: [''],
       dischargedate: ['']
     });

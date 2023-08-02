@@ -16,7 +16,7 @@ export class PatientBookingQueueComponent extends BaseFields implements OnInit, 
   allPatientDetails: PatientBooking[] = [];
   selectedAppointmentDate: string = '';
   interval: any;
-  openModal = true;
+  openModal = false;
   constructor(private bookingService: BookingService, private fieldHelperService: FieldHelperService) {
     super();
   }

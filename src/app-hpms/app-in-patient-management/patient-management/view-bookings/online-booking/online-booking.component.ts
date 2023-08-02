@@ -71,7 +71,6 @@ export class OnlineBookingComponent implements OnInit {
     this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
     this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(15);
     this.createForm();
-    this.isInPatient = this.data?.isinpatient;
     this.loadDropDowns();
   }
   loadDropDowns() {
@@ -97,6 +96,7 @@ export class OnlineBookingComponent implements OnInit {
     this.selectedDoctorValue = this.data?.doctortoconsult;
     this.selectedBookingValue = this.data?.bookingstatus || undefined;
     this.selectedPatientValue = this.data.patientid || -1;
+    this.isInPatient = this.data?.isInPatient;
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue, { disabled: true });
     this.formGroup.controls['patientPhone'].setValue(this.data?.patientPhone);
     this.formGroup.controls['diseaseid'].setValue(this.selectedDiseaseValue);
@@ -112,7 +112,7 @@ export class OnlineBookingComponent implements OnInit {
     this.formGroup.controls['temprature'].setValue(this.data?.temprature);
     this.formGroup.controls['bp'].setValue(this.data?.bp);
     this.formGroup.controls['spo2'].setValue(this.data?.spo2);
-    this.formGroup.controls['isinpatient'].setValue(this.isInPatient);
+    this.formGroup.controls['isInPatient'].setValue(this.isInPatient);
     this.formGroup.controls['consultingroom'].setValue(this.data?.consultingroom);
     this.formGroup.controls['patientToken'].setValue(this.data?.patientToken);
   }
@@ -193,7 +193,7 @@ export class OnlineBookingComponent implements OnInit {
       patientBooking.bookingid = this.data.bookingid;
     }
     patientBooking['doctorLoginEmailId'] = this.doctorEmail;
-    patientBooking.isinpatient = this.isInPatient;
+    patientBooking.isInPatient = this.isInPatient;
     if (!this.formGroup.valid || !this.validateDropDown()) {
       return;
     }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { DoctorsPrescription } from './prescription/model/doctor-prescription';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { PrescriptionService } from './services/prescription.service';
@@ -28,17 +28,30 @@ import { MedicalBillService } from 'app-hpms/app-billing/view-medical-bills/serv
   providers: [PrescriptionService, MedicalBillService, PrescriptionPrintHelperService]
 })
 export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
+  @Input() fromBooking: Boolean = false;
+  @Input() patientName: string;
+  @Input() doctorName: string;
+  @Input() set patientId(value: number) {
+    if (value) {
+      this._patientId = value;
+      this.queryFilterAttribute = QueryFilterAttribute.patientid;
+      this.filterValue = value.toString();
+      this.loadDefaults();
+    }
+  }
   allPrescriptionDetails: DoctorsPrescription[] = [];
   editPrescription: DoctorsPrescription = <DoctorsPrescription>{};
   contextMenuItems = [];
   drug: Drugs = <Drugs>{};
   frequency: DrugFrequency = <DrugFrequency>{};
   medicalBillData: MedicalBilling = <MedicalBilling>{};
+  queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.createdDate;
   private _showMedicalBill = false;
   private _modalId = '';
+  private _patientId: number;
+
   constructor(
     private prescriptionService: PrescriptionService,
-    private fieldHelperService: FieldHelperService,
     private confirmDialogService: ConfirmDialogService,
     private prescriptionPrintHelperService: PrescriptionPrintHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
@@ -50,12 +63,15 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
+    if (this.fromBooking) {
+      return;
+    }
     this.loadDefaults();
   }
   searchClick($event: { id: QueryFilterAttribute; value: any }) {
-    const queryFilterAttribute = $event.id;
+    this.queryFilterAttribute = $event.id;
     this.filterValue = $event.value;
-    this.loadPrescription(queryFilterAttribute);
+    this.loadPrescription();
   }
   onGridRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
@@ -71,8 +87,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
           concatMap(() => this.prescriptionService.delete(this.editPrescription.prescId))
         )
         .subscribe(() => {
-          this.setCurrentDateFilter();
-          this.loadPrescription(QueryFilterAttribute.createdDate);
+          this.loadPrescription();
         });
       return;
     }
@@ -96,9 +111,9 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
       return;
     }
   }
-  loadPrescription(queryFilterAttribute: QueryFilterAttribute) {
+  loadPrescription() {
     this.allPrescriptionDetails = [];
-    this.prescriptionService.loadAllPrescriptions(queryFilterAttribute, this.filterValue).subscribe(req => {
+    this.prescriptionService.loadAllPrescriptions(this.queryFilterAttribute, this.filterValue).subscribe(req => {
       this.allPrescriptionDetails = req;
     });
   }
@@ -125,16 +140,15 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   get modalId() {
     return this._modalId;
   }
+  get patientId(): number {
+    return this._patientId;
+  }
   onModalClose($event) {
     this._modalId = '';
     this._showMedicalBill = false;
     if ($event?.id === 'prescriptionModal') {
-      this.setCurrentDateFilter();
-      this.loadPrescription(QueryFilterAttribute.createdDate);
+      this.loadPrescription();
     }
-  }
-  setCurrentDateFilter() {
-    this.filterValue = this.fieldHelperService.formatDateValue(new Date());
   }
   get prescriptionData() {
     return this.editPrescription;
@@ -143,14 +157,11 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     return this.prescriptionService.loadPrescriptionDetailsById(this.editPrescription?.prescId);
   }
   private loadDefaults() {
-    this.contextMenuItems =
-      !this.helperService?.appGeneralSettings?.hasPharmacy || this.permisssionService.isPatient
-        ? this.hpmsContextMenuService.PatientHistory.splice(0, 1)
-        : this.hpmsContextMenuService.PatientHistory;
+    const hist = !this.helperService?.appGeneralSettings?.hasPharmacy || this.permisssionService.isPatient;
+    this.contextMenuItems = hist ? this.hpmsContextMenuService.PatientHistory.splice(0, 1) : this.hpmsContextMenuService.PatientHistory;
     this.searchList = PrescriptionSearch;
     this.defineGridConfig();
-    this.setCurrentDateFilter();
-    this.loadPrescription(QueryFilterAttribute.createdDate);
+    this.loadPrescription();
   }
   private defineGridConfig() {
     this.prescriptionService.getGridSettings().subscribe(columnDefinition => {

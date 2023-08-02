@@ -19,7 +19,7 @@ export class EditInPatientDoctorMapComponent implements OnInit {
   @Input() patientId: number;
   allDoctors: DoctorsMaster[] = [];
   data: InPatientDoctorsMap = <InPatientDoctorsMap>{};
-  selectedDoctorValue: string;
+  selectedDoctorValue: any;
   selectedScheduleDate: any;
   formGroup: UntypedFormGroup;
 
@@ -35,7 +35,7 @@ export class EditInPatientDoctorMapComponent implements OnInit {
     private inPatientDoctorMapService: InPatientDoctorMapService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageInPatient);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }
   ngOnInit() {
     this.createForm();
@@ -43,6 +43,7 @@ export class EditInPatientDoctorMapComponent implements OnInit {
   }
   editDataForm() {
     this.selectedScheduleDate = this.data.scheduletime ? new Date(this.data.scheduletime) : undefined;
+    this.selectedDoctorValue = this.data?.dsrid?.toString() || '';
     this.formGroup.controls['patientid'].setValue(this?.patientId);
     this.formGroup.controls['scheduledescription'].setValue(this.data?.notes);
     this.formGroup.controls['scheduletime'].setValue(this.data?.scheduletime);
@@ -63,6 +64,7 @@ export class EditInPatientDoctorMapComponent implements OnInit {
   }
   onSubmit(data: InPatientDoctorsMap) {
     data.ipdid = this.data?.ipdid || 0;
+    data.patientid = this.patientId;
     if (!this.formGroup.valid) {
       return;
     }
@@ -71,9 +73,9 @@ export class EditInPatientDoctorMapComponent implements OnInit {
   private loadDefaults() {
     this.doctorManagementService.getAll().subscribe(data => {
       this.allDoctors = data;
+      if (this.data?.ipdid > 0) {
+        this.editDataForm();
+      }
     });
-    if (this.data?.ipdid > 0) {
-      this.editDataForm();
-    }
   }
 }

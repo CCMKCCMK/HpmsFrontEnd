@@ -109,16 +109,16 @@ export class HpmsContextMenuService {
   get PatientHistory(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {
-        icon: 'plus',
-        text: 'Create Medical Bill',
-        title: 'Create Medical Bill',
-        id: ContextMenuConstants.Ids.CreatePatientMedicalBilling
-      },
-      {
         icon: 'printer',
         text: 'View & Print Prescription',
         title: 'View patient prescription',
         id: ContextMenuConstants.Ids.ViewPatientPrescription
+      },
+      {
+        icon: 'plus',
+        text: 'Create Medical Bill',
+        title: 'Create Medical Bill',
+        id: ContextMenuConstants.Ids.CreatePatientMedicalBilling
       }
     ];
     return contextMenu;
