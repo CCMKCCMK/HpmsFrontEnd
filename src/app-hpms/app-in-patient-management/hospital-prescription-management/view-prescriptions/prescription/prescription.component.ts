@@ -10,7 +10,6 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PrescriptionConstants } from '../constants/prescription-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
-import { PdfHelperService } from 'app-hpms/app-hospital/htmlt-pdf/pdf-helper.service';
 import { Extension } from '@shared/extensions/extension';
 import { PrescriptionTemplate } from '../../../../app-templates/components/view-prescription-template/prescription-template/model/prescription-template';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
@@ -18,6 +17,8 @@ import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model'
 import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
+import { PrescriptionPrintHelperService } from '../services/prescription-print-helper.service';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-prescription',
@@ -70,10 +71,16 @@ export class PrescriptionComponent implements OnInit {
     private formBuilderService: HpmsFormBuilderService,
     private prescriptionService: PrescriptionService,
     private snackBarService: SnackBarService,
-    private pdfHelperService: PdfHelperService
+    private prescriptionPrintHelperService: PrescriptionPrintHelperService
   ) {}
   onPrint() {
-    this.pdfHelperService.openPrescription(this.editPrescription.prescId).subscribe();
+    if (this.editPrescription.prescId && this.editPrescription.prescId > 0) {
+      if (!this.editPrescription?.patientId) {
+        this.editPrescription.patientId = 0;
+      }
+      this.editPrescription.doctorsPrescriptionDetails = this.doctorsPresDetails;
+      this.prescriptionPrintHelperService.print(this.editPrescription, PrintAction.open);
+    }
   }
 
   private createPrescriptionFromTemplate(templateId: number) {

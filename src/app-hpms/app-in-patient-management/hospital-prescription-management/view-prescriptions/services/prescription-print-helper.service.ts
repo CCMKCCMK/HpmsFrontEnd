@@ -89,9 +89,12 @@ export class PrescriptionPrintHelperService {
   }
   private mapAdditonalDetailRows() {
     const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [];
+    const ptId = this.data?.patientId?.toString()
+      ? this.appCustomSettingsService?.settings?.patientIdPrefix + this.data?.patientId.toString()
+      : '---';
     const detailColumn1 = [
       { text: 'Patient # :', width: '25%', bold: true, alignment: 'left' },
-      { text: this.appCustomSettingsService?.settings?.patientIdPrefix + this.data?.patientId.toString(), width: '*', alignment: 'left' },
+      { text: ptId, width: '*', alignment: 'left' },
       { text: 'Patient Name :', width: '25%', bold: true, alignment: 'left' },
       { text: this.data?.patientName, width: '25%', alignment: 'left' }
     ];
