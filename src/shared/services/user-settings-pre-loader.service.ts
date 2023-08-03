@@ -29,8 +29,12 @@ export class UserSettingsPreloaderService {
       concatMap(() => this.appSettingsService.initApplicationSettings()),
       concatMap(() => this.instantNotificationSignalRService.initialize()),
       tap(() => {
+        let redirectUrl = this.router?.url;
+        if (this.helperService.hasActiveToken() && this.router?.url.indexOf('login') > -1) {
+          redirectUrl = GlobalConstant.hpmsDahboardHome;
+        }
         this.helperService.enableChatWindow();
-        // this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
+        this.helperService.redirectToURL(redirectUrl);
       })
     );
   }
