@@ -14,6 +14,7 @@ import { InPatientRadiologyService } from '../services/in-patient-radiology.serv
   providers: [InPatientRadiologyService]
 })
 export class EditInPatientRadiologyComponent implements OnInit, AfterViewInit {
+  @Input() bookingId: number;
   @Input() patientId: number;
   data: InPatientRadiology = <InPatientRadiology>{};
   selectedDoctorValue: string;
@@ -73,6 +74,7 @@ export class EditInPatientRadiologyComponent implements OnInit, AfterViewInit {
   onSubmit(data: InPatientRadiology) {
     data.iprid = this.data?.iprid || 0;
     data.patientid = this.patientId;
+    data.bookingid = this.bookingId;
     if (!this.formGroup.valid) {
       return;
     }

@@ -22,6 +22,9 @@ export class PatientBookingQueueComponent extends BaseFields implements OnInit, 
   }
 
   ngOnInit() {
+    if (!this.openModal) {
+      return;
+    }
     this.loadDefaults();
     if (this.interval) {
       clearInterval(this.interval);

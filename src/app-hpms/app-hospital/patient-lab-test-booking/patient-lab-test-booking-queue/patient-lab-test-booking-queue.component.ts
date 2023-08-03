@@ -17,12 +17,15 @@ export class PatientLabTestBookingQueueComponent extends BaseFields implements O
   allPatientDetails: PatientLabTestBooking[] = [];
   selectedAppointmentDate: string = '';
   interval: any;
-  openModal = true;
+  openModal = false;
   constructor(private bookingService: PatientLabTestBookingService, private fieldHelperService: FieldHelperService) {
     super();
   }
 
   ngOnInit() {
+    if (!this.openModal) {
+      return;
+    }
     this.loadDefaults();
     if (this.interval) {
       clearInterval(this.interval);

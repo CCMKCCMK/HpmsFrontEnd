@@ -16,6 +16,7 @@ import { InPatientScheduleService } from '../services/in-patient-schedule.servic
 })
 export class EditInPatientScheduleComponent implements OnInit {
   @Input() patientId: number;
+  @Input() bookingId: number;
   data: InPatientSchedule = <InPatientSchedule>{};
   allDiagnostics: Disease[] = [];
   selectedDiagnosis: any;
@@ -82,6 +83,7 @@ export class EditInPatientScheduleComponent implements OnInit {
   onSubmit(data: InPatientSchedule) {
     data.ipsid = this.data?.ipsid || 0;
     data.patientid = this.patientId;
+    data.bookingid = this.bookingId;
     if (!this.formGroup.valid) {
       return;
     }

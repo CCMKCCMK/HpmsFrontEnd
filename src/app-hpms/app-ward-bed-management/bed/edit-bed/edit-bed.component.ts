@@ -17,6 +17,7 @@ export class EditBedComponent implements OnInit, OnDestroy {
   @Input() selectedBlock: number;
   @Input() selectedFloor: number;
   @Input() selectedWard: number;
+  @Input() selectedBedId: number;
   @Input() wardType: number;
   @Input() chargePerDay: number;
   @Input() editBeds: boolean;
@@ -34,8 +35,8 @@ export class EditBedComponent implements OnInit, OnDestroy {
   constructor(private hospitalBedService: HospitalBedService, private wardBedDesignerService: WardBedDesignerService) {}
 
   ngOnInit(): void {
+    this.subscribeUpdateBedByIndex();
     if (this.editBeds) {
-      this.subscribeUpdateBedByIndex();
       this.subscribeNewBeds();
     }
   }
@@ -72,6 +73,9 @@ export class EditBedComponent implements OnInit, OnDestroy {
         this._data = data;
         let index = 1;
         this._data.forEach(x => {
+          if (x?.bedid === this.selectedBedId) {
+            x.bedCss = BedCss.Selected;
+          }
           x.bedIndex = index;
           index++;
         });

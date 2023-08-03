@@ -16,6 +16,8 @@ import { concatMap } from 'rxjs/operators';
 import { tap } from 'rxjs/operators';
 import { PatientBedMapService } from '../services/patient-bed-map.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { forkJoin } from 'rxjs';
+import { Extension } from '@shared/extensions/extension';
 
 @Component({
   selector: 'hpms-edit-patient-bed-map',
@@ -105,13 +107,7 @@ export class EditPatientBedMapComponent implements OnInit {
     this._loadBeds = false;
     if (selectedIndex > -1) {
       const selectedWard = this.wards[selectedIndex - 1];
-      if (selectedWard) {
-        this._maxBeds = selectedWard.maxbeds;
-        this._chargePerDay = selectedWard.chargeperday;
-        this.selectedWard = selectedWard.wardid;
-        this._wardType = selectedWard.wardtype;
-        this._loadBeds = true;
-      }
+      this.setBedDetails(selectedWard);
     }
   }
   getErrorMessage() {
@@ -166,7 +162,14 @@ export class EditPatientBedMapComponent implements OnInit {
   }
 
   private editForm() {
-    this.selecteBed = this.dataSource.bedid;
+    this.selectedBlock = this.hospitalBlocks?.find(x => x?.blockname === this.dataSource?.blockName)?.blockid;
+    this.selectedFloor = this.hospitalFloors?.find(x => x?.floorname === this.dataSource?.floorName)?.floorid;
+    const selectedWard = this.wards?.find(x => x?.wardname === this.dataSource?.wardName);
+    this.selectedWard = selectedWard?.wardid;
+    this.selectedAdmissionDate = this.dataSource?.occupieddate;
+    this.selectedDischargeDate = this.dataSource?.vaccateddate;
+    this.setBedDetails(selectedWard);
+    this.selecteBed = this.dataSource?.bedid;
     this.isVaccated = this.dataSource?.isvaccated;
     this.useCustomCharge = this.dataSource?.usecustomecharge;
     this.formGroup.controls['chargeperday'].setValue(this.dataSource?.chargeperday);
@@ -174,6 +177,8 @@ export class EditPatientBedMapComponent implements OnInit {
     this.formGroup.controls['occupieddate'].setValue(this.dataSource?.occupieddate);
     this.formGroup.controls['vaccateddate'].setValue(this.dataSource?.vaccateddate);
     this.formGroup.controls['usecustomecharge'].setValue(this.useCustomCharge);
+    this.formGroup.controls['occupieddate'].setValue(this.selectedAdmissionDate);
+    this.formGroup.controls['vaccateddate'].setValue(this.selectedDischargeDate);
   }
 
   private loadFloors() {
@@ -182,14 +187,32 @@ export class EditPatientBedMapComponent implements OnInit {
   private loadWards() {
     return this.hospitalWardService.getAllByFloorId(this.selectedFloor).pipe(tap(data => (this.wards = data)));
   }
+  private setBedDetails(selectedWard: Ward) {
+    if (selectedWard) {
+      this._maxBeds = selectedWard.maxbeds;
+      this._chargePerDay = selectedWard.chargeperday;
+      this.selectedWard = selectedWard.wardid;
+      this._wardType = selectedWard.wardtype;
+      this._loadBeds = true;
+    }
+  }
   private loadDefaults() {
-    this._edit = false;
+    this._edit = this.dataSource?.pbid > 0;
+    if (this._edit) {
+      forkJoin([
+        this.hospitalBlockService.getAll(),
+        this.hospitalFloorService.getAllByBlockName(this.dataSource?.blockName),
+        this.hospitalWardService.getAllByFloorName(this.dataSource?.floorName)
+      ]).subscribe(x => {
+        this.hospitalBlocks = Extension.isValidObject(x[0]) ? x[0] : [];
+        this.hospitalFloors = Extension.isValidObject(x[1]) ? x[1] : [];
+        this.wards = Extension.isValidObject(x[2]) ? x[2] : [];
+        this.editForm();
+      });
+      return;
+    }
     this.hospitalBlockService.getAll().subscribe(data => {
       this.hospitalBlocks = data;
     });
-    if (this.dataSource?.pbid > 0) {
-      this._edit = true;
-      this.editForm();
-    }
   }
 }

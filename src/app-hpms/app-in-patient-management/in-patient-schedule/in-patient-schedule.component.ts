@@ -14,6 +14,7 @@ import { InPatientScheduleService } from './services/in-patient-schedule.service
   providers: [InPatientScheduleService]
 })
 export class InPatientScheduleComponent extends BaseFields implements OnInit {
+  @Input() bookingId: number;
   @Input() set patientId(id: number) {
     if (id) {
       this._patientId = id;

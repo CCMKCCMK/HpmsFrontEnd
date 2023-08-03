@@ -49,11 +49,8 @@ export class BedCardComponent implements OnInit {
       this.updateBedDetails();
     }
   }
-  bedTypeChange($event) {
-    const selectedIndex = $event.options.selectedIndex;
-  }
+  bedTypeChange($event) {}
   setStatus($event) {
-    const status = $event?.target?.checked;
     this._data.isActive = this.isActive;
     this.updateBedDetails();
   }

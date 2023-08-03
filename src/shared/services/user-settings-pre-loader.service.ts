@@ -30,7 +30,7 @@ export class UserSettingsPreloaderService {
       concatMap(() => this.instantNotificationSignalRService.initialize()),
       tap(() => {
         this.helperService.enableChatWindow();
-        this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
+        // this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
       })
     );
   }

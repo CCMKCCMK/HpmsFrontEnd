@@ -241,3 +241,10 @@ clr-modal {
 @media screen and (max-width: 576px) {
   @include hideHamburgerOnMobileView();
 }
+
+clr-tabs {
+  ul {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+}

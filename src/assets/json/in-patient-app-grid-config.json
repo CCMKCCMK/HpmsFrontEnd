@@ -2,7 +2,7 @@
   "viewInPatientDoctorMap": {
     "columnConfig": [
       {
-        "name": "name",
+        "name": "doctorName",
         "displayName": "Doctor Name",
         "disableSorting": false
       },

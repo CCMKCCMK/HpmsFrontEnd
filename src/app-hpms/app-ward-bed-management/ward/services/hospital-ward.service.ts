@@ -30,6 +30,14 @@ export class HospitalWardService {
       })
     );
   }
+  getAllByFloorName(floorName: string): Observable<Ward[]> {
+    const apiUrl = ApiUrl.WardManagement.Ward.allByFloorName + floorName;
+    return this.baseService.get<Ward[]>(apiUrl).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
+      })
+    );
+  }
   getAll(): Observable<Ward[]> {
     const apiUrl = ApiUrl.WardManagement.Ward.all;
     return this.baseService.get<Ward[]>(apiUrl).pipe(

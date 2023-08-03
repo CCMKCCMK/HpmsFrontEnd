@@ -14,6 +14,7 @@ import { InPatientDoctorMapService } from './services/in-patient-doctors-map.ser
   providers: [InPatientDoctorMapService]
 })
 export class InPatientDoctorsMapComponent extends BaseFields implements OnInit {
+  @Input() bookingId: number;
   @Input() set patientId(id: number) {
     if (id) {
       this._patientId = id;

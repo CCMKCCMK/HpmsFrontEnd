@@ -16,6 +16,7 @@ import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-ma
   providers: [InPatientDoctorMapService]
 })
 export class EditInPatientDoctorMapComponent implements OnInit {
+  @Input() bookingId: number;
   @Input() patientId: number;
   allDoctors: DoctorsMaster[] = [];
   data: InPatientDoctorsMap = <InPatientDoctorsMap>{};
@@ -65,6 +66,7 @@ export class EditInPatientDoctorMapComponent implements OnInit {
   onSubmit(data: InPatientDoctorsMap) {
     data.ipdid = this.data?.ipdid || 0;
     data.patientid = this.patientId;
+    data.bookingid = this.bookingId;
     if (!this.formGroup.valid) {
       return;
     }

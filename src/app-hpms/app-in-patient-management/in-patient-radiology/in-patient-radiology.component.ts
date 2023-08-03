@@ -13,6 +13,7 @@ import { InPatientRadiologyService } from './services/in-patient-radiology.servi
   providers: [InPatientRadiologyService]
 })
 export class InPatientRadiologyComponent extends BaseFields implements OnInit {
+  @Input() bookingId: number;
   @Input() set patientId(id: number) {
     if (id) {
       this._patientId = id;
