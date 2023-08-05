@@ -1,8 +1,9 @@
-<div class=" app-select-container" *ngIf="dataSource && dataSource.length > 0">
-  <ng-select class="app-select-position" [placeholder]="placeHolder" [items]="dataSource" appendTo="body"
-    bindLabel="{{ optionKeys.textField }}" bindValue="{{ optionKeys.valueField }}" (change)="onChange($event)"
-    [multiple]="allowMultiSelect" [(ngModel)]="selectedItem" [searchable]="true" [virtualScroll]="true"
-    [clearable]="true">
+<div class=" app-select-container" *ngIf="dataSourceBuffer && dataSourceBuffer.length > 0">
+  <ng-select class="app-select-position" [placeholder]="placeHolder" [virtualScroll]="true" [items]="dataSourceBuffer"
+    appendTo="body" bindLabel="{{ optionKeys.textField }}" bindValue="{{ optionKeys.valueField }}"
+    (change)="onChange($event)" [multiple]="allowMultiSelect" [(ngModel)]="selectedItem" [searchable]="true"
+    [virtualScroll]="true" [clearable]="true" (scroll)="onScroll($event)" (scrollToEnd)="onScrollToEnd()"
+    (search)="onSearch($event)">
     <ng-template ng-option-tmp let-item="item">
       <div [title]="item[optionKeys.textField]">{{ item[optionKeys.textField] }}</div>
     </ng-template>
