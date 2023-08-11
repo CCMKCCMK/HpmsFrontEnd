@@ -1,5 +1,5 @@
 <div class="clr-row">
-  <div class="clr-col-md-12">
+  <div class="clr-col-md-12" *ngIf="!fromBooking">
     <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Prescription'"
       (searchClick)="searchClick($event)"></hpms-filter-items>
   </div>

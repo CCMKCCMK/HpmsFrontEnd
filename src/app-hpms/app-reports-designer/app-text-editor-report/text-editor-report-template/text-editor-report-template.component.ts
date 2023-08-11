@@ -19,6 +19,8 @@ export class TextEditorReportTemplateComponent implements OnInit {
   allTemplates: RichTextReportTemplate[] = [];
   isenabled: boolean;
   htmlString: string;
+  selectedTemplate: RichTextReportTemplate = undefined;
+  private _refreshReportTemplate: boolean = true;
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private textEditorReportTemplateService: TextEditorReportTemplateService,
@@ -32,7 +34,15 @@ export class TextEditorReportTemplateComponent implements OnInit {
     this.createForm();
     this.loadDefaults();
   }
-  editDataForm() {}
+  newReportTemplate() {
+    this._refreshReportTemplate = false;
+    setTimeout(() => {
+      this._refreshReportTemplate = true;
+      this.createForm();
+      this.selectedTemplate = undefined;
+      this.htmlString = '';
+    }, 500);
+  }
   onHtmlOutput($event) {
     if ($event) {
       this.formGroup.controls['htmlstring'].setValue($event);
@@ -46,6 +56,7 @@ export class TextEditorReportTemplateComponent implements OnInit {
   }
   OnSelectedTemplateChange($event: RichTextReportTemplate) {
     if ($event && $event.rtid > 0) {
+      this.selectedTemplate = $event;
       this.textEditorReportTemplateService.getHtmlStringById($event.rtid).subscribe(htmlString => {
         this.formGroup.controls['rtid'].setValue($event.rtid);
         this.formGroup.controls['templatename'].setValue($event.templatename);
@@ -54,16 +65,39 @@ export class TextEditorReportTemplateComponent implements OnInit {
       });
     }
   }
+  deleteReportTemplate() {
+    if (this.selectedTemplate) {
+      this.textEditorReportTemplateService.delete(this.selectedTemplate?.rtid).subscribe(() => {
+        this.allTemplates = this.allTemplates?.filter(x => x?.rtid !== this.selectedTemplate?.rtid);
+        this.newReportTemplate();
+      });
+    }
+  }
   onSubmit(data: RichTextReportTemplate) {
     if (!this.formGroup.valid) {
       return;
     }
-    this.textEditorReportTemplateService.save(data).subscribe();
+    this.textEditorReportTemplateService.save(data).subscribe(templateId => {
+      if (templateId > 0) {
+        this.allTemplates.push({ rtid: templateId, htmlstring: this.htmlString, templatename: data?.templatename });
+        this.newReportTemplate();
+      }
+    });
   }
+
   print() {
     const reportName = this.formGroup.controls['templatename']?.value;
     this.textEditorPrintingService.print(this.formGroup.controls['htmlstring']?.value, `${reportName}.pdf`);
     this.textEditorPrintingService.clearAfterPrint();
+  }
+  get hasSelectedTemplate(): boolean {
+    return this.selectedTemplate?.rtid > 0;
+  }
+  get refreshedTemplates(): RichTextReportTemplate[] {
+    return this.allTemplates;
+  }
+  get refreshReportTemplate(): boolean {
+    return this._refreshReportTemplate;
   }
   get enableReportPrint() {
     return Boolean(this.formGroup?.controls['htmlstring']?.value);

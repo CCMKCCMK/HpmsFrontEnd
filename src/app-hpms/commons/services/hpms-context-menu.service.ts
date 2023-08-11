@@ -29,7 +29,7 @@ export class HpmsContextMenuService {
         id: ContextMenuConstants.Ids.CreatePatientMedicalBilling
       },
       {
-        icon: 'plus',
+        icon: 'add-text',
         text: 'Create Laboratory Bill',
         title: 'Create Laboratory Bill',
         id: ContextMenuConstants.Ids.CreatePatientLaboratoryBilling

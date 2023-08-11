@@ -105,7 +105,7 @@ export enum RoutePaths {
   labTestBooking = 'labTestBooking',
   labTestBookingQueue = 'labTestBookingQueue',
   manageInPatient = 'manageInPatient',
-  manageInPatientMtp = 'manageInPatientMtp',
+  manageInPatientMtp = 'patientMtpReports',
   patientIntrimBill = 'patientIntrimBill',
   patientIntrimReport = 'patientIntrimReport',
   wardHome = 'wardHome',

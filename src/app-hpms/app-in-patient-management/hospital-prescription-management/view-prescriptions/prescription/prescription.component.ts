@@ -29,7 +29,8 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
 export class PrescriptionComponent implements OnInit {
   @Input() fromBooking: Boolean = false;
   @Input() set patientId(value: number) {
-    this.editPrescription['patientId'] = value;
+    this.selectedPatientValue = this.editPrescription['patientId'] = value;
+    this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
   }
   @Input() set doctorName(value: string) {
     this.editPrescription['doctorName'] = value;

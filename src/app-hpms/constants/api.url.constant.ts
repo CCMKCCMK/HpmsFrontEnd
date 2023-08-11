@@ -231,22 +231,22 @@ export const ApiUrl = {
     },
     ReportDesignerDetails: {
       save: 'hospitalReportDetails/save',
-      get: 'hospitalReportDetails/get/{id}',
+      get: 'hospitalReportDetails/get',
       getAll: 'hospitalReportDetails/all/',
-      delete: 'hospitalReportDetails/delete/{id}'
+      delete: 'hospitalReportDetails/delete'
     },
     RichTextReportTemplate: {
       save: 'richTextReportTemplate/save',
-      get: 'richTextReportTemplate/get/{id}',
+      get: 'richTextReportTemplate/get/',
       getReportHtmlString: 'richTextReportTemplate/getReportHtmlString/',
-      getAll: 'richTextReportTemplate/all/',
-      delete: 'richTextReportTemplate/delete/{id}'
+      getAll: 'richTextReportTemplate/all',
+      delete: 'richTextReportTemplate/delete/'
     },
     RichTextReport: {
       save: 'richTextReport/save',
-      get: 'richTextReport/get/{id}',
-      getAll: 'richTextReport/all/',
-      delete: 'richTextReport/delete/{id}'
+      get: 'richTextReport/get/',
+      getAll: 'richTextReport/all',
+      delete: 'richTextReport/delete/'
     }
   },
   Permission: {
@@ -510,7 +510,7 @@ export const ApiUrl = {
     OperationTheater: {
       save: 'operationTheater/save',
       get: 'operationTheater/get/{id}',
-      all: 'operationTheater/all/',
+      all: 'operationTheater/all',
       allByFloorId: 'operationTheater/allByFloorId/',
       delete: 'operationTheater/delete/{id}'
     },

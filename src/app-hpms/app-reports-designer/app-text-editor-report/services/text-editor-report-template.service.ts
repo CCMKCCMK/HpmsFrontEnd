@@ -13,8 +13,9 @@ export class TextEditorReportTemplateService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: RichTextReportTemplate) {
     return this.baseService.post(ApiUrl.HospitalReports.RichTextReportTemplate.save, data).pipe(
-      map(() => {
+      map(templateId => {
         this.snackBarService.successNotification('Report', TextEditorReportTemplateConstants.message.success.save);
+        return templateId;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, TextEditorReportTemplateConstants.message.error.allFetchError);

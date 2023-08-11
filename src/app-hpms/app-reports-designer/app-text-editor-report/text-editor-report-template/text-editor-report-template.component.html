@@ -1,11 +1,26 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-app-select-search [dataSource]="allTemplates" [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
-      [placeHolder]="'Select Template to edit'" (OnSelectedItemChange)="OnSelectedTemplateChange($event)">
+<div class="clr-row" *ngIf="refreshReportTemplate">
+  <div class="clr-col-md-11">
+    <hpms-app-select-search [dataSource]="refreshedTemplates" [defaultSelectedItem]="selectedTemplate"
+      [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }" [placeHolder]="'Select Template to edit'"
+      (OnSelectedItemChange)="OnSelectedTemplateChange($event)">
     </hpms-app-select-search>
   </div>
+  <div class="clr-col-md-1" *ngIf="refreshReportTemplate && hasSelectedTemplate">
+    <button type="button" (click)="deleteReportTemplate()" class="btn btn-danger-outline pull-right"><clr-icon
+        shape="trash"></clr-icon>
+    </button>
+  </div>
 </div>
+
 <div class="clr-row">
+  <div class="clr-col-md-12">
+    <button type="button" (click)="newReportTemplate()" class="btn btn-primary-outline pull-right"><clr-icon
+        shape="plus"></clr-icon>
+      New Report Template</button>
+  </div>
+</div>
+
+<div class="clr-row" *ngIf="refreshReportTemplate">
   <div class="clr-col-md-12">
     <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
       <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>

@@ -79,7 +79,8 @@ export class OnlineBookingComponent implements OnInit {
       this.bookingService.getAllDiagnostics(),
       this.patientRegistrationService.getPatientList()
     ]).subscribe(response => {
-      this.bookingStatusList = this.bookingService.getBookingStatus(this.isInPatient);
+      this.isInPatient = this.inPatientSpecific;
+      this.bookingStatusList = this.bookingService.getBookingStatus(this.inPatientSpecific);
       this.allDoctors = response[0] || [];
       this.allDiagnostics = response[1];
       this.allPatients = Extension.isValidObject(response[2]) ? response[2] : undefined;
@@ -96,7 +97,6 @@ export class OnlineBookingComponent implements OnInit {
     this.selectedDoctorValue = this.data?.doctortoconsult;
     this.selectedBookingValue = this.data?.bookingstatus || undefined;
     this.selectedPatientValue = this.data.patientid || -1;
-    this.isInPatient = this.data?.isInPatient;
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue, { disabled: true });
     this.formGroup.controls['patientPhone'].setValue(this.data?.patientPhone);
     this.formGroup.controls['diseaseid'].setValue(this.selectedDiseaseValue);
@@ -112,7 +112,7 @@ export class OnlineBookingComponent implements OnInit {
     this.formGroup.controls['temprature'].setValue(this.data?.temprature);
     this.formGroup.controls['bp'].setValue(this.data?.bp);
     this.formGroup.controls['spo2'].setValue(this.data?.spo2);
-    this.formGroup.controls['isInPatient'].setValue(this.isInPatient);
+    this.formGroup.controls['isInPatient'].setValue(this.inPatientSpecific);
     this.formGroup.controls['consultingroom'].setValue(this.data?.consultingroom);
     this.formGroup.controls['patientToken'].setValue(this.data?.patientToken);
   }
@@ -189,8 +189,12 @@ export class OnlineBookingComponent implements OnInit {
     if (!this.isValidDischargeDate) {
       return;
     }
-    if (this.data && this.data.bookingid > 0) {
+    if (this.data?.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
+    }
+    if (this.isInPatient) {
+      patientBooking['patientToken'] = 'NA';
+      this.formGroup.controls['patientToken'].setValue('NA');
     }
     patientBooking['doctorLoginEmailId'] = this.doctorEmail;
     patientBooking.isInPatient = this.isInPatient;
@@ -229,7 +233,7 @@ export class OnlineBookingComponent implements OnInit {
   //Ends Input for patient Intrim Bills
   //Disable tabs based on Patient Type and Bookign Id
   get inPatientSpecific(): boolean {
-    return this.data?.bookingid > 0 && this.isInPatient;
+    return this.isInPatient || this.data?.isInPatient;
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
   private get isValidDischargeDate(): boolean {

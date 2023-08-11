@@ -8,6 +8,7 @@ import { OperationTheater } from 'app-hpms/app-ward-bed-management/model/operati
 import { OperationTheaterService } from 'app-hpms/app-ward-bed-management/operation-theater/services/operation-theater.service';
 import { PatientOperationTheaterMapService } from '../services/patient-operation-theater-map.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { Extension } from '@shared/extensions/extension';
 
 @Component({
   selector: 'hpms-patient-operation-theater-map-edit',
@@ -114,7 +115,7 @@ export class PatientOperationTheaterMapEditComponent implements OnInit {
 
   private loadDefaults() {
     this.operationTheaterService.getAll().subscribe(data => {
-      this.operationTheaters = data;
+      this.operationTheaters = Extension.isValidObject(data) ? data : [];
       if (this.dataSource?.optmapid > 0) {
         this.editForm();
       }
