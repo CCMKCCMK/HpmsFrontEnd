@@ -6,12 +6,11 @@ import { DoctorScheduleComponent } from './doctor-schedule/doctor-schedule.compo
 import { EditDoctorScheduleComponent } from './doctor-schedule/edit-doctor-schedule/edit-doctor-schedule.component';
 import { DoctorServiceMapComponent } from './doctor-service-map/doctor-service-map.component';
 import { EditDoctorServiceMapComponent } from './doctor-service-map/edit-doctor-service-map/edit-doctor-service-map.component';
-import { AppDoctorRoutingModule } from './app-doctor.routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { ManageDoctorsComponent } from './manage-doctors/manage-doctors.component';
 
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppDoctorRoutingModule];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule];
 const components = [
   DoctorManagementComponent,
   DoctorScheduleComponent,

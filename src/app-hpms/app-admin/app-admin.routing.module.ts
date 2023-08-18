@@ -7,6 +7,7 @@ import { PrescriptionManagementComponent } from './prescription-management/presc
 import { AdminComponent } from './admin/admin.component';
 import { LaboratoryManagementComponent } from './laboratory-management/laboratory-management.component';
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
+import { ConfigurationHomeComponent } from './app-configuration/configuration-home/configuration-home.component';
 export const routeConfig: Routes = [
   {
     path: '',
@@ -25,7 +26,7 @@ export const routeConfig: Routes = [
       { path: 'vendorManagement', component: VendorManagementComponent },
       {
         path: 'configSettings',
-        loadChildren: () => import('./app-configuration/app-configuration.module').then(m => m.AppConfigurationModule)
+        component: ConfigurationHomeComponent
       }
     ]
   }

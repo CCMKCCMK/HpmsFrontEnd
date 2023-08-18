@@ -20,6 +20,9 @@ import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/
 import { AppInPatientManagementModule } from 'app-hpms/app-in-patient-management/app-in-patient-management.module';
 import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
 import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-printing.module';
+import { AppCaseSheetsModule } from './app-case-sheets/app-case-sheets.module';
+import { AppDoctorModule } from './app-doctor/app-doctor.module';
+import { AppPurchaseOrderModule } from './app-purchase-order/app-purchase-order.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -36,7 +39,10 @@ const modules = [
   AppAdminModule,
   ThermalPrintingModule,
   AppBillingModule,
-  AppInPatientManagementModule
+  AppInPatientManagementModule,
+  AppCaseSheetsModule,
+  AppDoctorModule,
+  AppPurchaseOrderModule
 ];
 const components = [
   HpmsHomeComponent,

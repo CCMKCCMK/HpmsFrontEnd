@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { HpmsReportsDesignerComponent } from './hpms-reports-designer/hpms-reports-designer.component';
 import { HospitalReportDesignerMasterComponent } from './hpms-reports-designer/hospital-report-designer-master/hospital-report-designer-master.component';
 import { HospitalReportDesignerDetailsComponent } from './hpms-reports-designer/hospital-report-designer-details/hospital-report-designer-details.component';
+import { TextEditorReportHomeComponent } from './app-text-editor-report/text-editor-report-home/text-editor-report-home.component';
 export const HospitalReportDesignerRouting: Routes = [
   {
     path: '',
@@ -18,7 +19,7 @@ export const HospitalReportDesignerRouting: Routes = [
       { path: 'reportDesignerDetails', component: HospitalReportDesignerDetailsComponent },
       {
         path: 'textEditorReport',
-        loadChildren: () => import('./app-text-editor-report/app-text-editor-report.module').then(m => m.AppTextEditorReportModule)
+        component: TextEditorReportHomeComponent
       }
     ]
   }

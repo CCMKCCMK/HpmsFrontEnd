@@ -94,7 +94,7 @@ export enum RoutePaths {
   prescriptionTemplate = 'prescriptionTemplate',
   mBillTemplate = 'mBillTemplate',
   lBillTemplate = 'lBillTemplate',
-  inventoryHome = 'inventoryHome',
+  inventoryHome = 'inventoryhome',
   licenseHome = 'licenseHome',
   caseSheets = 'caseSheets',
   configSettings = 'configSettings',

@@ -22,6 +22,7 @@ import { SupportedServicesComponent } from './hospital-management/supported-serv
 import { EditSupportedServicesComponent } from './hospital-management/supported-services/edit-supported-services/edit-supported-services.component';
 import { BillEntityTypeConfigComponent } from './prescription-management/bill-entity-type-config/bill-entity-type-config.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
+import { AppConfigurationModule } from './app-configuration/app-configuration.module';
 
 const modules = [
   CommonModule,
@@ -29,6 +30,7 @@ const modules = [
   ReactiveFormsModule,
   CustomControlsModule,
   AppLayoutModule,
+  AppConfigurationModule,
   AppAdminRouteConfigModule,
   AppRichTextEditorModule
 ];

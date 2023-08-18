@@ -7,18 +7,10 @@ import { MedicineEntryComponent } from './medicine-list/medicine-entry/medicine-
 import { PurchaseOrderHomeComponent } from './purchase-order-home/purchase-order-home.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { AppPurchaseOrderRoutingModule } from './app-purchase-order-routing.module';
 import { PurchaseOrderDetailsComponent } from './purchase-order-list/purchase-order-details/purchase-order-details.component';
 import { PurchaseOrderDetailListComponent } from './purchase-order-list/purchase-order-detail-list/purchase-order-detail-list.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
-const modules = [
-  CommonModule,
-  FormsModule,
-  ReactiveFormsModule,
-  CustomControlsModule,
-  AppRichTextEditorModule,
-  AppPurchaseOrderRoutingModule
-];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppRichTextEditorModule];
 @NgModule({
   declarations: [
     PurchaseOrderListComponent,
