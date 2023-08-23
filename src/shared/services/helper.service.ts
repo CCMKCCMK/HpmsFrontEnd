@@ -82,9 +82,7 @@ export class HelperService {
     this.router.navigate([url]);
   }
   logOut(url: string) {
-    this.router.navigate([url]).then(() => {
-      this.reloadCurrentRoute();
-    });
+    this.redirectToURL(url);
   }
   reloadCurrentRoute() {
     let currentUrl = this.router.url;
