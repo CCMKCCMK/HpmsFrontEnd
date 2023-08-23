@@ -23,7 +23,7 @@ export class ViewPatientHistoryComponent extends BaseFields implements OnInit {
   @Input() set dataSource(value: any) {
     this.allPrescriptionDetails = [];
     this.patientId = value;
-    this.ngOnInit();
+    //this.ngOnInit();
   }
   constructor(
     private prescriptionService: PrescriptionService,

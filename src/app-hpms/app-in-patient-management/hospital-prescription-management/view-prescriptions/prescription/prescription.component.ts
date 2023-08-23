@@ -30,7 +30,6 @@ export class PrescriptionComponent implements OnInit {
   @Input() fromBooking: Boolean = false;
   @Input() set patientId(value: number) {
     this.selectedPatientValue = this.editPrescription['patientId'] = value;
-    this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
   }
   @Input() set doctorName(value: string) {
     this.editPrescription['doctorName'] = value;
@@ -141,6 +140,9 @@ export class PrescriptionComponent implements OnInit {
   }
   createForm() {
     this.formGroup = this.formBuilderService.getPrescriptionForm();
+    if (this.selectedPatientValue) {
+      this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
+    }
   }
   /////// This is new /////////////////
   addDrug() {

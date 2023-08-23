@@ -4,7 +4,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
 import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpdel';
@@ -29,7 +29,7 @@ export class PatientIntrimBillService {
     const apiUrl = ApiUrl.PatientBills.intrimBills.getAll + patientId?.toString() + '/' + bookingId?.toString();
     return this.baseService.get<PatientIntrimBill[]>(apiUrl).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
+        return of([]); //this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
