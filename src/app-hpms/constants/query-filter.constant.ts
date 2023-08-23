@@ -11,7 +11,8 @@ export const SearchListPatinet: any[] = [
   },
   {
     id: QueryFilterAttribute.patientUniqueId,
-    text: 'Patient Id'
+    text: 'Patient Id',
+    skipCharLimit: true
   }
 ];
 export const CommonSearch: any[] = [
@@ -191,7 +192,8 @@ export const InPatientSearchFilters: any[] = [
   },
   {
     id: QueryFilterAttribute.patientid,
-    text: 'Patient Id'
+    text: 'Patient Id',
+    skipCharLimit: true
   },
   {
     id: QueryFilterAttribute.appointmentDate,

@@ -37,13 +37,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   bookingStatusList: string[] = [];
   selectedBookingValue: string = AppointmentStatus.Confirmed;
   selectedDischargeDate: any;
-  private _showPrescription = false;
-  private _showMedicalBill = false;
-  private _showLaboratoryBill = false;
-  private _displayBookingPopout = false;
-  private _displayHistory = false;
-  private _displayUpdateBooking = false;
-  private _showthermalPrint = false;
+  private _openModalById: string = '';
   private bookingView: BookingView = BookingView.OP;
   private queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
   private _thermalPrintData: ThermalPrintData;
@@ -112,26 +106,26 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   appointmentDateChange($event) {
     this.selectedAppointmentDate = $event;
   }
-  get showPrescription() {
-    return this._showPrescription;
-  }
-  get showMedicalBill() {
-    return this._showMedicalBill;
-  }
-  get showLaboratoryBill() {
-    return this._showLaboratoryBill;
-  }
   get paitentId() {
     return this.editPatient?.patientid;
   }
+  get showPrescription() {
+    return this._openModalById == ContextMenuConstants.Ids.CreatePatientPrescription;
+  }
+  get showMedicalBill() {
+    return this._openModalById == ContextMenuConstants.Ids.CreatePatientMedicalBilling;
+  }
+  get showLaboratoryBill() {
+    return this._openModalById == ContextMenuConstants.Ids.CreatePatientLaboratoryBilling;
+  }
   get displayBooking(): boolean {
-    return this._displayBookingPopout;
+    return this._openModalById == ContextMenuConstants.Ids.PatientBooking;
   }
   get displayHistory(): boolean {
-    return this._displayHistory;
+    return this._openModalById == ContextMenuConstants.Ids.PatientHistory;
   }
   get displayUpdateBooking(): boolean {
-    return this._displayUpdateBooking;
+    return this._openModalById == ContextMenuConstants.Ids.UpdatePatientBookingStatus;
   }
   get isInPatient(): boolean {
     return this.bookingView === BookingView.IP;
@@ -143,7 +137,10 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     return this._thermalPrintData;
   }
   get showThermalPrint() {
-    return this._showthermalPrint;
+    return this._openModalById == ContextMenuConstants.Ids.ThermalPrint;
+  }
+  get showIntrimBill() {
+    return this._openModalById == ContextMenuConstants.Ids.CreatePatientIntrimBill;
   }
   tabClick($event: BookingView) {
     this.bookingView = $event;
@@ -155,29 +152,12 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.selectedDischargeDate = $event;
   }
   onModalClose($event) {
-    this._showMedicalBill = false;
-    this._showPrescription = false;
-    this._showLaboratoryBill = false;
     switch ($event?.id) {
-      case 'patientBooking':
+      case ContextMenuConstants.Ids.PatientBooking:
         this.refreshBookingOnModalClose();
         break;
-      case 'mbillModel':
-        this._showMedicalBill = false;
-        break;
-      case 'prescriptionModal':
-        this._showPrescription = false;
-        break;
-      case 'lbillModel':
-        this._showLaboratoryBill = false;
-        break;
-      case 'patientHistory':
-        this._displayHistory = false;
-        break;
-      case 'thermalPrintBillModel':
-        this._showthermalPrint = false;
-        break;
     }
+    this._openModalById = '';
   }
   onBookingModalClose($event) {
     this.refreshBookingOnModalClose();
@@ -210,6 +190,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
 
   private OpenEvents() {
+    this._openModalById = '';
     switch (this.actionType) {
       case BookingConstants.action.delete: {
         this.confirmDialogService
@@ -245,6 +226,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
       case ContextMenuConstants.Ids.ThermalPrint:
         this.printToken();
         break;
+      case ContextMenuConstants.Ids.CreatePatientIntrimBill:
+        this.openIntrimBill();
+        break;
     }
   }
   private openPrescription() {
@@ -257,7 +241,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
             this.prescription.patientId = this.editPatient?.patientid;
             this.prescription.bookingid = this.editPatient?.bookingid;
             this.prescription.doctorName = this.editPatient?.doctortoconsult;
-            this._showPrescription = true;
+            this._openModalById = ContextMenuConstants.Ids.CreatePatientPrescription;
           }
         }),
         delay(300)
@@ -271,7 +255,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
         filter(response => response && response.length > 0),
         tap(response => {
           this.medicalBillData.allDrugs = response;
-          this._showMedicalBill = true;
+          this._openModalById = ContextMenuConstants.Ids.CreatePatientMedicalBilling;
         }),
         delay(300)
       )
@@ -285,16 +269,16 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
         tap(response => {
           this.labBillData.allTests = response;
           this.labBillData.laboratoryBillingDetails = [];
-          this._showLaboratoryBill = true;
+          this._openModalById = ContextMenuConstants.Ids.CreatePatientLaboratoryBilling;
         }),
         delay(300)
       )
       .subscribe();
   }
   openHistoryDialog() {
-    this._displayHistory = false;
+    this._openModalById = '';
     setTimeout(() => {
-      this._displayHistory = true;
+      this._openModalById = ContextMenuConstants.Ids.PatientHistory;
     }, 300);
   }
   private printToken() {
@@ -308,16 +292,23 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
       )
       .subscribe(data => {
         this._thermalPrintData = data;
-        this._showthermalPrint = true;
+        this._openModalById = ContextMenuConstants.Ids.ThermalPrint;
       });
   }
+
   private openUpdateBookingStatus() {
     if (!this.isValidDischargeDate) {
       return;
     }
-    this._displayUpdateBooking = false;
+    this._openModalById = '';
     setTimeout(() => {
-      this._displayUpdateBooking = true;
+      this._openModalById = ContextMenuConstants.Ids.UpdatePatientBookingStatus;
+    }, 300);
+  }
+  private openIntrimBill() {
+    this._openModalById = '';
+    setTimeout(() => {
+      this._openModalById = ContextMenuConstants.Ids.CreatePatientIntrimBill;
     }, 300);
   }
   updatePatientBooking() {
@@ -325,7 +316,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
       .updateBooking(this.editPatient?.bookingid, this.selectedBookingValue, this.editPatient?.patientName)
       .subscribe(() => {
         this.updatePatientQueue();
-        this._displayUpdateBooking = false;
+        this._openModalById = '';
       });
   }
   private updatePatientQueue() {
@@ -336,11 +327,11 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   private openModal() {
     setTimeout(() => {
-      this._displayBookingPopout = true;
+      this._openModalById = ContextMenuConstants.Ids.PatientBooking;
     }, 300);
   }
   private refreshBookingOnModalClose() {
-    this._displayBookingPopout = false;
+    this._openModalById = '';
     this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date());
     this.loadPatientBooking();
   }

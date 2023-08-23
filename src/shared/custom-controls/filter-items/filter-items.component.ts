@@ -18,6 +18,7 @@ export class FilterItemsComponent {
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
   private emitWithEmpty = [QueryFilterAttribute.weekly, QueryFilterAttribute.monthly, QueryFilterAttribute.daily];
   private isDateFilter = false;
+  private defaultSearchPlaceHolder: string = 'Start typing 3 letters and search...';
   private dateFilters = [
     QueryFilterAttribute.createdDate,
     QueryFilterAttribute.appointmentDate,
@@ -30,15 +31,17 @@ export class FilterItemsComponent {
     this.isDateFilter = this.hasDateAttribute();
   }
   searchItemClick() {
-    if (this.filterValue && this.filterValue?.length <= 2) {
+    const parsedFilterId = parseInt(this.selectedFilterId);
+    const filterItemData = this.filterList?.find(x => x?.id === parsedFilterId);
+    if (this.filterValue && this.filterValue?.length <= 2 && !filterItemData?.skipCharLimit) {
       return;
     }
-    if (this.emitWithEmpty.indexOf(parseInt(this.selectedFilterId)) > -1) {
+    if (this.emitWithEmpty.indexOf(parsedFilterId) > -1) {
       this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
       // this.resetValues();
       return;
     }
-    if (this.selectedFilterId === '-1' || !this.filterValue) {
+    if (parsedFilterId === -1 || !this.filterValue) {
       return;
     }
 
@@ -46,7 +49,11 @@ export class FilterItemsComponent {
     this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
     //  this.resetValues();
   }
-
+  get searchPlaceHolder() {
+    const parsedFilterId = parseInt(this.selectedFilterId);
+    const filterItemData = this.filterList?.find(x => x?.id === parsedFilterId);
+    return filterItemData?.skipCharLimit ? '' : this.defaultSearchPlaceHolder;
+  }
   filterDateChange($event) {
     this.selectedFilterDate = $event;
     this.setDateValue();

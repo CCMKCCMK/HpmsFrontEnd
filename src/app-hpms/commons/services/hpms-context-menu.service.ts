@@ -23,6 +23,12 @@ export class HpmsContextMenuService {
         id: ContextMenuConstants.Ids.CreatePatientPrescription
       },
       {
+        icon: 'details',
+        text: 'Create Intrim Bill',
+        title: 'Create Intrim Bill',
+        id: ContextMenuConstants.Ids.CreatePatientIntrimBill
+      },
+      {
         icon: 'plus',
         text: 'Create Medical Bill',
         title: 'Create Medical Bill',

@@ -12,10 +12,10 @@ export class SlidingModalComponent implements OnInit {
   @Input() cancelText: string;
   @Input() modalSize = '';
   @Input() set displayModal(value: boolean) {
-    this.opened = false;
+    this._displayModal = false;
     this.openModel(value);
   }
-  opened = false;
+  _displayModal = false;
 
   @Output() onModalClose = new EventEmitter();
   constructor() {}
@@ -23,11 +23,14 @@ export class SlidingModalComponent implements OnInit {
   ngOnInit() {}
   openModel(value: boolean) {
     setTimeout(() => {
-      this.opened = value;
+      this._displayModal = value;
     }, 500);
   }
+  get displayModal(): boolean {
+    return this._displayModal;
+  }
   close() {
-    this.opened = false;
-    this.onModalClose.emit({ id: this.modalId, closed: this.opened });
+    this._displayModal = false;
+    this.onModalClose.emit({ id: this.modalId, closed: this._displayModal });
   }
 }

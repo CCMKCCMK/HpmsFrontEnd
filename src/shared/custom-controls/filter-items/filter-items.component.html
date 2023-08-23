@@ -16,8 +16,8 @@
             <div class="clr-col-md-4">
               <hpms-custom-date-picker *ngIf="displayDateBox" [alloWTimeStamp]="alloWTimeStamp" [placeholder]="'Date'"
                 [selectedDate]="selectedFilterDate" (dateChange)="filterDateChange($event)"></hpms-custom-date-picker>
-              <input *ngIf="!displayDateBox" type="text" placeholder="Start typing 3 letters and search..."
-                [(ngModel)]="filterValue" #filterText />
+              <input *ngIf="!displayDateBox" type="text" [placeholder]="searchPlaceHolder" [(ngModel)]="filterValue"
+                #filterText />
             </div>
             <div class="clr-col-md-4">
               <button (click)="searchItemClick()" class="btn btn-outline pull-right filter-button">

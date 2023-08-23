@@ -83,34 +83,34 @@
   </clr-tab>
 </clr-tabs>
 
-<hpms-sliding-modal [displayModal]="displayBooking" [modalId]="'patientBooking'" [modalTitle]="'Patient Booking'"
-  [cancelText]="'Close'" [modalSize]="'xl'" [displayModal]="displayBooking" (onModalClose)="onModalClose($event)">
+<hpms-sliding-modal [displayModal]="displayBooking" [modalId]="'PatientBooking'" [modalTitle]="'Patient Booking'"
+  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-online-booking *ngIf="displayBooking" [dataSource]="editPatient" (closeEdit)="onBookingModalClose($event)">
   </hpms-online-booking>
 </hpms-sliding-modal>
 
-<hpms-sliding-modal [displayModal]="showPrescription" [modalId]="'prescriptionModal'"
+<hpms-sliding-modal [displayModal]="showPrescription" [modalId]="'CreatePatientPrescription'"
   [modalTitle]="'Patient Prescription'" [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-prescription *ngIf="showPrescription" [dataSource]="prescription" [patientId]="paitentId" [fromBooking]="true"
     (closeEdit)="onModalClose($event)">
   </hpms-prescription>
 </hpms-sliding-modal>
-<hpms-sliding-modal [displayModal]="showMedicalBill" [modalId]="'mbillModel'" [modalTitle]="'Medical Bill'"
-  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
+<hpms-sliding-modal [displayModal]="showMedicalBill" [modalId]="'CreatePatientMedicalBilling'"
+  [modalTitle]="'Medical Bill'" [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" (closeEdit)="onModalClose($event)">
   </hpms-medical-bill>
 </hpms-sliding-modal>
-<hpms-sliding-modal [displayModal]="showLaboratoryBill" [modalId]="'lbillModel'" [modalTitle]="'Laboratory Bill'"
-  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
+<hpms-sliding-modal [displayModal]="showLaboratoryBill" [modalId]="'CreatePatientLaboratoryBilling'"
+  [modalTitle]="'Laboratory Bill'" [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-laboratory-bill *ngIf="showLaboratoryBill" [dataSource]="labBillData" (closeEdit)="onModalClose($event)">
   </hpms-laboratory-bill>
 </hpms-sliding-modal>
-<hpms-sliding-modal [displayModal]="displayHistory" [modalId]="'patientHistory'" [modalTitle]="'Patient History'"
+<hpms-sliding-modal [displayModal]="displayHistory" [modalId]="'PatientHistory'" [modalTitle]="'Patient History'"
   [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-view-patient-history *ngIf="displayHistory" [dataSource]="paitentId"></hpms-view-patient-history>
 </hpms-sliding-modal>
 <hpms-sliding-modal *ngIf="displayUpdateBooking" [displayModal]="displayUpdateBooking"
-  [modalId]="'displayUpdateBooking'" [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
+  [modalId]="'UpdatePatientBookingStatus'" [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
   [cancelText]="'Close'" [modalSize]="'xl'">
   <div class="clr-row">
     <div class="clr-col-md-4">
@@ -134,8 +134,13 @@
     </div>
   </div>
 </hpms-sliding-modal>
-<hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'thermalPrintBillModel'" [modalTitle]="'Print Token'"
+<hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'ThermalPrint'" [modalTitle]="'Print Token'"
   [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
   <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"
     (closeEdit)="onModalClose($event)"></hpms-thermal-print-layout>
+</hpms-sliding-modal>
+<hpms-sliding-modal [displayModal]="showIntrimBill" [modalId]="'CreatePatientIntrimBill'" [modalTitle]="'Patient Bill'"
+  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
+  <hpms-patient-bill-edit *ngIf="showIntrimBill" [patientId]="paitentId" [bookingId]="editPatient.bookingid"
+    [appointmentDate]="editPatient.appointmentdate"></hpms-patient-bill-edit>
 </hpms-sliding-modal>
