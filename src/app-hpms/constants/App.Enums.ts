@@ -95,6 +95,7 @@ export enum RoutePaths {
   mBillTemplate = 'mBillTemplate',
   lBillTemplate = 'lBillTemplate',
   inventoryHome = 'inventoryhome',
+
   licenseHome = 'licenseHome',
   caseSheets = 'caseSheets',
   configSettings = 'configSettings',
@@ -142,4 +143,9 @@ export enum PatientUserCredentails {
   UserNameSuffix = '@hpms.com',
   DefaultPasswordPrefix = 'Hpms@',
   DefaultPasswordSuffix = '!'
+}
+export enum UserActions {
+  Create = 'create',
+  Edit = 'edit',
+  Delete = 'delete'
 }

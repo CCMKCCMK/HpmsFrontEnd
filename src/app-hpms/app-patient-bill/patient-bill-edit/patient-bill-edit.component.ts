@@ -8,7 +8,7 @@ import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/p
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
-import { of } from 'rxjs';
+import { from, of } from 'rxjs';
 import { concatMap, tap } from 'rxjs/operators';
 import { PatientIntrimBillPrint } from '../model/patient-intrim-bill-print-model';
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
@@ -51,7 +51,7 @@ export class PatientBillEditComponent implements OnInit {
     private snackBarService: SnackBarService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientIntrimReport);
   }
   ngOnInit(): void {
     this.loadBillEntityTypes().subscribe();
@@ -71,10 +71,25 @@ export class PatientBillEditComponent implements OnInit {
     const hasValue = this.quantity > 0 && this.price > 0;
     if (hasValue) {
       this.updateRowItem();
-      this.patientIntrimBillService.save(this.newPatientIntrimBill).subscribe(billId => this.updateRowAfterPost(billId));
+    }
+  }
+  saveBill() {
+    const patientIntrimBills = this.patientIntrimBills?.filter(x => x?.pbid === 0);
+    if (patientIntrimBills?.length > 0) {
+      from(patientIntrimBills)
+        .pipe(
+          concatMap(newPatientIntrimBill => this.patientIntrimBillService.save(newPatientIntrimBill)),
+          tap(billId => this.updateRowAfterPost(billId))
+        )
+        .subscribe();
     }
   }
   removeItem($index) {
+    if ($index > -1 && this.patientIntrimBills?.length > 0) {
+      this.patientIntrimBills?.splice($index, 1);
+    }
+  }
+  deleteItem($index) {
     if ($index > -1) {
       const removeItemId = this.patientIntrimBills[$index]?.pbid;
       this.patientIntrimBillService.delete(removeItemId).subscribe(() => {
@@ -87,6 +102,9 @@ export class PatientBillEditComponent implements OnInit {
       const amount = this.selectedBillEntityType?.charge * this.quantity;
       this.amount = amount;
     }
+  }
+  get hasItemsforSave(): boolean {
+    return this.patientIntrimBills?.length > 0 && this.patientIntrimBills?.some(x => x?.pbid === 0);
   }
   get subTotal(): number {
     let total = 0.0;
@@ -111,9 +129,9 @@ export class PatientBillEditComponent implements OnInit {
     });
   }
   private updateRowAfterPost(billId: number) {
-    this.newPatientIntrimBill.pbid = billId;
-    this.patientIntrimBills.push(this.newPatientIntrimBill);
-    this.resetItemProps();
+    this.patientIntrimBills.forEach(billItem => {
+      billItem.pbid = billId;
+    });
   }
   private get hasAlreadyEntityAdded(): boolean {
     const item = this.patientIntrimBills?.find(x => x.etid === this.selectedBillEntityType?.etid);
@@ -142,6 +160,8 @@ export class PatientBillEditComponent implements OnInit {
       price: this.price,
       bookingId: this._bookingId
     };
+    this.patientIntrimBills.push(this.newPatientIntrimBill);
+    this.resetItemProps();
   }
   private loadItemsOnInit() {
     this.loadBillEntityTypes()

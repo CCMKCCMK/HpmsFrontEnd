@@ -17,11 +17,12 @@ export class PatientIntrimBillService {
   save(data: PatientIntrimBill) {
     return this.baseService.post(ApiUrl.PatientBills.intrimBills.save, data).pipe(
       map(response => {
-        this.snackBarService.successNotification('Save Success', GlobalMessageConstants.message.success.saveSuccessFull);
+        //    this.snackBarService.successNotification('Save Success', GlobalMessageConstants.message.success.saveSuccessFull);
         return response;
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.saveError);
+        return of(0);
+        //return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.saveError);
       })
     );
   }

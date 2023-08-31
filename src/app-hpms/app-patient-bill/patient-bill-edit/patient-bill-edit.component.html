@@ -9,11 +9,11 @@
     <div class="clr-col-md-2">
         <strong>Price</strong>
     </div>
-    <div class="clr-col-md-2">
+    <div class="clr-col-md-1">
 
         <strong>Amount</strong>
     </div>
-    <div class="clr-col-md-2">
+    <div class="clr-col-md-3">
         <strong>Action</strong>
     </div>
 </div>
@@ -32,10 +32,10 @@
     <div class="clr-col-md-2">
         <input disabled placeholder="Price" size="3" type="number" [(ngModel)]="price" />
     </div>
-    <div class="clr-col-md-2">
+    <div class="clr-col-md-1">
         <input disabled placeholder="Amount" size="3" type="number" [(ngModel)]="amount" />
     </div>
-    <div class="clr-col-md-2">
+    <div class="clr-col-md-3">
         <button type="button" class="btn btn-primary-outline pull-right action-add-button" (click)="addItem()">
             <clr-icon shape="plus"></clr-icon> Add
         </button>
@@ -53,12 +53,18 @@
     <div class="clr-col-md-2">
 
     </div>
-    <div class="clr-col-md-2">
+    <div class="clr-col-md-1">
         <strong>{{subTotal| number: '1.2-2'}}</strong>
     </div>
-    <div class="clr-col-md-2">
-        <button type="button" class="btn btn-success-outline pull-right" (click)="download()">
-            <clr-icon shape="download"></clr-icon> Download
+    <div class="clr-col-md-3">
+        <button type="button" *ngIf="hasItemsforSave"
+            class="btn btn-primary-outline action-detail-row-button pull-right" title="Save Patient Bill Items"
+            (click)="saveBill()">
+            <clr-icon shape="floppy"></clr-icon>
+        </button>
+        <button type="button" class="btn btn-success-outline action-detail-row-button pull-right " (click)="download()"
+            title="Download Patient Bills">
+            <clr-icon shape="download"></clr-icon>
         </button>
     </div>
 </div>
@@ -73,12 +79,17 @@
     <div class="clr-col-md-2">
         {{item.price| number: '1.2-2'}}
     </div>
-    <div class="clr-col-md-2">
+    <div class="clr-col-md-1">
         <strong> {{item.amount| number: '1.2-2'}}</strong>
     </div>
-    <div class="clr-col-md-2">
-        <button type="button" class="btn btn-danger-outline " (click)="removeItem(idx)">
-            <clr-icon shape="trash"></clr-icon> Remove
+    <div class="clr-col-md-3">
+        <button type="button" *ngIf="item.pbid===0" title="You are allowed to remove only unsaved items"
+            class="btn  btn-sm btn-primary-outline action-detail-row-button " (click)="removeItem(idx)">
+            <clr-icon shape="minus"></clr-icon>
+        </button>
+        <button type="button" class="btn btn-sm btn-danger-outline action-detail-row-button" title="Delete Items"
+            (click)="deleteItem(idx)" addItemByPermission [routeName]="'patientIntrimReport'" [action]="'delete'">
+            <clr-icon shape="trash"></clr-icon>
         </button>
     </div>
 </div>
