@@ -98,7 +98,8 @@
                   <label>Consulting Fee</label>
                 </div>
                 <div class="clr-col-md-8">
-                  <input placeholder="Consulting Fee" type="number" min="50" formControlName="consultingfee" />
+                  <input placeholder="Consulting Fee" readonly type="number" min="100"
+                    formControlName="consultingfee" />
                   <span class="required-validation"
                     *ngIf="!formGroup.controls['consultingfee'].valid && formGroup.controls['consultingfee'].touched">
                     {{ getErrorMessage() }}

@@ -50,7 +50,8 @@ export class DoctorScheduleService {
         this.snackBarService.successNotification('Map Doctor', GlobalMessageConstants.message.success.deleteSuccessFull);
       }),
       catchError(err => {
-        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.deleteError);
+        return of({});
+        //return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.deleteError);
       })
     );
   }
