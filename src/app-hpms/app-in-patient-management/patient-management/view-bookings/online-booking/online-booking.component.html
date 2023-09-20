@@ -86,7 +86,7 @@
                   <label>Patient Token</label>
                 </div>
                 <div class="clr-col-md-8">
-                  <input placeholder="Patient Token" type="text" formControlName="patientToken" />
+                  <input placeholder="Patient Token" readonly type="number" formControlName="patientToken" />
                   <span class="required-validation"
                     *ngIf="!formGroup.controls['patientToken'].valid && formGroup.controls['patientToken'].touched">
                     {{ getErrorMessage() }}

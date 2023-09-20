@@ -87,6 +87,7 @@ export const ApiUrl = {
       get: 'patientBooking/get/{id}',
       getAll: 'patientBooking/all',
       getAllHistory: 'patientBooking/allPatientHistory/{patientId}',
+      getPatientToken: 'patientBooking/getPatientToken',
       delete: 'patientBooking/delete/{id}',
       updateBookingStatus: 'patientBooking/updateBookingStatus/{bookingId}?status='
     },

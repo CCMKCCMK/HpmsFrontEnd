@@ -44,7 +44,7 @@ export class BookingService {
     );
   }
   savePatient(patientBooking: PatientBooking) {
-    patientBooking.appointmentdate = this.helperService.parseDate(patientBooking.appointmentdate);
+    patientBooking.appointmentdate = this.fieldHelperService.formatDateValue(patientBooking.appointmentdate);
     return this.baseService.post(ApiUrl.PatientManagement.Booking.save, patientBooking).pipe(
       tap(() => {
         this.snackBarService.successNotification('Patient Booking', BookingConstants.message.success.patientBookingMessage);
@@ -53,6 +53,10 @@ export class BookingService {
         return this.helperService.catchHttpError(err, BookingConstants.message.error.savePatientBookingError);
       })
     );
+  }
+  getPatinetToken(appointmentDate: any): Observable<number> {
+    const postData = { appointmentDate: appointmentDate };
+    return this.baseService.post(ApiUrl.PatientManagement.Booking.getPatientToken, postData);
   }
   getBooking(bookingId): Observable<PatientBooking> {
     const url = ApiUrl.PatientManagement.Booking.get.replace('{id}', bookingId);

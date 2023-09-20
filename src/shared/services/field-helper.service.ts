@@ -22,7 +22,7 @@ export class FieldHelperService {
     const dateValue = new Date();
     dateValue.setDate(dateValue.getDate() + days);
     const convertedDate = moment(dateValue);
-    return convertedDate.format(AppDateFormatt.ESTYYY);
+    return convertedDate.format(AppDateFormatt.EstSlashSeperated);
   }
 
   formatDateValueToEst(dateValue: any, format: string = 'MM/DD/yyyy') {

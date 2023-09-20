@@ -70,7 +70,9 @@ export class OnlineBookingComponent implements OnInit {
     this.dischDateFieldConfig = this.fieldHelperService.dateControlConfig;
     this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
     this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(15);
+    this.selectedAppointmentDate = this.fieldHelperService.getDateRangeValue(0);
     this.createForm();
+    this.setPatientToken();
     this.loadDropDowns();
   }
   loadDropDowns() {
@@ -145,6 +147,7 @@ export class OnlineBookingComponent implements OnInit {
     this.selectedAppointmentDate = $event;
     if (this.formGroup?.controls) {
       this.formGroup.controls['appointmentdate'].setValue($event);
+      this.setPatientToken();
     }
   }
   onSelectedDoctorChange() {
@@ -267,5 +270,14 @@ export class OnlineBookingComponent implements OnInit {
   private get doctorEmail(): string {
     const doctorInfo = this.allDoctors?.find(x => x?.name === this.selectedDoctorValue);
     return doctorInfo?.loginEmailId;
+  }
+  private setPatientToken() {
+    if (this.data?.bookingid > 0) {
+      return;
+    }
+    this.bookingService.getPatinetToken(this.selectedAppointmentDate).subscribe(tokenNumber => {
+      this.data.patientToken = tokenNumber?.toString();
+      this.formGroup.controls['patientToken'].setValue(this.data?.patientToken);
+    });
   }
 }
