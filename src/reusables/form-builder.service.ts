@@ -343,8 +343,8 @@ export class HpmsFormBuilderService {
       vendorid: [0, [Validators.required]],
       orderdate: ['', [Validators.required]],
       comments: ['', [Validators.required]],
-      totalquantity: [0, [Validators.required]],
-      subtotal: [0, [Validators.required]],
+      totalquantity: [0],
+      subtotal: [0],
       taxPercent: [0],
       tax: [0],
       grandTotal: [0],
@@ -352,8 +352,36 @@ export class HpmsFormBuilderService {
       othercharges: [0],
       freecount: [0],
       discountpercent: [0],
-      discountvalue: [0],
-      purchaseOrderDetails: this.formBuilder.array([])
+      discountvalue: [0]
+    });
+    return formGroup;
+  }
+  getPurchaseOrderDetails() {
+    const formGroup = this.formBuilder.group({
+      batchno: ['', [Validators.required]],
+      detailid: [0],
+      poid: [0],
+      drugid: [0, [Validators.required]],
+      drugname: [''],
+      orderdate: ['', [Validators.required]],
+      manufacturedate: ['', [Validators.required]],
+      expirydate: ['', [Validators.required]],
+      isexpired: [''],
+      quantity: [0.0, [Validators.required]],
+      unitprice: [0.0],
+      conversionfactor: ['', [Validators.required]],
+      breakupprice: [''],
+      mrp: ['', [Validators.required]],
+      rackNumber: ['', [Validators.required]],
+      strength: [''],
+      dosagepower: [''],
+      freecount: [''],
+      discountpercent: [''],
+      discountvalue: [''],
+      gstPercent: [''],
+      totalPrice: [''],
+      gstValue: [''],
+      amount: ['']
     });
     return formGroup;
   }

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, UntypedFormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -10,16 +10,16 @@ import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/se
 import { SelectModel } from 'app-hpms/commons/model/select.model';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { tap } from 'rxjs/operators';
-import { forkJoin, of } from 'rxjs';
-import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
+import { Router } from '@angular/router';
+import { PurchaseEditDataService } from '../services/purchase-edit-data.service';
 @Component({
   selector: 'hpms-purchase-order-entry',
   templateUrl: './purchase-order-entry.component.html',
   styleUrls: ['./purchase-order-entry.component.scss'],
-  providers: [PurchaseOrderService]
+  providers: [PurchaseOrderService, PurchaseEditDataService]
 })
 export class PurchaseOrderEntryComponent implements OnInit {
   formGroup: UntypedFormGroup;
@@ -27,7 +27,6 @@ export class PurchaseOrderEntryComponent implements OnInit {
   isenabled: boolean;
   selectedVendor: number;
   allVendors: SelectModel[] = [];
-  private _purchaseOrderDetails: PurchaseOrderDetails[] = [];
   vendorKeys: AppSelectOptionKeys = { textField: 'text', valueField: 'value' };
   orderDate: string;
   private _total: number;
@@ -38,12 +37,14 @@ export class PurchaseOrderEntryComponent implements OnInit {
   }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
+    private router: Router,
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private purchaseOrderService: PurchaseOrderService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private vendorManagementService: VendorManagementService,
     private fieldHelperService: FieldHelperService,
-    private snackBarService: SnackBarService
+    private snackBarService: SnackBarService,
+    private purchaseEditDataService: PurchaseEditDataService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.purchaseOrder);
   }
@@ -88,12 +89,9 @@ export class PurchaseOrderEntryComponent implements OnInit {
       return;
     }
     this.purchaseOrderService.save(data).subscribe(() => {
-      if (this.isEdit) {
-        this.closeEdit.emit(true);
-        return;
-      }
-      this.data = <PurchaseOrderMaster>{};
-      this.createForm();
+      this.purchaseEditDataService.vendorId = this.selectedVendor;
+      this.purchaseEditDataService.poMaster = data;
+      this.redirectToDetails();
     });
   }
   get isEdit(): boolean {
@@ -102,18 +100,18 @@ export class PurchaseOrderEntryComponent implements OnInit {
   get total(): number {
     return this._total;
   }
-  get purchaseOrderDetails(): PurchaseOrderDetails[] {
-    return this._purchaseOrderDetails;
-  }
   orderDateChange($event) {
     this.orderDate = $event;
     if (this.formGroup?.controls) {
       this.formGroup.controls['orderdate'].setValue($event);
     }
   }
+  private redirectToDetails() {
+    this.router.navigate(['purchaseOrder', this.data.poid]);
+  }
   private loadDefaults() {
-    forkJoin([this.loadPurchaseOrderDetails(), this.loadVendors()]).subscribe(response => {
-      this._purchaseOrderDetails = Extension.isValidObject(response[0]) ? response[0] : undefined;
+    this.loadVendors().subscribe(response => {
+      response = Extension.isValidObject(response) ? response : undefined;
       this._displayDetails = true;
       if (this.data && this.data.poid > 0) {
         this.editDataForm();
@@ -122,12 +120,6 @@ export class PurchaseOrderEntryComponent implements OnInit {
   }
   get displayDetails(): boolean {
     return this._displayDetails;
-  }
-  private loadPurchaseOrderDetails() {
-    if (!this.isEdit) {
-      return of([]);
-    }
-    return this.purchaseOrderService.getAllDetails(this.data?.poid);
   }
   private loadVendors() {
     return this.vendorManagementService.getVendorList().pipe(

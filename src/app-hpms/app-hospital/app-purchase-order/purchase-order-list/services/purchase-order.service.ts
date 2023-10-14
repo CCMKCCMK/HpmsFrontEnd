@@ -30,6 +30,18 @@ export class PurchaseOrderService {
       })
     );
   }
+
+  saveDetail(data: PurchaseOrderDetails) {
+    return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderDetails.save, data).pipe(
+      map(data => {
+        this.snackBarService.successNotification('Purchase Order Details', PurchaseOrderMasterConstant.message.success.save);
+        return data;
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.saveError);
+      })
+    );
+  }
   moveMedicineToPharmacy(data: MedicineToPharmacy) {
     return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderDetails.moveMedicineToPharmacy, data).pipe(
       map(() => {
@@ -58,11 +70,7 @@ export class PurchaseOrderService {
   }
   getAllDetails(poId: number): Observable<PurchaseOrderDetails[]> {
     const uri = ApiUrl.PurchaseOrder.PurchaseOrderDetails.all + poId;
-    return this.baseService.get<PurchaseOrderDetails[]>(uri).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allDetailsFetchError);
-      })
-    );
+    return this.baseService.get<PurchaseOrderDetails[]>(uri);
   }
   get(id): Observable<PurchaseOrderMaster> {
     if (this._data) {

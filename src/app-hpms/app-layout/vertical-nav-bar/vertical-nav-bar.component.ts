@@ -9,6 +9,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
   styleUrls: ['./vertical-nav-bar.component.scss']
 })
 export class VerticalNavBarComponent {
+  @Input() parentPath: string;
   @Input() set toolBarItems(value: RouteData[]) {
     this._toolBarItems = value;
     if (this._toolBarItems && this._toolBarItems.length > 0) {
@@ -21,6 +22,9 @@ export class VerticalNavBarComponent {
   constructor(private helperService: HelperService, private instantNotificationSignalRService: InstantNotificationSignalRService) {}
   get toolBarItems() {
     return this._toolBarItems;
+  }
+  isActiveTab(menu: RouteData): boolean {
+    return this.selectedMenuPath === menu.path;
   }
   setSelecteMenu(menu: RouteData) {
     this.selectedMenuPath = menu?.path;

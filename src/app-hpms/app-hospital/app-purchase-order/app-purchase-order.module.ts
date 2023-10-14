@@ -10,6 +10,8 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { PurchaseOrderDetailsComponent } from './purchase-order-list/purchase-order-details/purchase-order-details.component';
 import { PurchaseOrderDetailListComponent } from './purchase-order-list/purchase-order-detail-list/purchase-order-detail-list.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
+import { PurchaseEnrtyMainComponent } from './purchase-order-list/purchase-enrty-main/purchase-enrty-main.component';
+import { PurchaseOrderDetailsEntryComponent } from './purchase-order-list/purchase-order-details-entry/purchase-order-details-entry.component';
 const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppRichTextEditorModule];
 @NgModule({
   declarations: [
@@ -19,7 +21,9 @@ const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsM
     MedicineEntryComponent,
     PurchaseOrderHomeComponent,
     PurchaseOrderDetailsComponent,
-    PurchaseOrderDetailListComponent
+    PurchaseOrderDetailListComponent,
+    PurchaseEnrtyMainComponent,
+    PurchaseOrderDetailsEntryComponent
   ],
   imports: modules
 })

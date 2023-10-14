@@ -10,6 +10,7 @@ import { ViewMedicalTestsComponent } from 'app-hpms/app-billing/view-medical-tes
 import { ManageDoctorsComponent } from './app-doctor/manage-doctors/manage-doctors.component';
 import { ViewCaseSheetsComponent } from './app-case-sheets/view-case-sheets/view-case-sheets.component';
 import { PurchaseOrderHomeComponent } from './app-purchase-order/purchase-order-home/purchase-order-home.component';
+import { PurchaseEnrtyMainComponent } from './app-purchase-order/purchase-order-list/purchase-enrty-main/purchase-enrty-main.component';
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -31,6 +32,10 @@ export const HospitalRouting: Routes = [
       {
         path: 'purchaseOrder',
         component: PurchaseOrderHomeComponent
+      },
+      {
+        path: 'purchaseOrder/:id',
+        component: PurchaseEnrtyMainComponent
       },
       { path: 'notfound', component: PageNotFoundComponent },
       { path: '**', redirectTo: 'notfound' }

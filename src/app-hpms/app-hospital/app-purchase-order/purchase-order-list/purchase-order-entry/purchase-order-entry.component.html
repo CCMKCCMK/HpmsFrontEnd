@@ -2,7 +2,7 @@
   <div class="clr-row">
     <div class="clr-col-md-12">
       <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
+        <clr-icon shape="floppy"></clr-icon> Save and Go Details
       </button>
       <br />
     </div>
@@ -39,12 +39,12 @@
       </hpms-custom-date-picker>
     </div>
   </div>
-  <div class="clr-row" *ngIf="displayDetails">
+  <!-- <div class="clr-row" *ngIf="displayDetails">
     <div class="clr-col-md-12">
       <hpms-purchase-order-details [formGroup]="formGroup" [purchaseOrderDetailList]="purchaseOrderDetails"
         [isEdit]="isEdit"></hpms-purchase-order-details>
     </div>
-  </div>
+  </div> -->
   <div class="clr-row">
     <div class="clr-col-md-4">
       <label>Comments</label>
@@ -53,7 +53,7 @@
       <textarea placeholder="Comments" formControlName="comments"></textarea>
     </div>
   </div>
-  <div class="clr-row">
+  <!-- <div class="clr-row">
     <div class="clr-col-md-4">
       <label>Total Quantity</label>
     </div>
@@ -84,7 +84,7 @@
     <div class="clr-col-md-8">
       <input placeholder="Discount Value" type="number" formControlName="discountvalue" />
     </div>
-  </div>
+  </div> 
   <div class="clr-row">
     <div class="clr-col-md-4">
       <label>Sub Total</label>
@@ -136,5 +136,5 @@
     <div class="clr-col-md-8">
       <input placeholder="Net Total" type="number" readonly formControlName="grandTotal" />
     </div>
-  </div>
+  </div> -->
 </form>
