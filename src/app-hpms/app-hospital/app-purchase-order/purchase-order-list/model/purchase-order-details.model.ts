@@ -17,6 +17,7 @@ export interface PurchaseOrderDetails {
   strength: string;
   dosagepower: string;
   freecount?: number;
+  oldFreeCount?: number;
   discountpercent?: number;
   discountvalue?: number;
   gstPercent?: number;

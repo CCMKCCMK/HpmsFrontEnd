@@ -21,9 +21,10 @@ export class PurchaseOrderService {
   ) {}
   save(data: PurchaseOrderMaster) {
     return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderMaster.save, data).pipe(
-      map(() => {
+      map(poId => {
         this._data = data;
         this.snackBarService.successNotification('Purchase Order', PurchaseOrderMasterConstant.message.success.save);
+        return poId;
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.saveError);
@@ -32,7 +33,7 @@ export class PurchaseOrderService {
   }
 
   saveDetail(data: PurchaseOrderDetails) {
-    return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderDetails.save, data).pipe(
+    return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderDetails.saveDetail, data).pipe(
       map(data => {
         this.snackBarService.successNotification('Purchase Order Details', PurchaseOrderMasterConstant.message.success.save);
         return data;

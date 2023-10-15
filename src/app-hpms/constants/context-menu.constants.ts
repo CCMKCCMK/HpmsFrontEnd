@@ -22,6 +22,7 @@ export const ContextMenuConstants = {
     GenerateLaboratoryBillTemplate: 'GenerateLaboratoryBillTemplate',
     DownloadFile: 'DownloadFile',
     ThermalPrint: 'ThermalPrint',
-    MoveMedicineToPharmacy: 'MoveMedicineToPharmacy'
+    MoveMedicineToPharmacy: 'MoveMedicineToPharmacy',
+    PoDetails: 'PoDetails'
   }
 };

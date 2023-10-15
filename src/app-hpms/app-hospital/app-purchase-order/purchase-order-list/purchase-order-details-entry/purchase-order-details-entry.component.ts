@@ -11,6 +11,8 @@ import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
 import { SelectedPurchaseOrderDetail } from '../model/selected-purchase-order-detail.model';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { PurchaseOrderService } from '../services/purchase-order.service';
+import { SnackBarService } from '@shared/services/snack.bar.service';
+import { PoDetailsModalResponse } from '../model/podetails-modal-response';
 @Component({
   selector: 'hpms-purchase-order-details-entry',
   templateUrl: './purchase-order-details-entry.component.html',
@@ -18,47 +20,54 @@ import { PurchaseOrderService } from '../services/purchase-order.service';
   providers: [MedicineMasterService, DrugDosageService]
 })
 export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
-  @Input() dataSource: PurchaseOrderDetails = <PurchaseOrderDetails>{};
-  @Output() closeEdit = new EventEmitter<boolean>();
+  @Input() set dataSource(value: PurchaseOrderDetails) {
+    this._dataSource = value;
+  }
+  @Output() closeEdit = new EventEmitter<PoDetailsModalResponse>();
   formGroup: UntypedFormGroup;
   allMedicines: MedicineMaster[];
   selectedRowItem: SelectedPurchaseOrderDetail = <SelectedPurchaseOrderDetail>{};
   allDosages: DrugDosage[] = [];
   private _loadDetails = false;
   private subscription: Subscription;
+  private _dataSource: PurchaseOrderDetails = <PurchaseOrderDetails>{};
   constructor(
     private medicineMasterService: MedicineMasterService,
     private drugDosageService: DrugDosageService,
     private fieldHelperService: FieldHelperService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
-    private purchaseOrderService: PurchaseOrderService
+    private purchaseOrderService: PurchaseOrderService,
+    private snackBarService: SnackBarService
   ) {}
 
   ngOnInit(): void {
     this.createForm();
     this.loadDefaults();
   }
-  calculateRowDataValues(rowControl) {
-    this.setTotalAndDiscountPrice(rowControl);
-    this.updateBreakUpPrice(rowControl);
-    this.updateGstAndTotal(rowControl);
+  calculateRowDataValues() {
+    this.setTotalAndDiscountPrice();
+    this.updateBreakUpPrice();
+    this.updateGstAndTotal();
   }
 
-  updateBreakUpPrice(rowControl) {
-    const unitPrice = rowControl?.controls?.unitprice?.value;
-    const conversionFactor = rowControl?.controls?.conversionfactor?.value;
+  updateBreakUpPrice() {
+    const unitPrice = this.formGroup?.controls?.unitprice?.value;
+    const conversionFactor = this.formGroup?.controls?.conversionfactor?.value;
     if (!unitPrice || !conversionFactor || unitPrice <= 0 || conversionFactor <= 0) {
       return;
     }
     let breakupprice = unitPrice / conversionFactor;
     breakupprice = parseFloat(breakupprice.toFixed(2));
-    rowControl.controls.breakupprice.setValue(breakupprice);
+    this.formGroup?.controls?.breakupprice.setValue(breakupprice);
   }
   get loadDetails(): boolean {
     return this._loadDetails;
   }
   get isEdit(): boolean {
     return this?.dataSource?.detailid > 0;
+  }
+  get dataSource(): PurchaseOrderDetails {
+    return this._dataSource;
   }
   OnSelectedMedicineChange($event: MedicineMaster) {
     if ($event) {
@@ -77,11 +86,14 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     this.formGroup = this.hpmsFormBuilderService.getPurchaseOrderDetails();
   }
   onSubmit(data: PurchaseOrderDetails) {
+    if (!this.validaCustomFormFields) {
+      return;
+    }
     if (this.dataSource?.detailid > 0) {
       data['detailid'] = this.dataSource?.detailid;
     }
     data.poid = this.dataSource?.poid;
-    this.purchaseOrderService.saveDetail(data).subscribe(data => this.closeEdit.emit(true));
+    this.purchaseOrderService.saveDetail(data).subscribe(data => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: data }));
   }
   private loadDefaults() {
     forkJoin([this.drugDosageService.getAll(), this.medicineMasterService.getAll()]).subscribe(datas => {
@@ -114,12 +126,12 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     this.formGroup.controls.gstPercent.setValue(this.dataSource?.gstPercent);
     this.formGroup.controls.gstValue.setValue(this.dataSource?.gstValue);
     this.formGroup.controls.amount.setValue(this.dataSource?.amount);
-    this.calculateRowDataValues(this.formGroup.controls);
+    this.calculateRowDataValues();
     //this.updateFormProps(this.purchaseOrderDetailList);
   }
-  private updateGstAndTotal(rowControl) {
-    const totalPrice = rowControl?.controls?.totalPrice?.value;
-    const gstPercent = rowControl?.controls?.gstPercent?.value;
+  private updateGstAndTotal() {
+    const totalPrice = this.formGroup.controls?.totalPrice?.value;
+    const gstPercent = this.formGroup.controls?.gstPercent?.value;
     if (!totalPrice || totalPrice <= 0) {
       return;
     }
@@ -129,26 +141,26 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
       let percentageValue = gstPercent / 100;
       gstValue = totalPrice * percentageValue;
       const amount = totalPrice + gstValue;
-      rowControl.controls.amount.setValue(parseFloat(amount?.toFixed(2)));
-      rowControl.controls.gstValue.setValue(parseFloat(gstValue?.toFixed(2)));
+      this.formGroup.controls.amount.setValue(parseFloat(amount?.toFixed(2)));
+      this.formGroup.controls.gstValue.setValue(parseFloat(gstValue?.toFixed(2)));
     }
   }
-  private setTotalAndDiscountPrice(rowControl) {
-    const unitPrice = rowControl?.controls?.unitprice?.value;
-    const quantity = rowControl?.controls?.quantity?.value;
+  private setTotalAndDiscountPrice() {
+    const unitPrice = this.formGroup.controls?.unitprice?.value;
+    const quantity = this.formGroup.controls?.quantity?.value;
     if (!unitPrice || !quantity || unitPrice <= 0 || quantity <= 0) {
       return;
     }
     let totalPrice = unitPrice * quantity;
-    const discountpercent = rowControl?.controls?.discountpercent?.value;
+    const discountpercent = this.formGroup.controls?.discountpercent?.value;
     if (discountpercent > 0) {
       const percentageValue = discountpercent / 100;
       const discountvalue = totalPrice * percentageValue;
       totalPrice = totalPrice - discountvalue;
-      rowControl.controls.discountvalue.setValue(parseFloat(discountvalue?.toFixed(2)));
+      this.formGroup.controls.discountvalue.setValue(parseFloat(discountvalue?.toFixed(2)));
     }
     const totalPriceNumber = parseFloat(totalPrice?.toFixed(2));
-    rowControl.controls.totalPrice.setValue(totalPriceNumber);
+    this.formGroup?.controls?.totalPrice.setValue(totalPriceNumber);
   }
   private setDefaultSelectedItemsOnEdit(data: PurchaseOrderDetails) {
     this.selectedRowItem = {
@@ -158,30 +170,25 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
       manufactringDate: this.fieldHelperService.formatDateValue(data?.manufacturedate)
     };
   }
-  private updateFormProps(data: any[]) {
-    const dataItems = data?.filter(x => x?.amount > 0);
-    const dataQuantity = dataItems?.length || 0;
-    this.setParentFormValues('totalquantity', dataQuantity);
-    const totalPrice = data.reduce((a, b) => a + +b?.totalPrice, 0);
-    this.setParentFormValues('subtotal', totalPrice);
-    const freecount = data.reduce((a, b) => a + +b?.freecount, 0);
-    this.setParentFormValues('freecount', freecount);
-    const discountpercent = data.reduce((a, b) => a + +b?.discountpercent, 0);
-    this.setParentFormValues('discountpercent', discountpercent);
-    const discountvalue = data.reduce((a, b) => a + +b?.discountvalue, 0);
-    this.setParentFormValues('discountvalue', discountvalue);
-    const gstValue = data.reduce((a, b) => a + +b?.gstValue, 0);
-    this.setParentFormValues('tax', gstValue);
-    let gstPercent = data.reduce((a, b) => a + +b?.gstPercent, 0);
-    gstPercent = gstPercent / dataQuantity;
-    this.setParentFormValues('taxPercent', gstPercent);
-    const grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
-    this.setParentFormValues('grandTotal', grandTotal);
-  }
-  private setParentFormValues(key: string, value: any) {
-    if (key && value) {
-      this.formGroup.controls[key].setValue(value);
+
+  private get validaCustomFormFields(): boolean {
+    if (!this.formGroup.controls['drugid']?.value || this.formGroup.controls['drugid'].value === '-1') {
+      this.formGroup.controls['drugid'].setErrors({ incorrect: true });
+      this.snackBarService.infoNotification('', 'Please choose item');
+      return false;
     }
+    if (!this.formGroup.controls['manufacturedate']?.value) {
+      this.formGroup.controls['manufacturedate'].setErrors({ incorrect: true });
+      this.snackBarService.infoNotification('', 'Please enter manufacturing date');
+      return false;
+    }
+    if (!this.formGroup.controls['expirydate']?.value) {
+      this.formGroup.controls['expirydate'].setErrors({ incorrect: true });
+      this.snackBarService.infoNotification('', 'Please enter expiry date');
+      return false;
+    }
+
+    return true;
   }
 
   ngOnDestroy() {

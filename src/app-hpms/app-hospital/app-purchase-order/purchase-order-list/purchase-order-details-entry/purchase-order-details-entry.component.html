@@ -3,46 +3,45 @@
         <div class="clr-col-md-4">
             <label>Batch #</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Batch No" type="text" formControlName="batchno" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['batchno'].valid && formGroup.controls['batchno'].touched">
                 {{ getErrorMessage() }}
             </span>
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Item Name</label>
         </div>
-        <div class="clr-col-md-84">
+        <div class="clr-col-md-6">
             <hpms-app-select-search [dataSource]="allMedicines"
                 [optionKeys]="{ textField: 'medicinename', valueField: 'mid' }"
                 [defaultSelectedItem]="selectedRowItem.medicineId"
                 (OnSelectedItemChange)="OnSelectedMedicineChange($event)">
             </hpms-app-select-search>
-
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['medicinename'].valid && formGroup.controls['medicinename'].touched">
-                {{ getErrorMessage() }}
-            </span>
         </div>
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Manufacturing Date</label>
         </div>
-        <div class="clr-col-md-4">
-            <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [selectedDate]="manufacturingDate"
-                formControlName="selectedRowItem.manufactringDate" [placeholder]="'Manufacturing Date'"
-                (dateChange)="manufactureDateChange($event)">
+        <div class="clr-col-md-6">
+            <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
+                [selectedDate]="selectedRowItem.manufactringDate" formControlName="manufacturedate"
+                [placeholder]="'Manufacturing Date'" (dateChange)="manufactureDateChange($event)">
             </hpms-custom-date-picker>
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Expiry Date</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
-                [selectedDate]="selectedRowItem.manufactringDate" formControlName="expirydate"
-                [placeholder]="'Expiry Date'" (dateChange)="expiryDateChange($event)">
+                [selectedDate]="selectedRowItem.expiryDate" formControlName="expirydate" [placeholder]="'Expiry Date'"
+                (dateChange)="expiryDateChange($event)">
             </hpms-custom-date-picker>
             <span class="required-validation"
                 *ngIf="!formGroup.controls['expirydate'].valid && formGroup.controls['expirydate'].touched">
@@ -54,19 +53,20 @@
         <div class="clr-col-md-4">
             <label>MRP</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="MRP" type="number" formControlName="mrp" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['mrp'].valid && formGroup.controls['mrp'].touched">
                 {{ getErrorMessage() }}
             </span>
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Quantity</label>
         </div>
-        <div class="clr-col-md-4">
-            <input placeholder="Quantity" type="number" formControlName="quantity"
-                (input)="calculateRowDataValues(item)" />
+        <div class="clr-col-md-6">
+            <input placeholder="Quantity" type="number" formControlName="quantity" (input)="calculateRowDataValues()" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['mrp'].valid && formGroup.controls['mrp'].touched">
                 {{ getErrorMessage() }}
@@ -77,18 +77,20 @@
         <div class="clr-col-md-4">
             <label>Base(Unit Price)</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Base(Unit Price)" type="number" formControlName="unitprice"
-                (input)="calculateRowDataValues(item)" />
+                (input)="calculateRowDataValues()" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['unitprice'].valid && formGroup.controls['unitprice'].touched">
                 {{ getErrorMessage() }}
             </span>
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Free Count</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Free Count" type="number" formControlName="freecount" />
 
         </div>
@@ -97,14 +99,16 @@
         <div class="clr-col-md-4">
             <label>Discount Percent</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Discount Percent" type="number" formControlName="discountpercent"
-                (input)="calculateRowDataValues(item)" />
+                (input)="calculateRowDataValues()" />
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Discount Amount</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Discount Amount" readonly type="number" formControlName="discountvalue" />
         </div>
 
@@ -113,15 +117,17 @@
         <div class="clr-col-md-4">
             <label>Base Price</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Base Price" type="number" readonly formControlName="totalPrice" />
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Conversion Factor</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
-                (input)="updateBreakUpPrice(item)" />
+                (input)="updateBreakUpPrice()" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['conversionfactor'].valid && formGroup.controls['conversionfactor'].touched">
                 {{ getErrorMessage() }}
@@ -133,14 +139,16 @@
         <div class="clr-col-md-4">
             <label>Breakup Price</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
 
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Rack Number</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Rack Number" type="text" formControlName="rackNumber" />
 
         </div>
@@ -150,43 +158,52 @@
             <label>Strength</label>
         </div>
 
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Strength" type="text" formControlName="strength" />
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Dosage Power</label>
         </div>
 
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <select formControlName="dosagepower">
                 <option value="-1">None</option>
                 <option *ngFor="let item of allDosages" [ngValue]="item.dosagePower">{{ item.dosagePower }}</option>
             </select>
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>GST (%)</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="GST (%)" type="number" formControlName="gstPercent"
-                (input)="calculateRowDataValues(item)" />
+                (input)="calculateRowDataValues()" />
         </div>
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
             <label>GST</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="GST" readonly type="number" formControlName="gstValue" />
         </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Amount</label>
         </div>
-        <div class="clr-col-md-4">
+        <div class="clr-col-md-6">
             <input placeholder="Amount" readonly type="number" formControlName="amount" />
         </div>
     </div>
     <div class="clr-row">
-        <div class="clr-col-md-12">
+        <div class="clr-col-md-8">
+
+        </div>
+        <div class="clr-col-md-2">
             <button type="submit" class="btn btn-primary-outline pull-right">
                 <clr-icon shape="floppy"></clr-icon> Save
             </button>

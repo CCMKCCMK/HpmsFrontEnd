@@ -12,8 +12,7 @@ import { PurchaseOrderService } from '../services/purchase-order.service';
 @Component({
   selector: 'hpms-purchase-order-detail-list',
   templateUrl: './purchase-order-detail-list.component.html',
-  styleUrls: ['./purchase-order-detail-list.component.scss'],
-  providers: [PurchaseOrderService]
+  styleUrls: ['./purchase-order-detail-list.component.scss']
 })
 export class PurchaseOrderDetailListComponent extends BaseFields implements OnInit {
   purchaseOrderDetailList: PurchaseOrderDetails[];

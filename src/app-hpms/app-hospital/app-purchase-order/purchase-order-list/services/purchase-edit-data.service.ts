@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { PurchaseOrderMaster } from '../model/purchase-order-master.model';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PurchaseEditDataService {
   private _vendorId: number;
   private _poMaster: PurchaseOrderMaster;

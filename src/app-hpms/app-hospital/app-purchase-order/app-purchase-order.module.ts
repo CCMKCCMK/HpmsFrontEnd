@@ -12,6 +12,7 @@ import { PurchaseOrderDetailListComponent } from './purchase-order-list/purchase
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { PurchaseEnrtyMainComponent } from './purchase-order-list/purchase-enrty-main/purchase-enrty-main.component';
 import { PurchaseOrderDetailsEntryComponent } from './purchase-order-list/purchase-order-details-entry/purchase-order-details-entry.component';
+import { PurchaseOrderService } from './purchase-order-list/services/purchase-order.service';
 const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppRichTextEditorModule];
 @NgModule({
   declarations: [
@@ -25,6 +26,7 @@ const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsM
     PurchaseEnrtyMainComponent,
     PurchaseOrderDetailsEntryComponent
   ],
-  imports: modules
+  imports: modules,
+  providers: [PurchaseOrderService]
 })
 export class AppPurchaseOrderModule {}

@@ -9,6 +9,8 @@ export interface PurchaseOrderMaster {
   totalquantity?: number;
   subtotal?: number;
   tax?: number;
+  taxPercent?: number;
+  grandTotal?: number;
   shippingcharge?: number;
   othercharges?: number;
   freecount?: number;

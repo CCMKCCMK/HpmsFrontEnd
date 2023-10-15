@@ -390,6 +390,7 @@ export const ApiUrl = {
       all: 'purchaseOrderDetails/all/',
       allByMedicineName: 'purchaseOrderDetails/all?medicineName=',
       save: 'purchaseOrderDetails/save',
+      saveDetail: 'purchaseOrderDetails/saveDetail',
       get: 'purchaseOrderDetails/get/',
       delete: 'purchaseOrderDetails/delete/',
       moveMedicineToPharmacy: 'purchaseOrderDetails/moveMedicineToPharmacy'

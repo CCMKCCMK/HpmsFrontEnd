@@ -18,8 +18,7 @@ import { PurchaseEditDataService } from '../services/purchase-edit-data.service'
 @Component({
   selector: 'hpms-purchase-order-entry',
   templateUrl: './purchase-order-entry.component.html',
-  styleUrls: ['./purchase-order-entry.component.scss'],
-  providers: [PurchaseOrderService, PurchaseEditDataService]
+  styleUrls: ['./purchase-order-entry.component.scss']
 })
 export class PurchaseOrderEntryComponent implements OnInit {
   formGroup: UntypedFormGroup;
@@ -88,7 +87,8 @@ export class PurchaseOrderEntryComponent implements OnInit {
     if (!this.formGroup.valid || !this.validatePurchaseOrder) {
       return;
     }
-    this.purchaseOrderService.save(data).subscribe(() => {
+    this.purchaseOrderService.save(data).subscribe(poId => {
+      data.poid = poId;
       this.purchaseEditDataService.vendorId = this.selectedVendor;
       this.purchaseEditDataService.poMaster = data;
       this.redirectToDetails();
@@ -107,7 +107,7 @@ export class PurchaseOrderEntryComponent implements OnInit {
     }
   }
   private redirectToDetails() {
-    this.router.navigate(['purchaseOrder', this.data.poid]);
+    this.router.navigate(['hpmsHospitalHome/purchaseOrder', this.data.poid]);
   }
   private loadDefaults() {
     this.loadVendors().subscribe(response => {

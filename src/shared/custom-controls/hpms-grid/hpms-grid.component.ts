@@ -59,12 +59,12 @@ export class HpmsGridComponent implements OnInit {
   }
   private validateEditPermission() {
     if (this.screenPermissionValidatorService.hasEditAccess) {
-      this.defaultContextMenus.push({ text: 'Edit', title: 'Edit', icon: 'pencil', id: 'Edit', menuCss: 'btn-success' });
+      this.defaultContextMenus.push({ text: 'Edit', title: 'Edit', icon: 'pencil', id: 'Edit', menuCss: 'btn-primary-outline' });
     }
   }
   private validateDeletePermission() {
     if (this.screenPermissionValidatorService.hasDeleteAccess) {
-      this.defaultContextMenus.push({ text: 'Delete', title: 'Delete', icon: 'trash', id: 'Delete', menuCss: 'btn-danger' });
+      this.defaultContextMenus.push({ text: 'Delete', title: 'Delete', icon: 'trash', id: 'Delete', menuCss: 'btn-danger-outline' });
     }
   }
   private appendCustomContextMenu(): void {
