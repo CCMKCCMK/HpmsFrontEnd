@@ -11,7 +11,6 @@ import { HospitalHeaderComponent } from './headers/hospital-header/hospital-head
 import { LaboratoyHeaderComponent } from './headers/laboratoy-header/laboratoy-header.component';
 import { PharmacyHeaderComponent } from './headers/pharmacy-header/pharmacy-header.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
-import { FormioModule } from 'angular-formio';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
 import { PatientLabTestBookingComponent } from './patient-lab-test-booking/patient-lab-test-booking.component';
@@ -31,7 +30,6 @@ const modules = [
     useFactory: adapterFactory
   }),
   FormsModule,
-  FormioModule,
   ReactiveFormsModule,
   AppRichTextEditorModule,
   CustomControlsModule,

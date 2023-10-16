@@ -37,7 +37,7 @@ const routes: Routes = [
       },
       {
         path: GlobalConstant.hpmsReportDesigner,
-        loadChildren: () => import('./app-reports-designer/app-report-designer.module').then(m => m.AppReportDesignerModule),
+        loadChildren: () => import('./app-reports-designer/app-text-editor-report.module').then(m => m.AppTextEditorReportModule),
         canActivate: [AuthGuard],
         data: { preload: true }
       },
