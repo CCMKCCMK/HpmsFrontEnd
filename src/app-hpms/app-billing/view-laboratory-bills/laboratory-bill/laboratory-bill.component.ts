@@ -9,7 +9,6 @@ import { LaboratoryBillsConstants } from '../constants/laboratory-bills-constant
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { PatientBooking } from 'app-hpms/app-in-patient-management/patient-management/view-bookings/online-booking/models/patient-booking';
-import { LaboratoryBillTemplate } from 'app-hpms/app-templates/components/view-laboratory-bill-template/laboratory-bill-template/model/laboratory-bill-template';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
@@ -18,6 +17,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { LabMedicalTests } from 'app-hpms/app-billing/view-medical-tests/model/lab-medical-tests';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
+import { LaboratoryBillTemplate } from 'app-hpms/app-billing/view-laboratory-bill-template/laboratory-bill-template/model/laboratory-bill-template';
 @Component({
   selector: 'hpms-laboratory-bill',
   templateUrl: './laboratory-bill.component.html',

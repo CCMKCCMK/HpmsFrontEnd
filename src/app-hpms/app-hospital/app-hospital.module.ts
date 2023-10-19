@@ -21,7 +21,6 @@ import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
 import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-printing.module';
 import { AppCaseSheetsModule } from './app-case-sheets/app-case-sheets.module';
 import { AppDoctorModule } from './app-doctor/app-doctor.module';
-import { AppPurchaseOrderModule } from './app-purchase-order/app-purchase-order.module';
 const modules = [
   CommonModule,
   AppLayoutModule,
@@ -39,8 +38,7 @@ const modules = [
   AppBillingModule,
   AppInPatientManagementModule,
   AppCaseSheetsModule,
-  AppDoctorModule,
-  AppPurchaseOrderModule
+  AppDoctorModule
 ];
 const components = [
   HpmsHomeComponent,

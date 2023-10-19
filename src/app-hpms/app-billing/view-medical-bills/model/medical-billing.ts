@@ -11,6 +11,8 @@ export interface MedicalBilling {
   medicalBillingDetails: MedicalBillingDetails[];
   patientId?: number;
   allDrugs?: any[];
+  discountAmount?: number;
+  paidAmount?: number;
 }
 export interface MedicalBillingDetails {
   isEdit?: boolean;
@@ -22,4 +24,5 @@ export interface MedicalBillingDetails {
   quantity: number;
   itemCost: number;
   taxValue: string | '';
+  discountAmount?: number;
 }

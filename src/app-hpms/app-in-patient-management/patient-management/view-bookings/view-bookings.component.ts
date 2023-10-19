@@ -16,7 +16,7 @@ import { InPatientSearchFilters } from 'app-hpms/constants/query-filter.constant
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { LaboratoryBilling } from 'app-hpms/app-billing/view-laboratory-bills/model/laboratory-billing';
 import { MedicalBilling } from 'app-hpms/app-billing/view-medical-bills/model/medical-billing';
-import { DoctorsPrescription } from 'app-hpms/app-in-patient-management/hospital-prescription-management/view-prescriptions/prescription/model/doctor-prescription';
+import { DoctorsPrescription } from 'app-hpms/app-in-patient-management/prescription-management/view-prescriptions/prescription/model/doctor-prescription';
 import { PatientCardPrintHelperService } from '../patient-registration/services/patient-card.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 @Component({

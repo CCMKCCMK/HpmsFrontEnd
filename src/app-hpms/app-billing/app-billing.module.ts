@@ -16,6 +16,18 @@ import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-print
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { BillingHomeComponent } from './billing-home/billing-home.component';
 import { AppBillingRoutingModule } from './app-billing-routing-module';
+import { PurchaseReportComponent } from 'app-hpms/app-purchase-order/purchase-report/purchase-report.component';
+import { LaboratortPeriodicReportComponent } from './laboratort-periodic-report/laboratort-periodic-report.component';
+import { MedicalTestReportComponent } from './medical-test-report/medical-test-report.component';
+import { MedicineExpiryReportComponent } from './medicine-expiry-report/medicine-expiry-report.component';
+import { MedicineStockReportComponent } from './medicine-stock-report/medicine-stock-report.component';
+import { PharmacyPeriodicReportComponent } from './pharmacy-periodic-report/pharmacy-periodic-report.component';
+import { PharmacyRackReportComponent } from './pharmacy-rack-report/pharmacy-rack-report.component';
+import { SalesReportComponent } from './sales-report/sales-report.component';
+import { LaboratoryBillTemplateComponent } from './view-laboratory-bill-template/laboratory-bill-template/laboratory-bill-template.component';
+import { ViewLaboratoryBillTemplateComponent } from './view-laboratory-bill-template/view-laboratory-bill-template.component';
+import { MedicalBillTemplateComponent } from './view-medical-bill-template/medical-bill-template/medical-bill-template.component';
+import { ViewMedicalBillTemplateComponent } from './view-medical-bill-template/view-medical-bill-template.component';
 const componentDec = [
   BillingHomeComponent,
   DrugsComponent,
@@ -26,7 +38,19 @@ const componentDec = [
   ViewMedicalBillsComponent,
   ViewDrugsComponent,
   PharmacyStockComponent,
-  ViewMedicalTestsComponent
+  ViewMedicalTestsComponent,
+  PharmacyPeriodicReportComponent,
+  MedicineExpiryReportComponent,
+  MedicineStockReportComponent,
+  PharmacyRackReportComponent,
+  PurchaseReportComponent,
+  SalesReportComponent,
+  LaboratortPeriodicReportComponent,
+  MedicalTestReportComponent,
+  ViewMedicalBillTemplateComponent,
+  ViewLaboratoryBillTemplateComponent,
+  MedicalBillTemplateComponent,
+  LaboratoryBillTemplateComponent
 ];
 @NgModule({
   declarations: componentDec,

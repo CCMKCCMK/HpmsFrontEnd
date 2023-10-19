@@ -7,7 +7,7 @@ export const RootROUTES: RouteData[] = [
   { path: GlobalConstant.hpmsDoctor, title: 'Doctors', icon: 'employee' },
   { path: GlobalConstant.hpmsReportDesigner, title: 'Hospital Reports ', icon: 'receipt_long' },
   { path: GlobalConstant.hpmsPermission, title: 'Permission', icon: 'control_point_duplicate' },
-  { path: GlobalConstant.hpmsReports, title: 'Reports', icon: 'file-group' },
+  { path: GlobalConstant.hpmsPurchase, title: 'Purchase', icon: 'file-group' },
   { path: GlobalConstant.hpmsTemplates, title: 'Templates', icon: 'file-group' },
   { path: GlobalConstant.hpmsInventory, title: 'Inventory', icon: 'layers' }
 ];

@@ -25,6 +25,7 @@
             "assets": ["src/favicon.ico", "src/assets", "src/app-config.json"],
             "styles": [
               "src/styles.scss",
+              "src/assets/css/bootstrap.min.css",
               "node_modules/angular-calendar/css/angular-calendar.css",
               "node_modules/@clr/icons/clr-icons.min.css",
               "node_modules/@clr/ui/clr-ui.min.css",

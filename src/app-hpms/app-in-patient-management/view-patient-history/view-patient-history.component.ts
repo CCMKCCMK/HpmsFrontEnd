@@ -2,10 +2,10 @@ import { Extension } from '@shared/extensions/extension';
 import { Component, OnInit, Input } from '@angular/core';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { DoctorsPrescription } from '../hospital-prescription-management/view-prescriptions/prescription/model/doctor-prescription';
-import { PrescriptionService } from '../hospital-prescription-management/view-prescriptions/services/prescription.service';
+import { DoctorsPrescription } from '../prescription-management/view-prescriptions/prescription/model/doctor-prescription';
+import { PrescriptionService } from '../prescription-management/view-prescriptions/services/prescription.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
-import { PrescriptionPrintHelperService } from '../hospital-prescription-management/view-prescriptions/services/prescription-print-helper.service';
+import { PrescriptionPrintHelperService } from '../prescription-management/view-prescriptions/services/prescription-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({

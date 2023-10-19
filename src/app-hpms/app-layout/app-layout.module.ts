@@ -13,6 +13,7 @@ import { CustomControlsModule } from '@shared/custom-controls/custom-controls.mo
 import { AppLandingLayoutComponent } from './app-landing-layout/app-landing-layout.component';
 import { AppHpmsLanguageModule } from 'app-hpms/app-hpms-language/app-hpms-language.module';
 import { ScreenPermissionModalComponent } from './screen-permission-modal/screen-permission-modal.component';
+import { FormsModule } from '@angular/forms';
 const components = [
   HpmsFooterComponent,
   HpmsNavbarComponent,
@@ -24,7 +25,7 @@ const components = [
   ScreenPermissionModalComponent
 ];
 @NgModule({
-  imports: [CommonModule, RouterModule, AppHpmsLanguageModule, CustomControlsModule, AppHpmsQrCodeModule, AccountModule],
+  imports: [CommonModule, RouterModule, FormsModule, AppHpmsLanguageModule, CustomControlsModule, AppHpmsQrCodeModule, AccountModule],
   declarations: components,
   exports: components
 })

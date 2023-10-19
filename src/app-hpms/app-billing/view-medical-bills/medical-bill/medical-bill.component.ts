@@ -9,7 +9,6 @@ import { MedicalBillConstants } from '../constants/medical-bill-constants';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { PatientBooking } from 'app-hpms/app-in-patient-management/patient-management/view-bookings/online-booking/models/patient-booking';
-import { MedicalBillTemplate } from 'app-hpms/app-templates/components/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
@@ -19,6 +18,7 @@ import { filter } from 'rxjs/operators';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
+import { MedicalBillTemplate } from 'app-hpms/app-billing/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
 
 @Component({
   selector: 'hpms-medical-bill',

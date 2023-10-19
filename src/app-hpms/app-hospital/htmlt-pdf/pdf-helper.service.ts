@@ -4,7 +4,7 @@ import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map } from 'rxjs/operators';
 import { Subject, Observable } from 'rxjs';
-import { PrescriptionConstants } from 'app-hpms/app-in-patient-management/hospital-prescription-management/view-prescriptions/constants/prescription-constants';
+import { PrescriptionConstants } from 'app-hpms/app-in-patient-management/prescription-management/view-prescriptions/constants/prescription-constants';
 @Injectable({ providedIn: 'root' })
 export class PdfHelperService {
   base64data: any;

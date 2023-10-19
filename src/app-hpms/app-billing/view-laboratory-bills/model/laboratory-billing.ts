@@ -11,6 +11,8 @@ export interface LaboratoryBilling {
   laboratoryBillingDetails: LaboratoryBillingDetails[];
   patientId?: number;
   allTests?: any[];
+  discountAmount?: number;
+  paidAmount?: number;
 }
 
 export interface LaboratoryBillingDetails {
@@ -22,4 +24,5 @@ export interface LaboratoryBillingDetails {
   itemCost: number;
   testResult: string | null;
   taxValue: string | '';
+  discountAmount?: number;
 }

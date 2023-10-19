@@ -48,14 +48,8 @@ const routes: Routes = [
         data: { preload: true }
       },
       {
-        path: GlobalConstant.hpmsReports,
-        loadChildren: () => import('./app-hpms-report-viewer/app-hpms-report-viewer.module').then(m => m.AppHpmsReportViewerModule),
-        canActivate: [AuthGuard],
-        data: { preload: true }
-      },
-      {
-        path: GlobalConstant.hpmsTemplates,
-        loadChildren: () => import('./app-templates/app-templates.module').then(m => m.AppTemplatesModule),
+        path: GlobalConstant.hpmsPurchase,
+        loadChildren: () => import('./app-purchase-order/app-purchase-order.module').then(m => m.AppPurchaseOrderModule),
         canActivate: [AuthGuard],
         data: { preload: true }
       },
