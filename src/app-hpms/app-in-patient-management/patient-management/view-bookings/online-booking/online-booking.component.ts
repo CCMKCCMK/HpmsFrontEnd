@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { PatientBooking } from './models/patient-booking';
 import { BookingService } from '../services/booking.service';
@@ -19,6 +19,8 @@ import { PatientCardPrintHelperService } from '../../patient-registration/servic
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
+import { PatientAppointmentDetailService } from '../../patient-appointment-detail.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'hpms-online-booking',
@@ -45,11 +47,6 @@ export class OnlineBookingComponent implements OnInit {
   private _showThermalPrint = false;
   private _thermalPrintData: ThermalPrintData;
   private _bookingSaved: boolean = false;
-  @Input() set dataSource(value: any) {
-    this.data = value;
-    this.ngOnInit();
-  }
-  @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private doctorManagementService: DoctorManagementService,
     private bookingService: BookingService,
@@ -58,22 +55,22 @@ export class OnlineBookingComponent implements OnInit {
     private formBuilderService: HpmsFormBuilderService,
     private fieldHelperService: FieldHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private activatedRoute: ActivatedRoute,
+    private patientAppointmentDetailService: PatientAppointmentDetailService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }
 
   ngOnInit() {
-    this.appDateFieldConfig = this.fieldHelperService.dateControlConfig;
-    this.appDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
-    this.appDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(5);
-    this.dischDateFieldConfig = this.fieldHelperService.dateControlConfig;
-    this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
-    this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(15);
-    this.selectedAppointmentDate = this.fieldHelperService.getDateRangeValue(0);
-    this.createForm();
-    this.setPatientToken();
-    this.loadDropDowns();
+    this.activatedRoute.queryParams.subscribe(x => {
+      debugger;
+      const bookingId = x['bookingId'];
+      if (bookingId) {
+        this.data = this.patientAppointmentDetailService.patientAppointmentData;
+        this.initilizeBookingOnRedirection();
+      }
+    });
   }
   loadDropDowns() {
     forkJoin([
@@ -239,6 +236,18 @@ export class OnlineBookingComponent implements OnInit {
     return this.isBookingSaved && (this.isInPatient || this.data?.isInPatient);
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
+  private initilizeBookingOnRedirection() {
+    this.appDateFieldConfig = this.fieldHelperService.dateControlConfig;
+    this.appDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
+    this.appDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(5);
+    this.dischDateFieldConfig = this.fieldHelperService.dateControlConfig;
+    this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
+    this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(15);
+    this.selectedAppointmentDate = this.fieldHelperService.getDateRangeValue(0);
+    this.createForm();
+    this.setPatientToken();
+    this.loadDropDowns();
+  }
   private get isValidDischargeDate(): boolean {
     const bookingStatus = this.formGroup.controls['bookingstatus']?.value;
     if (!this.inPatientSpecific || (bookingStatus !== BookingStatus.Discharged && !this.selectedDischargeDate)) {

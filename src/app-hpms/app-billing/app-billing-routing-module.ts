@@ -6,6 +6,8 @@ import { BillingHomeComponent } from './billing-home/billing-home.component';
 import { PageNotFoundComponent } from 'app-hpms/page-not-found/page-not-found.component';
 import { ViewLaboratoryBillTemplateComponent } from './view-laboratory-bill-template/view-laboratory-bill-template.component';
 import { ViewMedicalBillTemplateComponent } from './view-medical-bill-template/view-medical-bill-template.component';
+import { MedicalBillComponent } from './view-medical-bills/medical-bill/medical-bill.component';
+import { LaboratoryBillComponent } from './view-laboratory-bills/laboratory-bill/laboratory-bill.component';
 export const BillingRouting: Routes = [
   {
     path: '',
@@ -17,7 +19,9 @@ export const BillingRouting: Routes = [
         pathMatch: 'full'
       },
       { path: 'medicalBilling', component: ViewMedicalBillsComponent },
+      { path: 'medicalBilling/:id', component: MedicalBillComponent },
       { path: 'laboratoryBill', component: ViewLaboratoryBillsComponent },
+      { path: 'laboratoryBill/:id', component: LaboratoryBillComponent },
       { path: 'mBillTemplate', component: ViewMedicalBillTemplateComponent },
       { path: 'lBillTemplate', component: ViewLaboratoryBillTemplateComponent },
       { path: 'notfound', component: PageNotFoundComponent },

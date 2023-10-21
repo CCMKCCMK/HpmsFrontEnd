@@ -20,6 +20,8 @@ import { PermissionService } from 'app-hpms/services/permission.service';
 import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { MedicalBilling } from 'app-hpms/app-billing/view-medical-bills/model/medical-billing';
 import { MedicalBillService } from 'app-hpms/app-billing/view-medical-bills/services/medical-bill.service';
+import { PatientAppointmentDetailService } from 'app-hpms/app-in-patient-management/patient-management/patient-appointment-detail.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'hpms-view-prescriptions',
@@ -57,7 +59,9 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     private hpmsContextMenuService: HpmsContextMenuService,
     private medicalBillService: MedicalBillService,
     private helperService: HelperService,
-    private permisssionService: PermissionService
+    private permisssionService: PermissionService,
+    private router: Router,
+    private patientAppointmentDetailService: PatientAppointmentDetailService
   ) {
     super();
   }
@@ -177,7 +181,8 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   private openNewPrescription(response: any[]) {
     this.editPrescription.allDrugs = response[0];
     this.editPrescription.allFrequency = response[1];
-    this.openModal('prescriptionModal');
+    this.patientAppointmentDetailService.doctorsPrescription = this.editPrescription;
+    this.router.navigate(['hpmsHospitalHome/prescription', this.editPrescription.bookingid]);
   }
 
   private openMedicalBill() {

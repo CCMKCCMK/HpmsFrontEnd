@@ -52,7 +52,6 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as PurchaseOrderMaster;
     if (this.actionType === ContextMenuConstants.Ids.PoDetails) {
-      debugger;
       this.purchaseEditDataService.vendorId = this.selectedVendor;
       this.purchaseEditDataService.poMaster = this.editData;
       this.router.navigate(['hpmsHospitalHome/purchaseOrder', this.editData.poid]);

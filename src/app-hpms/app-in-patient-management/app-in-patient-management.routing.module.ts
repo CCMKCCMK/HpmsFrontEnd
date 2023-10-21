@@ -8,6 +8,9 @@ import { PatientBookingQueueComponent } from './patient-management/view-bookings
 import { ViewBookingsComponent } from './patient-management/view-bookings/view-bookings.component';
 import { PatientMtpComponent } from './patient-mtp/patient-mtp.component';
 import { ViewPrescriptionTemplateComponent } from './prescription-management/view-prescription-template/view-prescription-template.component';
+import { OnlineBookingComponent } from './patient-management/view-bookings/online-booking/online-booking.component';
+import { ViewPatientHistoryComponent } from './view-patient-history/view-patient-history.component';
+import { PrescriptionComponent } from './prescription-management/view-prescriptions/prescription/prescription.component';
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -20,8 +23,20 @@ export const HospitalRouting: Routes = [
       },
       { path: 'patientRegistration', component: PatientManagementComponent },
       { path: 'patientBooking', component: ViewBookingsComponent },
+      {
+        path: 'patientBooking/:bookingId',
+        component: OnlineBookingComponent
+      },
+      {
+        path: 'patientHistory/:patientId',
+        component: ViewPatientHistoryComponent
+      },
       { path: 'patinetBookingQueue', component: PatientBookingQueueComponent },
       { path: 'prescription', component: ViewPrescriptionsComponent },
+      {
+        path: 'prescription/:bookingId',
+        component: PrescriptionComponent
+      },
       { path: 'patientIntrimReport', component: PatientBillReportComponent },
       { path: 'patientMtpReports', component: PatientMtpComponent },
       { path: 'prescriptionTemplate', component: ViewPrescriptionTemplateComponent }

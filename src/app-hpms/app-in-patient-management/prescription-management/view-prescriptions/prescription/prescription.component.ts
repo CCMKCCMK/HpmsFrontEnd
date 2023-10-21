@@ -19,6 +19,8 @@ import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-ma
 import { PrescriptionPrintHelperService } from '../services/prescription-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { PrescriptionTemplate } from '../../view-prescription-template/prescription-template/model/prescription-template';
+import { ActivatedRoute } from '@angular/router';
+import { PatientAppointmentDetailService } from 'app-hpms/app-in-patient-management/patient-management/patient-appointment-detail.service';
 
 @Component({
   selector: 'hpms-prescription',
@@ -34,6 +36,17 @@ export class PrescriptionComponent implements OnInit {
   @Input() set doctorName(value: string) {
     this.editPrescription['doctorName'] = value;
     this.setSelectedItemsOnLoad();
+  }
+
+  @Input() set dataSource(value: DoctorsPrescription) {
+    this.editPrescription = value;
+    this.allDrugs = value?.allDrugs;
+    this.allFrequency = value?.allFrequency;
+  }
+  @Input() set templateDataSource(value: PrescriptionTemplate) {
+    this.allDrugs = value?.allDrugs;
+    this.allFrequency = value?.allFrequency;
+    this.createPrescriptionFromTemplate(value.prescTempId);
   }
   formGroup: UntypedFormGroup;
   editPrescription: DoctorsPrescription = <DoctorsPrescription>{};
@@ -54,16 +67,6 @@ export class PrescriptionComponent implements OnInit {
   instructions: string;
   private selectedDrug: InvoiceDropDown;
   private _modalId;
-  @Input() set dataSource(value: DoctorsPrescription) {
-    this.editPrescription = value;
-    this.allDrugs = value?.allDrugs;
-    this.allFrequency = value?.allFrequency;
-  }
-  @Input() set templateDataSource(value: PrescriptionTemplate) {
-    this.allDrugs = value?.allDrugs;
-    this.allFrequency = value?.allFrequency;
-    this.createPrescriptionFromTemplate(value.prescTempId);
-  }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilder: UntypedFormBuilder,
@@ -71,7 +74,9 @@ export class PrescriptionComponent implements OnInit {
     private formBuilderService: HpmsFormBuilderService,
     private prescriptionService: PrescriptionService,
     private snackBarService: SnackBarService,
-    private prescriptionPrintHelperService: PrescriptionPrintHelperService
+    private prescriptionPrintHelperService: PrescriptionPrintHelperService,
+    private activatedRoute: ActivatedRoute,
+    private patientAppointmentDetailService: PatientAppointmentDetailService
   ) {}
   onPrint() {
     if (this.editPrescription.prescId && this.editPrescription.prescId > 0) {
@@ -92,6 +97,14 @@ export class PrescriptionComponent implements OnInit {
     });
   }
   ngOnInit() {
+    this.activatedRoute.queryParams.subscribe(x => {
+      const bookingId = x['bookingId'];
+      if (bookingId) {
+        this.selectedPatientValue = this.patientAppointmentDetailService.patientAppointmentData?.patientid;
+        this.editPrescription = this.patientAppointmentDetailService.doctorsPrescription;
+        this.editPrescription['doctorName'] = this.patientAppointmentDetailService?.patientAppointmentData.doctortoconsult;
+      }
+    });
     this.isDetailsLoaded = false;
     this.createForm();
     this.loadDropdowns();

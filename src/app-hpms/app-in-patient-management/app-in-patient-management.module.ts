@@ -23,7 +23,6 @@ import { PatientBookingQueueComponent } from './patient-management/view-bookings
 import { PrescriptionRequestComponent } from './prescription-management/prescription-request/prescription-request.component';
 import { PrescriptionRequestEditComponent } from './prescription-management/prescription-request-edit/prescription-request-edit.component';
 import { ViewPrescriptionsComponent } from './prescription-management/view-prescriptions/view-prescriptions.component';
-import { PrescriptionComponent } from './prescription-management/view-prescriptions/prescription/prescription.component';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
@@ -37,6 +36,8 @@ import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.m
 import { AppDoctorModule } from 'app-hpms/app-hospital/app-doctor/app-doctor.module';
 import { PrescriptionTemplateComponent } from './prescription-management/view-prescription-template/prescription-template/prescription-template.component';
 import { ViewPrescriptionTemplateComponent } from './prescription-management/view-prescription-template/view-prescription-template.component';
+import { PrescriptionComponent } from './prescription-management/view-prescriptions/prescription/prescription.component';
+import { PatientAppointmentDetailService } from './patient-management/patient-appointment-detail.service';
 
 const modules = [
   CommonModule,
@@ -88,6 +89,7 @@ const components = [
 @NgModule({
   declarations: components,
   imports: modules,
-  exports: components
+  exports: components,
+  providers: [PatientAppointmentDetailService]
 })
 export class AppInPatientManagementModule {}

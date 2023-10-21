@@ -19,6 +19,8 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { MedicalBillTemplate } from 'app-hpms/app-billing/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
+import { ActivatedRoute } from '@angular/router';
+import { MedicalSalesDetailService } from '../services/medical-sales-detail.service';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -65,14 +67,22 @@ export class MedicalBillComponent implements OnInit {
     private medicalBillPrintHelperService: MedicalBillPrintHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private fieldHelperService: FieldHelperService,
-    private drugsService: DrugsService
+    private drugsService: DrugsService,
+    private activatedRoute: ActivatedRoute,
+    private medicalSalesDetailService: MedicalSalesDetailService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
   }
 
   ngOnInit() {
-    this.createForm();
-    this.loadDropdowns();
+    this.activatedRoute.queryParams.subscribe(x => {
+      const bookingId = x['id'];
+      if (bookingId) {
+        this.editItem = this.medicalSalesDetailService.medicalBillDetails;
+        this.createForm();
+        this.loadDropdowns();
+      }
+    });
   }
   loadDropdowns() {
     this.isDetailsLoaded = false;
@@ -207,7 +217,7 @@ export class MedicalBillComponent implements OnInit {
     this.medicalBillService
       .save(medicalBill)
       .pipe(filter(result => result))
-      .subscribe(() => this.closeEdit.emit(true));
+      .subscribe();
   }
   get hasData() {
     return this.allDrugs && this.allDrugs.length > 0;

@@ -7,6 +7,7 @@ import { PrescriptionService } from '../prescription-management/view-prescriptio
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { PrescriptionPrintHelperService } from '../prescription-management/view-prescriptions/services/prescription-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'hpms-view-patient-history',
@@ -20,32 +21,39 @@ export class ViewPatientHistoryComponent extends BaseFields implements OnInit {
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.patientid;
   contextMenuItems = [];
   patientId: number;
-  @Input() set dataSource(value: any) {
-    this.allPrescriptionDetails = [];
-    this.patientId = value;
-    //this.ngOnInit();
-  }
+  // @Input() set dataSource(value: any) {
+  //   this.allPrescriptionDetails = [];
+  //   this.patientId = value;
+  //   //this.ngOnInit();
+  // }
   constructor(
     private prescriptionService: PrescriptionService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private prescriptionPrintHelperService: PrescriptionPrintHelperService
+    private prescriptionPrintHelperService: PrescriptionPrintHelperService,
+    private activatedRoute: ActivatedRoute
   ) {
     super();
   }
 
   ngOnInit() {
-    this.contextMenuItems = this.hpmsContextMenuService.PatientHistory;
-    this.defineGridConfig();
-    if (this.queryFilter && this.patientId) {
-      this.prescriptionService.loadAllPrescriptions(this.queryFilter, this.patientId).subscribe(response => {
-        if (response) {
-          this.allPrescriptionDetails = Extension.isValidObject(response) ? response : [];
-          if (this.allPrescriptionDetails && this.allPrescriptionDetails.length > 0) {
-            this.patientName = this.allPrescriptionDetails[0].patientName;
-          }
+    this.activatedRoute.queryParams.subscribe(x => {
+      debugger;
+      this.patientId = x['patientId'];
+      if (this.patientId > 0) {
+        this.contextMenuItems = this.hpmsContextMenuService.PatientHistory;
+        this.defineGridConfig();
+        if (this.queryFilter && this.patientId) {
+          this.prescriptionService.loadAllPrescriptions(this.queryFilter, this.patientId).subscribe(response => {
+            if (response) {
+              this.allPrescriptionDetails = Extension.isValidObject(response) ? response : [];
+              if (this.allPrescriptionDetails && this.allPrescriptionDetails.length > 0) {
+                this.patientName = this.allPrescriptionDetails[0].patientName;
+              }
+            }
+          });
         }
-      });
-    }
+      }
+    });
   }
   onGridRowSelect($event) {
     if (!$event.action) {

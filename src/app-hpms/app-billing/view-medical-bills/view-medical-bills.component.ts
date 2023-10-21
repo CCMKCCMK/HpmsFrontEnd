@@ -17,6 +17,8 @@ import { MedicalBillPrintHelperService } from './services/medical-bill-print-hel
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { PermissionService } from 'app-hpms/services/permission.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
+import { Router } from '@angular/router';
+import { MedicalSalesDetailService } from './services/medical-sales-detail.service';
 
 @Component({
   selector: 'hpms-view-medical-bills',
@@ -53,7 +55,9 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     private drugsService: DrugsService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private medicalBillPrintHelperService: MedicalBillPrintHelperService,
-    private permissionService: PermissionService
+    private permissionService: PermissionService,
+    private router: Router,
+    private medicalSalesDetailService: MedicalSalesDetailService
   ) {
     super();
   }
@@ -153,14 +157,13 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
         filter(response => response && response.length > 0),
         tap(response => {
           this.editItem.allDrugs = response;
-          this._showBill = true;
         }),
         delay(300)
       )
-      .subscribe();
-  }
-  get showBill() {
-    return this._showBill;
+      .subscribe(() => {
+        this.medicalSalesDetailService.medicalBillDetails = this.editItem;
+        this.router.navigate(['hpmsHospitalHome/medicalBilling', this.editItem.billId]);
+      });
   }
   get patientId(): number {
     return this._patientId;

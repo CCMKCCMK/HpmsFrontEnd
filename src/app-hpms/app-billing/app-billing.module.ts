@@ -28,6 +28,7 @@ import { LaboratoryBillTemplateComponent } from './view-laboratory-bill-template
 import { ViewLaboratoryBillTemplateComponent } from './view-laboratory-bill-template/view-laboratory-bill-template.component';
 import { MedicalBillTemplateComponent } from './view-medical-bill-template/medical-bill-template/medical-bill-template.component';
 import { ViewMedicalBillTemplateComponent } from './view-medical-bill-template/view-medical-bill-template.component';
+import { MedicalSalesDetailService } from './view-medical-bills/services/medical-sales-detail.service';
 const componentDec = [
   BillingHomeComponent,
   DrugsComponent,
@@ -64,6 +65,7 @@ const componentDec = [
     ThermalPrintingModule,
     AppRichTextEditorModule,
     AppBillingRoutingModule
-  ]
+  ],
+  providers: [MedicalSalesDetailService]
 })
 export class AppBillingModule {}
