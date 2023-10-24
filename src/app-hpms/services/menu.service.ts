@@ -46,7 +46,7 @@ export class MenuService {
       }
     });
     if (defaultRouteFromPermissionedItem) {
-      defaultRouteFromPermissionedItem = rootModulePath + '/' + defaultRouteFromPermissionedItem;
+      defaultRouteFromPermissionedItem = defaultRouteFromPermissionedItem;
     } else {
       defaultRouteFromPermissionedItem = GlobalConstant.loginRoute;
     }

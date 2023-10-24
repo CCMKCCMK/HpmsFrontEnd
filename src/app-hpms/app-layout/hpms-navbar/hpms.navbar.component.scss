@@ -2,6 +2,11 @@
   cursor: pointer !important;
   li {
     cursor: pointer !important;
+    clr-dropdown {
+      clr-dropdown-menu {
+        transform: translateX(0.65rem) translateY(86px) !important;
+      }
+    }
   }
 }
 

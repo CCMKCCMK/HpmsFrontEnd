@@ -39,7 +39,7 @@ export class HpmsHeaderComponent implements OnDestroy {
     const childRoute = this.menuService.getDefaultChildRoute(path);
     this.headerMenuService.setActiveRoute(path);
     this._activeMenuPath = childRoute;
-    this.helperService.redirectToURL(childRoute);
+    //this.helperService.redirectToURL(childRoute);
   }
   logout() {
     this._displayHeader = false;
