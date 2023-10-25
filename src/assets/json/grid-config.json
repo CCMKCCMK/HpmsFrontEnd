@@ -201,6 +201,16 @@
           "disableSorting": false
         },
         {
+          "name": "discountAmount",
+          "displayName": "Discount",
+          "disableSorting": false
+        },
+        {
+          "name": "paidAmount",
+          "displayName": "Paid Amount",
+          "disableSorting": false
+        },
+        {
           "name": "billDate",
           "displayName": "Bill Date",
           "type": "date",

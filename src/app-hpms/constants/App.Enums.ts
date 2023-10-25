@@ -95,11 +95,11 @@ export enum RoutePaths {
   mBillTemplate = 'mBillTemplate',
   lBillTemplate = 'lBillTemplate',
   inventoryHome = 'inventoryhome',
-
   licenseHome = 'licenseHome',
   caseSheets = 'caseSheets',
   configSettings = 'configSettings',
   purchaseOrder = 'purchaseOrder',
+  purchaseReceipt = 'purchaseReceipt',
   textEditorReport = 'textEditorReport',
   doctorHome = 'doctorHome',
   doctorSchedule = 'doctorSchedule',

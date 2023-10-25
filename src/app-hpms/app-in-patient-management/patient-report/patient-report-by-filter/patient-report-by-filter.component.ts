@@ -4,7 +4,7 @@ import { PatientBooking } from 'app-hpms/app-in-patient-management/patient-manag
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { SearchListPatinetReport } from 'app-hpms/constants/query-filter.constant';
-import { PatientReportService } from '../../services/patient-report.service';
+import { PatientReportService } from '../services/patient-report.service';
 
 @Component({
   selector: 'hpms-patient-report-by-filter',

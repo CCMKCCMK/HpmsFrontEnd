@@ -38,6 +38,8 @@ import { PrescriptionTemplateComponent } from './prescription-management/view-pr
 import { ViewPrescriptionTemplateComponent } from './prescription-management/view-prescription-template/view-prescription-template.component';
 import { PrescriptionComponent } from './prescription-management/view-prescriptions/prescription/prescription.component';
 import { PatientAppointmentDetailService } from './patient-management/patient-appointment-detail.service';
+import { PatientPeriodicReportComponent } from './patient-report/patient-periodic-report/patient-periodic-report.component';
+import { PatientReportByFilterComponent } from './patient-report/patient-report-by-filter/patient-report-by-filter.component';
 
 const modules = [
   CommonModule,
@@ -83,7 +85,9 @@ const components = [
   ViewPrescriptionsComponent,
   ViewPatientHistoryComponent,
   ViewPrescriptionTemplateComponent,
-  PrescriptionTemplateComponent
+  PrescriptionTemplateComponent,
+  PatientPeriodicReportComponent,
+  PatientReportByFilterComponent
 ];
 
 @NgModule({

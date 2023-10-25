@@ -1,8 +1,9 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { InventoryDetailsComponent } from './inventory-details/inventory-details.component';
 import { InventoryHomeComponent } from './inventory-home/inventory-home.component';
 import { ViewLicenseRegistrationsComponent } from './view-license-registrations/view-license-registrations.component';
+import { ViewInventoryTypeComponent } from './view-inventory-type/view-inventory-type.component';
+import { ViewInventoryComponent } from './view-inventory/view-inventory.component';
 export const routeConfig: Routes = [
   {
     path: '',
@@ -13,7 +14,8 @@ export const routeConfig: Routes = [
         redirectTo: 'inventoryhome',
         pathMatch: 'full'
       },
-      { path: 'inventoryhome', component: InventoryDetailsComponent },
+      { path: 'inventoryhome', component: ViewInventoryComponent },
+      { path: 'inventoryType', component: ViewInventoryTypeComponent },
       { path: 'licenseHome', component: ViewLicenseRegistrationsComponent }
     ]
   }

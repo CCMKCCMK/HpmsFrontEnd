@@ -1,10 +1,13 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { PoLayoutComponent } from './po-layout/po-layout.component';
-import { PurchaseOrderHomeComponent } from './purchase-order-home/purchase-order-home.component';
 import { PurchaseEnrtyMainComponent } from './purchase-order-list/purchase-enrty-main/purchase-enrty-main.component';
 import { PageNotFoundComponent } from 'app-hpms/page-not-found/page-not-found.component';
 import { PurchaseReportComponent } from './purchase-report/purchase-report.component';
+import { MedicineListComponent } from './medicine-list/medicine-list.component';
+import { PurchaseOrderListComponent } from './purchase-order-list/purchase-order-list.component';
+import { PurchaseReceiptEnrtyMainComponent } from './purchase-receipt-list/purchase-receipt-enrty-main/purchase-receipt-enrty-main.component';
+import { PurchaseReceiptListComponent } from './purchase-receipt-list/purchase-receipt-list.component';
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -15,17 +18,30 @@ export const HospitalRouting: Routes = [
         redirectTo: 'purchaseOrder',
         pathMatch: 'full'
       },
+
       {
-        path: 'purchaseOrder',
-        component: PurchaseOrderHomeComponent
+        path: 'medicines',
+        component: MedicineListComponent
       },
       {
         path: 'purchaseReport',
         component: PurchaseReportComponent
       },
       {
+        path: 'purchaseOrder',
+        component: PurchaseOrderListComponent
+      },
+      {
         path: 'purchaseOrder/:id',
         component: PurchaseEnrtyMainComponent
+      },
+      {
+        path: 'purchaseReceipt',
+        component: PurchaseReceiptListComponent
+      },
+      {
+        path: 'purchaseReceipt/:id',
+        component: PurchaseReceiptEnrtyMainComponent
       },
       { path: 'notfound', component: PageNotFoundComponent },
       { path: '**', redirectTo: 'notfound' }

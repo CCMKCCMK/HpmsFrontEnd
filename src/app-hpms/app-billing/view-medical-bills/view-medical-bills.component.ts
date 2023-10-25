@@ -162,7 +162,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
       )
       .subscribe(() => {
         this.medicalSalesDetailService.medicalBillDetails = this.editItem;
-        this.router.navigate(['hpmsHospitalHome/medicalBilling', this.editItem.billId]);
+        this.router.navigate(['billingHome/medicalBilling', this.editItem?.billId || 0]);
       });
   }
   get patientId(): number {

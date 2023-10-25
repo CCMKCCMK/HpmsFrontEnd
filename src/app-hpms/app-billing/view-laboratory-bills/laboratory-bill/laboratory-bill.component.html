@@ -56,6 +56,7 @@
                       <tr>
                         <th class="item-Select-column">Test Name</th>
                         <th class="quantity-col">Test Result</th>
+                        <th class="quantity-col">Discount</th>
                         <th class="btn-remove-column">Action</th>
                       </tr>
                     </thead>
@@ -68,6 +69,12 @@
                       <td class="quantity-col">
                         <div class="mrgn-bill-item-input">
                           <input placeholder="Test Result" type="text" [(ngModel)]="testResult"
+                            [ngModelOptions]="{ standalone: true }" />
+                        </div>
+                      </td>
+                      <td class="details-input-column-one">
+                        <div class="mrgn-bill-item-input">
+                          <input placeholder="Discount" type="number" [(ngModel)]="discountAmount"
                             [ngModelOptions]="{ standalone: true }" />
                         </div>
                       </td>
@@ -92,6 +99,7 @@
                         <th class="item-column">Test Name</th>
                         <th class="details-input-column-one">Test Result</th>
                         <th class="details-input-column-one">Price</th>
+                        <th class="details-input-column-one">Discount</th>
                       </tr>
                     </thead>
                     <tbody formArrayName="laboratoryBillingDetails">
@@ -111,6 +119,9 @@
                         </td>
                         <td class="details-input-column-one">
                           {{ item?.value['itemCost'] }}
+                        </td>
+                        <td class="details-input-column-one">
+                          {{ item?.value['discountAmount'] }}
                         </td>
                       </tr>
                     </tbody>

@@ -83,7 +83,7 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
   }
 
   createForm() {
-    this.formGroup = this.hpmsFormBuilderService.getPurchaseOrderDetails();
+    this.formGroup = this.hpmsFormBuilderService.getPurchaseDetails();
   }
   onSubmit(data: PurchaseOrderDetails) {
     if (!this.validaCustomFormFields) {

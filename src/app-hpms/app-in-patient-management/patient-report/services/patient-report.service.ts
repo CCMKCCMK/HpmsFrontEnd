@@ -4,7 +4,7 @@ import { ExcelConfig } from '@shared/models/excel.config.model';
 import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PatientBooking } from 'app-hpms/app-in-patient-management/patient-management/view-bookings/online-booking/models/patient-booking';
-import { ReportRequest } from 'app-hpms/app-hpms-report-viewer/model/report-request.model';
+import { ReportRequest } from 'app-hpms/commons/model/report-request.model';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';

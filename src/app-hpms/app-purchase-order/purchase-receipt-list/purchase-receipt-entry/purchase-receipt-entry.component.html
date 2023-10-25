@@ -1,0 +1,140 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save and Go Details
+      </button>
+      <br />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Vendor </label>
+    </div>
+    <div class="clr-col-md-8">
+      <hpms-app-select-search [dataSource]="allVendors" [optionKeys]="vendorKeys" [defaultSelectedItem]="selectedVendor"
+        (OnSelectedItemChange)="OnSelectedVendorChange($event)">
+      </hpms-app-select-search>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Order Id</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Order Id" type="text" formControlName="orderid" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['orderid'].valid && formGroup.controls['orderid'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Order Date</label>
+    </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="orderdate"
+        [placeholder]="'Receipt Date'" [selectedDate]="orderDate" (dateChange)="orderDateChange($event)">
+      </hpms-custom-date-picker>
+    </div>
+  </div>
+  <!-- <div class="clr-row" *ngIf="displayDetails">
+    <div class="clr-col-md-12">
+      <hpms-purchase-order-details [formGroup]="formGroup" [purchaseOrderDetailList]="purchaseOrderDetails"
+        [isEdit]="isEdit"></hpms-purchase-order-details>
+    </div>
+  </div> -->
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Comments</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Comments" formControlName="comments"></textarea>
+    </div>
+  </div>
+  <!-- <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Total Quantity</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Total Quantity" type="number" readonly formControlName="totalquantity" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Free Count</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Free Count" type="number" formControlName="freecount" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Discount Percent</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Discount Percent" type="number" formControlName="discountpercent" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Discount Value</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Discount Value" type="number" formControlName="discountvalue" />
+    </div>
+  </div> 
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Sub Total</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Sub Total" type="number" formControlName="subtotal" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['subtotal'].valid && formGroup.controls['subtotal'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Tax %</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Tax %" type="number" readonly formControlName="taxPercent" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Tax</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Tax" type="number" readonly formControlName="tax" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Shipping</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Shipping" type="number" formControlName="shippingcharge" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Others</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Others" type="number" formControlName="othercharges" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Net Total</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Net Total" type="number" readonly formControlName="grandTotal" />
+    </div>
+  </div> -->
+</form>

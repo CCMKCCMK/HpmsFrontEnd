@@ -54,6 +54,7 @@ export class MedicalBillComponent implements OnInit {
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   isDetailsLoaded = false;
   quantity: number = 0;
+  discountAmount: number = 0;
   itemCost: number = 0;
   private selectedDrug: InvoiceDropDown;
   private _fromPrescription = false;
@@ -117,6 +118,9 @@ export class MedicalBillComponent implements OnInit {
       if (this.medicalBillingDetails.controls[index]['controls'].itemCost) {
         this.medicalBillingDetails.controls[index]['controls'].itemCost.setValue(medicalBillDetails[index].itemCost);
       }
+      if (this.medicalBillingDetails.controls[index]['controls'].discountAmount) {
+        this.medicalBillingDetails.controls[index]['controls'].discountAmount.setValue(medicalBillDetails[index].discountAmount);
+      }
     }
   }
   createForm() {
@@ -151,8 +155,9 @@ export class MedicalBillComponent implements OnInit {
       return;
     }
     this.drugsService.validateAddNewDrug(this.selectedDrug?.id, this.quantity).subscribe(() => {
-      this.addNewRow();
       this.quantity = 0;
+      this.discountAmount = 0;
+      this.addNewRow();
     });
   }
   calculateMedicinePrice() {
@@ -275,7 +280,8 @@ export class MedicalBillComponent implements OnInit {
       this.formBuilder.group({
         drugId: [this.selectedDrug?.id, [Validators.required]],
         quantity: [this.quantity, [Validators.required, Validators.min(1)]],
-        itemCost: [this.itemCost, [Validators.required]]
+        itemCost: [this.itemCost, [Validators.required]],
+        discountAmount: [this.discountAmount]
       })
     );
   }

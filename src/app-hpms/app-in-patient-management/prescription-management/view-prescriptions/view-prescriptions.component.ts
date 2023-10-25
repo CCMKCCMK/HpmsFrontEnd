@@ -182,7 +182,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     this.editPrescription.allDrugs = response[0];
     this.editPrescription.allFrequency = response[1];
     this.patientAppointmentDetailService.doctorsPrescription = this.editPrescription;
-    this.router.navigate(['hpmsHospitalHome/prescription', this.editPrescription.bookingid]);
+    this.router.navigate(['patientHome/prescription', this.editPrescription?.bookingid || 0]);
   }
 
   private openMedicalBill() {

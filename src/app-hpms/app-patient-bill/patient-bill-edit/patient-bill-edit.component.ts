@@ -39,6 +39,8 @@ export class PatientBillEditComponent implements OnInit {
   quantity: number = 1;
   price: number;
   amount: number;
+  discountAmount?: number = 0;
+  paidAmount?: number = 0;
   private _patientId: number;
   private _bookingId: number;
   private _appointmentDate: any;
@@ -158,7 +160,9 @@ export class PatientBillEditComponent implements OnInit {
       pbid: 0,
       quantity: this.quantity,
       price: this.price,
-      bookingId: this._bookingId
+      bookingId: this._bookingId,
+      discountAmount: this.discountAmount,
+      paidAmount: this.paidAmount
     };
     this.patientIntrimBills.push(this.newPatientIntrimBill);
     this.resetItemProps();

@@ -11,6 +11,8 @@ import { ViewPrescriptionTemplateComponent } from './prescription-management/vie
 import { OnlineBookingComponent } from './patient-management/view-bookings/online-booking/online-booking.component';
 import { ViewPatientHistoryComponent } from './view-patient-history/view-patient-history.component';
 import { PrescriptionComponent } from './prescription-management/view-prescriptions/prescription/prescription.component';
+import { PatientPeriodicReportComponent } from './patient-report/patient-periodic-report/patient-periodic-report.component';
+import { PatientReportByFilterComponent } from './patient-report/patient-report-by-filter/patient-report-by-filter.component';
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -39,7 +41,9 @@ export const HospitalRouting: Routes = [
       },
       { path: 'patientIntrimReport', component: PatientBillReportComponent },
       { path: 'patientMtpReports', component: PatientMtpComponent },
-      { path: 'prescriptionTemplate', component: ViewPrescriptionTemplateComponent }
+      { path: 'prescriptionTemplate', component: ViewPrescriptionTemplateComponent },
+      { path: 'reportByDate', component: PatientPeriodicReportComponent },
+      { path: 'genericReport', component: PatientReportByFilterComponent }
     ]
   }
 ];

@@ -15,8 +15,8 @@ import { InPatientSearchFilters } from 'app-hpms/constants/query-filter.constant
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { PatientCardPrintHelperService } from '../patient-registration/services/patient-card.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
-import { Router } from '@angular/router';
 import { PatientAppointmentDetailService } from '../patient-appointment-detail.service';
+import { HelperService } from '@shared/services/helper.service';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
@@ -41,7 +41,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
-    private router: Router,
+    private helperService: HelperService,
     private patientAppointmentDetailService: PatientAppointmentDetailService
   ) {
     super();
@@ -83,7 +83,8 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
       this.editPatient.isInPatient = this.isInPatient;
     }
     this.patientAppointmentDetailService.patientAppointmentData = this.editPatient;
-    this.router.navigate(['hpmsHospitalHome/patientBooking', this.editPatient.bookingid]);
+    const routeParam = (this.editPatient?.bookingid || 0).toString();
+    this.helperService.redirectToURL('patientHome/patientBooking/' + routeParam);
   }
   bookingClick($event: HpmsCalendar) {
     this.selectedAppointmentDate = $event?.selectedDate;
@@ -187,7 +188,8 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     }
   }
   openHistoryDialog() {
-    this.router.navigate(['hpmsHospitalHome/patientHistory', this.paitentId]);
+    const routeParam = (this.paitentId || 0).toString();
+    this.helperService.redirectToURL('patientHome/patientHistory/' + routeParam);
   }
   private printToken() {
     this.patientCardPrintHelperService

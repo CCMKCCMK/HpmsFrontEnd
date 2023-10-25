@@ -4,7 +4,6 @@ import { PurchaseOrderListComponent } from './purchase-order-list/purchase-order
 import { PurchaseOrderEntryComponent } from './purchase-order-list/purchase-order-entry/purchase-order-entry.component';
 import { MedicineListComponent } from './medicine-list/medicine-list.component';
 import { MedicineEntryComponent } from './medicine-list/medicine-entry/medicine-entry.component';
-import { PurchaseOrderHomeComponent } from './purchase-order-home/purchase-order-home.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { PurchaseOrderDetailsComponent } from './purchase-order-list/purchase-order-details/purchase-order-details.component';
@@ -16,6 +15,11 @@ import { PurchaseOrderService } from './purchase-order-list/services/purchase-or
 import { PoLayoutComponent } from './po-layout/po-layout.component';
 import { AppPurchaseRoutingModule } from './app-purchase-order.routing.module';
 import { ClarityModule } from '@clr/angular';
+import { PurchaseReceiptListComponent } from './purchase-receipt-list/purchase-receipt-list.component';
+import { PurchaseReceiptEnrtyMainComponent } from './purchase-receipt-list/purchase-receipt-enrty-main/purchase-receipt-enrty-main.component';
+import { PurchaseReceiptDetailsEntryComponent } from './purchase-receipt-list/purchase-receipt-details-entry/purchase-receipt-details-entry.component';
+import { PurchaseReceiptEntryComponent } from './purchase-receipt-list/purchase-receipt-entry/purchase-receipt-entry.component';
+import { PurchaseReceiptService } from './purchase-receipt-list/services/purchase-receipt.service';
 const modules = [
   CommonModule,
   FormsModule,
@@ -31,14 +35,17 @@ const modules = [
     PurchaseOrderEntryComponent,
     MedicineListComponent,
     MedicineEntryComponent,
-    PurchaseOrderHomeComponent,
     PurchaseOrderDetailsComponent,
     PurchaseOrderDetailListComponent,
     PurchaseEnrtyMainComponent,
     PurchaseOrderDetailsEntryComponent,
-    PoLayoutComponent
+    PoLayoutComponent,
+    PurchaseReceiptListComponent,
+    PurchaseReceiptEnrtyMainComponent,
+    PurchaseReceiptDetailsEntryComponent,
+    PurchaseReceiptEntryComponent
   ],
   imports: modules,
-  providers: [PurchaseOrderService]
+  providers: [PurchaseOrderService, PurchaseReceiptService]
 })
 export class AppPurchaseOrderModule {}

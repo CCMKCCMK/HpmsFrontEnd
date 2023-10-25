@@ -8,7 +8,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { InventoryHomeComponent } from './inventory-home/inventory-home.component';
-import { InventoryDetailsComponent } from './inventory-details/inventory-details.component';
 import { AppInventoryRoutingModule } from './app-inventory.routing.module';
 import { LicenseEntriesComponent } from './view-license-registrations/license-entries/license-entries.component';
 import { ViewLicenseRegistrationsComponent } from './view-license-registrations/view-license-registrations.component';
@@ -26,7 +25,6 @@ const modules = [
 @NgModule({
   declarations: [
     InventoryHomeComponent,
-    InventoryDetailsComponent,
     ViewInventoryComponent,
     EditInventoryComponent,
     ViewInventoryTypeComponent,

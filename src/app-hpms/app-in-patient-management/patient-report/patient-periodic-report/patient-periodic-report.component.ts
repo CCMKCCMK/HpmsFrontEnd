@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ExcelService } from '@shared/services/excel.service';
 import { PatientBooking } from 'app-hpms/app-in-patient-management/patient-management/view-bookings/online-booking/models/patient-booking';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { PatientReportService } from '../../services/patient-report.service';
+import { PatientReportService } from '../services/patient-report.service';
 
 @Component({
   selector: 'hpms-patient-periodic-report',

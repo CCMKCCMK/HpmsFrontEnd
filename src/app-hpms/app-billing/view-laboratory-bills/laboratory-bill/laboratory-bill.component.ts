@@ -49,6 +49,7 @@ export class LaboratoryBillComponent implements OnInit {
   isDetailsLoaded = false;
   itemCost: number = 0;
   testResult: string = '';
+  discountAmount: number = 0;
   private selectedTest: InvoiceDropDown;
   private _fromTemplate = false;
   private _showThermalPrint = false;
@@ -109,6 +110,9 @@ export class LaboratoryBillComponent implements OnInit {
       if (this.laboratoryBillingDetails.controls[index]['controls'].testResult) {
         this.laboratoryBillingDetails.controls[index]['controls'].testResult.setValue(billDetails[index].testResult);
       }
+      if (this.laboratoryBillingDetails.controls[index]['controls'].discountAmount) {
+        this.laboratoryBillingDetails.controls[index]['controls'].discountAmount.setValue(billDetails[index].discountAmount);
+      }
     }
   }
   createForm() {
@@ -133,6 +137,7 @@ export class LaboratoryBillComponent implements OnInit {
     if (!this.selectedTest || this.selectedTest?.id <= 0) {
       return;
     }
+    this.discountAmount = 0;
     this.addNewRow();
     this.testResult = '';
   }
@@ -234,7 +239,8 @@ export class LaboratoryBillComponent implements OnInit {
       this.formBuilder.group({
         testId: [this.selectedTest?.id, [Validators.required]],
         testResult: [this.testResult, [Validators.required]],
-        itemCost: [this.itemCost, [Validators.required]]
+        itemCost: [this.itemCost, [Validators.required]],
+        discountAmount: [this.discountAmount]
       })
     );
   }

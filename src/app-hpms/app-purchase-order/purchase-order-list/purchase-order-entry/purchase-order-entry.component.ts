@@ -107,7 +107,7 @@ export class PurchaseOrderEntryComponent implements OnInit {
     }
   }
   private redirectToDetails() {
-    this.router.navigate(['hpmsHospitalHome/purchaseOrder', this.data.poid]);
+    this.router.navigate(['hpmsPurchase/purchaseOrder', this.data?.poid || 0]);
   }
   private loadDefaults() {
     this.loadVendors().subscribe(response => {

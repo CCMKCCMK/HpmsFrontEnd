@@ -9,4 +9,6 @@ export interface PatientIntrimBill {
   price?: number;
   amount?: number;
   bookingId?: number;
+  discountAmount?: number;
+  paidAmount?: number;
 }

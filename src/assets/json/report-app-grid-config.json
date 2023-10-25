@@ -186,6 +186,14 @@
     {
       "name": "amount",
       "displayName": "Amount"
+    },
+    {
+      "name": "discountAmount",
+      "displayName": "Discount"
+    },
+    {
+      "name": "paidAmount",
+      "displayName": "Paid Amount"
     }
   ]
 }

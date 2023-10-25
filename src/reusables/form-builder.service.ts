@@ -44,6 +44,8 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       billName: ['', [Validators.required]],
       contact: ['', [Validators.required]],
+      discountAmount: [0],
+      paidAmount: [0, [Validators.required]],
       laboratoryBillingDetails: this.formBuilder.array([])
     });
     return formGroup;
@@ -53,6 +55,8 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       billName: ['', [Validators.required]],
       contact: ['', [Validators.required]],
+      discountAmount: [0],
+      paidAmount: [0, [Validators.required]],
       medicalBillingDetails: this.formBuilder.array([])
     });
     return formGroup;
@@ -356,7 +360,7 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getPurchaseOrderDetails() {
+  getPurchaseDetails() {
     const formGroup = this.formBuilder.group({
       batchno: ['', [Validators.required]],
       detailid: [0],

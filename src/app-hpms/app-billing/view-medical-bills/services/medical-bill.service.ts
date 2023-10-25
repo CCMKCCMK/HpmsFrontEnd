@@ -4,7 +4,6 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, concatMap } from 'rxjs/operators';
-
 import { MedicalBillConstants } from '../constants/medical-bill-constants';
 import { MedicalBilling, MedicalBillingDetails } from '../model/medical-billing';
 import { Observable, of } from 'rxjs';
