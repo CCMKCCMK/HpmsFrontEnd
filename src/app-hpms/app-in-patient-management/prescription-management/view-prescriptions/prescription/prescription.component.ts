@@ -97,7 +97,7 @@ export class PrescriptionComponent implements OnInit {
     });
   }
   ngOnInit() {
-    this.activatedRoute.queryParams.subscribe(x => {
+    this.activatedRoute.params.subscribe(x => {
       const bookingId = x['bookingId'];
       if (bookingId) {
         this.selectedPatientValue = this.patientAppointmentDetailService.patientAppointmentData?.patientid;

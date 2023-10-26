@@ -14,7 +14,8 @@ import { PurchaseReceiptDetailsModalResponse } from '../model/purchase-receipt-d
 @Component({
   selector: 'hpms-purchase-receipt-enrty-main',
   templateUrl: './purchase-receipt-enrty-main.component.html',
-  styleUrls: ['./purchase-receipt-enrty-main.component.scss']
+  styleUrls: ['./purchase-receipt-enrty-main.component.scss'],
+  providers: [VendorManagementService]
 })
 export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   purchaseReceiptDetails: PurchaseReceiptDetails[] = [];

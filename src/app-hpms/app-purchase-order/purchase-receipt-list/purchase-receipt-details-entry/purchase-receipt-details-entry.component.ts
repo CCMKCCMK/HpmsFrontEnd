@@ -136,7 +136,7 @@ export class PurchaseReceiptDetailsEntryComponent implements OnInit, OnDestroy {
     if (!totalPrice || totalPrice <= 0) {
       return;
     }
-    let gstValue;
+    let gstValue = 0;
 
     if (gstPercent > 0) {
       let percentageValue = gstPercent / 100;
@@ -144,6 +144,8 @@ export class PurchaseReceiptDetailsEntryComponent implements OnInit, OnDestroy {
       const amount = totalPrice + gstValue;
       this.formGroup.controls.amount.setValue(parseFloat(amount?.toFixed(2)));
       this.formGroup.controls.gstValue.setValue(parseFloat(gstValue?.toFixed(2)));
+    } else {
+      this.formGroup.controls.amount.setValue(parseFloat(totalPrice?.toFixed(2)));
     }
   }
   private setTotalAndDiscountPrice() {

@@ -36,7 +36,7 @@ export class ViewPatientHistoryComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    this.activatedRoute.queryParams.subscribe(x => {
+    this.activatedRoute.params.subscribe(x => {
       debugger;
       this.patientId = x['patientId'];
       if (this.patientId > 0) {

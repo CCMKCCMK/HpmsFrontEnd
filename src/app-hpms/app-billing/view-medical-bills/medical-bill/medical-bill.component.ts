@@ -76,9 +76,9 @@ export class MedicalBillComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.activatedRoute.queryParams.subscribe(x => {
-      const bookingId = x['id'];
-      if (bookingId) {
+    this.activatedRoute.params.subscribe(x => {
+      const id = x['id'];
+      if (id) {
         this.editItem = this.medicalSalesDetailService.medicalBillDetails;
         this.createForm();
         this.loadDropdowns();

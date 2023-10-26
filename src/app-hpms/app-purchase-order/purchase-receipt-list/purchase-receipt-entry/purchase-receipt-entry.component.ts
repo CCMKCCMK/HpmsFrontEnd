@@ -18,7 +18,8 @@ import { PurchaseReceiptEditDataService } from '../services/purchase-receipt-edi
 @Component({
   selector: 'hpms-purchase-Receipt-entry',
   templateUrl: './purchase-Receipt-entry.component.html',
-  styleUrls: ['./purchase-Receipt-entry.component.scss']
+  styleUrls: ['./purchase-Receipt-entry.component.scss'],
+  providers: [VendorManagementService]
 })
 export class PurchaseReceiptEntryComponent implements OnInit {
   formGroup: UntypedFormGroup;

@@ -24,8 +24,8 @@ export class HpmsContextMenuService {
       },
       {
         icon: 'details',
-        text: 'Create Intrim Bill',
-        title: 'Create Intrim Bill',
+        text: 'Create Interim Bill',
+        title: 'Create Interim Bill',
         id: ContextMenuConstants.Ids.CreatePatientIntrimBill
       },
       {

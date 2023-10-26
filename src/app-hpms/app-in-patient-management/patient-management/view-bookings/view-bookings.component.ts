@@ -16,7 +16,7 @@ import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { PatientCardPrintHelperService } from '../patient-registration/services/patient-card.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { PatientAppointmentDetailService } from '../patient-appointment-detail.service';
-import { HelperService } from '@shared/services/helper.service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
@@ -41,7 +41,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
-    private helperService: HelperService,
+    private router: Router,
     private patientAppointmentDetailService: PatientAppointmentDetailService
   ) {
     super();
@@ -79,12 +79,12 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   openDialog(isNew: boolean): void {
     if (isNew) {
-      this.editPatient = <PatientBooking>{};
+      this.editPatient = <PatientBooking>{ bookingid: 0 };
       this.editPatient.isInPatient = this.isInPatient;
     }
     this.patientAppointmentDetailService.patientAppointmentData = this.editPatient;
-    const routeParam = (this.editPatient?.bookingid || 0).toString();
-    this.helperService.redirectToURL('patientHome/patientBooking/' + routeParam);
+    const routeParam = this.editPatient?.bookingid.toString();
+    this.router.navigate(['patientHome/patientBooking/', routeParam]);
   }
   bookingClick($event: HpmsCalendar) {
     this.selectedAppointmentDate = $event?.selectedDate;
@@ -189,7 +189,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   openHistoryDialog() {
     const routeParam = (this.paitentId || 0).toString();
-    this.helperService.redirectToURL('patientHome/patientHistory/' + routeParam);
+    this.router.navigate(['patientHome/patientHistory/', routeParam]);
   }
   private printToken() {
     this.patientCardPrintHelperService

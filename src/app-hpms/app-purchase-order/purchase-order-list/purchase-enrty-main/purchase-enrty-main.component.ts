@@ -14,7 +14,8 @@ import { VendorDetails } from 'app-hpms/app-admin/vendor-management/model/vendor
 @Component({
   selector: 'hpms-purchase-enrty-main',
   templateUrl: './purchase-enrty-main.component.html',
-  styleUrls: ['./purchase-enrty-main.component.scss']
+  styleUrls: ['./purchase-enrty-main.component.scss'],
+  providers: [VendorManagementService]
 })
 export class PurchaseEnrtyMainComponent implements OnInit {
   purchaseOrderDetails: PurchaseOrderDetails[] = [];

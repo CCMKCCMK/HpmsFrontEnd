@@ -18,7 +18,8 @@ import { PurchaseEditDataService } from '../services/purchase-edit-data.service'
 @Component({
   selector: 'hpms-purchase-order-entry',
   templateUrl: './purchase-order-entry.component.html',
-  styleUrls: ['./purchase-order-entry.component.scss']
+  styleUrls: ['./purchase-order-entry.component.scss'],
+  providers: [VendorManagementService]
 })
 export class PurchaseOrderEntryComponent implements OnInit {
   formGroup: UntypedFormGroup;

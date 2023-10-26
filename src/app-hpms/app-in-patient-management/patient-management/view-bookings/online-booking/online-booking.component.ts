@@ -63,12 +63,11 @@ export class OnlineBookingComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.activatedRoute.queryParams.subscribe(x => {
-      debugger;
-      const bookingId = x['bookingId'];
+    this.activatedRoute.params.subscribe(params => {
+      const bookingId = params['bookingId'];
       if (bookingId) {
         this.data = this.patientAppointmentDetailService.patientAppointmentData;
-        this.initilizeBookingOnRedirection();
+        this.initializeBookingOnRedirection();
       }
     });
   }
@@ -236,7 +235,7 @@ export class OnlineBookingComponent implements OnInit {
     return this.isBookingSaved && (this.isInPatient || this.data?.isInPatient);
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
-  private initilizeBookingOnRedirection() {
+  private initializeBookingOnRedirection() {
     this.appDateFieldConfig = this.fieldHelperService.dateControlConfig;
     this.appDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
     this.appDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(5);

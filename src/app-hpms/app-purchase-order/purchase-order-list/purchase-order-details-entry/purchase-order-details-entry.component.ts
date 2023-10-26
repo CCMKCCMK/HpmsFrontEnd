@@ -143,6 +143,9 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
       const amount = totalPrice + gstValue;
       this.formGroup.controls.amount.setValue(parseFloat(amount?.toFixed(2)));
       this.formGroup.controls.gstValue.setValue(parseFloat(gstValue?.toFixed(2)));
+    } else {
+      this.formGroup.controls.amount.setValue(parseFloat(totalPrice?.toFixed(2)));
+      this.formGroup.controls.gstValue.setValue(0);
     }
   }
   private setTotalAndDiscountPrice() {
