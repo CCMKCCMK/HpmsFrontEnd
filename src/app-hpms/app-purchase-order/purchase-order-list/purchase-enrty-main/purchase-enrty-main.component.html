@@ -12,7 +12,7 @@
             <p><a class="text-secondary" href="mailto:" target="_top"></a></p>
           </div>
           <div class="clr-col-md-4">
-            <table class="table table-responsive invoice-table invoice-order table-borderless">
+            <table class="table table-compact">
               <tbody>
                 <tr>
                   <th>Date :</th>
@@ -65,10 +65,10 @@
       <div class="clr-row">
         <div class="clr-col-md-12">
           <div class="detail-scroll-rows">
-            <table class="table table-striped dataTable no-footer" role="grid">
+            <table class="table table-compact" role="grid">
               <thead>
                 <tr role="row">
-                  <th class="sorting_disabled" rowspan="1" colspan="1" style="width: 110.675px" aria-label="Actions">Actions</th>
+                  <th class="sorting_disabled" rowspan="1" colspan="1" style="width: 2rem" aria-label="Actions">Actions</th>
                   <th
                     class="sorting_asc"
                     tabindex="0"
@@ -253,15 +253,15 @@
               </thead>
               <tbody *ngIf="loadGridData">
                 <tr *ngFor="let item of purchaseOrderDetails">
-                  <td class="sorting_disabled" rowspan="1" colspan="1" style="width: 110.675px" aria-label="Actions">
-                    <button class="btn btn-sm btn-primary-outline" type="button" (click)="editDetails(item)">
-                      <i class="fa fa-plus"></i>
-                      <span>Edit</span>
-                    </button>
-                    <button class="btn btn-sm btn-danger-outline" type="button" (click)="deleteDetails(item)">
-                      <i class="fa fa-plus"></i>
-                      <span>Delete</span>
-                    </button>
+                  <td class="sorting_disabled" rowspan="1" colspan="1" aria-label="Actions" style="width: 2rem">
+                    <div class="btn-group btn-primary-outline">
+                      <button class="btn btn-sm btn-primary-outline" title="Edit" type="button" (click)="editDetails(item)">
+                        <i class="fa fa-pencil"></i>
+                      </button>
+                      <button class="btn btn-sm btn-danger-outline" title="Delete" type="button" (click)="deleteDetails(item)">
+                        <i class="fa fa-trash"></i>
+                      </button>
+                    </div>
                   </td>
                   <td
                     class="sorting_asc"
@@ -317,7 +317,7 @@
                     style="width: 135.6px"
                     aria-label="Manufacturing Date: activate to sort column ascending"
                   >
-                    {{ item.manufacturedate }}
+                    {{ item.manufacturedate | date : 'mediumDate' }}
                   </td>
                   <td
                     class="sorting"
@@ -328,7 +328,7 @@
                     style="width: 118.15px"
                     aria-label="Expiry Date: activate to sort column ascending"
                   >
-                    {{ item.expirydate }}
+                    {{ item.expirydate | date : 'mediumDate' }}
                   </td>
                   <td
                     class="sorting"
@@ -452,52 +452,33 @@
       <div class="col-sm-12">
         <table class="table table-responsive invoice-table invoice-total">
           <tbody>
-            <tr>
+            <tr *ngIf="poMaster.grandTotal > 0">
               <th>SubTotal :</th>
               <td>
                 RUPEE <label id="lblSubTotalBottom">{{ poMaster.grandTotal | number : '1.2' }}</label>
               </td>
             </tr>
-            <tr>
+            <tr *ngIf="poMaster.discountvalue > 0">
               <th>Discount Amount :</th>
               <td>
                 RUPEE <label id="lblDiscAmtBottom">{{ poMaster.discountvalue | number : '1.2' }}</label>
               </td>
             </tr>
-            <tr>
+            <tr *ngIf="poMaster.subtotal > 0">
               <th>Before Tax :</th>
               <td>
                 RUPEE <label id="lblBeforeTaxBottom">{{ poMaster.subtotal | number : '1.2' }}</label>
               </td>
             </tr>
-            <tr>
+            <tr *ngIf="poMaster.tax > 0">
               <th>Tax Amount :</th>
               <td>
                 RUPEE <label id="lblTaxAmountBottom">{{ poMaster.tax | number : '1.2' }}</label>
               </td>
             </tr>
-            <tr class="text-info">
-              <td>
-                <hr />
-                <h5 class="text-primary m-r-10">Total :</h5>
-              </td>
-              <td>
-                <hr />
-                <h5 class="text-primary">RUPEE <label id="lblTotalBottom">100.00</label></h5>
-              </td>
-            </tr>
           </tbody>
         </table>
       </div>
-      <!-- <div class="card-footer">
-                <div class="clr-row">
-                    <div class="clr-col-sm-12">
-                        <a href="/PurchaseOrder/PrintDetail/57e43016-bb18-1e10-7729-3a0e2c26084f" rel="noopener"
-                            target="_blank" class="btn btn-secondary"><i class="fas fa-print"></i> Print Purchase
-                            Order</a>
-                    </div>
-                </div>
-            </div> -->
     </div>
   </div>
   <hr />
@@ -509,7 +490,6 @@
   [modalTitle]="'PO Details'"
   [cancelText]="'Close'"
   [modalSize]="'md'"
-  (closeEdit)="onModalClose($event)"
 >
-  <hpms-purchase-order-details-entry [dataSource]="dataSource"></hpms-purchase-order-details-entry>
+  <hpms-purchase-order-details-entry [dataSource]="dataSource" (closeEdit)="onModalClose($event)"></hpms-purchase-order-details-entry>
 </hpms-sliding-modal>

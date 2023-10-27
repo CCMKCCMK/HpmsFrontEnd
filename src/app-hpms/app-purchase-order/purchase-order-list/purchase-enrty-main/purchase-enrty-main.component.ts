@@ -34,7 +34,7 @@ export class PurchaseEnrtyMainComponent implements OnInit {
   ngOnInit(): void {
     this.id = this.route.snapshot.paramMap.get('id');
     this.loadGridList();
-    this.loadVendoDetail();
+    this.loadVendorDetail();
   }
   editDetails(data: PurchaseOrderDetails) {
     this.dataSource = data;
@@ -50,7 +50,7 @@ export class PurchaseEnrtyMainComponent implements OnInit {
       .subscribe(() => this.removeItemById(data?.detailid));
   }
   addNewDetails() {
-    this.dataSource = <PurchaseOrderDetails>{};
+    this.dataSource = <PurchaseOrderDetails>{ poid: this.poMaster?.poid };
     this.displayModal = true;
   }
   onModalClose($event: PoDetailsModalResponse) {
@@ -115,7 +115,7 @@ export class PurchaseEnrtyMainComponent implements OnInit {
       this.updateFormProps(this.purchaseOrderDetails);
     });
   }
-  private loadVendoDetail() {
+  private loadVendorDetail() {
     this.vendorManagementService.get(this.purchaseEditDataService.vendorId).subscribe(vendorDetail => (this._vendorDetails = vendorDetail));
   }
 }

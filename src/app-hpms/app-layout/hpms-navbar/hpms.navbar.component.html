@@ -1,4 +1,4 @@
-<nav class="subnav" [clr-nav-level]="2" style="widows: 100vw" *ngIf="toolBarItems.length>0">
+<nav class="subnav" [clr-nav-level]="2" style="widows: 100vw" *ngIf="toolBarItems.length > 0">
   <ul class="nav nav-margin">
     <ng-container *ngTemplateOutlet="recursiveMenu; context: { $implicit: toolBarItems }"> </ng-container>
   </ul>
@@ -6,20 +6,35 @@
 
 <ng-template #recursiveMenu>
   <li class="nav-item" id="hpmsNav" *ngFor="let menuItem of toolBarItems">
-    <a class="nav-link" [ngClass]="{
+    <a
+      class="nav-link"
+      [ngClass]="{
         active: isActiveTab(menuItem)
-      }" [routerLink]="[menuItem.path]" title="{{ menuItem.title }}"
-      *ngIf="!menuItem.node || menuItem.node.length === 0" (click)="setSelecteMenu(menuItem)">
-      <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}</a>
+      }"
+      [routerLink]="[menuItem.path]"
+      title="{{ menuItem.title }}"
+      *ngIf="!menuItem.node || menuItem.node.length === 0"
+      (click)="setSelecteMenu(menuItem)"
+    >
+      <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}</a
+    >
     <ng-container *ngIf="menuItem.node && menuItem.node.length > 0">
       <clr-dropdown>
-        <a clrDropdownTrigger class="nav-link" [class.active]="isActiveTab(menuItem)" title="{{ menuItem.title }}"
-          (click)="setSelecteMenu(menuItem)">
-          <clr-icon *ngIf="menuItem.icon" [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}</a>
+        <a
+          clrDropdownTrigger
+          class="nav-link"
+          [class.active]="isActiveTab(menuItem)"
+          title="{{ menuItem.title }}"
+          (click)="setSelectedMenu(menuItem)"
+        >
+          <clr-icon *ngIf="menuItem.icon" [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}</a
+        >
+        <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
+          <clr-icon shape="caret down"></clr-icon>
+        </button>
         <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
           <div>
-            <div clrDropdownItem *ngFor="let menu of menuItem.node" (click)="onMenuClick(menu)"
-              title="{{ menuItem.title }}">
+            <div clrDropdownItem *ngFor="let menu of menuItem.node" (click)="onMenuClick(menu)" title="{{ menuItem.title }}">
               <clr-icon *ngIf="menu.icon" [attr.shape]="menu.icon"></clr-icon>
               {{ menu.title }}
             </div>
