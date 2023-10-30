@@ -14,8 +14,8 @@ export class HpmsNavbarComponent {
   @Input() set toolBarItems(value: RouteData[]) {
     this._toolBarItems = value;
     if (this._toolBarItems && this._toolBarItems.length > 0) {
-      this.redirecToDefaultRouteOn(this._toolBarItems[0]);
-      this.setSelecteMenu(this._toolBarItems[0]);
+      this.redirectToDefaultRouteOn(this._toolBarItems[0]);
+      this.setSelectedMenu(this._toolBarItems[0]);
     }
   }
   selectedMenuPath: any;
@@ -28,7 +28,7 @@ export class HpmsNavbarComponent {
   isActiveTab(menu: RouteData): boolean {
     return this.selectedMenuPath === menu.path;
   }
-  setSelecteMenu(menu: RouteData) {
+  setSelectedMenu(menu: RouteData) {
     this.selectedMenuPath = menu?.path;
   }
   onMenuClick(menu: RouteData) {
@@ -39,7 +39,7 @@ export class HpmsNavbarComponent {
     this.instantNotificationSignalRService.stop();
     this.helperService.logOut(GlobalConstant.loginRoute);
   }
-  private redirecToDefaultRouteOn(menu: RouteData) {
+  private redirectToDefaultRouteOn(menu: RouteData) {
     const defaultRoute = menu?.node?.length > 0 ? menu.node[0]?.path : menu?.path;
     this.helperService.redirectToURL(defaultRoute);
   }
