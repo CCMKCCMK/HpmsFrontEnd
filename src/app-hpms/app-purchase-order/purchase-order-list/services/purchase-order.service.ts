@@ -43,18 +43,17 @@ export class PurchaseOrderService {
       })
     );
   }
-  moveMedicineToPharmacy(data: MedicineToPharmacy) {
-    return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderDetails.moveMedicineToPharmacy, data).pipe(
-      map(() => {
-        this.snackBarService.successNotification('Purchase Order', PurchaseOrderMasterConstant.message.success.moveMedicine);
-      }),
+  getAll(vendorId: number): Observable<PurchaseOrderMaster[]> {
+    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.all + vendorId;
+    return this.baseService.get<PurchaseOrderMaster[]>(uri).pipe(
       catchError(err => {
-        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.errorMoveMedicine);
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
       })
     );
   }
-  getAll(vendorId: number): Observable<PurchaseOrderMaster[]> {
-    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.all + vendorId;
+
+  getItemsForReceipt(date: string): Observable<PurchaseOrderMaster[]> {
+    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.getItemsForReceipt + date;
     return this.baseService.get<PurchaseOrderMaster[]>(uri).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
@@ -71,6 +70,11 @@ export class PurchaseOrderService {
   }
   getAllDetails(poId: number): Observable<PurchaseOrderDetails[]> {
     const uri = ApiUrl.PurchaseOrder.PurchaseOrderDetails.all + poId;
+    return this.baseService.get<PurchaseOrderDetails[]>(uri);
+  }
+
+  getAllDetailsForReceipts(poId: number): Observable<PurchaseOrderDetails[]> {
+    const uri = ApiUrl.PurchaseOrder.PurchaseOrderDetails.getDetailsForReceipts + poId;
     return this.baseService.get<PurchaseOrderDetails[]>(uri);
   }
   get(id): Observable<PurchaseOrderMaster> {

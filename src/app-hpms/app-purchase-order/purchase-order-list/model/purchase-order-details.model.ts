@@ -24,4 +24,5 @@ export interface PurchaseOrderDetails {
   totalPrice?: number;
   gstValue?: number;
   amount?: number;
+  isMovedToReceipt?: boolean;
 }

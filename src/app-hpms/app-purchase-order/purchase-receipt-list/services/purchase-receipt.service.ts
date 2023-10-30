@@ -20,10 +20,10 @@ export class PurchaseReceiptService {
     private helperService: HelperService
   ) {}
   save(data: PurchaseReceiptMaster) {
-    return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderMaster.save, data).pipe(
+    return this.baseService.post(ApiUrl.PurchaseReceipt.PurchaseReceiptMaster.save, data).pipe(
       map(poId => {
         this._data = data;
-        this.snackBarService.successNotification('Purchase Order', PurchaseReceiptMasterConstant.message.success.save);
+        this.snackBarService.successNotification('Purchase Receipt', PurchaseReceiptMasterConstant.message.success.save);
         return poId;
       }),
       catchError(err => {
@@ -33,9 +33,9 @@ export class PurchaseReceiptService {
   }
 
   saveDetail(data: PurchaseReceiptDetails) {
-    return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderDetails.saveDetail, data).pipe(
+    return this.baseService.post(ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.saveDetail, data).pipe(
       map(data => {
-        this.snackBarService.successNotification('Purchase Order Details', PurchaseReceiptMasterConstant.message.success.save);
+        this.snackBarService.successNotification('Purchase Receipt Details', PurchaseReceiptMasterConstant.message.success.save);
         return data;
       }),
       catchError(err => {
@@ -44,9 +44,9 @@ export class PurchaseReceiptService {
     );
   }
   moveMedicineToPharmacy(data: MedicineToPharmacy) {
-    return this.baseService.post(ApiUrl.PurchaseOrder.PurchaseOrderDetails.moveMedicineToPharmacy, data).pipe(
+    return this.baseService.post(ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.moveMedicineToPharmacy, data).pipe(
       map(() => {
-        this.snackBarService.successNotification('Purchase Order', PurchaseReceiptMasterConstant.message.success.moveMedicine);
+        this.snackBarService.successNotification('Purchase Receipt', PurchaseReceiptMasterConstant.message.success.moveMedicine);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseReceiptMasterConstant.message.error.errorMoveMedicine);
@@ -54,7 +54,7 @@ export class PurchaseReceiptService {
     );
   }
   getAll(vendorId: number): Observable<PurchaseReceiptMaster[]> {
-    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.all + vendorId;
+    const uri = ApiUrl.PurchaseReceipt.PurchaseReceiptMaster.all + vendorId;
     return this.baseService.get<PurchaseReceiptMaster[]>(uri).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseReceiptMasterConstant.message.error.allFetchError);
@@ -62,7 +62,7 @@ export class PurchaseReceiptService {
     );
   }
   getPurchaseItemsByDate(date: string): Observable<PurchaseReceiptMaster[]> {
-    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.purchaseReport + date;
+    const uri = ApiUrl.PurchaseReceipt.PurchaseReceiptMaster.purchaseReport + date;
     return this.baseService.get<PurchaseReceiptMaster[]>(uri).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseReceiptMasterConstant.message.error.allFetchError);
@@ -70,14 +70,14 @@ export class PurchaseReceiptService {
     );
   }
   getAllDetails(poId: number): Observable<PurchaseReceiptDetails[]> {
-    const uri = ApiUrl.PurchaseOrder.PurchaseOrderDetails.all + poId;
+    const uri = ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.all + poId;
     return this.baseService.get<PurchaseReceiptDetails[]>(uri);
   }
   get(id): Observable<PurchaseReceiptMaster> {
     if (this._data) {
       return of(this._data);
     }
-    const url = ApiUrl.PurchaseOrder.PurchaseOrderMaster.get + id;
+    const url = ApiUrl.PurchaseReceipt.PurchaseReceiptMaster.get + id;
     return this.baseService.get<PurchaseReceiptMaster>(url).pipe(
       tap(response => (this._data = response)),
       catchError(err => {
@@ -86,7 +86,7 @@ export class PurchaseReceiptService {
     );
   }
   getDetailsByMedicineName(medicineName: string): Observable<PurchaseReceiptDetails[]> {
-    const uri = ApiUrl.PurchaseOrder.PurchaseOrderDetails.allByMedicineName + medicineName;
+    const uri = ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.allByMedicineName + medicineName;
     return this.baseService.get<PurchaseReceiptDetails[]>(uri).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseReceiptMasterConstant.message.error.allDetailsFetchError);
@@ -94,10 +94,10 @@ export class PurchaseReceiptService {
     );
   }
   delete(id) {
-    const url = ApiUrl.PurchaseOrder.PurchaseOrderMaster.delete + id;
+    const url = ApiUrl.PurchaseReceipt.PurchaseReceiptMaster.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
-        this.snackBarService.successNotification('Purchase Order', PurchaseReceiptMasterConstant.message.success.deleteSuccessFull);
+        this.snackBarService.successNotification('Purchase Receipt', PurchaseReceiptMasterConstant.message.success.deleteSuccessFull);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseReceiptMasterConstant.message.error.deleteError);
@@ -115,7 +115,7 @@ export class PurchaseReceiptService {
       })
     );
   }
-  getPurchaseOrderDetailsGridSettings() {
+  getPurchaseReceiptDetailsGridSettings() {
     return this.baseService.getJson(ApiUrl.masterDataGridSettings).pipe(
       map((response: any) => {
         return response?.viewPoDetails.columnConfig;
@@ -125,8 +125,8 @@ export class PurchaseReceiptService {
       })
     );
   }
-  addPoDetailsRow(purchaseOrderDetailFormArray: UntypedFormArray) {
-    purchaseOrderDetailFormArray.push(
+  addPoDetailsRow(purchaseReceiptDetailFormArray: UntypedFormArray) {
+    purchaseReceiptDetailFormArray.push(
       this.formBuilder.group({
         drugid: [0, [Validators.required]],
         batchno: ['', [Validators.required]],

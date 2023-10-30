@@ -24,4 +24,5 @@ export interface PurchaseReceiptDetails {
   totalPrice?: number;
   gstValue?: number;
   amount?: number;
+  purchaseOrderRefId?: number;
 }

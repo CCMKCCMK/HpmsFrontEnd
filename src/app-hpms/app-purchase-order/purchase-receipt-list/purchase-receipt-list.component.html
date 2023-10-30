@@ -1,26 +1,15 @@
 <br />
 <br />
 <div class="clr-row">
-  <div class="clr-col-md-12">
-    <clr-accordion>
-      <clr-accordion-panel>
-        <clr-accordion-title>Filter By Vendor </clr-accordion-title>
-        <clr-accordion-content *clrIfExpanded>
-          <div class="clr-row">
-            <div class="clr-col-md-8">
-              <hpms-app-select-search [dataSource]="allVendors" [optionKeys]="vendorKeys"
-                [defaultSelectedItem]="selectedVendor" (OnSelectedItemChange)="OnSelectedVendorChange($event)">
-              </hpms-app-select-search>
-            </div>
-            <div class="clr-col-md-4">
-              <button (click)="searchItems()" class="btn btn-outline pull-right">
-                <clr-icon shape="search"></clr-icon>
-              </button>
-            </div>
-          </div>
-        </clr-accordion-content>
-      </clr-accordion-panel>
-    </clr-accordion>
+  <div class="clr-col-md-8">
+    <hpms-custom-date-picker [placeholder]="'Order Date'" [selectedDate]="selectedFilterDate"
+      (dateChange)="filterDateChange($event)"></hpms-custom-date-picker>
+
+  </div>
+  <div class="clr-col-md-4">
+    <button (click)="searchItems()" class="btn btn-outline pull-right">
+      <clr-icon shape="search"></clr-icon>
+    </button>
   </div>
 </div>
 <div class="clr-row">

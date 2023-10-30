@@ -50,8 +50,11 @@ export class PurchaseEnrtyMainComponent implements OnInit {
       .subscribe(() => this.removeItemById(data?.detailid));
   }
   addNewDetails() {
+    this.displayModal = false;
     this.dataSource = <PurchaseOrderDetails>{ poid: this.poMaster?.poid };
-    this.displayModal = true;
+    setTimeout(() => {
+      this.displayModal = true;
+    }, 500);
   }
   onModalClose($event: PoDetailsModalResponse) {
     this.displayModal = false;
@@ -73,18 +76,24 @@ export class PurchaseEnrtyMainComponent implements OnInit {
     return this._vendorDetails;
   }
   private addItem(data: PurchaseOrderDetails) {
+    if (!data || data?.detailid === 0) {
+      return;
+    }
     if (this.purchaseOrderDetails?.length > 0) {
       const itemIndex = this.purchaseOrderDetails.findIndex(x => x.detailid == data?.detailid);
       if (itemIndex > -1) {
         this.purchaseOrderDetails[itemIndex] = data;
         return;
+      } else {
+        this.purchaseOrderDetails.push(data);
       }
+    } else {
       this.purchaseOrderDetails.push(data);
-      this.updateFormProps(this.purchaseOrderDetails);
     }
+    this.updateFormProps(this.purchaseOrderDetails);
   }
   private removeItemById(id: number) {
-    if (this.purchaseOrderDetails?.length > 0) {
+    if (id > 0 && this.purchaseOrderDetails?.length > 0) {
       const itemIndex = this.purchaseOrderDetails.findIndex(x => x.detailid == id);
       if (itemIndex > -1) {
         this.purchaseOrderDetails.splice(itemIndex, 1);

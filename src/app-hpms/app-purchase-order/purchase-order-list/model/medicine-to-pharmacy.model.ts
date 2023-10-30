@@ -1,7 +1,7 @@
 import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
-import { PurchaseOrderDetails } from './purchase-order-details.model';
+import { PurchaseReceiptDetails } from 'app-hpms/app-purchase-order/purchase-receipt-list/model/purchase-receipt-details.model';
 
 export interface MedicineToPharmacy {
   drugs: Drugs[];
-  purchaseOrderDetails: PurchaseOrderDetails[];
+  purchaseReceiptDetails: PurchaseReceiptDetails[];
 }

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/services/vendor-management.service';
 import { SelectModel } from 'app-hpms/commons/model/select.model';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { Extension } from '@shared/extensions/extension';
@@ -14,11 +13,11 @@ import { PurchaseReceiptMasterConstant } from './constants/purchase-receipt-mast
 import { PurchaseReceiptMaster } from './model/purchase-receipt-master.model';
 import { PurchaseReceiptEditDataService } from './services/purchase-receipt-edit-data.service';
 import { PurchaseReceiptService } from './services/purchase-receipt.service';
+import { PurchaseOrderService } from '../purchase-order-list/services/purchase-order.service';
 @Component({
   selector: 'hpms-purchase-Receipt-list',
   templateUrl: './purchase-Receipt-list.component.html',
-  styleUrls: ['./purchase-Receipt-list.component.scss'],
-  providers: [VendorManagementService]
+  styleUrls: ['./purchase-Receipt-list.component.scss']
 })
 export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
   allGridData: PurchaseReceiptMaster[] = [];
@@ -27,10 +26,11 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
   selectedVendor: number = -1;
   allVendors: SelectModel[] = [];
   contextMenuItems: GridContextMenu[] = [];
+  selectedFilterDate: any;
   vendorKeys: AppSelectOptionKeys = { textField: 'text', valueField: 'value' };
   constructor(
     private purchaseReceiptService: PurchaseReceiptService,
-    private vendorManagementService: VendorManagementService,
+    private purchaseOrderService: PurchaseOrderService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private router: Router,
@@ -42,9 +42,10 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
   ngOnInit() {
     this.contextMenuItems = this.hpmsContextMenuService.PurchaseOrderMaster;
     this.defineGridConfig();
-    this.loadVendors().subscribe();
   }
-
+  filterDateChange($event) {
+    this.selectedFilterDate = $event;
+  }
   onGridRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
       return;
@@ -52,7 +53,7 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as PurchaseReceiptMaster;
     if (this.actionType === ContextMenuConstants.Ids.PoDetails) {
-      this.purchaseReceiptEditDataService.vendorId = this.selectedVendor;
+      this.purchaseReceiptEditDataService.vendorId = this.editData.vendorid;
       this.purchaseReceiptEditDataService.poMaster = this.editData;
       this.router.navigate(['hpmsPurchase/purchaseReceipt', this.editData?.poid || 0]);
       return;
@@ -73,7 +74,7 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     this.openDialog(false);
   }
   searchItems() {
-    if (this.selectedVendor && this.selectedVendor > -1) {
+    if (this.selectedFilterDate) {
       this.loadGrid();
     }
   }
@@ -92,26 +93,14 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
       this.loadGrid();
     }
   }
-  OnSelectedVendorChange($event: SelectModel) {
-    if ($event) {
-      this.selectedVendor = $event.value;
-    }
-  }
   private defineGridConfig() {
     this.purchaseReceiptService.getPurchaseMasterGridSettings().subscribe(columnConfig => {
       this.columnDefinition = columnConfig;
     });
   }
   private loadGrid() {
-    this.purchaseReceiptService.getAll(this.selectedVendor).subscribe(response => {
+    this.purchaseOrderService.getItemsForReceipt(this.selectedFilterDate).subscribe(response => {
       this.allGridData = Extension.isValidObject(response) ? response : undefined;
     });
-  }
-  private loadVendors() {
-    return this.vendorManagementService.getVendorList().pipe(
-      tap(vendors => {
-        this.allVendors = vendors;
-      })
-    );
   }
 }
