@@ -90,6 +90,11 @@ export class PurchaseReceiptDetailsEntryComponent implements OnInit, OnDestroy {
     if (!this.validaCustomFormFields) {
       return;
     }
+    if (data?.purchaseOrderRefId === 0) {
+      data['purchaseOrderRefId'] = data?.detailid;
+      data['detailid'] = 0;
+    }
+
     this.purchaseReceiptService
       .saveDetail(data)
       .subscribe(data => this.closeEdit.emit({ closeOnEdit: true, purchaseReceiptDetails: data }));

@@ -48,6 +48,21 @@
                   </span>
                 </div>
               </div>
+              <div class="clr-row">
+                <div class="clr-col-md-6">
+                  <label>Paid Amount</label>
+                  <input placeholder="Paid Amount" type="text" formControlName="paidAmount" />
+                  <span class="required-validation"
+                    *ngIf="!formGroup.controls['paidAmount'].valid && formGroup.controls['paidAmount'].touched">
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+                <div class="clr-col-md-6" style="display: none;">
+                  <label>Discount Percentage</label>
+                  <input placeholder="Discount Percentage" type="number" [(ngModel)]="discountAmount"
+                    [ngModelOptions]="{ standalone: true }" />
+                </div>
+              </div>
               <div class="clr-row" *ngIf="isDetailsLoaded">
                 <br />
                 <div class="clr-col-md-12">
@@ -56,7 +71,6 @@
                       <tr>
                         <th class="item-Select-column">Medicine Name</th>
                         <th class="quantity-col">Quantity</th>
-                        <th class="quantity-col">Discount</th>
                         <th class="btn-remove-column">Action</th>
                       </tr>
                     </thead>
@@ -70,12 +84,6 @@
                         <div class="mrgn-bill-item-input">
                           <input placeholder="Quantity" type="number" (input)="calculateMedicinePrice()"
                             [(ngModel)]="quantity" [ngModelOptions]="{ standalone: true }" />
-                        </div>
-                      </td>
-                      <td class="quantity-col">
-                        <div class="mrgn-bill-item-input">
-                          <input placeholder="Discount" type="number" [(ngModel)]="discountAmount"
-                            [ngModelOptions]="{ standalone: true }" />
                         </div>
                       </td>
                       <td class="btn-remove-column">

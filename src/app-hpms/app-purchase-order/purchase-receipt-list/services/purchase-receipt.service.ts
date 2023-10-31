@@ -33,8 +33,6 @@ export class PurchaseReceiptService {
   }
 
   saveDetail(data: PurchaseReceiptDetails) {
-    data['purchaseOrderRefId'] = data?.detailid;
-    data['detailid'] = 0;
     return this.baseService.post(ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.saveDetail, data).pipe(
       map(data => {
         this.snackBarService.successNotification('Purchase Receipt Details', PurchaseReceiptMasterConstant.message.success.save);
@@ -72,7 +70,7 @@ export class PurchaseReceiptService {
     );
   }
   getAllDetails(poId: number): Observable<PurchaseReceiptDetails[]> {
-    const uri = ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.all + poId;
+    const uri = ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.getReceiptDetails + poId;
     return this.baseService.get<PurchaseReceiptDetails[]>(uri);
   }
   get(id): Observable<PurchaseReceiptMaster> {
@@ -95,6 +93,22 @@ export class PurchaseReceiptService {
       })
     );
   }
+
+  deleteDetail(id) {
+    const url = ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.delete + id;
+    return this.baseService.delete(url).pipe(
+      map(() => {
+        this.snackBarService.successNotification(
+          'Purchase Receipt Details',
+          PurchaseReceiptMasterConstant.message.success.deleteSuccessFull
+        );
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseReceiptMasterConstant.message.error.deleteError);
+      })
+    );
+  }
+
   delete(id) {
     const url = ApiUrl.PurchaseReceipt.PurchaseReceiptMaster.delete + id;
     return this.baseService.delete(url).pipe(

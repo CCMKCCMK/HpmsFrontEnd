@@ -21,6 +21,7 @@ export const PurchaseReceiptMasterConstant = {
       alreadyAdded: 'Medicine Already Added.',
       errorMoveMedicine: 'Unable to move medicine to pharmacy,please try again later',
       invalidMovedQuantity: 'Medicine quantity must be greater than 0',
+      excessMovedQuantity: 'Medicine quantity must be less than available quantity : ',
       invalidRackNumber: 'Please enter rack number'
     }
   }

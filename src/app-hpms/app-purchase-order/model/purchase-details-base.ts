@@ -25,4 +25,5 @@ export abstract class PurchaseDetailsBase {
   gstValue?: number;
   amount?: number;
   isMovedToReceipt?: boolean;
+  purchaseOrderRefId?: number;
 }

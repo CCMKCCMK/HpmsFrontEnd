@@ -63,13 +63,11 @@ export class OnlineBookingComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.activatedRoute.params.subscribe(params => {
-      const bookingId = params['bookingId'];
-      if (bookingId) {
-        this.data = this.patientAppointmentDetailService.patientAppointmentData;
-        this.initializeBookingOnRedirection();
-      }
-    });
+    const id = parseInt(this.activatedRoute.snapshot.paramMap.get('bookingId'));
+    if (id === 0 || id > 0) {
+      this.data = this.patientAppointmentDetailService.patientAppointmentData;
+      this.initializeBookingOnRedirection();
+    }
   }
   loadDropDowns() {
     forkJoin([

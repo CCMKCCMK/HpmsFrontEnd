@@ -406,6 +406,7 @@ export const ApiUrl = {
       delete: 'purchaseReceiptMaster/delete/'
     },
     PurchaseReceiptDetails: {
+      getReceiptDetails: 'purchaseReceiptDetails/getReceiptDetails/',
       all: 'purchaseReceiptDetails/all/',
       allByMedicineName: 'purchaseReceiptDetails/all?medicineName=',
       save: 'purchaseReceiptDetails/save',

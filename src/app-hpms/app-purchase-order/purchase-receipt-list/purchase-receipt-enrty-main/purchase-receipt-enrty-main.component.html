@@ -21,7 +21,8 @@
                                 <tr>
                                     <th>Status :</th>
                                     <td>
-                                        <span class="label label-warning">Draft</span>
+                                        <span class="label"
+                                            [ngClass]="allItemsMoved?'label-info':'label-warning'">{{receiptStatus}}</span>
                                     </td>
                                 </tr>
                             </tbody>
@@ -140,9 +141,9 @@
                                 </tr>
                             </thead>
                             <tbody *ngIf="loadGridData">
-                                <tr *ngFor="let item of purchaseReceiptDetails">
-                                    <td class="sorting_disabled" rowspan="1" colspan="1" aria-label="Actions"
-                                        style="width: 2rem">
+                                <tr *ngFor="let item of purchaseReceiptDetails"
+                                    [ngClass]="allItemsMoved?'approved-bg':'draft-bg'">
+                                    <td rowspan="1" colspan="1" aria-label="Actions" style="width: 2rem">
                                         <div class="btn-group btn-primary-outline">
                                             <button class="btn btn-sm btn-primary-outline"
                                                 [attr.disabled]="item.isMovedToReceipt ? true : null" title="Approve"
@@ -153,6 +154,11 @@
                                                 (click)="editItem(item)"
                                                 [attr.disabled]="item.isMovedToReceipt ? true : null">
                                                 <i class="fa fa-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger-outline"
+                                                [attr.disabled]="item.isMovedToReceipt ? null : true" title="Delete"
+                                                type="button" (click)="deleteDetails(item)">
+                                                <i class="fa fa fa-trash"></i>
                                             </button>
                                             <button class="btn btn-sm btn-primary-outline"
                                                 [attr.disabled]="item.isMovedToReceipt ? null : true"
@@ -291,8 +297,8 @@
         (closeEdit)="onModalClose($event)"></hpms-purchase-order-details-entry>
 </hpms-sliding-modal>
 <hpms-sliding-modal *ngIf="displayMoveMedicineModal" [modalId]="'moveMedicine'"
-    [displayModal]="displayMoveMedicineModal" [modalTitle]="modalTitle" [cancelText]="'Close'" [modalSize]="'lg'"
-    (onModalClose)="onModalClose($event)">
+    [displayModal]="displayMoveMedicineModal" [modalTitle]="moveMedicineModalTitle" [cancelText]="'Close'"
+    [modalSize]="'lg'" (onModalClose)="onModalMoveMedicineClose($event)">
     <div class="clr-row">
         <br />
         <br />

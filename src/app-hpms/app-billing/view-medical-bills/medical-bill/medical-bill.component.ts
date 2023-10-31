@@ -76,14 +76,13 @@ export class MedicalBillComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.activatedRoute.params.subscribe(x => {
-      const id = x['id'];
-      if (id) {
-        this.editItem = this.medicalSalesDetailService.medicalBillDetails;
-        this.createForm();
-        this.loadDropdowns();
-      }
-    });
+    const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
+    if (id === 0 || id > 0) {
+      this.editItem = this.medicalSalesDetailService.medicalBillDetails;
+      this.allDrugs = this.editItem?.allDrugs;
+      this.createForm();
+      this.loadDropdowns();
+    }
   }
   loadDropdowns() {
     this.isDetailsLoaded = false;
@@ -103,6 +102,7 @@ export class MedicalBillComponent implements OnInit {
   editItemForm() {
     this.formGroup.controls['billName'].setValue(this.editItem.billName ? this.editItem.billName.toString() : '');
     this.formGroup.controls['contact'].setValue(this.editItem.contact ? this.editItem.contact.toString() : '');
+    this.formGroup.controls['paidAmount'].setValue(this.editItem?.paidAmount);
     const medicalBillDetails = this.editItem.medicalBillingDetails;
     if (medicalBillDetails && medicalBillDetails.length === 0) {
       return;

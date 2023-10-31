@@ -97,14 +97,12 @@ export class PrescriptionComponent implements OnInit {
     });
   }
   ngOnInit() {
-    this.activatedRoute.params.subscribe(x => {
-      const bookingId = x['bookingId'];
-      if (bookingId) {
-        this.selectedPatientValue = this.patientAppointmentDetailService.patientAppointmentData?.patientid;
-        this.editPrescription = this.patientAppointmentDetailService.doctorsPrescription;
-        this.editPrescription['doctorName'] = this.patientAppointmentDetailService?.patientAppointmentData.doctortoconsult;
-      }
-    });
+    const bookingId = parseInt(this.activatedRoute.snapshot.paramMap.get('bookingId'));
+    if (bookingId) {
+      this.selectedPatientValue = this.patientAppointmentDetailService.patientAppointmentData?.patientid;
+      this.editPrescription = this.patientAppointmentDetailService.doctorsPrescription;
+      this.editPrescription['doctorName'] = this.patientAppointmentDetailService?.patientAppointmentData.doctortoconsult;
+    }
     this.isDetailsLoaded = false;
     this.createForm();
     this.loadDropdowns();

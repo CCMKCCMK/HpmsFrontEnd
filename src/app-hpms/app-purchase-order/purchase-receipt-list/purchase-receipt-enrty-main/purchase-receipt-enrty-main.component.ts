@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
-import { concatMap, filter } from 'rxjs/operators';
+import { concatMap, filter, tap } from 'rxjs/operators';
 import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/services/vendor-management.service';
 import { VendorDetails } from 'app-hpms/app-admin/vendor-management/model/vendor-details.model';
 import { PurchaseReceiptDetails } from '../model/purchase-receipt-details.model';
@@ -14,6 +14,10 @@ import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { PurchaseReceiptMasterConstant } from '../constants/purchase-receipt-master.constant';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PurchaseOrderService } from 'app-hpms/app-purchase-order/purchase-order-list/services/purchase-order.service';
+import { FieldHelperService } from '@shared/services/field-helper.service';
+import { concatMapTo } from 'rxjs-compat/operator/concatMapTo';
+import { forkJoin } from 'rxjs';
+import { Extension } from '@shared/extensions/extension';
 
 @Component({
   selector: 'hpms-purchase-receipt-enrty-main',
@@ -27,7 +31,7 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   id: string;
   vendorId: string;
   medicineToMove: Drugs = <Drugs>{};
-  modalTitle: string = '';
+  moveMedicineModalTitle: string = '';
   private _poMaster: PurchaseReceiptMaster = <PurchaseReceiptMaster>{};
   private _vendorDetails: VendorDetails = <VendorDetails>{};
   private _displayModal = false;
@@ -39,12 +43,13 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     private purchaseReceiptService: PurchaseReceiptService,
     private confirmDialogService: ConfirmDialogService,
     private snackBarService: SnackBarService,
-    private purchaseOrderService: PurchaseOrderService
+    private purchaseOrderService: PurchaseOrderService,
+    private fieldHelperService: FieldHelperService
   ) {}
   ngOnInit(): void {
     this.id = this.route.snapshot.paramMap.get('id');
     this.vendorId = this.route.snapshot.paramMap.get('vendorId');
-    this.loadGridList();
+    this.loadGridList().subscribe();
     this.loadVendoDetail();
   }
 
@@ -59,6 +64,18 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   openMoveMedicine(data: PurchaseReceiptDetails) {
     this.displayMoveMedicineModal = false;
     this.dataSource = data;
+    this.medicineToMove.movedMedicine = data?.quantity;
+    this.medicineToMove.drugId = data?.drugid;
+    this.medicineToMove.drugName = data?.drugname;
+    this.medicineToMove.batchno = data?.batchno;
+    this.medicineToMove.rackNumber = data?.rackNumber;
+    this.medicineToMove.sellingPrice = data?.mrp;
+    this.medicineToMove.buyingPrice = data?.unitprice;
+    this.medicineToMove.manufactureDate = this.fieldHelperService.formatDateValue(data?.manufacturedate);
+    this.medicineToMove.expiryDate = this.fieldHelperService.formatDateValue(data.expirydate);
+    this.medicineToMove.orderDate = this.fieldHelperService.formatDateValue(new Date());
+    this.medicineToMove.vendorid = parseInt(this.vendorId);
+    this.setModalTitle();
     setTimeout(() => {
       this.displayMoveMedicineModal = true;
     }, 500);
@@ -68,13 +85,16 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     if (!this.hasValidData) {
       return;
     }
-    const postData = { drugs: [this.medicineToMove], purchaseReceiptDetails: [this.dataSource] };
-    this.purchaseReceiptService.moveMedicineToPharmacy(postData).subscribe(() => {
-      this.displayMoveMedicineModal = false;
-    });
+    const postData = { drugs: this.medicineToMove, purchaseReceiptDetails: this.dataSource };
+    this.purchaseReceiptService
+      .moveMedicineToPharmacy(postData)
+      .pipe(concatMap(() => this.loadGridList()))
+      .subscribe(() => {
+        this.displayMoveMedicineModal = false;
+      });
   }
-  setModalTitle(medicineName: string) {
-    this.modalTitle = 'Medicine ' + medicineName + ' will be moved to pharmacy';
+  setModalTitle() {
+    this.moveMedicineModalTitle = this.dataSource?.drugname + '  ( Available Quantity : ' + this.dataSource?.quantity + ' )';
   }
   approveItem(data: PurchaseReceiptDetails) {
     this.dataSource = data;
@@ -87,17 +107,30 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
       .subscribe(responseData => this.updateReceiptsOnUpdate(responseData));
   }
   deleteDetails(data: PurchaseReceiptDetails) {
+    if (!data) {
+      return;
+    }
     this.confirmDialogService
       .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
       .pipe(
         filter(value => value),
-        concatMap(() => this.purchaseReceiptService.delete(data?.detailid))
+        concatMap(() => this.purchaseReceiptService.deleteDetail(data?.detailid))
       )
       .subscribe(() => this.removeItemById(data?.detailid));
   }
   onModalClose($event: PurchaseReceiptDetailsModalResponse) {
     this.displayModal = false;
     this.updateReceiptsOnUpdate($event.purchaseReceiptDetails);
+  }
+  onModalMoveMedicineClose($event) {
+    this.displayMoveMedicineModal = false;
+  }
+  get allItemsMoved(): boolean {
+    const allItemsMoved = this.purchaseReceiptDetails?.filter(x => x?.isMovedToReceipt);
+    return this.purchaseReceiptDetails?.length === allItemsMoved?.length;
+  }
+  get receiptStatus(): string {
+    return this.allItemsMoved ? 'Approved' : 'Draft';
   }
   get loadGridData(): boolean {
     return this.purchaseReceiptDetails?.length > 0;
@@ -154,10 +187,41 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     } else {
       this.purchaseOrderService.get(this.id).subscribe(data => (this._poMaster = data));
     }
-    this.purchaseOrderService.getAllDetailsForReceipts(parseInt(this.id)).subscribe(response => {
-      this.purchaseReceiptDetails = response;
-      this.updateFormProps(this.purchaseReceiptDetails);
-    });
+    const purchaseId = parseInt(this.id);
+    return forkJoin([
+      this.purchaseOrderService.getAllDetailsForReceipts(purchaseId),
+      this.purchaseReceiptService.getAllDetails(purchaseId)
+    ]).pipe(
+      tap(responseArr => {
+        const poDetails = Extension.isValidObject(responseArr[0]) ? responseArr[0] : [];
+        const poReceiptDetails = Extension.isValidObject(responseArr[1]) ? responseArr[1] : [];
+        if (poDetails?.length === poReceiptDetails?.length) {
+          this.purchaseReceiptDetails = poReceiptDetails;
+          return;
+        }
+        if (poDetails?.length > 0 && poReceiptDetails?.length > 0) {
+          this.purchaseReceiptDetails = poReceiptDetails;
+          poDetails.forEach(item => {
+            const hasItem = this.purchaseReceiptDetails?.find(x => x?.purchaseOrderRefId === item?.detailid);
+            if (!hasItem) {
+              item.purchaseOrderRefId = item.detailid;
+              item.detailid = 0;
+              this.purchaseReceiptDetails.push(item);
+            }
+          });
+          return;
+        }
+        if (poDetails?.length > 0 && poReceiptDetails?.length === 0) {
+          this.purchaseReceiptDetails = poDetails;
+        }
+      })
+    );
+    // return this.purchaseOrderService.getAllDetailsForReceipts(parseInt(this.id)).pipe(
+    //   tap(response => {
+    //     this.purchaseReceiptDetails = response;
+    //     this.updateFormProps(this.purchaseReceiptDetails);
+    //   })
+    // );
   }
   private loadVendoDetail() {
     this.vendorManagementService.get(this.vendorId).subscribe(vendorDetail => (this._vendorDetails = vendorDetail));
@@ -170,6 +234,11 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     }
     if (!this.medicineToMove.rackNumber) {
       this.snackBarService.errorNotification('Medicine', PurchaseReceiptMasterConstant.message.error.invalidRackNumber);
+      return false;
+    }
+    if (!(this.medicineToMove?.movedMedicine <= this.dataSource?.quantity)) {
+      const errorMsg = PurchaseReceiptMasterConstant.message.error.excessMovedQuantity + this.dataSource?.quantity;
+      this.snackBarService.errorNotification('Medicine', errorMsg);
       return false;
     }
     return true;
