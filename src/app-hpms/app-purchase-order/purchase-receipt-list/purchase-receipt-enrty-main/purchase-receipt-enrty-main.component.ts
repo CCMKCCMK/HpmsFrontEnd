@@ -13,6 +13,7 @@ import { PurchaseReceiptDetailsModalResponse } from '../model/purchase-receipt-d
 import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { PurchaseReceiptMasterConstant } from '../constants/purchase-receipt-master.constant';
 import { SnackBarService } from '@shared/services/snack.bar.service';
+import { PurchaseOrderService } from 'app-hpms/app-purchase-order/purchase-order-list/services/purchase-order.service';
 
 @Component({
   selector: 'hpms-purchase-receipt-enrty-main',
@@ -24,6 +25,7 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   purchaseReceiptDetails: PurchaseReceiptDetails[] = [];
   dataSource: PurchaseReceiptDetails = <PurchaseReceiptDetails>{};
   id: string;
+  vendorId: string;
   medicineToMove: Drugs = <Drugs>{};
   modalTitle: string = '';
   private _poMaster: PurchaseReceiptMaster = <PurchaseReceiptMaster>{};
@@ -36,16 +38,22 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     private vendorManagementService: VendorManagementService,
     private purchaseReceiptService: PurchaseReceiptService,
     private confirmDialogService: ConfirmDialogService,
-    private snackBarService: SnackBarService
+    private snackBarService: SnackBarService,
+    private purchaseOrderService: PurchaseOrderService
   ) {}
   ngOnInit(): void {
     this.id = this.route.snapshot.paramMap.get('id');
+    this.vendorId = this.route.snapshot.paramMap.get('vendorId');
     this.loadGridList();
     this.loadVendoDetail();
   }
 
   editItem(data: PurchaseReceiptDetails) {
+    this.displayModal = false;
     this.dataSource = data;
+    setTimeout(() => {
+      this.displayModal = true;
+    }, 500);
   }
 
   openMoveMedicine(data: PurchaseReceiptDetails) {
@@ -70,7 +78,13 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   }
   approveItem(data: PurchaseReceiptDetails) {
     this.dataSource = data;
-    this.displayModal = true;
+    this.confirmDialogService
+      .confirmDialog('Approve Item', 'Are you sure to approve item !')
+      .pipe(
+        filter(value => value),
+        concatMap(() => this.purchaseReceiptService.saveDetail(data))
+      )
+      .subscribe(responseData => this.updateReceiptsOnUpdate(responseData));
   }
   deleteDetails(data: PurchaseReceiptDetails) {
     this.confirmDialogService
@@ -83,6 +97,7 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   }
   onModalClose($event: PurchaseReceiptDetailsModalResponse) {
     this.displayModal = false;
+    this.updateReceiptsOnUpdate($event.purchaseReceiptDetails);
   }
   get loadGridData(): boolean {
     return this.purchaseReceiptDetails?.length > 0;
@@ -108,6 +123,15 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
       this.updateFormProps(this.purchaseReceiptDetails);
     }
   }
+  private updateReceiptsOnUpdate(data: PurchaseReceiptDetails) {
+    if (this.purchaseReceiptDetails?.length > 0) {
+      this.purchaseReceiptDetails.forEach(x => {
+        if (x?.batchno === data?.batchno && x?.drugid === data?.drugid) {
+          x.isMovedToReceipt = true;
+        }
+      });
+    }
+  }
 
   private updateFormProps(data: PurchaseReceiptDetails[]) {
     if (!data || data?.length === 0) {
@@ -125,16 +149,18 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     this._poMaster.grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
   }
   private loadGridList() {
-    this._poMaster = this.purchaseReceiptEditDataService.poMaster;
-    this.purchaseReceiptService.getAllDetails(parseInt(this.id)).subscribe(response => {
+    if (this.purchaseReceiptEditDataService.poMaster) {
+      this._poMaster = this.purchaseReceiptEditDataService.poMaster;
+    } else {
+      this.purchaseOrderService.get(this.id).subscribe(data => (this._poMaster = data));
+    }
+    this.purchaseOrderService.getAllDetailsForReceipts(parseInt(this.id)).subscribe(response => {
       this.purchaseReceiptDetails = response;
       this.updateFormProps(this.purchaseReceiptDetails);
     });
   }
   private loadVendoDetail() {
-    this.vendorManagementService
-      .get(this.purchaseReceiptEditDataService.vendorId)
-      .subscribe(vendorDetail => (this._vendorDetails = vendorDetail));
+    this.vendorManagementService.get(this.vendorId).subscribe(vendorDetail => (this._vendorDetails = vendorDetail));
   }
 
   private get hasValidData(): boolean {

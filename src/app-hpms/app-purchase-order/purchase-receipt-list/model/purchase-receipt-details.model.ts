@@ -1,28 +1,5 @@
-export interface PurchaseReceiptDetails {
-  detailid: number;
-  poid: number;
-  drugid: number;
-  batchno: string;
-  drugname: string;
-  orderdate: Date;
-  manufacturedate: Date;
-  expirydate: Date;
-  isexpired?: boolean;
-  quantity?: number;
-  unitprice?: number;
-  conversionfactor?: number;
-  breakupprice?: number;
-  mrp?: number;
-  rackNumber: string;
-  strength: string;
-  dosagepower: string;
-  freecount?: number;
-  oldFreeCount?: number;
-  discountpercent?: number;
-  discountvalue?: number;
-  gstPercent?: number;
-  totalPrice?: number;
-  gstValue?: number;
-  amount?: number;
+import { PurchaseDetailsBase } from 'app-hpms/app-purchase-order/model/purchase-details-base';
+
+export interface PurchaseReceiptDetails extends PurchaseDetailsBase {
   purchaseOrderRefId?: number;
 }

@@ -90,7 +90,6 @@ export class PurchaseOrderEntryComponent implements OnInit {
     }
     this.purchaseOrderService.save(data).subscribe(poId => {
       data.poid = poId;
-      this.purchaseEditDataService.vendorId = this.selectedVendor;
       this.purchaseEditDataService.poMaster = data;
       this.redirectToDetails();
     });
@@ -108,7 +107,7 @@ export class PurchaseOrderEntryComponent implements OnInit {
     }
   }
   private redirectToDetails() {
-    this.router.navigate(['hpmsPurchase/purchaseOrder', this.data?.poid || 0]);
+    this.router.navigate(['hpmsPurchase/purchaseOrder', this.data?.poid || 0, this.selectedVendor]);
   }
   private loadDefaults() {
     this.loadVendors().subscribe(response => {

@@ -32,7 +32,7 @@ export const HospitalRouting: Routes = [
         component: PurchaseOrderListComponent
       },
       {
-        path: 'purchaseOrder/:id',
+        path: 'purchaseOrder/:id/:vendorId',
         component: PurchaseEnrtyMainComponent
       },
       {
@@ -40,7 +40,7 @@ export const HospitalRouting: Routes = [
         component: PurchaseReceiptListComponent
       },
       {
-        path: 'purchaseReceipt/:id',
+        path: 'purchaseReceipt/:id/:vendorId',
         component: PurchaseReceiptEnrtyMainComponent
       },
       { path: 'notfound', component: PageNotFoundComponent },

@@ -53,9 +53,8 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as PurchaseReceiptMaster;
     if (this.actionType === ContextMenuConstants.Ids.PoDetails) {
-      this.purchaseReceiptEditDataService.vendorId = this.editData.vendorid;
       this.purchaseReceiptEditDataService.poMaster = this.editData;
-      this.router.navigate(['hpmsPurchase/purchaseReceipt', this.editData?.poid || 0]);
+      this.router.navigate(['hpmsPurchase/purchaseReceipt', this.editData?.poid || 0, this.editData.vendorid]);
       return;
     }
     if (selectedRow.action === PurchaseReceiptMasterConstant.action.delete) {

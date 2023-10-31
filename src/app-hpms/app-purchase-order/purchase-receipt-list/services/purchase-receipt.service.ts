@@ -33,6 +33,8 @@ export class PurchaseReceiptService {
   }
 
   saveDetail(data: PurchaseReceiptDetails) {
+    data['purchaseOrderRefId'] = data?.detailid;
+    data['detailid'] = 0;
     return this.baseService.post(ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.saveDetail, data).pipe(
       map(data => {
         this.snackBarService.successNotification('Purchase Receipt Details', PurchaseReceiptMasterConstant.message.success.save);

@@ -21,6 +21,7 @@ export class PurchaseEnrtyMainComponent implements OnInit {
   purchaseOrderDetails: PurchaseOrderDetails[] = [];
   dataSource: PurchaseOrderDetails = <PurchaseOrderDetails>{};
   id: string;
+  vendorId: string;
   private _poMaster: PurchaseOrderMaster = <PurchaseOrderMaster>{};
   private _vendorDetails: VendorDetails = <VendorDetails>{};
   private _displayModal = false;
@@ -33,12 +34,16 @@ export class PurchaseEnrtyMainComponent implements OnInit {
   ) {}
   ngOnInit(): void {
     this.id = this.route.snapshot.paramMap.get('id');
+    this.vendorId = this.route.snapshot.paramMap.get('vendorId');
     this.loadGridList();
     this.loadVendorDetail();
   }
   editDetails(data: PurchaseOrderDetails) {
+    this.displayModal = false;
     this.dataSource = data;
-    this.displayModal = true;
+    setTimeout(() => {
+      this.displayModal = true;
+    }, 500);
   }
   deleteDetails(data: PurchaseOrderDetails) {
     this.confirmDialogService
@@ -118,13 +123,17 @@ export class PurchaseEnrtyMainComponent implements OnInit {
     this._poMaster.grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
   }
   private loadGridList() {
-    this._poMaster = this.purchaseEditDataService.poMaster;
+    if (this.purchaseEditDataService.poMaster) {
+      this._poMaster = this.purchaseEditDataService.poMaster;
+    } else {
+      this.purchaseOrderService.get(this.id).subscribe(data => (this._poMaster = data));
+    }
     this.purchaseOrderService.getAllDetails(parseInt(this.id)).subscribe(response => {
       this.purchaseOrderDetails = response;
       this.updateFormProps(this.purchaseOrderDetails);
     });
   }
   private loadVendorDetail() {
-    this.vendorManagementService.get(this.purchaseEditDataService.vendorId).subscribe(vendorDetail => (this._vendorDetails = vendorDetail));
+    this.vendorManagementService.get(this.vendorId).subscribe(vendorDetail => (this._vendorDetails = vendorDetail));
   }
 }

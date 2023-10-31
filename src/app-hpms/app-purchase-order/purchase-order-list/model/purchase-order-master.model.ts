@@ -1,19 +1,3 @@
-export interface PurchaseOrderMaster {
-  poid: number;
-  orderid: string;
-  vendorid: number;
-  vendorName?: string;
-  orderdate: Date;
-  item: string;
-  comments: string;
-  totalquantity?: number;
-  subtotal?: number;
-  tax?: number;
-  taxPercent?: number;
-  grandTotal?: number;
-  shippingcharge?: number;
-  othercharges?: number;
-  freecount?: number;
-  discountpercent?: number;
-  discountvalue?: number;
-}
+import { PurchaseMasterBase } from '../../model/purchase-master-base';
+
+export interface PurchaseOrderMaster extends PurchaseMasterBase {}

@@ -90,7 +90,6 @@ export class PurchaseReceiptEntryComponent implements OnInit {
     }
     this.purchaseReceiptService.save(data).subscribe(poId => {
       data.poid = poId;
-      this.purchaseReceiptEditDataService.vendorId = this.selectedVendor;
       this.purchaseReceiptEditDataService.poMaster = data;
       this.redirectToDetails();
     });

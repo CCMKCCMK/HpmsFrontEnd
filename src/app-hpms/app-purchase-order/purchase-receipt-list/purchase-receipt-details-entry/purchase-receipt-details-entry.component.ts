@@ -37,7 +37,7 @@ export class PurchaseReceiptDetailsEntryComponent implements OnInit, OnDestroy {
     private drugDosageService: DrugDosageService,
     private fieldHelperService: FieldHelperService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
-    private purchaseOrderService: PurchaseReceiptService,
+    private purchaseReceiptService: PurchaseReceiptService,
     private snackBarService: SnackBarService
   ) {}
 
@@ -86,15 +86,13 @@ export class PurchaseReceiptDetailsEntryComponent implements OnInit, OnDestroy {
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getPurchaseDetails();
   }
-  onSubmit(data: PurchaseOrderDetails) {
+  onSubmit(data: PurchaseReceiptDetails) {
     if (!this.validaCustomFormFields) {
       return;
     }
-    if (this.dataSource?.detailid > 0) {
-      data['detailid'] = this.dataSource?.detailid;
-    }
-    data.poid = this.dataSource?.poid;
-    this.purchaseOrderService.saveDetail(data).subscribe(data => this.closeEdit.emit({ closeOnEdit: true, purchaseReceiptDetails: data }));
+    this.purchaseReceiptService
+      .saveDetail(data)
+      .subscribe(data => this.closeEdit.emit({ closeOnEdit: true, purchaseReceiptDetails: data }));
   }
   private loadDefaults() {
     forkJoin([this.drugDosageService.getAll(), this.medicineMasterService.getAll()]).subscribe(datas => {
