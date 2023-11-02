@@ -134,15 +134,16 @@
                 </tr>
               </thead>
               <tbody *ngIf="loadGridData">
-                <tr *ngFor="let item of purchaseOrderDetails">
+                <tr *ngFor="let item of purchaseOrderDetails"
+                  [ngClass]="item.isMovedToReceipt?'approved-bg':'draft-bg'">
                   <td class="sorting_disabled" rowspan="1" colspan="1" aria-label="Actions" style="width: 2rem">
                     <div class="btn-group btn-primary-outline">
                       <button class="btn btn-sm btn-primary-outline" title="Edit" type="button"
-                        (click)="editDetails(item)">
+                        (click)="editDetails(item)" [attr.disabled]="item.isMovedToReceipt ? true : null">
                         <i class="fa fa-pencil"></i>
                       </button>
                       <button class="btn btn-sm btn-danger-outline" title="Delete" type="button"
-                        (click)="deleteDetails(item)">
+                        (click)="deleteDetails(item)" [attr.disabled]="item.isMovedToReceipt ? true : null">
                         <i class="fa fa-trash"></i>
                       </button>
                     </div>

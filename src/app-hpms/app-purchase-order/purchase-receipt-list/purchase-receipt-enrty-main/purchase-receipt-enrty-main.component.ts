@@ -15,7 +15,6 @@ import { PurchaseReceiptMasterConstant } from '../constants/purchase-receipt-mas
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PurchaseOrderService } from 'app-hpms/app-purchase-order/purchase-order-list/services/purchase-order.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
-import { concatMapTo } from 'rxjs-compat/operator/concatMapTo';
 import { forkJoin } from 'rxjs';
 import { Extension } from '@shared/extensions/extension';
 
