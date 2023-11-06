@@ -7,8 +7,10 @@ import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/
 import { PharmacyStockComponent } from 'app-hpms/app-billing/view-drugs/pharmacy-stock/pharmacy-stock.component';
 import { ViewDrugsComponent } from 'app-hpms/app-billing/view-drugs/view-drugs.component';
 import { ViewMedicalTestsComponent } from 'app-hpms/app-billing/view-medical-tests/view-medical-tests.component';
-import { ManageDoctorsComponent } from './app-doctor/manage-doctors/manage-doctors.component';
 import { ViewCaseSheetsComponent } from './app-case-sheets/view-case-sheets/view-case-sheets.component';
+import { DoctorManagementComponent } from './app-doctor/doctor-management/doctor-management.component';
+import { DoctorScheduleComponent } from './app-doctor/doctor-schedule/doctor-schedule.component';
+import { DoctorServiceMapComponent } from './app-doctor/doctor-service-map/doctor-service-map.component';
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -25,7 +27,9 @@ export const HospitalRouting: Routes = [
       { path: 'medicalTest', component: ViewMedicalTestsComponent },
       { path: 'labTestBooking', component: PatientLabTestBookingComponent },
       { path: 'labTestBookingQueue', component: PatientLabTestBookingQueueComponent },
-      { path: 'doctorHome', component: ManageDoctorsComponent },
+      { path: 'doctorHome', component: DoctorManagementComponent },
+      { path: 'doctorSchedule', component: DoctorScheduleComponent },
+      { path: 'doctorService', component: DoctorServiceMapComponent },
       { path: 'caseSheets', component: ViewCaseSheetsComponent },
       { path: 'notfound', component: PageNotFoundComponent },
       { path: '**', redirectTo: 'notfound' }

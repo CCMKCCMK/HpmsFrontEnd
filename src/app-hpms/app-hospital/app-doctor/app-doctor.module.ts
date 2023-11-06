@@ -8,7 +8,6 @@ import { DoctorServiceMapComponent } from './doctor-service-map/doctor-service-m
 import { EditDoctorServiceMapComponent } from './doctor-service-map/edit-doctor-service-map/edit-doctor-service-map.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { ManageDoctorsComponent } from './manage-doctors/manage-doctors.component';
 
 const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule];
 const components = [
@@ -19,8 +18,7 @@ const components = [
   EditDoctorComponent,
   DoctorScheduleComponent,
   EditDoctorScheduleComponent,
-  EditDoctorServiceMapComponent,
-  ManageDoctorsComponent
+  EditDoctorServiceMapComponent
 ];
 @NgModule({
   declarations: components,
