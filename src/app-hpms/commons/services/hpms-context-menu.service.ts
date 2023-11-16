@@ -23,24 +23,6 @@ export class HpmsContextMenuService {
         id: ContextMenuConstants.Ids.CreatePatientPrescription
       },
       {
-        icon: 'details',
-        text: 'Create Interim Bill',
-        title: 'Create Interim Bill',
-        id: ContextMenuConstants.Ids.CreatePatientIntrimBill
-      },
-      {
-        icon: 'plus',
-        text: 'Create Medical Bill',
-        title: 'Create Medical Bill',
-        id: ContextMenuConstants.Ids.CreatePatientMedicalBilling
-      },
-      {
-        icon: 'add-text',
-        text: 'Create Laboratory Bill',
-        title: 'Create Laboratory Bill',
-        id: ContextMenuConstants.Ids.CreatePatientLaboratoryBilling
-      },
-      {
         icon: 'repeat',
         text: 'Update Patient Booking Status',
         title: 'Update Patient Booking Status',

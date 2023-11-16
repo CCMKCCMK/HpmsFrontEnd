@@ -26,7 +26,7 @@ export const HospitalRouting: Routes = [
       { path: 'patientRegistration', component: PatientManagementComponent },
       { path: 'patientBooking', component: ViewBookingsComponent },
       {
-        path: 'patientBooking/:bookingId',
+        path: 'patientBooking/:bookingId/:isInPatient',
         component: OnlineBookingComponent
       },
       {

@@ -84,25 +84,23 @@
 </clr-tabs>
 <hpms-sliding-modal *ngIf="displayUpdateBooking" [displayModal]="displayUpdateBooking"
   [modalId]="'UpdatePatientBookingStatus'" [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
-  [cancelText]="'Close'" [modalSize]="'xl'">
+  [cancelText]="'Close'" [modalSize]="'lg'">
   <div class="clr-row">
-    <div class="clr-col-md-4">
-      <clr-select-container>
-        <label>Select Appointment Status</label>
-        <select clrSelect name="bookingstatus" [(ngModel)]="selectedBookingValue">
-          <option value="-1">None</option>
-          <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
-        </select>
-      </clr-select-container>
+    <div class="clr-col-md-3"><label for="bookingstatus">Select Bookign Status</label></div>
+    <div class="clr-col-md-3">
+      <select name="bookingstatus" [(ngModel)]="selectedBookingValue">
+        <option value="-1">None</option>
+        <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
+      </select>
     </div>
-    <div class="clr-col-md-4" *ngIf="displayDischargeDate">
+    <div class="clr-col-md-3" *ngIf="displayDischargeDate">
       <hpms-custom-date-picker [placeholder]="'Discharge Date'" [selectedDate]="selectedDischargeDate"
         (dateChange)="dischargeDateChange($event)">
       </hpms-custom-date-picker>
     </div>
     <div class="clr-col-md-4">
       <button class="btn btn-primary-outline pull-right" (click)="updatePatientBooking()">
-        <clr-icon shape="refresh"></clr-icon> Update Booking Status
+        <clr-icon shape="refresh"></clr-icon> Update Status
       </button>
     </div>
   </div>

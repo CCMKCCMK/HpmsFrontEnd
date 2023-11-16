@@ -36,24 +36,21 @@ export class ViewPatientHistoryComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    this.activatedRoute.params.subscribe(x => {
-      debugger;
-      this.patientId = x['patientId'];
-      if (this.patientId > 0) {
-        this.contextMenuItems = this.hpmsContextMenuService.PatientHistory;
-        this.defineGridConfig();
-        if (this.queryFilter && this.patientId) {
-          this.prescriptionService.loadAllPrescriptions(this.queryFilter, this.patientId).subscribe(response => {
-            if (response) {
-              this.allPrescriptionDetails = Extension.isValidObject(response) ? response : [];
-              if (this.allPrescriptionDetails && this.allPrescriptionDetails.length > 0) {
-                this.patientName = this.allPrescriptionDetails[0].patientName;
-              }
+    this.patientId = parseInt(this.activatedRoute.snapshot.paramMap.get('patientId'));
+    if (this.patientId > 0) {
+      this.contextMenuItems = this.hpmsContextMenuService.PatientHistory;
+      this.defineGridConfig();
+      if (this.queryFilter && this.patientId) {
+        this.prescriptionService.loadAllPrescriptions(this.queryFilter, this.patientId).subscribe(response => {
+          if (response) {
+            this.allPrescriptionDetails = Extension.isValidObject(response) ? response : [];
+            if (this.allPrescriptionDetails && this.allPrescriptionDetails.length > 0) {
+              this.patientName = this.allPrescriptionDetails[0].patientName;
             }
-          });
-        }
+          }
+        });
       }
-    });
+    }
   }
   onGridRowSelect($event) {
     if (!$event.action) {

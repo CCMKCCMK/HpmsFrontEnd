@@ -3,18 +3,16 @@
     <div class="clr-col-md-4">
         <strong>Item</strong>
     </div>
-    <div class="clr-col-md-2">
+    <div class="clr-col-md-1">
         <strong>Quantity</strong>
     </div>
     <div class="clr-col-md-2">
         <strong>Price</strong>
     </div>
     <div class="clr-col-md-1">
-
         <strong>Amount</strong>
     </div>
-    <div class="clr-col-md-1">
-
+    <div class="clr-col-md-1" addItemByPermission>
         <strong>Discount Amount</strong>
     </div>
     <div class="clr-col-md-1">
@@ -43,7 +41,7 @@
     <div class="clr-col-md-1">
         <input disabled placeholder="Amount" size="3" type="number" [(ngModel)]="amount" />
     </div>
-    <div class="clr-col-md-1">
+    <div class="clr-col-md-1" addItemByPermission>
         <input placeholder="Discount Amount" size="3" type="number" [(ngModel)]="discountAmount" />
     </div>
     <div class="clr-col-md-1">
@@ -55,8 +53,6 @@
         </button>
     </div>
 </div>
-<br />
-<hr />
 <div class="clr-row" *ngIf="subTotal>0">
     <div class="clr-col-md-4">
         <strong>Total :</strong>
