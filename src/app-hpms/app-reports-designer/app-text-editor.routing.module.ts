@@ -1,7 +1,8 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HpmsReportsDesignerComponent } from './hpms-reports-designer/hpms-reports-designer.component';
-import { TextEditorReportHomeComponent } from './text-editor-report-home/text-editor-report-home.component';
+import { TextEditorReportListComponent } from './text-editor-report-list/text-editor-report-list.component';
+import { TextEditorReportTemplateComponent } from './text-editor-report-template/text-editor-report-template.component';
 export const HospitalReportDesignerRouting: Routes = [
   {
     path: '',
@@ -10,12 +11,16 @@ export const HospitalReportDesignerRouting: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'reportDesignerMaster',
+        redirectTo: 'textEditorReportTemplate',
         pathMatch: 'full'
       },
       {
+        path: 'textEditorReportTemplate',
+        component: TextEditorReportTemplateComponent
+      },
+      {
         path: 'textEditorReport',
-        component: TextEditorReportHomeComponent
+        component: TextEditorReportListComponent
       }
     ]
   }

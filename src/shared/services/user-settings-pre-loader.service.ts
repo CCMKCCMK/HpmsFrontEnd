@@ -30,7 +30,7 @@ export class UserSettingsPreloaderService {
       concatMap(() => this.instantNotificationSignalRService.initialize()),
       tap(() => {
         let redirectUrl = this.router?.url;
-        if (this.helperService.hasActiveToken() && this.router?.url.indexOf('login') > -1) {
+        if (this.helperService.hasActiveToken() && (redirectUrl?.length <= 3 || redirectUrl.indexOf('login') > -1)) {
           redirectUrl = GlobalConstant.hpmsDahboardHome;
         }
         this.helperService.enableChatWindow();
