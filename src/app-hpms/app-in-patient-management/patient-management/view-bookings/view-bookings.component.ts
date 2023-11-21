@@ -80,8 +80,8 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   openDialog(isNew: boolean): void {
     if (isNew) {
       this.editPatient = <PatientBooking>{ bookingid: 0 };
-      this.editPatient.isInPatient = this.isInPatient;
     }
+    this.editPatient.isInPatient = this.isInPatient;
     this.patientAppointmentDetailService.patientAppointmentData = this.editPatient;
     const routeParam = this.editPatient?.bookingid.toString();
     this.router.navigate(['patientHome/patientBooking', routeParam, this.isInPatient]);

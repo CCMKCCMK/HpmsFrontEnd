@@ -64,7 +64,7 @@ export class OnlineBookingComponent implements OnInit {
 
   ngOnInit() {
     const id = parseInt(this.activatedRoute.snapshot.paramMap.get('bookingId'));
-    this.isInPatient = Boolean(this.activatedRoute.snapshot.paramMap.get('isInPatient'));
+    this.isInPatient = JSON.parse(this.activatedRoute.snapshot.paramMap.get('isInPatient'));
     if (id === 0 || id > 0) {
       this.data = this.patientAppointmentDetailService.patientAppointmentData;
       this.initializeBookingOnRedirection();
