@@ -124,8 +124,6 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   tabClick($event: BookingView) {
     this.bookingView = $event;
-    //this.queryFilterAttribute = this.isInPatient ? QueryFilterAttribute.name : QueryFilterAttribute.appointmentDate;
-    // this.filterValue = '';
     this.loadDefaults();
   }
   dischargeDateChange($event) {

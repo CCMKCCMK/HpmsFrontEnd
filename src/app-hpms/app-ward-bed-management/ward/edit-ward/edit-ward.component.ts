@@ -14,6 +14,7 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { tap } from 'rxjs/operators';
 import { HospitalWardService } from '../services/hospital-ward.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'hpms-edit-ward',
@@ -43,7 +44,8 @@ export class EditWardComponent implements OnInit {
     private hospitalWardService: HospitalWardService,
     private wardBedDesignerService: WardBedDesignerService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private router: Router
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.wardHome);
   }
@@ -89,7 +91,16 @@ export class EditWardComponent implements OnInit {
     }
     this.hospitalWardService.save(data).subscribe(wardId => {
       this.data.wardid = wardId;
-      this.closeEdit.emit(false);
+      this.router.navigate([
+        'wardHome/editBed',
+        this.selectedBlock,
+        this.selectedFloor,
+        this.wardId,
+        this.maxBeds,
+        this.wardType,
+        this.chargePerDay
+      ]);
+      // this.closeEdit.emit(false);
     });
   }
   addNewBeds($event) {

@@ -6,6 +6,7 @@ import { Bed } from 'app-hpms/app-ward-bed-management/model/bed.model';
 import { Subscription } from 'rxjs';
 import { HospitalBedService } from '../services/hospital-bed.service';
 import { WardBedDesignerService } from '../services/ward-bed-designer.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'hpms-edit-bed',
@@ -32,10 +33,21 @@ export class EditBedComponent implements OnInit, OnDestroy {
   private bedIndexSubscription: Subscription;
   private addNewBedSubscription: Subscription;
 
-  constructor(private hospitalBedService: HospitalBedService, private wardBedDesignerService: WardBedDesignerService) {}
+  constructor(
+    private hospitalBedService: HospitalBedService,
+    private wardBedDesignerService: WardBedDesignerService,
+    private activatedRoute: ActivatedRoute
+  ) {}
 
   ngOnInit(): void {
     this.subscribeUpdateBedByIndex();
+    this.selectedBlock = parseInt(this.activatedRoute?.snapshot?.paramMap?.get('selectedBlock'));
+    this.selectedFloor = parseInt(this.activatedRoute?.snapshot?.paramMap?.get('selectedFloor'));
+    this.selectedWard = parseInt(this.activatedRoute?.snapshot?.paramMap?.get('wardId'));
+    this.wardType = parseInt(this.activatedRoute?.snapshot.paramMap?.get('wardType'));
+    this.chargePerDay = parseInt(this.activatedRoute?.snapshot?.paramMap?.get('chargePerDay'));
+    this.maxBeds = parseInt(this.activatedRoute?.snapshot?.paramMap?.get('maxBeds'));
+    this.editBeds = this.selectedWard > 0 && this.maxBeds > 0;
     if (this.editBeds) {
       this.subscribeNewBeds();
     }
