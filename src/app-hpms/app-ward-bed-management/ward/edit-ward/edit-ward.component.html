@@ -56,24 +56,14 @@
                         <label>Max Beds</label>
                     </div>
                     <div class="clr-col-md-8">
-                        <input placeholder="Maximum Beds" [attr.disabled]="isEdit ? true : null" type="number"
-                            formControlName="maxbeds" />
+                        <input placeholder="Maximum Beds" type="number" formControlName="maxbeds" />
                         <span class="required-validation"
                             *ngIf="!formGroup.controls['maxbeds'].valid && formGroup.controls['maxbeds'].touched">
                             {{ getErrorMessage() }}
                         </span>
                     </div>
                 </div>
-                <div class="clr-row" *ngIf="isEdit">
-                    <div class="clr-col-md-4">
-                        <label>Additional Beds</label>
-                    </div>
-                    <div class="clr-col-md-8">
-                        <input placeholder="Additional Beds" type="number" (keyup)="addNewBeds($event.target.value)" />
-
-                    </div>
-                </div>
-                <div class="clr-row" *ngIf="isEdit">
+                <div class="clr-row">
                     <div class="clr-col-md-4">
                         <label>Charge Per Day</label>
                     </div>
@@ -85,7 +75,7 @@
                         </span>
                     </div>
                 </div>
-                <div class="clr-row" *ngIf="isEdit">
+                <div class="clr-row">
                     <div class="clr-col-md-4">
                         <label>Is Active</label>
                     </div>
@@ -100,7 +90,7 @@
                 <div class="clr-row">
                     <div class="clr-col-md-12">
                         <button type="submit" class="btn btn-primary-outline pull-right">
-                            <clr-icon shape="floppy"></clr-icon> Save
+                            <clr-icon shape="floppy"></clr-icon> Save & View Beds
                         </button>
                     </div>
                 </div>

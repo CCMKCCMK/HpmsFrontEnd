@@ -1,4 +1,33 @@
 .bed-container {
-  height: calc(100vh - 6rem);
-  overflow-y: auto;
+  display: flex;
+}
+
+.bed-box {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.bed-box > * {
+  flex: 1 1 180px !important;
+  width: 12rem;
+  margin: 0.5rem;
+}
+.bed-page-wrapper {
+  display: flex;
+  margin: 15px;
+  background-color: red;
+}
+
+.bed-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.bed-column {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 100%;
+  flex: 1;
 }

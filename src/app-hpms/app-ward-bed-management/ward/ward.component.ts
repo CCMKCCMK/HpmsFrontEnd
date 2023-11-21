@@ -5,6 +5,9 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { filter, concatMap } from 'rxjs/operators';
 import { Ward } from '../model/ward.model';
 import { HospitalWardService } from './services/hospital-ward.service';
+import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
+import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'hpms-ward',
@@ -18,7 +21,12 @@ export class WardComponent extends BaseFields implements OnInit {
   allHospitalBlocks: Ward[] = [];
   editItem: Ward = <Ward>{};
   displayModal: boolean = false;
-  constructor(private hospitalWardService: HospitalWardService, private confirmDialogService: ConfirmDialogService) {
+  constructor(
+    private hospitalWardService: HospitalWardService,
+    private hpmsContextMenuService: HpmsContextMenuService,
+    private confirmDialogService: ConfirmDialogService,
+    private router: Router
+  ) {
     super();
   }
 
@@ -32,16 +40,34 @@ export class WardComponent extends BaseFields implements OnInit {
     }
     this.actionType = selectedRow.action;
     this.editItem = selectedRow.data as Ward;
-    if (selectedRow.action === GlobalMessageConstants.action.delete) {
-      this.confirmDialogService
-        .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
-        .pipe(
-          filter(value => value),
-          concatMap(() => this.hospitalWardService.delete(this.editItem.wardid))
-        )
-        .subscribe(() => this.loadDefault());
-      return;
+    switch (this.actionType) {
+      case GlobalMessageConstants.action.delete: {
+        this.confirmDialogService
+          .confirmDialog(
+            GlobalMessageConstants.message.confirmation.deleteHeader,
+            GlobalMessageConstants.message.confirmation.deleteMessage
+          )
+          .pipe(
+            filter(value => value),
+            concatMap(() => this.hospitalWardService.delete(this.editItem.wardid))
+          )
+          .subscribe(() => this.loadDefault());
+        return;
+      }
+      case ContextMenuConstants.Ids.WardDetails:
+        this.router.navigate([
+          'hpmsWard/editBed',
+          this.editItem?.blockId,
+          this.editItem?.floorid,
+          this.editItem?.wardid,
+          this.editItem?.maxbeds,
+          this.editItem?.wardtype,
+          this.editItem?.chargeperday,
+          true
+        ]);
+        return;
     }
+
     this.openDialog(true);
   }
   loadHospitalFloors() {
@@ -69,6 +95,7 @@ export class WardComponent extends BaseFields implements OnInit {
     });
   }
   private loadDefault() {
+    this.contextMenuItems = this.hpmsContextMenuService.HospitalWards;
     this.loadHospitalFloors();
   }
 }

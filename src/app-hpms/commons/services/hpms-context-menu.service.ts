@@ -213,4 +213,15 @@ export class HpmsContextMenuService {
     ];
     return contextMenu;
   }
+  get HospitalWards(): GridContextMenu[] {
+    const contextMenu: GridContextMenu[] = [
+      {
+        text: 'Details',
+        title: 'Details',
+        id: ContextMenuConstants.Ids.WardDetails,
+        icon: 'eye'
+      }
+    ];
+    return contextMenu;
+  }
 }

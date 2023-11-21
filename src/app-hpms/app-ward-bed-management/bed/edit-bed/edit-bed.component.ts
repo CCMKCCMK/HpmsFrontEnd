@@ -31,8 +31,6 @@ export class EditBedComponent implements OnInit, OnDestroy {
   private _data: Bed[] = [];
   private _maxBeds: number;
   private bedIndexSubscription: Subscription;
-  private addNewBedSubscription: Subscription;
-
   constructor(
     private hospitalBedService: HospitalBedService,
     private wardBedDesignerService: WardBedDesignerService,
@@ -46,11 +44,9 @@ export class EditBedComponent implements OnInit, OnDestroy {
     this.selectedWard = parseInt(this.activatedRoute?.snapshot?.paramMap?.get('wardId'));
     this.wardType = parseInt(this.activatedRoute?.snapshot.paramMap?.get('wardType'));
     this.chargePerDay = parseInt(this.activatedRoute?.snapshot?.paramMap?.get('chargePerDay'));
-    this.maxBeds = parseInt(this.activatedRoute?.snapshot?.paramMap?.get('maxBeds'));
-    this.editBeds = this.selectedWard > 0 && this.maxBeds > 0;
-    if (this.editBeds) {
-      this.subscribeNewBeds();
-    }
+    const maxBeds = parseInt(this.activatedRoute?.snapshot?.paramMap?.get('maxBeds'));
+    this.maxBeds = maxBeds;
+    this.editBeds = JSON.parse(this.activatedRoute?.snapshot?.paramMap?.get('editBeds'));
   }
   get beds(): Bed[] {
     return this._data;
@@ -59,9 +55,6 @@ export class EditBedComponent implements OnInit, OnDestroy {
     this.onBedChange.emit($event);
   }
   ngOnDestroy(): void {
-    if (this.addNewBedSubscription) {
-      this.addNewBedSubscription?.unsubscribe();
-    }
     if (this.bedIndexSubscription) {
       this.bedIndexSubscription?.unsubscribe();
     }
@@ -69,7 +62,7 @@ export class EditBedComponent implements OnInit, OnDestroy {
   saveBeds() {
     this.hospitalBedService.saveBeds(this._data).subscribe();
   }
-  get maxBedsInWard(): number {
+  get maxBeds(): number {
     return this._maxBeds;
   }
   get disableSave(): any {
@@ -91,6 +84,10 @@ export class EditBedComponent implements OnInit, OnDestroy {
           x.bedIndex = index;
           index++;
         });
+        const newBeds = this.maxBeds - this._data?.length;
+        if (newBeds > 0) {
+          this.addAdditionalBeds(newBeds);
+        }
       }
     });
   }
@@ -127,14 +124,11 @@ export class EditBedComponent implements OnInit, OnDestroy {
       });
     });
   }
-  private subscribeNewBeds() {
-    this.addNewBedSubscription = this.wardBedDesignerService.newBeds$.subscribe(x => this.addAdditionalBeds(x));
-  }
   private addAdditionalBeds(newBedCount) {
     if (this._data?.length <= 0) {
       return;
     }
     const lastBed = this._data[this._data.length - 1];
-    this.designBedsForWard(newBedCount, lastBed?.bedIndex + 1);
+    this.designBedsForWard(newBedCount);
   }
 }

@@ -18,7 +18,7 @@ export const routeConfig: Routes = [
         redirectTo: 'hospitalBlock',
         pathMatch: 'full'
       },
-      { path: 'editBed/:selectedBlock/:selectedFloor/:wardId/:maxBeds/:wardType/:chargePerDay', component: EditBedComponent },
+      { path: 'editBed/:selectedBlock/:selectedFloor/:wardId/:maxBeds/:wardType/:chargePerDay:/:editBeds', component: EditBedComponent },
       { path: 'operationTheater', component: OperationTheaterComponent },
       { path: 'hospitalBlock', component: HospitalBlockComponent },
       { path: 'hospitalFloor', component: HospitalFloorComponent },

@@ -91,28 +91,18 @@ export class EditWardComponent implements OnInit {
     }
     this.hospitalWardService.save(data).subscribe(wardId => {
       this.data.wardid = wardId;
+      const maxBeds = this.formGroup?.controls['maxbeds']?.value;
       this.router.navigate([
-        'wardHome/editBed',
+        'hpmsWard/editBed',
         this.selectedBlock,
         this.selectedFloor,
         this.wardId,
-        this.maxBeds,
+        maxBeds,
         this.wardType,
-        this.chargePerDay
+        this.chargePerDay,
+        true
       ]);
-      // this.closeEdit.emit(false);
     });
-  }
-  addNewBeds($event) {
-    const newBed = parseInt($event);
-    const noNewBeds = isNaN(newBed);
-    if (noNewBeds) {
-      return;
-    }
-    this.wardBedDesignerService.updateNewBeds(newBed);
-  }
-  get maxBeds(): number {
-    return this.data ? parseInt(this.formGroup?.controls['maxbeds']?.value) : 0;
   }
   get editBeds(): boolean {
     return this.data?.wardid > 0 && Boolean(this.formGroup?.controls['maxbeds']?.value);
@@ -126,9 +116,6 @@ export class EditWardComponent implements OnInit {
   }
   get chargePerDay(): number {
     return parseInt(this.formGroup?.controls['chargeperday']?.value);
-  }
-  get isEdit() {
-    return this.data?.wardid > 0;
   }
   get wardId() {
     return this.data?.wardid;
