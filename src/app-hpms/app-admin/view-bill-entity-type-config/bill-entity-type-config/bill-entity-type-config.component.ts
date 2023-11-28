@@ -26,7 +26,7 @@ export class BillEntityTypeConfigComponent implements OnInit {
     private billEntityTypeConfigService: BillEntityTypeConfigService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.adminHome);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.billEntity);
   }
 
   ngOnInit() {

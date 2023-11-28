@@ -1,12 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { Disease } from 'app-hpms/app-admin/prescription-management/disease/Disease';
 import { InPatientSchedule } from 'app-hpms/app-in-patient-management/model/in-patient-schedule.model';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { InPatientScheduleService } from '../services/in-patient-schedule.service';
+import { Disease } from 'app-hpms/app-admin/view-disease/disease/Disease';
 
 @Component({
   selector: 'hpms-edit-in-patient-schedule',

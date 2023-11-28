@@ -3,7 +3,6 @@ import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
-import { Disease } from 'app-hpms/app-admin/prescription-management/disease/Disease';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
@@ -14,6 +13,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 import { forkJoin } from 'rxjs';
 import { PatientCaseSheet } from '../models/patient-case-sheet.model';
 import { PatientCaseSheetService } from '../services/patient-case-sheet.service';
+import { Disease } from 'app-hpms/app-admin/view-disease/disease/Disease';
 
 @Component({
   selector: 'hpms-case-sheet-entry',

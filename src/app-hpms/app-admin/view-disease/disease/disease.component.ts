@@ -23,7 +23,7 @@ export class DiseaseComponent implements OnInit {
     private adminDashboardService: AdminDashboardService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.prescriptionManagement);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.diagnosis);
   }
 
   ngOnInit() {

@@ -4,7 +4,6 @@ import { PatientBooking } from './models/patient-booking';
 import { BookingService } from '../services/booking.service';
 import { forkJoin } from 'rxjs';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
-import { Disease } from 'app-hpms/app-admin/prescription-management/disease/Disease';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -21,6 +20,7 @@ import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor
 import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
 import { PatientAppointmentDetailService } from '../../patient-appointment-detail.service';
 import { ActivatedRoute } from '@angular/router';
+import { Disease } from 'app-hpms/app-admin/view-disease/disease/Disease';
 
 @Component({
   selector: 'hpms-online-booking',

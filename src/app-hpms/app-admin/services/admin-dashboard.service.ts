@@ -6,9 +6,9 @@ import { map, catchError, tap } from 'rxjs/operators';
 import { HelperService } from '@shared/services/helper.service';
 import { Observable, of } from 'rxjs';
 import { Role } from '../admin/role/Role';
-import { Disease } from '../prescription-management/disease/Disease';
 import { UserRegistration } from '../admin/user-registration/user-registration';
 import { DataCacheHelper } from '@shared/services/data-cache-helper';
+import { Disease } from '../view-disease/disease/Disease';
 @Injectable({ providedIn: 'root' })
 export class AdminDashboardService extends DataCacheHelper {
   private _allUsers: UserRegistration[] = [];

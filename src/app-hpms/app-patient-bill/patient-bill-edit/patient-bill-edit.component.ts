@@ -2,8 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { BillEntityType } from 'app-hpms/app-admin/prescription-management/bill-entity-type-config/model/billEntityType';
-import { BillEntityTypeConfigService } from 'app-hpms/app-admin/prescription-management/bill-entity-type-config/service/bill-entity-type-config.service';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
@@ -14,6 +12,8 @@ import { PatientIntrimBillPrint } from '../model/patient-intrim-bill-print-model
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
 import { PatientIntrimBillPrintService } from '../services/patient-intrim-bill-print-helper-service';
 import { PatientIntrimBillService } from '../services/patient-intrim-bill.service';
+import { BillEntityTypeConfigService } from 'app-hpms/app-admin/view-bill-entity-type-config/bill-entity-type-config/service/bill-entity-type-config.service';
+import { BillEntityType } from 'app-hpms/app-admin/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
 
 @Component({
   selector: 'hpms-patient-bill-edit',

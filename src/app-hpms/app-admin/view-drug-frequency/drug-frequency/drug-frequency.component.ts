@@ -1,11 +1,11 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { DrugFrequencyService } from '../services/drug-frequency.service';
 import { UntypedFormGroup } from '@angular/forms';
-import { DrugFrequency } from '../model/drug-frequency.model';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
+import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
 
 @Component({
   selector: 'hpms-drug-frequency',
@@ -24,7 +24,7 @@ export class DrugFrequencyComponent implements OnInit {
     private drugFrequencyService: DrugFrequencyService,
     private routeAccessPermissionService: RouteAccessPermissionService
   ) {
-    this.routeAccessPermissionService.setRouteAccess(RoutePaths.prescriptionManagement);
+    this.routeAccessPermissionService.setRouteAccess(RoutePaths.drugFrequency);
   }
   ngOnInit() {
     this.createForm();
