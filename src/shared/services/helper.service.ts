@@ -187,7 +187,7 @@ export class HelperService {
     //If api is not available redirect the applciation to login page
     if (error?.status === HttpStatusCodes.ServiceNotAvailable) {
       this.clearLocalStorage();
-      window.location.href = window.location.hostname + '/#/login';
+      window.location.href = '/#/login';
       return of({});
     }
     if (error?.status === HttpStatusCodes.NotFound) {
