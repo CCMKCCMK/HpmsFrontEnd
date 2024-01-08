@@ -1,10 +1,10 @@
 @charset "UTF-8";
 @import '../node_modules/ng-snotify/styles/material.scss';
-@import '~@ng-select/ng-select/themes/material.theme.css';
-@import '~@angular/cdk/overlay-prebuilt.css';
-@import '~font-awesome/scss/font-awesome';
+@import '../node_modules/@ng-select/ng-select/themes/material.theme.css';
+@import '../node_modules/@angular/cdk/overlay-prebuilt.css';
+@import '../node_modules/font-awesome/scss/font-awesome';
 @import url('./custom-form.scss');
-$fa-font-path: '~font-awesome/fonts';
+$fa-font-path: '../node_modules/font-awesome/fonts';
 html {
   overflow: hidden;
 }
