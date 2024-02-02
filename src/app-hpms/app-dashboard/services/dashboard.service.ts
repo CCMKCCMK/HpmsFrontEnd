@@ -11,33 +11,33 @@ import { ApplicationDashboardWidget } from '../model/application-dashboard-widge
 @Injectable()
 export class DashboardService {
   constructor(private baseService: BaseService, private helperService: HelperService) {}
-  getInPatientInfo(dateParam: string): Observable<ApplicationDashboardWidget> {
+  getInPatientInfo(dateParam: string): Observable<any> {
     const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getInPatientInfo + dateParam;
-    return this.baseService.get<ApplicationDashboardWidget>(apiUrl).pipe(
+    return this.baseService.get<ApplicationDashboardDetail[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
-  getOutPatientInfo(dateParam: string): Observable<ApplicationDashboardWidget> {
+  getOutPatientInfo(dateParam: string): Observable<any> {
     const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getOutPatientInfo + dateParam;
-    return this.baseService.get<ApplicationDashboardWidget>(apiUrl).pipe(
+    return this.baseService.get<ApplicationDashboardDetail[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
-  getMedicalBillingInfo(dateParam: string): Observable<ApplicationDashboardWidget> {
+  getMedicalBillingInfo(dateParam: string): Observable<any> {
     const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getMedicalBillingInfo + dateParam;
-    return this.baseService.get<ApplicationDashboardWidget>(apiUrl).pipe(
+    return this.baseService.get<ApplicationDashboardDetail[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
     );
   }
-  getLabBillingInfo(dateParam: string): Observable<ApplicationDashboardWidget> {
+  getLabBillingInfo(dateParam: string): Observable<any> {
     const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getLabBillingInfo + dateParam;
-    return this.baseService.get<ApplicationDashboardWidget>(apiUrl).pipe(
+    return this.baseService.get<ApplicationDashboardDetail[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })
@@ -59,7 +59,7 @@ export class DashboardService {
       })
     );
   }
-  getNewAdmissionsInfo(dateParam: string): Observable<ApplicationDashboardDetail[]> {
+  getNewAdmissionsInfo(dateParam: string): Observable<any> {
     const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getNewAdmissionsInfo + dateParam;
     return this.baseService.get<ApplicationDashboardDetail[]>(apiUrl).pipe(
       catchError(err => {
@@ -67,7 +67,7 @@ export class DashboardService {
       })
     );
   }
-  getMtpInfo(dateParam: string): Observable<ApplicationDashboardDetail[]> {
+  getMtpInfo(dateParam: string): Observable<any> {
     const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getMtpInfo + dateParam;
     return this.baseService.get<ApplicationDashboardDetail[]>(apiUrl).pipe(
       catchError(err => {
@@ -75,7 +75,7 @@ export class DashboardService {
       })
     );
   }
-  getExpiredMedicineInfo(dateParam: string): Observable<ApplicationDashboardDetail[]> {
+  getExpiredMedicineInfo(dateParam: string): Observable<any> {
     const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getExpiredMedicineInfo + dateParam;
     return this.baseService.get<ApplicationDashboardDetail[]>(apiUrl).pipe(
       catchError(err => {

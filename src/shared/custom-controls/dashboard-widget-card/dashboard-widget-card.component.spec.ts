@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import DashboardWidgetCardComponent from './dashboard-widget-card.component';
+import { DashboardWidgetCardComponent } from './dashboard-widget-card.component';
 
 describe('DashboardWidgetCardComponent', () => {
   let component: DashboardWidgetCardComponent;

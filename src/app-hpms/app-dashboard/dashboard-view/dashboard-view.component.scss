@@ -2,3 +2,7 @@
   background: #fff;
   border-radius: 8px;
 }
+.db-view {
+  height: calc(100vh - 3.2rem);
+  overflow: auto;
+}

@@ -6,6 +6,7 @@ import { forkJoin, of } from 'rxjs';
 import { ApplicationDashboardDetail } from '../model/application-dashboard-detail';
 import { ApplicationDashboardWidget } from '../model/application-dashboard-widget';
 import { DashboardService } from '../services/dashboard.service';
+import { WidgetTable } from '../model/widget-table';
 
 @Component({
   selector: 'hpms-dashboard-view',
@@ -13,17 +14,22 @@ import { DashboardService } from '../services/dashboard.service';
   styleUrls: ['./dashboard-view.component.scss']
 })
 export class DashboardViewComponent implements OnInit {
-  inPatientInfo: ApplicationDashboardWidget;
-  outPatientInfo: ApplicationDashboardWidget;
   availableBedInfo: ApplicationDashboardWidget;
-  medicalBillInfo: ApplicationDashboardWidget;
-  labBillInfo: ApplicationDashboardWidget;
   scheduledSurgeyInfo: ApplicationDashboardWidget;
   filterDate: string;
   private expiredMedicineInfos: ApplicationDashboardDetail[] = [];
   private newAdmissionsInfos: ApplicationDashboardDetail[] = [];
   private mtpInfos: ApplicationDashboardDetail[] = [];
   private _loadWidgets = false;
+  private medicalBillInfo: ApplicationDashboardDetail[] = [];
+  private labBillInfo: ApplicationDashboardDetail[] = [];
+  private inPatientInfo: ApplicationDashboardDetail[] = [];
+  private outPatientInfo: ApplicationDashboardDetail[] = [];
+  private columnDefinition = [
+    { name: 'rowId', displayName: 'No' },
+    { name: 'name', displayName: 'Name' },
+    { name: 'description', displayName: 'Description' }
+  ];
   constructor(
     private dashboardService: DashboardService,
     private helperService: HelperService,
@@ -53,37 +59,52 @@ export class DashboardViewComponent implements OnInit {
   get isSpecialUser(): boolean {
     return this.helperService.isSpecialUser;
   }
-  get expiredMedicineList(): string[] {
-    if (!this.expiredMedicineInfos.hasOwnProperty('length') || this.expiredMedicineInfos?.length <= 0) {
-      return [];
-    }
-    const expiredMedicines = [];
-    this.expiredMedicineInfos.forEach(item => {
-      expiredMedicines.push(`${item.name} ${item.description}`);
-    });
-    return expiredMedicines;
+  get expiredMedicineList(): WidgetTable {
+    return {
+      columnDefinition: this.columnDefinition,
+      data: this.expiredMedicineInfos
+    };
   }
 
-  get newAdmissionList(): string[] {
-    if (!this.newAdmissionsInfos.hasOwnProperty('length') || this.newAdmissionsInfos?.length <= 0) {
-      return [];
-    }
-    const newAdmissionList = [];
-    this.newAdmissionsInfos.forEach(item => {
-      newAdmissionList.push(`${item.name} ${item.description}`);
-    });
-    return newAdmissionList;
+  get newAdmissionList(): WidgetTable {
+    return {
+      columnDefinition: this.columnDefinition,
+      data: this.newAdmissionsInfos
+    };
   }
 
-  get mtpInfoList(): string[] {
-    if (!this.mtpInfos.hasOwnProperty('length') || this.mtpInfos?.length <= 0) {
-      return [];
-    }
-    const newAdmissionList = [];
-    this.mtpInfos.forEach(item => {
-      newAdmissionList.push(`${item.name} ${item.description}`);
-    });
-    return newAdmissionList;
+  get mtpInfoList(): WidgetTable {
+    return {
+      columnDefinition: this.columnDefinition,
+      data: this.mtpInfos
+    };
+  }
+  get inPatientInfoTable(): WidgetTable {
+    return {
+      columnDefinition: this.columnDefinition,
+      data: this.inPatientInfo
+    };
+  }
+
+  get outPatientInfoTable(): WidgetTable {
+    return {
+      columnDefinition: this.columnDefinition,
+      data: this.outPatientInfo
+    };
+  }
+
+  get labBillInfoTable(): WidgetTable {
+    return {
+      columnDefinition: this.columnDefinition,
+      data: this.labBillInfo
+    };
+  }
+
+  get medicalBillInfoTable(): WidgetTable {
+    return {
+      columnDefinition: this.columnDefinition,
+      data: this.medicalBillInfo
+    };
   }
   ngOnInit(): void {
     this.filterDate = this.fieldHelperService.formatDateValueToEst(new Date(), 'MM-DD-yyyy');

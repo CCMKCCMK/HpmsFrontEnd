@@ -13,9 +13,21 @@ export class DashboardWidgetCardComponent implements OnInit {
       this._tempSource = value;
     }
   }
+  @Input() set isTable(tableValue: boolean) {
+    this._isTable = tableValue;
+  }
+  @Input() set column(tableColumnValue: any) {
+    this._column = tableColumnValue;
+  }
+  @Input() set dataSource(dataSource: any) {
+    this._dataSource = dataSource;
+  }
   private _source: any[];
   private _tempSource: any[];
   private isFilterCall = false;
+  private _isTable: boolean;
+  private _column: any;
+  private _dataSource: any;
   get source(): any[] {
     return this._source;
   }
@@ -24,6 +36,15 @@ export class DashboardWidgetCardComponent implements OnInit {
   }
   ngOnInit(): void {
     this.isFilterCall = false;
+  }
+  get isTable(): boolean {
+    return this._isTable;
+  }
+  get column(): any {
+    return this._column || [];
+  }
+  get dataSource(): any {
+    return this._dataSource || [];
   }
   filterList($event) {
     this.isFilterCall = true;

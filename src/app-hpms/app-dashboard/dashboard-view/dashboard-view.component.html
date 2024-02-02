@@ -1,90 +1,94 @@
 <ng-container *ngIf="loadDashBoard">
-    <div class="clr-row">
-        <div class="clr-col-md-2"><strong>My Dashboard</strong></div>
-        <div class="clr-col-md-10">
-            <hpms-custom-date-picker class=" pull-right" [isRequired]="true" [placeholder]="'Filter By Date'"
-                [selectedDate]="filterDate" (dateChange)="dateFilterChange($event)">
-            </hpms-custom-date-picker>
+    <div class="db-view">
+        <div class="clr-row">
+            <div class="clr-col-md-2"><strong>My Dashboard</strong></div>
+            <div class="clr-col-md-10">
+                <hpms-custom-date-picker class=" pull-right" [isRequired]="true" [placeholder]="'Filter By Date'"
+                    [selectedDate]="filterDate" (dateChange)="dateFilterChange($event)">
+                </hpms-custom-date-picker>
+            </div>
         </div>
+        <ng-container *ngIf="isAdmin || isSpecialUser">
+            <ng-container *ngTemplateOutlet="paitentBedCounts"></ng-container>
+            <ng-container *ngTemplateOutlet="billCounts"></ng-container>
+
+            <div class="clr-row">
+                <div class="clr-col-md-4">
+                    <hpms-dashboard-widget-card [title]="'Expired Medicine List'" [isTable]='true'
+                        [column]="expiredMedicineList.columnDefinition"
+                        [dataSource]="expiredMedicineList.data"></hpms-dashboard-widget-card>
+                </div>
+                <div class="clr-col-md-4">
+                    <hpms-dashboard-widget-card [title]="'New Admissions'" [isTable]='true'
+                        [column]="newAdmissionList.columnDefinition"
+                        [dataSource]="newAdmissionList.data"></hpms-dashboard-widget-card>
+                </div>
+                <div class="clr-col-md-4">
+                    <hpms-dashboard-widget-card [title]="'Patients MTP'" [isTable]='true'
+                        [column]="mtpInfoList.columnDefinition"
+                        [dataSource]="mtpInfoList.data"></hpms-dashboard-widget-card>
+                </div>
+
+            </div>
+        </ng-container>
+        <ng-container *ngIf="isDoctor">
+            <ng-container *ngTemplateOutlet="paitentBedCounts"></ng-container>
+            <div class="clr-row">
+                <div class="clr-col-md-6">
+                    <hpms-dashboard-widget-card [title]="'New Admissions'" [isTable]='true'
+                        [column]="newAdmissionList.columnDefinition"
+                        [dataSource]="newAdmissionList.data"></hpms-dashboard-widget-card>
+                </div>
+                <div class="clr-col-md-6">
+                    <hpms-dashboard-widget-card [title]="'Patients MTP'" [isTable]='true'
+                        [column]="mtpInfoList.columnDefinition"
+                        [dataSource]="mtpInfoList.data"></hpms-dashboard-widget-card>
+                </div>
+
+            </div>
+        </ng-container>
+        <ng-container *ngIf="isNurseOrReceiption">
+            <ng-container *ngTemplateOutlet="paitentBedCounts"></ng-container>
+            <ng-container *ngTemplateOutlet="billCounts"></ng-container>
+        </ng-container>
+        <ng-container *ngIf="isPatient">
+            <ng-container *ngTemplateOutlet="billCounts"></ng-container>
+        </ng-container>
+        <ng-template #paitentBedCounts>
+            <div class="clr-row">
+                <div class="clr-col-md-4">
+                    <hpms-dashboard-widget-card [title]="'In Patients '" [isTable]='true'
+                        [column]="inPatientInfoTable.columnDefinition"
+                        [dataSource]="inPatientInfoTable.data"></hpms-dashboard-widget-card>
+                </div>
+                <div class="clr-col-md-4">
+                    <hpms-dashboard-widget-card [title]="'Out Patients '" [isTable]='true'
+                        [column]="outPatientInfoTable.columnDefinition"
+                        [dataSource]="outPatientInfoTable.data"></hpms-dashboard-widget-card>
+                </div>
+                <div class="clr-col-md-4">
+
+                    <hpms-dashboard-widget [count]="availableBedInfo.count" [widgetIcon]="availableBedInfo.widgetIcon"
+                        [widgetTitle]="availableBedInfo.widgetTitle" [widgetFooter]="availableBedInfo.widgetFooter"
+                        [actionButtonText]="availableBedInfo.actionButtonText">
+                    </hpms-dashboard-widget>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #billCounts>
+            <div class="clr-row">
+                <div class="clr-col-md-6">
+                    <hpms-dashboard-widget-card [title]="'Medical Bills'" [isTable]='true'
+                        [column]="medicalBillInfoTable.columnDefinition"
+                        [dataSource]="medicalBillInfoTable.data"></hpms-dashboard-widget-card>
+                </div>
+                <div class="clr-col-md-6">
+                    <hpms-dashboard-widget-card [title]="'Lab Bills'" [isTable]='true'
+                        [column]="labBillInfoTable.columnDefinition"
+                        [dataSource]="labBillInfoTable.data"></hpms-dashboard-widget-card>
+                </div>
+
+            </div>
+        </ng-template>
     </div>
-    <ng-container *ngIf="isAdmin || isSpecialUser">
-        <ng-container *ngTemplateOutlet="paitentBedCounts"></ng-container>
-        <ng-container *ngTemplateOutlet="billCounts"></ng-container>
-
-        <div class="clr-row">
-            <div class="clr-col-md-4">
-                <hpms-dashboard-widget-card [title]="'Expired Medicine List'"
-                    [source]='expiredMedicineList'></hpms-dashboard-widget-card>
-            </div>
-            <div class="clr-col-md-4">
-                <hpms-dashboard-widget-card [title]="'New Admissions'"
-                    [source]='newAdmissionList'></hpms-dashboard-widget-card>
-            </div>
-            <div class="clr-col-md-4">
-                <hpms-dashboard-widget-card [title]="'Patients MTP'"
-                    [source]='mtpInfoList'></hpms-dashboard-widget-card>
-            </div>
-
-        </div>
-    </ng-container>
-    <ng-container *ngIf="isDoctor">
-        <ng-container *ngTemplateOutlet="paitentBedCounts"></ng-container>
-        <div class="clr-row">
-            <div class="clr-col-md-6">
-                <hpms-dashboard-widget-card [title]="'New Admissions'"
-                    [source]='newAdmissionList'></hpms-dashboard-widget-card>
-            </div>
-            <div class="clr-col-md-6">
-                <hpms-dashboard-widget-card [title]="'Patients MTP'"
-                    [source]='mtpInfoList'></hpms-dashboard-widget-card>
-            </div>
-
-        </div>
-    </ng-container>
-    <ng-container *ngIf="isNurseOrReceiption">
-        <ng-container *ngTemplateOutlet="paitentBedCounts"></ng-container>
-        <ng-container *ngTemplateOutlet="billCounts"></ng-container>
-    </ng-container>
-    <ng-container *ngIf="isPatient">
-        <ng-container *ngTemplateOutlet="billCounts"></ng-container>
-    </ng-container>
-    <ng-template #paitentBedCounts>
-        <div class="clr-row">
-            <div class="clr-col-md-4">
-                <hpms-dashboard-widget [count]="inPatientInfo.count" [widgetIcon]="inPatientInfo.widgetIcon"
-                    [widgetTitle]="inPatientInfo.widgetTitle" [widgetFooter]="inPatientInfo.widgetFooter"
-                    [actionButtonText]="inPatientInfo.actionButtonText">
-                </hpms-dashboard-widget>
-            </div>
-            <div class="clr-col-md-4">
-                <hpms-dashboard-widget [count]="outPatientInfo.count" [widgetIcon]="outPatientInfo.widgetIcon"
-                    [widgetTitle]="outPatientInfo.widgetTitle" [widgetFooter]="outPatientInfo.widgetFooter"
-                    [actionButtonText]="outPatientInfo.actionButtonText">
-                </hpms-dashboard-widget>
-            </div>
-            <div class="clr-col-md-4">
-                <hpms-dashboard-widget [count]="availableBedInfo.count" [widgetIcon]="availableBedInfo.widgetIcon"
-                    [widgetTitle]="availableBedInfo.widgetTitle" [widgetFooter]="availableBedInfo.widgetFooter"
-                    [actionButtonText]="availableBedInfo.actionButtonText">
-                </hpms-dashboard-widget>
-            </div>
-        </div>
-    </ng-template>
-    <ng-template #billCounts>
-        <div class="clr-row">
-            <div class="clr-col-md-6">
-                <hpms-dashboard-widget [count]="medicalBillInfo.count" [widgetIcon]="medicalBillInfo.widgetIcon"
-                    [widgetTitle]="medicalBillInfo.widgetTitle" [widgetFooter]="medicalBillInfo.widgetFooter"
-                    [actionButtonText]="medicalBillInfo.actionButtonText">
-                </hpms-dashboard-widget>
-            </div>
-            <div class="clr-col-md-6">
-                <hpms-dashboard-widget [count]="labBillInfo.count" [widgetIcon]="labBillInfo.widgetIcon"
-                    [widgetTitle]="labBillInfo.widgetTitle" [widgetFooter]="labBillInfo.widgetFooter"
-                    [actionButtonText]="labBillInfo.actionButtonText">
-                </hpms-dashboard-widget>
-            </div>
-
-        </div>
-    </ng-template>
 </ng-container>
