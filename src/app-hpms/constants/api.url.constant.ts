@@ -552,6 +552,18 @@ export const ApiUrl = {
       getAll: 'patientIntrimBills/all/',
       billReport: 'patientIntrimBills/billReport/{filterBy}?value=',
       delete: 'patientIntrimBills/delete/'
+    },
+    dischargeBillMaster: {
+      save: 'DischargeBillMaster/save',
+      get: 'DischargeBillMaster/get/',
+      getAll: 'DischargeBillMaster/billReport/{filterBy}?value=',
+      delete: 'DischargeBillMaster/delete/'
+    },
+    dischargeBillDetails: {
+      save: 'DischargeBillDetails/save',
+      get: 'DischargeBillDetails/get/',
+      getAll: 'DischargeBillDetails/all/',
+      delete: 'DischargeBillDetails/delete/'
     }
   },
   ApplicationDashboard: {

@@ -4,5 +4,6 @@ export interface AppCustomSettings {
   intereimBillPrefix: string;
   patientIdPrefix: string;
   prescriptionPrefix: string;
+  dischargeBillPrefix: string;
   invoiceDefaultFontSize: number;
 }

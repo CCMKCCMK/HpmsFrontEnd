@@ -5,9 +5,20 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { PatientBillReportComponent } from './patient-bill-report/patient-bill-report.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
+import { DischargeBillDetailsComponent } from './discharge-bill-details/discharge-bill-details.component';
+import { EditDischargeBillDetailsComponent } from './discharge-bill-details/edit-discharge-bill-details/edit-discharge-bill-details.component';
+import { DischargeBillMasterComponent } from './discharge-bill-master/discharge-bill-master.component';
+import { EditDischargeBillMasterComponent } from './discharge-bill-master/edit-discharge-bill-master/edit-discharge-bill-master.component';
 
 const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppRichTextEditorModule];
-const declarations = [PatientBillEditComponent, PatientBillReportComponent];
+const declarations = [
+  PatientBillEditComponent,
+  PatientBillReportComponent,
+  DischargeBillMasterComponent,
+  EditDischargeBillMasterComponent,
+  DischargeBillDetailsComponent,
+  EditDischargeBillDetailsComponent
+];
 @NgModule({
   declarations: declarations,
   imports: modules,

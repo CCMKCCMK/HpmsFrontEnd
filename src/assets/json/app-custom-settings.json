@@ -4,5 +4,6 @@
   "intereimBillPrefix": "UH-IB-CG-",
   "patientIdPrefix": "UH-PT-CG-",
   "prescriptionPrefix": "UH-PTPRE-CG-",
+  "dischargeBillPrefix": "UH-PTDCB-CG-",
   "invoiceDefaultFontSize": 8
 }

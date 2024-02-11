@@ -195,5 +195,62 @@
       "name": "paidAmount",
       "displayName": "Paid Amount"
     }
+  ],
+  "patientDischargeBill": [
+    {
+      "name": "admissionDate",
+      "displayName": "Admission Date",
+      "type": "date"
+    },
+    {
+      "name": "dischargeDate",
+      "displayName": "Discharge Date",
+      "type": "date"
+    },
+    {
+      "name": "billDate",
+      "displayName": "Bill Date",
+      "type": "date"
+    },
+    {
+      "name": "billAmount",
+      "displayName": "billAmount"
+    },
+    {
+      "name": "paidAmount",
+      "displayName": "Paid Amount"
+    },
+    {
+      "name": "transactionRef",
+      "displayName": "Transaction Ref"
+    },
+    {
+      "name": "insuranceProvider",
+      "displayName": "Insurance Provider"
+    },
+    {
+      "name": "insuranceProviderContact",
+      "displayName": "Insurance Provider Contact"
+    },
+    {
+      "name": "insuranceTransactionId",
+      "displayName": "insurance Transaction Id"
+    },
+    {
+      "name": "insuranceRefNumber",
+      "displayName": "Insurance Ref Number"
+    },
+    {
+      "name": "insuranceAmount",
+      "displayName": "Insurance Amount"
+    },
+    {
+      "name": "discountAmount",
+      "displayName": "Discount Amount"
+    },
+    {
+      "name": "billAmountWithDiscount",
+      "displayName": "Bill Amount After Discount"
+    }
   ]
 }

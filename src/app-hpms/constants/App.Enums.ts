@@ -114,7 +114,8 @@ export enum RoutePaths {
   patientIntrimReport = 'patientIntrimReport',
   wardHome = 'wardHome',
   operationTheater = 'operationTheater',
-  availablePatients = 'availablePatients'
+  availablePatients = 'availablePatients',
+  dischargeBill = 'dischargeBill'
 }
 export enum QrCodeConfig {
   dataOccurance = 100,

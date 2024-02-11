@@ -1,1 +1,116 @@
-<p>edit-discharge-bill-master works!</p>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> Save and Go Details
+            </button>
+            <br />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Insurance Provider</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Insurance Provider" type="text" formControlName="insuranceProvider" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Insurance Provider Contact</label>
+        </div>
+        <div class="clr-col-md-8">
+            <textarea placeholder="Insurance Provider Contact" formControlName="insuranceProviderContact"></textarea>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Insurance Ref Number</label>
+        </div>
+        <div class="clr-col-md-8">
+            <textarea placeholder="Insurance Ref Number" formControlName="insuranceRefNumber"></textarea>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Insurance Transaction Id</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Insurance Transaction Id" type="text" formControlName="insuranceTransactionId" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Bill Date</label>
+        </div>
+        <div class="clr-col-md-8">
+            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="billDate"
+                [placeholder]="'Bill Date'" [selectedDate]="orderDate" (dateChange)="billDateChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Bill Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Bill Amount" readonly type="number" formControlName="billAmount" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Discount %</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Discount %" type="number" formControlName="discountPercent" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Discount Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Discount Amount" type="number" formControlName="discountAmount" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Insurance Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Insurance Amount" type="number" formControlName="insuranceAmount" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Paid Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Paid Amount" type="number" formControlName="paidAmount" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Insurance Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Insurance Amount" type="number" formControlName="insuranceAmount" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Transaction Ref</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Transaction Ref" type="text" formControlName="transactionRef" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Comments</label>
+        </div>
+        <div class="clr-col-md-8">
+            <textarea placeholder="Comments" formControlName="comments"></textarea>
+        </div>
+    </div>
+</form>

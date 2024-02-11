@@ -210,3 +210,18 @@ export const PatientCaseSheetFilters: any[] = [
     text: 'Unique Id'
   }
 ];
+
+export const DischargeBillFilters: any[] = [
+  {
+    id: QueryFilterAttribute.appointmentDate,
+    text: 'Admission Date'
+  },
+  {
+    id: QueryFilterAttribute.dischargeDate,
+    text: 'Discharge Date'
+  },
+  {
+    id: QueryFilterAttribute.createdDate,
+    text: 'Bill Date'
+  }
+];

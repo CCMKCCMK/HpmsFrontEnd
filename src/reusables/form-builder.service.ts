@@ -602,4 +602,27 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getDischargeBillMaster() {
+    const formGroup = this.formBuilder.group({
+      id: [0, [Validators.required]],
+      patientId: ['', [Validators.required]],
+      bookingId: [0, [Validators.required]],
+      insuranceProvider: [''],
+      insuranceRefNumber: [''],
+      insuranceProviderContact: [''],
+      insuranceTransactionId: [''],
+      billNumber: [''],
+      billDate: ['', [Validators.required]],
+      admissionDate: [''],
+      dischargeDate: [''],
+      billAmount: [0],
+      paidAmount: [0],
+      transactionRef: [''],
+      insuranceAmount: [0],
+      discountPercent: [0],
+      discountAmount: [0],
+      billAmountWithDiscount: [0]
+    });
+    return formGroup;
+  }
 }
