@@ -1,6 +1,7 @@
 export interface DischargeBillMaster {
   id: number;
   patientId: number | null;
+  patientName?: string;
   bookingId: number | null;
   insuranceProvider: string;
   insuranceProviderContact: string;

@@ -625,4 +625,16 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getDischargeBillDetails() {
+    const formGroup = this.formBuilder.group({
+      id: [0, [Validators.required]],
+      itemDate: ['', [Validators.required]],
+      masterId: [''],
+      particulars: [''],
+      quantity: [1, [Validators.required]],
+      rate: [0, [Validators.required]],
+      subTotal: ['']
+    });
+    return formGroup;
+  }
 }

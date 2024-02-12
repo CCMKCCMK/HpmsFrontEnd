@@ -69,11 +69,14 @@ export class EditDischargeBillMasterComponent implements OnInit {
     this.formGroup.controls['insuranceRefNumber'].setValue(this.data?.insuranceRefNumber);
     this.formGroup.controls['insuranceTransactionId'].setValue(this.data?.insuranceTransactionId);
     this.formGroup.controls['insuranceAmount'].setValue(this.data?.insuranceAmount);
-    this.formGroup.controls['billDate'].setValue(this.fieldHelperService.formatDateValue(this.data?.billDate));
-    this.formGroup.controls['admissionDate'].setValue(this.fieldHelperService.formatDateValue(this.data?.admissionDate));
-    this.formGroup.controls['dischargeDate'].setValue(this.fieldHelperService.formatDateValue(this.data?.dischargeDate));
+    this.data.billDate = this.fieldHelperService.formatDateValue(this.data?.billDate);
+    this.formGroup.controls['billDate'].setValue(this.data?.billDate);
+    this.data.admissionDate = this.fieldHelperService.formatDateValue(this.data?.admissionDate);
+    this.formGroup.controls['admissionDate'].setValue(this.data.admissionDate);
+    this.data.dischargeDate = this.fieldHelperService.formatDateValue(this.data?.dischargeDate);
+    this.formGroup.controls['dischargeDate'].setValue(this.data?.dischargeDate);
     this.formGroup.controls['billNumber'].setValue(this.data?.billNumber);
-    this.formGroup.controls['billNumber'].setValue(this.data?.billAmount);
+    this.formGroup.controls['billAmount'].setValue(this.data?.billAmount);
     this.formGroup.controls['paidAmount'].setValue(this.data?.paidAmount);
     this.formGroup.controls['transactionRef'].setValue(this.data?.transactionRef);
     this.formGroup.controls['discountPercent'].setValue(this.data?.discountPercent);
@@ -82,6 +85,9 @@ export class EditDischargeBillMasterComponent implements OnInit {
   }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
+  }
+  get hasBillAmount(): boolean {
+    return this.data?.billAmount > 0;
   }
   onSubmit(data: DischargeBillMaster) {
     if (this.data?.id > 0) {

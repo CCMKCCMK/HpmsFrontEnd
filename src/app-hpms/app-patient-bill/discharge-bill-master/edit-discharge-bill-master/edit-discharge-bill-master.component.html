@@ -45,11 +45,11 @@
         </div>
         <div class="clr-col-md-8">
             <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="billDate"
-                [placeholder]="'Bill Date'" [selectedDate]="orderDate" (dateChange)="billDateChange($event)">
+                [placeholder]="'Bill Date'" [selectedDate]="this.data.billDate" (dateChange)="billDateChange($event)">
             </hpms-custom-date-picker>
         </div>
     </div>
-    <div class="clr-row">
+    <div class="clr-row" *ngIf="hasBillAmount">
         <div class="clr-col-md-4">
             <label>Bill Amount</label>
         </div>
@@ -57,7 +57,7 @@
             <input placeholder="Bill Amount" readonly type="number" formControlName="billAmount" />
         </div>
     </div>
-    <div class="clr-row">
+    <div class="clr-row" *ngIf="hasBillAmount">
         <div class="clr-col-md-4">
             <label>Discount %</label>
         </div>
@@ -65,7 +65,7 @@
             <input placeholder="Discount %" type="number" formControlName="discountPercent" />
         </div>
     </div>
-    <div class="clr-row">
+    <div class="clr-row" *ngIf="hasBillAmount">
         <div class="clr-col-md-4">
             <label>Discount Amount</label>
         </div>
@@ -73,7 +73,7 @@
             <input placeholder="Discount Amount" type="number" formControlName="discountAmount" />
         </div>
     </div>
-    <div class="clr-row">
+    <div class="clr-row" *ngIf="hasBillAmount">
         <div class="clr-col-md-4">
             <label>Insurance Amount</label>
         </div>
@@ -81,7 +81,7 @@
             <input placeholder="Insurance Amount" type="number" formControlName="insuranceAmount" />
         </div>
     </div>
-    <div class="clr-row">
+    <div class="clr-row" *ngIf="hasBillAmount">
         <div class="clr-col-md-4">
             <label>Paid Amount</label>
         </div>
@@ -89,15 +89,7 @@
             <input placeholder="Paid Amount" type="number" formControlName="paidAmount" />
         </div>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Insurance Amount</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Insurance Amount" type="number" formControlName="insuranceAmount" />
-        </div>
-    </div>
-    <div class="clr-row">
+    <div class="clr-row" *ngIf="hasBillAmount">
         <div class="clr-col-md-4">
             <label>Transaction Ref</label>
         </div>

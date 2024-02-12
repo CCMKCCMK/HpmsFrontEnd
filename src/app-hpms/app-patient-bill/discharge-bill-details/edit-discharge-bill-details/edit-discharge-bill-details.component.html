@@ -1,1 +1,53 @@
-<p>edit-discharge-bill-details works!</p>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> Save and Go Details
+            </button>
+            <br />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Particulars</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Particulars" type="text" formControlName="particulars" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Item Date</label>
+        </div>
+        <div class="clr-col-md-8">
+            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="itemDate"
+                [placeholder]="'Item Date'" [selectedDate]="data.itemDate" (dateChange)="itemDateChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Quantity</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Quantity" type="number" formControlName="quantity" />
+        </div>
+    </div>
+
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Price</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Price" type="number" formControlName="rate" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Sub Total</label>
+        </div>
+        <div class="clr-col-md-8">
+            {{subTotal | number : '1.2'}}
+        </div>
+    </div>
+</form>
