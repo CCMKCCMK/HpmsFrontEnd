@@ -21,12 +21,13 @@ import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-ma
 import { PatientAppointmentDetailService } from '../../patient-appointment-detail.service';
 import { ActivatedRoute } from '@angular/router';
 import { Disease } from 'app-hpms/app-admin/view-disease/disease/Disease';
+import { DischargeBillValidationService } from '../services/discharge-bill-validation.service';
 
 @Component({
   selector: 'hpms-online-booking',
   templateUrl: './online-booking.component.html',
   styleUrls: ['./online-booking.component.scss'],
-  providers: [BookingService, PatientCardPrintHelperService]
+  providers: [BookingService, PatientCardPrintHelperService, DischargeBillValidationService]
 })
 export class OnlineBookingComponent implements OnInit {
   formGroup: UntypedFormGroup;
@@ -57,7 +58,8 @@ export class OnlineBookingComponent implements OnInit {
     private routeAccessPermissionService: RouteAccessPermissionService,
     private helperService: HelperService,
     private activatedRoute: ActivatedRoute,
-    private patientAppointmentDetailService: PatientAppointmentDetailService
+    private patientAppointmentDetailService: PatientAppointmentDetailService,
+    private dischargeBillValidationService: DischargeBillValidationService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }
@@ -155,6 +157,9 @@ export class OnlineBookingComponent implements OnInit {
   get getWidth(): any {
     return this.helperService.getWidth;
   }
+  get enableabAndButtonAfterDischarge() {
+    return this.dischargeBillValidationService.enableEditButton(this.data?.dischargedate, this.data?.appointmentdate);
+  }
   dischargeDateChange($event) {
     this.selectedDischargeDate = $event;
     if (!this.isValidDischargeDate) {
@@ -199,10 +204,17 @@ export class OnlineBookingComponent implements OnInit {
       return;
     }
     let data = this.data;
+    const isValidDischargeDate = this.dischargeBillValidationService.validateDischargeDate(data.dischargedate, data.appointmentdate);
+    if (!isValidDischargeDate) {
+      return;
+    }
     this.bookingService.savePatient(patientBooking).subscribe(savedData => {
       this._bookingSaved = true;
       data = savedData;
     });
+  }
+  generateDischargeBill() {
+    this.dischargeBillValidationService.generateDischargeBill(this.data?.patientid, this.data?.bookingid);
   }
   get hasData() {
     return this.allPatients && this.allPatients.length > 0;
@@ -231,6 +243,9 @@ export class OnlineBookingComponent implements OnInit {
   //Disable tabs based on Patient Type and Bookign Id
   get inPatientSpecific(): boolean {
     return this.isInPatient;
+  }
+  get disableSubmitButton() {
+    return !this.inPatientSpecific ? false : this.enableabAndButtonAfterDischarge;
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
   private initializeBookingOnRedirection() {

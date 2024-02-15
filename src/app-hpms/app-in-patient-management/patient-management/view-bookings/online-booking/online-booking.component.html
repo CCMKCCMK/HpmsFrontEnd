@@ -10,7 +10,9 @@
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
         <clr-accordion>
           <clr-accordion-panel>
-            <clr-accordion-title>Booking Data</clr-accordion-title>
+            <clr-accordion-title>Booking Data
+              <i *ngIf="inPatientSpecific"> * Un-editable, only document before discharge is editable.</i>
+            </clr-accordion-title>
             <clr-accordion-content>
               <div class="clr-row">
                 <div class="clr-col-md-4">
@@ -197,11 +199,16 @@
         </clr-accordion>
         <div class="clr-row">
           <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>
+            <button type="submit" [disabled]="disableSubmitButton" class="btn btn-primary-outline pull-right"><clr-icon
+                shape="floppy"></clr-icon>
               Save</button>
             <button type="button" class="btn btn-primary-outline pull-right" (click)="printToken()"
               [disabled]="!hasPatientToken">
               <clr-icon shape="copy"></clr-icon> Print Token
+            </button>
+            <button type="button" class="btn btn-primary-outline pull-right" (click)="generateDischargeBill()"
+              *ngIf="disableSubmitButton">
+              <clr-icon shape="copy"></clr-icon> Generate Discharge Bill
             </button>
           </div>
         </div>

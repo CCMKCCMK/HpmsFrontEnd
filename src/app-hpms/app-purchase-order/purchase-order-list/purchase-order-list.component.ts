@@ -40,7 +40,7 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    this.contextMenuItems = this.hpmsContextMenuService.PurchaseOrderMaster;
+    this.contextMenuItems = this.hpmsContextMenuService.ItemDetailsContext;
     this.defineGridConfig();
     this.loadVendors().subscribe();
   }
@@ -51,7 +51,7 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     }
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as PurchaseOrderMaster;
-    if (this.actionType === ContextMenuConstants.Ids.PoDetails) {
+    if (this.actionType === ContextMenuConstants.Ids.ItemDetails) {
       this.purchaseEditDataService.poMaster = this.editData;
       this.router.navigate(['hpmsPurchase/purchaseOrder', this.editData?.poid || 0, this.editData.vendorid]);
       return;

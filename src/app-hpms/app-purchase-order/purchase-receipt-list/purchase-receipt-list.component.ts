@@ -34,13 +34,14 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private router: Router,
+
     private purchaseReceiptEditDataService: PurchaseReceiptEditDataService
   ) {
     super();
   }
 
   ngOnInit() {
-    this.contextMenuItems = this.hpmsContextMenuService.PurchaseOrderMaster;
+    this.contextMenuItems = this.hpmsContextMenuService.ItemDetailsContext;
     this.defineGridConfig();
   }
   filterDateChange($event) {
@@ -52,7 +53,7 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     }
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as PurchaseReceiptMaster;
-    if (this.actionType === ContextMenuConstants.Ids.PoDetails) {
+    if (this.actionType === ContextMenuConstants.Ids.ItemDetails) {
       this.purchaseReceiptEditDataService.poMaster = this.editData;
       this.router.navigate(['hpmsPurchase/purchaseReceipt', this.editData?.poid || 0, this.editData.vendorid]);
       return;

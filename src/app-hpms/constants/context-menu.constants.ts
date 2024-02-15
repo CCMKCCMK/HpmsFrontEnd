@@ -23,7 +23,7 @@ export const ContextMenuConstants = {
     DownloadFile: 'DownloadFile',
     ThermalPrint: 'ThermalPrint',
     MoveMedicineToPharmacy: 'MoveMedicineToPharmacy',
-    PoDetails: 'PoDetails',
+    ItemDetails: 'ItemDetails',
     WardDetails: 'WardDetails'
   }
 };

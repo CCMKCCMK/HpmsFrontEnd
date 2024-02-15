@@ -9,8 +9,16 @@ import { DischargeBillDetailsComponent } from './discharge-bill-details/discharg
 import { EditDischargeBillDetailsComponent } from './discharge-bill-details/edit-discharge-bill-details/edit-discharge-bill-details.component';
 import { DischargeBillMasterComponent } from './discharge-bill-master/discharge-bill-master.component';
 import { EditDischargeBillMasterComponent } from './discharge-bill-master/edit-discharge-bill-master/edit-discharge-bill-master.component';
+import { AppPatientBillRoutingModule } from './app-patient-bill-routing.module';
 
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppRichTextEditorModule];
+const modules = [
+  CommonModule,
+  FormsModule,
+  ReactiveFormsModule,
+  AppPatientBillRoutingModule,
+  CustomControlsModule,
+  AppRichTextEditorModule
+];
 const declarations = [
   PatientBillEditComponent,
   PatientBillReportComponent,

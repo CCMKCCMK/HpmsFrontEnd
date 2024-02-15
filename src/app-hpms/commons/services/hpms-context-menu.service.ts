@@ -202,12 +202,12 @@ export class HpmsContextMenuService {
     ];
     return contextMenu;
   }
-  get PurchaseOrderMaster(): GridContextMenu[] {
+  get ItemDetailsContext(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {
         text: 'Details',
         title: 'Details',
-        id: ContextMenuConstants.Ids.PoDetails,
+        id: ContextMenuConstants.Ids.ItemDetails,
         icon: 'eye'
       }
     ];

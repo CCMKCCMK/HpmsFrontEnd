@@ -1,6 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { DischargeBillMaster } from './model/discharge-bill-master.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DischargeBillMasterService } from './service/discharge-bill-master.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { GridContextMenu } from '@shared/custom-controls/model/grid-contex-menu.model';
@@ -11,6 +11,7 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { concatMap, filter } from 'rxjs/operators';
 import { Extension } from '@shared/extensions/extension';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
+import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 
 @Component({
   selector: 'hpms-discharge-bill-master',
@@ -23,16 +24,11 @@ export class DischargeBillMasterComponent extends BaseFields implements OnInit {
   displayModal = false;
   contextMenuItems: GridContextMenu[] = [];
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
-  @Input() set patientId(value: number) {
-    this._patientId = value;
-  }
-  @Input() set bookingId(value: number) {
-    this._bookingId = value;
-  }
   private _patientId: number;
   private _bookingId: number;
   constructor(
     private router: Router,
+    private route: ActivatedRoute,
     private dischargeBillMasterService: DischargeBillMasterService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService
@@ -46,7 +42,9 @@ export class DischargeBillMasterComponent extends BaseFields implements OnInit {
     return this._bookingId;
   }
   ngOnInit(): void {
-    this.contextMenuItems = this.hpmsContextMenuService.PurchaseOrderMaster;
+    this._patientId = parseInt(this.route.snapshot.paramMap.get('patientId'));
+    this._bookingId = parseInt(this.route.snapshot.paramMap.get('bookingId'));
+    this.contextMenuItems = this.hpmsContextMenuService.ItemDetailsContext;
     this.searchList = DischargeBillFilters;
     this.defineGridConfig();
   }
@@ -64,6 +62,10 @@ export class DischargeBillMasterComponent extends BaseFields implements OnInit {
     }
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as DischargeBillMaster;
+    if (this.actionType === ContextMenuConstants.Ids.ItemDetails) {
+      this.router.navigate(['hpmsPatientBill/patientDischargeBillDetails', this.editData?.id]);
+      return;
+    }
     if (selectedRow.action === GlobalMessageConstants.action.delete) {
       this.confirmDialogService
         .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
