@@ -8,16 +8,17 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { DischargeBillMaster } from '../model/discharge-bill-master.model';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DischargeBillMasterService {
   constructor(
-    private formBuilder: UntypedFormBuilder,
+    private router: Router,
     private baseService: BaseService,
     private snackBarService: SnackBarService,
     private helperService: HelperService
@@ -71,6 +72,9 @@ export class DischargeBillMasterService {
         return this.helperService.catchHttpError(err, '');
       })
     );
+  }
+  redirectToDetail(id: number) {
+    this.router.navigate(['hpmsPatientBill/patientDischargeBillDetails', id]);
   }
 
   getExcelConfig(columns: GridColumns[], data: any[], title = ''): ExcelConfig {

@@ -6,13 +6,13 @@
                 <div class="card-text">
                     <hpms-grid *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
                         [dataSource]="allGridData" (gridRowSelect)="onGridRowSelect($event)"
-                        [columns]="columnDefinition">
+                        [enableEditContextMenu]="!isDischarged" [columns]="columnDefinition">
                     </hpms-grid>
                 </div>
             </div>
         </div>
     </div>
-    <div class="clr-col-md-3">
+    <div class="clr-col-md-3" *ngIf="!isDischarged">
         <div class="clr-row new-item-margin">
             <div class="clr-col-md-12">
                 <div class="card">

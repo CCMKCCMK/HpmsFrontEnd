@@ -20,9 +20,13 @@ export class InPatientRadiologyComponent extends BaseFields implements OnInit {
       this.ngOnInit();
     }
   }
+  @Input() set isDischarged(discharged: boolean) {
+    this._discharged = discharged;
+  }
   allGridData: InPatientRadiology[] = [];
   editData: InPatientRadiology = <InPatientRadiology>{};
   private _patientId: number;
+  private _discharged: boolean;
   displayModal = false;
   constructor(private inPatientRadiologyService: InPatientRadiologyService, private confirmDialogService: ConfirmDialogService) {
     super();
@@ -37,6 +41,9 @@ export class InPatientRadiologyComponent extends BaseFields implements OnInit {
   }
   get patientId() {
     return this._patientId;
+  }
+  get isDischarged(): boolean {
+    return this._discharged;
   }
 
   onGridRowSelect(selectedRow: any) {

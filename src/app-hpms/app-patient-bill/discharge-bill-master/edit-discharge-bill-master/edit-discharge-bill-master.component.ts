@@ -111,6 +111,6 @@ export class EditDischargeBillMasterComponent implements OnInit {
     }
   }
   private redirectToDetails() {
-    this.router.navigate(['hpmsPatientBill/hpmsDischargeBill', this.data?.id]);
+    this.dischargeBillMasterService.redirectToDetail(this.data?.id);
   }
 }

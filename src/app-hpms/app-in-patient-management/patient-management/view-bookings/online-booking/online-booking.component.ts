@@ -157,7 +157,7 @@ export class OnlineBookingComponent implements OnInit {
   get getWidth(): any {
     return this.helperService.getWidth;
   }
-  get enableabAndButtonAfterDischarge() {
+  get dischargeBillGenerated() {
     return this.dischargeBillValidationService.enableEditButton(this.data?.dischargedate, this.data?.appointmentdate);
   }
   dischargeDateChange($event) {
@@ -213,8 +213,8 @@ export class OnlineBookingComponent implements OnInit {
       data = savedData;
     });
   }
-  generateDischargeBill() {
-    this.dischargeBillValidationService.generateDischargeBill(this.data?.patientid, this.data?.bookingid);
+  get dischargeBillUrl() {
+    return this.dischargeBillValidationService.getDischargeBillUrl(this.data?.patientid, this.data?.bookingid);
   }
   get hasData() {
     return this.allPatients && this.allPatients.length > 0;
@@ -245,7 +245,7 @@ export class OnlineBookingComponent implements OnInit {
     return this.isInPatient;
   }
   get disableSubmitButton() {
-    return !this.inPatientSpecific ? false : this.enableabAndButtonAfterDischarge;
+    return !this.inPatientSpecific ? false : this.dischargeBillGenerated;
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
   private initializeBookingOnRedirection() {

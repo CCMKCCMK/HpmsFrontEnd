@@ -16,10 +16,14 @@ export class PatientOperationTheaterMapComponent extends BaseFields implements O
   @Input() patientId: number;
   @Input() bookingId: number;
   @Input() loadByPatientId: boolean;
+  @Input() set isDischarged(discharged: boolean) {
+    this._discharged = discharged;
+  }
   allGridData: OperationTheaterPatientMap[] = [];
   allHospitalBlocks: OperationTheaterPatientMap[] = [];
   editItem: OperationTheaterPatientMap = <OperationTheaterPatientMap>{};
   displayModal: boolean = false;
+  private _discharged: boolean;
   constructor(
     private patientOperationTheaterMapService: PatientOperationTheaterMapService,
     private confirmDialogService: ConfirmDialogService
@@ -63,6 +67,12 @@ export class PatientOperationTheaterMapComponent extends BaseFields implements O
     }
   }
 
+  get isDischarged(): boolean {
+    return this._discharged;
+  }
+  get enableEditButton(): boolean {
+    return !this.loadByPatientId || !this._discharged;
+  }
   private defineGridConfig() {
     this.patientOperationTheaterMapService.getGridColumns().subscribe(column => {
       this.columnDefinition = column;

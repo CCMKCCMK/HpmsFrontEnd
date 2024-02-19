@@ -17,9 +17,13 @@ export class PatientNurseMapComponent extends BaseFields implements OnInit {
   @Input() bookingId: number;
   @Input() loadByPatientId: boolean;
   @Input() loadAllPatients: boolean;
+  @Input() set isDischarged(discharged: boolean) {
+    this._discharged = discharged;
+  }
   allGridData: InPatientNurseMap[] = [];
   editItem: InPatientNurseMap = <InPatientNurseMap>{};
   displayModal: boolean = false;
+  private _discharged: boolean;
   constructor(private patientNurseMapService: PatientNurseMapService, private confirmDialogService: ConfirmDialogService) {
     super();
   }
@@ -57,6 +61,9 @@ export class PatientNurseMapComponent extends BaseFields implements OnInit {
       this.displayModal = false;
       this.loadDefault();
     }
+  }
+  get isDischarged(): boolean {
+    return this._discharged;
   }
 
   private defineGridConfig() {

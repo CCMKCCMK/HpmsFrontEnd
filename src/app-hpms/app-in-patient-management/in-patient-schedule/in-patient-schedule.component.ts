@@ -21,9 +21,13 @@ export class InPatientScheduleComponent extends BaseFields implements OnInit {
       this.ngOnInit();
     }
   }
+  @Input() set isDischarged(discharged: boolean) {
+    this._discharged = discharged;
+  }
   allGridData: InPatientSchedule[] = [];
   editData: InPatientSchedule = <InPatientSchedule>{};
   private _patientId: number;
+  private _discharged: boolean;
   displayModal = false;
   constructor(private inPatientScheduleService: InPatientScheduleService, private confirmDialogService: ConfirmDialogService) {
     super();
@@ -38,6 +42,9 @@ export class InPatientScheduleComponent extends BaseFields implements OnInit {
   }
   get patientId() {
     return this._patientId;
+  }
+  get isDischarged(): boolean {
+    return this._discharged;
   }
 
   onGridRowSelect(selectedRow: any) {

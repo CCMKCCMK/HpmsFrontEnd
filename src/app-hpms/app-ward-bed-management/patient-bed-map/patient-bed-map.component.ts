@@ -17,10 +17,14 @@ export class PatientBedMapComponent extends BaseFields implements OnInit {
   @Input() patientId: number;
   @Input() bookingId: number;
   @Input() loadByPatientId: boolean;
+  @Input() set isDischarged(discharged: boolean) {
+    this._discharged = discharged;
+  }
   allGridData: PatientBedMap[] = [];
   allHospitalBlocks: PatientBedMap[] = [];
   editItem: PatientBedMap = <PatientBedMap>{};
   displayModal: boolean = false;
+  private _discharged: boolean;
   constructor(
     private patientBedMapService: PatientBedMapService,
     private hospitalBedService: HospitalBedService,
@@ -52,7 +56,9 @@ export class PatientBedMapComponent extends BaseFields implements OnInit {
     }
     this.openDialog(true);
   }
-
+  get isDischarged(): boolean {
+    return this._discharged;
+  }
   openDialog(isEdit): void {
     if (!isEdit) {
       this.editItem = <PatientBedMap>{};

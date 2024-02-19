@@ -63,7 +63,7 @@ export class DischargeBillMasterComponent extends BaseFields implements OnInit {
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as DischargeBillMaster;
     if (this.actionType === ContextMenuConstants.Ids.ItemDetails) {
-      this.router.navigate(['hpmsPatientBill/patientDischargeBillDetails', this.editData?.id]);
+      this.dischargeBillMasterService.redirectToDetail(this.editData?.id);
       return;
     }
     if (selectedRow.action === GlobalMessageConstants.action.delete) {

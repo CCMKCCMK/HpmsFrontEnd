@@ -21,10 +21,13 @@ export class InPatientDoctorsMapComponent extends BaseFields implements OnInit {
       this.ngOnInit();
     }
   }
-
+  @Input() set isDischarged(discharged: boolean) {
+    this._discharged = discharged;
+  }
   allGridData: InPatientDoctorsMap[] = [];
   editData: InPatientDoctorsMap = <InPatientDoctorsMap>{};
   private _patientId: number;
+  private _discharged: boolean;
   displayModal = false;
   constructor(private inPatientDoctorMapService: InPatientDoctorMapService, private confirmDialogService: ConfirmDialogService) {
     super();
@@ -58,6 +61,9 @@ export class InPatientDoctorsMapComponent extends BaseFields implements OnInit {
       return;
     }
     this.openDialog(false);
+  }
+  get isDischarged(): boolean {
+    return this._discharged;
   }
   private defineGridConfig() {
     this.inPatientDoctorMapService.getGridSettings().subscribe(columnConfig => {
