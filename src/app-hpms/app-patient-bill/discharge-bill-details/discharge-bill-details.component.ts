@@ -12,7 +12,8 @@ import { forkJoin } from 'rxjs';
 @Component({
   selector: 'hpms-discharge-bill-details',
   templateUrl: './discharge-bill-details.component.html',
-  styleUrls: ['./discharge-bill-details.component.scss']
+  styleUrls: ['./discharge-bill-details.component.scss'],
+  providers: [DischargeBillMasterService, DischargeBillDetailService]
 })
 export class DischargeBillDetailsComponent implements OnInit {
   dcBillDetails: DischargeBillDetails[] = [];

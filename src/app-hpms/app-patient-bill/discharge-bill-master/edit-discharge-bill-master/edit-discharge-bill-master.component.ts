@@ -12,7 +12,8 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 @Component({
   selector: 'hpms-edit-discharge-bill-master',
   templateUrl: './edit-discharge-bill-master.component.html',
-  styleUrls: ['./edit-discharge-bill-master.component.scss']
+  styleUrls: ['./edit-discharge-bill-master.component.scss'],
+  providers: [DischargeBillMasterService]
 })
 export class EditDischargeBillMasterComponent implements OnInit {
   formGroup: UntypedFormGroup;

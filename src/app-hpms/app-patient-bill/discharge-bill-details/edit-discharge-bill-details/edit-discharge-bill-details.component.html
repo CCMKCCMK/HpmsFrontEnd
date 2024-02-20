@@ -9,6 +9,25 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
+            <label>Bill From Diagnosis</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input type="checkbox" name="displayDiagnosis" (change)="displayDiagnosis($event)" />
+        </div>
+    </div>
+    <div class="clr-row" [class]="displayBillEntityCss">
+        <div class="clr-col-md-4">
+            <label>Diagnosis</label>
+        </div>
+        <div class="clr-col-md-8">
+            <hpms-app-select-search [dataSource]="billEntityTypes"
+                [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }" [placeHolder]="'Select Entity'"
+                (OnSelectedItemChange)="OnSelectedEntityChange($event)">
+            </hpms-app-select-search>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
             <label>Particulars</label>
         </div>
         <div class="clr-col-md-8">
@@ -30,7 +49,8 @@
             <label>Quantity</label>
         </div>
         <div class="clr-col-md-8">
-            <input placeholder="Quantity" type="number" formControlName="quantity" />
+            <input placeholder="Quantity" min="1" type="number" formControlName="quantity"
+                (change)="calculateAmount()" />
         </div>
     </div>
 
@@ -39,7 +59,16 @@
             <label>Price</label>
         </div>
         <div class="clr-col-md-8">
-            <input placeholder="Price" type="number" formControlName="rate" />
+            <input placeholder="Price" type="number" [readonly]="disableRate" formControlName="rate" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Discount %</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Discount %" type="number" formControlName="discountPercent"
+                (change)="calculateAmount()" />
         </div>
     </div>
     <div class="clr-row">

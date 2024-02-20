@@ -633,6 +633,7 @@ export class HpmsFormBuilderService {
       particulars: [''],
       quantity: [1, [Validators.required]],
       rate: [0, [Validators.required]],
+      discountPercent: [0],
       subTotal: ['']
     });
     return formGroup;

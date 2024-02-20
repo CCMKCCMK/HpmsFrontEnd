@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DischargeBillMaster } from './model/discharge-bill-master.model';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { DischargeBillMasterService } from './service/discharge-bill-master.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { GridContextMenu } from '@shared/custom-controls/model/grid-contex-menu.model';
@@ -16,7 +16,8 @@ import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants'
 @Component({
   selector: 'hpms-discharge-bill-master',
   templateUrl: './discharge-bill-master.component.html',
-  styleUrls: ['./discharge-bill-master.component.scss']
+  styleUrls: ['./discharge-bill-master.component.scss'],
+  providers: [DischargeBillMasterService]
 })
 export class DischargeBillMasterComponent extends BaseFields implements OnInit {
   allGridData: DischargeBillMaster[] = [];
@@ -27,7 +28,6 @@ export class DischargeBillMasterComponent extends BaseFields implements OnInit {
   private _patientId: number;
   private _bookingId: number;
   constructor(
-    private router: Router,
     private route: ActivatedRoute,
     private dischargeBillMasterService: DischargeBillMasterService,
     private confirmDialogService: ConfirmDialogService,
