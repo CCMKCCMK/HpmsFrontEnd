@@ -1,0 +1,63 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> Save
+            </button>
+            <br />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Bill Item</label>
+        </div>
+        <div class="clr-col-md-8">
+            <hpms-app-select-search [dataSource]="billEntityTypes"
+                [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }" [placeHolder]="'Select Entity'"
+                (OnSelectedItemChange)="OnSelectedEntityChange($event)">
+            </hpms-app-select-search>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Quantity</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Quantity" min="1" type="number" formControlName="quantity"
+                (change)="calculateAmount()" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Price</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Price" readonly min="1" type="number" formControlName="price" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Discount Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Discount Amount" min="0" type="number" formControlName="discountAmount"
+                (change)="calculateAmount()" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Amount" readonly type="number" formControlName="amount" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Paid Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Paid Amount" min="0" type="number" formControlName="paidAmount" />
+        </div>
+    </div>
+</form>

@@ -32,9 +32,6 @@ export class EditDischargeBillDetailsComponent implements OnInit {
   selectedBillEntityType: BillEntityType;
   private _data: DischargeBillDetails = <DischargeBillDetails>{};
   private _masterId: number;
-  private price: number;
-  private discountAmount?: number = 0;
-  private paidAmount?: number = 0;
   private _displayBillEntity = false;
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,

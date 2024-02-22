@@ -1,4 +1,5 @@
 export enum BookingStatus {
+  Select = 'None',
   Admitted = 'Admitted',
   Confirmed = 'Confirmed',
   InProgress = 'InProgress',

@@ -15,7 +15,7 @@ export class DischargeBillValidationService {
   }
   enableEditButton(dischargeDate: string, appointmentDate: string): boolean {
     const isValidDate = this.isValidDate(dischargeDate, appointmentDate);
-    return !isValidDate;
+    return isValidDate;
   }
   getDischargeBillUrl(patientId: number, bookingId: number): string {
     const billUrl = `hpmsPatientBill/patientDischargeBill/${patientId}/${bookingId}`;

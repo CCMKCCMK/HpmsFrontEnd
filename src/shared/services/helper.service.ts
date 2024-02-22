@@ -100,12 +100,13 @@ export class HelperService {
 
   getBookingStatus(isInPatient: boolean): string[] {
     const bookingStatusList: string[] = isInPatient
-      ? [BookingStatus.Admitted, BookingStatus.ShiftedToIcu, BookingStatus.ShiftedToWard, BookingStatus.Discharged]
-      : [BookingStatus.Confirmed, BookingStatus.InProgress, BookingStatus.Cancelled, BookingStatus.Completed];
+      ? [BookingStatus.Select, BookingStatus.Admitted, BookingStatus.ShiftedToIcu, BookingStatus.ShiftedToWard, BookingStatus.Discharged]
+      : [BookingStatus.Select, BookingStatus.Confirmed, BookingStatus.InProgress, BookingStatus.Cancelled, BookingStatus.Completed];
     return bookingStatusList;
   }
   getLabBookingStatus(): string[] {
     const bookingStatusList: string[] = [
+      BookingStatus.Select,
       BookingStatus.Confirmed,
       BookingStatus.InProgress,
       BookingStatus.ReportGenerated,

@@ -19,7 +19,7 @@ import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-prin
 import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
 import { PatientAppointmentDetailService } from '../../patient-appointment-detail.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Disease } from 'app-hpms/app-admin/view-disease/disease/Disease';
 import { DischargeBillValidationService } from '../services/discharge-bill-validation.service';
 
@@ -59,7 +59,8 @@ export class OnlineBookingComponent implements OnInit {
     private helperService: HelperService,
     private activatedRoute: ActivatedRoute,
     private patientAppointmentDetailService: PatientAppointmentDetailService,
-    private dischargeBillValidationService: DischargeBillValidationService
+    private dischargeBillValidationService: DischargeBillValidationService,
+    private router: Router
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }
@@ -68,8 +69,15 @@ export class OnlineBookingComponent implements OnInit {
     const id = parseInt(this.activatedRoute.snapshot.paramMap.get('bookingId'));
     this.isInPatient = JSON.parse(this.activatedRoute.snapshot.paramMap.get('isInPatient'));
     if (id === 0 || id > 0) {
-      this.data = this.patientAppointmentDetailService.patientAppointmentData;
-      this.initializeBookingOnRedirection();
+      if (!Extension.isValidObject(this.patientAppointmentDetailService?.patientAppointmentData)) {
+        this.bookingService.getBooking(id).subscribe(bookingData => {
+          this.data = bookingData;
+          this.initializeBookingOnRedirection();
+        });
+      } else {
+        this.data = this.patientAppointmentDetailService.patientAppointmentData;
+        this.initializeBookingOnRedirection();
+      }
     }
   }
   loadDropDowns() {
@@ -204,13 +212,10 @@ export class OnlineBookingComponent implements OnInit {
       return;
     }
     let data = this.data;
-    const isValidDischargeDate = this.dischargeBillValidationService.validateDischargeDate(data.dischargedate, data.appointmentdate);
-    if (!isValidDischargeDate) {
-      return;
-    }
     this.bookingService.savePatient(patientBooking).subscribe(savedData => {
       this._bookingSaved = true;
       data = savedData;
+      this.router.navigate(['patientHome/patientBooking', data.bookingid, this.isInPatient]);
     });
   }
   get dischargeBillUrl() {
@@ -266,23 +271,29 @@ export class OnlineBookingComponent implements OnInit {
     if (!this.inPatientSpecific || (bookingStatus !== BookingStatus.Discharged && !this.selectedDischargeDate)) {
       return true;
     }
-    const isValidDischargeDate = this.bookingService.validateDischargeDate(
+    const hasValidDischargeDate = this.bookingService.validateDischargeDate(
       this.selectedBookingValue,
       this.selectedAppointmentDate,
       this.selectedDischargeDate
     );
-    return isValidDischargeDate;
+    return hasValidDischargeDate;
   }
   private get validFormControl(): boolean {
-    if (!this.formGroup.controls['diseaseid']?.value || this.formGroup.controls['diseaseid'].value === '-1') {
+    const invalidSelect = '-1';
+    const bookingStatus = this.bookingService.validBookingStatus(this.formGroup.controls['bookingstatus']?.value);
+    if (!bookingStatus) {
+      this.formGroup.controls['bookingstatus'].setErrors({ incorrect: true });
+      return bookingStatus;
+    }
+    if (!this.formGroup.controls['diseaseid']?.value || this.formGroup.controls['diseaseid'].value === invalidSelect) {
       this.formGroup.controls['diseaseid'].setErrors({ incorrect: true });
       return false;
     }
-    if (!this.formGroup.controls['doctortoconsult']?.value || this.formGroup.controls['doctortoconsult'].value === '-1') {
+    if (!this.formGroup.controls['doctortoconsult']?.value || this.formGroup.controls['doctortoconsult'].value === invalidSelect) {
       this.formGroup.controls['doctortoconsult'].setErrors({ incorrect: true });
       return false;
     }
-    if (!this.formGroup.controls['patientid']?.value || this.formGroup.controls['patientid'].value === '-1') {
+    if (!this.formGroup.controls['patientid']?.value || this.formGroup.controls['patientid'].value === invalidSelect) {
       this.formGroup.controls['patientid'].setErrors({ incorrect: true });
       return false;
     }

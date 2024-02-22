@@ -29,5 +29,5 @@
 </div>
 <hpms-sliding-modal *ngIf="displayModal" [modalId]="'dischargeBills'" [displayModal]="displayModal"
     [modalTitle]="'Discharge Order'" [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
-    <hpms-edit-discharge-bill-master [dataSource]="editData"></hpms-edit-discharge-bill-master>
+    <hpms-patient-bill-entry [dataSource]="editData"></hpms-patient-bill-entry>
 </hpms-sliding-modal>

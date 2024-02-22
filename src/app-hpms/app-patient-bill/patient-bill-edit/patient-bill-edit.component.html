@@ -1,5 +1,13 @@
 <br />
 <div class="clr-row">
+    <div class="clr-col-md-12">
+        <button type="button" class="btn btn-primary-outline pull-right action-add-button" (click)="addItem()">
+            <clr-icon shape="plus"></clr-icon> Add
+        </button>
+    </div>
+</div>
+<hr />
+<div class="clr-row">
     <div class="clr-col-md-4">
         <strong>Item</strong>
     </div>
@@ -9,11 +17,11 @@
     <div class="clr-col-md-2">
         <strong>Price</strong>
     </div>
-    <div class="clr-col-md-1">
-        <strong>Amount</strong>
-    </div>
     <div class="clr-col-md-1" addItemByPermission>
         <strong>Discount Amount</strong>
+    </div>
+    <div class="clr-col-md-1">
+        <strong>Amount</strong>
     </div>
     <div class="clr-col-md-1">
 
@@ -21,36 +29,6 @@
     </div>
     <div class="clr-col-md-1">
         <strong>Action</strong>
-    </div>
-</div>
-<hr />
-<div class="clr-row">
-    <div class="clr-col-md-4">
-        <hpms-app-select-search [dataSource]="billEntityTypes"
-            [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }" [placeHolder]="'Select Entity'"
-            (OnSelectedItemChange)="OnSelectedEntityChange($event)">
-        </hpms-app-select-search>
-    </div>
-    <div class="clr-col-md-1">
-        <input placeholder="Quantity" size="10" type="number" min="1" [(ngModel)]="quantity"
-            (change)="calculateAmount()" />
-    </div>
-    <div class="clr-col-md-2">
-        <input disabled placeholder="Price" size="3" type="number" [(ngModel)]="price" />
-    </div>
-    <div class="clr-col-md-1">
-        <input disabled placeholder="Amount" size="3" type="number" [(ngModel)]="amount" />
-    </div>
-    <div class="clr-col-md-1" addItemByPermission>
-        <input placeholder="Discount Amount" size="3" type="number" [(ngModel)]="discountAmount" />
-    </div>
-    <div class="clr-col-md-1">
-        <input placeholder="Paid Amount" size="3" type="number" [(ngModel)]="paidAmount" />
-    </div>
-    <div class="clr-col-md-1">
-        <button type="button" class="btn btn-primary-outline pull-right action-add-button" (click)="addItem()">
-            <clr-icon shape="plus"></clr-icon> Add
-        </button>
     </div>
 </div>
 <div class="clr-row" *ngIf="subTotal>0">
@@ -66,12 +44,7 @@
     <div class="clr-col-md-1">
         <strong>{{subTotal| number: '1.2-2'}}</strong>
     </div>
-    <div class="clr-col-md-3">
-        <button type="button" *ngIf="hasItemsforSave"
-            class="btn btn-primary-outline action-detail-row-button pull-right" title="Save Patient Bill Items"
-            (click)="saveBill()">
-            <clr-icon shape="floppy"></clr-icon>
-        </button>
+    <div class="clr-col-md-3" *ngIf="hasItemsforDownload">
         <button type="button" class="btn btn-success-outline action-detail-row-button pull-right " (click)="download()"
             title="Download Patient Bills">
             <clr-icon shape="download"></clr-icon>
@@ -89,17 +62,29 @@
     <div class="clr-col-md-2">
         {{item.price| number: '1.2-2'}}
     </div>
+    <div class="clr-col-md-2">
+        {{item.discountAmount| number: '1.2-2'}}
+    </div>
+    <div class="clr-col-md-2">
+        {{item.amount| number: '1.2-2'}}
+    </div>
     <div class="clr-col-md-1">
-        <strong> {{item.amount| number: '1.2-2'}}</strong>
+        <strong> {{item.paidAmount| number: '1.2-2'}}</strong>
     </div>
     <div class="clr-col-md-3">
-        <button type="button" *ngIf="item.pbid===0" title="You are allowed to remove only unsaved items"
-            class="btn  btn-sm btn-primary-outline action-detail-row-button " (click)="removeItem(idx)">
-            <clr-icon shape="minus"></clr-icon>
+        <button type="button" class="btn btn-sm btn-primary-outline action-detail-row-button" title="Edit Item"
+            (click)="editItem(item)" addItemByPermission [routeName]="'patientIntrimReport'" [action]="'edit'">
+            <clr-icon shape="pencil"></clr-icon>
         </button>
-        <button type="button" class="btn btn-sm btn-danger-outline action-detail-row-button" title="Delete Items"
+        <button type="button" class="btn btn-sm btn-danger-outline action-detail-row-button" title="Delete Item"
             (click)="deleteItem(idx)" addItemByPermission [routeName]="'patientIntrimReport'" [action]="'delete'">
             <clr-icon shape="trash"></clr-icon>
         </button>
     </div>
 </div>
+<hpms-sliding-modal *ngIf="displayModal" [modalId]="'interimBills'" [displayModal]="displayModal"
+    [modalTitle]="'Interim Bill Details'" [cancelText]="'Close'" [modalSize]="'md'">
+    <hpms-patient-bill-entry [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate"
+        [billEntityTypes]="billEntityTypes" [dataSource]="patientIntrimBill"
+        (closeOnEdit)="closeOnEdit(data)"></hpms-patient-bill-entry>
+</hpms-sliding-modal>

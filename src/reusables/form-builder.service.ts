@@ -638,4 +638,20 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+
+  getPatientInterimBillForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      pbid: [''],
+      patientId: [''],
+      bookingId: [''],
+      entitytype: ['', [Validators.required]],
+      quantity: [1, [Validators.required]],
+      price: [0],
+      discountAmount: [0],
+      amount: [0],
+      paidAmount: [0],
+      bookingdate: ['']
+    });
+    return formGroup;
+  }
 }

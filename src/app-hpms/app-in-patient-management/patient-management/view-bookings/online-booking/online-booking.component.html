@@ -79,7 +79,6 @@
                 </div>
                 <div class="clr-col-md-8">
                   <select name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
-                    <option value="-1">None</option>
                     <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
                   </select>
                   <span class="required-validation"

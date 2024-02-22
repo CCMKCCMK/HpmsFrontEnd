@@ -128,4 +128,11 @@ export class BookingService {
     }
     return isValidDischargeDate;
   }
+  validBookingStatus(bookingStatus) {
+    if (!bookingStatus || bookingStatus === BookingStatus.Select) {
+      this.snackBarService.simpleAlert('Please select valid booking status', 'Booking');
+      return false;
+    }
+    return true;
+  }
 }
