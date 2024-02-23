@@ -641,10 +641,10 @@ export class HpmsFormBuilderService {
 
   getPatientInterimBillForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
-      pbid: [''],
-      patientId: [''],
-      bookingId: [''],
-      entitytype: ['', [Validators.required]],
+      pbid: [0],
+      patientid: [0],
+      bookingId: [0],
+      etid: [0, [Validators.required]],
       quantity: [1, [Validators.required]],
       price: [0],
       discountAmount: [0],

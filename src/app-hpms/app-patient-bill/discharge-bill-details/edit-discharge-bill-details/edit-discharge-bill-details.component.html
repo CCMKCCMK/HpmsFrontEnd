@@ -50,7 +50,7 @@
         </div>
         <div class="clr-col-md-8">
             <input placeholder="Quantity" min="1" type="number" formControlName="quantity"
-                (change)="calculateAmount()" />
+                (keyup)="calculateAmount()" />
         </div>
     </div>
 
@@ -68,7 +68,7 @@
         </div>
         <div class="clr-col-md-8">
             <input placeholder="Discount %" type="number" formControlName="discountPercent"
-                (change)="calculateAmount()" />
+                (keyup)="calculateAmount()" />
         </div>
     </div>
     <div class="clr-row">

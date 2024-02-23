@@ -22,12 +22,13 @@ export class PatientBillEntryComponent {
     this._dataSource = data;
     this.initilizeForm();
   }
-  @Output() closeEdit = new EventEmitter<boolean>();
+  @Output() closeEdit = new EventEmitter<PatientIntrimBill>();
   formGroup: UntypedFormGroup;
   selectedBillEntityType: BillEntityType;
+  defaultSelectedEntityType: number;
   private _billEntityTypes: BillEntityType[] = [];
   private _dataSource: PatientIntrimBill;
-
+  private _loadForm = false;
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private fieldHelperService: FieldHelperService,
@@ -40,16 +41,20 @@ export class PatientBillEntryComponent {
     data.patientid = this.patientId;
     data.bookingId = this.bookingId;
     data.bookingdate = this.appointmentDate;
-    if (!this.formGroup.valid) {
+    data.etid = this.selectedBillEntityType?.etid || this.dataSource?.etid;
+    if (!this.formGroup.valid || !this.patientIntrimBillService.isValidBillItem(this.formGroup.controls['etid']?.valid)) {
       return;
     }
-    this.patientIntrimBillService.save(this.dataSource).subscribe(updatedData => {
-      this.closeEdit.emit(updatedData);
+    this.patientIntrimBillService.save(data).subscribe(pbid => {
+      data.pbid = pbid;
+      this.dataSource = data;
+      this.closeEdit.emit(this.dataSource);
     });
   }
   OnSelectedEntityChange($event: BillEntityType) {
     this.selectedBillEntityType = $event;
     if ($event) {
+      this.formGroup.controls['etid'].setValue(this.selectedBillEntityType?.etid);
       this.formGroup.controls['price'].setValue(this.selectedBillEntityType?.charge);
       this.calculateAmount();
     }
@@ -59,6 +64,17 @@ export class PatientBillEntryComponent {
   }
   get billEntityTypes() {
     return this._billEntityTypes;
+  }
+  get balanceAmountText(): string {
+    const amount = this.formGroup.controls['amount']?.value;
+    const paidAmount = this.formGroup.controls['paidAmount']?.value;
+    const paidBalance = parseFloat(paidAmount) - parseFloat(amount);
+    return !paidBalance || paidBalance < 0
+      ? 'Remaining amount to be paid : ' + Math.abs(paidBalance)
+      : 'Remaining balance : ' + paidBalance;
+  }
+  get loadForm(): boolean {
+    return this._loadForm;
   }
 
   calculateAmount() {
@@ -74,10 +90,12 @@ export class PatientBillEntryComponent {
     }
   }
   private initilizeForm() {
+    this._loadForm = false;
     this.createForm();
     if (this.dataSource?.pbid > 0) {
       this.editDataForm();
     }
+    this._loadForm = true;
   }
   private createForm() {
     this.formGroup = this.hpmsFormBuilderService.getPatientInterimBillForm();
@@ -85,9 +103,11 @@ export class PatientBillEntryComponent {
 
   private editDataForm() {
     this.formGroup.controls['pbid'].setValue(this.dataSource?.pbid);
-    this.formGroup.controls['patientId'].setValue(this.patientId);
+    this.formGroup.controls['patientid'].setValue(this.patientId);
     this.formGroup.controls['bookingId'].setValue(this.bookingId);
-    this.formGroup.controls['entitytype'].setValue(this.dataSource?.entitytype);
+    this.defaultSelectedEntityType = this.dataSource?.etid;
+    this.selectedBillEntityType = this.billEntityTypes?.find(x => x?.etid === this.dataSource?.etid);
+    this.formGroup.controls['etid'].setValue(this.dataSource?.etid);
     this.formGroup.controls['quantity'].setValue(this.dataSource?.quantity);
     this.formGroup.controls['price'].setValue(this.dataSource?.price);
     this.formGroup.controls['discountAmount'].setValue(this.dataSource?.discountAmount);

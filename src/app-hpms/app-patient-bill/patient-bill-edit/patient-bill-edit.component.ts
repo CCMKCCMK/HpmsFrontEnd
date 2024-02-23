@@ -27,7 +27,7 @@ export class PatientBillEditComponent implements OnInit {
   }
   @Input() set bookingId(value: number) {
     this._bookingId = value;
-    this.loadItemsOnInit();
+    this.initilize();
   }
   @Input() set appointmentDate(value: any) {
     this._appointmentDate = value;
@@ -50,9 +50,7 @@ export class PatientBillEditComponent implements OnInit {
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientIntrimReport);
   }
-  ngOnInit(): void {
-    this.loadBillEntityTypes();
-  }
+  ngOnInit(): void {}
   addItem() {
     this.patientIntrimBill = <PatientIntrimBill>{};
     this._displayModal = true;
@@ -66,6 +64,9 @@ export class PatientBillEditComponent implements OnInit {
     this.patientIntrimBill = patientIntrimBill;
     this._displayModal = false;
     this.updateRowItem();
+  }
+  onModalClose($event) {
+    this._displayModal = false;
   }
   deleteItem($index) {
     if ($index > -1) {
@@ -145,16 +146,24 @@ export class PatientBillEditComponent implements OnInit {
     }
     this.resetItemProps();
   }
+  private initilize() {
+    this.loadBillEntityTypes()
+      .pipe(concatMap(() => this.loadItemsOnInit()))
+      .subscribe();
+  }
   private loadItemsOnInit() {
-    this.patientIntrimBillService.getAll(this._patientId, this._bookingId).subscribe(response => {
-      if (response?.length > 0) {
-        this.patientIntrimBills = response;
-        this.patientIntrimBills.forEach(item => {
-          const entity = this.getEntityType(item?.etid);
-          item['entitytype'] = entity?.entitytype;
-        });
-      }
-    });
+    return this.patientIntrimBillService.getAll(this._patientId, this._bookingId).pipe(
+      tap(response => {
+        if (response?.length > 0) {
+          this.patientIntrimBills = response;
+          this.patientIntrimBills.forEach(item => {
+            const entity = this.getEntityType(item?.etid);
+            item['entitytype'] = entity?.entitytype;
+            item['price'] = entity?.charge;
+          });
+        }
+      })
+    );
   }
   private getEntityType(etId: number) {
     const entity = this.billEntityTypes?.find(x => x?.etid === etId);

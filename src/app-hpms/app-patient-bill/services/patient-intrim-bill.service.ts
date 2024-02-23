@@ -74,7 +74,13 @@ export class PatientIntrimBillService {
       })
     );
   }
-
+  isValidBillItem(billItem): boolean {
+    if (billItem !== undefined && billItem !== null) {
+      return true;
+    }
+    this.snackBarService.infoNotification('', 'Please select item for billing');
+    return false;
+  }
   getExcelConfig(columns: GridColumns[], data: any[], title = ''): ExcelConfig {
     const excelConfig: ExcelConfig = <ExcelConfig>{};
     const displayHeaders = columns.map(a => a.displayName);
