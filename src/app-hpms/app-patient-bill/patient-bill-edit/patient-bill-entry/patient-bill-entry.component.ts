@@ -22,7 +22,7 @@ export class PatientBillEntryComponent {
     this._dataSource = data;
     this.initilizeForm();
   }
-  @Output() closeEdit = new EventEmitter<PatientIntrimBill>();
+  @Output() closeOnEdit = new EventEmitter();
   formGroup: UntypedFormGroup;
   selectedBillEntityType: BillEntityType;
   defaultSelectedEntityType: number;
@@ -40,6 +40,7 @@ export class PatientBillEntryComponent {
     }
     data.patientid = this.patientId;
     data.bookingId = this.bookingId;
+    data['entitytype'] = this.selectedBillEntityType?.entitytype;
     data.bookingdate = this.appointmentDate;
     data.etid = this.selectedBillEntityType?.etid || this.dataSource?.etid;
     if (!this.formGroup.valid || !this.patientIntrimBillService.isValidBillItem(this.formGroup.controls['etid']?.valid)) {
@@ -47,8 +48,7 @@ export class PatientBillEntryComponent {
     }
     this.patientIntrimBillService.save(data).subscribe(pbid => {
       data.pbid = pbid;
-      this.dataSource = data;
-      this.closeEdit.emit(this.dataSource);
+      this.closeOnEdit.emit(data);
     });
   }
   OnSelectedEntityChange($event: BillEntityType) {
@@ -69,9 +69,10 @@ export class PatientBillEntryComponent {
     const amount = this.formGroup.controls['amount']?.value;
     const paidAmount = this.formGroup.controls['paidAmount']?.value;
     const paidBalance = parseFloat(paidAmount) - parseFloat(amount);
-    return !paidBalance || paidBalance < 0
-      ? 'Remaining amount to be paid : ' + Math.abs(paidBalance)
-      : 'Remaining balance : ' + paidBalance;
+    if (!paidBalance || isNaN(paidBalance)) {
+      return '';
+    }
+    return paidBalance < 0 ? 'Remaining amount to be paid : ' + Math.abs(paidBalance) : 'Remaining balance : ' + paidBalance;
   }
   get loadForm(): boolean {
     return this._loadForm;

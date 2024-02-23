@@ -60,10 +60,12 @@ export class PatientBillEditComponent implements OnInit {
     this._displayModal = true;
   }
 
-  closeOnEdit(patientIntrimBill: PatientIntrimBill) {
-    this.patientIntrimBill = patientIntrimBill;
-    this._displayModal = false;
-    this.updateRowItem();
+  closeOnEdit($event: PatientIntrimBill) {
+    if ($event) {
+      this.patientIntrimBill = $event;
+      this._displayModal = false;
+      this.updateRowItem();
+    }
   }
   onModalClose($event) {
     this._displayModal = false;
@@ -139,10 +141,18 @@ export class PatientBillEditComponent implements OnInit {
     const bookingDate = this.fieldHelperService.formatDateValue(item.bookingdate);
     const currentAppointmentDate = this.fieldHelperService.formatDateValue(this._appointmentDate);
     if (bookingDate === currentAppointmentDate) {
-      item.quantity += this.patientIntrimBill?.quantity;
-      item.amount += this.patientIntrimBill?.amount;
-      item.paidAmount += this.patientIntrimBill?.paidAmount;
-      item.discountAmount += this.patientIntrimBill?.discountAmount;
+      if (item.quantity !== this.patientIntrimBill.quantity) {
+        item.quantity += this.patientIntrimBill?.quantity;
+      }
+      if (item.amount !== this.patientIntrimBill.amount) {
+        item.amount += this.patientIntrimBill?.amount;
+      }
+      if (item.paidAmount !== this.patientIntrimBill.paidAmount) {
+        item.paidAmount += this.patientIntrimBill?.paidAmount;
+      }
+      if (item.discountAmount !== this.patientIntrimBill.discountAmount) {
+        item.discountAmount += this.patientIntrimBill?.discountAmount;
+      }
     }
     this.resetItemProps();
   }

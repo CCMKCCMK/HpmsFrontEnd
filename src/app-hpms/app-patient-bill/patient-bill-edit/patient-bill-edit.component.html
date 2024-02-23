@@ -78,5 +78,5 @@
     (onModalClose)="onModalClose($event)">
     <hpms-patient-bill-entry [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate"
         [billEntityTypes]="billEntityTypes" [dataSource]="patientIntrimBill"
-        (closeOnEdit)="closeOnEdit(data)"></hpms-patient-bill-entry>
+        (closeOnEdit)="closeOnEdit($event)"></hpms-patient-bill-entry>
 </hpms-sliding-modal>
