@@ -27,7 +27,7 @@ import { MedicalSalesDetailService } from './services/medical-sales-detail.servi
   providers: [MedicalBillService, PharmacyManagementService, MedicalBillPrintHelperService]
 })
 export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
-  @Input() fromBooking: Boolean = false;
+  @Input() fromBooking: boolean = false;
   @Input() set patientId(value: number) {
     if (value) {
       this._patientId = value;
@@ -157,12 +157,15 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
         filter(response => response && response.length > 0),
         tap(response => {
           this.editItem.allDrugs = response;
+          this.medicalSalesDetailService.medicalBillDetails = this.editItem;
         }),
         delay(300)
       )
       .subscribe(() => {
-        this.medicalSalesDetailService.medicalBillDetails = this.editItem;
-        this.router.navigate(['billingHome/medicalBilling', this.editItem?.billId || 0]);
+        this._showBill = this.fromBooking;
+        if (!this.fromBooking) {
+          this.router.navigate(['billingHome/medicalBilling', this.editItem?.billId || 0]);
+        }
       });
   }
   get patientId(): number {
@@ -170,6 +173,9 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
   get isFromPatientDetails() {
     return Boolean(this._patientId) && this._patientId > 0;
+  }
+  get showBill(): boolean {
+    return this._showBill;
   }
   onModalClose($event) {
     this._showBill = false;

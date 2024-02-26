@@ -43,6 +43,11 @@
     </div>
   </div>
 </div>
+<hpms-sliding-modal [displayModal]="showBill" [modalId]="'mbillModel'" [modalTitle]="'Medical Bill'"
+  [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+  <hpms-medical-bill *ngIf="showBill" [fromBooking]="false" [dataSource]="editItem" [patientId]="patientId"
+    [patientName]="patientName" (closeEdit)="onModalClose($event)"></hpms-medical-bill>
+</hpms-sliding-modal>
 <hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'thermalPrintBillModel'"
   [modalTitle]="'Thermal Bill Print'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
   <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"

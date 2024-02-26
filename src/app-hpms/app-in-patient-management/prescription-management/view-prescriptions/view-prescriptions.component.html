@@ -41,6 +41,12 @@
     </div>
   </div>
 </div>
+<hpms-sliding-modal [displayModal]="showPrescriptionModal" [modalId]="'prescriptionModal'" [modalTitle]="'Prescription'"
+  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
+  <hpms-prescription *ngIf="showPrescriptionModal" [fromBooking]="true" [patientId]="patientId"
+    [doctorName]="doctorName" [dataSource]="editPrescription" [fromPrescription]="true"
+    (closeEdit)="onModalClose($event)"></hpms-prescription>
+</hpms-sliding-modal>
 <hpms-sliding-modal [displayModal]="showMedicalBill" [modalId]="'mbillModel'" [modalTitle]="'Medical Bill'"
   [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
   <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" [fromPrescription]="true"

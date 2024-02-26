@@ -35,11 +35,12 @@ export class PrescriptionComponent implements OnInit {
   }
   @Input() set doctorName(value: string) {
     this.editPrescription['doctorName'] = value;
-    this.setSelectedItemsOnLoad();
   }
 
   @Input() set dataSource(value: DoctorsPrescription) {
-    this.editPrescription = value;
+    if (!this.editPrescription) {
+      this.editPrescription = value;
+    }
     this.allDrugs = value?.allDrugs;
     this.allFrequency = value?.allFrequency;
   }
@@ -98,7 +99,7 @@ export class PrescriptionComponent implements OnInit {
   }
   ngOnInit() {
     const bookingId = parseInt(this.activatedRoute.snapshot.paramMap.get('bookingId'));
-    if (bookingId) {
+    if (!this.fromBooking && bookingId) {
       this.selectedPatientValue = this.patientAppointmentDetailService.patientAppointmentData?.patientid;
       this.editPrescription = this.patientAppointmentDetailService.doctorsPrescription;
       this.editPrescription['doctorName'] = this.patientAppointmentDetailService?.patientAppointmentData.doctortoconsult;

@@ -31,6 +31,7 @@ import { MedicalSalesDetailService } from '../services/medical-sales-detail.serv
 export class MedicalBillComponent implements OnInit {
   @Input() patientId: number;
   @Input() patientName: string;
+  @Input() fromBooking: boolean;
   @Input() set fromPrescription(value: boolean) {
     this._fromPrescription = value;
   }
@@ -76,18 +77,18 @@ export class MedicalBillComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.createForm();
+    this.loadDropdowns();
     const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
-    if (id === 0 || id > 0) {
+    if ((!this.fromBooking && id === 0) || id > 0) {
       this.editItem = this.medicalSalesDetailService.medicalBillDetails;
       this.allDrugs = this.editItem?.allDrugs;
-      this.createForm();
-      this.loadDropdowns();
     }
   }
   loadDropdowns() {
     this.isDetailsLoaded = false;
     this.loadMedicalBillById().subscribe(responses => {
-      const isEdit = this.editItem && this.editItem.hasOwnProperty('billId') && this.editItem.billId > 0;
+      const isEdit = this.editItem && this.editItem.hasOwnProperty('billId') && this.editItem?.billId > 0;
       this.isDetailsLoaded = !isEdit;
       if (isEdit) {
         this.editItem.medicalBillingDetails = responses ? responses : [];

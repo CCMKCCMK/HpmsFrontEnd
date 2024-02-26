@@ -12,7 +12,6 @@ import { forkJoin } from 'rxjs';
 import { Extension } from '@shared/extensions/extension';
 import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
-import { FieldHelperService } from '@shared/services/field-helper.service';
 import { PrescriptionPrintHelperService } from './services/prescription-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { HelperService } from '@shared/services/helper.service';
@@ -30,7 +29,7 @@ import { Router } from '@angular/router';
   providers: [PrescriptionService, MedicalBillService, PrescriptionPrintHelperService]
 })
 export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
-  @Input() fromBooking: Boolean = false;
+  @Input() fromBooking: boolean = false;
   @Input() patientName: string;
   @Input() doctorName: string;
   @Input() set patientId(value: number) {
@@ -49,6 +48,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   medicalBillData: MedicalBilling = <MedicalBilling>{};
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.createdDate;
   private _showMedicalBill = false;
+  private _showPrescriptionModal = false;
   private _modalId = '';
   private _patientId: number;
 
@@ -132,14 +132,18 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
           this.openNewPrescription(response);
         })
       )
-      .subscribe();
+      .subscribe(() => (this._showPrescriptionModal = this.fromBooking));
   }
   openNewDrugFrequency() {
     this._modalId = '';
     this.openModal('frequencyModal');
   }
+
   get showMedicalBill() {
     return this._showMedicalBill;
+  }
+  get showPrescriptionModal() {
+    return this._showPrescriptionModal;
   }
   get modalId() {
     return this._modalId;
@@ -150,6 +154,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
   onModalClose($event) {
     this._modalId = '';
     this._showMedicalBill = false;
+    this._showPrescriptionModal = false;
     if ($event?.id === 'prescriptionModal') {
       this.loadPrescription();
     }
@@ -182,7 +187,9 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     this.editPrescription.allDrugs = response[0];
     this.editPrescription.allFrequency = response[1];
     this.patientAppointmentDetailService.doctorsPrescription = this.editPrescription;
-    this.router.navigate(['patientHome/prescription', this.editPrescription?.bookingid || 0]);
+    if (!this.fromBooking) {
+      this.router.navigate(['patientHome/prescription', this.editPrescription?.bookingid || 0]);
+    }
   }
 
   private openMedicalBill() {
