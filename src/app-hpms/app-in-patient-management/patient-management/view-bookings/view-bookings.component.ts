@@ -173,6 +173,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
         return;
       }
       case BookingConstants.action.edit:
+        if (this.isInPatient && this.bookingService.isPatientAlreadyDischarged(this.editPatient)) {
+          break;
+        }
         this.openDialog(false);
         break;
       case ContextMenuConstants.Ids.PatientHistory:

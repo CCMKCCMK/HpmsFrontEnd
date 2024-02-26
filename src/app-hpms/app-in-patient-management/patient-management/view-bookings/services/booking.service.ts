@@ -89,6 +89,16 @@ export class BookingService {
       })
     );
   }
+  isPatientAlreadyDischarged(patientBooking: PatientBooking): boolean {
+    if ((patientBooking && patientBooking.bookingstatus === BookingStatus.Discharged) || patientBooking?.dischargedate != null) {
+      this.snackBarService.infoNotification(
+        'Booking Non Editable',
+        `Unable to edit patient booking. Patient "${patientBooking.patientName}" already discharged on ${patientBooking.dischargedate}.`
+      );
+      return true;
+    }
+    return false;
+  }
   getGridSettings() {
     return this.baseService.getJson(ApiUrl.gridSettings).pipe(
       map(response => {

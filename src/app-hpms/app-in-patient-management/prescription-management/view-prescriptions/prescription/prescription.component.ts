@@ -67,7 +67,6 @@ export class PrescriptionComponent implements OnInit {
   quantity: number = 0;
   instructions: string;
   private selectedDrug: InvoiceDropDown;
-  private _modalId;
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilder: UntypedFormBuilder,
@@ -198,17 +197,6 @@ export class PrescriptionComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
-  get modalId() {
-    return this._modalId;
-  }
-  onModalClose() {
-    this._modalId = '';
-  }
-
-  openNewDrugFrequency() {
-    this._modalId = '';
-    this.openModal('frequencyModal');
-  }
   OnSelectedPatientChange($event: PatientDropdown) {
     if ($event) {
       this.selectedPatientValue = $event.value;
@@ -290,11 +278,6 @@ export class PrescriptionComponent implements OnInit {
       }
     }
     return this.formGroup.valid && this.displayRowList && isValidItem ? undefined : 'disabled';
-  }
-  private openModal(modalId: string) {
-    setTimeout(() => {
-      this._modalId = modalId;
-    }, 300);
   }
   private resetEntryAfterAdd() {
     this.quantity = 0;
