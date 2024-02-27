@@ -22,6 +22,7 @@ export const ContextMenuConstants = {
     GenerateLaboratoryBillTemplate: 'GenerateLaboratoryBillTemplate',
     DownloadFile: 'DownloadFile',
     ThermalPrint: 'ThermalPrint',
+    View_EditDischargeBill: 'View/Edit Discharge Bill',
     MoveMedicineToPharmacy: 'MoveMedicineToPharmacy',
     ItemDetails: 'ItemDetails',
     WardDetails: 'WardDetails'

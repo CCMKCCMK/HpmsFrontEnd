@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { DischargeBillMaster } from '../model/discharge-bill-master.model';
 import { DischargeBillMasterService } from '../service/discharge-bill-master.service';
@@ -31,10 +30,8 @@ export class EditDischargeBillMasterComponent implements OnInit {
   }
   private _patientId: number;
   private _bookingId: number;
-  private _displayDetails: boolean;
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
-    private router: Router,
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private dischargeBillMasterService: DischargeBillMasterService,
@@ -49,12 +46,13 @@ export class EditDischargeBillMasterComponent implements OnInit {
     return this._bookingId;
   }
   ngOnInit(): void {
-    this._displayDetails = false;
     this.createForm();
     this.loadDefaults();
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getDischargeBillMaster();
+    this.formGroup.controls['patientId'].setValue(this.patientId);
+    this.formGroup.controls['bookingId'].setValue(this.bookingId);
   }
   billDateChange($event) {
     if (this.formGroup?.controls) {
@@ -63,8 +61,6 @@ export class EditDischargeBillMasterComponent implements OnInit {
   }
   editDataForm() {
     this.formGroup.controls['id'].setValue(this.data?.id);
-    this.formGroup.controls['patientId'].setValue(this.patientId);
-    this.formGroup.controls['bookingId'].setValue(this.data?.bookingId);
     this.formGroup.controls['insuranceProvider'].setValue(this.data?.insuranceProvider);
     this.formGroup.controls['insuranceProviderContact'].setValue(this.data?.insuranceProviderContact);
     this.formGroup.controls['insuranceRefNumber'].setValue(this.data?.insuranceRefNumber);
@@ -101,12 +97,12 @@ export class EditDischargeBillMasterComponent implements OnInit {
     }
     this.dischargeBillMasterService.save(data).subscribe(id => {
       data.id = id;
+      this.data = data;
       this.redirectToDetails();
     });
   }
 
   private loadDefaults() {
-    this._displayDetails = true;
     if (this.data?.id > 0) {
       this.editDataForm();
     }

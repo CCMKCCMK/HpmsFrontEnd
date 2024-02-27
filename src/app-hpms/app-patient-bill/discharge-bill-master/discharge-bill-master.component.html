@@ -28,6 +28,7 @@
     </div>
 </div>
 <hpms-sliding-modal *ngIf="displayModal" [modalId]="'dischargeBills'" [displayModal]="displayModal"
-    [modalTitle]="'Discharge Order'" [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
-    <hpms-patient-bill-entry [dataSource]="editData"></hpms-patient-bill-entry>
+    [modalTitle]="'Discharge Bill'" [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
+    <hpms-edit-discharge-bill-master [dataSource]="editData" [patientId]="patientId"
+        [bookingId]="bookingId"></hpms-edit-discharge-bill-master>
 </hpms-sliding-modal>

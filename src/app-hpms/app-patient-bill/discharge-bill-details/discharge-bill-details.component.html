@@ -3,7 +3,7 @@
         <div class="card">
             <h3 class="card-header">Discharge Bill </h3>
             <div class="card-block">
-                <div class="clr-row">
+                <div class="clr-row" *ngIf="hasMasterDetails">
 
                     <div class="clr-col-md-4">
                         <table class="table table-compact">
@@ -90,8 +90,7 @@
                                 </tr>
                             </thead>
                             <tbody *ngIf="loadGridData">
-                                <tr *ngFor="let item of dcBillDetails"
-                                    [ngClass]="item.isMovedToReceipt?'approved-bg':'draft-bg'">
+                                <tr *ngFor="let item of dcBillDetails">
                                     <td class="sorting_disabled" rowspan="1" colspan="1" aria-label="Actions"
                                         style="width: 2rem">
                                         <div class="btn-group btn-primary-outline">

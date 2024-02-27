@@ -556,7 +556,7 @@ export const ApiUrl = {
     dischargeBillMaster: {
       save: 'DischargeBillMaster/save',
       get: 'DischargeBillMaster/get/',
-      getAll: 'DischargeBillMaster/billReport/{filterBy}?value=',
+      getAll: 'DischargeBillMaster/all/{filterBy}?value=',
       delete: 'DischargeBillMaster/delete/'
     },
     dischargeBillDetails: {

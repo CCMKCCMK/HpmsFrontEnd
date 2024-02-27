@@ -55,7 +55,7 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       billName: ['', [Validators.required]],
       contact: ['', [Validators.required]],
-      discountAmount: [0],
+      discounPercentage: [0],
       paidAmount: [0, [Validators.required]],
       medicalBillingDetails: this.formBuilder.array([])
     });

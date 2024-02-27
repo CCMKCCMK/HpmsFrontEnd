@@ -33,6 +33,12 @@ export class HpmsContextMenuService {
         text: 'Print Token',
         title: 'Print Token',
         id: ContextMenuConstants.Ids.ThermalPrint
+      },
+      {
+        icon: 'view-columns',
+        text: 'View/Edit Discharge Bill',
+        title: 'View/Edit Discharge Bill',
+        id: ContextMenuConstants.Ids.View_EditDischargeBill
       }
     ];
     return contextMenu;

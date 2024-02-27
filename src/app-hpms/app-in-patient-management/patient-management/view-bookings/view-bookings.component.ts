@@ -17,11 +17,12 @@ import { PatientCardPrintHelperService } from '../patient-registration/services/
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { PatientAppointmentDetailService } from '../patient-appointment-detail.service';
 import { Router } from '@angular/router';
+import { DischargeBillValidationService } from './services/discharge-bill-validation.service';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
   styleUrls: ['./view-bookings.component.scss'],
-  providers: [BookingService, PatientCardPrintHelperService]
+  providers: [BookingService, PatientCardPrintHelperService, DischargeBillValidationService]
 })
 export class ViewBookingsComponent extends BaseFields implements OnInit {
   allPatientDetails: PatientBooking[] = [];
@@ -42,7 +43,8 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     private confirmDialogService: ConfirmDialogService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
     private router: Router,
-    private patientAppointmentDetailService: PatientAppointmentDetailService
+    private patientAppointmentDetailService: PatientAppointmentDetailService,
+    private dischargeBillValidationService: DischargeBillValidationService
   ) {
     super();
   }
@@ -136,7 +138,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.loadPatientBooking();
   }
   private loadDefaults() {
-    this.contextMenuItems = this.hpmsContextMenuService.PatientBooking;
+    this.contextMenuItems = !this.isInPatient
+      ? this.hpmsContextMenuService.PatientBooking?.filter(x => x.id !== ContextMenuConstants.Ids.View_EditDischargeBill)
+      : this.hpmsContextMenuService.PatientBooking;
     this.selectedAppointmentDate = this.filterValue;
     let filterList = InPatientSearchFilters;
     if (!this.isInPatient) {
@@ -185,7 +189,15 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
         this.openUpdateBookingStatus();
         break;
       case ContextMenuConstants.Ids.ThermalPrint:
+        if (this.isInPatient && this.bookingService.isPatientAlreadyDischarged(this.editPatient)) {
+          break;
+        }
         this.printToken();
+        break;
+      case ContextMenuConstants.Ids.View_EditDischargeBill:
+        if (this.bookingService.isPatientAlreadyDischarged(this.editPatient)) {
+          this.dischargeBillValidationService.redirectToDischargeBill(this.editPatient?.patientid, this.editPatient?.bookingid);
+        }
         break;
     }
   }

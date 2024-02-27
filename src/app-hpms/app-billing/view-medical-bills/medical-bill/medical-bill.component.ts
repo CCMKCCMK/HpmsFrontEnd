@@ -55,8 +55,8 @@ export class MedicalBillComponent implements OnInit {
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   isDetailsLoaded = false;
   quantity: number = 0;
-  discountAmount: number = 0;
   itemCost: number = 0;
+  itemDiscountCost: number = 0;
   private selectedDrug: InvoiceDropDown;
   private _fromPrescription = false;
   private _showThermalPrint = false;
@@ -104,6 +104,7 @@ export class MedicalBillComponent implements OnInit {
     this.formGroup.controls['billName'].setValue(this.editItem.billName ? this.editItem.billName.toString() : '');
     this.formGroup.controls['contact'].setValue(this.editItem.contact ? this.editItem.contact.toString() : '');
     this.formGroup.controls['paidAmount'].setValue(this.editItem?.paidAmount);
+    this.formGroup.controls['discounPercentage'].setValue(this.editItem?.discountAmount);
     const medicalBillDetails = this.editItem.medicalBillingDetails;
     if (medicalBillDetails && medicalBillDetails.length === 0) {
       return;
@@ -156,14 +157,19 @@ export class MedicalBillComponent implements OnInit {
       return;
     }
     this.drugsService.validateAddNewDrug(this.selectedDrug?.id, this.quantity).subscribe(() => {
-      this.quantity = 0;
-      this.discountAmount = 0;
       this.addNewRow();
+      this.quantity = 0;
     });
   }
   calculateMedicinePrice() {
     if (this.selectedDrug?.sellingPrice && this.quantity > 0) {
-      this.itemCost = this.selectedDrug?.sellingPrice * this.quantity;
+      let price = this.selectedDrug?.sellingPrice * this.quantity;
+      const discounPercentage = this.formGroup.controls['discounPercentage']?.value;
+      if (discounPercentage > 0) {
+        this.itemDiscountCost = (price * discounPercentage) / 100;
+        price = price - this.itemDiscountCost;
+      }
+      this.itemCost = price;
     }
   }
 
@@ -186,12 +192,29 @@ export class MedicalBillComponent implements OnInit {
       return;
     }
 
-    const price = drugDetail[0].sellingPrice * quantityValue;
+    let price = drugDetail[0].sellingPrice * quantityValue;
+    const discounPercentage = this.formGroup.controls['discounPercentage']?.value;
+    if (discounPercentage > 0) {
+      this.itemDiscountCost = (price * discounPercentage) / 100;
+      price = price - this.itemDiscountCost;
+    }
+    this.itemCost = price;
     this.medicalBillingDetails.controls[pointIndex]['controls'].itemCost.setValue(price);
+    this.medicalBillingDetails.controls[pointIndex]['controls'].discountAmount.setValue(this.itemDiscountCost);
   }
   deleteRowItem(index) {
     this.medicalBillingDetails.removeAt(index);
   }
+
+  get balanceAmountText(): string {
+    const paidAmount = this.formGroup.controls['paidAmount']?.value;
+    const paidBalance = parseFloat(paidAmount) - this.billTotal;
+    if (!paidBalance || isNaN(paidBalance)) {
+      return '';
+    }
+    return paidBalance < 0 ? 'Remaining amount to be paid : ' + Math.abs(paidBalance) : 'Remaining balance : ' + paidBalance;
+  }
+
   get medicalBillingDetails() {
     return this.formGroup.get('medicalBillingDetails') as UntypedFormArray;
   }
@@ -211,10 +234,11 @@ export class MedicalBillComponent implements OnInit {
   }
   onSubmit(medicalBill: MedicalBilling) {
     medicalBill.createdDate = medicalBill.billDate = new Date();
-    if (this.editItem !== undefined && this.editItem.isEdit) {
+    if (this.editItem?.billId > 0) {
       medicalBill.isEdit = this.editItem.isEdit;
       medicalBill.billId = this.editItem.billId;
     }
+    medicalBill.discountAmount = this.formGroup.controls['discounPercentage']?.value;
     if (!this.formGroup.valid) {
       return;
     }
@@ -282,7 +306,7 @@ export class MedicalBillComponent implements OnInit {
         drugId: [this.selectedDrug?.id, [Validators.required]],
         quantity: [this.quantity, [Validators.required, Validators.min(1)]],
         itemCost: [this.itemCost, [Validators.required]],
-        discountAmount: [this.discountAmount]
+        discountAmount: [this.itemDiscountCost]
       })
     );
   }

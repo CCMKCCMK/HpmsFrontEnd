@@ -44,7 +44,7 @@ export class DischargeBillMasterService {
     );
   }
   get(id): Observable<DischargeBillMaster> {
-    const url = ApiUrl.PatientBills.dischargeBillMaster.get.replace('{id}', id);
+    const url = ApiUrl.PatientBills.dischargeBillMaster.get + id;
     return this.baseService.get<DischargeBillMaster>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);

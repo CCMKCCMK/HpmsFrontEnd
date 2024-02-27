@@ -8,6 +8,7 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { concatMap, filter } from 'rxjs/operators';
 import { DischargeBillMasterService } from '../discharge-bill-master/service/discharge-bill-master.service';
 import { forkJoin } from 'rxjs';
+import { Extension } from '@shared/extensions/extension';
 
 @Component({
   selector: 'hpms-discharge-bill-details',
@@ -69,6 +70,9 @@ export class DischargeBillDetailsComponent implements OnInit {
     this.displayModal = false;
     this.addItem($event);
   }
+  get hasMasterDetails() {
+    return Boolean(this._dcBillMaster);
+  }
   get loadGridData(): boolean {
     return this.dcBillDetails?.length > 0;
   }
@@ -113,8 +117,8 @@ export class DischargeBillDetailsComponent implements OnInit {
     if (!data || data?.length === 0) {
       return;
     }
-    this._discountvalue = data.reduce((a, b) => a + +b?.discountPercent, 0);
-    this._grandTotal = data.reduce((a, b) => a + +b?.subTotal, 0);
+    this._discountvalue = data?.reduce((a, b) => a + +b?.discountPercent, 0);
+    this._grandTotal = data?.reduce((a, b) => a + +b?.subTotal, 0);
   }
 
   private loadGridList() {
@@ -122,9 +126,11 @@ export class DischargeBillDetailsComponent implements OnInit {
       this.dischargeBillMasterService.get(this.masterId),
       this.dischargeBillDetailService.getAll(parseInt(this.masterId))
     ]).subscribe(responses => {
-      this._dcBillMaster = responses[0];
-      this.dcBillDetails = responses[1];
-      this.updateFormProps(this.dcBillDetails);
+      this._dcBillMaster = Extension.isValidObject(responses[0]) ? responses[0] : undefined;
+      this.dcBillDetails = Extension.isValidObject(responses[1]) ? responses[1] : [];
+      if (Extension.isValidObject(this.dcBillDetails)) {
+        this.updateFormProps(this.dcBillDetails);
+      }
     });
   }
 }

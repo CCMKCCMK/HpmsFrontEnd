@@ -56,11 +56,11 @@
                     *ngIf="!formGroup.controls['paidAmount'].valid && formGroup.controls['paidAmount'].touched">
                     {{ getErrorMessage() }}
                   </span>
+                  <i *ngIf="balanceAmountText" class="balance-amount-txt"><strong> {{balanceAmountText}}</strong></i>
                 </div>
-                <div class="clr-col-md-6" style="display: none;">
+                <div class="clr-col-md-6">
                   <label>Discount Percentage</label>
-                  <input placeholder="Discount Percentage" type="number" [(ngModel)]="discountAmount"
-                    [ngModelOptions]="{ standalone: true }" />
+                  <input placeholder="Discount %" type="number" formControlName="discounPercentage" />
                 </div>
               </div>
               <div class="clr-row" *ngIf="isDetailsLoaded">
@@ -106,8 +106,9 @@
                         <th class="btn-remove-column" *ngIf="allowBillRowDelete">Action</th>
                         <th class="item-column">Medicine Name</th>
                         <th class="quantity-col">Quantity</th>
-                        <th class="details-input-column-one">Price</th>
+                        <th class="quantity-col">Amount</th>
                         <th class="details-input-column-one">Discount</th>
+                        <th class="details-input-column-one">Total Amount</th>
                       </tr>
                     </thead>
                     <tbody formArrayName="medicalBillingDetails">
@@ -128,10 +129,13 @@
                             formControlName="quantity" />
                         </td>
                         <td class="details-input-column-one">
-                          {{ item?.value['itemCost'] }}
+                          {{ item?.value['itemCost'] +item?.value['discountAmount'] }}
                         </td>
                         <td class="details-input-column-one">
                           {{ item?.value['discountAmount'] }}
+                        </td>
+                        <td class="details-input-column-one">
+                          {{ item?.value['itemCost'] }}
                         </td>
                       </tr>
                     </tbody>

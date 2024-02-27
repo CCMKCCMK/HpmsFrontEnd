@@ -9,6 +9,16 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
+            <label>Bill Date</label>
+        </div>
+        <div class="clr-col-md-8">
+            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="billDate"
+                [placeholder]="'Bill Date'" [selectedDate]="this.data.billDate" (dateChange)="billDateChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
             <label>Insurance Provider</label>
         </div>
         <div class="clr-col-md-8">
@@ -37,16 +47,6 @@
         </div>
         <div class="clr-col-md-8">
             <input placeholder="Insurance Transaction Id" type="text" formControlName="insuranceTransactionId" />
-        </div>
-    </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Bill Date</label>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="billDate"
-                [placeholder]="'Bill Date'" [selectedDate]="this.data.billDate" (dateChange)="billDateChange($event)">
-            </hpms-custom-date-picker>
         </div>
     </div>
     <div class="clr-row" *ngIf="hasBillAmount">

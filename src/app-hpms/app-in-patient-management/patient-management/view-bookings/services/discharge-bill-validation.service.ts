@@ -17,9 +17,8 @@ export class DischargeBillValidationService {
     const isValidDate = this.isValidDate(dischargeDate, appointmentDate);
     return isValidDate;
   }
-  getDischargeBillUrl(patientId: number, bookingId: number): string {
-    const billUrl = `hpmsPatientBill/patientDischargeBill/${patientId}/${bookingId}`;
-    return billUrl;
+  redirectToDischargeBill(patientId: number, bookingId: number): void {
+    this.router.navigate(['hpmsPatientBill/patientDischargeBill', patientId, bookingId]);
   }
   private isValidDate(dischargeDate: string, appointmentDate: string): boolean {
     if (!appointmentDate || !dischargeDate) {

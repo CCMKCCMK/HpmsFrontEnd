@@ -47,7 +47,6 @@ export class OnlineBookingComponent implements OnInit {
   isInPatient: boolean;
   private _showThermalPrint = false;
   private _thermalPrintData: ThermalPrintData;
-  private _bookingSaved: boolean = false;
   constructor(
     private doctorManagementService: DoctorManagementService,
     private bookingService: BookingService,
@@ -98,7 +97,7 @@ export class OnlineBookingComponent implements OnInit {
     });
   }
   editPatientForm() {
-    this._bookingSaved = true;
+    this.setBookignStatus(this.data);
     this.selectedDiseaseValue = this.data?.diseaseid;
     this.selectedDoctorValue = this.data?.doctortoconsult;
     this.selectedBookingValue = this.data?.bookingstatus || undefined;
@@ -129,7 +128,7 @@ export class OnlineBookingComponent implements OnInit {
     return this.data?.bookingid > 0;
   }
   get hasPatientToken(): boolean {
-    return this.data?.bookingid > 0 || this._bookingSaved;
+    return this.data?.bookingid > 0;
   }
 
   getErrorMessage() {
@@ -165,9 +164,6 @@ export class OnlineBookingComponent implements OnInit {
   get getWidth(): any {
     return this.helperService.getWidth;
   }
-  get dischargeBillGenerated() {
-    return this.dischargeBillValidationService.enableEditButton(this.data?.dischargedate, this.data?.appointmentdate);
-  }
   dischargeDateChange($event) {
     this.selectedDischargeDate = $event;
     if (!this.isValidDischargeDate) {
@@ -196,6 +192,7 @@ export class OnlineBookingComponent implements OnInit {
     this._showThermalPrint = false;
   }
   onSubmit(patientBooking: PatientBooking) {
+    this.setBookignStatus(patientBooking);
     if (!this.isValidDischargeDate) {
       return;
     }
@@ -213,13 +210,12 @@ export class OnlineBookingComponent implements OnInit {
     }
     let data = this.data;
     this.bookingService.savePatient(patientBooking).subscribe(savedData => {
-      this._bookingSaved = true;
-      data = savedData;
+      this.data = savedData;
       this.router.navigate(['patientHome/patientBooking', data.bookingid, this.isInPatient]);
     });
   }
-  get dischargeBillUrl() {
-    return this.dischargeBillValidationService.getDischargeBillUrl(this.data?.patientid, this.data?.bookingid);
+  redirectToDischargeBill() {
+    return this.dischargeBillValidationService.redirectToDischargeBill(this.data?.patientid, this.data?.bookingid);
   }
   get hasData() {
     return this.allPatients && this.allPatients.length > 0;
@@ -244,13 +240,16 @@ export class OnlineBookingComponent implements OnInit {
   get thermalPrintData() {
     return this._thermalPrintData;
   }
+  get isDischarged(): boolean {
+    return this.data?.bookingstatus === BookingStatus.Discharged;
+  }
   //Ends Input for patient Intrim Bills
   //Disable tabs based on Patient Type and Bookign Id
   get inPatientSpecific(): boolean {
     return this.isInPatient;
   }
   get disableSubmitButton() {
-    return !this.inPatientSpecific ? false : this.dischargeBillGenerated;
+    return !this.inPatientSpecific ? false : this.isDischarged;
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
   private initializeBookingOnRedirection() {
@@ -266,11 +265,13 @@ export class OnlineBookingComponent implements OnInit {
     this.setPatientToken();
     this.loadDropDowns();
   }
-  private get isValidDischargeDate(): boolean {
-    const bookingStatus = this.formGroup.controls['bookingstatus']?.value;
-    if (!this.inPatientSpecific || (bookingStatus !== BookingStatus.Discharged && !this.selectedDischargeDate)) {
-      return true;
+  private setBookignStatus(patientBooking: PatientBooking) {
+    if (this.isValidDischargeDate) {
+      patientBooking.bookingstatus = BookingStatus.Discharged;
+      this.formGroup.controls['bookingstatus'].setValue(BookingStatus.Discharged);
     }
+  }
+  private get isValidDischargeDate(): boolean {
     const hasValidDischargeDate = this.bookingService.validateDischargeDate(
       this.selectedBookingValue,
       this.selectedAppointmentDate,

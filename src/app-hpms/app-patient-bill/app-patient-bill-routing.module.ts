@@ -2,16 +2,19 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { DischargeBillDetailsComponent } from './discharge-bill-details/discharge-bill-details.component';
 import { DischargeBillMasterComponent } from './discharge-bill-master/discharge-bill-master.component';
+import { PatientBillHomeComponent } from './patient-bill-home/patient-bill-home.component';
 export const appBillRouting: Routes = [
   {
+    path: '',
+    component: PatientBillHomeComponent,
     children: [
+      {
+        path: 'patientDischargeBillDetails/:id',
+        component: DischargeBillDetailsComponent
+      },
       {
         path: 'patientDischargeBill/:patientId/:bookingId',
         component: DischargeBillMasterComponent
-      },
-      {
-        path: 'patientDischargeBillDetails/:id/',
-        component: DischargeBillDetailsComponent
       }
     ]
   }

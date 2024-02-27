@@ -202,12 +202,13 @@
                 shape="floppy"></clr-icon>
               Save</button>
             <button type="button" class="btn btn-primary-outline pull-right" (click)="printToken()"
-              [disabled]="!hasPatientToken">
+              [disabled]="!hasPatientToken || disableSubmitButton ">
               <clr-icon shape="copy"></clr-icon> Print Token
             </button>
-            <a href="{{dischargeBillUrl}}" class="btn btn-primary-outline pull-right" *ngIf="disableSubmitButton">
-              <clr-icon shape="copy"></clr-icon> Generate Discharge Bill
-            </a>
+            <button class="btn btn-primary-outline pull-right" (click)="redirectToDischargeBill()"
+              *ngIf="disableSubmitButton">
+              <clr-icon shape="view-columns"></clr-icon> View/Edit Discharge Bill
+            </button>
           </div>
         </div>
       </form>
