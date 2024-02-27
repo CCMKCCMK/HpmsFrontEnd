@@ -18,10 +18,11 @@ import { tap } from 'rxjs/operators';
   styleUrls: ['./edit-discharge-bill-details.component.scss'],
   providers: [DischargeBillDetailService, BillEntityTypeConfigService]
 })
-export class EditDischargeBillDetailsComponent implements OnInit {
+export class EditDischargeBillDetailsComponent {
   formGroup: UntypedFormGroup;
-  @Input() set data(value: DischargeBillDetails) {
-    this._data = value;
+  @Input() set dataSource(value: DischargeBillDetails) {
+    this._dataSource = value;
+    this.loadDefaults();
   }
 
   @Input() set masterId(value: number) {
@@ -30,7 +31,7 @@ export class EditDischargeBillDetailsComponent implements OnInit {
   @Output() closeEdit = new EventEmitter();
   billEntityTypes: BillEntityType[] = [];
   selectedBillEntityType: BillEntityType;
-  private _data: DischargeBillDetails = <DischargeBillDetails>{};
+  private _dataSource: DischargeBillDetails = <DischargeBillDetails>{};
   private _masterId: number;
   private _displayBillEntity = false;
   constructor(
@@ -42,12 +43,6 @@ export class EditDischargeBillDetailsComponent implements OnInit {
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.dischargeBill);
   }
-
-  ngOnInit(): void {
-    this.createForm();
-    this.loadDefaults();
-  }
-
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getDischargeBillDetails();
   }
@@ -57,20 +52,20 @@ export class EditDischargeBillDetailsComponent implements OnInit {
     }
   }
   editDataForm() {
-    this.formGroup.controls['id'].setValue(this.data?.id);
-    this.formGroup.controls['itemDate'].setValue(this.fieldHelperService.formatDateValue(this.data?.itemDate));
-    this.formGroup.controls['masterId'].setValue(this.data?.masterId);
-    this.formGroup.controls['particulars'].setValue(this.data?.particulars);
-    this.formGroup.controls['discountPercent'].setValue(this.data?.discountPercent);
-    this.formGroup.controls['quantity'].setValue(this.data?.quantity);
-    this.formGroup.controls['rate'].setValue(this.data?.rate);
-    this.formGroup.controls['subTotal'].setValue(this.data?.subTotal);
+    this.formGroup.controls['id'].setValue(this.dataSource?.id);
+    this.formGroup.controls['itemDate'].setValue(this.fieldHelperService.formatDateValue(this.dataSource?.itemDate));
+    this.formGroup.controls['masterId'].setValue(this.dataSource?.masterId);
+    this.formGroup.controls['particulars'].setValue(this.dataSource?.particulars);
+    this.formGroup.controls['discountPercent'].setValue(this.dataSource?.discountPercent);
+    this.formGroup.controls['quantity'].setValue(this.dataSource?.quantity);
+    this.formGroup.controls['rate'].setValue(this.dataSource?.rate);
+    this.formGroup.controls['subTotal'].setValue(this.dataSource?.subTotal);
   }
   displayDiagnosis($event) {
     const value = $event?.target?.checked;
     this._displayBillEntity = value;
     if (value) {
-      this.loadBillEntityTypes();
+      this.loadBillEntityTypes().subscribe();
     }
   }
 
@@ -84,19 +79,19 @@ export class EditDischargeBillDetailsComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
-  get data(): DischargeBillDetails {
-    return this._data;
+  get dataSource(): DischargeBillDetails {
+    return this._dataSource;
   }
   get displayBillEntityCss(): string {
     return this._displayBillEntity ? 'display-bill-entity' : 'hide-bill-entity';
   }
 
-  get disableRate(): boolean {
+  get disableByEntity(): boolean {
     return this._displayBillEntity ? true : false;
   }
   onSubmit(data: DischargeBillDetails) {
-    if (this.data?.id > 0) {
-      data.id = this.data.id;
+    if (this.dataSource?.id > 0) {
+      data.id = this.dataSource.id;
     }
     data.subTotal = this.subTotal;
     data.masterId = this._masterId;
@@ -128,9 +123,8 @@ export class EditDischargeBillDetailsComponent implements OnInit {
     }
   }
   private loadDefaults() {
-    if (this.data?.id > 0) {
-      this.editDataForm();
-    }
+    this.createForm();
+    this.editDataForm();
   }
   private loadBillEntityTypes() {
     if (this.billEntityTypes?.length > 0) {

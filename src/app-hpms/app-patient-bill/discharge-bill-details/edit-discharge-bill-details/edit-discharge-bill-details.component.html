@@ -15,7 +15,7 @@
             <input type="checkbox" name="displayDiagnosis" (change)="displayDiagnosis($event)" />
         </div>
     </div>
-    <div class="clr-row" [class]="displayBillEntityCss">
+    <div class="clr-row" *ngIf="disableByEntity">
         <div class="clr-col-md-4">
             <label>Diagnosis</label>
         </div>
@@ -31,7 +31,7 @@
             <label>Particulars</label>
         </div>
         <div class="clr-col-md-8">
-            <input placeholder="Particulars" type="text" formControlName="particulars" />
+            <input placeholder="Particulars" [readonly]="disableByEntity" type="text" formControlName="particulars" />
         </div>
     </div>
     <div class="clr-row">
@@ -40,7 +40,7 @@
         </div>
         <div class="clr-col-md-8">
             <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="itemDate"
-                [placeholder]="'Item Date'" [selectedDate]="data.itemDate" (dateChange)="itemDateChange($event)">
+                [placeholder]="'Item Date'" [selectedDate]="dataSource.itemDate" (dateChange)="itemDateChange($event)">
             </hpms-custom-date-picker>
         </div>
     </div>
@@ -59,7 +59,7 @@
             <label>Price</label>
         </div>
         <div class="clr-col-md-8">
-            <input placeholder="Price" type="number" [readonly]="disableRate" formControlName="rate" />
+            <input placeholder="Price" type="number" [readonly]="disableByEntity" formControlName="rate" />
         </div>
     </div>
     <div class="clr-row">
