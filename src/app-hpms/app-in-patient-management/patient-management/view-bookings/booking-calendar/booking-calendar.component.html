@@ -2,19 +2,19 @@
   <div class="clr-row text-center">
     <div class="clr-col-md-4">
       <div class="btn-group">
-        <div class="btn btn-info-outline" mwlCalendarPreviousView [view]="calendarView" [(viewDate)]="viewDate"
+        <div class="btn btn-info-outline" mwlCalendarPreviousView [view]="calendarView" [(viewDate)]="calendarViewDate"
           (viewDateChange)="closeOpenMonthViewDay($event)">
           Previous
         </div>
-        <div class="btn btn-outline-secondary" mwlCalendarToday [(viewDate)]="viewDate">Today</div>
-        <div class="btn btn-info-outline" mwlCalendarNextView [view]="calendarView" [(viewDate)]="viewDate"
+        <div class="btn btn-outline-secondary" mwlCalendarToday [(viewDate)]="calendarViewDate">Today</div>
+        <div class="btn btn-info-outline" mwlCalendarNextView [view]="calendarView" [(viewDate)]="calendarViewDate"
           (viewDateChange)="closeOpenMonthViewDay($event)">
           Next
         </div>
       </div>
     </div>
     <div class="clr-col-md-4">
-      <h3>{{ viewDate | calendarDate: calendarView + 'ViewTitle':'en' }}</h3>
+      <h3>{{ calendarViewDate | calendarDate: calendarView + 'ViewTitle':'en' }}</h3>
     </div>
     <div class="clr-col-md-4">
       <div class="btn-group">
@@ -31,15 +31,15 @@
   </div>
   <br />
   <div [ngSwitch]="calendarView">
-    <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="events"
+    <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="calendarViewDate" [events]="events"
       [refresh]="refreshCalendar" [activeDayIsOpen]="activeDayIsOpen" (dayClicked)="dayClicked($event.day)"
       (eventClicked)="handleEvent('Clicked', $event.event)" (eventTimesChanged)="eventTimesChanged($event)">
     </mwl-calendar-month-view>
-    <mwl-calendar-week-view *ngSwitchCase="CalendarView.Week" [viewDate]="viewDate" [events]="events"
+    <mwl-calendar-week-view *ngSwitchCase="CalendarView.Week" [viewDate]="calendarViewDate" [events]="events"
       [refresh]="refreshCalendar" (eventClicked)="handleEvent('Clicked', $event.event)"
       (eventTimesChanged)="eventTimesChanged($event)">
     </mwl-calendar-week-view>
-    <mwl-calendar-day-view *ngSwitchCase="CalendarView.Day" [viewDate]="viewDate" [events]="events"
+    <mwl-calendar-day-view *ngSwitchCase="CalendarView.Day" [viewDate]="calendarViewDate" [events]="events"
       [refresh]="refreshCalendar" (eventClicked)="handleEvent('Clicked', $event.event)"
       (eventTimesChanged)="eventTimesChanged($event)">
     </mwl-calendar-day-view>

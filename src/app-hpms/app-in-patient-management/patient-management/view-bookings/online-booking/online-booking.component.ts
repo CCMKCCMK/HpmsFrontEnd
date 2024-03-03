@@ -97,7 +97,7 @@ export class OnlineBookingComponent implements OnInit {
     });
   }
   editPatientForm() {
-    this.setBookignStatus(this.data);
+    this.updateInPatientBookignStatus(this.data);
     this.selectedDiseaseValue = this.data?.diseaseid;
     this.selectedDoctorValue = this.data?.doctortoconsult;
     this.selectedBookingValue = this.data?.bookingstatus || undefined;
@@ -166,9 +166,6 @@ export class OnlineBookingComponent implements OnInit {
   }
   dischargeDateChange($event) {
     this.selectedDischargeDate = $event;
-    if (!this.isValidDischargeDate) {
-      return;
-    }
     if (this.formGroup?.controls) {
       this.formGroup.controls['dischargedate'].setValue($event);
     }
@@ -192,10 +189,7 @@ export class OnlineBookingComponent implements OnInit {
     this._showThermalPrint = false;
   }
   onSubmit(patientBooking: PatientBooking) {
-    this.setBookignStatus(patientBooking);
-    if (!this.isValidDischargeDate) {
-      return;
-    }
+    this.updateInPatientBookignStatus(patientBooking);
     if (this.data?.bookingid > 0) {
       patientBooking.bookingid = this.data.bookingid;
     }
@@ -265,19 +259,16 @@ export class OnlineBookingComponent implements OnInit {
     this.setPatientToken();
     this.loadDropDowns();
   }
-  private setBookignStatus(patientBooking: PatientBooking) {
-    if (this.isValidDischargeDate) {
-      patientBooking.bookingstatus = BookingStatus.Discharged;
-      this.formGroup.controls['bookingstatus'].setValue(BookingStatus.Discharged);
+  private updateInPatientBookignStatus(patientBooking: PatientBooking) {
+    if (this.isInPatient) {
+      var bookingstatus = this.bookingService.getIpBookingStatus(
+        this.selectedBookingValue,
+        this.selectedAppointmentDate,
+        this.selectedDischargeDate
+      );
+      patientBooking.bookingstatus = bookingstatus;
+      this.formGroup.controls['bookingstatus'].setValue(bookingstatus);
     }
-  }
-  private get isValidDischargeDate(): boolean {
-    const hasValidDischargeDate = this.bookingService.validateDischargeDate(
-      this.selectedBookingValue,
-      this.selectedAppointmentDate,
-      this.selectedDischargeDate
-    );
-    return hasValidDischargeDate;
   }
   private get validFormControl(): boolean {
     const invalidSelect = '-1';

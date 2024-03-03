@@ -155,7 +155,7 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       patientname: ['', [Validators.required]],
       dob: [''],
-      age: [''],
+      age: [0],
       patientaddress: ['', [Validators.required]],
       contact: ['', [Validators.required]],
       patientemailid: [''],

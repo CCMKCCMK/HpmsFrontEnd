@@ -58,13 +58,22 @@ export class BookingCalendarComponent {
     return this.allPatientDetails?.length > 0;
   }
   dayClicked({ date, events }: { date: Date; events: CalendarEvent[] }): void {
-    if (isSameMonth(date, this.viewDate)) {
+    if (this.viewDate && isSameMonth(date, this.viewDate)) {
       this.viewDate = date;
       if ((isSameDay(this.viewDate, date) && this.activeDayIsOpen === true) || events.length === 0) {
         this.activeDayIsOpen = false;
       } else {
         this.activeDayIsOpen = true;
       }
+    }
+  }
+  get calendarViewDate() {
+    return this.viewDate ? this.viewDate : new Date();
+  }
+
+  set calendarViewDate(value) {
+    if (value) {
+      this.viewDate = value;
     }
   }
   parsePatientDetails() {

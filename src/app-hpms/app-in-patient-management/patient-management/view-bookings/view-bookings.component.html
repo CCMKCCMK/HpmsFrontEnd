@@ -5,7 +5,7 @@
       <div class="clr-row">
         <div class="clr-col-md-12">
           <br />
-          <hpms-booking-calendar [viewDate]="selectedAppointmentDate" [dataSource]="allPatientDetails"
+          <hpms-booking-calendar [viewDate]="booKingDateValue" [dataSource]="allPatientDetails"
             (bookingClick)="bookingClick($event)"></hpms-booking-calendar>
         </div>
       </div>
@@ -88,7 +88,7 @@
   <div class="clr-row">
     <div class="clr-col-md-3"><label for="bookingstatus">Select Bookign Status</label></div>
     <div class="clr-col-md-3">
-      <select name="bookingstatus" [(ngModel)]="selectedBookingValue">
+      <select name="bookingstatus" [(ngModel)]="selectedBookingStatusValue">
         <option value="-1">None</option>
         <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
       </select>

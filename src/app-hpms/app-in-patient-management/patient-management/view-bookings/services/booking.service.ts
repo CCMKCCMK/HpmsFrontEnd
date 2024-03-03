@@ -124,9 +124,22 @@ export class BookingService {
   loadAllMedicalTestDdl(): Observable<any[]> {
     return this.medicalTestService.loadAllMedicalTestDdl();
   }
+  getIpBookingStatus(bookingStatus: string, admissionDate: any, dischargeDate: any) {
+    if (bookingStatus !== BookingStatus.Discharged || !admissionDate || !dischargeDate) {
+      return bookingStatus;
+    }
+    const isValidDischargeDate = this.fieldHelperService.compareDate(admissionDate, dischargeDate, CompareBy.GreaterThan);
+    if (!isValidDischargeDate) {
+      return bookingStatus;
+    }
+    return BookingStatus.Discharged;
+  }
   validateDischargeDate(bookingStatus: string, admissionDate: any, dischargeDate: any) {
     if (bookingStatus !== BookingStatus.Discharged) {
-      return true;
+      return false;
+    }
+    if (!admissionDate || !dischargeDate) {
+      return false;
     }
     if (bookingStatus === BookingStatus.Discharged && !dischargeDate) {
       this.snackBarService.simpleAlert('Please enter discharge date', 'In Patient');

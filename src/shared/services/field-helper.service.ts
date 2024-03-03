@@ -53,7 +53,14 @@ export class FieldHelperService {
     }
     return null;
   }
-
+  getDateByDaysNumber(daysValue: number) {
+    let dateByDayValue = new Date();
+    if (daysValue && !isNaN(daysValue)) {
+      const dateNumber = daysValue > 0 ? -daysValue : daysValue;
+      dateByDayValue.setDate(dateNumber);
+    }
+    return dateByDayValue;
+  }
   calculateAge(dateValue) {
     if (dateValue) {
       var today = new Date();

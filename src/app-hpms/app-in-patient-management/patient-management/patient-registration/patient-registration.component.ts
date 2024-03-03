@@ -49,10 +49,9 @@ export class PatientRegistrationComponent implements OnInit {
   loadFormOnEdit() {
     this.selectedGender = this.data.gender ? this.data.gender : '-1';
     const selectedDob = this.data.dob ? this.data.dob : '';
-    this.selectedDob = this.fieldHelperService.formatDateValue(selectedDob);
+    this.setFromattedDateOfBirth(selectedDob);
     this.formGroup.controls['patientname'].setValue(this.data?.patientname);
     this.formGroup.controls['gender'].setValue(this.selectedGender);
-    this.formGroup.controls['dob'].setValue(this.selectedDob);
     this.calculateAge();
     this.formGroup.controls['patientaddress'].setValue(this.data?.patientaddress);
     this.formGroup.controls['contact'].setValue(this.data?.contact);
@@ -64,6 +63,7 @@ export class PatientRegistrationComponent implements OnInit {
     this.genderList = this.patientRegistrationService.genders;
     this.dateFieldConfig = this.fieldHelperService.dateControlConfig;
     this.createForm();
+    this.onAgeChange();
     if (this.data !== undefined && this.data.patientid > 0) {
       this.loadFormOnEdit();
     }
@@ -83,6 +83,7 @@ export class PatientRegistrationComponent implements OnInit {
     }
     this.patientRegistrationService.save(data).subscribe((res: PatientSaveResponse) => {
       if (res?.patientId > 0) {
+        this.data.patientname = data.patientname;
         this.data.patientid = res?.patientId;
         this.data.patientemailid = res?.userMembershipLogin?.username;
         this.data.patientPassword = res?.userMembershipLogin?.password;
@@ -96,9 +97,8 @@ export class PatientRegistrationComponent implements OnInit {
   }
 
   dobChange($event) {
-    this.selectedDob = $event;
     if (this.formGroup?.controls) {
-      this.formGroup.controls['dob'].setValue($event);
+      this.setFromattedDateOfBirth($event);
       setTimeout(() => {
         this.calculateAge();
       });
@@ -132,5 +132,17 @@ export class PatientRegistrationComponent implements OnInit {
   private setPatientLoginCredentails(userName, password) {
     this.formGroup.controls['patientemailid'].setValue(userName);
     this.formGroup.controls['patientPassword'].setValue(password);
+  }
+  setFromattedDateOfBirth(dateValue) {
+    this.selectedDob = this.fieldHelperService.formatDateValue(dateValue);
+    this.formGroup.controls['dob'].setValue(this.selectedDob);
+  }
+  private onAgeChange() {
+    this.formGroup.controls['age']?.valueChanges?.subscribe(ageValue => {
+      if (ageValue > 0) {
+        const dateByAge = this.fieldHelperService.getDateByDaysNumber(ageValue);
+        this.setFromattedDateOfBirth(dateByAge);
+      }
+    });
   }
 }
