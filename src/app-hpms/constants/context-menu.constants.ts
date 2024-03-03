@@ -1,6 +1,7 @@
 export const ContextMenuConstants = {
   Ids: {
     PatientBooking: 'PatientBooking',
+    InPatientBooking: 'In Patient Admission',
     UpdatePatientBookingStatus: 'UpdatePatientBookingStatus',
     PatientHistory: 'PatientHistory',
     PatientCard: 'PatientCard',

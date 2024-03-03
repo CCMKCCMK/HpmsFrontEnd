@@ -14,6 +14,7 @@ import { QrScannerService } from '@shared/app-hpms-qr-code/services/qr-scanner.s
 import { QrScannerResult } from '@shared/app-hpms-qr-code/model/qr-scanner-result.model';
 import { PatientCardPrintHelperService } from './patient-registration/services/patient-card.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'hpms-patient-management',
@@ -34,6 +35,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   private _openScanner = false;
   private qrCodeScannerSearchType: QrCodeScannerType = QrCodeScannerType.PatientBooking;
   constructor(
+    private router: Router,
     private patientRegistrationService: PatientRegistrationService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
@@ -76,11 +78,9 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     }
     this.openModal('patientRegister');
   }
-  openBookingDialog() {
+  openBookingDialog(isInPatient) {
     this.patientBooking = <PatientBooking>{ patientid: this.editPatient?.patientid };
-    setTimeout(() => {
-      this._showBooking = true;
-    }, 300);
+    this.router.navigate(['patientHome/patientBooking', this.editPatient?.patientid, isInPatient]);
   }
   openHistoryDialog() {
     this._patientId = this.editPatient?.patientid;
@@ -125,7 +125,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   }
   private scannerSearchOperation() {
     if (this.qrCodeScannerSearchType === QrCodeScannerType.PatientBooking) {
-      this.openBookingDialog();
+      this.openBookingDialog(false);
       return;
     }
     if (this.qrCodeScannerSearchType === QrCodeScannerType.PatientHistory) {
@@ -156,7 +156,11 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
         this.openDialog(false);
         break;
       case ContextMenuConstants.Ids.PatientBooking: {
-        this.openBookingDialog();
+        this.openBookingDialog(false);
+        break;
+      }
+      case ContextMenuConstants.Ids.InPatientBooking: {
+        this.openBookingDialog(true);
         break;
       }
       case ContextMenuConstants.Ids.PatientHistory: {

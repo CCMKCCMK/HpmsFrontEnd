@@ -7,6 +7,12 @@ export class HpmsContextMenuService {
   get PatientRegistration(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       { text: 'New Booking', title: 'Execute New Booking', id: ContextMenuConstants.Ids.PatientBooking, icon: 'plus' },
+      {
+        text: 'In Patient Admission',
+        title: 'Execute New In Patient Admission',
+        id: ContextMenuConstants.Ids.InPatientBooking,
+        icon: 'plus'
+      },
       { text: 'View History', title: 'View Patient History', id: ContextMenuConstants.Ids.PatientHistory, icon: 'history' },
       { text: 'Download Card', title: 'Download Card', id: ContextMenuConstants.Ids.PatientCard, icon: 'download' }
     ];
