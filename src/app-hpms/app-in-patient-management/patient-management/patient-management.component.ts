@@ -83,8 +83,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     this.router.navigate(['patientHome/patientBooking', this.editPatient?.patientid, isInPatient]);
   }
   openHistoryDialog() {
-    this._patientId = this.editPatient?.patientid;
-    this.openModal('patientHistory');
+    this.router.navigate(['patientHome/patientHistory/', this.editPatient?.patientid]);
   }
   onModalClose($event) {
     this._modalId = '';

@@ -73,7 +73,7 @@ export class AppSelectSearchComponent {
     // using timeout here to simulate backend API delay
     setTimeout(() => {
       this.loading = false;
-      this._dataSourceBuffer = this._dataSourceBuffer?.concat(more);
+      this.removeDuplicates(more);
     }, 200);
     this.sortSelectList();
   }
@@ -99,13 +99,18 @@ export class AppSelectSearchComponent {
     if (searchSource?.length > this.bufferSize) {
       const len = this._dataSourceBuffer?.length;
       searchSource = searchSource?.slice(len, this.bufferSize + len);
+      this.removeDuplicates(searchSource);
     }
     // using timeout here to simulate backend API delay
     setTimeout(() => {
       this.loading = false;
-      this._dataSourceBuffer = this._dataSourceBuffer?.concat(searchSource);
     }, 200);
     this.sortSelectList();
+  }
+  private removeDuplicates(sourceArray) {
+    this._dataSourceBuffer = this._dataSourceBuffer?.concat(sourceArray);
+    const uniqueItems = this._dataSourceBuffer.filter((item, pos) => this._dataSourceBuffer.indexOf(item) === pos);
+    this._dataSourceBuffer = uniqueItems;
   }
   private setSelectedItems() {
     if (this._defaultSelectedItem) {

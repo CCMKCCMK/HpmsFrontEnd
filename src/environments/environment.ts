@@ -6,7 +6,7 @@
 export const environment = {
   production: true,
   lockUserOnNNumberOfAttempt: 5,
-  productName: 'VIGO Health Care',
+  productName: 'ViGo Analytics',
   QRLabel: 'VIGO',
   version: '1.0.0',
   serverTimeoutInMilliseconds: 5000,

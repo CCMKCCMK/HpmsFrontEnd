@@ -61,6 +61,9 @@ export class HpmsHeaderComponent implements OnDestroy {
   changePassword() {
     this.changePasswordService.displayChangePassword(true);
   }
+  getTitleForFloatingButton(title: string) {
+    return title ? title.substring(0, 3) : '';
+  }
   get hasMasterRoute(): boolean {
     return this._activeMenuPath?.indexOf(this.masterDataRoute) > -1;
   }

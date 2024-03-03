@@ -9,27 +9,13 @@
       <div *ngFor="let menuItem of menuItems"
         class="nav-link nav-text url-identity {{ menuItem.path === activeMenuPath ? 'active' : '' }}"
         (click)="onMenuClick(menuItem.path)" title="{{ menuItem.title }}" routerLinkActive="active" tabindex="-1">
-        <!-- <clr-icon [attr.shape]="menuItem.icon"></clr-icon> -->
         {{ menuItem.title }}
       </div>
     </div>
-    <!-- <div class="header-actions">
-      <clr-dropdown>
-        <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
-          <clr-icon shape="bell" badge="info"></clr-icon>
-          <span class="badge badge-info notification-badge">2 <span class="clr-sr-only">items in an info
-              badge</span></span>
-        </button>
-        <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
-          <a href="..." clrDropdownItem>About</a>
-        </clr-dropdown-menu>
-      </clr-dropdown>
-    </div> -->
     <div class="header-actions">
       <clr-dropdown>
         <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
           <clr-icon shape="cog"></clr-icon>
-          <!-- <clr-icon shape="caret down"></clr-icon> -->
         </button>
 
         <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
@@ -62,4 +48,34 @@
   <hpms-data-validator *ngIf="!hasMasterRoute"></hpms-data-validator>
   <hpms-change-password></hpms-change-password>
   <hpms-scanner></hpms-scanner>
+  <!-- ========== START COPYING HERE ========== -->
+  <div class="flBtn flBtn-position-br flBtn-size-medium">
+    <input type="checkbox">
+    <a href="#" data-role="main">
+      <i class="fa-solid fa-hand-pointer"></i>
+    </a>
+    <ul class="flBtn-first">
+
+      <li> <a title="Change Password" (click)="changePassword()"><clr-icon shape="lock"
+            class="header-icon-color"></clr-icon></a> </li>
+      <li> <a (click)="loadDashboard()" title="My Dashboard"><clr-icon shape="applications"
+            class="header-icon-color"></clr-icon></a> </li>
+      <li *ngIf="hasPatientBookingAccess"> <a (click)="OpenScanner('PatientBooking')" title="Patient Booking"><clr-icon
+            shape="video-camera" class="header-icon-color"></clr-icon></a> </li>
+      <li *ngIf="hasPatientBookingAccess"> <a (click)="OpenScanner('PatientHistory')" title="Patient History"><clr-icon
+            shape="video-camera" class="header-icon-color"></clr-icon></a> </li>
+      <li> <a (click)="logout()" title="Sign Out"><clr-icon shape="logout" class="header-icon-color"></clr-icon></a>
+      </li>
+    </ul>
+    <ul class="flBtn-second">
+      <li *ngFor="let menuItem of menuItems">
+        <a title="{{ menuItem.title }}" (click)="onMenuClick(menuItem.path)">{{
+          getTitleForFloatingButton(menuItem.title) }}</a>
+
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- ========== END COPYING HERE ========== -->
 </ng-container>

@@ -11,6 +11,14 @@ html {
 .required-validation {
   color: red;
 }
+clr-main-container {
+  .content-container {
+    .content-area {
+      height: calc(100vh - 3.2rem);
+      overflow: auto;
+    }
+  }
+}
 @mixin quantity-price-input {
   width: 4rem;
   margin-top: -0.4rem !important;
