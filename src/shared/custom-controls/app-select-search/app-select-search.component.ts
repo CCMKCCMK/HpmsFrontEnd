@@ -96,9 +96,7 @@ export class AppSelectSearchComponent {
       return [];
     }
     this.loading = searchSource?.length > 0;
-    if (searchSource?.length > this.bufferSize) {
-      const len = this._dataSourceBuffer?.length;
-      searchSource = searchSource?.slice(len, this.bufferSize + len);
+    if (searchSource?.length > 0) {
       this.removeDuplicates(searchSource);
     }
     // using timeout here to simulate backend API delay

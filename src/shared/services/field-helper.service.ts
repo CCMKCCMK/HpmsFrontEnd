@@ -57,7 +57,8 @@ export class FieldHelperService {
     let dateByDayValue = new Date();
     if (daysValue && !isNaN(daysValue)) {
       const dateNumber = daysValue > 0 ? -daysValue : daysValue;
-      dateByDayValue.setDate(dateNumber);
+      const yearInDays = dateNumber * 365;
+      dateByDayValue.setDate(yearInDays);
     }
     return dateByDayValue;
   }

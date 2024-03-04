@@ -140,14 +140,12 @@
 }
 
 .flBtn-size-medium a {
-  width: 2.5rem;
-  height: 2.5rem;
-  line-height: 2.5rem;
+  width: 2rem;
+  line-height: 2rem;
   font-size: 0.56rem;
 }
 .flBtn-size-medium ul a {
   width: 2rem;
-  height: 2rem;
   line-height: 2rem;
   font-size: 0.56rem;
 }
@@ -158,8 +156,8 @@
 }
 
 .flBtn-position-br {
-  bottom: 20px;
-  right: 20px;
+  bottom: 0.5rem;
+  right: 0.2rem;
 }
 .flBtn-position-br [tooltip][data-role]:before {
   right: 100%;
