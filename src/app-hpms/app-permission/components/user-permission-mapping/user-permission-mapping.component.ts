@@ -75,7 +75,8 @@ export class UserPermissionMappingComponent extends RoutePermissionHelper implem
       return;
     }
     this.updateSelectedMenusBeforeSave();
-    this.userMappingService.save(this.selectedUser.email, this.selectedMenus).subscribe();
+    const selectedMenuItems = this.selectedMenus?.filter(x => x?.isSelected && x?.level !== 1 && x?.level !== 2);
+    this.userMappingService.save(this.selectedUser.email, selectedMenuItems).subscribe();
   }
   get disableSave() {
     return !this.selectedUser || !this.selectedMenus || this.selectedMenus.length === 0;

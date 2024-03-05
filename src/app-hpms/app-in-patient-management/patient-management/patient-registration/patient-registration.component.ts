@@ -49,10 +49,13 @@ export class PatientRegistrationComponent implements OnInit {
   loadFormOnEdit() {
     this.selectedGender = this.data.gender ? this.data.gender : '-1';
     const selectedDob = this.data.dob ? this.data.dob : '';
-    this.setFromattedDateOfBirth(selectedDob);
     this.formGroup.controls['patientname'].setValue(this.data?.patientname);
+    this.formGroup.controls['age'].setValue(this.data?.age);
     this.formGroup.controls['gender'].setValue(this.selectedGender);
-    this.calculateAge();
+    if (!this.data?.age || this.data?.age <= 0) {
+      this.calculateAge();
+    }
+    this.setFromattedDateOfBirth(selectedDob);
     this.formGroup.controls['patientaddress'].setValue(this.data?.patientaddress);
     this.formGroup.controls['contact'].setValue(this.data?.contact);
     this.formGroup.controls['customid'].setValue(this.data?.customid);

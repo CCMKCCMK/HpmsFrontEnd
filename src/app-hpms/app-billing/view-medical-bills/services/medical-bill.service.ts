@@ -20,7 +20,7 @@ export class MedicalBillService {
         return of(true);
       }),
       catchError(err => {
-        this.helperService.displayHttpError(err, MedicalBillConstants.message.error.saveError);
+        this.helperService.catchHttpError(err, MedicalBillConstants.message.error.saveError);
         return of(false);
       })
     );

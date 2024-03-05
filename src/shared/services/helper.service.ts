@@ -12,6 +12,7 @@ import { GeneralSettings } from 'app-hpms/app-accounts/model/general-settings.mo
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { UserMembershipLogin } from '@shared/models/user-membership-login';
 import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
 export class HelperService {
@@ -183,8 +184,11 @@ export class HelperService {
     return true;
     // return AppConstants.emailRegularExpression.test(String(email).toLowerCase());
   }
-  catchHttpError(error, defaultValue?: any): Observable<any> {
+
+  catchHttpError(response: HttpErrorResponse, defaultValue?: any): Observable<any> {
     let message = '';
+    let error = response?.error;
+    this.parseErrorMessageFrom(response);
     //If api is not available redirect the applciation to login page
     if (error?.status === HttpStatusCodes.ServiceNotAvailable) {
       this.clearLocalStorage();
@@ -195,21 +199,26 @@ export class HelperService {
       message = defaultValue;
       return of({});
     } else {
-      const defaultError = 'Error while processing your request, please try again later.';
-      message = error.error && error.error.message ? error.error.message : defaultError;
+      const defaultError = ''; // 'Error while processing your request, please try again later.';
+      message = error?.error && error?.error?.message ? error.error.message : defaultError;
     }
-    this.snackBarService.errorNotification('', message);
+    if (message) {
+      this.snackBarService.errorNotification('', message);
+    }
     return of({});
   }
-  displayHttpError(error, defaultValue): void {
-    let message = '';
-    if (error.status && error.status === HttpStatusCodes.NotFound) {
-      message = defaultValue;
-    } else {
-      const defaultError = 'Error while processing your request, please try again later.';
-      message = error.error && error.error.message ? error.error.message : defaultError;
+
+  parseErrorMessageFrom(response: HttpErrorResponse): string | undefined {
+    if (response && response.error) {
+      let error = response.error;
+      if (typeof response.error === 'string') {
+        error = JSON.parse(response.error);
+      }
+      if (error && error.code && error.code !== 500 && error.message) {
+        return error.message;
+      }
+      return '';
     }
-    this.snackBarService.errorNotification('', message);
   }
   getGenderList(): string[] {
     return ['Male', 'Female', 'Transgender'];

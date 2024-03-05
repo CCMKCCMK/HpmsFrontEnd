@@ -72,7 +72,8 @@ export class RolePermissionMappingComponent extends RoutePermissionHelper implem
       return;
     }
     this.updateSelectedMenusBeforeSave();
-    this.userRoleMappingService.save(this.selectedRole.roleName, this.selectedMenus).subscribe();
+    const selectedMenuItems = this.selectedMenus?.filter(x => x?.level !== 1 && x?.level !== 2);
+    this.userRoleMappingService.save(this.selectedRole.roleName, selectedMenuItems).subscribe();
   }
   get disableSave() {
     return !this.selectedRole || !this.selectedMenus || this.selectedMenus.length === 0;

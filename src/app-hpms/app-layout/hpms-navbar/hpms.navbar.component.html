@@ -6,12 +6,12 @@
 
 <ng-template #recursiveMenu>
   <li class="nav-item" id="hpmsNav" *ngFor="let menuItem of toolBarItems">
-    <a class="nav-link" [ngClass]="{
-        active: isActiveTab(menuItem)
-      }" [routerLink]="[menuItem.path]" title="{{ menuItem.title }}"
-      *ngIf="!menuItem.node || menuItem.node.length === 0" (click)="setSelectedMenu(menuItem)">
-      <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}</a>
     <ng-container *ngIf="menuItem.node && menuItem.node.length > 0">
+      <!-- <a class="nav-link" [ngClass]="{
+              active: isActiveTab(menuItem)
+            }" [routerLink]="[menuItem.path]" title="{{ menuItem.title }}"
+        *ngIf="!menuItem.node || menuItem.node.length === 0" (click)="setSelectedMenu(menuItem)">
+        <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.title }}</a> -->
       <clr-dropdown>
         <a clrDropdownTrigger class="nav-link" [class.active]="isActiveTab(menuItem)" title="{{ menuItem.title }}"
           (click)="setSelectedMenu(menuItem)">

@@ -78,7 +78,8 @@ export class LoginService {
           url = url.replace('{loginUserName}', userLogin.username).replace('{role}', userRole);
           return this.baseService.get(url);
         }),
-        map(menus => {
+        tap(menus => {
+          debugger;
           this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(menus));
         }),
         concatMap(() => this.userSettingsPreloaderService.preLoadUserSettings()),

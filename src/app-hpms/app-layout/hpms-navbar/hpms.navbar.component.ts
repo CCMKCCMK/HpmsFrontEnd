@@ -31,6 +31,12 @@ export class HpmsNavbarComponent {
   isActiveTab(menu: RouteData): boolean {
     return this.selectedMenuPath === menu.path;
   }
+
+  redirectToRoute(menu: RouteData) {
+    if (menu.level !== 1 && menu.level !== 2) {
+    }
+    this.selectedMenuPath = menu?.path;
+  }
   setSelectedMenu(menu: RouteData) {
     this.selectedMenuPath = menu?.path;
   }
