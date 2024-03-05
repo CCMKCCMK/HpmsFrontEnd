@@ -79,7 +79,6 @@ export class LoginService {
           return this.baseService.get(url);
         }),
         tap(menus => {
-          debugger;
           this.helperService.setLocalStorage(StorageKey.UserMenu, JSON.stringify(menus));
         }),
         concatMap(() => this.userSettingsPreloaderService.preLoadUserSettings()),

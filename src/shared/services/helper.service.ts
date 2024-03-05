@@ -188,7 +188,7 @@ export class HelperService {
   catchHttpError(response: HttpErrorResponse, defaultValue?: any): Observable<any> {
     let message = '';
     let error = response?.error;
-    this.parseErrorMessageFrom(response);
+    // this.parseErrorMessageFrom(response);
     //If api is not available redirect the applciation to login page
     if (error?.status === HttpStatusCodes.ServiceNotAvailable) {
       this.clearLocalStorage();
@@ -208,18 +208,18 @@ export class HelperService {
     return of({});
   }
 
-  parseErrorMessageFrom(response: HttpErrorResponse): string | undefined {
-    if (response && response.error) {
-      let error = response.error;
-      if (typeof response.error === 'string') {
-        error = JSON.parse(response.error);
-      }
-      if (error && error.code && error.code !== 500 && error.message) {
-        return error.message;
-      }
-      return '';
-    }
-  }
+  // parseErrorMessageFrom(response: HttpErrorResponse): string | undefined {
+  //   if (response && response.error) {
+  //     let error = response.error;
+  //     if (typeof response.error === 'string') {
+  //       error = JSON.parse(response.error);
+  //     }
+  //     if (error && error.code && error.code !== 500 && error.message) {
+  //       return error.message;
+  //     }
+  //     return '';
+  //   }
+  // }
   getGenderList(): string[] {
     return ['Male', 'Female', 'Transgender'];
   }
