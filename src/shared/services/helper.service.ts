@@ -197,7 +197,6 @@ export class HelperService {
     }
     if (error?.status === HttpStatusCodes.NotFound) {
       message = defaultValue;
-      return of({});
     } else {
       const defaultError = ''; // 'Error while processing your request, please try again later.';
       message = error?.error && error?.error?.message ? error.error.message : defaultError;
