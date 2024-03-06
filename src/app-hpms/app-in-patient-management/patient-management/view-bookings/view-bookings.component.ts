@@ -124,6 +124,10 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   get thermalPrintData(): ThermalPrintData {
     return this._thermalPrintData;
   }
+
+  get defaultSelectedFilterId() {
+    return QueryFilterAttribute.mobileno;
+  }
   get showThermalPrint() {
     return this._openModalById == ContextMenuConstants.Ids.ThermalPrint;
   }

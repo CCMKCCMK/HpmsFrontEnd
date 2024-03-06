@@ -72,6 +72,9 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   get modalId() {
     return this._modalId;
   }
+  get defaultSelectedFilterId() {
+    return QueryFilterAttribute.mobileno;
+  }
   openDialog(isNew) {
     if (isNew) {
       this.editPatient = <PatientRegistration>{};

@@ -10,9 +10,9 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 export class FilterItemsComponent {
   @Input() filterList: any[] = []; // Example{id:number,text:'data'}
   @Input() filterTitle = 'Filter items';
+  @Input() defaultSelectedFilterId: any; //id Field Must
   @Input() alloWTimeStamp: boolean = false;
   @Output() searchClick = new EventEmitter();
-  selectedFilterId: any;
   selectedFilterDate: any;
   filterValue: any;
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
@@ -31,7 +31,7 @@ export class FilterItemsComponent {
     this.isDateFilter = this.hasDateAttribute();
   }
   searchItemClick() {
-    const parsedFilterId = parseInt(this.selectedFilterId);
+    const parsedFilterId = parseInt(this.defaultSelectedFilterId);
     const filterItemData = this.filterList?.find(x => x?.id === parsedFilterId);
     if (this.filterValue && this.filterValue?.length <= 2 && !filterItemData?.skipCharLimit) {
       return;
@@ -45,12 +45,12 @@ export class FilterItemsComponent {
       return;
     }
 
-    this.queryFilterAttribute = this.selectedFilterId as QueryFilterAttribute;
+    this.queryFilterAttribute = this.defaultSelectedFilterId as QueryFilterAttribute;
     this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
     //  this.resetValues();
   }
   get searchPlaceHolder() {
-    const parsedFilterId = parseInt(this.selectedFilterId);
+    const parsedFilterId = parseInt(this.defaultSelectedFilterId);
     const filterItemData = this.filterList?.find(x => x?.id === parsedFilterId);
     return filterItemData?.skipCharLimit ? '' : this.defaultSearchPlaceHolder;
   }
@@ -62,7 +62,7 @@ export class FilterItemsComponent {
     return this.isDateFilter;
   }
   private hasDateAttribute() {
-    const selectedId = parseInt(this.selectedFilterId, 10);
+    const selectedId = parseInt(this.defaultSelectedFilterId, 10);
     const filterData = this.filterList.find(x => x.id === selectedId);
     if (filterData && filterData.id && this.dateFilters.indexOf(selectedId) > -1) {
       return true;
@@ -79,7 +79,7 @@ export class FilterItemsComponent {
     if (this.displayDateBox) {
       this.selectedFilterDate = undefined;
     }
-    this.selectedFilterId = '-1';
+    this.defaultSelectedFilterId = '-1';
     this.isDateFilter = false;
   }
 }

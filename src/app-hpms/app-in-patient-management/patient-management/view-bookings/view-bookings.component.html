@@ -16,8 +16,8 @@
     <clr-tab-content>
       <div class="clr-row">
         <div class="clr-col-md-12">
-          <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Out Patients'"
-            (searchClick)="searchClick($event)">
+          <hpms-filter-items [filterList]="searchList" [defaultSelectedFilterId]="defaultSelectedFilterId"
+            [filterTitle]="'Search Out Patients'" (searchClick)="searchClick($event)">
           </hpms-filter-items>
         </div>
       </div>
@@ -52,8 +52,8 @@
     <clr-tab-content id="InPatientContent">
       <div class="clr-row">
         <div class="clr-col-md-12">
-          <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search In Patients'"
-            (searchClick)="searchClick($event)">
+          <hpms-filter-items [filterList]="searchList" [defaultSelectedFilterId]="defaultSelectedFilterId"
+            [filterTitle]="'Search In Patients'" (searchClick)="searchClick($event)">
           </hpms-filter-items>
         </div>
       </div>

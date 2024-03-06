@@ -8,7 +8,7 @@
         <div class="card-text">
           <div class="clr-row" (keyup.enter)="searchItemClick()">
             <div class="clr-col-md-4">
-              <select name="options" [(ngModel)]="selectedFilterId" (change)="selectChange()">
+              <select name="options" [(ngModel)]="defaultSelectedFilterId" (change)="selectChange()">
                 <option value="-1">None</option>
                 <option *ngFor="let item of filterList" value="{{ item.id }}">{{ item.text }}</option>
               </select>

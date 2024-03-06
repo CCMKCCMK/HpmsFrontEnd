@@ -1,6 +1,7 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Patient'" (searchClick)="searchItems($event)">
+    <hpms-filter-items [filterList]="searchList" [defaultSelectedFilterId]="defaultSelectedFilterId"
+      [filterTitle]="'Search Patient'" (searchClick)="searchItems($event)">
     </hpms-filter-items>
   </div>
 </div>

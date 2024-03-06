@@ -31,7 +31,8 @@ export class RouteAccessPermissionService extends RoutePermissionHelper {
     if (!this.flatRouteItems || this.flatRouteItems.length === 0) {
       this.setMenus();
     }
-    const hasRoute = this.flatRouteItems && this.flatRouteItems.some(x => x.path === routeName || x.title === routeName);
+    const hasRoute =
+      this.flatRouteItems && this.flatRouteItems.some(x => x?.path?.indexOf(routeName) > -1 || x.title?.indexOf(routeName) > -1);
     if (!hasRoute) {
       this._hasPermission$.next(false);
     }
@@ -43,7 +44,8 @@ export class RouteAccessPermissionService extends RoutePermissionHelper {
     if (!this.flatRouteItems || this.flatRouteItems.length === 0) {
       this.setMenus();
     }
-    const hasRoute = this.flatRouteItems && this.flatRouteItems.some(x => x.path === routeName || x.title === routeName);
+    const hasRoute =
+      this.flatRouteItems && this.flatRouteItems.some(x => x?.path?.indexOf(routeName) > -1 || x.title?.indexOf(routeName) > -1);
     if (!hasRoute) {
       return of(false);
     }
@@ -63,15 +65,15 @@ export class RouteAccessPermissionService extends RoutePermissionHelper {
   }
   private hasUserActionAccess(routePath: string, userAction: string) {
     if (userAction?.toLowerCase() === UserActions.Create) {
-      const writeAccess = this.userScreenPermissions?.some(x => x.routePath === routePath && x.writeAccess);
+      const writeAccess = this.userScreenPermissions?.some(x => x.routePath?.indexOf(routePath) > -1 && x.writeAccess);
       return writeAccess;
     }
     if (userAction?.toLowerCase() === UserActions.Edit) {
-      const editAccess = this.userScreenPermissions?.some(x => x.routePath === routePath && x.editAccess);
+      const editAccess = this.userScreenPermissions?.some(x => x.routePath?.indexOf(routePath) > -1 && x.editAccess);
       return editAccess;
     }
     if (userAction?.toLowerCase() === UserActions.Delete) {
-      const deleteAccess = this.userScreenPermissions?.some(x => x.routePath === routePath && x.deleteAccess);
+      const deleteAccess = this.userScreenPermissions?.some(x => x.routePath?.indexOf(routePath) > -1 && x.deleteAccess);
       return deleteAccess;
     }
     return false;
