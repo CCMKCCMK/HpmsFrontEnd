@@ -9,8 +9,7 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 @Component({
   selector: 'hpms-doctor-management',
   templateUrl: './doctor-management.component.html',
-  styleUrls: ['./doctor-management.component.scss'],
-  providers: [DoctorManagementService]
+  styleUrls: ['./doctor-management.component.scss']
 })
 export class DoctorManagementComponent extends BaseFields implements OnInit {
   allGridData: DoctorsMaster[] = [];

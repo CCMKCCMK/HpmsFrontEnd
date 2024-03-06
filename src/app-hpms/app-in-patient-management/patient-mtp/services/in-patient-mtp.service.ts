@@ -10,7 +10,7 @@ import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { Mtp } from '../model/mtp.model';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ExcelConfig } from '@shared/models/excel.config.model';
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class InPatientMtpService {
   private _data: Mtp;
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}

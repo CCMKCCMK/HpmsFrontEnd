@@ -7,8 +7,7 @@ import { DoctorsMaster } from '../../model/doctors-master.model';
 @Component({
   selector: 'hpms-edit-doctor',
   templateUrl: './edit-doctor.component.html',
-  styleUrls: ['./edit-doctor.component.scss'],
-  providers: [DoctorManagementService]
+  styleUrls: ['./edit-doctor.component.scss']
 })
 export class EditDoctorComponent implements OnInit {
   formGroup: UntypedFormGroup;

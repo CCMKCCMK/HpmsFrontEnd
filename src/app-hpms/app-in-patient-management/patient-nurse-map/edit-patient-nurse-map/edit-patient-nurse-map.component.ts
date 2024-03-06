@@ -22,7 +22,7 @@ import { PatientNurseMapService } from '../services/patient-nurse-map.service';
   selector: 'hpms-edit-patient-nurse-map',
   templateUrl: './edit-patient-nurse-map.component.html',
   styleUrls: ['./edit-patient-nurse-map.component.scss'],
-  providers: [PatientNurseMapService, InPatientMedicineScheduleService, PrescriptionService]
+  providers: [PrescriptionService]
 })
 export class EditPatientNurseMapComponent implements OnInit {
   formGroup: UntypedFormGroup;

@@ -10,8 +10,7 @@ import { InPatientRadiologyService } from '../services/in-patient-radiology.serv
 @Component({
   selector: 'hpms-edit-in-patient-radiology',
   templateUrl: './edit-in-patient-radiology.component.html',
-  styleUrls: ['./edit-in-patient-radiology.component.scss'],
-  providers: [InPatientRadiologyService]
+  styleUrls: ['./edit-in-patient-radiology.component.scss']
 })
 export class EditInPatientRadiologyComponent implements OnInit, AfterViewInit {
   @Input() bookingId: number;

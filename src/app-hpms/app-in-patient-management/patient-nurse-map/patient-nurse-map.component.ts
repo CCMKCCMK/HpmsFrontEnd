@@ -9,8 +9,7 @@ import { PatientNurseMapService } from './services/patient-nurse-map.service';
 @Component({
   selector: 'hpms-patient-nurse-map',
   templateUrl: './patient-nurse-map.component.html',
-  styleUrls: ['./patient-nurse-map.component.scss'],
-  providers: [PatientNurseMapService]
+  styleUrls: ['./patient-nurse-map.component.scss']
 })
 export class PatientNurseMapComponent extends BaseFields implements OnInit {
   @Input() patientId: number;

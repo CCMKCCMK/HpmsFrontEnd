@@ -11,8 +11,7 @@ import { Disease } from 'app-hpms/app-admin/view-disease/disease/Disease';
 @Component({
   selector: 'hpms-edit-in-patient-schedule',
   templateUrl: './edit-in-patient-schedule.component.html',
-  styleUrls: ['./edit-in-patient-schedule.component.scss'],
-  providers: [InPatientScheduleService]
+  styleUrls: ['./edit-in-patient-schedule.component.scss']
 })
 export class EditInPatientScheduleComponent implements OnInit {
   @Input() patientId: number;

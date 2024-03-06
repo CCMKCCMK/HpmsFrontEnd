@@ -11,7 +11,7 @@ import { InPatientNurseMap } from 'app-hpms/app-in-patient-management/model/in-p
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { AppRoles } from 'app-hpms/constants/App.Enums';
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PatientNurseMapService {
   constructor(
     private baseService: BaseService,

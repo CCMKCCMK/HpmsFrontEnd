@@ -7,8 +7,7 @@ import { PatientReportService } from '../services/patient-report.service';
 @Component({
   selector: 'hpms-patient-periodic-report',
   templateUrl: './patient-periodic-report.component.html',
-  styleUrls: ['./patient-periodic-report.component.scss'],
-  providers: [PatientReportService]
+  styleUrls: ['./patient-periodic-report.component.scss']
 })
 export class PatientPeriodicReportComponent extends BaseFields implements OnInit {
   gridData: PatientBooking[] = [];

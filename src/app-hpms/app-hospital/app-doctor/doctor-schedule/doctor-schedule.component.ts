@@ -11,8 +11,7 @@ import { SearchListDoctorSchedule } from 'app-hpms/constants/query-filter.consta
 @Component({
   selector: 'hpms-doctor-schedule',
   templateUrl: './doctor-schedule.component.html',
-  styleUrls: ['./doctor-schedule.component.scss'],
-  providers: [DoctorScheduleService]
+  styleUrls: ['./doctor-schedule.component.scss']
 })
 export class DoctorScheduleComponent extends BaseFields implements OnInit {
   allGridData: DoctorsSchedule[] = [];

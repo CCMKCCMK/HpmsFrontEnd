@@ -9,8 +9,7 @@ import { InPatientRadiologyService } from './services/in-patient-radiology.servi
 @Component({
   selector: 'hpms-in-patient-radiology',
   templateUrl: './in-patient-radiology.component.html',
-  styleUrls: ['./in-patient-radiology.component.scss'],
-  providers: [InPatientRadiologyService]
+  styleUrls: ['./in-patient-radiology.component.scss']
 })
 export class InPatientRadiologyComponent extends BaseFields implements OnInit {
   @Input() bookingId: number;

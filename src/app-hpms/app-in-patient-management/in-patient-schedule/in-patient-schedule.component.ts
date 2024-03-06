@@ -10,8 +10,7 @@ import { InPatientScheduleService } from './services/in-patient-schedule.service
 @Component({
   selector: 'hpms-in-patient-schedule',
   templateUrl: './in-patient-schedule.component.html',
-  styleUrls: ['./in-patient-schedule.component.scss'],
-  providers: [InPatientScheduleService]
+  styleUrls: ['./in-patient-schedule.component.scss']
 })
 export class InPatientScheduleComponent extends BaseFields implements OnInit {
   @Input() bookingId: number;

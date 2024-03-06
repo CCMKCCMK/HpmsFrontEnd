@@ -7,7 +7,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { SupportedService } from '../model/supported-service.model';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class HospitalSupportedService {
   private _data: SupportedService;
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}

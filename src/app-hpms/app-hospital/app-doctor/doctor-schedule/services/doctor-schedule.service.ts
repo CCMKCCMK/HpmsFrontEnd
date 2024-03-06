@@ -8,7 +8,7 @@ import { Observable, of } from 'rxjs';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { DoctorsSchedule } from '../../model/doctors-schedule.model';
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DoctorScheduleService {
   private _data: DoctorsSchedule;
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}

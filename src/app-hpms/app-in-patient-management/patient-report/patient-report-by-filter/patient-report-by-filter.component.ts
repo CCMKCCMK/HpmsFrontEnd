@@ -9,8 +9,7 @@ import { PatientReportService } from '../services/patient-report.service';
 @Component({
   selector: 'hpms-patient-report-by-filter',
   templateUrl: './patient-report-by-filter.component.html',
-  styleUrls: ['./patient-report-by-filter.component.scss'],
-  providers: [PatientReportService]
+  styleUrls: ['./patient-report-by-filter.component.scss']
 })
 export class PatientReportByFilterComponent extends BaseFields implements OnInit {
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;

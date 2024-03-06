@@ -13,8 +13,7 @@ import { DoctorsServicesMap } from '../../model/doctors-services-map.model';
 @Component({
   selector: 'hpms-edit-doctor-service-map',
   templateUrl: './edit-doctor-service-map.component.html',
-  styleUrls: ['./edit-doctor-service-map.component.scss'],
-  providers: [DoctorServiceMapService, HospitalSupportedService]
+  styleUrls: ['./edit-doctor-service-map.component.scss']
 })
 export class EditDoctorServiceMapComponent implements OnInit {
   formGroup: UntypedFormGroup;

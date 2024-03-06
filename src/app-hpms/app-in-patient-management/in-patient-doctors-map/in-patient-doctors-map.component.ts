@@ -10,8 +10,7 @@ import { InPatientDoctorMapService } from './services/in-patient-doctors-map.ser
 @Component({
   selector: 'hpms-in-patient-doctors-map',
   templateUrl: './in-patient-doctors-map.component.html',
-  styleUrls: ['./in-patient-doctors-map.component.scss'],
-  providers: [InPatientDoctorMapService]
+  styleUrls: ['./in-patient-doctors-map.component.scss']
 })
 export class InPatientDoctorsMapComponent extends BaseFields implements OnInit {
   @Input() bookingId: number;

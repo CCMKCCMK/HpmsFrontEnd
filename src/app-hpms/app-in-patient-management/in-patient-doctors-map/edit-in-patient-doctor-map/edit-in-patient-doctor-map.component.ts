@@ -12,8 +12,7 @@ import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-ma
 @Component({
   selector: 'hpms-edit-in-patient-doctor-map',
   templateUrl: './edit-in-patient-doctor-map.component.html',
-  styleUrls: ['./edit-in-patient-doctor-map.component.scss'],
-  providers: [InPatientDoctorMapService]
+  styleUrls: ['./edit-in-patient-doctor-map.component.scss']
 })
 export class EditInPatientDoctorMapComponent implements OnInit {
   @Input() bookingId: number;

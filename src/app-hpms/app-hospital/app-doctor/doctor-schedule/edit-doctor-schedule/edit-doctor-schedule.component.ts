@@ -12,8 +12,7 @@ import { DoctorsSchedule } from '../../model/doctors-schedule.model';
 @Component({
   selector: 'hpms-edit-doctor-schedule',
   templateUrl: './edit-doctor-schedule.component.html',
-  styleUrls: ['./edit-doctor-schedule.component.scss'],
-  providers: [DoctorScheduleService]
+  styleUrls: ['./edit-doctor-schedule.component.scss']
 })
 export class EditDoctorScheduleComponent implements OnInit {
   @Input() set dataSource(value: any) {

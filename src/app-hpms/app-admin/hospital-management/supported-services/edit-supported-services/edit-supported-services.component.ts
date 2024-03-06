@@ -9,8 +9,7 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 @Component({
   selector: 'hpms-edit-supported-services',
   templateUrl: './edit-supported-services.component.html',
-  styleUrls: ['./edit-supported-services.component.scss'],
-  providers: [HospitalSupportedService]
+  styleUrls: ['./edit-supported-services.component.scss']
 })
 export class EditSupportedServicesComponent implements OnInit {
   formGroup: UntypedFormGroup;

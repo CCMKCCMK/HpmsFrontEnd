@@ -13,8 +13,7 @@ import { InPatientMtpService } from './services/in-patient-mtp.service';
 @Component({
   selector: 'hpms-patient-mtp',
   templateUrl: './patient-mtp.component.html',
-  styleUrls: ['./patient-mtp.component.scss'],
-  providers: [InPatientMtpService]
+  styleUrls: ['./patient-mtp.component.scss']
 })
 export class PatientMtpComponent extends BaseFields implements OnInit {
   allGridData: Mtp[] = [];

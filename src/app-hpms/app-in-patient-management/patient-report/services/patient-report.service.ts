@@ -12,7 +12,7 @@ import { of } from 'rxjs';
 import { Observable } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PatientReportService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService) {}
   getReportsByFilters(queryFilterAttribute: QueryFilterAttribute, value: any): Observable<PatientBooking[]> {
