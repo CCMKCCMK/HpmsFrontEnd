@@ -24,7 +24,8 @@ export class DischargeBillDetailsComponent implements OnInit {
   private _displayModal = false;
   private _discountvalue: number;
   private _grandTotal: number;
-
+  private _patientId: number;
+  private _bookingId: number;
   constructor(
     private route: ActivatedRoute,
     private dischargeBillMasterService: DischargeBillMasterService,
@@ -34,6 +35,8 @@ export class DischargeBillDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.masterId = this.route.snapshot.paramMap.get('id');
+    this._patientId = parseInt(this.route.snapshot.paramMap.get('patientId'));
+    this._bookingId = parseInt(this.route.snapshot.paramMap.get('bookingId'));
     this.loadGridList();
   }
   get grandTotal(): number {
@@ -42,7 +45,12 @@ export class DischargeBillDetailsComponent implements OnInit {
   get discountvalue(): number {
     return this._discountvalue;
   }
-
+  get bookingId(): number {
+    return this._bookingId;
+  }
+  get patientId(): number {
+    return this._patientId;
+  }
   editDetails(data: DischargeBillDetails) {
     this.displayModal = false;
     this.dataSource = data;
@@ -61,7 +69,7 @@ export class DischargeBillDetailsComponent implements OnInit {
   }
   addNewDetails() {
     this.displayModal = false;
-    this.dataSource = <DischargeBillDetails>{ id: this.dcBillMaster?.id };
+    this.dataSource = <DischargeBillDetails>{ masterId: 0 };
     setTimeout(() => {
       this.displayModal = true;
     }, 500);

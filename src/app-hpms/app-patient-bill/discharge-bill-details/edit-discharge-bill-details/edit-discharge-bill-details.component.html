@@ -12,7 +12,7 @@
             <label>Bill From Diagnosis</label>
         </div>
         <div class="clr-col-md-8">
-            <input type="checkbox" name="displayDiagnosis" (change)="displayDiagnosis($event)" />
+            <input type="checkbox" name="displayBillDiagnosis" (change)="displayDiagnosis($event)" />
         </div>
     </div>
     <div class="clr-row" *ngIf="disableByEntity">
@@ -59,7 +59,8 @@
             <label>Price</label>
         </div>
         <div class="clr-col-md-8">
-            <input placeholder="Price" type="number" [readonly]="disableByEntity" formControlName="rate" />
+            <input placeholder="Price" type="number" [readonly]="disableByEntity" formControlName="rate"
+                (keyup)="calculateAmount()" />
         </div>
     </div>
     <div class="clr-row">

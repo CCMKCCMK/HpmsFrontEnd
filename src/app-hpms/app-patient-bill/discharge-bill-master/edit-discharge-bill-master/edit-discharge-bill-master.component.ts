@@ -108,6 +108,6 @@ export class EditDischargeBillMasterComponent implements OnInit {
     }
   }
   private redirectToDetails() {
-    this.dischargeBillMasterService.redirectToDetail(this.data?.id);
+    this.dischargeBillMasterService.redirectToDetail(this.data?.id, this.patientId, this.bookingId);
   }
 }

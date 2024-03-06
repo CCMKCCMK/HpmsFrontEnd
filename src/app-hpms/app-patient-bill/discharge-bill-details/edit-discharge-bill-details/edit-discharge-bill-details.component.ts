@@ -90,9 +90,7 @@ export class EditDischargeBillDetailsComponent {
     return this._displayBillEntity ? true : false;
   }
   onSubmit(data: DischargeBillDetails) {
-    if (this.dataSource?.id > 0) {
-      data.id = this.dataSource.id;
-    }
+    data.id = this.dataSource?.id > 0 ? this.dataSource.id : 0;
     data.subTotal = this.subTotal;
     data.masterId = this._masterId;
     if (!this.formGroup.valid) {
@@ -111,8 +109,8 @@ export class EditDischargeBillDetailsComponent {
   calculateAmount() {
     const quantity = this.formGroup.controls['quantity']?.value;
     const discountPercent = this.formGroup.controls['discountPercent']?.value;
-    if (this.selectedBillEntityType?.charge && quantity > 0) {
-      const charge = this._displayBillEntity ? this.selectedBillEntityType?.charge : this.formGroup.controls['rate']?.value;
+    const charge = this._displayBillEntity ? this.selectedBillEntityType?.charge : this.formGroup.controls['rate']?.value;
+    if (charge && quantity > 0) {
       let amount = charge * quantity;
       this.formGroup.controls['rate'].setValue(charge);
       if (discountPercent > 0) {

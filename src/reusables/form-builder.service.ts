@@ -627,9 +627,9 @@ export class HpmsFormBuilderService {
   }
   getDischargeBillDetails() {
     const formGroup = this.formBuilder.group({
-      id: [0, [Validators.required]],
+      id: [0],
       itemDate: ['', [Validators.required]],
-      masterId: [''],
+      masterId: [0],
       particulars: [''],
       quantity: [1, [Validators.required]],
       rate: [0, [Validators.required]],

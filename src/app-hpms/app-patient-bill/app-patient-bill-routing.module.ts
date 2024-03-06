@@ -9,12 +9,12 @@ export const appBillRouting: Routes = [
     component: PatientBillHomeComponent,
     children: [
       {
-        path: 'patientDischargeBillDetails/:id',
-        component: DischargeBillDetailsComponent
-      },
-      {
         path: 'patientDischargeBill/:patientId/:bookingId',
         component: DischargeBillMasterComponent
+      },
+      {
+        path: 'patientDischargeBillDetails/:id/:patientId/:bookingId',
+        component: DischargeBillDetailsComponent
       }
     ]
   }

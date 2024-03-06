@@ -47,6 +47,9 @@ export class DischargeBillMasterComponent extends BaseFields implements OnInit {
     this.contextMenuItems = this.hpmsContextMenuService.ItemDetailsContext;
     this.searchList = DischargeBillFilters;
     this.defineGridConfig();
+    this.queryFilterAttribute = QueryFilterAttribute.bookingId;
+    this.filterValue = this._bookingId;
+    this.loadGrid();
   }
 
   searchClick($event) {
@@ -63,7 +66,7 @@ export class DischargeBillMasterComponent extends BaseFields implements OnInit {
     this.actionType = selectedRow.action;
     this.editData = selectedRow.data as DischargeBillMaster;
     if (this.actionType === ContextMenuConstants.Ids.ItemDetails) {
-      this.dischargeBillMasterService.redirectToDetail(this.editData?.id);
+      this.dischargeBillMasterService.redirectToDetail(this.editData?.id, this.patientId, this.bookingId);
       return;
     }
     if (selectedRow.action === GlobalMessageConstants.action.delete) {

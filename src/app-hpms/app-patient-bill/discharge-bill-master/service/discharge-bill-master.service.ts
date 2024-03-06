@@ -73,8 +73,8 @@ export class DischargeBillMasterService {
       })
     );
   }
-  redirectToDetail(id: number) {
-    this.router.navigate(['hpmsPatientBill/patientDischargeBillDetails', id]);
+  redirectToDetail(id: number, patientId: number, bookingId: number) {
+    this.router.navigate(['hpmsPatientBill/patientDischargeBillDetails', id, patientId, bookingId]);
   }
 
   getExcelConfig(columns: GridColumns[], data: any[], title = ''): ExcelConfig {
