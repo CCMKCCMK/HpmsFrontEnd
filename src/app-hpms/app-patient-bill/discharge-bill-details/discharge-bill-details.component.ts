@@ -9,6 +9,10 @@ import { concatMap, filter } from 'rxjs/operators';
 import { DischargeBillMasterService } from '../discharge-bill-master/service/discharge-bill-master.service';
 import { forkJoin } from 'rxjs';
 import { Extension } from '@shared/extensions/extension';
+import { DischargeBillPrintHelperService } from '../services/discharge-bill-print-helper.service';
+import { PatientBillPrintModel } from '../model/patient-bill-print-model';
+import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-discharge-bill-details',
@@ -30,7 +34,8 @@ export class DischargeBillDetailsComponent implements OnInit {
     private route: ActivatedRoute,
     private dischargeBillMasterService: DischargeBillMasterService,
     private dischargeBillDetailService: DischargeBillDetailService,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private dischargeBillPrintHelperService: DischargeBillPrintHelperService
   ) {}
 
   ngOnInit(): void {
@@ -66,6 +71,36 @@ export class DischargeBillDetailsComponent implements OnInit {
         concatMap(() => this.dischargeBillDetailService.delete(data?.id))
       )
       .subscribe(() => this.removeItemById(data?.id));
+  }
+  print() {
+    if (this.dcBillDetails?.length === 0) {
+      return;
+    }
+    const billDetals: PatientIntrimBill[] = [];
+    this.dcBillDetails.forEach(detail => {
+      billDetals.push({
+        billdate: this.dcBillMaster?.billDate,
+        bookingdate: this.dcBillMaster?.admissionDate,
+        patientid: this.dcBillMaster?.patientId,
+        etid: 0,
+        pbid: 0,
+        entitytype: detail?.particulars,
+        amount: detail?.subTotal,
+        price: detail?.rate || detail?.subTotal,
+        quantity: detail?.quantity
+      });
+    });
+    const printData: PatientBillPrintModel = {
+      patientId: this.dcBillMaster?.patientId,
+      contact: '',
+      billNumber: this.dcBillMaster?.billNumber,
+      patientName: this.dcBillMaster?.patientName,
+      bookingId: this.dcBillMaster?.bookingId,
+      billDate: this.dcBillMaster?.billDate,
+      billTotal: this.grandTotal,
+      data: billDetals
+    };
+    this.dischargeBillPrintHelperService.print(printData, PrintAction.download);
   }
   addNewDetails() {
     this.displayModal = false;

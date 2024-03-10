@@ -41,6 +41,12 @@
                         </a>
                     </div>
                     <div class="clr-col-sm-6 text-right">
+                        <button *ngIf="dcBillDetails.length>0" id="printBillDetailButton"
+                            class="btn btn-primary-outline" type="button" (click)="print()"
+                            data-busy-text="Processing...">
+                            <i class="fa fa-print"></i>
+                            <span>Print</span>
+                        </button>
                         <button id="NewDischargeBillDetailButton" class="btn btn-primary-outline" type="button"
                             (click)="addNewDetails()" data-busy-text="Processing...">
                             <i class="fa fa-plus"></i>

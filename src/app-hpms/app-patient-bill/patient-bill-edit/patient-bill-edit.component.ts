@@ -6,7 +6,7 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { of } from 'rxjs';
 import { concatMap, filter, tap } from 'rxjs/operators';
-import { PatientIntrimBillPrint } from '../model/patient-intrim-bill-print-model';
+import { PatientBillPrintModel } from '../model/patient-bill-print-model';
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
 import { PatientIntrimBillPrintService } from '../services/patient-intrim-bill-print-helper-service';
 import { PatientIntrimBillService } from '../services/patient-intrim-bill.service';
@@ -107,7 +107,7 @@ export class PatientBillEditComponent implements OnInit {
   download() {
     this.patientRegistrationService.get(this._patientId).subscribe(data => {
       const billDate = this.patientIntrimBills[0]?.billdate;
-      const printData: PatientIntrimBillPrint = {
+      const printData: PatientBillPrintModel = {
         patientId: this._patientId,
         contact: data.contact,
         patientName: data.patientname,

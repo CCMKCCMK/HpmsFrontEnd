@@ -8,7 +8,7 @@ import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
-import { PatientIntrimBillPrint } from '../model/patient-intrim-bill-print-model';
+import { PatientBillPrintModel } from '../model/patient-bill-print-model';
 
 @Injectable({ providedIn: 'root' })
 export class PatientIntrimBillPrintService {
@@ -16,13 +16,13 @@ export class PatientIntrimBillPrintService {
     detailsWidth: ['*', 'auto', 'auto', 'auto']
   };
   private action: PrintAction;
-  private billData: PatientIntrimBillPrint;
+  private billData: PatientBillPrintModel;
   constructor(
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private hospitalManagementService: HospitalManagementService,
     private fieldHelperService: FieldHelperService
   ) {}
-  print(billData: PatientIntrimBillPrint, action: PrintAction) {
+  print(billData: PatientBillPrintModel, action: PrintAction) {
     this.billData = billData;
     this.action = action;
     this.loadHeaderAndPrint();
