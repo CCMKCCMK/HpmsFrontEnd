@@ -240,10 +240,10 @@ export class OnlineBookingComponent implements OnInit {
   //Ends Input for patient Intrim Bills
   //Disable tabs based on Patient Type and Bookign Id
   get inPatientSpecific(): boolean {
-    return this.isInPatient;
+    return this.isInPatient && this.data?.bookingid > 0;
   }
   get disableSubmitButton() {
-    return !this.inPatientSpecific ? false : this.isDischarged;
+    return !this.isInPatient ? false : this.isDischarged;
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
   private initializeBookingOnRedirection() {
