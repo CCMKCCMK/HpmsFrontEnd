@@ -28,12 +28,12 @@ import { Extension } from '@shared/extensions/extension';
 export class EditPatientBedMapComponent implements OnInit {
   @Input() patientId: number;
   @Input() bookingId: number;
-
+  @Input() selectedAdmissionDate: any;
+  @Input() selectedDischargeDate: any;
   @Input() set dataSource(value: PatientBedMap) {
     this._data = value;
     this.ngOnInit();
   }
-
   @Output() closeEdit = new EventEmitter<boolean>();
   hospitalBlocks: HospitalBlock[] = [];
   hospitalFloors: HospitalFloor[] = [];
@@ -44,8 +44,6 @@ export class EditPatientBedMapComponent implements OnInit {
   selecteBed: number;
   isVaccated: boolean;
   useCustomCharge: boolean;
-  selectedAdmissionDate: any;
-  selectedDischargeDate: any;
   formGroup: UntypedFormGroup;
   admissionDateFieldConfig: DateFieldConfig;
   dischDateFieldConfig: DateFieldConfig;
@@ -66,38 +64,19 @@ export class EditPatientBedMapComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.admissionDateFieldConfig = this.fieldHelperService.dateControlConfig;
-    this.admissionDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
-    this.admissionDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(5);
-    this.dischDateFieldConfig = this.fieldHelperService.dateControlConfig;
-    this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
-    this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(30);
     this.createForm();
     this.loadDefaults();
   }
-
-  admissionDateChange($event) {
-    this.selectedAdmissionDate = $event;
-    if (this.formGroup?.controls) {
-      this.formGroup.controls['occupieddate'].setValue($event);
-    }
-  }
-  dischargeDateChange($event) {
-    this.selectedDischargeDate = $event;
-    if (this.formGroup?.controls) {
-      this.formGroup.controls['vaccateddate'].setValue($event);
-    }
-  }
   hospitalBlockChange($event) {
     const selectedIndex = $event.options.selectedIndex;
-    if (selectedIndex > -1) {
+    if (selectedIndex > 0) {
       this.selectedBlock = this.hospitalBlocks[selectedIndex - 1]?.blockid;
       this.loadFloors().subscribe();
     }
   }
   hospitalFloorChange($event) {
     const selectedIndex = $event.options.selectedIndex;
-    if (selectedIndex > -1) {
+    if (selectedIndex > 0) {
       this.selectedFloor = this.hospitalFloors[selectedIndex - 1]?.floorid;
       this.loadWards().subscribe();
     }
@@ -105,7 +84,7 @@ export class EditPatientBedMapComponent implements OnInit {
   hospitalWardChange($event) {
     const selectedIndex = $event.options.selectedIndex;
     this._loadBeds = false;
-    if (selectedIndex > -1) {
+    if (selectedIndex > 0) {
       const selectedWard = this.wards[selectedIndex - 1];
       this.setBedDetails(selectedWard);
     }
@@ -166,19 +145,13 @@ export class EditPatientBedMapComponent implements OnInit {
     this.selectedFloor = this.hospitalFloors?.find(x => x?.floorname === this.dataSource?.floorName)?.floorid;
     const selectedWard = this.wards?.find(x => x?.wardname === this.dataSource?.wardName);
     this.selectedWard = selectedWard?.wardid;
-    this.selectedAdmissionDate = this.dataSource?.occupieddate;
-    this.selectedDischargeDate = this.dataSource?.vaccateddate;
     this.setBedDetails(selectedWard);
     this.selecteBed = this.dataSource?.bedid;
     this.isVaccated = this.dataSource?.isvaccated;
     this.useCustomCharge = this.dataSource?.usecustomecharge;
     this.formGroup.controls['chargeperday'].setValue(this.dataSource?.chargeperday);
     this.formGroup.controls['isvaccated'].setValue(this.isVaccated);
-    this.formGroup.controls['occupieddate'].setValue(this.dataSource?.occupieddate);
-    this.formGroup.controls['vaccateddate'].setValue(this.dataSource?.vaccateddate);
     this.formGroup.controls['usecustomecharge'].setValue(this.useCustomCharge);
-    this.formGroup.controls['occupieddate'].setValue(this.selectedAdmissionDate);
-    this.formGroup.controls['vaccateddate'].setValue(this.selectedDischargeDate);
   }
 
   private loadFloors() {
@@ -193,10 +166,16 @@ export class EditPatientBedMapComponent implements OnInit {
       this._chargePerDay = selectedWard.chargeperday;
       this.selectedWard = selectedWard.wardid;
       this._wardType = selectedWard.wardtype;
-      this._loadBeds = true;
+      setTimeout(() => {
+        this._loadBeds = true;
+      }, 500);
     }
   }
   private loadDefaults() {
+    const formatAdmissionDate = this.fieldHelperService.formatDateValue(this.selectedAdmissionDate);
+    const formatDischargeDate = this.fieldHelperService.formatDateValue(this.selectedDischargeDate);
+    this.formGroup.controls['occupieddate'].setValue(formatAdmissionDate);
+    this.formGroup.controls['vaccateddate'].setValue(formatDischargeDate);
     this._edit = this.dataSource?.pbid > 0;
     if (this._edit) {
       forkJoin([

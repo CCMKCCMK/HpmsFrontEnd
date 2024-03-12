@@ -17,6 +17,8 @@ export class PatientBedMapComponent extends BaseFields implements OnInit {
   @Input() patientId: number;
   @Input() bookingId: number;
   @Input() loadByPatientId: boolean;
+  @Input() selectedAdmissionDate: any;
+  @Input() selectedDischargeDate: any;
   @Input() set isDischarged(discharged: boolean) {
     this._discharged = discharged;
   }

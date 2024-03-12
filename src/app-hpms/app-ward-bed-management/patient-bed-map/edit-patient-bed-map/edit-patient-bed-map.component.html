@@ -41,11 +41,7 @@
                 <label>Admitted Date</label>
             </div>
             <div class="clr-col-md-8">
-                <hpms-custom-date-picker [isRequired]="true" formControlName="occupieddate"
-                    [min]="admissionDateFieldConfig.fieldMinDate" [max]="admissionDateFieldConfig.fieldMaxDate"
-                    [placeholder]="'Admitted Date'" [selectedDate]="selectedAdmissionDate"
-                    (dateChange)="admissionDateChange($event)">
-                </hpms-custom-date-picker>
+                <input type="text" placeholder="Admitted Date" formControlName="occupieddate" readonly>
             </div>
         </div>
 
@@ -54,10 +50,7 @@
                 <label>Discharge Date</label>
             </div>
             <div class="clr-col-md-8">
-                <hpms-custom-date-picker formControlName="vaccateddate" [min]="dischDateFieldConfig.fieldMinDate"
-                    [max]="dischDateFieldConfig.fieldMaxDate" [placeholder]="'Discharge Date'"
-                    [selectedDate]="selectedDischargeDate" (dateChange)="dischargeDateChange($event)">
-                </hpms-custom-date-picker>
+                <input type="text" placeholder="Discharge Date" formControlName="vaccateddate" readonly>
             </div>
         </div>
 
@@ -97,9 +90,10 @@
         </div>
         <div class="clr-row">
             <div class="clr-col-md-12">
-                <hpms-edit-bed [editBeds]="false" [selectedBlock]="selectedBlock" [selectedFloor]="selectedFloor"
-                    [selectedWard]="selectedWard" [selectedBedId]="selecteBed" [maxBeds]="maxBeds" [wardType]="wardType"
-                    [chargePerDay]="chargePerDay" (onBedChange)="onBedChange($event)">
+                <hpms-edit-bed [editBeds]="false" [fromPopOut]="true" [selectedBlock]="selectedBlock"
+                    [selectedFloor]="selectedFloor" [selectedWard]="selectedWard" [selectedBedId]="selecteBed"
+                    [maxBeds]="maxBeds" [wardType]="wardType" [chargePerDay]="chargePerDay"
+                    (onBedChange)="onBedChange($event)">
                 </hpms-edit-bed>
             </div>
         </div>

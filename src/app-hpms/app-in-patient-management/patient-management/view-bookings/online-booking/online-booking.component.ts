@@ -90,9 +90,7 @@ export class OnlineBookingComponent implements OnInit {
       this.allDiagnostics = response[1];
       this.allPatients = Extension.isValidObject(response[2]) ? response[2] : undefined;
       if (this.data !== undefined && (this.data.bookingid > 0 || this.data.patientid > 0)) {
-        setTimeout(() => {
-          this.editPatientForm();
-        }, 300);
+        this.editPatientForm();
       }
     });
   }

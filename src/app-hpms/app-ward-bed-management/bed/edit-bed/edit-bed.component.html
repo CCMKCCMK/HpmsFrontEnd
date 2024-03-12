@@ -1,4 +1,4 @@
-<div class="clr-row">
+<div class="clr-row" *ngIf="!fromPopOut">
     <div class="clr-col-md-12">
         <a type="button" href="/#/hpmsWard/hospitalWard" class="btn btn-secondary">Go To Wards</a>
         <button *ngIf="editBeds" type="button" class="btn btn-primary-outline " (click)="saveBeds()"
@@ -8,7 +8,7 @@
     </div>
 </div>
 <div *ngIf="beds.length>0" class="bed-container">
-
+    {{beds.length}}
     <ng-container *ngFor="let bed of beds; let i = index">
         <div class="clr-row" *ngIf="(i%4)===0">
             <div class="clr-col-md-10" *ngFor="let bed of beds.slice(i, i+4)">

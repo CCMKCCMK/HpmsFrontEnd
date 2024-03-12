@@ -37,7 +37,8 @@
 
 <hpms-sliding-modal [displayModal]="displayModal" [modalId]="'wards'" [modalTitle]="'Ward Details'"
     [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
-    <hpms-edit-patient-bed-map *ngIf="displayModal" [dataSource]="editItem" [patientId]="patientId"
+    <hpms-edit-patient-bed-map *ngIf="displayModal" [selectedAdmissionDate]="selectedAdmissionDate"
+        [selectedDischargeDate]="selectedDischargeDate" [dataSource]="editItem" [patientId]="patientId"
         [bookingId]="bookingId" (closeEdit)="onModalClose($event)">
     </hpms-edit-patient-bed-map>
 </hpms-sliding-modal>

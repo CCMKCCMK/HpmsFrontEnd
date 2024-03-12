@@ -22,9 +22,12 @@ export class EditBedComponent implements OnInit, OnDestroy {
   @Input() wardType: number;
   @Input() chargePerDay: number;
   @Input() editBeds: boolean;
+  @Input() fromPopOut: boolean;
   @Input() set maxBeds(value: number) {
-    this._maxBeds = value;
-    this.initBedsOnChange();
+    if (value) {
+      this._maxBeds = value;
+      this.initBedsOnChange();
+    }
   }
   @Output() onBedChange = new EventEmitter<Bed>();
 
@@ -72,7 +75,7 @@ export class EditBedComponent implements OnInit, OnDestroy {
   private initBedsOnChange() {
     this._data = [];
     this.hospitalBedService.getAllByWardId(this.selectedWard).subscribe(data => {
-      if (!data || !data.hasOwnProperty('length') || data?.length === 0) {
+      if (!data || !data?.hasOwnProperty('length') || data?.length === 0) {
         this.designBedsForWard(this._maxBeds);
       } else {
         this._data = data;
