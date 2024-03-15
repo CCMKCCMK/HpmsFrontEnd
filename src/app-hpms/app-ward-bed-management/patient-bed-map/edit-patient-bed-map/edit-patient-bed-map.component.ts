@@ -28,8 +28,8 @@ import { Extension } from '@shared/extensions/extension';
 export class EditPatientBedMapComponent implements OnInit {
   @Input() patientId: number;
   @Input() bookingId: number;
-  @Input() selectedAdmissionDate: any;
-  @Input() selectedDischargeDate: any;
+  @Input() selectedAdmissionDate: any = '';
+  @Input() selectedDischargeDate: any = '';
   @Input() set dataSource(value: PatientBedMap) {
     this._data = value;
     this.ngOnInit();
@@ -64,8 +64,26 @@ export class EditPatientBedMapComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.admissionDateFieldConfig = this.fieldHelperService.dateControlConfig;
+    this.admissionDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
+    this.admissionDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(5);
+    this.dischDateFieldConfig = this.fieldHelperService.dateControlConfig;
+    this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
+    this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(30);
     this.createForm();
     this.loadDefaults();
+  }
+  admissionDateChange($event) {
+    this.selectedAdmissionDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['occupieddate'].setValue($event);
+    }
+  }
+  dischargeDateChange($event) {
+    this.selectedDischargeDate = $event;
+    if (this.formGroup?.controls) {
+      this.formGroup.controls['vaccateddate'].setValue($event);
+    }
   }
   hospitalBlockChange($event) {
     const selectedIndex = $event.options.selectedIndex;
@@ -152,6 +170,10 @@ export class EditPatientBedMapComponent implements OnInit {
     this.formGroup.controls['chargeperday'].setValue(this.dataSource?.chargeperday);
     this.formGroup.controls['isvaccated'].setValue(this.isVaccated);
     this.formGroup.controls['usecustomecharge'].setValue(this.useCustomCharge);
+    this.selectedAdmissionDate = this.dataSource?.occupieddate;
+    this.selectedDischargeDate = this.dataSource?.vaccateddate;
+    this.formGroup.controls['occupieddate'].setValue(this.selectedAdmissionDate);
+    this.formGroup.controls['vaccateddate'].setValue(this.selectedDischargeDate);
   }
 
   private loadFloors() {
@@ -172,10 +194,6 @@ export class EditPatientBedMapComponent implements OnInit {
     }
   }
   private loadDefaults() {
-    const formatAdmissionDate = this.fieldHelperService.formatDateValue(this.selectedAdmissionDate);
-    const formatDischargeDate = this.fieldHelperService.formatDateValue(this.selectedDischargeDate);
-    this.formGroup.controls['occupieddate'].setValue(formatAdmissionDate);
-    this.formGroup.controls['vaccateddate'].setValue(formatDischargeDate);
     this._edit = this.dataSource?.pbid > 0;
     if (this._edit) {
       forkJoin([

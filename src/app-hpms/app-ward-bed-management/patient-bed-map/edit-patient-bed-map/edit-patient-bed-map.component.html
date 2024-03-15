@@ -41,7 +41,11 @@
                 <label>Admitted Date</label>
             </div>
             <div class="clr-col-md-8">
-                <input type="text" placeholder="Admitted Date" formControlName="occupieddate" readonly>
+                <hpms-custom-date-picker [isRequired]="true" formControlName="occupieddate"
+                    [min]="admissionDateFieldConfig.fieldMinDate" [max]="admissionDateFieldConfig.fieldMaxDate"
+                    [placeholder]="'Admitted Date'" [selectedDate]="selectedAdmissionDate"
+                    (dateChange)="admissionDateChange($event)">
+                </hpms-custom-date-picker>
             </div>
         </div>
 
@@ -50,7 +54,10 @@
                 <label>Discharge Date</label>
             </div>
             <div class="clr-col-md-8">
-                <input type="text" placeholder="Discharge Date" formControlName="vaccateddate" readonly>
+                <hpms-custom-date-picker formControlName="vaccateddate" [min]="dischDateFieldConfig.fieldMinDate"
+                    [max]="dischDateFieldConfig.fieldMaxDate" [placeholder]="'Discharge Date'"
+                    [selectedDate]="selectedDischargeDate" (dateChange)="dischargeDateChange($event)">
+                </hpms-custom-date-picker>
             </div>
         </div>
 
