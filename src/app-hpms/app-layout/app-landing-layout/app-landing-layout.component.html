@@ -1,16 +1,9 @@
-<ng-container>
-    <hpms-header></hpms-header>
-    <hpms-navbar [parentPath]="parentPath" [toolBarItems]="toolBarItems"></hpms-navbar>
-    <div class="content-container">
-        <div class="content-area">
-            <router-outlet></router-outlet>
-        </div>
-    </div>
-    <hpms-footer></hpms-footer>
-    <hpms-pdf-viewer></hpms-pdf-viewer>
-    <hpms-screen-permission-modal></hpms-screen-permission-modal>
-    <hpms-confirmation></hpms-confirmation>
-    <ng-snotify></ng-snotify>
-</ng-container>
+<hpms-header></hpms-header>
+<hpms-navbar [parentPath]="parentPath" [toolBarItems]="toolBarItems"></hpms-navbar>
+<hpms-footer></hpms-footer>
+<hpms-pdf-viewer></hpms-pdf-viewer>
+<hpms-screen-permission-modal></hpms-screen-permission-modal>
+<hpms-confirmation></hpms-confirmation>
+<ng-snotify></ng-snotify>
 <ng-chat *ngIf="chatEnabled" [adapter]="adapter" [groupAdapter]="adapter" [isCollapsed]="true" [userId]="userId"
     [title]="'Users'" [isViewportOnMobileEnabled]="true" viewportWidthCalculationEnabled="true"></ng-chat>

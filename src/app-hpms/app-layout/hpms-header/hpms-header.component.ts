@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MenuService } from 'app-hpms/services/menu.service';
 import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
@@ -7,7 +7,7 @@ import { ChangePasswordService } from 'app-hpms/app-accounts/change-password/ser
 import { RootROUTES } from 'app-hpms/constants/route.constant';
 import { PermissionService } from 'app-hpms/services/permission.service';
 import { HeaderMenuService } from '../services/header-menu.service';
-import { delay, filter } from 'rxjs/operators';
+import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
 @Component({
@@ -15,15 +15,13 @@ import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/scre
   templateUrl: './hpms-header.component.html',
   styleUrls: ['./hpms-header.component.scss']
 })
-export class HpmsHeaderComponent implements OnDestroy {
+export class HpmsHeaderComponent implements OnInit, OnDestroy {
   _menuItems: any[];
   _activeMenuPath = '';
   collapsed = false;
   _showAbout = false;
-  private _displayHeader = false;
   private masterDataRoute = RootROUTES[1]?.path;
   private activeMenuSub: Subscription;
-  private displayHeaderSub: Subscription;
   constructor(
     private headerMenuService: HeaderMenuService,
     private menuService: MenuService,
@@ -35,6 +33,9 @@ export class HpmsHeaderComponent implements OnDestroy {
   ) {
     this.subscribeActiveMenu();
   }
+  ngOnInit(): void {
+    this._menuItems = this.helperService.userMenus;
+  }
   onMenuClick(path: string) {
     const childRoute = this.menuService.getDefaultChildRoute(path);
     this.headerMenuService.setActiveRoute(path);
@@ -42,7 +43,6 @@ export class HpmsHeaderComponent implements OnDestroy {
     //this.helperService.redirectToURL(childRoute);
   }
   logout() {
-    this._displayHeader = false;
     this.headerMenuService.displayHeaderNav(false);
     this.helperService.clearLocalStorage();
     this.helperService.logOut(GlobalConstant.loginRoute);
@@ -89,10 +89,6 @@ export class HpmsHeaderComponent implements OnDestroy {
   get isSpecialUser(): boolean {
     return this.helperService.isSpecialUser;
   }
-
-  get displayHeader() {
-    return this._displayHeader;
-  }
   get menuItems() {
     return this._menuItems;
   }
@@ -109,17 +105,10 @@ export class HpmsHeaderComponent implements OnDestroy {
     this.activeMenuSub = this.headerMenuService.activeRoutePath$
       .pipe(filter(x => Boolean(x)))
       .subscribe(routePath => (this._activeMenuPath = routePath));
-    this.displayHeaderSub = this.headerMenuService.displayHeaderNav$.pipe(delay(1000)).subscribe(x => {
-      this._displayHeader = x;
-      this._menuItems = this.helperService.userMenus;
-    });
   }
   ngOnDestroy(): void {
     if (this.activeMenuSub) {
       this.activeMenuSub?.unsubscribe();
-    }
-    if (this.displayHeaderSub) {
-      this.displayHeaderSub?.unsubscribe();
     }
   }
 }

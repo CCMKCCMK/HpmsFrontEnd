@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { DrugsComponent } from './view-drugs/drugs/drugs.component';
@@ -61,7 +60,6 @@ const componentDec = [
     FormsModule,
     ReactiveFormsModule,
     CustomControlsModule,
-    AppLayoutModule,
     ThermalPrintingModule,
     AppRichTextEditorModule,
     AppBillingRoutingModule

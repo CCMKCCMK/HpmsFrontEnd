@@ -7,7 +7,6 @@ import { EditInPatientRadiologyComponent } from './in-patient-radiology/edit-in-
 import { InPatientScheduleComponent } from './in-patient-schedule/in-patient-schedule.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { EditInPatientScheduleComponent } from './in-patient-schedule/edit-in-patient-schedule/edit-in-patient-schedule.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { PatientMtpComponent } from './patient-mtp/patient-mtp.component';
@@ -50,7 +49,6 @@ const modules = [
     provide: DateAdapter,
     useFactory: adapterFactory
   }),
-  AppLayoutModule,
   AppPatientRoutingModule,
   AppRichTextEditorModule,
   AppBillingModule,

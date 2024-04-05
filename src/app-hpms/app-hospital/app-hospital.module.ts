@@ -6,7 +6,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { HpmsHomeComponent } from './hpms-home.component';
-import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { HospitalHeaderComponent } from './headers/hospital-header/hospital-header.component';
 import { LaboratoyHeaderComponent } from './headers/laboratoy-header/laboratoy-header.component';
 import { PharmacyHeaderComponent } from './headers/pharmacy-header/pharmacy-header.component';
@@ -23,7 +22,6 @@ import { AppCaseSheetsModule } from './app-case-sheets/app-case-sheets.module';
 import { AppDoctorModule } from './app-doctor/app-doctor.module';
 const modules = [
   CommonModule,
-  AppLayoutModule,
   CalendarModule.forRoot({
     provide: DateAdapter,
     useFactory: adapterFactory

@@ -6,13 +6,12 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppPermissionRoutingModule } from './app-permission-routing.module';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { UserMappingService } from './services/user-mapping.service';
 import { UserRoleMappingService } from './services/user-role-mapping.service';
 import { UserScreenPermissionComponent } from './components/user-screen-permission/user-screen-permission.component';
 import { RoleScreenPermissionComponent } from './components/role-screen-permission/role-screen-permission.component';
 
-const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppLayoutModule, AppPermissionRoutingModule];
+const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppPermissionRoutingModule];
 @NgModule({
   declarations: [
     UserPermissionMappingComponent,

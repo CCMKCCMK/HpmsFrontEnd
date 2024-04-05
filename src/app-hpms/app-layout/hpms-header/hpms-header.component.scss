@@ -2,8 +2,9 @@
   .header {
     height: 2.5rem;
     cursor: pointer !important;
+    overflow-x: auto;
+    overflow-y: hidden;
     .header-nav {
-      display: flex !important;
       .nav-link {
         height: 2.5rem;
         padding-left: 0.2rem;

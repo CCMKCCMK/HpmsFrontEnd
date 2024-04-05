@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { BehaviorSubject, of, Observable } from 'rxjs';
+import { of, Observable } from 'rxjs';
 import { SnackBarService } from './snack.bar.service';
 import { DatePipe } from '@angular/common';
 import { AppDateFormatt, HttpStatusCodes, PatientUserCredentails, StorageKey } from 'app-hpms/constants/App.Enums';
@@ -16,7 +16,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
 export class HelperService {
-  isLoggedIn$ = new BehaviorSubject<boolean>(false);
   private _userName: string;
 
   constructor(

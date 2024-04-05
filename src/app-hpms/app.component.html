@@ -1,4 +1,5 @@
 <clr-main-container #container>
+    <hpms-app-landing-layout *ngIf="isMenuVisible$| async"></hpms-app-landing-layout>
     <router-outlet></router-outlet>
     <hpms-loader></hpms-loader>
     <hpms-language-options class="hide-language"></hpms-language-options>

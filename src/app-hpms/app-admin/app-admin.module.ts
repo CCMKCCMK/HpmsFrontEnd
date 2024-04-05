@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AdminComponent } from './admin/admin.component';
-import { AppLayoutModule } from 'app-hpms/app-layout/app-layout.module';
 import { AdminHomeComponent } from './admin-home.component';
 import { HospitalManagementComponent } from './hospital-management/hospital-management.component';
 import { AppAdminRouteConfigModule } from './app-admin.routing.module';
@@ -33,7 +32,6 @@ const modules = [
   FormsModule,
   ReactiveFormsModule,
   CustomControlsModule,
-  AppLayoutModule,
   AppConfigurationModule,
   AppAdminRouteConfigModule,
   AppRichTextEditorModule

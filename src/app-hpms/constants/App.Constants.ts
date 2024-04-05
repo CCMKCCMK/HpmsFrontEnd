@@ -1,4 +1,5 @@
 export const GlobalConstant = {
+  DefaultRoute: '/',
   accessTokenTime: 'accessTokenTime',
   accessToken: 'accessToken',
   loginRoute: './login',

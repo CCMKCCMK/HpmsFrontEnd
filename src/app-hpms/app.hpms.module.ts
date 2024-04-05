@@ -32,11 +32,11 @@ registerLocaleData(locale);
     LoaderModule,
     HttpClientModule,
     RouterModule,
-    AppLayoutModule,
     CustomControlsModule,
     AppHpmsRoutingModule,
     AppHpmsLanguageModule,
     NgChatModule,
+    AppLayoutModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
