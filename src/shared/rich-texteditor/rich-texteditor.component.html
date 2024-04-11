@@ -7,7 +7,15 @@
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <angular-editor #pdfEditor [config]="richTextEditorConfig.editorConfig" [(ngModel)]="htmlContent"
-      (ngModelChange)="onHtmlOutput($event)"></angular-editor>
+    <div class="NgxEditor__Wrapper editor-size">
+      <form [formGroup]="form">
+        <div class="editor">
+          <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
+          </ngx-editor-menu>
+          <ngx-editor [editor]="editor" formControlName="editorContent">
+          </ngx-editor>
+        </div>
+      </form>
+    </div>
   </div>
 </div>

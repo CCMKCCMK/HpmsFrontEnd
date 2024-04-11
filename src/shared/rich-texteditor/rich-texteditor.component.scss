@@ -1,3 +1,7 @@
 .export-button {
   min-width: 100%;
 }
+.editor-size {
+  height: calc(100vh - 20rem);
+  overflow: auto;
+}

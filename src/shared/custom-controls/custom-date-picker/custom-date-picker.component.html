@@ -1,9 +1,11 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <input #customDatePicker [attr.disabled]="disableDate ? true : null" type="text" autocomplete="off"
+    <!-- <input #customDatePicker [attr.disabled]="disableDate ? true : null" type="text" autocomplete="off"
       [(ngModel)]="selectedDate" class="date-input" placeholder="{{ dateFormat }}" [dpDayPicker]="datePickerConfig"
-      theme="dp-material" (close)="onModelValueChange()" />
-    <input id="maskedDate" [(ngModel)]="selectedIstDate" [ngModelOptions]="{ standalone: true }"
-      class="{{maskedDateCss}}" type="text" autocomplete="off" (input)="changeStyle()" (mousedown)="changeStyle()" />
+      theme="dp-material" (close)="onModelValueChange()" />-->
+    <!-- <input id="maskedDate" [(ngModel)]="selectedIstDate" [ngModelOptions]="{ standalone: true }"
+      class="{{maskedDateCss}}" type="text" autocomplete="off" (input)="changeStyle()" (mousedown)="changeStyle()" /> -->
+    <input [owlDateTimeTrigger]="customDatePicker" [owlDateTime]="customDatePicker">
+    <owl-date-time #customDatePicker [(ngModel)]="selectedDate" (dateClicked)="onModelValueChange()"></owl-date-time>
   </div>
 </div>

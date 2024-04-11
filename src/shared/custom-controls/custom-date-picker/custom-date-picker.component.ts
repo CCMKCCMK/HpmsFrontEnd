@@ -3,7 +3,6 @@ import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Extension } from '@shared/extensions/extension';
 import { AppSettingsService } from 'app-hpms/services/app-settings.service';
 import { CustomControlValueAccessor } from '../custom-control-value-accessor';
-import { CustomDatePicker } from './model/custom-date-picker.model';
 
 @Component({
   selector: 'hpms-custom-date-picker',
@@ -22,7 +21,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Input() set selectedDate(value: any) {
     if (value) {
       this._selectedDate = value;
-      this.updateSelectedIstDate();
+      //   this.updateSelectedIstDate();
     }
   }
   @Input() min: any;
@@ -34,7 +33,6 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Output() dateChange = new EventEmitter();
   @ViewChild('customDatePicker') input: ElementRef<HTMLInputElement>;
   selectedIstDate: any;
-  private _datePickerConfig: CustomDatePicker;
   private _selectedDate: any;
 
   private _maskedDateCss = 'masked-date-display';
@@ -53,10 +51,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     }
     const nativeDate = Extension.ToEstDate(this.selectedDate, this.dateFormat);
     this.dateChange.emit(nativeDate);
-    this.updateSelectedIstDate();
-  }
-  get datePickerConfig(): CustomDatePicker {
-    return this._datePickerConfig;
+    // this.updateSelectedIstDate();
   }
   get dateFormat() {
     return this.appSettingsService?.applicationSettings?.datePcikerDateFormat;
@@ -76,30 +71,18 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   }
   private initDefaultConfig() {
     this._maskedDateCss = 'masked-date-display';
-    if (!this._datePickerConfig) {
-      if (!this.appSettingsService?.applicationSettings?.datePcikerDateFormat) {
-        this.appSettingsService.initApplicationSettings().subscribe(() => this.setDatePickerConfig());
-        return;
-      }
-      this.setDatePickerConfig();
+    if (!this.appSettingsService?.applicationSettings?.datePcikerDateFormat) {
+      this.appSettingsService.initApplicationSettings().subscribe(() => this.setDatePickerConfig());
+      return;
     }
+    this.setDatePickerConfig();
   }
   private setDatePickerConfig() {
     const dateFormat = this.appSettingsService?.applicationSettings?.datePcikerDateFormat;
-    this._datePickerConfig = {
-      mode: 'day',
-      closeOnSelect: true,
-      minDate: this.min,
-      maxDate: this.max,
-      format: dateFormat
-    };
     if (this.isIstDateFormat(dateFormat)) {
       this.convertSelectedDate(this.selectedDate);
     }
-    this._datePickerConfig['appendTo'] = document.body;
-    this._datePickerConfig['selectedDate'] = this.selectedDate;
-    this._datePickerConfig['required'] = this.isRequired;
-    this.updateSelectedIstDate();
+    // this.updateSelectedIstDate();
   }
   convertSelectedDate(dateString) {
     //  Convert a "dd/MM/yyyy" string into a Date object

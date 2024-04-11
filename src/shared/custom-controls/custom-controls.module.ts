@@ -19,10 +19,16 @@ import { CameraFileUploadComponent } from './camera-file-upload/camera-file-uplo
 import { SignaturePadComponent } from './signature-pad/signature-pad.component';
 import { CustomDatePickerComponent } from './custom-date-picker/custom-date-picker.component';
 import { AccessControlDirective } from './custom-directives/access-control-directive';
-import { DpDatePickerModule } from 'ng2-date-picker';
+import { OwlDateTimeIntl, OwlDateTimeModule, OwlNativeDateTimeModule } from '@danielmoncada/angular-datetime-picker';
 import { DashboardWidgetCardComponent } from './dashboard-widget-card/dashboard-widget-card.component';
 import { ExcelTableComponent } from './excel-table/excel-table.component';
-
+import { OWL_DATE_TIME_LOCALE } from '@danielmoncada/angular-datetime-picker';
+export class DefaultIntl extends OwlDateTimeIntl {
+  cancelBtnLabel: 'C';
+  setBtnLabel: 'S';
+  rangeFromLabel: 'F';
+  rangeToLabel: 'T';
+}
 @NgModule({
   declarations: [
     HpmsGridComponent,
@@ -49,10 +55,15 @@ import { ExcelTableComponent } from './excel-table/excel-table.component';
     NgSelectModule,
     ClarityModule,
     SnotifyModule,
-    DpDatePickerModule,
+    OwlDateTimeModule,
+    OwlNativeDateTimeModule,
     HotTableModule
   ],
-  providers: [{ provide: 'SnotifyToastConfig', useValue: ToastDefaults }, SnotifyService],
+  providers: [
+    { provide: 'SnotifyToastConfig', useValue: ToastDefaults },
+    SnotifyService,
+    { provide: OWL_DATE_TIME_LOCALE, useValue: 'en' }
+  ],
   exports: [
     HpmsGridComponent,
     AppSelectSearchComponent,
