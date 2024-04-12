@@ -50,7 +50,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    this.filterValue = this.fieldHelperService.formatDateValue(new Date());
+    // this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.bookingStatusList = this.bookingService.getBookingStatus(this.isInPatient);
     this.loadDefaults();
   }
@@ -62,11 +62,6 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.actionType = selectedRow.action;
     this.editPatient = selectedRow.data as PatientBooking;
     this.OpenEvents();
-  }
-  searchItems() {
-    this.queryFilterAttribute = QueryFilterAttribute.appointmentDate;
-    this.filterValue = this.selectedAppointmentDate;
-    this.loadPatientBooking();
   }
   get booKingDateValue() {
     return this.queryFilterAttribute === QueryFilterAttribute.appointmentDate ? this.filterValue : '';
@@ -148,7 +143,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.contextMenuItems = !this.isInPatient
       ? this.hpmsContextMenuService.PatientBooking?.filter(x => x.id !== ContextMenuConstants.Ids.View_EditDischargeBill)
       : this.hpmsContextMenuService.PatientBooking;
-    this.selectedAppointmentDate = this.filterValue;
+    //this.selectedAppointmentDate = this.filterValue;
     let filterList = InPatientSearchFilters;
     if (!this.isInPatient) {
       filterList = InPatientSearchFilters.filter(x => !(x.text.indexOf('Discharge') > -1));

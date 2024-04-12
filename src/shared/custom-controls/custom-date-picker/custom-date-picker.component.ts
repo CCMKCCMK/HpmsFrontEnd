@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Extension } from '@shared/extensions/extension';
 import { AppSettingsService } from 'app-hpms/services/app-settings.service';
@@ -19,9 +19,8 @@ import { CustomControlValueAccessor } from '../custom-control-value-accessor';
 export class CustomDatePickerComponent extends CustomControlValueAccessor implements OnInit {
   @Input() isRequired: boolean = false;
   @Input() set selectedDate(value: any) {
-    if (value) {
+    if (value && value !== this.tempSelected) {
       this._selectedDate = value;
-      //   this.updateSelectedIstDate();
     }
   }
   @Input() min: any;
@@ -31,27 +30,29 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Input() disableDate: boolean;
   @Input() alloWTimeStamp: boolean = true;
   @Output() dateChange = new EventEmitter();
-  @ViewChild('customDatePicker') input: ElementRef<HTMLInputElement>;
   selectedIstDate: any;
   private _selectedDate: any;
-
-  private _maskedDateCss = 'masked-date-display';
+  private tempSelected: any;
   constructor(private appSettingsService: AppSettingsService) {
     super();
   }
   ngOnInit() {
     this.initDefaultConfig();
   }
-  onModelValueChange() {
-    if (!this.selectedDate) {
+  inputChange() {
+    this.emitDateValue(this.selectedDate);
+  }
+  emitDateValue($event) {
+    if (!$event) {
       return;
     }
+    let convertedDate = Extension.ToEstDate($event, this.dateFormat);
     if (this.isIstDateFormat(this.dateFormat)) {
-      this.convertSelectedDate(this.selectedDate);
+      convertedDate = this.convertSelectedDate(convertedDate);
     }
-    const nativeDate = Extension.ToEstDate(this.selectedDate, this.dateFormat);
-    this.dateChange.emit(nativeDate);
-    // this.updateSelectedIstDate();
+    this.tempSelected = `${convertedDate}`;
+    this.dateChange.emit(convertedDate);
+    this.updateSelectedIstDate(convertedDate);
   }
   get dateFormat() {
     return this.appSettingsService?.applicationSettings?.datePcikerDateFormat;
@@ -59,18 +60,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   get selectedDate() {
     return this._selectedDate || '';
   }
-  get maskedDateCss() {
-    return this._maskedDateCss;
-  }
-
-  changeStyle() {
-    this._maskedDateCss = 'masked-date-hidden';
-    setTimeout(() => {
-      this.input?.nativeElement?.click();
-    }, 300);
-  }
   private initDefaultConfig() {
-    this._maskedDateCss = 'masked-date-display';
     if (!this.appSettingsService?.applicationSettings?.datePcikerDateFormat) {
       this.appSettingsService.initApplicationSettings().subscribe(() => this.setDatePickerConfig());
       return;
@@ -80,15 +70,15 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   private setDatePickerConfig() {
     const dateFormat = this.appSettingsService?.applicationSettings?.datePcikerDateFormat;
     if (this.isIstDateFormat(dateFormat)) {
-      this.convertSelectedDate(this.selectedDate);
+      this.selectedDate = this.convertSelectedDate(this.selectedDate);
+      this.updateSelectedIstDate(this.selectedDate);
     }
-    // this.updateSelectedIstDate();
   }
   convertSelectedDate(dateString) {
     //  Convert a "dd/MM/yyyy" string into a Date object
     let d = dateString.split('/');
     let dateValue = new Date(d[2] + '/' + d[1] + '/' + d[0]);
-    this.selectedDate = dateValue;
+    return dateValue;
   }
   isIstDateFormat(dateFormat: string) {
     if (!dateFormat) {
@@ -98,15 +88,11 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     return dateFormatUpper.startsWith('DD');
   }
 
-  private updateSelectedIstDate() {
-    this._maskedDateCss = 'masked-date-display';
-    if (this.selectedDate) {
-      const maskedDate = `${this.selectedDate}`;
+  private updateSelectedIstDate(nativeDate) {
+    if (nativeDate) {
+      const maskedDate = `${nativeDate}`;
       this.selectedIstDate = Extension.ToIstDate(maskedDate, this.appSettingsService?.applicationSettings?.displayDateFormat);
       this.selectedIstDate = this.selectedIstDate === 'undefined' ? '' : this.selectedIstDate;
-      setTimeout(() => {
-        this.input.nativeElement.value = this.selectedIstDate || '';
-      }, 200);
     }
   }
 }

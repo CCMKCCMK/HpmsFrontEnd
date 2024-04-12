@@ -1,13 +1,14 @@
+<div class="clr-row">
+    <div class="clr-col-md-2"><strong>My Dashboard</strong></div>
+    <div class="clr-col-md-10">
+        <hpms-custom-date-picker class=" pull-right" [isRequired]="true" [placeholder]="'Filter By Date'"
+            [selectedDate]="filterDate" (dateChange)="dateFilterChange($event)">
+        </hpms-custom-date-picker>
+    </div>
+</div>
 <ng-container *ngIf="loadDashBoard">
     <div class="db-view">
-        <div class="clr-row">
-            <div class="clr-col-md-2"><strong>My Dashboard</strong></div>
-            <div class="clr-col-md-10">
-                <hpms-custom-date-picker class=" pull-right" [isRequired]="true" [placeholder]="'Filter By Date'"
-                    [selectedDate]="filterDate" (dateChange)="dateFilterChange($event)">
-                </hpms-custom-date-picker>
-            </div>
-        </div>
+
         <ng-container *ngIf="isAdmin || isSpecialUser">
             <ng-container *ngTemplateOutlet="paitentBedCounts"></ng-container>
             <ng-container *ngTemplateOutlet="billCounts"></ng-container>
