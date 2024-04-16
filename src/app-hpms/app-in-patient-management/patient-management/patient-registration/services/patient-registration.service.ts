@@ -43,22 +43,15 @@ export class PatientRegistrationService extends DataCacheHelper {
     if (this._patientDdl?.length > 0) {
       return of(this._patientDdl);
     }
-    return this.baseService.get<PatientDropdown[]>(ApiUrl.PatientManagement.Registration.getPatientList).pipe(
-      tap(response => (this._patientDdl = response)),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.loadPatientRegistrationError);
-      })
-    );
+    return this.baseService
+      .get<PatientDropdown[]>(ApiUrl.PatientManagement.Registration.getPatientList)
+      .pipe(tap(response => (this._patientDdl = response)));
   }
   getAll(queryFilter?: QueryFilterAttribute, value?: string): Observable<PatientRegistration[]> {
     const filter = queryFilter || QueryFilterAttribute.none;
     let url = ApiUrl.PatientManagement.Registration.getAll.replace('{filterBy}', filter.toString());
     url = url + value;
-    return this.baseService.get<PatientRegistration[]>(url).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, PatientRegistrationConstants.message.error.loadPatientRegistrationError);
-      })
-    );
+    return this.baseService.get<PatientRegistration[]>(url);
   }
   get(id): Observable<PatientRegistration> {
     const url = ApiUrl.PatientManagement.Registration.get + id;

@@ -20,7 +20,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Input() isRequired: boolean = false;
   @Input() set selectedDate(value: any) {
     if (value && value !== this.tempSelected) {
-      this._selectedDate = value;
+      this._selectedDate = Extension.ToNativeDate(value);
     }
   }
   @Input() min: any;

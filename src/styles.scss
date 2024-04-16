@@ -246,3 +246,7 @@ clr-tabs {
     overflow-y: hidden !important;
   }
 }
+//Fix for date picker to display in modal pop window
+.cdk-overlay-container {
+  z-index: 10001 !important;
+}

@@ -37,11 +37,7 @@ export class BookingService {
       queryFilterAttribute: queryFilter,
       value: value
     };
-    return this.baseService.post(url, patientBookingFilter).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, BookingConstants.message.error.loadPatientBookingError);
-      })
-    );
+    return this.baseService.post(url, patientBookingFilter);
   }
   savePatient(patientBooking: PatientBooking) {
     patientBooking.appointmentdate = this.fieldHelperService.formatDateValue(patientBooking.appointmentdate);
