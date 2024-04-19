@@ -16,7 +16,6 @@ export class InPatientRadiologyComponent extends BaseFields implements OnInit {
   @Input() set patientId(id: number) {
     if (id) {
       this._patientId = id;
-      this.ngOnInit();
     }
   }
   @Input() set isDischarged(discharged: boolean) {
