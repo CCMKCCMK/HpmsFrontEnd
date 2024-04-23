@@ -96,6 +96,9 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     this.moveMedicineModalTitle = this.dataSource?.drugname + '  ( Available Quantity : ' + this.dataSource?.quantity + ' )';
   }
   approveItem(data: PurchaseReceiptDetails) {
+    if (!data?.isMovedToReceipt) {
+      data.detailid = 0;
+    }
     this.dataSource = data;
     this.confirmDialogService
       .confirmDialog('Approve Item', 'Are you sure to approve item !')
