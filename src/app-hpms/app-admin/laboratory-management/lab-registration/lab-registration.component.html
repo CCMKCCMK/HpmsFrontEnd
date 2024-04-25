@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Name</label>
+      <label required>Name</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Name" type="text" formControlName="labName" />
@@ -13,7 +13,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Address</label>
+      <label required>Address</label>
     </div>
     <div class="clr-col-md-8">
       <textarea placeholder="Address" formControlName="labAddress"></textarea>
@@ -25,7 +25,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Phone</label>
+      <label required>Phone</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Phone" type="text" formControlName="phone" />
@@ -37,7 +37,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Email</label>
+      <label required>Email</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Email" type="text" formControlName="email" />

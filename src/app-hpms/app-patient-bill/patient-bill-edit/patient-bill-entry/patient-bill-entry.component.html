@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="loadForm">
     <div class="clr-row">
         <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right">
+            <button type="submit" [disabled]="allowSave" class="btn btn-primary-outline pull-right">
                 <clr-icon shape="floppy"></clr-icon> Save
             </button>
             <br />
@@ -9,7 +9,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Bill Item</label>
+            <label required>Bill Item</label>
         </div>
         <div class="clr-col-md-8">
             <hpms-app-select-search [dataSource]="billEntityTypes" [defaultSelectedItem]="defaultSelectedEntityType"
@@ -20,7 +20,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Quantity</label>
+            <label required>Quantity</label>
         </div>
         <div class="clr-col-md-8">
             <input placeholder="Quantity" min="1" type="number" formControlName="quantity"

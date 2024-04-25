@@ -30,6 +30,8 @@ export class HpmsFormBuilderService {
       doctortoconsult: ['', [Validators.required]],
       patientToken: ['', [Validators.required]],
       generalinstruction: [''],
+      height: [''],
+      weight: [''],
       pr: [''],
       temprature: [''],
       bp: [''],

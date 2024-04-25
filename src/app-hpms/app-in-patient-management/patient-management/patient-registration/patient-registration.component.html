@@ -6,7 +6,7 @@
 
         <div class="clr-row">
           <div class="clr-col-md-4">
-            <label>Name</label>
+            <label required>Name</label>
           </div>
           <div class="clr-col-md-8">
             <input placeholder="Name" type="text" formControlName="patientname" />
@@ -18,7 +18,7 @@
         </div>
         <div class="clr-row">
           <div class="clr-col-md-4">
-            <label>Select a Gender</label>
+            <label required>Select a Gender</label>
           </div>
           <div class="clr-col-md-8">
             <select name="options" [(ngModel)]="selectedGender" formControlName="gender">
@@ -33,7 +33,7 @@
         </div>
         <div class="clr-row">
           <div class="clr-col-md-4">
-            <label>Date of Birth</label>
+            <label required>Date of Birth</label>
           </div>
           <div class="clr-col-md-8">
             <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="dob"
@@ -44,7 +44,7 @@
 
         <div class="clr-row">
           <div class="clr-col-md-4">
-            <label>Age</label>
+            <label required>Age</label>
           </div>
           <div class="clr-col-md-8">
             <input placeholder="Age" type="text" formControlName="age" />
@@ -52,7 +52,7 @@
         </div>
         <div class="clr-row">
           <div class="clr-col-md-4">
-            <label>Patient Address</label>
+            <label required>Patient Address</label>
           </div>
           <div class="clr-col-md-8">
             <textarea placeholder="Patient Address" formControlName="patientaddress"></textarea>
@@ -64,7 +64,7 @@
         </div>
         <div class="clr-row">
           <div class="clr-col-md-4">
-            <label>Contact</label>
+            <label required>Contact</label>
           </div>
           <div class="clr-col-md-8">
             <input placeholder="Contact" type="text" formControlName="contact" />

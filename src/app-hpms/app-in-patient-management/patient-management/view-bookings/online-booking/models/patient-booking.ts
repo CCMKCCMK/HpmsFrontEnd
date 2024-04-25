@@ -14,6 +14,8 @@ export interface PatientBooking {
   consultingfee: number | null;
   createddate: string | null;
   generalinstruction: string;
+  height?: number;
+  weight?: number;
   pr: string;
   temprature: string;
   bp: string;

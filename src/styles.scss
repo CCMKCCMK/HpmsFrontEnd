@@ -250,3 +250,9 @@ clr-tabs {
 .cdk-overlay-container {
   z-index: 10001 !important;
 }
+
+label[required]:after {
+  color: #e32;
+  content: ' *';
+  display: inline;
+}

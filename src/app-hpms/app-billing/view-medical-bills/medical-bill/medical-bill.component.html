@@ -32,7 +32,7 @@
               </div>
               <div class="clr-row">
                 <div class="clr-col-md-6">
-                  <label>Name</label>
+                  <label required>Name</label>
                   <input placeholder="Name" type="text" formControlName="billName" />
                   <span class="required-validation"
                     *ngIf="!formGroup.controls['billName'].valid && formGroup.controls['billName'].touched">
@@ -40,7 +40,7 @@
                   </span>
                 </div>
                 <div class="clr-col-md-6">
-                  <label>Contact</label>
+                  <label required>Contact</label>
                   <input placeholder="Contact" type="text" formControlName="contact" />
                   <span class="required-validation"
                     *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
@@ -50,7 +50,7 @@
               </div>
               <div class="clr-row">
                 <div class="clr-col-md-6">
-                  <label>Paid Amount</label>
+                  <label required>Paid Amount</label>
                   <input placeholder="Paid Amount" type="text" formControlName="paidAmount" />
                   <span class="required-validation"
                     *ngIf="!formGroup.controls['paidAmount'].valid && formGroup.controls['paidAmount'].touched">

@@ -1,7 +1,7 @@
 <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Batch #</label>
+            <label required>Batch #</label>
         </div>
         <div class="clr-col-md-6">
             <input placeholder="Batch No" type="text" formControlName="batchno" />
@@ -13,7 +13,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Item Name</label>
+            <label required>Item Name</label>
         </div>
         <div class="clr-col-md-6">
             <hpms-app-select-search [dataSource]="allMedicines"
@@ -25,7 +25,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Manufacturing Date</label>
+            <label required>Manufacturing Date</label>
         </div>
         <div class="clr-col-md-6">
             <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
@@ -36,7 +36,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Expiry Date</label>
+            <label required>Expiry Date</label>
         </div>
         <div class="clr-col-md-6">
             <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
@@ -51,7 +51,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>MRP</label>
+            <label required>MRP</label>
         </div>
         <div class="clr-col-md-6">
             <input placeholder="MRP" type="number" formControlName="mrp" />
@@ -63,7 +63,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Quantity</label>
+            <label required>Quantity</label>
         </div>
         <div class="clr-col-md-6">
             <input placeholder="Quantity" type="number" formControlName="quantity" (input)="calculateRowDataValues()" />
@@ -75,7 +75,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Base(Unit Price)</label>
+            <label required>Base(Unit Price)</label>
         </div>
         <div class="clr-col-md-6">
             <input placeholder="Base(Unit Price)" type="number" formControlName="unitprice"
@@ -115,7 +115,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Base Price</label>
+            <label required>Base Price</label>
         </div>
         <div class="clr-col-md-6">
             <input placeholder="Base Price" type="number" readonly formControlName="totalPrice" />
@@ -123,7 +123,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Conversion Factor</label>
+            <label required>Conversion Factor</label>
         </div>
         <div class="clr-col-md-6">
             <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
@@ -137,7 +137,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Breakup Price</label>
+            <label required>Breakup Price</label>
         </div>
         <div class="clr-col-md-6">
             <input placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
@@ -146,7 +146,7 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Rack Number</label>
+            <label required>Rack Number</label>
         </div>
         <div class="clr-col-md-6">
             <input placeholder="Rack Number" type="text" formControlName="rackNumber" />

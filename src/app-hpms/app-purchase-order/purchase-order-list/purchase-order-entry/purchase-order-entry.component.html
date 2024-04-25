@@ -9,7 +9,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Vendor </label>
+      <label required>Vendor </label>
     </div>
     <div class="clr-col-md-8">
       <hpms-app-select-search [dataSource]="allVendors" [optionKeys]="vendorKeys" [defaultSelectedItem]="selectedVendor"
@@ -19,7 +19,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Order Id</label>
+      <label required>Order Id</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Order Id" type="text" formControlName="orderid" />
@@ -31,7 +31,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Order Date</label>
+      <label required>Order Date</label>
     </div>
     <div class="clr-col-md-8">
       <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="orderdate"

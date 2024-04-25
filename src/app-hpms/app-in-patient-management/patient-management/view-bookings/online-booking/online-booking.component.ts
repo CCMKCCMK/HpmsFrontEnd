@@ -111,6 +111,8 @@ export class OnlineBookingComponent implements OnInit {
     this.formGroup.controls['appointmentdate'].setValue(this.selectedAppointmentDate);
     this.selectedDischargeDate = this.data.dischargedate ? new Date(this.data.dischargedate) : undefined;
     this.formGroup.controls['dischargedate'].setValue(this.selectedDischargeDate);
+    this.formGroup.controls['height'].setValue(this.data?.height);
+    this.formGroup.controls['weight'].setValue(this.data?.weight);
     this.formGroup.controls['pr'].setValue(this.data?.pr);
     this.formGroup.controls['temprature'].setValue(this.data?.temprature);
     this.formGroup.controls['bp'].setValue(this.data?.bp);

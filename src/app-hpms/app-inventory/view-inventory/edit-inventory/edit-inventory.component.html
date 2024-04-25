@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Name</label>
+      <label required>Name</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Name" type="text" formControlName="itemname" />
@@ -13,7 +13,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Inventory Type</label>
+      <label required>Inventory Type</label>
     </div>
     <div class="clr-col-md-8">
       <hpms-app-select-search *ngIf="inventoryTypeList && inventoryTypeList.length > 0" [dataSource]="inventoryTypeList"
@@ -24,7 +24,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Price</label>
+      <label required>Price</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Price" type="text" formControlName="buyingprice" />
@@ -32,7 +32,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Purchase Date</label>
+      <label required>Purchase Date</label>
     </div>
     <div class="clr-col-md-8">
       <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="manufacturigdate"
@@ -42,7 +42,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Warrenty In No. of Months</label>
+      <label required>Warrenty In No. of Months</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Warrenty In Year" type="number" formControlName="warrentyperiod" />
@@ -50,7 +50,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Guarrenty In No. of Months</label>
+      <label required>Guarrenty In No. of Months</label>
 
     </div>
     <div class="clr-col-md-8">
@@ -59,7 +59,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Vendor</label>
+      <label required>Vendor</label>
     </div>
     <div class="clr-col-md-8">
       <hpms-app-select-search *ngIf="vendorList && vendorList.length > 0" [dataSource]="vendorList"

@@ -16,7 +16,7 @@
             <clr-accordion-content>
               <div class="clr-row">
                 <div class="clr-col-md-4">
-                  <label>Select Patient</label>
+                  <label required>Select Patient</label>
                 </div>
                 <div class="clr-col-md-8">
                   <hpms-app-select-search [dataSource]="allPatients"
@@ -29,7 +29,7 @@
 
               <div class="clr-row">
                 <div class="clr-col-md-4">
-                  <label>Select Diagnosis</label>
+                  <label required>Select Diagnosis</label>
                 </div>
                 <div class="clr-col-md-8">
                   <hpms-app-select-search [dataSource]="allDiagnostics"
@@ -42,7 +42,7 @@
 
               <div class="clr-row">
                 <div class="clr-col-md-4">
-                  <label>Select a Doctor</label>
+                  <label required>Select a Doctor</label>
                 </div>
                 <div class="clr-col-md-8">
                   <select name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult"
@@ -64,7 +64,7 @@
             <clr-accordion-content>
               <div class="clr-row">
                 <div class="clr-col-md-4">
-                  <label>Appointment Date</label>
+                  <label required>Appointment Date</label>
                 </div>
                 <div class="clr-col-md-8">
                   <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
@@ -75,7 +75,7 @@
               </div>
               <div class="clr-row">
                 <div class="clr-col-md-4">
-                  <label>Select Appointment Status</label>
+                  <label required>Select Appointment Status</label>
                 </div>
                 <div class="clr-col-md-8">
                   <select name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
@@ -87,9 +87,9 @@
                   </span>
                 </div>
               </div>
-              <div class="clr-row" *ngIf="!inPatientSpecific">
+              <div class="clr-row" *ngIf="!isInPatient">
                 <div class="clr-col-md-4">
-                  <label>Patient Token</label>
+                  <label required>Patient Token</label>
                 </div>
                 <div class="clr-col-md-8">
                   <input placeholder="Patient Token" readonly type="number" formControlName="patientToken" />
@@ -101,7 +101,7 @@
               </div>
               <div class="clr-row">
                 <div class="clr-col-md-4">
-                  <label>Consulting Fee</label>
+                  <label required>Consulting Fee</label>
                 </div>
                 <div class="clr-col-md-8">
                   <input placeholder="Consulting Fee" readonly type="number" min="100"
@@ -126,6 +126,22 @@
           <clr-accordion-panel>
             <clr-accordion-title>Health Metrics</clr-accordion-title>
             <clr-accordion-content>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Height</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input type="number" formControlName="height" placeholder="Height" />
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Weight</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input type="number" formControlName="weight" placeholder="Weight" />
+                </div>
+              </div>
               <div class="clr-row">
                 <div class="clr-col-md-4">
                   <label>PR</label>

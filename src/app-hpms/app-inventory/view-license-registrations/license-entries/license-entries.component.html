@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Name</label>
+      <label required>Name</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Name" type="text" formControlName="licensename" />
@@ -13,7 +13,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Issuing Authority</label>
+      <label required>Issuing Authority</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Issuing Authority" type="text" formControlName="issuingauthority" />
@@ -21,7 +21,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Remainder Days</label>
+      <label required>Remainder Days</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Remainder Days" type="number" formControlName="remainderdays" />
@@ -29,7 +29,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label>Renewal Date</label>
+      <label required>Renewal Date</label>
     </div>
     <div class="clr-col-md-8">
       <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="renewaldate"

@@ -65,6 +65,11 @@ export class PatientBillEntryComponent {
   get billEntityTypes() {
     return this._billEntityTypes;
   }
+
+  get allowSave() {
+    const paidAmount = this.formGroup.controls['paidAmount']?.value;
+    return paidAmount && paidAmount > 0 ? undefined : 'disabled';
+  }
   get balanceAmountText(): string {
     const amount = this.formGroup.controls['amount']?.value;
     const paidAmount = this.formGroup.controls['paidAmount']?.value;
