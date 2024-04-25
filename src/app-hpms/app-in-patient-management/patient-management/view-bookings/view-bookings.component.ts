@@ -223,10 +223,6 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
 
   private openUpdateBookingStatus() {
-    if (!this.isValidDischargeDate) {
-      return;
-    }
-    this._openModalById = '';
     setTimeout(() => {
       this._openModalById = ContextMenuConstants.Ids.UpdatePatientBookingStatus;
     }, 300);

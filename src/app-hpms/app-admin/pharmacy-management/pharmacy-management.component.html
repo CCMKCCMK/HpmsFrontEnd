@@ -1,5 +1,5 @@
 <div class="main-content">
-  <div class="container-fluid hpms-container">
+  <div class="container-fluid">
     <div class="clr-row" *ngIf="!allGridData || allGridData.length === 0">
       <div class="clr-col-md-8">
         <button (click)="openDialog(true)" class="btn btn-primary pull-right">
@@ -15,7 +15,8 @@
           <div class="card-block">
             <div class="card-text">
               <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-                <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
+                <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
+                  [columns]="columnDefinition"> </hpms-grid>
               </div>
             </div>
           </div>
@@ -24,17 +25,9 @@
     </div>
   </div>
 </div>
-<hpms-sliding-modal
-  [modalId]="'pharmacyRegistration'"
-  [displayModal]="displayModal"
-  [modalTitle]="'Pharmacy Registration'"
-  [cancelText]="'Close'"
-  [modalSize]="'xl'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-register-pharmacy-detail
-    *ngIf="displayModal"
-    [dataSource]="editData"
-    (closeEdit)="onModalClose($event)"
-  ></hpms-register-pharmacy-detail>
+<hpms-sliding-modal [modalId]="'pharmacyRegistration'" [displayModal]="displayModal"
+  [modalTitle]="'Pharmacy Registration'" [cancelText]="'Close'" [modalSize]="'xl'"
+  (onModalClose)="onModalClose($event)">
+  <hpms-register-pharmacy-detail *ngIf="displayModal" [dataSource]="editData"
+    (closeEdit)="onModalClose($event)"></hpms-register-pharmacy-detail>
 </hpms-sliding-modal>
