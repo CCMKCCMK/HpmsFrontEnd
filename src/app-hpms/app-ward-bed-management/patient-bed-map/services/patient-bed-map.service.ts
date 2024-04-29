@@ -40,8 +40,9 @@ export class PatientBedMapService {
     );
   }
 
-  getAllByPatientBookingId(patientId, bookingId): Observable<PatientBedMap[]> {
-    const apiUrl = ApiUrl.WardManagement.PatientBedMap.getByPatientBookingId + patientId + '/' + bookingId;
+  getAllByPatientBookingId(patientId, bookingId, dischargeDate: any): Observable<PatientBedMap[]> {
+    const apiUrl =
+      ApiUrl.WardManagement.PatientBedMap.getByPatientBookingId + patientId + '/' + bookingId + '?dischargeDate=' + dischargeDate;
     return this.baseService.get<PatientBedMap[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);

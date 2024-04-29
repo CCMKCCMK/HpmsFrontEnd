@@ -151,8 +151,8 @@ export class EditPatientBedMapComponent implements OnInit {
       .subscribe(() => this.closeEdit.emit(false));
   }
   private get isOccupied(): boolean {
-    const isOccupied = this.formGroup.controls['occupieddate']?.value && Boolean(this.formGroup.controls['isvaccated']?.value);
-    return isOccupied;
+    const isOccupied = this.formGroup.controls['occupieddate']?.value;
+    return Boolean(isOccupied);
   }
   private createForm() {
     this.formGroup = this.formBuilderService.getPatientBedMapForm();
@@ -172,10 +172,16 @@ export class EditPatientBedMapComponent implements OnInit {
     this.formGroup.controls['usecustomecharge'].setValue(this.useCustomCharge);
     this.selectedAdmissionDate = this.dataSource?.occupieddate;
     this.selectedDischargeDate = this.dataSource?.vaccateddate;
+    this.setOccupiedDate();
+    this.setDischargeDate();
+  }
+  private setOccupiedDate() {
     this.formGroup.controls['occupieddate'].setValue(this.selectedAdmissionDate);
-    this.formGroup.controls['vaccateddate'].setValue(this.selectedDischargeDate);
   }
 
+  private setDischargeDate() {
+    this.formGroup.controls['vaccateddate'].setValue(this.selectedDischargeDate);
+  }
   private loadFloors() {
     return this.hospitalFloorService.getAllByBlockId(this.selectedBlock).pipe(tap(data => (this.hospitalFloors = data)));
   }
@@ -208,6 +214,8 @@ export class EditPatientBedMapComponent implements OnInit {
       });
       return;
     }
+    this.setOccupiedDate();
+    this.setDischargeDate();
     this.hospitalBlockService.getAll().subscribe(data => {
       this.hospitalBlocks = data;
     });

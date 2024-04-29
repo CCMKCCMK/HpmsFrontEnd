@@ -6,6 +6,8 @@ import { filter, concatMap } from 'rxjs/operators';
 import { HospitalBedService } from '../bed/services/hospital-bed.service';
 import { PatientBedMap } from '../model/patient-bed-map.model';
 import { PatientBedMapService } from './services/patient-bed-map.service';
+import { Extension } from '@shared/extensions/extension';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 
 @Component({
   selector: 'hpms-patient-bed-map',
@@ -30,7 +32,8 @@ export class PatientBedMapComponent extends BaseFields implements OnInit {
   constructor(
     private patientBedMapService: PatientBedMapService,
     private hospitalBedService: HospitalBedService,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private snackBarService: SnackBarService
   ) {
     super();
   }
@@ -43,6 +46,7 @@ export class PatientBedMapComponent extends BaseFields implements OnInit {
     if (!selectedRow.action) {
       return;
     }
+
     this.actionType = selectedRow.action;
     this.editItem = selectedRow.data as PatientBedMap;
     if (selectedRow.action === GlobalMessageConstants.action.delete) {
@@ -54,6 +58,10 @@ export class PatientBedMapComponent extends BaseFields implements OnInit {
           concatMap(() => this.hospitalBedService.UpdateBedOccupancy(this.editItem.bedid, false))
         )
         .subscribe(() => this.loadPatientBedMaps());
+      return;
+    }
+    if (this.editItem?.isvaccated) {
+      this.snackBarService.infoNotification('', 'Patient already discharged ,unable to edit');
       return;
     }
     this.openDialog(true);
@@ -87,8 +95,10 @@ export class PatientBedMapComponent extends BaseFields implements OnInit {
       });
       return;
     }
-    this.patientBedMapService.getAllByPatientBookingId(this.patientId, this.bookingId).subscribe(req => {
-      this.allGridData = req;
-    });
+    this.patientBedMapService
+      .getAllByPatientBookingId(this.patientId, this.bookingId, Extension.ToEstDate(this.selectedDischargeDate))
+      .subscribe(req => {
+        this.allGridData = req;
+      });
   }
 }
