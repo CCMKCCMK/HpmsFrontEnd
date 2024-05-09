@@ -1,25 +1,22 @@
-<div class="container">
-  <h2>POIGAI</h2>
-  <div class="intro-text">
-    <h3>Sign in</h3>
-    <p>A digital solution to solve complex real world problem in managing hospital and patient details.</p>
-  </div>
-  <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <div class="inputs">
-      <div class="input">
-        <input type="email" id="email" name="email" formControlName="username" />
-        <label for="email">
-          Email
-        </label>
-      </div>
-      <div class="input">
-        <input type="password" id="password" formControlName="password" />
-        <label for="password">
-          Password
-        </label>
+<div class="login">
+  <div class="login_box">
+    <div class="left">
+      <div class="top_link"><a>Hospital & Patient Management System</a></div>
+      <div class="contact">
+        <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+          <h3>SIGN IN</h3>
+          <input type="email" placeholder="User Name" id="email" name="email" formControlName="username" />
+          <input type="password" placeholder="Password" id="password" formControlName="password" />
+          <button type="submit" class="submit" id="login" [disabled]="isValidForm?null:true">LET'S GO</button>
+        </form>
       </div>
     </div>
-    <button type="submit" id="login" [disabled]="isValidForm?null:true">Login</button>
-  </form>
-  <p class="join-link">Powered by {{param.productName}}</p>
+    <div class="right">
+      <div class="right-text">
+        <h2>ViGo</h2>
+        <h5>A digital solution to solve complex real world problem in managing hospital and patient details.</h5>
+      </div>
+
+    </div>
+  </div>
 </div>
