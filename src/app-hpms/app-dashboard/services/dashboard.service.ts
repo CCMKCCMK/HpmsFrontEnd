@@ -7,7 +7,7 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { Observable } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { ApplicationDashboardDetail } from '../model/application-dashboard-detail';
-import { ApplicationDashboardWidget } from '../model/application-dashboard-widget';
+import { ApplicationDashboardWidget, PatientCategoryResponse, RegisteredPatientsResponse } from '../model/application-dashboard-widget';
 @Injectable()
 export class DashboardService {
   constructor(private baseService: BaseService, private helperService: HelperService) {}
@@ -22,6 +22,30 @@ export class DashboardService {
   getOutPatientInfo(dateParam: string): Observable<any> {
     const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getOutPatientInfo + dateParam;
     return this.baseService.get<ApplicationDashboardDetail[]>(apiUrl).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
+      })
+    );
+  }
+  getOgPatient(dateParam: string): Observable<any> {
+    const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getOgPatient + dateParam;
+    return this.baseService.get<any>(apiUrl).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
+      })
+    );
+  }
+  getPatientByCategory(dateParam: string): Observable<any> {
+    const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getPatientByCategory + dateParam;
+    return this.baseService.get<PatientCategoryResponse>(apiUrl).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
+      })
+    );
+  }
+  getRegisteredPatients(): Observable<any> {
+    const apiUrl = ApiUrl.ApplicationDashboard.Dashboard.getRegisteredPatients;
+    return this.baseService.get<RegisteredPatientsResponse>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })

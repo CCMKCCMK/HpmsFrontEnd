@@ -570,6 +570,9 @@ export const ApiUrl = {
     Dashboard: {
       getInPatientInfo: 'dashboard/getInPatientInfo/',
       getOutPatientInfo: 'dashboard/getOutPatientInfo/',
+      getRegisteredPatients: 'dashboard/getRegisteredPatients',
+      getPatientByCategory: 'dashboard/getPatientByCategory/',
+      getOgPatient: 'dashboard/getOgPatient/',
       getMedicalBillingInfo: 'dashboard/getMedicalBillingInfo/',
       getLabBillingInfo: 'dashboard/getLabBillingInfo/',
       getScheduledSurgeyInfo: 'dashboard/getScheduledSurgeyInfo/',

@@ -1,0 +1,103 @@
+.order-card {
+  color: #fff;
+}
+
+.bg-c-blue {
+  background: linear-gradient(45deg, #00364d, #73b4ff);
+}
+
+.bg-c-green {
+  background: linear-gradient(45deg, #2ed8b6, #59e0c5);
+}
+
+.bg-c-yellow {
+  background: linear-gradient(45deg, #ffb64d, #ffcb80);
+}
+
+.bg-c-pink {
+  background: linear-gradient(45deg, #ff5370, #ff869a);
+}
+
+.card {
+  margin-top: 0.2rem !important;
+  border-radius: 5px;
+  -webkit-box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
+  box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
+  border: none;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+  min-height: 12rem;
+  h2 {
+    color: white;
+  }
+  p {
+    color: white;
+  }
+
+  h6 {
+    color: white;
+  }
+}
+
+.card .card-block {
+  strong {
+    color: white;
+  }
+}
+
+.order-card i {
+  font-size: 1rem;
+}
+
+.f-left {
+  float: left;
+}
+
+.f-right {
+  float: right;
+}
+$color: #555;
+$main-background: #5b9eed;
+$white: #fff;
+$white-two: #aaa;
+.list-wrapper {
+  max-width: 100%;
+  margin: 0.1rem auto;
+  height: 12rem;
+  overflow: auto;
+}
+
+.list {
+  background: $white;
+  list-style: none;
+  border: none;
+}
+.list-item {
+  display: flex;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  &:last-child {
+    border-bottom: none;
+  }
+  &-image {
+    border-radius: 50%;
+    width: 64px;
+  }
+  &-content {
+    margin-left: 20px;
+    h4,
+    p {
+      margin: 0;
+    }
+    h4 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+    p {
+      margin-top: 5px;
+      color: $white-two;
+    }
+  }
+}
+.list-strong {
+  color: black !important;
+}

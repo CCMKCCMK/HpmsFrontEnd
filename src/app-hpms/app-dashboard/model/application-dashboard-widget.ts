@@ -5,3 +5,11 @@ export interface ApplicationDashboardWidget {
   widgetIcon: string;
   actionButtonText: string;
 }
+export interface PatientCategoryResponse {
+  categoryName: string;
+  count: number;
+}
+export interface RegisteredPatientsResponse {
+  year: number;
+  count: number;
+}

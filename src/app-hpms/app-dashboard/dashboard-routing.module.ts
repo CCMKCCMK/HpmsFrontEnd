@@ -1,7 +1,7 @@
 import { RouterModule, Routes } from '@angular/router';
-import { DashboardViewComponent } from './dashboard-view/dashboard-view.component';
 import { DashboardHomeComponent } from './dashboard-home/dashboard-home.component';
 import { NgModule } from '@angular/core';
+import { HpmsDashboardViewComponent } from './hpms-dashboard-view/hpms-dashboard-view.component';
 export const routeConfig: Routes = [
   {
     path: '',
@@ -12,7 +12,7 @@ export const routeConfig: Routes = [
         redirectTo: 'dashboardHome',
         pathMatch: 'full'
       },
-      { path: 'dashboardHome', component: DashboardViewComponent }
+      { path: 'dashboardHome', component: HpmsDashboardViewComponent }
     ]
   }
 ];
