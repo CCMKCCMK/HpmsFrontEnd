@@ -47,6 +47,9 @@ export class AppLandingLayoutComponent implements OnInit {
   get userId() {
     return this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
   }
+  get hideNavBar(): boolean {
+    return this.parentPath?.indexOf('dashboard') > -1;
+  }
 
   get hasActiveToken() {
     return this.helperService.hasActiveToken();

@@ -1,5 +1,5 @@
 <hpms-header></hpms-header>
-<hpms-navbar [parentPath]="parentPath" [toolBarItems]="toolBarItems"></hpms-navbar>
+<hpms-navbar *ngIf="!hideNavBar" [parentPath]="parentPath" [toolBarItems]="toolBarItems"></hpms-navbar>
 <hpms-footer></hpms-footer>
 <hpms-pdf-viewer></hpms-pdf-viewer>
 <hpms-screen-permission-modal></hpms-screen-permission-modal>
