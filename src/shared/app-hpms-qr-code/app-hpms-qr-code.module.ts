@@ -8,6 +8,6 @@ import { CommonModule } from '@angular/common';
 @NgModule({
   declarations: [HpmsScannerComponent, HpmsQrCodeGeneratorComponent],
   imports: [NgxKjuaModule, ZXingScannerModule, ClarityModule, CommonModule],
-  exports: [NgxKjuaModule, ZXingScannerModule, HpmsScannerComponent, HpmsQrCodeGeneratorComponent]
+  exports: [ZXingScannerModule, HpmsScannerComponent, HpmsQrCodeGeneratorComponent]
 })
 export class AppHpmsQrCodeModule {}

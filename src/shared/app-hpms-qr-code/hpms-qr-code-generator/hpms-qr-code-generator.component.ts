@@ -5,23 +5,7 @@ import { AfterViewInit, Component, Input } from '@angular/core';
   styleUrls: ['./hpms-qr-code-generator.component.scss']
 })
 export class HpmsQrCodeGeneratorComponent implements AfterViewInit {
-  render = 'svg';
-  crisp = true;
-  minVersion = 1;
-  ecLevel = 'H';
-  ratio = undefined;
-  rounded = 0;
-  quiet = 1;
-  mSize = 30;
-  mPosX = 50;
-  mPosY = 50;
-  mSize2 = 30;
-  mPosX2 = 50;
-  mPosY2 = 50;
   fontoutline = true;
-  imageAsCode = false;
-  imageText = '';
-  imgNativeElement = undefined;
   qrCodeText = '';
   @Input() size = 400;
   @Input() set text(value: string) {

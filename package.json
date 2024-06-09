@@ -61,7 +61,7 @@
     "ng-snotify": "^9.0.1",
     "ng-thermal-print": "^1.0.3",
     "ngx-editor": "^14.2.0",
-    "ngx-kjua": "^1.14.4",
+    "ngx-kjua": "^2.1.0",
     "pdfmake": "^0.1.72",
     "perfect-scrollbar": "^1.5.2",
     "rxjs": "^6.6.7",

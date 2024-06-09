@@ -256,3 +256,241 @@ label[required]:after {
   content: ' *';
   display: inline;
 }
+//Custom Cards
+.order-card {
+  color: #fff;
+}
+
+.bg-c-light-blue {
+  background: linear-gradient(to right, #5b7cfa, #3659db);
+}
+.bg-c-blue {
+  background: linear-gradient(45deg, #00364d, #73b4ff);
+}
+
+.bg-c-green {
+  background: linear-gradient(45deg, #2ed8b6, #59e0c5);
+}
+
+.bg-c-yellow {
+  background: linear-gradient(45deg, #ffb64d, #ffcb80);
+}
+
+.bg-c-pink {
+  background: linear-gradient(45deg, #ff5370, #ff869a);
+}
+
+.custom_card {
+  margin-top: 0.2rem !important;
+  border-radius: 12px !important;
+  -webkit-box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
+  box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
+  border: none;
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+  min-height: 12rem;
+  color: white !important;
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: white !important;
+  }
+  p {
+    color: white !important;
+  }
+}
+
+.custom_card .card-block {
+  strong {
+    color: white;
+  }
+}
+
+.order-card i {
+  font-size: 1rem;
+}
+
+.f-left {
+  float: left;
+}
+
+.f-right {
+  float: right;
+}
+$color: #555;
+$main-background: #5b9eed;
+$white: #fff;
+$white-two: #aaa;
+.list-wrapper {
+  max-width: 100%;
+  margin: 0.1rem auto;
+  height: 12rem;
+  overflow: auto;
+}
+
+.list {
+  background: $white;
+  list-style: none;
+  border: none;
+}
+.list-item {
+  display: flex;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  &:last-child {
+    border-bottom: none;
+  }
+  &-image {
+    border-radius: 50%;
+    width: 64px;
+  }
+  &-content {
+    margin-left: 20px;
+    h4,
+    p {
+      margin: 0;
+    }
+    h4 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+    p {
+      margin-top: 5px;
+      color: $white-two;
+    }
+  }
+}
+.list-strong {
+  color: black !important;
+}
+//Leader board list view
+.leaderboard {
+  max-width: 95%;
+  width: 100%;
+  border-radius: 12px;
+
+  header {
+    --start: 15%;
+
+    height: 5rem;
+    background-image: repeating-radial-gradient(
+        circle at var(--start),
+        transparent 0%,
+        transparent 10%,
+        rgba(54, 89, 219, 0.33) 10%,
+        rgba(54, 89, 219, 0.33) 17%
+      ),
+      linear-gradient(to right, #5b7cfa, #3659db);
+    color: #fff;
+    position: relative;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+
+    .leaderboard__title {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      right: calc(var(--start) * 0.75);
+      transform: translateY(-50%);
+      text-transform: uppercase;
+      margin: 0;
+
+      span {
+        display: block;
+        color: #fff;
+      }
+
+      &--top {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 6.5px;
+      }
+
+      &--bottom {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 3.55px;
+        opacity: 0.65;
+        transform: translateY(-2px);
+      }
+    }
+
+    .leaderboard__icon {
+      fill: #fff;
+      opacity: 0.35;
+      width: 50px;
+      position: absolute;
+      top: 50%;
+      left: var(--start);
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &__profiles {
+    background-color: #fff;
+    border-radius: 0 0 12px 12px;
+    padding: 15px 15px 20px;
+    display: grid;
+    row-gap: 8px;
+  }
+
+  &__profile {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    align-items: center;
+    padding: 3px 10px 3px 3px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 5px 7px -1px rgba(51, 51, 51, 0.23);
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.7, 0.98, 0.86, 0.98), box-shadow 0.25s cubic-bezier(0.7, 0.98, 0.86, 0.98);
+    background-color: #fff;
+
+    &:hover {
+      transform: scale(1.2);
+      box-shadow: 0 9px 47px 11px rgba(51, 51, 51, 0.18);
+    }
+  }
+
+  &__picture {
+    max-width: 100%;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    margin-left: 1rem;
+    background-color: black;
+  }
+
+  &__name {
+    color: #979cb0;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.64px;
+    margin-left: 1px;
+  }
+
+  &__value {
+    color: #35d8ac;
+    font-weight: 700;
+    font-size: 0.6rem;
+    text-align: right;
+
+    & > span {
+      opacity: 0.8;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-left: 3px;
+    }
+  }
+}
+
+.leaderboard {
+  box-shadow: 0 0 40px -10px #fff;
+}
+
+.font_img {
+  font-size: 2.5rem !important;
+  margin-left: 0.6rem;
+  color: white;
+}

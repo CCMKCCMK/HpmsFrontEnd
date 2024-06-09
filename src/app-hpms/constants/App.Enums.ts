@@ -118,7 +118,7 @@ export enum RoutePaths {
   dischargeBill = 'dischargeBill'
 }
 export enum QrCodeConfig {
-  dataOccurance = 100,
+  dataOccurance = 50,
   qrCodePatientPrefix = 'HPMSPTQR',
   qrCodeFileName = 'VIGO-QR-Codes.pdf'
 }

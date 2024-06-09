@@ -13,6 +13,8 @@ import { ViewPatientHistoryComponent } from './view-patient-history/view-patient
 import { PrescriptionComponent } from './prescription-management/view-prescriptions/prescription/prescription.component';
 import { PatientPeriodicReportComponent } from './patient-report/patient-periodic-report/patient-periodic-report.component';
 import { PatientReportByFilterComponent } from './patient-report/patient-report-by-filter/patient-report-by-filter.component';
+import { PatientBookingDetailComponent } from './patient-management/view-bookings/patient-booking-detail/patient-booking-detail.component';
+
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -24,7 +26,7 @@ export const HospitalRouting: Routes = [
         pathMatch: 'full'
       },
       { path: 'patientRegistration', component: PatientManagementComponent },
-      { path: 'patientBooking', component: ViewBookingsComponent },
+      { path: 'patientBooking', component: PatientBookingDetailComponent },
       {
         path: 'patientBooking/:bookingId/:isInPatient',
         component: OnlineBookingComponent

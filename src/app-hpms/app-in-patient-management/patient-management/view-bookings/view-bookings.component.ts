@@ -152,16 +152,6 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.defineGridConfig();
     this.loadPatientBooking();
   }
-
-  private get isValidDischargeDate(): boolean {
-    const isValidDischargeDate = this.bookingService.validateDischargeDate(
-      this.selectedBookingStatusValue,
-      this.editPatient?.appointmentdate,
-      this.selectedDischargeDate
-    );
-    return isValidDischargeDate;
-  }
-
   private OpenEvents() {
     this._openModalById = '';
     switch (this.actionType) {
