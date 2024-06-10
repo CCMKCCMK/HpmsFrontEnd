@@ -1,5 +1,16 @@
 <clr-tabs>
   <clr-tab>
+    <button clrTabLink id="link1">Appointment View</button>
+    <clr-tab-content id="content1" *clrIfActive>
+      <div class="clr-row">
+        <div class="clr-col-md-12">
+          <br />
+          <hpms-patient-booking-detail></hpms-patient-booking-detail>
+        </div>
+      </div>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab>
     <button clrTabLink id="link1">Calender View</button>
     <clr-tab-content id="content1" *clrIfActive>
       <div class="clr-row">

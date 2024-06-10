@@ -5,7 +5,7 @@ import { BookingService } from '../services/booking.service';
 import { DischargeBillValidationService } from '../services/discharge-bill-validation.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { QrCodeConfig, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { AppointmentStatus, QrCodeConfig, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { PatientRegistrationService } from '../../patient-registration/services/patient-registration.service';
@@ -22,7 +22,10 @@ export class PatientBookingDetailComponent extends BaseFields implements OnInit 
   private queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
   private _thermalPrintData: ThermalPrintData;
   private _showThermalPrint: boolean;
+  private _displayUpdateBooking: boolean;
+  bookingStatusList: string[] = [];
   selectedAppointmentDate: string = '';
+  selectedBookingStatusValue: string = AppointmentStatus.Confirmed;
   constructor(
     private bookingService: BookingService,
     private patientRegistrationService: PatientRegistrationService,
@@ -32,11 +35,34 @@ export class PatientBookingDetailComponent extends BaseFields implements OnInit 
     super();
   }
   ngOnInit(): void {
-    this.filterValue = this.fieldHelperService.formatDateValue(new Date('04/13/2023'));
+    this.bookingStatusList = this.bookingService.getBookingStatus(false);
+    this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.loadPatientBooking();
   }
   onPatientClick(item: PatientBooking) {
     this.editPatient = item;
+  }
+  openBookingStatus() {
+    this._displayUpdateBooking = true;
+  }
+  onModalClose($event) {
+    this._displayUpdateBooking = false;
+  }
+  updatePatientBooking() {
+    this.bookingService.savePatient(this.editPatient).subscribe(() => {
+      this.editPatient.bookingstatus = this.selectedBookingStatusValue;
+      this._displayUpdateBooking = false;
+    });
+  }
+  dateFilterChange($event) {
+    this.filterValue = this.fieldHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
+    this.loadPatientBooking();
+  }
+  get hasBooingList(): boolean {
+    return this.allPatientDetails?.length > 0;
+  }
+  get isPatientSelected() {
+    return this.editPatient?.bookingid > 0 && this.editPatient?.patientid > 0;
   }
   get booKingDateValue() {
     return this.queryFilterAttribute === QueryFilterAttribute.appointmentDate ? this.filterValue : '';
@@ -70,6 +96,9 @@ export class PatientBookingDetailComponent extends BaseFields implements OnInit 
     return this._thermalPrintData;
   }
 
+  get displayUpdateBooking(): boolean {
+    return this._displayUpdateBooking;
+  }
   printToken() {
     if (!this.editPatient?.patientid) {
       return;
@@ -97,6 +126,7 @@ export class PatientBookingDetailComponent extends BaseFields implements OnInit 
     this.bookingService.loadPatientList(this.queryFilterAttribute, this.filterValue, false).subscribe(response => {
       if (response) {
         this.allPatientDetails = response as PatientBooking[];
+        this.editPatient = this.allPatientDetails[0];
       }
     });
   }

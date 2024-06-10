@@ -107,6 +107,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   get paitentId() {
     return this.editPatient?.patientid;
   }
+
   get displayUpdateBooking(): boolean {
     return this._openModalById == ContextMenuConstants.Ids.UpdatePatientBookingStatus;
   }

@@ -2,15 +2,27 @@
     <div class="clr-col-md-12">
         <div class="custom_card bg-c-light-blue order-card" style="min-height: 7.5rem !important;">
             <div class="card-block">
-                <h6 class="m-b-20">Good Day <strong>Hello,</strong>{{editPatient.patientName}}</h6>
-                <h2 class="text-right"><i class="fa fa-user f-left"></i><span>
-                        Have a nice day and don't forget to take care of your health!
-                    </span></h2>
+                <div class="clr-row">
+                    <div class="clr-col-md-10">
+                        <h6 class="m-b-20">Good Day <strong>Hello </strong>{{editPatient.patientName}}</h6>
+                        <h2 class="text-right"><i class="fa fa-user f-left"></i><span>
+                                Have a nice day and don't forget to take care of your health!
+                            </span></h2>
+                    </div>
+                    <div class="clr-col-md-2">
+                        <hpms-custom-date-picker class=" pull-right" [isRequired]="true"
+                            [placeholder]="'Filter By Date'" [selectedDate]="filterValue"
+                            (dateChange)="dateFilterChange($event)">
+                        </hpms-custom-date-picker>
+                    </div>
+                </div>
+
             </div>
         </div>
+
     </div>
 </div>
-<div class="clr-row">
+<div class="clr-row" *ngIf="hasBooingList">
     <div class="clr-col-md-4">
         <article class="leaderboard lb-size">
             <header>
@@ -49,13 +61,19 @@
                             </div>
                         </div>
                         <div class="clr-row">
-                            <div class="clr-col-md-12">
-                                <span> More...</span>
+                            <div class="clr-col-md-6" *ngIf="isPatientSelected">
+                                <span title="Height"> <i
+                                        class="fa fa-male f-left font_img"></i>{{editPatient.height}}</span>
+                            </div>
+                            <div class="clr-col-md-6" *ngIf="isPatientSelected">
+                                <span title="weight"> <i
+                                        class="fa fa-user-secret f-left font_img"></i>{{editPatient.weight}}</span>
                             </div>
                         </div>
                     </div>
-                    <div class="card-footer">
-                        <button class="btn btn-sm btn-link" style="color: white;">Update Status</button>
+                    <div class="card-footer" *ngIf="isPatientSelected">
+                        <button class="btn btn-sm btn-link" style="color: white;" (click)="openBookingStatus()">Update
+                            Status</button>
                     </div>
                 </div>
             </div>
@@ -69,13 +87,13 @@
                             <div class="clr-col-md-6">
                                 <hpms-qr-code-generator [text]="qrCodeContent" [size]="140"></hpms-qr-code-generator>
                             </div>
-                            <div class="clr-col-md-3">
+                            <div class="clr-col-md-3" *ngIf="isPatientSelected">
                                 <button class="btn btn-sm btn-link download-btn" title="Download Card"
                                     (click)="downloadQrCode()">
                                     <i class="fa fa-download f-left font_img"></i>
                                 </button>
                             </div>
-                            <div class="clr-col-md-3">
+                            <div class="clr-col-md-3" *ngIf="isPatientSelected">
                                 <button class="btn btn-sm btn-link download-btn" title="Print Token"
                                     (click)="printToken()">
                                     <i class="fa fa-print f-left font_img"></i>
@@ -156,9 +174,9 @@
     [cancelText]="'Close'" [modalSize]="'lg'">
     <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"></hpms-thermal-print-layout>
 </hpms-sliding-modal>
-<!-- <hpms-sliding-modal *ngIf="displayUpdateBooking" [displayModal]="displayUpdateBooking"
+<hpms-sliding-modal *ngIf="displayUpdateBooking" [displayModal]="displayUpdateBooking"
     [modalId]="'UpdatePatientBookingStatus'" [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
-    [cancelText]="'Close'" [modalSize]="'lg'">
+    [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
     <div class="clr-row">
         <div class="clr-col-md-3"><label for="bookingstatus">Select Bookign Status</label></div>
         <div class="clr-col-md-3">
@@ -166,6 +184,7 @@
                 <option value="-1">None</option>
                 <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
             </select>
+
         </div>
         <div class="clr-col-md-4">
             <button class="btn btn-primary-outline pull-right" (click)="updatePatientBooking()">
@@ -173,4 +192,9 @@
             </button>
         </div>
     </div>
-</hpms-sliding-modal> -->
+</hpms-sliding-modal>
+<div class="clr-row" *ngIf="!hasBooingList">
+    <div class="clr-col-md-12">
+        <div class="alert alert-info">No bookings found.</div>
+    </div>
+</div>
