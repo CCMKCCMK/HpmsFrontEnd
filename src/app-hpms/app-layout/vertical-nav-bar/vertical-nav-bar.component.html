@@ -9,17 +9,15 @@
                     menuItem.title }}
                     <clr-vertical-nav-group-children>
                         <a clrVerticalNavLink *ngFor="let menu of menuItem.node"
-                            [ngClass]="{active:  menu.path===selectedMenuPath}"
-                            [routerLink]="[parentPath,menuItem.path]" title="{{ menu.title }}"
-                            (click)="setSelecteMenu(menu)">
+                            [ngClass]="{active:  menu.path===selectedMenuPath}" title="{{ menu.title }}"
+                            (click)="onMenuClick(menu)">
                             <clr-icon *ngIf="menu.icon" [attr.shape]="menu.icon"></clr-icon> {{ menu.title }}
                         </a>
                     </clr-vertical-nav-group-children>
                 </clr-vertical-nav-group>
             </ng-container>
-            <a *ngIf="!menuItem.node || menuItem.node.length === 0" (click)="setSelecteMenu(menuItem)"
-                [ngClass]="{active: menuItem.path===selectedMenuPath}" clrVerticalNavLink
-                [routerLink]="[parentPath,menuItem.path]" title="{{ menuItem.title }}">
+            <a *ngIf="!menuItem.node || menuItem.node.length === 0" (click)="onMenuClick(menuItem)"
+                [ngClass]="{active: menuItem.path===selectedMenuPath}" clrVerticalNavLink title="{{ menuItem.title }}">
                 <clr-icon [attr.shape]="menuItem.icon" clrVerticalNavIcon></clr-icon> {{ menuItem.title }}
             </a>
         </div>

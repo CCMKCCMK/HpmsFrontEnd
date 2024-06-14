@@ -7,6 +7,9 @@ import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from './constants/App.Constants';
 import { UserSettingsPreloaderService } from '@shared/services/user-settings-pre-loader.service';
 import { Observable } from 'rxjs-compat';
+import { HeaderMenuService } from './app-layout/services/header-menu.service';
+import { RouteData } from './commons/model/route-data.model';
+import { MenuService } from './services/menu.service';
 
 @Component({
   selector: 'hpms-root',
@@ -18,10 +21,14 @@ export class AppComponent implements OnDestroy {
   private _isMenuVisible = new BehaviorSubject<boolean>(false);
   private isLoginScreen = true;
   private loginRoute = 'login';
+  toolBarItems: RouteData[] = [];
+  parentPath: string = '';
   constructor(
     private languageService: LanguageService,
     private router: Router,
     private helperService: HelperService,
+    private headerMenuService: HeaderMenuService,
+    public menuService: MenuService,
     private userSettingsPreloaderService: UserSettingsPreloaderService
   ) {
     this.languageService.configApplicationLanguage();
@@ -35,7 +42,13 @@ export class AppComponent implements OnDestroy {
         this.setMenuVisibilityTo(false);
       }
     });
+    this.subscribeSubMenus();
   }
+
+  get hideNavBar(): boolean {
+    return window.location.pathname?.indexOf('dashboard') > -1 || this.parentPath?.indexOf('dashboard') > -1;
+  }
+
   ngOnDestroy(): void {
     this._displayMenuSubscription?.unsubscribe();
   }
@@ -47,6 +60,13 @@ export class AppComponent implements OnDestroy {
   }
   private initSiteLayoutMenuVisibility(routeUrl: string) {
     this.userSettingsPreloaderService.init().subscribe(() => this.setMenuVisibilityBasedOnRouteURL(routeUrl));
+  }
+
+  private subscribeSubMenus() {
+    this.headerMenuService.activeRoutePath$.pipe(filter(x => Boolean(x))).subscribe(routePath => {
+      this.parentPath = routePath;
+      this.toolBarItems = this.menuService.getModuleMenus(routePath);
+    });
   }
   private setMenuVisibilityBasedOnRouteURL(routeUrl: string) {
     const rootRoutePath = routeUrl.startsWith('/') ? routeUrl.substring(1) : routeUrl;
