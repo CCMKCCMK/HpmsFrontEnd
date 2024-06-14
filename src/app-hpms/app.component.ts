@@ -45,10 +45,6 @@ export class AppComponent implements OnDestroy {
     this.subscribeSubMenus();
   }
 
-  get hideNavBar(): boolean {
-    return window.location.pathname?.indexOf('dashboard') > -1 || this.parentPath?.indexOf('dashboard') > -1;
-  }
-
   ngOnDestroy(): void {
     this._displayMenuSubscription?.unsubscribe();
   }

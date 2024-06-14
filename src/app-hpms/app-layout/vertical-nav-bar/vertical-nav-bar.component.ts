@@ -38,6 +38,10 @@ export class VerticalNavBarComponent {
   setSelecteMenu(menu: RouteData) {
     this.selectedMenuPath = menu?.path;
   }
+
+  get hideNavBar(): boolean {
+    return window.location.href?.indexOf('dashboard') > -1 || this.parentPath?.indexOf('dashboard') > -1;
+  }
   logout() {
     this.helperService.clearLocalStorage();
     this.instantNotificationSignalRService.stop();

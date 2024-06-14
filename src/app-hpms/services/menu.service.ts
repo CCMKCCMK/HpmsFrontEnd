@@ -14,7 +14,7 @@ export class MenuService {
     if (!rootUrl) {
       return [];
     }
-    const nestedMenus = this.menus.find(menu => rootUrl.indexOf(menu.path) > -1);
+    const nestedMenus = this.menus?.find(menu => rootUrl.indexOf(menu.path) > -1);
     if (!nestedMenus) {
       return [];
     }

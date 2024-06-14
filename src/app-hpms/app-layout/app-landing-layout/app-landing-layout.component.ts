@@ -33,7 +33,7 @@ export class AppLandingLayoutComponent implements OnInit {
       .init()
       .pipe(concatMap(() => this.chatService.isChatEnabled()))
       .subscribe(isChatEnabled => {
-        this.chatWindowSettings(isChatEnabled);
+        //  this.chatWindowSettings(isChatEnabled);
       });
     this.subscribeSubMenus();
   }
@@ -48,7 +48,7 @@ export class AppLandingLayoutComponent implements OnInit {
     return this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
   }
   get hideNavBar(): boolean {
-    return window.location.pathname?.indexOf('dashboard') > -1 || this.parentPath?.indexOf('dashboard') > -1;
+    return window.location.href?.indexOf('dashboard') > -1 || this.parentPath?.indexOf('dashboard') > -1;
   }
 
   get hasActiveToken() {
