@@ -1,22 +1,28 @@
-<div class="login">
-  <div class="login_box">
-    <div class="left">
-      <div class="top_link"><a>Hospital & Patient Management System</a></div>
-      <div class="contact">
-        <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-          <h3>SIGN IN</h3>
-          <input type="email" placeholder="User Name" id="email" name="email" formControlName="username" />
-          <input type="password" placeholder="Password" id="password" formControlName="password" />
-          <button type="submit" class="submit" id="login" [disabled]="isValidForm?null:true">LET'S GO</button>
-        </form>
+<div class="page-wrap">
+  <div class="logo-section">
+    <img src="../../../assets/img/vigo.svg" alt="" class="logo">
+    <h1>Hospital & Patient Management System</h1>
+  </div>
+  <div class="login-section">
+    <h1>Sign-In </h1>
+    <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="email" id="username" placeholder="User Name" class="input-control" name="email"
+          formControlName="username">
       </div>
-    </div>
-    <div class="right">
-      <div class="right-text">
-        <h2>ViGo</h2>
-        <h5>A digital solution to solve complex real world problem in managing hospital and patient details.</h5>
+      <div class="form-group">
+        <label for="username">Password</label>
+        <input type="password" id="password" class="input-control" placeholder="Password" formControlName="password">
+      </div>
+      <div class="form-group">
+        <button type="submit" class="btn-login" [disabled]="isValidForm?null:true">Login</button>
       </div>
 
-    </div>
+    </form>
+    <p class="pConent signUpText"><a href="https://vigoanalytics.com/" target="_blank" id="vigo">
+        Powered By ViGo Analytics</a></p>
+    <p class="pConent signInText">A digital solution to solve complex real world problem in managing hospital and
+      patient details.</p>
   </div>
 </div>
