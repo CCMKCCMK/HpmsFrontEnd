@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { Extension } from '@shared/extensions/extension';
-import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { UserScreenPermission } from 'app-hpms/app-permission/models/user-screen-permission.model';
 import { UserScreenPermissionService } from 'app-hpms/app-permission/services/user-screen-permission.service';
+import { UserRegistration } from 'app-hpms/commons/model/user-registration.model';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
 @Component({

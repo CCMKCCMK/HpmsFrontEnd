@@ -7,7 +7,7 @@
                     title="{{ menuItem.title }}">
                     <clr-icon *ngIf="menuItem.icon" [attr.shape]="menuItem.icon" clrVerticalNavIcon></clr-icon> {{
                     menuItem.title }}
-                    <clr-vertical-nav-group-children>
+                    <clr-vertical-nav-group-children *clrIfExpanded="true">
                         <a clrVerticalNavLink *ngFor="let menu of menuItem.node"
                             [ngClass]="{active:  menu.path===selectedMenuPath}" title="{{ menu.title }}"
                             (click)="onMenuClick(menu)">

@@ -6,7 +6,7 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { PurchaseOrderService } from '../services/purchase-order.service';
 import { PurchaseOrderMaster } from '../model/purchase-order-master.model';
-import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/services/vendor-management.service';
+import { VendorManagementService } from 'app-hpms/app-purchase-order/vendor-management/services/vendor-management.service';
 import { SelectModel } from 'app-hpms/commons/model/select.model';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { tap } from 'rxjs/operators';

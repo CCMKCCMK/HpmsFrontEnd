@@ -8,9 +8,9 @@ import { UserNotificationMap } from '../model/user-notification-map.model';
 import { UserNotificationMapService } from '../services/user-notification-map.service';
 import { NotificationConfigService } from '../../notification-config/services/notification-config.service';
 import { forkJoin } from 'rxjs';
-import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { NotificationConfig } from '../../notification-config/model/notification-config.model';
 import { Extension } from '@shared/extensions/extension';
+import { UserRegistration } from 'app-hpms/commons/model/user-registration.model';
 
 @Component({
   selector: 'hpms-user-notification-map-entry',

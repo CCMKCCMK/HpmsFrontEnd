@@ -1,7 +1,6 @@
 import { PrescriptionTemplateService } from './services/prescription-template.service';
 import { Component, OnInit } from '@angular/core';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { PrescriptionTemplate } from './prescription-template/model/prescription-template';
@@ -13,6 +12,7 @@ import { PrescriptionTemplateSearch } from 'app-hpms/constants/query-filter.cons
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
+import { DrugFrequency } from 'app-hpms/app-billing/model/drug-frequency.model';
 
 @Component({
   selector: 'hpms-view-prescription-template',
@@ -94,10 +94,6 @@ export class ViewPrescriptionTemplateComponent extends BaseFields implements OnI
         })
       )
       .subscribe();
-  }
-  openNewDrugFrequency() {
-    this._modalId = '';
-    this.openModel('frequencyModal');
   }
   private loadDefaults() {
     this.contextMenuItems = this.hpmsContextMenuService.PrescriptionTemplate;

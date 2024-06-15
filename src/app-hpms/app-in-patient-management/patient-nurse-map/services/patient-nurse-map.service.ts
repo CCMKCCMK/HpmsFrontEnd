@@ -9,8 +9,8 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { InPatientNurseMap } from 'app-hpms/app-in-patient-management/model/in-patient-nurse-map.model';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
-import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { AppRoles } from 'app-hpms/constants/App.Enums';
+import { UserRegistration } from 'app-hpms/commons/model/user-registration.model';
 @Injectable({ providedIn: 'root' })
 export class PatientNurseMapService {
   constructor(

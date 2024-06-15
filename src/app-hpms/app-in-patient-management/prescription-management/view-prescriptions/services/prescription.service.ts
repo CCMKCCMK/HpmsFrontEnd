@@ -6,7 +6,7 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map } from 'rxjs/operators';
 import { PrescriptionConstants } from '../constants/prescription-constants';
 import { DoctorsPrescription } from '../prescription/model/doctor-prescription';
-import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
+import { DrugFrequencyService } from 'app-hpms/app-billing/services/drug-frequency.service';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { Observable, of } from 'rxjs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';

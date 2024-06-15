@@ -8,7 +8,7 @@ import { BookingConstants } from '../constants/booking.constants';
 import { Observable } from 'rxjs';
 import { PatientBooking } from '../online-booking/models/patient-booking';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
-import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
+import { DrugFrequencyService } from 'app-hpms/app-billing/services/drug-frequency.service';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { PatientBookingFilter } from '../online-booking/models/patient-booking-filter.model';
 import { BookingStatus } from '@shared/constants/booking-status.enum';

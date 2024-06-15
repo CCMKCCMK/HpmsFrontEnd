@@ -4,14 +4,13 @@ import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
-import { DrugDosage } from 'app-hpms/app-admin/prescription-management/model/drug-dosage.model';
-import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
+import { DrugDosage } from 'app-hpms/app-billing/model/drug-dosage.model';
+import { DrugDosageService } from 'app-hpms/app-billing/services/drug-dosage.service';
 
 @Component({
   selector: 'hpms-drug-dosage',
   templateUrl: './drug-dosage.component.html',
-  styleUrls: ['./drug-dosage.component.scss'],
-  providers: [DrugDosageService]
+  styleUrls: ['./drug-dosage.component.scss']
 })
 export class DrugDosageComponent implements OnInit {
   formGroup: UntypedFormGroup;

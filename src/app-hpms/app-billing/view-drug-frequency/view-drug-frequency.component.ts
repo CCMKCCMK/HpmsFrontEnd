@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
-import { DrugFrequency } from '../prescription-management/model/drug-frequency.model';
+import { DrugFrequency } from '../model/drug-frequency.model';
 import { Subscription } from 'rxjs';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { DrugFrequencyService } from '../prescription-management/services/drug-frequency.service';
+import { DrugFrequencyService } from '../services/drug-frequency.service';
 import { concatMap, filter, map } from 'rxjs/operators';
-import { PrescriptionManagementConstants } from '../prescription-management/constants/prescription-management.constant';
+import { PrescriptionManagementConstants } from '../constants/prescription-management.constant';
 
 @Component({
   selector: 'hpms-view-drug-frequency',

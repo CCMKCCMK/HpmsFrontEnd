@@ -10,7 +10,6 @@ import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-m
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { forkJoin } from 'rxjs';
 import { Extension } from '@shared/extensions/extension';
-import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { PrescriptionPrintHelperService } from './services/prescription-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
@@ -21,6 +20,7 @@ import { MedicalBilling } from 'app-hpms/app-billing/view-medical-bills/model/me
 import { MedicalBillService } from 'app-hpms/app-billing/view-medical-bills/services/medical-bill.service';
 import { PatientAppointmentDetailService } from 'app-hpms/app-in-patient-management/patient-management/patient-appointment-detail.service';
 import { Router } from '@angular/router';
+import { DrugFrequency } from 'app-hpms/app-billing/model/drug-frequency.model';
 
 @Component({
   selector: 'hpms-view-prescriptions',

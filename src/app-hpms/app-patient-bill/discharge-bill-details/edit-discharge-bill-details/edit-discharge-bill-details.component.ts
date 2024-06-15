@@ -7,8 +7,8 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 import { DischargeBillDetails } from '../model/discharge-bill-details.model';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DischargeBillDetailService } from '../service/discharge-bill-detail.service';
-import { BillEntityType } from 'app-hpms/app-admin/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
-import { BillEntityTypeConfigService } from 'app-hpms/app-admin/view-bill-entity-type-config/bill-entity-type-config/service/bill-entity-type-config.service';
+import { BillEntityType } from 'app-hpms/app-billing/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
+import { BillEntityTypeConfigService } from 'app-hpms/app-billing/view-bill-entity-type-config/bill-entity-type-config/service/bill-entity-type-config.service';
 import { of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 

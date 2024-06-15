@@ -20,6 +20,8 @@ import { PurchaseReceiptEnrtyMainComponent } from './purchase-receipt-list/purch
 import { PurchaseReceiptDetailsEntryComponent } from './purchase-receipt-list/purchase-receipt-details-entry/purchase-receipt-details-entry.component';
 import { PurchaseReceiptEntryComponent } from './purchase-receipt-list/purchase-receipt-entry/purchase-receipt-entry.component';
 import { PurchaseReceiptService } from './purchase-receipt-list/services/purchase-receipt.service';
+import { VendorDetailsComponent } from './vendor-management/vendor-details/vendor-details.component';
+import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 const modules = [
   CommonModule,
   FormsModule,
@@ -31,6 +33,8 @@ const modules = [
 ];
 @NgModule({
   declarations: [
+    VendorManagementComponent,
+    VendorDetailsComponent,
     PurchaseOrderListComponent,
     PurchaseOrderEntryComponent,
     MedicineListComponent,

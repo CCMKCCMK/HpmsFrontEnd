@@ -5,10 +5,10 @@ import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { map, catchError, tap } from 'rxjs/operators';
 import { HelperService } from '@shared/services/helper.service';
 import { Observable, of } from 'rxjs';
-import { Role } from '../admin/role/Role';
-import { UserRegistration } from '../admin/user-registration/user-registration';
 import { DataCacheHelper } from '@shared/services/data-cache-helper';
 import { Disease } from '../view-disease/disease/Disease';
+import { Role } from 'app-hpms/commons/model/role.model';
+import { UserRegistration } from 'app-hpms/commons/model/user-registration.model';
 @Injectable({ providedIn: 'root' })
 export class AdminDashboardService extends DataCacheHelper {
   private _allUsers: UserRegistration[] = [];

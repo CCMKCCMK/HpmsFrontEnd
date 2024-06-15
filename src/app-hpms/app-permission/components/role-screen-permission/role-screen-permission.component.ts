@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { Extension } from '@shared/extensions/extension';
-import { Role } from 'app-hpms/app-admin/admin/role/Role';
 import { RoleScreenPermission } from 'app-hpms/app-permission/models/role-screen-permission.model';
 import { RoleScreenPermissionService } from 'app-hpms/app-permission/services/role-screen-permission.service';
+import { Role } from 'app-hpms/commons/model/role.model';
 
 @Component({
   selector: 'hpms-role-screen-permission',

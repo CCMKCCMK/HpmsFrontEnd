@@ -3,8 +3,8 @@ import { UntypedFormArray, UntypedFormGroup, NG_VALUE_ACCESSOR } from '@angular/
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { DrugDosage } from 'app-hpms/app-admin/prescription-management/model/drug-dosage.model';
-import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
+import { DrugDosage } from 'app-hpms/app-billing/model/drug-dosage.model';
+import { DrugDosageService } from 'app-hpms/app-billing/services/drug-dosage.service';
 import { forkJoin, Subscription } from 'rxjs';
 import { MedicineMaster } from '../../medicine-list/model/medicine-master.model';
 import { MedicineMasterService } from '../../medicine-list/services/medicine-master.service';

@@ -2,8 +2,8 @@ import { Component, Input, OnInit, OnDestroy, Output, EventEmitter } from '@angu
 import { UntypedFormGroup } from '@angular/forms';
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
-import { DrugDosage } from 'app-hpms/app-admin/prescription-management/model/drug-dosage.model';
-import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
+import { DrugDosage } from 'app-hpms/app-billing/model/drug-dosage.model';
+import { DrugDosageService } from 'app-hpms/app-billing/services/drug-dosage.service';
 import { forkJoin, Subscription } from 'rxjs';
 import { MedicineMaster } from '../../medicine-list/model/medicine-master.model';
 import { MedicineMasterService } from '../../medicine-list/services/medicine-master.service';

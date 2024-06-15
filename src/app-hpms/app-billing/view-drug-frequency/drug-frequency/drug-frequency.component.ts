@@ -4,8 +4,8 @@ import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
-import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
-import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
+import { DrugFrequencyService } from 'app-hpms/app-billing/services/drug-frequency.service';
+import { DrugFrequency } from 'app-hpms/app-billing/model/drug-frequency.model';
 
 @Component({
   selector: 'hpms-drug-frequency',

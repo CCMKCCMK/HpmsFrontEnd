@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { Extension } from '@shared/extensions/extension';
-import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/services/vendor-management.service';
+import { VendorManagementService } from 'app-hpms/app-purchase-order/vendor-management/services/vendor-management.service';
 import { InventoryType } from 'app-hpms/app-inventory/view-inventory-type/model/inventory-type.model';
 import { InventoryTypeService } from 'app-hpms/app-inventory/view-inventory-type/services/inventory-type.service';
 import { SelectModel } from 'app-hpms/commons/model/select.model';

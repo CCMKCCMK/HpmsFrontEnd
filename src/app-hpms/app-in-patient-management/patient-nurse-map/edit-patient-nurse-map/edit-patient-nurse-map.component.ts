@@ -4,7 +4,6 @@ import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { WorkShift } from 'app-hpms/app-in-patient-management/constants/work-shift.enum';
 import { DoctorsPrescription } from 'app-hpms/app-in-patient-management/prescription-management/view-prescriptions/prescription/model/doctor-prescription';
 import { DoctorsPrescriptionDetail } from 'app-hpms/app-in-patient-management/prescription-management/view-prescriptions/prescription/model/doctors-prescription-detail';
@@ -17,6 +16,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 import { Observable, of } from 'rxjs';
 import { InPatientMedicineScheduleService } from '../services/patient-medicine-schedule.service';
 import { PatientNurseMapService } from '../services/patient-nurse-map.service';
+import { UserRegistration } from 'app-hpms/commons/model/user-registration.model';
 
 @Component({
   selector: 'hpms-edit-patient-nurse-map',

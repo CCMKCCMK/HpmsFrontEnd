@@ -5,7 +5,6 @@ import { DoctorsPrescriptionDetail } from './model/doctors-prescription-detail';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { PrescriptionService } from '../services/prescription.service';
 import { forkJoin } from 'rxjs';
-import { DrugFrequency } from 'app-hpms/app-admin/prescription-management/model/drug-frequency.model';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PrescriptionConstants } from '../constants/prescription-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -21,6 +20,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
 import { PrescriptionTemplate } from '../../view-prescription-template/prescription-template/model/prescription-template';
 import { ActivatedRoute } from '@angular/router';
 import { PatientAppointmentDetailService } from 'app-hpms/app-in-patient-management/patient-management/patient-appointment-detail.service';
+import { DrugFrequency } from 'app-hpms/app-billing/model/drug-frequency.model';
 
 @Component({
   selector: 'hpms-prescription',

@@ -8,8 +8,8 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { concatMap, filter } from 'rxjs/operators';
 import { PoDetailsModalResponse } from '../model/podetails-modal-response';
 import { PurchaseOrderMaster } from '../model/purchase-order-master.model';
-import { VendorManagementService } from 'app-hpms/app-admin/vendor-management/services/vendor-management.service';
-import { VendorDetails } from 'app-hpms/app-admin/vendor-management/model/vendor-details.model';
+import { VendorManagementService } from 'app-hpms/app-purchase-order/vendor-management/services/vendor-management.service';
+import { VendorDetails } from 'app-hpms/app-purchase-order/vendor-management/model/vendor-details.model';
 
 @Component({
   selector: 'hpms-purchase-enrty-main',

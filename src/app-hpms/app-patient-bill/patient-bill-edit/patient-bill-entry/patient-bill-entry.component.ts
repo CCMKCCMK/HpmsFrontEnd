@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
-import { BillEntityType } from 'app-hpms/app-admin/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
+import { BillEntityType } from 'app-hpms/app-billing/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
 import { PatientIntrimBill } from 'app-hpms/app-patient-bill/model/patient-intrim-bill.model';
 import { PatientIntrimBillService } from 'app-hpms/app-patient-bill/services/patient-intrim-bill.service';
 

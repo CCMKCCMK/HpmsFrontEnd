@@ -5,7 +5,7 @@ import { Subscription } from 'rxjs';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { BillEntityTypeConfigService } from './bill-entity-type-config/service/bill-entity-type-config.service';
 import { concatMap, filter, map } from 'rxjs/operators';
-import { PrescriptionManagementConstants } from '../prescription-management/constants/prescription-management.constant';
+import { PrescriptionManagementConstants } from '../constants/prescription-management.constant';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 
 @Component({

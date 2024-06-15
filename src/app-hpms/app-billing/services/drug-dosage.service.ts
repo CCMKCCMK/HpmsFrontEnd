@@ -9,7 +9,7 @@ import { Observable, of } from 'rxjs';
 import { PrescriptionManagementConstants } from '../constants/prescription-management.constant';
 import { DrugDosage } from '../model/drug-dosage.model';
 import { DataCacheHelper } from '@shared/services/data-cache-helper';
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DrugDosageService extends DataCacheHelper {
   private _itemList: DrugDosage[] = [];
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {

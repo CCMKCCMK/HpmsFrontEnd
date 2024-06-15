@@ -1,11 +1,11 @@
 <div class="clr-row">
   <div class="clr-col-md-10">
     <div class="card">
-      <div class="card-header">{{'admin.admin.label.taxManagement' }}</div>
+      <div class="card-header">Manage Tax</div>
       <div class="card-block">
         <div class="card-title">
           <button (click)="openTaxMasterDialog(true)" class="btn btn-primary pull-right">
-            {{'admin.admin.label.newTax' }}
+            Add New
             <clr-icon shape="plus"></clr-icon>
           </button>
         </div>
@@ -20,9 +20,8 @@
     </div>
   </div>
 </div>
-<hpms-sliding-modal [modalId]="'taxMaster'" [displayModal]="modalId === 'taxMaster'"
-  [modalTitle]="'admin.admin.label.taxMaster'" [cancelText]="'app.label.close'" [modalSize]="'lg'"
+<hpms-sliding-modal [modalId]="'taxMaster'" [displayModal]="openEditTax" [modalTitle]="'Tax Edit'" [modalSize]="'lg'"
   (onModalClose)="onTaxMasterModalClose($event)">
-  <hpms-tax-master *ngIf="modalId === 'taxMaster'" [dataSource]="taxMasterData"
-    (closeEdit)="onTaxMasterModalClose($event)"></hpms-tax-master>
+  <hpms-edit-tax *ngIf="openEditTax" [dataSource]="taxMasterData"
+    (closeEdit)="onTaxMasterModalClose($event)"></hpms-edit-tax>
 </hpms-sliding-modal>

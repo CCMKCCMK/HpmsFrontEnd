@@ -1,19 +1,19 @@
-import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { TaxMasterService } from '../service/tax-master.service';
 import { UntypedFormGroup } from '@angular/forms';
-import { TaxMaster } from './model/tax-master.model';
-import { HpmsFormBuilderService } from 'reusables/form-builder.service';
-import { TaxMasterService } from './service/tax-master.service';
-import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
+import { TaxMaster } from '../model/tax-master.model';
 
 @Component({
-  selector: 'hpms-tax-master',
-  templateUrl: './tax-master.component.html',
-  styleUrls: ['./tax-master.component.scss'],
+  selector: 'hpms-edit-tax',
+  templateUrl: './edit-tax.component.html',
+  styleUrls: ['./edit-tax.component.scss'],
   providers: [TaxMasterService]
 })
-export class TaxMasterComponent implements OnInit {
+export class EditTaxComponent implements OnInit {
   formGroup: UntypedFormGroup;
   data: TaxMaster = <TaxMaster>{};
   isActive = true;

@@ -3,7 +3,7 @@ import { HelperService } from '@shared/services/helper.service';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
-import { DrugDosageService } from 'app-hpms/app-admin/prescription-management/services/drug-dosage.service';
+import { DrugDosageService } from 'app-hpms/app-billing/services/drug-dosage.service';
 import { RootROUTES } from 'app-hpms/constants/route.constant';
 import { PermissionService } from 'app-hpms/services/permission.service';
 import { forkJoin, of } from 'rxjs';

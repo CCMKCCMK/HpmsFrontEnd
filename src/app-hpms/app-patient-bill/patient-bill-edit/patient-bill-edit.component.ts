@@ -10,8 +10,8 @@ import { PatientBillPrintModel } from '../model/patient-bill-print-model';
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
 import { PatientIntrimBillPrintService } from '../services/patient-intrim-bill-print-helper-service';
 import { PatientIntrimBillService } from '../services/patient-intrim-bill.service';
-import { BillEntityType } from 'app-hpms/app-admin/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
-import { BillEntityTypeConfigService } from 'app-hpms/app-admin/view-bill-entity-type-config/bill-entity-type-config/service/bill-entity-type-config.service';
+import { BillEntityType } from 'app-hpms/app-billing/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
+import { BillEntityTypeConfigService } from 'app-hpms/app-billing/view-bill-entity-type-config/bill-entity-type-config/service/bill-entity-type-config.service';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 

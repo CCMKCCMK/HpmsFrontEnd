@@ -1,43 +1,32 @@
 import { Component, OnInit } from '@angular/core';
+import { TaxMaster } from './model/tax-master.model';
+import { TaxMasterService } from './service/tax-master.service';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { AdminConstants } from './constants/admin.constants';
-import { concatMap, filter, map } from 'rxjs/operators';
-import { TaxMasterService } from './tax-master/service/tax-master.service';
-import { TaxMaster } from './tax-master/model/tax-master.model';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { filter, concatMap, map } from 'rxjs/operators';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 
 @Component({
-  selector: 'hpms-admin',
-  templateUrl: './admin.component.html',
-  styleUrls: ['./admin.component.scss'],
+  selector: 'hpms-tax-master',
+  templateUrl: './tax-master.component.html',
+  styleUrls: ['./tax-master.component.scss'],
   providers: [TaxMasterService]
 })
-export class AdminComponent implements OnInit {
-  name: string;
-  actionType = '';
-  roleColumnDefinition: GridColumns[] = [];
-  userColumnDefinition: GridColumns[] = [];
+export class TaxMasterComponent implements OnInit {
   allTaxMasterDetails: TaxMaster[] = [];
   editTaxMaster: TaxMaster = {} as TaxMaster;
   taxMasterColumnDefinition: GridColumns[] = [];
-  filterValue: any;
-  adminOperation = '';
-  modalId = '';
-  constructor(
-    private taxMasterService: TaxMasterService,
-    private fieldHelperService: FieldHelperService,
-    private confirmDialogService: ConfirmDialogService
-  ) {}
-
+  name: string;
+  actionType = '';
+  openEditTax: boolean = false;
+  constructor(private taxMasterService: TaxMasterService, private confirmDialogService: ConfirmDialogService) {}
   onGridTaxMasterRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
       return;
     }
-    this.adminOperation = AdminConstants.module.taxMaster;
     this.actionType = selectedRow.action;
     this.editTaxMaster = selectedRow.data as TaxMaster;
-    if (selectedRow.action === AdminConstants.action.delete) {
+    if (selectedRow.action === GlobalMessageConstants.action.delete) {
       this.confirmDialogService
         .confirmDialogUniversel(
           { key: 'admin.admin.taxMaster.message.confirmation.taxDetailsDeleteHeader' },
@@ -55,7 +44,6 @@ export class AdminComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.defineGridConfig();
     this.loadDefaults();
   }
@@ -64,11 +52,11 @@ export class AdminComponent implements OnInit {
     this.loadAllTaxMaster().subscribe();
   }
   openTaxMasterDialog(isNew): void {
-    this.modalId = '';
+    this.openEditTax = false;
     if (isNew) {
       this.editTaxMaster = {} as TaxMaster;
     }
-    this.openModal('taxMaster');
+    this.openModal();
   }
   get taxMasterData() {
     return this.editTaxMaster;
@@ -79,8 +67,8 @@ export class AdminComponent implements OnInit {
     });
   }
   onTaxMasterModalClose($event) {
+    this.openEditTax = false;
     if ($event) {
-      this.modalId = '';
       this.loadAllTaxMaster().subscribe();
     }
   }
@@ -91,9 +79,9 @@ export class AdminComponent implements OnInit {
       })
     );
   }
-  private openModal(elementId) {
+  private openModal() {
     setTimeout(() => {
-      this.modalId = elementId;
+      this.openEditTax = true;
     }, 300);
   }
 }

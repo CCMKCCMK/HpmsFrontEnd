@@ -7,7 +7,7 @@ import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { BaseService } from '@shared/services/base.service';
 import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { DrugFrequencyService } from 'app-hpms/app-admin/prescription-management/services/drug-frequency.service';
+import { DrugFrequencyService } from 'app-hpms/app-billing/services/drug-frequency.service';
 import { PrescriptionTemplate } from '../prescription-template/model/prescription-template';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';

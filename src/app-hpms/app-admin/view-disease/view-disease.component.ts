@@ -5,7 +5,7 @@ import { Subscription } from 'rxjs';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { AdminDashboardService } from '../services/admin-dashboard.service';
 import { concatMap, filter, map } from 'rxjs/operators';
-import { PrescriptionManagementConstants } from '../prescription-management/constants/prescription-management.constant';
+import { PrescriptionManagementConstants } from '../../app-billing/constants/prescription-management.constant';
 
 @Component({
   selector: 'hpms-view-disease',

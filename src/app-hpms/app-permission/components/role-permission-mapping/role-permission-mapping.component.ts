@@ -1,7 +1,6 @@
 import { UserRoleMappingService } from './../../services/user-role-mapping.service';
 import { Component, OnInit } from '@angular/core';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
-import { Role } from 'app-hpms/app-admin/admin/role/Role';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { UserRoleMenuPermission } from './model/user-role-menu-permission.model';
 import { forkJoin } from 'rxjs';
@@ -9,6 +8,7 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-permission-helper.service';
 import { ApplicationMenuService } from 'app-hpms/services/application-menu.service';
+import { Role } from 'app-hpms/commons/model/role.model';
 
 @Component({
   selector: 'hpms-role-permission-mapping',

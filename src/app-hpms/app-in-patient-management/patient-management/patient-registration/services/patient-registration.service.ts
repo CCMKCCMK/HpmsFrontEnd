@@ -9,10 +9,10 @@ import { PatientRegistration } from '../model/patient-registration.model';
 import { PatientRegistrationConstants } from '../constant/patient-registration.constant';
 import { AppRoles, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
-import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { UserRoleMapping } from 'app-hpms/app-permission/models/user-role-mapping';
 import { PatientSaveResponse } from '../model/patient-save-response.model';
 import { DataCacheHelper } from '@shared/services/data-cache-helper';
+import { UserRegistration } from 'app-hpms/commons/model/user-registration.model';
 @Injectable({ providedIn: 'root' })
 export class PatientRegistrationService extends DataCacheHelper {
   private _patientDdl: PatientDropdown[] = [];

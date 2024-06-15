@@ -51,7 +51,10 @@ export class VerticalNavBarComponent {
   private setNavMenus(value: RouteData[]) {
     if (value?.length === 0) {
       if (!this.parentPath) {
-        const urlSegments = this.router?.url?.split('/');
+        let urlSegments = this.router?.url?.split('/').filter(x => x);
+        if (urlSegments?.length === 0) {
+          urlSegments = window.location?.hash?.split('/');
+        }
         if (urlSegments?.length > 1) {
           this.parentPath = urlSegments[1];
           this._toolBarItems = this.menuService.getModuleMenus(this.parentPath);
@@ -60,10 +63,10 @@ export class VerticalNavBarComponent {
     } else {
       this._toolBarItems = value;
       //Redirect to default on menu click
-      this.redirectToDefaultRouteOn(this._toolBarItems[0]);
+      this.redirectToDefaultRouteOn(this._toolBarItems[0]?.node[0]);
     }
     if (this._toolBarItems && this._toolBarItems.length > 0) {
-      this.setSelecteMenu(this._toolBarItems[0]);
+      this.setSelecteMenu(this._toolBarItems[0]?.node[0]);
     }
   }
 

@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
-import { DrugDosage } from '../prescription-management/model/drug-dosage.model';
+import { DrugDosage } from '../model/drug-dosage.model';
 import { Subscription } from 'rxjs';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { DrugDosageService } from '../prescription-management/services/drug-dosage.service';
+import { DrugDosageService } from '../services/drug-dosage.service';
 import { concatMap, filter, map } from 'rxjs/operators';
-import { PrescriptionManagementConstants } from '../prescription-management/constants/prescription-management.constant';
+import { PrescriptionManagementConstants } from '../constants/prescription-management.constant';
 
 @Component({
   selector: 'hpms-view-drug-dosage',

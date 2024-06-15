@@ -8,8 +8,8 @@ import { forkJoin } from 'rxjs';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-permission-helper.service';
-import { UserRegistration } from 'app-hpms/app-admin/admin/user-registration/user-registration';
 import { ApplicationMenuService } from 'app-hpms/services/application-menu.service';
+import { UserRegistration } from 'app-hpms/commons/model/user-registration.model';
 
 @Component({
   selector: 'hpms-user-permission-mapping',
