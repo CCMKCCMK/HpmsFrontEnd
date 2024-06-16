@@ -11,6 +11,7 @@
             {{dataSource.header.pincode}}</ng-container>
         <ng-container *ngIf="dataSource.header.phone"><br /><strong>{{dataSource.header.phone}}</strong></ng-container>
         <ng-container *ngIf="dataSource.header.email"><br /><strong>{{dataSource.header.email}}</strong></ng-container>
+        <ng-container *ngIf="dataSource.header.gst"><br /><strong>{{dataSource.header.gst}}</strong></ng-container>
     </p>
     <div *ngIf="!dataSource.thermalPrintBody.isTable">
         <ng-container *ngFor="let item of dataSource.thermalPrintBody.printData">

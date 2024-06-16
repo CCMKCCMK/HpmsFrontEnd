@@ -117,6 +117,13 @@ export class HpmsInvoicePrintingService {
         alignment: 'left'
       }
     );
+    if (this._printData?.header?.gst) {
+      content.push({
+        text: this._printData?.header?.gst,
+        fontSize: this.defaultFontSize,
+        alignment: 'left'
+      });
+    }
     if (this._printData?.header?.headerNote) {
       content.push({
         text: this._printData?.header?.headerNote,

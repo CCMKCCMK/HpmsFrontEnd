@@ -9,4 +9,5 @@ export interface LabRegistration {
   email: string;
   createdDate: string;
   createdBy: number | null;
+  gST?: string;
 }

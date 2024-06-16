@@ -42,6 +42,7 @@ export class HospitalManagementComponent implements OnInit {
     this.formGroup.controls['quote2'].setValue(this.editData.quote2 ? this.editData.quote2 : '');
     this.formGroup.controls['isActive'].setValue(this.editData.isActive ? this.editData.isActive : '');
     this.formGroup.controls['certification'].setValue(this.editData.certification ? this.editData.certification : '');
+    this.formGroup.controls['gST'].setValue(this.editData?.gST);
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getHospitalRegistrationForm();
@@ -65,7 +66,7 @@ export class HospitalManagementComponent implements OnInit {
   }
   private loadDefaults() {
     this.createForm();
-    this.hospitalManagementService.get(0).subscribe((res) => {
+    this.hospitalManagementService.get(0).subscribe(res => {
       this.editData = res;
       if (this.editData && this.editData.hospitalId > 0) {
         this.editDataForm();
@@ -73,18 +74,20 @@ export class HospitalManagementComponent implements OnInit {
     });
   }
   preview(files) {
-    if (files.length === 0) { return; }
+    if (files.length === 0) {
+      return;
+    }
 
     const mimeType = files[0].type;
     if (mimeType.match(/image\/*/) == null) {
-      this.snackBarService.errorNotification('Logo','Only images are supported.');
+      this.snackBarService.errorNotification('Logo', 'Only images are supported.');
       return;
     }
 
     const reader = new FileReader();
     this.imagePath = files;
     reader.readAsDataURL(files[0]);
-    reader.onload = (_event) => {
+    reader.onload = _event => {
       this.imgURL = reader.result;
     };
   }

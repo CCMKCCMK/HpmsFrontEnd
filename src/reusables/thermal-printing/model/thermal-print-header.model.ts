@@ -5,4 +5,5 @@ export interface ThermalPrintHeader {
   pincode?: string;
   phone?: string;
   email?: string;
+  gst?: string;
 }

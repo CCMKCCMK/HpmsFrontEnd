@@ -6,4 +6,5 @@ export interface PrintHeader {
   headerNote?: string;
   logo?: any;
   qrCodeImg?: any;
+  gst?: string;
 }

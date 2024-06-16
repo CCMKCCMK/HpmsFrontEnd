@@ -118,7 +118,8 @@ export class HpmsFormBuilderService {
       quote1: [''],
       quote2: [''],
       isActive: ['', [Validators.required]],
-      certification: ['']
+      certification: [''],
+      gST: ['']
     });
     return formGroup;
   }
@@ -129,7 +130,8 @@ export class HpmsFormBuilderService {
       stateId: [''],
       cityId: [''],
       phone: ['', [Validators.required]],
-      email: ['', [Validators.required]]
+      email: ['', [Validators.required]],
+      gST: ['']
     });
     return formGroup;
   }
@@ -140,7 +142,8 @@ export class HpmsFormBuilderService {
       stateId: [''],
       cityId: [''],
       phone: ['', [Validators.required]],
-      email: ['', [Validators.required]]
+      email: ['', [Validators.required]],
+      gST: ['']
     });
     return formGroup;
   }

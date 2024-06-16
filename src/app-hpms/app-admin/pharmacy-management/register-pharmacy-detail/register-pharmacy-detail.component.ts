@@ -38,6 +38,7 @@ export class RegisterPharmacyDetailComponent implements OnInit {
     this.formGroup.controls['address'].setValue(this.data.address ? this.data.address : '');
     this.formGroup.controls['phone'].setValue(this.data.phone ? this.data.phone : '');
     this.formGroup.controls['email'].setValue(this.data.email ? this.data.email : '');
+    this.formGroup.controls['gST'].setValue(this.data?.gST);
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getPharmacyRegistrationForm();
