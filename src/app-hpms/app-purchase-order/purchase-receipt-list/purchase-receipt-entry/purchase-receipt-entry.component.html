@@ -39,12 +39,6 @@
       </hpms-custom-date-picker>
     </div>
   </div>
-  <!-- <div class="clr-row" *ngIf="displayDetails">
-    <div class="clr-col-md-12">
-      <hpms-purchase-order-details [formGroup]="formGroup" [purchaseOrderDetailList]="purchaseOrderDetails"
-        [isEdit]="isEdit"></hpms-purchase-order-details>
-    </div>
-  </div> -->
   <div class="clr-row">
     <div class="clr-col-md-4">
       <label>Comments</label>
@@ -53,88 +47,4 @@
       <textarea placeholder="Comments" formControlName="comments"></textarea>
     </div>
   </div>
-  <!-- <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Total Quantity</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Total Quantity" type="number" readonly formControlName="totalquantity" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Free Count</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Free Count" type="number" formControlName="freecount" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Discount Percent</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Discount Percent" type="number" formControlName="discountpercent" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Discount Value</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Discount Value" type="number" formControlName="discountvalue" />
-    </div>
-  </div> 
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Sub Total</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Sub Total" type="number" formControlName="subtotal" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['subtotal'].valid && formGroup.controls['subtotal'].touched">
-        {{ getErrorMessage() }}
-      </span>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Tax %</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Tax %" type="number" readonly formControlName="taxPercent" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Tax</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Tax" type="number" readonly formControlName="tax" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Shipping</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Shipping" type="number" formControlName="shippingcharge" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Others</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Others" type="number" formControlName="othercharges" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Net Total</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Net Total" type="number" readonly formControlName="grandTotal" />
-    </div>
-  </div> -->
 </form>

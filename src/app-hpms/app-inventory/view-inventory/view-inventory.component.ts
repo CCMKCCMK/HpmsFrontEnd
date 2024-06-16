@@ -5,7 +5,6 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
-import { SnotifyService } from 'ng-snotify';
 import { filter, concatMap } from 'rxjs/operators';
 import { InventoryConstant } from './constants/inventory.constant';
 import { InventoryManagement } from './model/inventory-management.model';

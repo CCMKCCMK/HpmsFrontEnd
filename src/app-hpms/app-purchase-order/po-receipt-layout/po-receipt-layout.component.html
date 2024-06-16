@@ -1,0 +1,14 @@
+<clr-tabs>
+    <clr-tab>
+        <button clrTabLink>Purchase Receipts</button>
+        <clr-tab-content *clrIfActive>
+            <hpms-purchase-order-entry [dataSource]="dataSource"></hpms-purchase-order-entry>
+        </clr-tab-content>
+    </clr-tab>
+    <clr-tab *ngIf="enablePayment">
+        <button clrTabLink>Payments</button>
+        <clr-tab-content *clrIfActive>
+            <hpms-po-payment [poId]="dataSource.poid" [poAmount]="dataSource.grandTotal"></hpms-po-payment>
+        </clr-tab-content>
+    </clr-tab>
+</clr-tabs>

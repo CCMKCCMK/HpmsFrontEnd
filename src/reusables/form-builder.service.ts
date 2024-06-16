@@ -656,4 +656,15 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getPoPaymentForm() {
+    const formGroup = this.formBuilder.group({
+      paymentDate: ['', [Validators.required]],
+      paymentId: [''],
+      poId: [''],
+      paidAmount: [0],
+      description: [''],
+      uploadPath: ['']
+    });
+    return formGroup;
+  }
 }

@@ -30,5 +30,5 @@
 </div>
 <hpms-sliding-modal *ngIf="displayModal" [modalId]="'purchaseOrder'" [displayModal]="displayModal"
   [modalTitle]="'Purchase Order'" [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
-  <hpms-purchase-order-entry [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-purchase-order-entry>
+  <hpms-po-receipt-layout [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-po-receipt-layout>
 </hpms-sliding-modal>

@@ -1,0 +1,52 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Payment Date</label>
+        </div>
+        <div class="clr-col-md-8">
+            <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="paymentDate"
+                [placeholder]="'Payment Date'" [selectedDate]="paymentDate" (dateChange)="paymentDateChange($event)">
+            </hpms-custom-date-picker>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label required>Amount</label>
+        </div>
+        <div class="clr-col-md-8">
+            <input placeholder="Amount" type="text" formControlName="paidAmount" />
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label>Additional Note</label>
+        </div>
+        <div class="clr-col-md-8">
+            <textarea placeholder="Additional Note" formControlName="description"></textarea>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            Capture Files
+        </div>
+        <div class="clr-col-md-8">
+            <button type="button" class="btn btn-primary-outline scanner-margin" *ngIf="!allowCamera"
+                (click)="openCamera()">
+                <clr-icon shape="video-camera"></clr-icon>
+            </button>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <hpms-camera-file-upload [displayVideo]="allowCamera" (selectedItems)="onCaptureItems($event)">
+            </hpms-camera-file-upload>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> Save
+            </button>
+        </div>
+    </div>
+</form>

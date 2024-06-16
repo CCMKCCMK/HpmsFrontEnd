@@ -17,7 +17,8 @@ export const GlobalMessageConstants = {
       deleteError: 'Unable to delete details',
       noItemsFetchError: 'No records found',
       gridSettingsError: 'unable to load grid settings',
-      itemExists: 'Item already exists'
+      itemExists: 'Item already exists',
+      fileNotFound: 'File Not Found'
     }
   }
 };

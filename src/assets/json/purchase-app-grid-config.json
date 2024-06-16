@@ -1,0 +1,9 @@
+{
+  "purchasePaymentColumns": [
+    {
+      "name": "blockname",
+      "displayName": "Name",
+      "disableSorting": false
+    }
+  ]
+}

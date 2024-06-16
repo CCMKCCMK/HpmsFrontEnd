@@ -11,6 +11,7 @@ export const ApiUrl = {
   wardAppGridSettings: './assets/json/ward-app-grid-config.json',
   appCustomSettings: './assets/json/app-custom-settings.json',
   dropdownSettings: './assets/json/dropdown-settings.json',
+  purchaseGridSettings: './assets/json/purchase-app-grid-config.json',
   login: 'authentication/login',
   lock: 'authentication/lock?loginEmailId=',
   unlock: 'authentication/unlock?loginEmailId=',
@@ -414,6 +415,12 @@ export const ApiUrl = {
       get: 'purchaseReceiptDetails/get/',
       delete: 'purchaseReceiptDetails/delete/',
       moveMedicineToPharmacy: 'purchaseReceiptDetails/moveMedicineToPharmacy'
+    },
+    PurchaseOrderPayments: {
+      all: 'purchaseOrderPayment/all/',
+      save: 'purchaseOrderPayment/save',
+      get: 'purchaseOrderPayment/get/',
+      delete: 'purchaseOrderPayment/delete/'
     }
   },
   Chat: {
