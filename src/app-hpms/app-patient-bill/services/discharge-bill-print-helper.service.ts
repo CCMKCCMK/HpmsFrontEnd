@@ -36,7 +36,7 @@ export class DischargeBillPrintHelperService {
       this.printData.header.email = header?.emailId;
       this.printData.header.logo = header?.imageUrl;
       this.printData.header.headerNote = header?.certification;
-      this.printData.header.gst = header?.gST;
+      this.printData.header.gst = 'GST # : ' + header?.gst;
       this.mapToPrinterModel();
     });
   }

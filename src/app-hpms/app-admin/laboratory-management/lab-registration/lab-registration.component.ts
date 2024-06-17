@@ -37,7 +37,7 @@ export class LabRegistrationComponent implements OnInit {
     this.formGroup.controls['labAddress'].setValue(this.data.labAddress ? this.data.labAddress : '');
     this.formGroup.controls['phone'].setValue(this.data.phone ? this.data.phone : '');
     this.formGroup.controls['email'].setValue(this.data.email ? this.data.email : '');
-    this.formGroup.controls['gST'].setValue(this.data?.gST);
+    this.formGroup.controls['gST'].setValue(this.data?.gst);
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getLaboratoryRegistrationForm();

@@ -18,5 +18,5 @@ export interface HospitalMaster {
   imageData: string;
   certification: string;
   imageUrl: string;
-  gST?: string;
+  gst?: string;
 }

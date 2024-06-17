@@ -42,7 +42,7 @@ export class HospitalManagementComponent implements OnInit {
     this.formGroup.controls['quote2'].setValue(this.editData.quote2 ? this.editData.quote2 : '');
     this.formGroup.controls['isActive'].setValue(this.editData.isActive ? this.editData.isActive : '');
     this.formGroup.controls['certification'].setValue(this.editData.certification ? this.editData.certification : '');
-    this.formGroup.controls['gST'].setValue(this.editData?.gST);
+    this.formGroup.controls['gST'].setValue(this.editData?.gst);
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getHospitalRegistrationForm();

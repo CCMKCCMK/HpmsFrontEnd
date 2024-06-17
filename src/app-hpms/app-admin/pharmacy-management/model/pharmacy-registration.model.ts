@@ -7,5 +7,5 @@ export interface PharmacyRegistration {
   phone: string;
   fax: string;
   email: string;
-  gST?: string;
+  gst?: string;
 }
