@@ -28,7 +28,7 @@
             <label required>Manufacturing Date</label>
         </div>
         <div class="clr-col-md-6">
-            <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true"
+            <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="false"
                 [selectedDate]="selectedRowItem.manufactringDate" formControlName="manufacturedate"
                 [placeholder]="'Manufacturing Date'" (dateChange)="manufactureDateChange($event)">
             </hpms-custom-date-picker>

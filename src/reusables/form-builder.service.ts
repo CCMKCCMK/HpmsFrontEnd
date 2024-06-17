@@ -373,7 +373,7 @@ export class HpmsFormBuilderService {
       drugid: [0, [Validators.required]],
       drugname: [''],
       orderdate: ['', [Validators.required]],
-      manufacturedate: ['', [Validators.required]],
+      manufacturedate: [''],
       expirydate: ['', [Validators.required]],
       isexpired: [''],
       quantity: [0.0, [Validators.required]],

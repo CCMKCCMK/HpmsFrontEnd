@@ -77,7 +77,9 @@ export class PatientBillEntryComponent {
     if (!paidBalance || isNaN(paidBalance)) {
       return '';
     }
-    return paidBalance < 0 ? 'Remaining amount to be paid : ' + Math.abs(paidBalance) : 'Remaining balance : ' + paidBalance;
+    return paidBalance < 0
+      ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance))
+      : 'Remaining balance : ' + Math.round(paidBalance);
   }
   get loadForm(): boolean {
     return this._loadForm;

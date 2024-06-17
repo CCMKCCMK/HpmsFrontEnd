@@ -17,6 +17,13 @@
             <input placeholder="Amount" type="text" formControlName="paidAmount" />
         </div>
     </div>
+    <div class="clr-row balance-txt-color" *ngIf="balanceAmountText">
+        <div class="clr-col-md-4">
+        </div>
+        <div class="clr-col-md-8">
+            <i><strong> {{balanceAmountText}}</strong></i>
+        </div>
+    </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Additional Note</label>

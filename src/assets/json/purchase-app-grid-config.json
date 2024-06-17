@@ -1,8 +1,19 @@
 {
   "purchasePaymentColumns": [
     {
-      "name": "blockname",
-      "displayName": "Name",
+      "name": "paymentDate",
+      "displayName": "Payment Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "paidAmount",
+      "displayName": "Paid Amount",
+      "disableSorting": false
+    },
+    {
+      "name": "description",
+      "displayName": "Additional Notes",
       "disableSorting": false
     }
   ]

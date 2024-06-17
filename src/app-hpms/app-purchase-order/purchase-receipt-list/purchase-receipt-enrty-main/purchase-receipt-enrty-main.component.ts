@@ -6,8 +6,6 @@ import { concatMap, filter, tap } from 'rxjs/operators';
 import { VendorManagementService } from 'app-hpms/app-purchase-order/vendor-management/services/vendor-management.service';
 import { VendorDetails } from 'app-hpms/app-purchase-order/vendor-management/model/vendor-details.model';
 import { PurchaseReceiptDetails } from '../model/purchase-receipt-details.model';
-import { PurchaseReceiptMaster } from '../model/purchase-receipt-master.model';
-import { PurchaseReceiptEditDataService } from '../services/purchase-receipt-edit-data.service';
 import { PurchaseReceiptService } from '../services/purchase-receipt.service';
 import { PurchaseReceiptDetailsModalResponse } from '../model/purchase-receipt-details-modal-response';
 import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
@@ -17,6 +15,7 @@ import { PurchaseOrderService } from 'app-hpms/app-purchase-order/purchase-order
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { forkJoin } from 'rxjs';
 import { Extension } from '@shared/extensions/extension';
+import { PurchaseOrderMaster } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-order-master.model';
 
 @Component({
   selector: 'hpms-purchase-receipt-enrty-main',
@@ -31,13 +30,12 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   vendorId: string;
   medicineToMove: Drugs = <Drugs>{};
   moveMedicineModalTitle: string = '';
-  private _poMaster: PurchaseReceiptMaster = <PurchaseReceiptMaster>{};
+  private _poMaster: PurchaseOrderMaster = <PurchaseOrderMaster>{};
   private _vendorDetails: VendorDetails = <VendorDetails>{};
   private _displayModal = false;
   displayMoveMedicineModal = false;
   constructor(
     private route: ActivatedRoute,
-    private purchaseReceiptEditDataService: PurchaseReceiptEditDataService,
     private vendorManagementService: VendorManagementService,
     private purchaseReceiptService: PurchaseReceiptService,
     private confirmDialogService: ConfirmDialogService,
@@ -49,7 +47,6 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     this.id = this.route.snapshot.paramMap.get('id');
     this.vendorId = this.route.snapshot.paramMap.get('vendorId');
     this.loadGridList().subscribe();
-    this.loadVendoDetail();
   }
 
   editItem(data: PurchaseReceiptDetails) {
@@ -60,6 +57,9 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     }, 500);
   }
 
+  get enablePayment(): boolean {
+    return this.poMaster.poid > 0 && this.poMaster?.grandTotal > 0;
+  }
   openMoveMedicine(data: PurchaseReceiptDetails) {
     this.displayMoveMedicineModal = false;
     this.dataSource = data;
@@ -143,7 +143,7 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   get displayModal(): boolean {
     return this._displayModal;
   }
-  get poMaster(): PurchaseReceiptMaster {
+  get poMaster(): PurchaseOrderMaster {
     return this._poMaster;
   }
   get vendorDetails(): VendorDetails {
@@ -184,21 +184,21 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     this._poMaster.grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
   }
   private loadGridList() {
-    if (this.purchaseReceiptEditDataService.poMaster) {
-      this._poMaster = this.purchaseReceiptEditDataService.poMaster;
-    } else {
-      this.purchaseOrderService.get(this.id).subscribe(data => (this._poMaster = data));
-    }
     const purchaseId = parseInt(this.id);
     return forkJoin([
       this.purchaseOrderService.getAllDetailsForReceipts(purchaseId),
-      this.purchaseReceiptService.getAllDetails(purchaseId)
+      this.purchaseReceiptService.getAllDetails(purchaseId),
+      this.purchaseOrderService.get(this.id),
+      this.vendorManagementService.get(this.vendorId)
     ]).pipe(
       tap(responseArr => {
         const poDetails = Extension.isValidObject(responseArr[0]) ? responseArr[0] : [];
         const poReceiptDetails = Extension.isValidObject(responseArr[1]) ? responseArr[1] : [];
+        this._poMaster = Extension.isValidObject(responseArr[2]) ? responseArr[2] : <PurchaseOrderMaster>{};
+        this._vendorDetails = Extension.isValidObject(responseArr[3]) ? responseArr[3] : <VendorDetails>{};
         if (poDetails?.length === poReceiptDetails?.length) {
           this.purchaseReceiptDetails = poReceiptDetails;
+          this.updateFormProps(this.purchaseReceiptDetails);
           return;
         }
         if (poDetails?.length > 0 && poReceiptDetails?.length > 0) {
@@ -211,24 +211,18 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
               this.purchaseReceiptDetails.push(item);
             }
           });
+
+          this.updateFormProps(this.purchaseReceiptDetails);
           return;
         }
         if (poDetails?.length > 0 && poReceiptDetails?.length === 0) {
           this.purchaseReceiptDetails = poDetails;
+
+          this.updateFormProps(this.purchaseReceiptDetails);
         }
       })
     );
-    // return this.purchaseOrderService.getAllDetailsForReceipts(parseInt(this.id)).pipe(
-    //   tap(response => {
-    //     this.purchaseReceiptDetails = response;
-    //     this.updateFormProps(this.purchaseReceiptDetails);
-    //   })
-    // );
   }
-  private loadVendoDetail() {
-    this.vendorManagementService.get(this.vendorId).subscribe(vendorDetail => (this._vendorDetails = vendorDetail));
-  }
-
   private get hasValidData(): boolean {
     if (!this.medicineToMove.movedMedicine || this.medicineToMove.movedMedicine <= 0) {
       this.snackBarService.errorNotification('Medicine', PurchaseReceiptMasterConstant.message.error.invalidMovedQuantity);

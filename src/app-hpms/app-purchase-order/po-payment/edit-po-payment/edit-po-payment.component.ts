@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
-import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { PurchaseOrderPayment } from '../model/purchase-order-payment.model';
 import { PurchaseOrderPaymentService } from '../service/purchase-order-payment.service';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
@@ -25,11 +24,7 @@ export class EditPoPaymentComponent implements OnInit {
   private capturedImages: any[];
   private _allowCamera = false;
   formGroup: UntypedFormGroup;
-  constructor(
-    private routeAccessPermissionService: RouteAccessPermissionService,
-    private purchaseOrderPaymentService: PurchaseOrderPaymentService,
-    private hpmsFormBuilderService: HpmsFormBuilderService
-  ) {}
+  constructor(private purchaseOrderPaymentService: PurchaseOrderPaymentService, private hpmsFormBuilderService: HpmsFormBuilderService) {}
 
   ngOnInit(): void {
     this.createForm();
@@ -46,21 +41,33 @@ export class EditPoPaymentComponent implements OnInit {
       this.formGroup.controls['paymentId'].setValue(this.data?.paymentId);
       this.formGroup.controls['paidAmount'].setValue(this.data?.paidAmount);
       this.formGroup.controls['description'].setValue(this.data?.description);
+    } else {
+      this.formGroup.controls['paidAmount'].setValue(this.poAmount);
     }
+  }
+
+  get balanceAmountText(): string {
+    const amount = this.poAmount;
+    const paidAmount = this.formGroup.controls['paidAmount']?.value;
+    const paidBalance = parseFloat(paidAmount) - amount;
+    if (!paidBalance || isNaN(paidBalance)) {
+      return '';
+    }
+    return paidBalance < 0
+      ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance))
+      : 'Remaining balance : ' + Math.round(paidBalance);
   }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
   onSubmit(data: PurchaseOrderPayment) {
-    if (this.data?.paymentId > 0) {
-      data.paymentId = this.data.paymentId;
-    }
+    data.paymentId = this.data?.paymentId > 0 ? this.data.paymentId : 0;
     if (!this.formGroup.valid) {
       return;
     }
     data.poId = this.poId || null;
     data.paymentDate = this.paymentDate;
-    data.capturedImages = this.capturedImages || null;
+    data.capturedImages = this.capturedImages || [];
     this.purchaseOrderPaymentService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
   paymentDateChange($event) {

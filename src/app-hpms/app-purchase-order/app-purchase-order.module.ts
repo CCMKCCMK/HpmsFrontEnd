@@ -24,7 +24,6 @@ import { VendorDetailsComponent } from './vendor-management/vendor-details/vendo
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 import { PoPaymentComponent } from './po-payment/po-payment.component';
 import { EditPoPaymentComponent } from './po-payment/edit-po-payment/edit-po-payment.component';
-import { PoReceiptLayoutComponent } from './po-receipt-layout/po-receipt-layout.component';
 const modules = [
   CommonModule,
   FormsModule,
@@ -51,7 +50,6 @@ const modules = [
     PurchaseReceiptEnrtyMainComponent,
     PurchaseReceiptDetailsEntryComponent,
     PurchaseReceiptEntryComponent,
-    PoReceiptLayoutComponent,
     PoPaymentComponent,
     EditPoPaymentComponent
   ],

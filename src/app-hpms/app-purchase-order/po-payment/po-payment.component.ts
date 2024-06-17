@@ -80,6 +80,21 @@ export class PoPaymentComponent extends BaseFields implements OnInit {
   get poId() {
     return this._poId;
   }
+
+  get balanceAmountText(): string {
+    const amount = this.poAmount;
+    let paidAmount = 0.0;
+    this.allGridData?.forEach(x => {
+      paidAmount += x?.paidAmount;
+    });
+    const paidBalance = paidAmount - amount;
+    if (!paidBalance || isNaN(paidBalance)) {
+      return '';
+    }
+    return paidBalance < 0
+      ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance))
+      : 'Remaining balance : ' + Math.round(paidBalance);
+  }
   openDialog(isEdit: boolean): void {
     if (!isEdit) {
       this.editItem = <PurchaseOrderPayment>{};
