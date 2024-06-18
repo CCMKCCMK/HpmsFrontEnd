@@ -6,7 +6,6 @@ import { MedicineListComponent } from './medicine-list/medicine-list.component';
 import { MedicineEntryComponent } from './medicine-list/medicine-entry/medicine-entry.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { PurchaseOrderDetailsComponent } from './purchase-order-list/purchase-order-details/purchase-order-details.component';
 import { PurchaseOrderDetailListComponent } from './purchase-order-list/purchase-order-detail-list/purchase-order-detail-list.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { PurchaseEnrtyMainComponent } from './purchase-order-list/purchase-enrty-main/purchase-enrty-main.component';
@@ -17,8 +16,6 @@ import { AppPurchaseRoutingModule } from './app-purchase-order.routing.module';
 import { ClarityModule } from '@clr/angular';
 import { PurchaseReceiptListComponent } from './purchase-receipt-list/purchase-receipt-list.component';
 import { PurchaseReceiptEnrtyMainComponent } from './purchase-receipt-list/purchase-receipt-enrty-main/purchase-receipt-enrty-main.component';
-import { PurchaseReceiptDetailsEntryComponent } from './purchase-receipt-list/purchase-receipt-details-entry/purchase-receipt-details-entry.component';
-import { PurchaseReceiptEntryComponent } from './purchase-receipt-list/purchase-receipt-entry/purchase-receipt-entry.component';
 import { PurchaseReceiptService } from './purchase-receipt-list/services/purchase-receipt.service';
 import { VendorDetailsComponent } from './vendor-management/vendor-details/vendor-details.component';
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
@@ -41,15 +38,12 @@ const modules = [
     PurchaseOrderEntryComponent,
     MedicineListComponent,
     MedicineEntryComponent,
-    PurchaseOrderDetailsComponent,
     PurchaseOrderDetailListComponent,
     PurchaseEnrtyMainComponent,
     PurchaseOrderDetailsEntryComponent,
     PoLayoutComponent,
     PurchaseReceiptListComponent,
     PurchaseReceiptEnrtyMainComponent,
-    PurchaseReceiptDetailsEntryComponent,
-    PurchaseReceiptEntryComponent,
     PoPaymentComponent,
     EditPoPaymentComponent
   ],

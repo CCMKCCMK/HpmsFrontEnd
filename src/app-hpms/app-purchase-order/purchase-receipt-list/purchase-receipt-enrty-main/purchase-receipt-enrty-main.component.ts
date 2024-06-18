@@ -13,7 +13,7 @@ import { PurchaseReceiptMasterConstant } from '../constants/purchase-receipt-mas
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PurchaseOrderService } from 'app-hpms/app-purchase-order/purchase-order-list/services/purchase-order.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
-import { forkJoin } from 'rxjs';
+import { forkJoin, from } from 'rxjs';
 import { Extension } from '@shared/extensions/extension';
 import { PurchaseOrderMaster } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-order-master.model';
 
@@ -93,7 +93,18 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
       });
   }
   setModalTitle() {
-    this.moveMedicineModalTitle = this.dataSource?.drugname + '  ( Available Quantity : ' + this.dataSource?.quantity + ' )';
+    const totalQuantity = this.dataSource?.quantity + this.dataSource?.freecount;
+    this.moveMedicineModalTitle =
+      this.dataSource?.drugname + '  ( Available Quantity : ' + totalQuantity + ' ) - Free Count ( ' + this.dataSource?.freecount + ' )';
+  }
+  approveAllItems() {
+    this.confirmDialogService
+      .confirmDialog('Approve All Item', 'Are you sure to approve all purchase order !')
+      .pipe(
+        filter(value => value),
+        concatMap(() => this.approveAllReceiptItems())
+      )
+      .subscribe();
   }
   approveItem(data: PurchaseReceiptDetails) {
     if (!data?.isMovedToReceipt) {
@@ -149,6 +160,15 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   get vendorDetails(): VendorDetails {
     return this._vendorDetails;
   }
+  private approveAllReceiptItems() {
+    return from(this.purchaseReceiptDetails).pipe(
+      concatMap(data => {
+        data.detailid = 0;
+        return this.purchaseReceiptService.saveDetail(data);
+      }),
+      tap(responseData => this.updateReceiptsOnUpdate(responseData))
+    );
+  }
   private removeItemById(id: number) {
     if (this.purchaseReceiptDetails?.length > 0) {
       const itemIndex = this.purchaseReceiptDetails.findIndex(x => x.detailid == id);
@@ -196,6 +216,9 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
         const poReceiptDetails = Extension.isValidObject(responseArr[1]) ? responseArr[1] : [];
         this._poMaster = Extension.isValidObject(responseArr[2]) ? responseArr[2] : <PurchaseOrderMaster>{};
         this._vendorDetails = Extension.isValidObject(responseArr[3]) ? responseArr[3] : <VendorDetails>{};
+        poReceiptDetails?.forEach(x => {
+          x = this.getUpdatedReceiptDetails(x);
+        });
         if (poDetails?.length === poReceiptDetails?.length) {
           this.purchaseReceiptDetails = poReceiptDetails;
           this.updateFormProps(this.purchaseReceiptDetails);
@@ -238,5 +261,11 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
       return false;
     }
     return true;
+  }
+  private getUpdatedReceiptDetails(data: PurchaseReceiptDetails) {
+    if ((!data?.detailid || data?.detailid === 0) && data?.freecount > 0) {
+      data.quantity += data.freecount;
+    }
+    return data;
   }
 }
