@@ -9,7 +9,7 @@ import { PurchaseOrderMasterConstant } from '../constants/purchase-order-master.
 import { PurchaseOrderMaster } from '../model/purchase-order-master.model';
 import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
 import { UntypedFormArray, UntypedFormBuilder, Validators } from '@angular/forms';
-import { MedicineToPharmacy } from '../model/medicine-to-pharmacy.model';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 @Injectable()
 export class PurchaseOrderService {
   private _data: PurchaseOrderMaster;
@@ -43,9 +43,11 @@ export class PurchaseOrderService {
       })
     );
   }
-  getAll(vendorId: number): Observable<PurchaseOrderMaster[]> {
-    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.all + vendorId;
-    return this.baseService.get<PurchaseOrderMaster[]>(uri).pipe(
+  getAll(queryFilter?: QueryFilterAttribute, value?: string): Observable<PurchaseOrderMaster[]> {
+    const filter = queryFilter || QueryFilterAttribute.none;
+    let url = ApiUrl.PurchaseOrder.PurchaseOrderMaster.all.replace('{filterBy}', filter.toString());
+    url = url + value;
+    return this.baseService.get<PurchaseOrderMaster[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
       })

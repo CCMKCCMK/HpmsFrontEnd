@@ -10,6 +10,7 @@ import { MedicineToPharmacy } from 'app-hpms/app-purchase-order/purchase-order-l
 import { PurchaseReceiptMasterConstant } from '../constants/purchase-receipt-master.constant';
 import { PurchaseReceiptDetails } from '../model/purchase-receipt-details.model';
 import { PurchaseReceiptMaster } from '../model/purchase-receipt-master.model';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 @Injectable()
 export class PurchaseReceiptService {
   private _data: PurchaseReceiptMaster;
@@ -43,6 +44,9 @@ export class PurchaseReceiptService {
       })
     );
   }
+  getMoveMedicineQuantity(data: MedicineToPharmacy) {
+    return this.baseService.post(ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.getMoveMedicineQuantity, data);
+  }
   moveMedicineToPharmacy(data: MedicineToPharmacy) {
     return this.baseService.post(ApiUrl.PurchaseReceipt.PurchaseReceiptDetails.moveMedicineToPharmacy, data).pipe(
       map(() => {
@@ -53,9 +57,10 @@ export class PurchaseReceiptService {
       })
     );
   }
-  getAll(vendorId: number): Observable<PurchaseReceiptMaster[]> {
-    const uri = ApiUrl.PurchaseReceipt.PurchaseReceiptMaster.all + vendorId;
-    return this.baseService.get<PurchaseReceiptMaster[]>(uri).pipe(
+  getAll(queryFilter?: QueryFilterAttribute, value?: string): Observable<PurchaseReceiptMaster[]> {
+    let url = ApiUrl.PurchaseReceipt.PurchaseReceiptMaster.all + queryFilter;
+    url = url + value;
+    return this.baseService.get<PurchaseReceiptMaster[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseReceiptMasterConstant.message.error.allFetchError);
       })

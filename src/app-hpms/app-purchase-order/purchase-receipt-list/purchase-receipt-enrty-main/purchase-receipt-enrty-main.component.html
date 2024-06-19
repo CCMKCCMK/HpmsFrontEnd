@@ -165,14 +165,15 @@
                                                             <i class="fa fa-pencil"></i>
                                                         </button>
                                                         <button class="btn btn-sm btn-danger-outline"
-                                                            [attr.disabled]="item.isMovedToReceipt ? null : true"
-                                                            title="Delete" type="button" (click)="deleteDetails(item)">
+                                                            [attr.disabled]="item.isMovedToReceipt && item.quantity >0 ? null : true"
+                                                            title="Delete if quantity is avaialable" type="button"
+                                                            (click)="deleteDetails(item)">
                                                             <i class="fa fa fa-trash"></i>
                                                         </button>
                                                         <button class="btn btn-sm btn-primary-outline"
-                                                            [attr.disabled]="item.isMovedToReceipt ? null : true"
-                                                            title="Move Medicine to pharmacy" type="button"
-                                                            (click)="openMoveMedicine(item)">
+                                                            [attr.disabled]="item.isMovedToReceipt && item.quantity >0? null : true"
+                                                            title="Move Medicine to pharmacy if quantity is avaialable"
+                                                            type="button" (click)="openMoveMedicine(item)">
                                                             <i class="fa fa fa-forward"></i>
                                                         </button>
                                                     </div>

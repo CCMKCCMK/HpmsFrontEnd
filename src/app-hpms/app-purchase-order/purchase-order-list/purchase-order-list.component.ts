@@ -14,6 +14,8 @@ import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-m
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { Router } from '@angular/router';
 import { PurchaseEditDataService } from './services/purchase-edit-data.service';
+import { SearchListPurchaseOrderReceipt } from 'app-hpms/constants/query-filter.constant';
+import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 @Component({
   selector: 'hpms-purchase-order-list',
   templateUrl: './purchase-order-list.component.html',
@@ -25,12 +27,11 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
   editData: PurchaseOrderMaster = <PurchaseOrderMaster>{};
   displayModal = false;
   selectedVendor: number = -1;
-  allVendors: SelectModel[] = [];
   contextMenuItems: GridContextMenu[] = [];
   vendorKeys: AppSelectOptionKeys = { textField: 'text', valueField: 'value' };
+  queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;
   constructor(
     private purchaseOrderService: PurchaseOrderService,
-    private vendorManagementService: VendorManagementService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private router: Router,
@@ -40,9 +41,9 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
+    this.searchList = SearchListPurchaseOrderReceipt;
     this.contextMenuItems = this.hpmsContextMenuService.ItemDetailsContext;
     this.defineGridConfig();
-    this.loadVendors().subscribe();
   }
 
   onGridRowSelect(selectedRow: any) {
@@ -71,10 +72,10 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     }
     this.openDialog(false);
   }
-  searchItems() {
-    if (this.selectedVendor && this.selectedVendor > -1) {
-      this.loadGrid();
-    }
+  searchItems($event) {
+    this.queryFilter = $event?.id as QueryFilterAttribute;
+    this.filterValue = $event?.value;
+    this.loadGrid();
   }
   openDialog(isNew): void {
     this.displayModal = false;
@@ -102,15 +103,8 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     });
   }
   private loadGrid() {
-    this.purchaseOrderService.getAll(this.selectedVendor).subscribe(response => {
+    this.purchaseOrderService.getAll(this.queryFilter, this.filterValue).subscribe(response => {
       this.allGridData = Extension.isValidObject(response) ? response : undefined;
     });
-  }
-  private loadVendors() {
-    return this.vendorManagementService.getVendorList().pipe(
-      tap(vendors => {
-        this.allVendors = vendors;
-      })
-    );
   }
 }

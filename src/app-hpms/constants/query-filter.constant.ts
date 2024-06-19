@@ -225,3 +225,19 @@ export const DischargeBillFilters: any[] = [
     text: 'Bill Date'
   }
 ];
+
+export const SearchListPurchaseOrderReceipt: any[] = [
+  {
+    id: QueryFilterAttribute.orderDate,
+    text: 'Order Date'
+  },
+  {
+    id: QueryFilterAttribute.OrderId,
+    text: 'Order Id'
+  },
+  {
+    id: QueryFilterAttribute.vendorName,
+    text: 'Vendor Name',
+    skipCharLimit: true
+  }
+];

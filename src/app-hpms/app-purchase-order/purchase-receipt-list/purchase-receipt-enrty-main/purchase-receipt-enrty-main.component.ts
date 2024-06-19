@@ -68,16 +68,18 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     this.medicineToMove.drugName = data?.drugname;
     this.medicineToMove.batchno = data?.batchno;
     this.medicineToMove.rackNumber = data?.rackNumber;
-    this.medicineToMove.sellingPrice = data?.mrp;
     this.medicineToMove.buyingPrice = data?.unitprice;
     this.medicineToMove.manufactureDate = this.fieldHelperService.formatDateValue(data?.manufacturedate);
     this.medicineToMove.expiryDate = this.fieldHelperService.formatDateValue(data.expirydate);
     this.medicineToMove.orderDate = this.fieldHelperService.formatDateValue(new Date());
     this.medicineToMove.vendorid = parseInt(this.vendorId);
-    this.setModalTitle();
-    setTimeout(() => {
+    const postData = { drugs: this.medicineToMove, purchaseReceiptDetails: this.dataSource };
+    this.purchaseReceiptService.getMoveMedicineQuantity(postData).subscribe(quantity => {
+      const originalQty = quantity - data?.freecount;
+      this.medicineToMove.sellingPrice = data?.mrp / originalQty;
+      this.setModalTitle();
       this.displayMoveMedicineModal = true;
-    }, 500);
+    });
   }
 
   moveMedicine() {
@@ -93,7 +95,7 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
       });
   }
   setModalTitle() {
-    const totalQuantity = this.dataSource?.quantity + this.dataSource?.freecount;
+    const totalQuantity = this.dataSource?.quantity;
     this.moveMedicineModalTitle =
       this.dataSource?.drugname + '  ( Available Quantity : ' + totalQuantity + ' ) - Free Count ( ' + this.dataSource?.freecount + ' )';
   }
@@ -129,7 +131,7 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
         filter(value => value),
         concatMap(() => this.purchaseReceiptService.deleteDetail(data?.detailid))
       )
-      .subscribe(() => this.removeItemById(data?.detailid));
+      .subscribe(() => this.loadGridList());
   }
   onModalClose($event: PurchaseReceiptDetailsModalResponse) {
     this.displayModal = false;
@@ -192,6 +194,9 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     if (!data || data?.length === 0) {
       return;
     }
+    data?.forEach(x => {
+      x = this.getUpdatedReceiptDetails(x);
+    });
     const dataItems = data?.filter(x => x?.amount > 0);
     this._poMaster.totalquantity = dataItems?.length || 0;
     this._poMaster.subtotal = data.reduce((a, b) => a + +b?.totalPrice, 0);
@@ -204,6 +209,7 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     this._poMaster.grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
   }
   private loadGridList() {
+    this.purchaseReceiptDetails = [];
     const purchaseId = parseInt(this.id);
     return forkJoin([
       this.purchaseOrderService.getAllDetailsForReceipts(purchaseId),
@@ -216,9 +222,7 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
         const poReceiptDetails = Extension.isValidObject(responseArr[1]) ? responseArr[1] : [];
         this._poMaster = Extension.isValidObject(responseArr[2]) ? responseArr[2] : <PurchaseOrderMaster>{};
         this._vendorDetails = Extension.isValidObject(responseArr[3]) ? responseArr[3] : <VendorDetails>{};
-        poReceiptDetails?.forEach(x => {
-          x = this.getUpdatedReceiptDetails(x);
-        });
+
         if (poDetails?.length === poReceiptDetails?.length) {
           this.purchaseReceiptDetails = poReceiptDetails;
           this.updateFormProps(this.purchaseReceiptDetails);
@@ -239,8 +243,10 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
           return;
         }
         if (poDetails?.length > 0 && poReceiptDetails?.length === 0) {
+          poDetails.forEach(item => {
+            item.detailid = 0;
+          });
           this.purchaseReceiptDetails = poDetails;
-
           this.updateFormProps(this.purchaseReceiptDetails);
         }
       })

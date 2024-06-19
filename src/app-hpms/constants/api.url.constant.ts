@@ -381,7 +381,7 @@ export const ApiUrl = {
       delete: 'medicineMaster/delete/'
     },
     PurchaseOrderMaster: {
-      all: 'purchaseOrderMaster/all/',
+      all: 'purchaseOrderMaster/all/{filterBy}?value=',
       purchaseReport: 'purchaseOrderMaster/purchaseReport/',
       getItemsForReceipt: 'purchaseOrderMaster/getItemsForReceipt/',
       save: 'purchaseOrderMaster/save',
@@ -400,7 +400,7 @@ export const ApiUrl = {
   },
   PurchaseReceipt: {
     PurchaseReceiptMaster: {
-      all: 'purchaseReceiptMaster/all/',
+      all: 'purchaseReceiptMaster/all/{filterBy}?value=',
       purchaseReport: 'purchaseReceiptMaster/purchaseReport/',
       save: 'purchaseReceiptMaster/save',
       get: 'purchaseReceiptMaster/get/',
@@ -414,6 +414,7 @@ export const ApiUrl = {
       saveDetail: 'purchaseReceiptDetails/saveDetail',
       get: 'purchaseReceiptDetails/get/',
       delete: 'purchaseReceiptDetails/delete/',
+      getMoveMedicineQuantity: 'purchaseReceiptDetails/getMoveMedicineQuantity',
       moveMedicineToPharmacy: 'purchaseReceiptDetails/moveMedicineToPharmacy'
     },
     PurchaseOrderPayments: {

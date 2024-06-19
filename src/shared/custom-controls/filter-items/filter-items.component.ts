@@ -23,7 +23,8 @@ export class FilterItemsComponent {
     QueryFilterAttribute.createdDate,
     QueryFilterAttribute.appointmentDate,
     QueryFilterAttribute.expiryDate,
-    QueryFilterAttribute.dischargeDate
+    QueryFilterAttribute.dischargeDate,
+    QueryFilterAttribute.orderDate
   ];
 
   constructor(private fieldHelperService: FieldHelperService) {}
