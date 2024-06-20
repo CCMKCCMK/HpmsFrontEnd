@@ -171,15 +171,15 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
       tap(responseData => this.updateReceiptsOnUpdate(responseData))
     );
   }
-  private removeItemById(id: number) {
-    if (this.purchaseReceiptDetails?.length > 0) {
-      const itemIndex = this.purchaseReceiptDetails.findIndex(x => x.detailid == id);
-      if (itemIndex > -1) {
-        this.purchaseReceiptDetails.splice(itemIndex, 1);
-      }
-      this.updateFormProps(this.purchaseReceiptDetails);
-    }
-  }
+  // private removeItemById(id: number) {
+  //   if (this.purchaseReceiptDetails?.length > 0) {
+  //     const itemIndex = this.purchaseReceiptDetails.findIndex(x => x.detailid == id);
+  //     if (itemIndex > -1) {
+  //       this.purchaseReceiptDetails.splice(itemIndex, 1);
+  //     }
+  //     this.updateFormProps(this.purchaseReceiptDetails);
+  //   }
+  // }
   private updateReceiptsOnUpdate(data: PurchaseReceiptDetails) {
     if (this.purchaseReceiptDetails?.length > 0) {
       this.purchaseReceiptDetails.forEach(x => {
@@ -223,15 +223,11 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
         this._poMaster = Extension.isValidObject(responseArr[2]) ? responseArr[2] : <PurchaseOrderMaster>{};
         this._vendorDetails = Extension.isValidObject(responseArr[3]) ? responseArr[3] : <VendorDetails>{};
 
-        if (poDetails?.length === poReceiptDetails?.length) {
-          this.purchaseReceiptDetails = poReceiptDetails;
-          this.updateFormProps(this.purchaseReceiptDetails);
-          return;
-        }
         if (poDetails?.length > 0 && poReceiptDetails?.length > 0) {
           this.purchaseReceiptDetails = poReceiptDetails;
           poDetails.forEach(item => {
-            const hasItem = this.purchaseReceiptDetails?.find(x => x?.purchaseOrderRefId === item?.detailid);
+            const hasItem = this.purchaseReceiptDetails?.find(x => x?.drugname === item?.drugname && x.batchno === item?.batchno);
+            //  this.purchaseReceiptDetails?.find(x => x?.purchaseOrderRefId === item?.detailid);
             if (!hasItem) {
               item.purchaseOrderRefId = item.detailid;
               item.detailid = 0;
