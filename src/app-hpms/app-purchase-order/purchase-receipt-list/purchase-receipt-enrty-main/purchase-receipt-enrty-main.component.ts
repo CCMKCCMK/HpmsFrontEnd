@@ -171,15 +171,6 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
       tap(responseData => this.updateReceiptsOnUpdate(responseData))
     );
   }
-  // private removeItemById(id: number) {
-  //   if (this.purchaseReceiptDetails?.length > 0) {
-  //     const itemIndex = this.purchaseReceiptDetails.findIndex(x => x.detailid == id);
-  //     if (itemIndex > -1) {
-  //       this.purchaseReceiptDetails.splice(itemIndex, 1);
-  //     }
-  //     this.updateFormProps(this.purchaseReceiptDetails);
-  //   }
-  // }
   private updateReceiptsOnUpdate(data: PurchaseReceiptDetails) {
     if (this.purchaseReceiptDetails?.length > 0) {
       this.purchaseReceiptDetails.forEach(x => {

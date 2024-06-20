@@ -192,6 +192,23 @@ export class HpmsContextMenuService {
     ];
     return contextMenu;
   }
+  get PurchasePayment(): GridContextMenu[] {
+    const contextMenu: GridContextMenu[] = [
+      {
+        icon: 'download',
+        text: 'Download File',
+        title: 'Download File',
+        id: ContextMenuConstants.Ids.DownloadFile
+      },
+      {
+        icon: 'print',
+        text: 'Download Invoice',
+        title: 'Download Invoice',
+        id: ContextMenuConstants.Ids.DownloadInvoice
+      }
+    ];
+    return contextMenu;
+  }
   get FileManager(): GridContextMenu[] {
     const contextMenu: GridContextMenu[] = [
       {

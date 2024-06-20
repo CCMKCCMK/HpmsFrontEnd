@@ -41,7 +41,7 @@ export class MedicalBillPrintHelperService {
         thermalPrintData.header.address = header?.address;
         thermalPrintData.header.phone = header?.phone;
         thermalPrintData.header.email = header?.email;
-        thermalPrintData.header.gst = 'GST # : ' + header?.gst;
+        thermalPrintData.header.gst = header?.gst;
         thermalPrintData.thermalPrintBody.isTable = true;
         thermalPrintData.thermalPrintBody.columnHeaders = [
           { name: 'Name', alignment: 'left' },
@@ -77,7 +77,7 @@ export class MedicalBillPrintHelperService {
       this.printData.header.address = header?.address;
       this.printData.header.contact = header?.phone;
       this.printData.header.email = header?.email;
-      this.printData.header.gst = header?.gst;
+      this.printData.header.gst = 'GST # :' + header?.gst;
       this.mapToPrinterModel();
     });
   }

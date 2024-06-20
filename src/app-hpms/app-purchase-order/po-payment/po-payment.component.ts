@@ -8,18 +8,25 @@ import { filter, concatMap } from 'rxjs/operators';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
+import { PoPaymentPrintHelperService } from './service/po-payment.print.service';
+import { VendorDetails } from '../vendor-management/model/vendor-details.model';
+import { PurchaseOrderMaster } from '../purchase-order-list/model/purchase-order-master.model';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-po-payment',
   templateUrl: './po-payment.component.html',
   styleUrls: ['./po-payment.component.scss'],
-  providers: [PurchaseOrderPaymentService]
+  providers: [PurchaseOrderPaymentService, PoPaymentPrintHelperService]
 })
 export class PoPaymentComponent extends BaseFields implements OnInit {
+  @Input() vendorDetails: VendorDetails;
+  @Input() purchaseOrderMaster: PurchaseOrderMaster;
   @Input() set poId(value: number) {
     this._poId = value;
   }
   @Input() poAmount: number;
+
   contextMenuItems = [];
   allGridData: PurchaseOrderPayment[] = [];
   editItem: PurchaseOrderPayment = <PurchaseOrderPayment>{};
@@ -29,7 +36,8 @@ export class PoPaymentComponent extends BaseFields implements OnInit {
     private purchaseOrderPaymentService: PurchaseOrderPaymentService,
     private confirmDialogService: ConfirmDialogService,
     private snackBarService: SnackBarService,
-    private hpmsContextMenuService: HpmsContextMenuService
+    private hpmsContextMenuService: HpmsContextMenuService,
+    private poPaymentPrintHelperService: PoPaymentPrintHelperService
   ) {
     super();
   }
@@ -76,6 +84,12 @@ export class PoPaymentComponent extends BaseFields implements OnInit {
     this.purchaseOrderPaymentService.all(this._poId).subscribe(req => {
       this.allGridData = req;
     });
+  }
+  downloadInvoice() {
+    this.poPaymentPrintHelperService.print(
+      { purchaseOrderMaster: this.purchaseOrderMaster, purchaseOrderPayments: this.allGridData, vendorDetails: this.vendorDetails },
+      PrintAction.print
+    );
   }
   get poId() {
     return this._poId;

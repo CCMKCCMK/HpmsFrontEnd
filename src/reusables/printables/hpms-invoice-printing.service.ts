@@ -24,7 +24,9 @@ export class HpmsInvoicePrintingService {
     this.defineDocumentHeader();
     this.setDocumentDetail();
     this.defineInvoiceDetails();
-    this.setHappyString();
+    if (!data?.removeHappyString) {
+      this.setHappyString();
+    }
     this.setFooter();
   }
   print(printAction: PrintAction, fileName?: string) {

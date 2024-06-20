@@ -12,4 +12,5 @@ export interface PrintData {
   headerRows: PrintColumn[];
   footer: PrintFooter;
   detailsWidth: any[];
+  removeHappyString?: boolean;
 }

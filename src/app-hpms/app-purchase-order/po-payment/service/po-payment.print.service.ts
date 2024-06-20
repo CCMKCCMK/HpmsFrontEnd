@@ -6,64 +6,22 @@ import { PrintData } from '@reusables/printables/models/print-data.model';
 import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-detail-additional-rows.model';
 import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
-import { ThermalPrintBody } from '@reusables/thermal-printing/model/thermal-print-body.model';
-import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
-import { ThermalPrintFooter } from '@reusables/thermal-printing/model/thermal-print-footer.model';
-import { ThermalPrintHeader } from '@reusables/thermal-printing/model/thermal-print-header.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
-import { tap, map } from 'rxjs/operators';
-import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
+import { POPaymentPrint } from '../model/po-payment-print.model';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class PoPaymentPrintHelperService {
   private printData: PrintData = <PrintData>{ detailsWidth: ['*', 'auto', 'auto', 'auto', 'auto'] };
   private action: PrintAction;
-  private data: any;
+  private pOPaymentPrint: POPaymentPrint;
   constructor(
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private pharmacyManagementService: PharmacyManagementService,
-    private fieldHelperService: FieldHelperService,
-    private appCustomSettingsService: AppCustomSettingsService
+    private fieldHelperService: FieldHelperService
   ) {}
-  getThermalPrint(data: any) {
-    this.data = data;
-    const thermalPrintData: ThermalPrintData = <ThermalPrintData>{
-      header: <ThermalPrintHeader>{},
-      footer: <ThermalPrintFooter>{},
-      thermalPrintBody: <ThermalPrintBody>{}
-    };
-    return this.pharmacyManagementService.getAll().pipe(
-      tap(data => {
-        const header = data[0];
-        thermalPrintData.header.title = header?.name;
-        thermalPrintData.header.address = header?.address;
-        thermalPrintData.header.phone = header?.phone;
-        thermalPrintData.header.email = header?.email;
-        thermalPrintData.header.gst = 'GST # : ' + header?.gst;
-        thermalPrintData.thermalPrintBody.isTable = true;
-        thermalPrintData.thermalPrintBody.columnHeaders = [
-          { name: 'Name', alignment: 'left' },
-          { name: 'Q.', alignment: 'center' },
-          { name: '₹', alignment: 'right' }
-        ];
-        const rows = [];
-        let total = 0.0;
-        this.data.medicalBillingDetails.forEach(billDetail => {
-          const columns = [billDetail.drugName, billDetail?.quantity.toString(), billDetail?.itemCost.toFixed(2)];
-          total += billDetail?.itemCost;
-          rows.push(columns);
-        });
-        rows.push(['Sub Total', '', total.toFixed(2)]);
-        thermalPrintData.thermalPrintBody.rows = rows;
-      }),
-      map(() => {
-        return thermalPrintData;
-      })
-    );
-  }
-  print(data: any, action: PrintAction) {
-    this.data = data;
+  print(pOPaymentPrint: POPaymentPrint, action: PrintAction) {
+    this.pOPaymentPrint = pOPaymentPrint;
     this.action = action;
     this.loadHeaderAndPrint();
   }
@@ -76,7 +34,7 @@ export class PoPaymentPrintHelperService {
       this.printData.header.address = header?.address;
       this.printData.header.contact = header?.phone;
       this.printData.header.email = header?.email;
-      this.printData.header.gst = header?.gst;
+      this.printData.header.gst = 'GST # :' + header?.gst;
       this.mapToPrinterModel();
     });
   }
@@ -84,37 +42,37 @@ export class PoPaymentPrintHelperService {
     this.mapHeaderRows();
     this.mapDetailRows();
     this.mapDetails();
+    this.printData.removeHappyString = true;
     this.hpmsInvoicePrintingService.defineDocument(this.printData);
-    this.hpmsInvoicePrintingService.print(this.action, `medical_invoice_${this.data?.billId}_${this.data?.billName}.pdf`);
+    this.hpmsInvoicePrintingService.print(
+      this.action,
+      `po_payment_invoice_${this.pOPaymentPrint?.purchaseOrderMaster.orderid}_${this.pOPaymentPrint?.vendorDetails.vendorid}.pdf`
+    );
   }
   private mapHeaderRows() {
     const headerRows: PrintColumn[] = [
-      { content: 'Medicine Name' },
-      { content: 'Batch#' },
-      { content: 'Quantity' },
+      { content: 'Order Date' },
+      { content: '' },
       { content: 'Price' },
-      { content: 'Tax' }
+      { content: '' },
+      { content: 'Payment Notes' }
     ];
     this.printData.headerRows = headerRows;
   }
   private mapDetailRows() {
     const detailRows: PrintRow[] = [];
-    this.data.medicalBillingDetails.forEach(billDetail => {
+    this.pOPaymentPrint.purchaseOrderPayments.forEach(detail => {
       const columns: PrintColumn[] = [
         {
-          content: billDetail?.drugName
+          content: this.fieldHelperService.formatDateValue(detail?.paymentDate)
         },
+        { content: '' },
         {
-          content: billDetail?.batchNo ? billDetail?.batchNo : 'N/A'
+          content: detail?.paidAmount.toFixed(2)
         },
+        { content: '' },
         {
-          content: billDetail?.quantity.toString()
-        },
-        {
-          content: billDetail?.itemCost.toFixed(2)
-        },
-        {
-          content: billDetail?.taxValue ? billDetail?.taxValue : 'N/A'
+          content: detail?.description
         }
       ];
       detailRows.push({ columns: columns });
@@ -124,21 +82,25 @@ export class PoPaymentPrintHelperService {
   private mapDetails() {
     const details: PrintDetail = <PrintDetail>{};
     details.addTotalRow = true;
-    details.invoiceSectionHeader = 'Invoice Details';
-    details.qrContent = `${this.data?.billId}-${this.data?.billName}`;
-    details.invoiceTotal = this.data?.billAmount;
+    details.invoiceSectionHeader = 'Purchase Payment Invoice Details';
+    details.qrContent = `${this.pOPaymentPrint?.vendorDetails?.vendorid}-${this.pOPaymentPrint?.vendorDetails?.vendorname}`;
+    details.invoiceTotal = this.pOPaymentPrint?.purchaseOrderMaster?.grandTotal;
     this.printData.details = details;
     const detailColumn1 = [
-      { text: 'Bill # :', width: '*', bold: true, alignment: 'left' },
-      { text: this.appCustomSettingsService.settings?.medicalBillPrefix + this.data?.billId.toString(), width: '*', alignment: 'left' },
-      { text: 'Name :', width: '*', bold: true, alignment: 'left' },
-      { text: this.data?.billName, width: '*', alignment: 'left' }
+      { text: 'Order # :', width: '*', bold: true, alignment: 'left' },
+      {
+        text: this.pOPaymentPrint?.purchaseOrderMaster.orderid,
+        width: '*',
+        alignment: 'left'
+      },
+      { text: 'Vendor Name :', width: '*', bold: true, alignment: 'left' },
+      { text: this.pOPaymentPrint?.vendorDetails?.vendorname, width: '*', alignment: 'left' }
     ];
     const detailColumn2 = [
       { text: 'Contact :', width: '*', bold: true, alignment: 'left' },
-      { text: this.data?.contact, width: '*', alignment: 'left' },
-      { text: 'Date :', width: '*', bold: true, alignment: 'left' },
-      { text: this.fieldHelperService.formatDateValue(this.data?.billDate), width: '*', alignment: 'left' }
+      { text: this.pOPaymentPrint?.vendorDetails?.vendorphone, width: '*', alignment: 'left' },
+      { text: 'Order Date :', width: '*', bold: true, alignment: 'left' },
+      { text: this.fieldHelperService.formatDateValue(this.pOPaymentPrint?.purchaseOrderMaster.orderdate), width: '*', alignment: 'left' }
     ];
     const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [{ columns: detailColumn1 }, { columns: detailColumn2 }];
     this.printData.details.printDetailAdditionalRows = printDetailAdditionalRows;

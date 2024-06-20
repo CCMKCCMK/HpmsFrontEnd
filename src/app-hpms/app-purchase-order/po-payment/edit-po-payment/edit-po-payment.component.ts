@@ -4,16 +4,24 @@ import { PurchaseOrderPayment } from '../model/purchase-order-payment.model';
 import { PurchaseOrderPaymentService } from '../service/purchase-order-payment.service';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { PoPaymentPrintHelperService } from '../service/po-payment.print.service';
+import { PurchaseReceiptDetails } from 'app-hpms/app-purchase-order/purchase-receipt-list/model/purchase-receipt-details.model';
+import { PurchaseReceiptMaster } from 'app-hpms/app-purchase-order/purchase-receipt-list/model/purchase-receipt-master.model';
+import { VendorDetails } from 'app-hpms/app-purchase-order/vendor-management/model/vendor-details.model';
+import { PurchaseOrderMaster } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-order-master.model';
+import { PrintAction } from '@reusables/printables/constants/print-action';
 
 @Component({
   selector: 'hpms-edit-po-payment',
   templateUrl: './edit-po-payment.component.html',
   styleUrls: ['./edit-po-payment.component.scss'],
-  providers: [PurchaseOrderPaymentService]
+  providers: [PurchaseOrderPaymentService, PoPaymentPrintHelperService]
 })
 export class EditPoPaymentComponent implements OnInit {
   @Input() poId: number;
   @Input() poAmount: number;
+  @Input() vendorDetails: VendorDetails;
+  @Input() purchaseOrderMaster: PurchaseOrderMaster;
   @Input() set dataSource(value: any) {
     this.data = value;
     this.ngOnInit();
@@ -24,13 +32,22 @@ export class EditPoPaymentComponent implements OnInit {
   private capturedImages: any[];
   private _allowCamera = false;
   formGroup: UntypedFormGroup;
-  constructor(private purchaseOrderPaymentService: PurchaseOrderPaymentService, private hpmsFormBuilderService: HpmsFormBuilderService) {}
+  constructor(
+    private purchaseOrderPaymentService: PurchaseOrderPaymentService,
+    private hpmsFormBuilderService: HpmsFormBuilderService,
+    private poPaymentPrintHelperService: PoPaymentPrintHelperService
+  ) {}
 
   ngOnInit(): void {
     this.createForm();
     this.editForm();
   }
-
+  downloadInvoice() {
+    this.poPaymentPrintHelperService.print(
+      { purchaseOrderMaster: this.purchaseOrderMaster, purchaseOrderPayments: [this.data], vendorDetails: this.vendorDetails },
+      PrintAction.print
+    );
+  }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getPoPaymentForm();
   }
