@@ -1,8 +1,6 @@
 <clr-main-container #container>
     <hpms-app-landing-layout *ngIf="isMenuVisible$| async"></hpms-app-landing-layout>
     <div class="content-container">
-        <hpms-vertical-nav-bar *ngIf="isLoggedIn" [parentPath]="parentPath"
-            [toolBarItems]="toolBarItems"></hpms-vertical-nav-bar>
         <div class="content-area">
             <router-outlet></router-outlet>
         </div>
