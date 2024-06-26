@@ -69,17 +69,17 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     this.medicineToMove.batchno = data?.batchno;
     this.medicineToMove.rackNumber = data?.rackNumber;
     this.medicineToMove.buyingPrice = data?.unitprice;
+    this.medicineToMove.cGstPercent = data?.gstPercent;
+    this.medicineToMove.sGstPercent = data?.gstValue;
     this.medicineToMove.manufactureDate = this.fieldHelperService.formatDateValue(data?.manufacturedate);
     this.medicineToMove.expiryDate = this.fieldHelperService.formatDateValue(data.expirydate);
     this.medicineToMove.orderDate = this.fieldHelperService.formatDateValue(new Date());
     this.medicineToMove.vendorid = parseInt(this.vendorId);
-    const postData = { drugs: this.medicineToMove, purchaseReceiptDetails: this.dataSource };
-    this.purchaseReceiptService.getMoveMedicineQuantity(postData).subscribe(quantity => {
-      const originalQty = quantity - data?.freecount;
-      this.medicineToMove.sellingPrice = data?.mrp / originalQty;
-      this.setModalTitle();
+    this.medicineToMove.sellingPrice = data?.mrp / data.conversionfactor;
+    this.setModalTitle();
+    setTimeout(() => {
       this.displayMoveMedicineModal = true;
-    });
+    }, 500);
   }
 
   moveMedicine() {

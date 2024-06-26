@@ -108,6 +108,7 @@
                         <th class="quantity-col">Quantity</th>
                         <th class="quantity-col">Amount</th>
                         <th class="details-input-column-one">Discount</th>
+                        <th class="details-input-column-one">Tax Amount</th>
                         <th class="details-input-column-one">Total Amount</th>
                       </tr>
                     </thead>
@@ -131,8 +132,12 @@
                         <td class="details-input-column-one">
                           {{ item?.value['itemCost'] +item?.value['discountAmount'] }}
                         </td>
+
                         <td class="details-input-column-one">
                           {{ item?.value['discountAmount'] }}
+                        </td>
+                        <td class="details-input-column-one">
+                          {{ item?.value['taxAmount'] }}
                         </td>
                         <td class="details-input-column-one">
                           {{ item?.value['itemCost'] }}

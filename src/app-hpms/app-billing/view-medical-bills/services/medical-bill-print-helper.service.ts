@@ -115,7 +115,7 @@ export class MedicalBillPrintHelperService {
           content: billDetail?.itemCost.toFixed(2)
         },
         {
-          content: billDetail?.taxValue ? billDetail?.taxValue : 'N/A'
+          content: billDetail?.taxAmount ? billDetail?.taxAmount?.toString() : 'N/A'
         }
       ];
       detailRows.push({ columns: columns });

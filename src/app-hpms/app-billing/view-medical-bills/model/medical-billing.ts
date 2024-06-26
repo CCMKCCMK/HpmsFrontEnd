@@ -25,4 +25,5 @@ export interface MedicalBillingDetails {
   itemCost: number;
   taxValue: string | '';
   discountAmount?: number;
+  taxAmount?: number;
 }

@@ -21,6 +21,7 @@ import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-prin
 import { MedicalBillTemplate } from 'app-hpms/app-billing/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
 import { ActivatedRoute } from '@angular/router';
 import { MedicalSalesDetailService } from '../services/medical-sales-detail.service';
+import { BaseTaxCalculatorService } from 'app-hpms/commons/services/base-tax-calculator.service';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -56,6 +57,7 @@ export class MedicalBillComponent implements OnInit {
   isDetailsLoaded = false;
   quantity: number = 0;
   itemCost: number = 0;
+  taxAmount: number = 0;
   itemDiscountCost: number = 0;
   private selectedDrug: InvoiceDropDown;
   private _fromPrescription = false;
@@ -71,7 +73,8 @@ export class MedicalBillComponent implements OnInit {
     private fieldHelperService: FieldHelperService,
     private drugsService: DrugsService,
     private activatedRoute: ActivatedRoute,
-    private medicalSalesDetailService: MedicalSalesDetailService
+    private medicalSalesDetailService: MedicalSalesDetailService,
+    private baseTaxCalculatorService: BaseTaxCalculatorService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
   }
@@ -123,6 +126,9 @@ export class MedicalBillComponent implements OnInit {
       if (this.medicalBillingDetails.controls[index]['controls'].discountAmount) {
         this.medicalBillingDetails.controls[index]['controls'].discountAmount.setValue(medicalBillDetails[index].discountAmount);
       }
+      if (this.medicalBillingDetails.controls[index]['controls'].taxAmount) {
+        this.medicalBillingDetails.controls[index]['controls'].taxAmount.setValue(medicalBillDetails[index]?.taxAmount);
+      }
     }
   }
   createForm() {
@@ -163,13 +169,20 @@ export class MedicalBillComponent implements OnInit {
   }
   calculateMedicinePrice() {
     if (this.selectedDrug?.sellingPrice && this.quantity > 0) {
-      let price = this.selectedDrug?.sellingPrice * this.quantity;
+      const billAmountWithTax = this.baseTaxCalculatorService.calculateTax(
+        this.selectedDrug?.sellingPrice,
+        this.selectedDrug?.cGstPercent,
+        this.selectedDrug?.sGstPercent
+      );
+      let price = billAmountWithTax?.priceWithoutGst * this.quantity;
+      let taxtAmount = billAmountWithTax?.taxtAmount * this.quantity;
       const discounPercentage = this.formGroup.controls['discounPercentage']?.value;
       if (discounPercentage > 0) {
         this.itemDiscountCost = (price * discounPercentage) / 100;
         price = price - this.itemDiscountCost;
       }
       this.itemCost = price;
+      this.taxAmount = taxtAmount;
     }
   }
 
@@ -191,14 +204,21 @@ export class MedicalBillComponent implements OnInit {
     if (!drugDetail || drugDetail.length <= 0) {
       return;
     }
-
-    let price = drugDetail[0].sellingPrice * quantityValue;
+    const billAmountWithTax = this.baseTaxCalculatorService.calculateTax(
+      drugDetail[0].sellingPrice,
+      drugDetail[0]?.cGstPercent,
+      drugDetail[0]?.sGstPercent
+    );
+    let price = billAmountWithTax?.priceWithoutGst * quantityValue;
+    let taxtAmount = billAmountWithTax?.taxtAmount * quantityValue;
     const discounPercentage = this.formGroup.controls['discounPercentage']?.value;
     if (discounPercentage > 0) {
       this.itemDiscountCost = (price * discounPercentage) / 100;
       price = price - this.itemDiscountCost;
     }
     this.itemCost = price;
+    this.taxAmount = this.taxAmount;
+    this.medicalBillingDetails.controls[pointIndex]['controls'].taxAmount.setValue(taxtAmount);
     this.medicalBillingDetails.controls[pointIndex]['controls'].itemCost.setValue(price);
     this.medicalBillingDetails.controls[pointIndex]['controls'].discountAmount.setValue(this.itemDiscountCost);
   }
@@ -275,13 +295,17 @@ export class MedicalBillComponent implements OnInit {
       return 0.0;
     }
     let totlaPrice = 0.0;
+    let taxAmount = 0.0;
     for (let index = 0; index < this.medicalBillingDetails?.controls?.length; index++) {
       const unformattedPrice = this.medicalBillingDetails?.controls[index]?.value?.itemCost;
       const formattedPrice = this.fieldHelperService.formatFixedPoint(unformattedPrice);
       this.medicalBillingDetails.controls[index].value.itemCost = formattedPrice;
       totlaPrice = totlaPrice + formattedPrice;
+      const unformattedTaxAmount = this.medicalBillingDetails?.controls[index]?.value?.taxAmount;
+      const formattedTaxAmount = this.fieldHelperService.formatFixedPoint(unformattedTaxAmount);
+      taxAmount = taxAmount + formattedTaxAmount;
     }
-    return totlaPrice;
+    return totlaPrice + taxAmount;
   }
   private loadMedicalBillById(): Observable<MedicalBillingDetails[]> {
     if (!this.editItem.hasOwnProperty('billId') || this.editItem.billId === 0) {
@@ -306,7 +330,8 @@ export class MedicalBillComponent implements OnInit {
         drugId: [this.selectedDrug?.id, [Validators.required]],
         quantity: [this.quantity, [Validators.required, Validators.min(1)]],
         itemCost: [this.itemCost, [Validators.required]],
-        discountAmount: [this.itemDiscountCost]
+        discountAmount: [this.itemDiscountCost],
+        taxAmount: [this.taxAmount]
       })
     );
   }

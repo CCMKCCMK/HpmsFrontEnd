@@ -39,6 +39,8 @@ export class BillEntityTypeConfigComponent implements OnInit {
     this.isDeleted = this.data.isdeleted ? this.data.isdeleted : false;
     this.formGroup.controls['entitytype'].setValue(this.data?.entitytype);
     this.formGroup.controls['charge'].setValue(this.data?.charge);
+    this.formGroup.controls['sGstPercent'].setValue(this.data?.sGstPercent);
+    this.formGroup.controls['cGstPercent'].setValue(this.data?.cGstPercent);
     this.formGroup.controls['isdeleted'].setValue(this.isDeleted);
   }
   createForm() {

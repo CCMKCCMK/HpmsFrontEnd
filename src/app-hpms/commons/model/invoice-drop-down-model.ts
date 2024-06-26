@@ -4,4 +4,6 @@ export interface InvoiceDropDown {
   displayName?: string;
   sellingPrice?: number;
   quantity?: number;
+  cGstPercent?: number;
+  sGstPercent?: number;
 }

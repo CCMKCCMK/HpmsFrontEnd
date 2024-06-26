@@ -123,7 +123,9 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     this.formGroup.controls.freecount.setValue(this.dataSource?.freecount);
     this.formGroup.controls.discountpercent.setValue(this.dataSource?.discountpercent);
     this.formGroup.controls.discountvalue.setValue(this.dataSource?.discountvalue);
+    //CGST
     this.formGroup.controls.gstPercent.setValue(this.dataSource?.gstPercent);
+    //SGST
     this.formGroup.controls.gstValue.setValue(this.dataSource?.gstValue);
     this.formGroup.controls.amount.setValue(this.dataSource?.amount);
     this.calculateRowDataValues();
@@ -131,21 +133,24 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
   }
   private updateGstAndTotal() {
     const totalPrice = this.formGroup.controls?.totalPrice?.value;
-    const gstPercent = this.formGroup.controls?.gstPercent?.value;
+    //SCGST
+    const cGstPercent = this.formGroup.controls?.gstPercent?.value;
+    //SGST
+    const sGstPercent = this.formGroup.controls?.gstValue?.value;
     if (!totalPrice || totalPrice <= 0) {
       return;
     }
-    let gstValue;
+    let cgstValue, sgstValue;
 
-    if (gstPercent > 0) {
-      let percentageValue = gstPercent / 100;
-      gstValue = totalPrice * percentageValue;
-      const amount = totalPrice + gstValue;
+    if (cGstPercent > 0 || sGstPercent > 0) {
+      let cgstPercentageValue = cGstPercent / 100;
+      let sgstPercentageValue = sGstPercent / 100;
+      cgstValue = totalPrice * cgstPercentageValue;
+      sgstValue = totalPrice * sgstPercentageValue;
+      const amount = totalPrice + cgstValue + sgstValue;
       this.formGroup.controls.amount.setValue(parseFloat(amount?.toFixed(2)));
-      this.formGroup.controls.gstValue.setValue(parseFloat(gstValue?.toFixed(2)));
     } else {
       this.formGroup.controls.amount.setValue(parseFloat(totalPrice?.toFixed(2)));
-      this.formGroup.controls.gstValue.setValue(0);
     }
   }
   private setTotalAndDiscountPrice() {
@@ -178,11 +183,6 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     if (!this.formGroup.controls['drugid']?.value || this.formGroup.controls['drugid'].value === '-1') {
       this.formGroup.controls['drugid'].setErrors({ incorrect: true });
       this.snackBarService.infoNotification('', 'Please choose item');
-      return false;
-    }
-    if (!this.formGroup.controls['manufacturedate']?.value) {
-      this.formGroup.controls['manufacturedate'].setErrors({ incorrect: true });
-      this.snackBarService.infoNotification('', 'Please enter manufacturing date');
       return false;
     }
     if (!this.formGroup.controls['expirydate']?.value) {

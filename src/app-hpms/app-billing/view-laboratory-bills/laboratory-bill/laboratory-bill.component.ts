@@ -18,6 +18,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { LabMedicalTests } from 'app-hpms/app-billing/view-medical-tests/model/lab-medical-tests';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { LaboratoryBillTemplate } from 'app-hpms/app-billing/view-laboratory-bill-template/laboratory-bill-template/model/laboratory-bill-template';
+import { BaseTaxCalculatorService } from 'app-hpms/commons/services/base-tax-calculator.service';
 @Component({
   selector: 'hpms-laboratory-bill',
   templateUrl: './laboratory-bill.component.html',
@@ -61,7 +62,8 @@ export class LaboratoryBillComponent implements OnInit {
     private snackBarService: SnackBarService,
     private fieldHelperService: FieldHelperService,
     private laboratoryBillPrintHelperService: LaboratoryBillPrintHelperService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private baseTaxCalculatorService: BaseTaxCalculatorService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.laboratoryBill);
   }

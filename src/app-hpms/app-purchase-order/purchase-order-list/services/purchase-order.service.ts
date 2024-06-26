@@ -99,8 +99,20 @@ export class PurchaseOrderService {
       })
     );
   }
+
   delete(id) {
     const url = ApiUrl.PurchaseOrder.PurchaseOrderMaster.delete + id;
+    return this.baseService.delete(url).pipe(
+      map(() => {
+        this.snackBarService.successNotification('Purchase Order', PurchaseOrderMasterConstant.message.success.deleteSuccessFull);
+      }),
+      catchError(err => {
+        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.deleteError);
+      })
+    );
+  }
+  deleteDetails(id) {
+    const url = ApiUrl.PurchaseOrder.PurchaseOrderDetails.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
         this.snackBarService.successNotification('Purchase Order', PurchaseOrderMasterConstant.message.success.deleteSuccessFull);

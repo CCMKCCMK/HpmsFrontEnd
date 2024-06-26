@@ -50,7 +50,7 @@ export class PurchaseEnrtyMainComponent implements OnInit {
       .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
       .pipe(
         filter(value => value),
-        concatMap(() => this.purchaseOrderService.delete(data?.detailid))
+        concatMap(() => this.purchaseOrderService.deleteDetails(data?.detailid))
       )
       .subscribe(() => this.removeItemById(data?.detailid));
   }
@@ -79,6 +79,22 @@ export class PurchaseEnrtyMainComponent implements OnInit {
   }
   get vendorDetails(): VendorDetails {
     return this._vendorDetails;
+  }
+  get totalWithoutTax() {
+    return this._poMaster?.grandTotal - this._poMaster?.tax;
+  }
+
+  get enablePayment(): boolean {
+    return this.poMaster.poid > 0 && this.poMaster?.grandTotal > 0;
+  }
+  calculateTaxForRowItem(data: PurchaseOrderDetails) {
+    if (!data) {
+      return;
+    }
+    const total = data?.unitprice * this._poMaster.totalquantity;
+    let cgstPercentageValue = data?.gstPercent / 100;
+    let sgstPercentageValue = data?.gstValue / 100;
+    return total - cgstPercentageValue - sgstPercentageValue;
   }
   private addItem(data: PurchaseOrderDetails) {
     if (!data || data?.detailid === 0) {
@@ -117,10 +133,21 @@ export class PurchaseEnrtyMainComponent implements OnInit {
     this._poMaster.freecount = data.reduce((a, b) => a + +b?.freecount, 0);
     this._poMaster.discountpercent = data.reduce((a, b) => a + +b?.discountpercent, 0);
     this._poMaster.discountvalue = data.reduce((a, b) => a + +b?.discountvalue, 0);
-    this._poMaster.tax = data.reduce((a, b) => a + +b?.gstValue, 0);
-    this._poMaster.taxPercent = data.reduce((a, b) => a + +b?.gstPercent, 0);
+    this._poMaster.taxPercent = data.reduce((a, b) => a + +b?.gstPercent + b?.gstValue, 0);
     this._poMaster.taxPercent = this._poMaster.taxPercent / this._poMaster.totalquantity;
     this._poMaster.grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
+    this.calculateTax(data);
+  }
+  private calculateTax(data: PurchaseOrderDetails[]) {
+    if (!data || data?.length === 0) {
+      return;
+    }
+    const total = data[0]?.unitprice * this._poMaster.totalquantity;
+    const cgstTaxPercentage = data.reduce((a, b) => a + +b?.gstPercent, 0);
+    const sgstTaxPercentage = data.reduce((a, b) => a + +b?.gstValue, 0);
+    let cgstPercentageValue = cgstTaxPercentage / 100;
+    let sgstPercentageValue = sgstTaxPercentage / 100;
+    this._poMaster.tax = total - cgstPercentageValue - sgstPercentageValue;
   }
   private loadGridList() {
     if (this.purchaseEditDataService.poMaster) {

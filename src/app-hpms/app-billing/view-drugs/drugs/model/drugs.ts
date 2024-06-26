@@ -16,4 +16,6 @@ export interface Drugs {
   vendorid?: number;
   movedMedicine?: number;
   taxIds?: number[];
+  cGstPercent?: number;
+  sGstPercent?: number;
 }

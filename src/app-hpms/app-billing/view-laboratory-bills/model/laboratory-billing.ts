@@ -25,4 +25,5 @@ export interface LaboratoryBillingDetails {
   testResult: string | null;
   taxValue: string | '';
   discountAmount?: number;
+  taxAmount?: number;
 }

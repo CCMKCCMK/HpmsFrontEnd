@@ -5,6 +5,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { BillEntityType } from 'app-hpms/app-billing/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
 import { PatientIntrimBill } from 'app-hpms/app-patient-bill/model/patient-intrim-bill.model';
 import { PatientIntrimBillService } from 'app-hpms/app-patient-bill/services/patient-intrim-bill.service';
+import { BaseTaxCalculatorService } from 'app-hpms/commons/services/base-tax-calculator.service';
 
 @Component({
   selector: 'hpms-patient-bill-entry',
@@ -32,7 +33,8 @@ export class PatientBillEntryComponent {
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private fieldHelperService: FieldHelperService,
-    private patientIntrimBillService: PatientIntrimBillService
+    private patientIntrimBillService: PatientIntrimBillService,
+    private baseTaxCalculatorService: BaseTaxCalculatorService
   ) {}
   onSubmit(data: PatientIntrimBill) {
     if (this.dataSource?.pbid > 0) {

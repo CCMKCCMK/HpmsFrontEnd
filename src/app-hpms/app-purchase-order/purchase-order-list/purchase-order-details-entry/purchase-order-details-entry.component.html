@@ -23,9 +23,9 @@
             </hpms-app-select-search>
         </div>
     </div>
-    <div class="clr-row">
+    <!-- <div class="clr-row">
         <div class="clr-col-md-4">
-            <label required>Manufacturing Date</label>
+            <label>Manufacturing Date</label>
         </div>
         <div class="clr-col-md-6">
             <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="false"
@@ -33,7 +33,7 @@
                 [placeholder]="'Manufacturing Date'" (dateChange)="manufactureDateChange($event)">
             </hpms-custom-date-picker>
         </div>
-    </div>
+    </div> -->
     <div class="clr-row">
         <div class="clr-col-md-4">
             <label required>Expiry Date</label>
@@ -176,19 +176,19 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>GST (%)</label>
+            <label>CGST (%)</label>
         </div>
         <div class="clr-col-md-6">
-            <input placeholder="GST (%)" type="number" formControlName="gstPercent"
+            <input placeholder="CGST (%)" type="number" formControlName="gstPercent"
                 (input)="calculateRowDataValues()" />
         </div>
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>GST</label>
+            <label>SGST (%)</label>
         </div>
         <div class="clr-col-md-6">
-            <input placeholder="GST" readonly type="number" formControlName="gstValue" />
+            <input placeholder="SGST (%)" type="number" formControlName="gstValue" (input)="calculateRowDataValues()" />
         </div>
     </div>
     <div class="clr-row">

@@ -180,6 +180,8 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       entitytype: ['', [Validators.required]],
       charge: [0, [Validators.required]],
+      sGstPercent: [0],
+      cGstPercent: [0],
       isdeleted: [false, [Validators.required]]
     });
     return formGroup;
@@ -351,7 +353,7 @@ export class HpmsFormBuilderService {
       orderid: ['', [Validators.required]],
       vendorid: [0, [Validators.required]],
       orderdate: ['', [Validators.required]],
-      comments: ['', [Validators.required]],
+      comments: [''],
       totalquantity: [0],
       subtotal: [0],
       taxPercent: [0],
