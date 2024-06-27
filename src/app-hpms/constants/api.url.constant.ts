@@ -347,7 +347,8 @@ export const ApiUrl = {
       GetPharmacyStockReport: 'PharmacyReport/GetPharmacyStockReport',
       GetMedicineReportByVendor: 'PharmacyReport/GetMedicineReportByVendor?vendorName=',
       GetPharmacyRackReport: 'PharmacyReport/GetPharmacyRackReport?rackNumber=',
-      GetReports: 'PharmacyReport/GetReports'
+      GetReports: 'PharmacyReport/GetReports',
+      GetSalesReports: 'PharmacyReport/GetSalesReports'
     }
   },
   Files: {

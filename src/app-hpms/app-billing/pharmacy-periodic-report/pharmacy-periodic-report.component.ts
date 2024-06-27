@@ -4,7 +4,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { PeriodicReport } from 'app-hpms/commons/model/periodic-report.model';
 import { of } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { concatMap, tap } from 'rxjs/operators';
 import { PharmacyReportService } from '../services/pharmacy-report.service';
 
 @Component({
@@ -13,10 +13,11 @@ import { PharmacyReportService } from '../services/pharmacy-report.service';
   styleUrls: ['./pharmacy-periodic-report.component.scss'],
   providers: [PharmacyReportService]
 })
-export class PharmacyPeriodicReportComponent extends BaseFields implements OnInit {
+export class PharmacyPeriodicReportComponent extends BaseFields {
   startDate: string;
   endDate: string;
-  gridData: PeriodicReport[];
+  gridData: any[];
+  private isSalesReport: boolean;
   constructor(
     private pharmacyReportService: PharmacyReportService,
     private excelService: ExcelService,
@@ -24,22 +25,17 @@ export class PharmacyPeriodicReportComponent extends BaseFields implements OnIni
   ) {
     super();
   }
-
-  ngOnInit(): void {
-    this.loadColumnConfig().subscribe(columns => {
-      this.columnDefinition = columns;
-    });
-  }
   searchClick() {
     this.gridData = [];
     this.loadGrid().subscribe();
   }
   exportToExcel() {
     if (this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0) {
+      const title = this.isSalesReport ? 'Sales Report from' : 'Medical bills from';
       const execlConfig = this.pharmacyReportService.getExcelConfig(
         this.columnDefinition,
         this.gridData,
-        'Medical bills from ' + this.startDate + ' to ' + this.endDate
+        title + this.startDate + ' to ' + this.endDate
       );
       this.excelService.generateExcel(execlConfig);
     } else {
@@ -52,17 +48,26 @@ export class PharmacyPeriodicReportComponent extends BaseFields implements OnIni
   endDateChange($event) {
     this.endDate = $event;
   }
+
+  salesReportChange($event) {
+    this.isSalesReport = $event?.target?.checked;
+  }
   private loadGrid() {
     if (!this.startDate) {
       return of([]);
     }
-    return this.pharmacyReportService.getPeriodicReport(this.startDate, this.endDate).pipe(
+    return this.loadColumnConfig().pipe(
+      concatMap(() => this.pharmacyReportService.getPeriodicReport(this.startDate, this.endDate, this.isSalesReport)),
       tap(response => {
         this.gridData = response;
       })
     );
   }
   private loadColumnConfig() {
-    return this.pharmacyReportService.getReportGridSettings();
+    return this.pharmacyReportService.getReportGridSettings(this.isSalesReport).pipe(
+      tap(columns => {
+        this.columnDefinition = columns;
+      })
+    );
   }
 }

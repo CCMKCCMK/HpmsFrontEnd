@@ -252,5 +252,49 @@
       "name": "billAmountWithDiscount",
       "displayName": "Bill Amount After Discount"
     }
+  ],
+  "salesReportGrid": [
+    {
+      "name": "billName",
+      "displayName": "BillName",
+      "disableSorting": false
+    },
+    {
+      "name": "billDate",
+      "displayName": "Bill Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "contact",
+      "displayName": "Contact",
+      "disableSorting": false
+    },
+    {
+      "name": "itemName",
+      "displayName": "Particulars Name",
+      "disableSorting": false
+    },
+    {
+      "name": "batchNo",
+      "displayName": "Batch No",
+      "disableSorting": false
+    },
+    {
+      "name": "quantity",
+      "displayName": "Quantity",
+      "disableSorting": false
+    },
+    {
+      "name": "price",
+      "displayName": "Price",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "tax",
+      "displayName": "Tax",
+      "disableSorting": false
+    }
   ]
 }

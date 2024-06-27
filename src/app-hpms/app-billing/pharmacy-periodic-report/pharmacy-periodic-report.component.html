@@ -8,15 +8,21 @@
       <div class="card-block">
         <div class="card-text">
           <div class="clr-row">
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-3">
               <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Start Date'" [selectedDate]="startDate"
                 (dateChange)="startDateChange($event)"></hpms-custom-date-picker>
             </div>
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-3">
               <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'End Date'" [selectedDate]="endDate"
                 (dateChange)="endDateChange($event)"></hpms-custom-date-picker>
             </div>
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-3">
+              <clr-toggle-wrapper class="pull-right">
+                <input type="checkbox" clrToggle name="isSalesReport" (change)="salesReportChange($event)" />
+                <label>Is Sales Report</label>
+              </clr-toggle-wrapper>
+            </div>
+            <div class="clr-col-md-3">
               <button class="btn btn-primary search-button-margin" (click)="searchClick()">
                 <clr-icon shape="search"></clr-icon> Search
               </button>

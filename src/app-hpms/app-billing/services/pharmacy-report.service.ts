@@ -53,20 +53,20 @@ export class PharmacyReportService {
       })
     );
   }
-  getPeriodicReport(startDate: string, endDate: string): Observable<PeriodicReport[]> {
+  getPeriodicReport(startDate: string, endDate: string, isSalesReport?: boolean): Observable<any> {
     const reportRequest: ReportRequest = {
-      queryFilterAttribute1: QueryFilterAttribute.appointmentDate,
+      queryFilterAttribute1: QueryFilterAttribute.createdDate,
       value1: startDate,
-      queryFilterAttribute2: QueryFilterAttribute.appointmentDate,
+      queryFilterAttribute2: QueryFilterAttribute.createdDate,
       hasTwoFilters: Boolean(endDate),
       value2: endDate ? endDate : null
     };
-    return this.getReports(reportRequest);
+    return isSalesReport ? this.getSalesReports(reportRequest) : this.getReports(reportRequest);
   }
-  getReportGridSettings(): Observable<any> {
+  getReportGridSettings(isSalesReport?: boolean): Observable<any> {
     return this.baseService.getJson<any>(ApiUrl.reportGridSettings).pipe(
       map(response => {
-        return response && response?.reportGrid ? response?.reportGrid : [];
+        return isSalesReport ? response?.salesReportGrid : response?.reportGrid;
       }),
       catchError(() => {
         this.snackBarService.errorNotification('No Data', GlobalMessageConstants.message.error.noItemsFetchError);
@@ -104,8 +104,17 @@ export class PharmacyReportService {
     excelConfig.sheetName = 'Sheet Drugs';
     return excelConfig;
   }
-  private getReports(reportRequest: ReportRequest): Observable<PeriodicReport[]> {
+
+  private getReports(reportRequest: ReportRequest): Observable<any> {
     const url = ApiUrl.Reports.PharmacyReport.GetReports;
+    return this.baseService.post(url, reportRequest).pipe(
+      catchError(() => {
+        return of([]);
+      })
+    );
+  }
+  private getSalesReports(reportRequest: ReportRequest): Observable<any> {
+    const url = ApiUrl.Reports.PharmacyReport.GetSalesReports;
     return this.baseService.post(url, reportRequest).pipe(
       catchError(() => {
         return of([]);
