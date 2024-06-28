@@ -100,8 +100,8 @@ export class PharmacyReportService {
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
     excelConfig.title = title || 'View List of Drugs';
-    excelConfig.fileNameWithoutExtension = 'Drug Details';
-    excelConfig.sheetName = 'Sheet Drugs';
+    excelConfig.fileNameWithoutExtension = title;
+    excelConfig.sheetName = 'Sheet1';
     return excelConfig;
   }
 

@@ -255,6 +255,21 @@
   ],
   "salesReportGrid": [
     {
+      "name": "itemName",
+      "displayName": "Particulars Name",
+      "disableSorting": false
+    },
+    {
+      "name": "quantity",
+      "displayName": "Sold Quantity",
+      "disableSorting": false
+    },
+    {
+      "name": "availableOrder",
+      "displayName": "Available Quantity",
+      "disableSorting": false
+    },
+    {
       "name": "billName",
       "displayName": "BillName",
       "disableSorting": false
@@ -271,24 +286,14 @@
       "disableSorting": false
     },
     {
-      "name": "itemName",
-      "displayName": "Particulars Name",
-      "disableSorting": false
-    },
-    {
       "name": "batchNo",
       "displayName": "Batch No",
       "disableSorting": false
     },
-    {
-      "name": "quantity",
-      "displayName": "Quantity",
-      "disableSorting": false
-    },
+
     {
       "name": "price",
       "displayName": "Price",
-      "type": "date",
       "disableSorting": false
     },
     {

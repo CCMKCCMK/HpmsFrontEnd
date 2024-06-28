@@ -1,8 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ExcelService } from '@shared/services/excel.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { PeriodicReport } from 'app-hpms/commons/model/periodic-report.model';
 import { of } from 'rxjs';
 import { concatMap, tap } from 'rxjs/operators';
 import { PharmacyReportService } from '../services/pharmacy-report.service';
@@ -31,7 +30,7 @@ export class PharmacyPeriodicReportComponent extends BaseFields {
   }
   exportToExcel() {
     if (this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0) {
-      const title = this.isSalesReport ? 'Sales Report from' : 'Medical bills from';
+      const title = this.isSalesReport ? 'Sales Report from ' : 'Medical bills from ';
       const execlConfig = this.pharmacyReportService.getExcelConfig(
         this.columnDefinition,
         this.gridData,
