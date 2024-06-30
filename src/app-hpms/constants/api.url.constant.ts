@@ -376,7 +376,7 @@ export const ApiUrl = {
   },
   PurchaseOrder: {
     MedicineMaster: {
-      all: 'medicineMaster/all/',
+      all: 'medicineMaster/all?medicineName',
       save: 'medicineMaster/save',
       get: 'medicineMaster/get/',
       delete: 'medicineMaster/delete/'

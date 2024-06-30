@@ -75,10 +75,10 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label required>Base(Unit Price)</label>
+            <label required>Buying Price(Per Unit)</label>
         </div>
         <div class="clr-col-md-6">
-            <input placeholder="Base(Unit Price)" type="number" formControlName="unitprice"
+            <input placeholder="Buying Price(Per Unit)" type="number" formControlName="unitprice"
                 (input)="calculateRowDataValues()" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['unitprice'].valid && formGroup.controls['unitprice'].touched">
@@ -115,18 +115,18 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label required>Base Price</label>
+            <label required>Price Without Gst</label>
         </div>
         <div class="clr-col-md-6">
-            <input placeholder="Base Price" type="number" readonly formControlName="totalPrice" />
+            <input placeholder="Price Without Gst" type="number" readonly formControlName="totalPrice" />
         </div>
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label required>Conversion Factor</label>
+            <label required>Package/Conversion Factor</label>
         </div>
         <div class="clr-col-md-6">
-            <input placeholder="Conversion Factor" type="number" formControlName="conversionfactor"
+            <input placeholder="Package/Conversion Factor" type="number" formControlName="conversionfactor"
                 (input)="updateBreakUpPrice()" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['conversionfactor'].valid && formGroup.controls['conversionfactor'].touched">
@@ -137,10 +137,11 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label required>Breakup Price</label>
+            <label required>Breakup Price(With Package/Conversion Factor)</label>
         </div>
         <div class="clr-col-md-6">
-            <input placeholder="Breakup Price" type="number" readonly formControlName="breakupprice" />
+            <input placeholder="Breakup Price(With Package/Conversion Factor)" type="number" readonly
+                formControlName="breakupprice" />
 
         </div>
     </div>
@@ -193,10 +194,10 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label>Amount</label>
+            <label>Sub Total With Tax</label>
         </div>
         <div class="clr-col-md-6">
-            <input placeholder="Amount" readonly type="number" formControlName="amount" />
+            <input placeholder="Sub Total With Tax" readonly type="number" formControlName="amount" />
         </div>
     </div>
     <div class="clr-row">

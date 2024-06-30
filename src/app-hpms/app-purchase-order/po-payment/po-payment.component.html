@@ -1,5 +1,7 @@
+<div class="clr-row">
+    <div class="clr-col-md-12"><i class="balance-txt-color"><strong> {{balanceAmountText}}</strong></i></div>
+</div>
 <div class="clr-row" *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-    <div class="clr-col-md-6"><i class="balance-txt-color"><strong> {{balanceAmountText}}</strong></i></div>
     <div class="clr-col-md-6">
         <button class="btn  btn-primary-outline" (click)="downloadInvoice()"><clr-icon shape="printer"></clr-icon>
             Print Invoice</button>
@@ -45,7 +47,7 @@
 <hpms-sliding-modal [displayModal]="displayModal" [modalId]="'blockModal'" [modalTitle]="'New Payment'"
     [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
     <hpms-edit-po-payment *ngIf="displayModal" [vendorDetails]="vendorDetails"
-        [purchaseOrderMaster]="purchaseOrderMaster" [poId]="poId" [poAmount]="poAmount" [dataSource]="editItem"
-        (closeEdit)="onModalClose($event)">
+        [purchaseOrderMaster]="purchaseOrderMaster" [poId]="poId" [poAmount]="poAmount"
+        [discountAmount]="discountAmount" [dataSource]="editItem" (closeEdit)="onModalClose($event)">
     </hpms-edit-po-payment>
 </hpms-sliding-modal>

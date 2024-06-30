@@ -23,8 +23,8 @@ export class MedicineMasterService {
       })
     );
   }
-  getAll(): Observable<MedicineMaster[]> {
-    return this.baseService.get<MedicineMaster[]>(ApiUrl.PurchaseOrder.MedicineMaster.all).pipe(
+  getAll(medicineName: string): Observable<MedicineMaster[]> {
+    return this.baseService.get<MedicineMaster[]>(ApiUrl.PurchaseOrder.MedicineMaster.all + medicineName).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, MedicineMasterConstant.message.error.allFetchError);
       })

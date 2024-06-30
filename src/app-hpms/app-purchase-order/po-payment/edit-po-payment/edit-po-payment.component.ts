@@ -20,6 +20,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
 export class EditPoPaymentComponent implements OnInit {
   @Input() poId: number;
   @Input() poAmount: number;
+  @Input() discountAmount: number;
   @Input() vendorDetails: VendorDetails;
   @Input() purchaseOrderMaster: PurchaseOrderMaster;
   @Input() set dataSource(value: any) {
@@ -65,13 +66,11 @@ export class EditPoPaymentComponent implements OnInit {
 
   get balanceAmountText(): string {
     const amount = this.poAmount;
-    const paidAmount = this.formGroup.controls['paidAmount']?.value;
+    const paidAmount = this.formGroup.controls['paidAmount']?.value || 0;
     const paidBalance = parseFloat(paidAmount) - amount;
-    if (!paidBalance || isNaN(paidBalance)) {
-      return '';
-    }
+    const discountText = this.discountAmount > 0 ? ' With Discount Rupees :' + this.discountAmount : '';
     return paidBalance < 0
-      ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance))
+      ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance)) + discountText
       : 'Remaining balance : ' + Math.round(paidBalance);
   }
   getErrorMessage() {
@@ -84,6 +83,7 @@ export class EditPoPaymentComponent implements OnInit {
     }
     data.poId = this.poId || null;
     data.paymentDate = this.paymentDate;
+    data.paidAmount -= this.discountAmount;
     data.capturedImages = this.capturedImages || [];
     this.purchaseOrderPaymentService.save(data).subscribe(() => this.closeEdit.emit(true));
   }
@@ -103,5 +103,8 @@ export class EditPoPaymentComponent implements OnInit {
 
   get allowCamera() {
     return this._allowCamera;
+  }
+  get displayPrint(): boolean {
+    return this.data?.paymentId > 0;
   }
 }

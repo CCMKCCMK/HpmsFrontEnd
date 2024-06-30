@@ -1,5 +1,14 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
     <div class="clr-row">
+        <div class="clr-col-md-12">
+            <button class="btn  btn-primary-outline  pull-right" *ngIf="displayPrint" (click)="downloadInvoice()">
+                <clr-icon shape="printer"></clr-icon> Print Invoice</button>
+            <button type="submit" class="btn btn-primary-outline pull-right">
+                <clr-icon shape="floppy"></clr-icon> Save
+            </button>
+        </div>
+    </div>
+    <div class="clr-row">
         <div class="clr-col-md-4">
             <label>Payment Date</label>
         </div>
@@ -49,13 +58,5 @@
             </hpms-camera-file-upload>
         </div>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button class="btn  btn-primary-outline  pull-right" (click)="downloadInvoice()">
-                <clr-icon shape="printer"></clr-icon> Print Invoice</button>
-            <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> Save
-            </button>
-        </div>
-    </div>
+
 </form>

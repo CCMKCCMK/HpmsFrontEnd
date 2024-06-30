@@ -99,7 +99,7 @@
                         <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
                           colspan="1" style="width: 122.35px"
                           aria-label="Conversion Factor: activate to sort column ascending">
-                          Conversion Factor
+                          Package/Conversion Factor
                         </th>
                         <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
                           colspan="1" style="width: 59.025px" aria-label="Rack No.: activate to sort column ascending">
@@ -282,12 +282,12 @@
     <button clrTabLink>Payments</button>
     <clr-tab-content *clrIfActive>
       <hpms-po-payment [vendorDetails]="vendorDetails" [purchaseOrderMaster]="poMaster" [poId]="poMaster.poid"
-        [poAmount]="poMaster.grandTotal"></hpms-po-payment>
+        [discountAmount]="poMaster.discountvalue" [poAmount]="poMaster.grandTotal"></hpms-po-payment>
     </clr-tab-content>
   </clr-tab>
 </clr-tabs>
 <hpms-sliding-modal *ngIf="displayModal" [modalId]="'poDetails'" [displayModal]="displayModal"
   [modalTitle]="'PO Details'" [cancelText]="'Close'" [modalSize]="'xl'">
-  <hpms-purchase-order-details-entry [dataSource]="dataSource"
+  <hpms-purchase-order-details-entry [discountPercentage]="discountPercentage" [dataSource]="dataSource"
     (closeEdit)="onModalClose($event)"></hpms-purchase-order-details-entry>
 </hpms-sliding-modal>

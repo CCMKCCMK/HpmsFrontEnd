@@ -19,7 +19,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <label required>Order Id</label>
+      <label required>Bill/Order Id</label>
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Order Id" type="text" formControlName="orderid" />
@@ -37,6 +37,18 @@
       <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="orderdate"
         [placeholder]="'Order Date'" [selectedDate]="orderDate" (dateChange)="orderDateChange($event)">
       </hpms-custom-date-picker>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label required>Cash Discount (%)</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Cash Discount (%)" type="number" formControlName="discountpercent" />
+      <span class="required-validation"
+        *ngIf="!formGroup.controls['discountpercent'].valid && formGroup.controls['discountpercent'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
   </div>
   <div class="clr-row">

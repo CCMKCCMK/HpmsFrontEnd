@@ -13,6 +13,7 @@ import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { PurchaseOrderService } from '../services/purchase-order.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PoDetailsModalResponse } from '../model/podetails-modal-response';
+import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 @Component({
   selector: 'hpms-purchase-order-details-entry',
   templateUrl: './purchase-order-details-entry.component.html',
@@ -20,6 +21,9 @@ import { PoDetailsModalResponse } from '../model/podetails-modal-response';
   providers: [MedicineMasterService, DrugDosageService]
 })
 export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
+  @Input() set discountPercentage(value: number) {
+    this._discountPercentage = value;
+  }
   @Input() set dataSource(value: PurchaseOrderDetails) {
     this._dataSource = value;
   }
@@ -31,6 +35,7 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
   private _loadDetails = false;
   private subscription: Subscription;
   private _dataSource: PurchaseOrderDetails = <PurchaseOrderDetails>{};
+  private _discountPercentage: number;
   constructor(
     private medicineMasterService: MedicineMasterService,
     private drugDosageService: DrugDosageService,
@@ -69,11 +74,18 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
   get dataSource(): PurchaseOrderDetails {
     return this._dataSource;
   }
+  get discountPercentage(): number {
+    return this._discountPercentage;
+  }
   OnSelectedMedicineChange($event: MedicineMaster) {
     if ($event) {
       this.formGroup.controls.drugid.setValue($event?.mid);
       this.formGroup.controls.drugname.setValue($event?.medicinename);
     }
+  }
+
+  getErrorMessage() {
+    return HpmsGlobalConstant.requiredAlert;
   }
   manufactureDateChange($event) {
     this.formGroup.controls['manufacturedate'].setValue($event);
@@ -96,7 +108,10 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     this.purchaseOrderService.saveDetail(data).subscribe(data => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: data }));
   }
   private loadDefaults() {
-    forkJoin([this.drugDosageService.getAll(), this.medicineMasterService.getAll()]).subscribe(datas => {
+    if (!this.isEdit) {
+      this.formGroup.controls.discountpercent.setValue(this.discountPercentage);
+    }
+    forkJoin([this.drugDosageService.getAll(), this.medicineMasterService.getAll('all')]).subscribe(datas => {
       this.allDosages = Extension.isValidObject(datas[0]) ? datas[0] : undefined;
       this.allMedicines = Extension.isValidObject(datas[1]) ? datas[1] : undefined;
     });

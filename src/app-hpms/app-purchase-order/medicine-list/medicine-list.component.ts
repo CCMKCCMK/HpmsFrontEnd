@@ -6,6 +6,7 @@ import { Extension } from '@shared/extensions/extension';
 import { concatMap, filter, tap } from 'rxjs/operators';
 import { MedicineMaster } from './model/medicine-master.model';
 import { MedicineMasterConstant } from './constants/medicine-master.constant';
+import { PrescriptionTemplateSearch as NameSearch } from 'app-hpms/constants/query-filter.constant';
 @Component({
   selector: 'hpms-medicine-list',
   templateUrl: './medicine-list.component.html',
@@ -21,8 +22,8 @@ export class MedicineListComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
+    this.searchList = NameSearch;
     this.defineGridConfig();
-    this.loadGrid();
   }
 
   onGridRowSelect(selectedRow: any) {
@@ -42,6 +43,10 @@ export class MedicineListComponent extends BaseFields implements OnInit {
       return;
     }
     this.openDialog(false);
+  }
+  searchClick($event) {
+    this.filterValue = $event?.value;
+    this.loadGrid();
   }
   private defineGridConfig() {
     this.medicineMasterService.getGridSettings().subscribe(columnConfig => {
@@ -64,7 +69,7 @@ export class MedicineListComponent extends BaseFields implements OnInit {
     }
   }
   private loadGrid() {
-    this.medicineMasterService.getAll().subscribe(response => {
+    this.medicineMasterService.getAll(this.filterValue).subscribe(response => {
       this.allGridData = Extension.isValidObject(response) ? response : undefined;
     });
   }

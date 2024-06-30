@@ -87,6 +87,9 @@ export class PurchaseEnrtyMainComponent implements OnInit {
   get enablePayment(): boolean {
     return this.poMaster.poid > 0 && this.poMaster?.grandTotal > 0;
   }
+  get discountPercentage(): number {
+    return this._poMaster?.discountpercent;
+  }
   calculateTaxForRowItem(data: PurchaseOrderDetails) {
     if (!data) {
       return;

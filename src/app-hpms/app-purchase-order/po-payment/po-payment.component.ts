@@ -22,10 +22,11 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
 export class PoPaymentComponent extends BaseFields implements OnInit {
   @Input() vendorDetails: VendorDetails;
   @Input() purchaseOrderMaster: PurchaseOrderMaster;
+  @Input() poAmount: number;
+  @Input() discountAmount: number;
   @Input() set poId(value: number) {
     this._poId = value;
   }
-  @Input() poAmount: number;
 
   contextMenuItems = [];
   allGridData: PurchaseOrderPayment[] = [];
@@ -102,11 +103,10 @@ export class PoPaymentComponent extends BaseFields implements OnInit {
       paidAmount += x?.paidAmount;
     });
     const paidBalance = paidAmount - amount;
-    if (!paidBalance || isNaN(paidBalance)) {
-      return '';
-    }
+    const discountText = this.discountAmount > 0 ? ' With Discount Rupees :' + this.discountAmount : '';
+
     return paidBalance < 0
-      ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance))
+      ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance)) + discountText
       : 'Remaining balance : ' + Math.round(paidBalance);
   }
   openDialog(isEdit: boolean): void {

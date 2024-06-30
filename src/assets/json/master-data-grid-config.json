@@ -1,89 +1,96 @@
 {
-   
-    "viewMedicineMaster": {
-        "columnConfig": [
-          {
-            "name": "medicinename",
-            "displayName": "Name",
-            "disableSorting": false
-          },
-           {
-            "name": "comments",
-            "displayName": "Comments",
-            "disableSorting": false
-          },
-          {
-            "name": "isactive",
-            "displayName": "Is Active",
-            "disableSorting": false
-          }
-        ]
+  "viewMedicineMaster": {
+    "columnConfig": [
+      {
+        "name": "medicinename",
+        "displayName": "Name",
+        "disableSorting": false
       },
-      "viewPoMaster": {
-        "columnConfig": [
-          {
-            "name": "orderid",
-            "displayName": "Order Id"
-          },
-          {
-            "name": "orderdate",
-            "displayName": "Order Date",
-            "type":"date"
-          },
-          {
-            "name": "comments",
-            "displayName": "Comments"
-          },
-          {
-            "name": "totalquantity",
-            "displayName": "Order Quantity"
-          },
-          {
-            "name": "subtotal",
-            "displayName": "Total Price"
-          }
-        ]
+      {
+        "name": "comments",
+        "displayName": "Comments",
+        "disableSorting": false
       },
-      "viewPoDetails": {
-        "columnConfig": [
-          {
-            "name": "drugname",
-            "displayName": "Medicine Name"
-          },
-          {
-            "name": "rackNumber",
-            "displayName": "Rack Number"
-          },
-          {
-            "name": "manufacturedate",
-            "displayName": "Manufacture Date",
-            "type":"date"
-          },
-          {
-            "name": "expirydate",
-            "displayName": "Expiry Date",
-            "type":"date"
-          },
-          {
-            "name": "isexpired",
-            "displayName": "Is Expired "
-          },
-          {
-            "name": "Quantity",
-            "displayName": "quantity"
-          },
-          {
-            "name": "unitprice",
-            "displayName": "Unit Price"
-          },
-          {
-            "name": "mrp",
-            "displayName": "MRP/Unit Price"
-          },
-          {
-            "name": "freecount",
-            "displayName": "Free Count"
-          }
-        ]
+      {
+        "name": "isactive",
+        "displayName": "Is Active",
+        "disableSorting": false
       }
+    ]
+  },
+  "viewPoMaster": {
+    "columnConfig": [
+      {
+        "name": "orderid",
+        "displayName": "Order Id"
+      },
+      {
+        "name": "orderdate",
+        "displayName": "Order Date",
+        "type": "date"
+      },
+      {
+        "name": "comments",
+        "displayName": "Comments"
+      },
+      {
+        "name": "discountpercent",
+        "displayName": "Discount Percent"
+      },
+      {
+        "name": "Discountvalue",
+        "displayName": "Discount Value"
+      },
+      {
+        "name": "totalquantity",
+        "displayName": "Order Quantity"
+      },
+      {
+        "name": "subtotal",
+        "displayName": "Total Price"
+      }
+    ]
+  },
+  "viewPoDetails": {
+    "columnConfig": [
+      {
+        "name": "drugname",
+        "displayName": "Medicine Name"
+      },
+      {
+        "name": "rackNumber",
+        "displayName": "Rack Number"
+      },
+      {
+        "name": "manufacturedate",
+        "displayName": "Manufacture Date",
+        "type": "date"
+      },
+      {
+        "name": "expirydate",
+        "displayName": "Expiry Date",
+        "type": "date"
+      },
+      {
+        "name": "isexpired",
+        "displayName": "Is Expired "
+      },
+      {
+        "name": "Quantity",
+        "displayName": "quantity"
+      },
+      {
+        "name": "unitprice",
+        "displayName": "Unit Price"
+      },
+      {
+        "name": "mrp",
+        "displayName": "MRP/Unit Price"
+      },
+      {
+        "name": "freecount",
+        "displayName": "Free Count"
+      }
+    ]
+  }
 }

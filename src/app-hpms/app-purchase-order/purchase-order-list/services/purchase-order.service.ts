@@ -26,8 +26,10 @@ export class PurchaseOrderService {
         this.snackBarService.successNotification('Purchase Order', PurchaseOrderMasterConstant.message.success.save);
         return poId;
       }),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.saveError);
+      catchError(error => {
+        const message = error?.error && error?.error?.message ? error.error.message : PurchaseOrderMasterConstant.message.error.saveError;
+        this.snackBarService.errorNotification('Purchase Order', message);
+        throw new Error(message);
       })
     );
   }
