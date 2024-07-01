@@ -41,7 +41,8 @@
                 </div>
                 <div class="clr-col-md-6">
                   <label required>Contact</label>
-                  <input placeholder="Contact" type="text" formControlName="contact" />
+                  <input placeholder="Please enter valid 10 digit mobile number" type="text"
+                    formControlName="contact" />
                   <span class="required-validation"
                     *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
                     {{ getErrorMessage() }}

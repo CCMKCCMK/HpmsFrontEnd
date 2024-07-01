@@ -45,7 +45,7 @@ export class HpmsFormBuilderService {
   getLaboratoryBillForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       billName: ['', [Validators.required]],
-      contact: ['', [Validators.required]],
+      contact: ['', [Validators.required, Validators.pattern('[0-9 ]{10}')]],
       discountAmount: [0],
       paidAmount: [0, [Validators.required]],
       laboratoryBillingDetails: this.formBuilder.array([])
@@ -56,7 +56,7 @@ export class HpmsFormBuilderService {
   getMedicalBillForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
       billName: ['', [Validators.required]],
-      contact: ['', [Validators.required]],
+      contact: ['', [Validators.required, Validators.pattern('[0-9 ]{10}')]],
       discounPercentage: [0],
       paidAmount: [0, [Validators.required]],
       medicalBillingDetails: this.formBuilder.array([])
@@ -162,7 +162,7 @@ export class HpmsFormBuilderService {
       dob: [''],
       age: [0.0],
       patientaddress: ['', [Validators.required]],
-      contact: ['', [Validators.required]],
+      contact: ['', [Validators.required, Validators.pattern('[0-9 ]{10}')]],
       patientemailid: [''],
       gender: ['', [Validators.required]],
       customid: [''],
@@ -208,7 +208,7 @@ export class HpmsFormBuilderService {
       reportid: ['', [Validators.required]],
       name: ['', [Validators.required]],
       title: ['', [Validators.required]],
-      contact: ['', [Validators.required]],
+      contact: ['', [Validators.required, Validators.pattern('[0-9 ]{10}')]],
       email: [''],
       reportInputValue: [''],
       reportContent: ['', [Validators.required]]
@@ -280,7 +280,7 @@ export class HpmsFormBuilderService {
       name: ['', [Validators.required]],
       csid: [0],
       patientid: [''],
-      contact: [''],
+      contact: ['', Validators.pattern('[0-9 ]{10}')],
       description: [''],
       patientCsUniqId: [''],
       fileDate: ['', [Validators.required]],
@@ -408,7 +408,7 @@ export class HpmsFormBuilderService {
     const formGroup = this.formBuilder.group({
       rtid: [0],
       reportname: ['', [Validators.required]],
-      contact: ['', [Validators.required]],
+      contact: ['', [Validators.required, Validators.pattern('[0-9 ]{10}')]],
       htmlstring: ['', [Validators.required]]
     });
     return formGroup;
@@ -435,7 +435,7 @@ export class HpmsFormBuilderService {
       name: ['', [Validators.required]],
       qualification: ['', [Validators.required]],
       loginEmailId: ['', [Validators.required]],
-      contact: ['', [Validators.required]],
+      contact: ['', [Validators.required, Validators.pattern('[0-9 ]{10}')]],
       specilization: ['', [Validators.required]],
       regno: ['', [Validators.required]],
       isactive: [false, [Validators.required]],
