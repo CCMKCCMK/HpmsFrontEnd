@@ -1,13 +1,14 @@
 <ng-container *ngTemplateOutlet="recursiveMenu; context: { $implicit: toolBarItems }"> </ng-container>
 <ng-template #recursiveMenu>
-    <clr-vertical-nav [clrVerticalNavCollapsible]="true" class="vertical-nav-height" *ngIf="!hideNavBar">
+    <clr-vertical-nav [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="true" class="vertical-nav-height"
+        *ngIf="!hideNavBar">
         <div *ngFor="let menuItem of toolBarItems">
             <ng-container *ngIf="menuItem.node && menuItem.node.length > 0">
                 <clr-vertical-nav-group routerLinkActive="active" [ngClass]="{active: menuItem.path===selectedMenuPath}"
                     title="{{ menuItem.title }}">
                     <clr-icon *ngIf="menuItem.icon" [attr.shape]="menuItem.icon" clrVerticalNavIcon></clr-icon> {{
                     menuItem.title }}
-                    <clr-vertical-nav-group-children *clrIfExpanded="true">
+                    <clr-vertical-nav-group-children *clrIfExpanded="false">
                         <a clrVerticalNavLink *ngFor="let menu of menuItem.node"
                             [ngClass]="{active:  menu.path===selectedMenuPath}" title="{{ menu.title }}"
                             (click)="onMenuClick(menu)">

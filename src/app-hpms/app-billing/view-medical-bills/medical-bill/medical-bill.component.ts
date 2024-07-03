@@ -80,13 +80,13 @@ export class MedicalBillComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.createForm();
-    this.loadDropdowns();
     const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
     if ((!this.fromBooking && id === 0) || id > 0) {
       this.editItem = this.medicalSalesDetailService.medicalBillDetails;
       this.allDrugs = this.editItem?.allDrugs;
     }
+    this.createForm();
+    this.loadDropdowns();
   }
   loadDropdowns() {
     this.isDetailsLoaded = false;
@@ -311,7 +311,7 @@ export class MedicalBillComponent implements OnInit {
     if (!this.editItem.hasOwnProperty('billId') || this.editItem.billId === 0) {
       return of(undefined);
     }
-    return this.medicalBillService.loadDetailedItem(this.editItem.billId);
+    return this.medicalBillService.loadDetailedItem(this.editItem?.billId);
   }
   private get allowNewDrug(): boolean {
     const newDrugId = this.selectedDrug.id || 0;
