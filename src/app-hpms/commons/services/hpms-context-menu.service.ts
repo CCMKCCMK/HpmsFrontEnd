@@ -139,8 +139,8 @@ export class HpmsContextMenuService {
       },
       {
         icon: 'copy',
-        text: 'Thermal Print Medical Bill',
-        title: 'Thermal Print Medical Bill',
+        text: 'View/Thermal Print Medical Bill',
+        title: 'View/Thermal Print Medical Bill',
         id: ContextMenuConstants.Ids.ThermalPrint
       }
     ];
@@ -168,8 +168,8 @@ export class HpmsContextMenuService {
       },
       {
         icon: 'copy',
-        text: 'Thermal Print Medical Bill',
-        title: 'Thermal Print Medical Bill',
+        text: 'View/Thermal Print Medical Bill',
+        title: 'View/Thermal Print Medical Bill',
         id: ContextMenuConstants.Ids.ThermalPrint
       }
     ];
