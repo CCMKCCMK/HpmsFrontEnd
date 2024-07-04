@@ -23,7 +23,7 @@
                   <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
                     (click)="onPrint(0)">
                     <clr-icon shape="download"></clr-icon>
-                    Print
+                    Download
                   </button>
                   <button type="submit" class="btn btn-primary-outline pull-right" [disabled]="allowSave">
                     <clr-icon shape="floppy"></clr-icon> Save
@@ -131,7 +131,7 @@
                             formControlName="quantity" />
                         </td>
                         <td class="details-input-column-one">
-                          {{ item?.value['itemCost'] +item?.value['discountAmount'] }}
+                          {{ item?.value['itemCost'] - item?.value['discountAmount'] }}
                         </td>
 
                         <td class="details-input-column-one">
@@ -141,7 +141,7 @@
                           {{ item?.value['taxAmount'] }}
                         </td>
                         <td class="details-input-column-one">
-                          {{ item?.value['itemCost'] }}
+                          {{ getTotalAmount(item) }}
                         </td>
                       </tr>
                     </tbody>

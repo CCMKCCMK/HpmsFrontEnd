@@ -19,7 +19,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { MedicalBillTemplate } from 'app-hpms/app-billing/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MedicalSalesDetailService } from '../services/medical-sales-detail.service';
 import { BaseTaxCalculatorService } from 'app-hpms/commons/services/base-tax-calculator.service';
 
@@ -74,7 +74,8 @@ export class MedicalBillComponent implements OnInit {
     private drugsService: DrugsService,
     private activatedRoute: ActivatedRoute,
     private medicalSalesDetailService: MedicalSalesDetailService,
-    private baseTaxCalculatorService: BaseTaxCalculatorService
+    private baseTaxCalculatorService: BaseTaxCalculatorService,
+    private router: Router
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
   }
@@ -267,7 +268,7 @@ export class MedicalBillComponent implements OnInit {
     this.medicalBillService
       .save(medicalBill)
       .pipe(filter(result => result))
-      .subscribe();
+      .subscribe(() => this.router.navigate(['billingHome/medicalBilling']));
   }
   get hasData() {
     return this.allDrugs && this.allDrugs.length > 0;
@@ -277,6 +278,11 @@ export class MedicalBillComponent implements OnInit {
   }
   get displayRowList(): boolean {
     return this.medicalBillingDetails?.controls?.length > 0;
+  }
+  getTotalAmount(control: AbstractControl) {
+    const itemCost = control?.value['itemCost'] ? parseInt(control?.value['itemCost']) : 0;
+    const taxAmount = control?.value['taxAmount'] ? parseInt(control?.value['taxAmount']) : 0;
+    return itemCost + taxAmount;
   }
   get allowSave() {
     let isValidItem = true;
@@ -317,7 +323,7 @@ export class MedicalBillComponent implements OnInit {
     const newDrugId = this.selectedDrug.id || 0;
     for (let index = 0; index < this.medicalBillingDetails.controls.length; index++) {
       const control = this.medicalBillingDetails.controls[index]['controls'].drugId;
-      if (newDrugId === control?.value) {
+      if (newDrugId === parseInt(control?.value)) {
         this.snackBarService.infoNotification('Medicine', MedicalBillConstants.message.error.alreadyAdded);
         return false;
       }
