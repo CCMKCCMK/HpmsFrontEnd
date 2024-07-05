@@ -223,7 +223,7 @@ export class LaboratoryBillComponent implements OnInit {
     const newTestId = this.selectedTest.id || 0;
     for (let index = 0; index < this.laboratoryBillingDetails.controls.length; index++) {
       const control = this.laboratoryBillingDetails.controls[index]['controls'].testId;
-      if (newTestId === control?.value) {
+      if (newTestId === parseInt(control?.value)) {
         this.snackBarService.infoNotification('Lab', LaboratoryBillsConstants.message.error.alreadyAdded);
         return false;
       }

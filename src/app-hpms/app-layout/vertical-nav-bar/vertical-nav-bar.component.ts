@@ -57,17 +57,22 @@ export class VerticalNavBarComponent {
         }
         if (urlSegments?.length > 1) {
           this.parentPath = urlSegments[1];
-          this._toolBarItems = this.menuService.getModuleMenus(this.parentPath);
+          const toolBarItems = this.menuService.getModuleMenus(this.parentPath);
+          this.validateMenuAndSet(toolBarItems);
         }
       }
     } else {
-      this._toolBarItems = value;
+      this.validateMenuAndSet(value);
       //Redirect to default on menu click
       this.redirectToDefaultRouteOn(this._toolBarItems[0]?.node[0]);
     }
     if (this._toolBarItems && this._toolBarItems.length > 0) {
       this.setSelecteMenu(this._toolBarItems[0]?.node[0]);
     }
+  }
+  private validateMenuAndSet(toolBarItems: RouteData[]) {
+    toolBarItems = toolBarItems?.filter(x => x?.node?.length > 0);
+    this._toolBarItems = toolBarItems;
   }
 
   private redirectToDefaultRouteOn(menu: RouteData) {

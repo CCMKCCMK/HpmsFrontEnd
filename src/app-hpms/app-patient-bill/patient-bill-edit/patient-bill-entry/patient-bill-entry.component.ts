@@ -76,8 +76,8 @@ export class PatientBillEntryComponent {
     const amount = this.formGroup.controls['amount']?.value;
     const paidAmount = this.formGroup.controls['paidAmount']?.value;
     const paidBalance = parseFloat(paidAmount) - parseFloat(amount);
-    if (!paidBalance || isNaN(paidBalance)) {
-      return '';
+    if (isNaN(paidBalance)) {
+      return 'Remaining amount to be paid : ' + amount;
     }
     return paidBalance < 0
       ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance))

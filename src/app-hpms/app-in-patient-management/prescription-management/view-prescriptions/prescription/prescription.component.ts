@@ -246,7 +246,7 @@ export class PrescriptionComponent implements OnInit {
     const newDrugId = this.selectedDrug.id || 0;
     for (let index = 0; index < this.doctorsPrescriptionDetails.controls.length; index++) {
       const control = this.doctorsPrescriptionDetails.controls[index]['controls'].drugId;
-      if (newDrugId === control?.value) {
+      if (newDrugId === parseInt(control?.value)) {
         this.snackBarService.infoNotification('Prescription', PrescriptionConstants.message.error.alreadyAdded);
         return false;
       }

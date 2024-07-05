@@ -34,16 +34,19 @@ export class MedicalBillComponent implements OnInit {
   @Input() patientName: string;
   @Input() fromBooking: boolean;
   @Input() set fromPrescription(value: boolean) {
+    this._fromMedicalBill = false;
     this._fromPrescription = value;
   }
   @Input() set dataSource(value: MedicalBilling) {
     this._fromPrescription = false;
+    this._fromMedicalBill = false;
     this.editItem = value;
     this.allDrugs = value?.allDrugs;
     this.loadFromPrescription();
   }
   @Input() set templateDataSource(value: MedicalBillTemplate) {
     this._fromPrescription = true;
+    this._fromMedicalBill = false;
     this.allDrugs = value?.allDrugs;
     this.createMedicalBillFromTemplate(value.templateId);
   }
@@ -63,6 +66,7 @@ export class MedicalBillComponent implements OnInit {
   private _fromPrescription = false;
   private _showThermalPrint = false;
   private _thermalPrintData: ThermalPrintData;
+  private _fromMedicalBill = false;
   constructor(
     private formBuilder: UntypedFormBuilder,
     private formBuilderService: HpmsFormBuilderService,
@@ -81,8 +85,10 @@ export class MedicalBillComponent implements OnInit {
   }
 
   ngOnInit() {
+    this._fromMedicalBill = false;
     const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
     if ((!this.fromBooking && id === 0) || id > 0) {
+      this._fromMedicalBill = true;
       this.editItem = this.medicalSalesDetailService.medicalBillDetails;
       this.allDrugs = this.editItem?.allDrugs;
     }
@@ -229,9 +235,9 @@ export class MedicalBillComponent implements OnInit {
 
   get balanceAmountText(): string {
     const paidAmount = this.formGroup.controls['paidAmount']?.value;
-    const paidBalance = parseFloat(paidAmount) - this.billTotal;
-    if (!paidBalance || isNaN(paidBalance)) {
-      return '';
+    let paidBalance = parseFloat(paidAmount) - this.billTotal;
+    if (isNaN(paidBalance)) {
+      return 'Remaining amount to be paid : ' + this.billTotal;
     }
     return paidBalance < 0 ? 'Remaining amount to be paid : ' + Math.abs(paidBalance) : 'Remaining balance : ' + paidBalance;
   }
@@ -268,7 +274,11 @@ export class MedicalBillComponent implements OnInit {
     this.medicalBillService
       .save(medicalBill)
       .pipe(filter(result => result))
-      .subscribe(() => this.router.navigate(['billingHome/medicalBilling']));
+      .subscribe(() => {
+        if (this._fromMedicalBill) {
+          this.router.navigate(['billingHome/medicalBilling']);
+        }
+      });
   }
   get hasData() {
     return this.allDrugs && this.allDrugs.length > 0;
@@ -294,7 +304,8 @@ export class MedicalBillComponent implements OnInit {
         }
       }
     }
-    return this.formGroup.valid && this.displayRowList && isValidItem ? undefined : 'disabled';
+    const paidAmount = this.formGroup.controls['paidAmount']?.value;
+    return paidAmount && paidAmount > 0 && this.formGroup.valid && this.displayRowList && isValidItem ? undefined : 'disabled';
   }
   get billTotal() {
     if (!this.medicalBillingDetails?.controls || this.medicalBillingDetails?.controls?.length === 0) {
