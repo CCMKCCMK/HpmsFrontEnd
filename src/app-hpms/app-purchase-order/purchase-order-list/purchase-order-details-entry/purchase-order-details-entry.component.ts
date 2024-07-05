@@ -56,12 +56,12 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
   }
 
   updateBreakUpPrice() {
-    const unitPrice = this.formGroup?.controls?.unitprice?.value;
+    const mrp = this.formGroup?.controls?.mrp?.value;
     const conversionFactor = this.formGroup?.controls?.conversionfactor?.value;
-    if (!unitPrice || !conversionFactor || unitPrice <= 0 || conversionFactor <= 0) {
+    if (!mrp || !conversionFactor || mrp <= 0 || conversionFactor <= 0) {
       return;
     }
-    let breakupprice = unitPrice / conversionFactor;
+    let breakupprice = mrp / conversionFactor;
     breakupprice = parseFloat(breakupprice.toFixed(2));
     this.formGroup?.controls?.breakupprice.setValue(breakupprice);
   }

@@ -56,20 +56,26 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   OnSelectedPatientChange($event: PatientDropdown) {
     if ($event) {
       this.selectedPatientValue = $event.value;
-      this._displayIntrimBillItems = true;
+    }
+  }
+
+  onPatientNameChange($event) {
+    debugger;
+    if ($event?.target?.value) {
+      this.selectedPatientValue = $event?.target?.value;
     }
   }
   addNewIntrimBill() {
-    this._showNewBill = true;
+    this._showNewBill = false;
+    setTimeout(() => {
+      this._showNewBill = true;
+    }, 500);
     this._displayIntrimBillItems = false;
   }
-
-  addNewBill($event) {
-    if ($event.target.checked) {
-      this._showNewBill = false;
-    }
+  displayBillDetail() {
+    this._displayIntrimBillItems = false;
     setTimeout(() => {
-      this._showNewBill = $event.target.checked;
+      this._displayIntrimBillItems = true;
     }, 500);
   }
   loadReport() {

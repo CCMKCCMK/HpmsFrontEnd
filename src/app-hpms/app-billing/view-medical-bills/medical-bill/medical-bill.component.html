@@ -141,7 +141,7 @@
                           {{ item?.value['taxAmount'] }}
                         </td>
                         <td class="details-input-column-one">
-                          {{ getTotalAmount(item) }}
+                          {{ getTotalAmount(item)| number: '1.2-2' }}
                         </td>
                       </tr>
                     </tbody>

@@ -63,18 +63,6 @@
     </div>
     <div class="clr-row">
         <div class="clr-col-md-4">
-            <label required>Quantity</label>
-        </div>
-        <div class="clr-col-md-6">
-            <input placeholder="Quantity" type="number" formControlName="quantity" (input)="calculateRowDataValues()" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['mrp'].valid && formGroup.controls['mrp'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
-    </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
             <label required>Buying Price(Per Unit)</label>
         </div>
         <div class="clr-col-md-6">
@@ -82,6 +70,18 @@
                 (input)="calculateRowDataValues()" />
             <span class="required-validation"
                 *ngIf="!formGroup.controls['unitprice'].valid && formGroup.controls['unitprice'].touched">
+                {{ getErrorMessage() }}
+            </span>
+        </div>
+    </div>
+    <div class="clr-row">
+        <div class="clr-col-md-4">
+            <label required>Quantity</label>
+        </div>
+        <div class="clr-col-md-6">
+            <input placeholder="Quantity" type="number" formControlName="quantity" (input)="calculateRowDataValues()" />
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['mrp'].valid && formGroup.controls['mrp'].touched">
                 {{ getErrorMessage() }}
             </span>
         </div>

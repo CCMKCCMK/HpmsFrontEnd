@@ -39,7 +39,7 @@ export class FieldHelperService {
       return 0.0;
     }
     if (!places) {
-      places = 2;
+      places = 1;
     }
     const factor = 10 ** places;
     return Math.round(num * factor) / factor;

@@ -181,6 +181,7 @@ export class MedicalBillComponent implements OnInit {
         this.selectedDrug?.cGstPercent,
         this.selectedDrug?.sGstPercent
       );
+      debugger;
       let price = billAmountWithTax?.priceWithoutGst * this.quantity;
       let taxtAmount = billAmountWithTax?.taxtAmount * this.quantity;
       const discounPercentage = this.formGroup.controls['discounPercentage']?.value;
@@ -290,9 +291,10 @@ export class MedicalBillComponent implements OnInit {
     return this.medicalBillingDetails?.controls?.length > 0;
   }
   getTotalAmount(control: AbstractControl) {
-    const itemCost = control?.value['itemCost'] ? parseInt(control?.value['itemCost']) : 0;
-    const taxAmount = control?.value['taxAmount'] ? parseInt(control?.value['taxAmount']) : 0;
-    return itemCost + taxAmount;
+    const itemCost = control?.value['itemCost'] ? parseFloat(control?.value['itemCost']) : 0;
+    const taxAmount = control?.value['taxAmount'] ? parseFloat(control?.value['taxAmount']) : 0;
+    const total = this.fieldHelperService.formatFixedPoint(itemCost + taxAmount);
+    return total;
   }
   get allowSave() {
     let isValidItem = true;
