@@ -101,6 +101,16 @@
       "disableSorting": false
     },
     {
+      "name": "sellingPrice",
+      "displayName": "Selling Price",
+      "disableSorting": false
+    },
+    {
+      "name": "batchno",
+      "displayName": "Batch Number",
+      "disableSorting": false
+    },
+    {
       "name": "rackNumber",
       "displayName": "Rack Number",
       "disableSorting": false
@@ -116,6 +126,16 @@
       "name": "expiryDate",
       "displayName": "Expiry Date",
       "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "sellingPrice",
+      "displayName": "Selling Price",
+      "disableSorting": false
+    },
+    {
+      "name": "batchno",
+      "displayName": "Batch Number",
       "disableSorting": false
     },
     {
@@ -144,6 +164,16 @@
       "name": "expiryDate",
       "displayName": "Expiry Date",
       "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "sellingPrice",
+      "displayName": "Selling Price",
+      "disableSorting": false
+    },
+    {
+      "name": "batchno",
+      "displayName": "Batch Number",
       "disableSorting": false
     },
     {
