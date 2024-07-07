@@ -3,7 +3,7 @@ import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
-import { catchError, map, concatMap } from 'rxjs/operators';
+import { catchError, map, concatMap, tap } from 'rxjs/operators';
 import { MedicalBillConstants } from '../constants/medical-bill-constants';
 import { MedicalBilling, MedicalBillingDetails } from '../model/medical-billing';
 import { Observable, of } from 'rxjs';
@@ -29,6 +29,11 @@ export class MedicalBillService {
   loadDetailedItem(id): Observable<MedicalBillingDetails[]> {
     const url = ApiUrl.getAllMedicalBillDetail + QueryFilterAttribute.billId + '/' + id + '?value=';
     return this.baseService.get<MedicalBillingDetails[]>(url).pipe(
+      tap(billDetails => {
+        billDetails?.forEach(x => {
+          x.totalAmount = x?.itemCost + x?.taxAmount;
+        });
+      }),
       catchError(err => {
         return this.helperService.catchHttpError(err, MedicalBillConstants.message.error.listError);
       })

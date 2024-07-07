@@ -93,8 +93,8 @@ export class MedicalBillPrintHelperService {
       { content: 'Medicine Name' },
       { content: 'Batch#' },
       { content: 'Quantity' },
-      { content: 'Price' },
-      { content: 'Tax' }
+      { content: '' },
+      { content: 'Price' }
     ];
     this.printData.headerRows = headerRows;
   }
@@ -112,10 +112,10 @@ export class MedicalBillPrintHelperService {
           content: billDetail?.quantity.toString()
         },
         {
-          content: billDetail?.itemCost.toFixed(2)
+          content: ''
         },
         {
-          content: billDetail?.taxAmount ? billDetail?.taxAmount?.toString() : 'N/A'
+          content: billDetail?.totalAmount.toFixed(2)
         }
       ];
       detailRows.push({ columns: columns });
