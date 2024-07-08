@@ -28,3 +28,16 @@ export interface MedicalBillingDetails {
   taxAmount?: number;
   totalAmount?: number;
 }
+export interface ReturnMedicalBillModel {
+  drugId: number;
+  itemName: string;
+  expiryDate: string;
+  quantity: number;
+  billName: string;
+  contact: string;
+  billDetailId: number;
+  billDate: string;
+  price: number;
+  tax: number;
+  batchNo: string;
+}

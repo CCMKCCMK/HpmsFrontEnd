@@ -241,3 +241,18 @@ export const SearchListPurchaseOrderReceipt: any[] = [
     skipCharLimit: true
   }
 ];
+
+export const ReturnBillFilters: any[] = [
+  {
+    id: QueryFilterAttribute.billId,
+    text: 'Bill Id'
+  },
+  {
+    id: QueryFilterAttribute.createdDate,
+    text: 'Bill Date'
+  },
+  {
+    id: QueryFilterAttribute.mobileno,
+    text: 'Contact'
+  }
+];

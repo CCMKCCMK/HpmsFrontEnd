@@ -6,7 +6,6 @@ import { DrugsComponent } from './view-drugs/drugs/drugs.component';
 import { MedicalTestComponent } from './view-medical-tests/medical-test/medical-test.component';
 import { LaboratoryBillComponent } from './view-laboratory-bills/laboratory-bill/laboratory-bill.component';
 import { MedicalBillComponent } from './view-medical-bills/medical-bill/medical-bill.component';
-import { PharmacyStockComponent } from './view-drugs/pharmacy-stock/pharmacy-stock.component';
 import { ViewDrugsComponent } from './view-drugs/view-drugs.component';
 import { ViewLaboratoryBillsComponent } from './view-laboratory-bills/view-laboratory-bills.component';
 import { ViewMedicalBillsComponent } from './view-medical-bills/view-medical-bills.component';
@@ -36,6 +35,7 @@ import { DrugFrequencyComponent } from './view-drug-frequency/drug-frequency/dru
 import { BillEntityTypeConfigComponent } from './view-bill-entity-type-config/bill-entity-type-config/bill-entity-type-config.component';
 import { TaxMasterComponent } from './tax-master/tax-master.component';
 import { EditTaxComponent } from './tax-master/edit-tax/edit-tax.component';
+import { ReturnMedicalBillComponent } from './return-medical-bill/return-medical-bill.component';
 const componentDec = [
   ViewDrugDosageComponent,
   ViewDrugFrequencyComponent,
@@ -51,7 +51,6 @@ const componentDec = [
   ViewLaboratoryBillsComponent,
   ViewMedicalBillsComponent,
   ViewDrugsComponent,
-  PharmacyStockComponent,
   ViewMedicalTestsComponent,
   PharmacyPeriodicReportComponent,
   MedicineExpiryReportComponent,
@@ -66,7 +65,8 @@ const componentDec = [
   MedicalBillTemplateComponent,
   LaboratoryBillTemplateComponent,
   TaxMasterComponent,
-  EditTaxComponent
+  EditTaxComponent,
+  ReturnMedicalBillComponent
 ];
 @NgModule({
   declarations: componentDec,

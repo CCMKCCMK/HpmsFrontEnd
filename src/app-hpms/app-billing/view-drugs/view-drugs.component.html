@@ -5,38 +5,37 @@
   </div>
 </div>
 <div class="clr-row">
-  <div class="clr-col-md-9">
+  <div class="clr-col-md-12">
     <div class="card">
-      <div class="card-header">Drug Detail</div>
+      <div class="card-header">Medicine List</div>
       <div class="card-block">
         <div class="card-text">
           <hpms-grid *ngIf="columnDefinition.length > 0 && allDrugDetails && allDrugDetails.length > 0"
-            [dataSource]="allDrugDetails" [enableEditContextMenu]="allowEdit" (gridRowSelect)="onGridRowSelect($event)"
-            [columns]="columnDefinition">
+            [dataSource]="allDrugDetails" [enableEditContextMenu]="false" (gridRowSelect)="onGridRowSelect($event)"
+            [columns]="columnDefinition" [contextMenuItems]="contextMenuItems">
           </hpms-grid>
         </div>
       </div>
     </div>
   </div>
-  <div class="clr-col-md-3" *ngIf="allowEdit">
-    <div class="card">
-      <div class="card-header">
-        <span class="short-cut-font" (click)="openDialog(true)">
-          New Medicine
-          <clr-icon shape="plus"></clr-icon>
-        </span>
-      </div>
-      <div class="card-block">
-        <div class="card-text">
-          <p class="short-cut-font">
-            <i> Add new medicine if not exists in the list </i>
-          </p>
-        </div>
-      </div>
+</div>
+<hpms-sliding-modal *ngIf="displayModal" [displayModal]="displayModal" [modalId]="'drugModel'" [modalTitle]="modalTitle"
+  [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose()">
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <h3>{{modalTitle}}</h3>
     </div>
   </div>
-</div>
-<hpms-sliding-modal [displayModal]="displayModal" [modalId]="'drugModel'" [modalTitle]="'Drug'" [cancelText]="'Close'"
-  [modalSize]="'lg'" (onModalClose)="onModalClose()">
-  <hpms-drugs [dataSource]="editDrug" *ngIf="displayModal"></hpms-drugs>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <input type="number" [(ngModel)]="newQuantity" [ngModelOptions]="{ standalone: true }"
+        placeholder="Adjust Stock Quantity" class="form-control" (keyup)="newQuantityChange($event)" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <button class="btn btn-sm btn-primary-outline" type="button" (click)="updateMedicineStock()">Update Stock
+        Quantity</button>
+    </div>
+  </div>
 </hpms-sliding-modal>

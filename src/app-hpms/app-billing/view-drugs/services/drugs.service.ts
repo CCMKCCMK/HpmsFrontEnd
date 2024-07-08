@@ -41,6 +41,10 @@ export class DrugsService extends DataCacheHelper {
       })
     );
   }
+  updateMedicineStock(drugId: number, newQuantity: number) {
+    let url = ApiUrl.updateDrugQuantity;
+    return this.baseService.put(url, { drugId: drugId, transferQuantity: newQuantity });
+  }
   loadDrugs(queryFilterAttribute: QueryFilterAttribute, filterValue?: string): Observable<Drugs[]> {
     if (!filterValue) {
       filterValue = '';

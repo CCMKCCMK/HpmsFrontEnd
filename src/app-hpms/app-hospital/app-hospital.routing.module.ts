@@ -4,8 +4,6 @@ import { HpmsHomeComponent } from './hpms-home.component';
 import { PageNotFoundComponent } from 'app-hpms/page-not-found/page-not-found.component';
 import { PatientLabTestBookingComponent } from './patient-lab-test-booking/patient-lab-test-booking.component';
 import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
-import { PharmacyStockComponent } from 'app-hpms/app-billing/view-drugs/pharmacy-stock/pharmacy-stock.component';
-import { ViewDrugsComponent } from 'app-hpms/app-billing/view-drugs/view-drugs.component';
 import { ViewMedicalTestsComponent } from 'app-hpms/app-billing/view-medical-tests/view-medical-tests.component';
 import { ViewCaseSheetsComponent } from './app-case-sheets/view-case-sheets/view-case-sheets.component';
 import { DoctorManagementComponent } from './app-doctor/doctor-management/doctor-management.component';
@@ -22,8 +20,6 @@ export const HospitalRouting: Routes = [
         pathMatch: 'full'
       },
 
-      { path: 'drugs', component: ViewDrugsComponent },
-      { path: 'pharmacyStock', component: PharmacyStockComponent },
       { path: 'medicalTest', component: ViewMedicalTestsComponent },
       { path: 'labTestBooking', component: PatientLabTestBookingComponent },
       { path: 'labTestBookingQueue', component: PatientLabTestBookingQueueComponent },

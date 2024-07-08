@@ -253,4 +253,26 @@ export class HpmsContextMenuService {
     ];
     return contextMenu;
   }
+  get MedicalBillReturn(): GridContextMenu[] {
+    const contextMenu: GridContextMenu[] = [
+      {
+        text: 'Return Bill',
+        title: 'Return Bill',
+        id: 'ReturnBill',
+        icon: 'sync'
+      }
+    ];
+    return contextMenu;
+  }
+  get UpdateMedicineStock(): GridContextMenu[] {
+    const contextMenu: GridContextMenu[] = [
+      {
+        text: 'Update Stock',
+        title: 'Update Stock',
+        id: 'UpdateStock',
+        icon: 'refresh'
+      }
+    ];
+    return contextMenu;
+  }
 }

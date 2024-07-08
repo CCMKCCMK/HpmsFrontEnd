@@ -18,6 +18,8 @@ import { ViewDrugDosageComponent } from './view-drug-dosage/view-drug-dosage.com
 import { ViewDrugFrequencyComponent } from './view-drug-frequency/view-drug-frequency.component';
 import { ViewBillEntityTypeConfigComponent } from './view-bill-entity-type-config/view-bill-entity-type-config.component';
 import { TaxMasterComponent } from './tax-master/tax-master.component';
+import { ReturnMedicalBillComponent } from './return-medical-bill/return-medical-bill.component';
+import { ViewDrugsComponent } from './view-drugs/view-drugs.component';
 export const BillingRouting: Routes = [
   {
     path: '',
@@ -34,6 +36,7 @@ export const BillingRouting: Routes = [
       { path: 'billEntity', component: ViewBillEntityTypeConfigComponent },
       { path: 'medicalBilling', component: ViewMedicalBillsComponent },
       { path: 'medicalBilling/:id', component: MedicalBillComponent },
+      { path: 'returnBill', component: ReturnMedicalBillComponent },
       { path: 'laboratoryBill', component: ViewLaboratoryBillsComponent },
       { path: 'laboratoryBill/:id', component: LaboratoryBillComponent },
       { path: 'mBillTemplate', component: ViewMedicalBillTemplateComponent },
@@ -41,6 +44,7 @@ export const BillingRouting: Routes = [
       { path: 'salesReport', component: SalesReportComponent },
       { path: 'expiryReport', component: MedicineExpiryReportComponent },
       { path: 'stockReport', component: MedicineStockReportComponent },
+      { path: 'editPharmacyStock', component: ViewDrugsComponent },
       { path: 'pharmacyReport', component: PharmacyPeriodicReportComponent },
       { path: 'pharmacyRackReport', component: PharmacyRackReportComponent },
       { path: 'labSalesReport', component: LaboratortPeriodicReportComponent },
