@@ -21,11 +21,12 @@ export class HpmsGridComponent implements OnInit {
   @Output() gridRowSelect = new EventEmitter();
   selectedRowIndex = -1;
   myFilterValue: any;
-
   columnNames: string[] = [];
   defaultContextMenus: GridContextMenu[] = [];
+  private _tempDataSource = [];
   constructor(private screenPermissionValidatorService: ScreenPermissionValidatorService) {}
   ngOnInit(): void {
+    this._tempDataSource = JSON.parse(JSON.stringify(this.dataSource));
     this.defineDefaultMenus();
     this.appendCustomContextMenu();
   }
@@ -83,5 +84,22 @@ export class HpmsGridComponent implements OnInit {
         this.defaultContextMenus.push(data);
       });
     }
+  }
+  filterGrid($event) {
+    let searchKey = $event?.target?.value;
+    if (!searchKey) {
+      this.dataSource = this._tempDataSource;
+      return;
+    }
+    let filteredResult = [];
+    this.columns.forEach(column => {
+      const filteredData = this._tempDataSource.filter(
+        x => x[column.name] && x[column.name]?.toString().toLowerCase().indexOf(searchKey) > -1
+      );
+      if (filteredData.length > 0) {
+        filteredResult = filteredResult.concat(filteredData);
+      }
+    });
+    this.dataSource = filteredResult;
   }
 }
