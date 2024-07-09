@@ -16,4 +16,5 @@ export abstract class PurchaseMasterBase {
   freecount?: number;
   discountpercent?: number;
   discountvalue?: number;
+  paymentAmount?: number;
 }

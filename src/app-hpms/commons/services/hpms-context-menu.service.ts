@@ -238,6 +238,12 @@ export class HpmsContextMenuService {
         title: 'Details',
         id: ContextMenuConstants.Ids.ItemDetails,
         icon: 'eye'
+      },
+      {
+        text: 'Payment Details',
+        title: 'Payment Details',
+        id: ContextMenuConstants.Ids.PaymentDetails,
+        icon: 'rupee'
       }
     ];
     return contextMenu;

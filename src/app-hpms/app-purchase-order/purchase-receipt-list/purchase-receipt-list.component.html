@@ -32,3 +32,9 @@
   [modalTitle]="'Purchase Order'" [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
   <hpms-po-receipt-layout [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-po-receipt-layout>
 </hpms-sliding-modal>
+<hpms-sliding-modal *ngIf="displayPoPayments" [modalId]="'purchaseOrder'" [displayModal]="displayPoPayments"
+  [modalTitle]="'Purchase Order Payment Details'" [cancelText]="'Close'" [modalSize]="'lg'"
+  (closeEdit)="onModalClose($event)">
+  <hpms-po-payment [vendorDetails]="vendorDetails" [purchaseOrderMaster]="editData" [poId]="editData.poid"
+    [discountAmount]="editData.discountvalue" [poAmount]="editData.subtotal"></hpms-po-payment>
+</hpms-sliding-modal>

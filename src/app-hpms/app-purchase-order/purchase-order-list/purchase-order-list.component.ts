@@ -3,10 +3,9 @@ import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-d
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { VendorManagementService } from 'app-hpms/app-purchase-order/vendor-management/services/vendor-management.service';
 import { SelectModel } from 'app-hpms/commons/model/select.model';
-import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { PurchaseOrderMaster } from './model/purchase-order-master.model';
 import { Extension } from '@shared/extensions/extension';
-import { concatMap, filter, tap } from 'rxjs/operators';
+import { concatMap, filter } from 'rxjs/operators';
 import { PurchaseOrderMasterConstant } from './constants/purchase-order-master.constant';
 import { PurchaseOrderService } from './services/purchase-order.service';
 import { GridContextMenu } from '@shared/custom-controls/model/grid-contex-menu.model';
@@ -16,6 +15,7 @@ import { Router } from '@angular/router';
 import { PurchaseEditDataService } from './services/purchase-edit-data.service';
 import { SearchListPurchaseOrderReceipt } from 'app-hpms/constants/query-filter.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { VendorDetails } from '../vendor-management/model/vendor-details.model';
 @Component({
   selector: 'hpms-purchase-order-list',
   templateUrl: './purchase-order-list.component.html',
@@ -28,14 +28,16 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
   displayModal = false;
   selectedVendor: number = -1;
   contextMenuItems: GridContextMenu[] = [];
-  vendorKeys: AppSelectOptionKeys = { textField: 'text', valueField: 'value' };
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;
+  displayPoPayments = false;
+  vendorDetails: VendorDetails = <VendorDetails>{};
   constructor(
     private purchaseOrderService: PurchaseOrderService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private router: Router,
-    private purchaseEditDataService: PurchaseEditDataService
+    private purchaseEditDataService: PurchaseEditDataService,
+    private vendorManagementService: VendorManagementService
   ) {
     super();
   }
@@ -70,6 +72,14 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
         .subscribe(() => this.loadGrid());
       return;
     }
+    if (selectedRow.action === ContextMenuConstants.Ids.PaymentDetails) {
+      this.displayPoPayments = false;
+      this.vendorManagementService.get(this.editData?.vendorid).subscribe(vendorData => {
+        this.vendorDetails = vendorData;
+        this.displayPoPayments = true;
+      });
+      return;
+    }
     this.openDialog(false);
   }
   searchItems($event) {
@@ -78,6 +88,7 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     this.loadGrid();
   }
   openDialog(isNew): void {
+    this.displayPoPayments = false;
     this.displayModal = false;
     if (isNew) {
       this.editData = <PurchaseOrderMaster>{};

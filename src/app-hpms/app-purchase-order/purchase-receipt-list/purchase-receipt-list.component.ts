@@ -14,10 +14,13 @@ import { PurchaseReceiptMaster } from './model/purchase-receipt-master.model';
 import { PurchaseReceiptEditDataService } from './services/purchase-receipt-edit-data.service';
 import { PurchaseReceiptService } from './services/purchase-receipt.service';
 import { PurchaseOrderService } from '../purchase-order-list/services/purchase-order.service';
+import { VendorDetails } from '../vendor-management/model/vendor-details.model';
+import { VendorManagementService } from '../vendor-management/services/vendor-management.service';
 @Component({
   selector: 'hpms-purchase-Receipt-list',
   templateUrl: './purchase-Receipt-list.component.html',
-  styleUrls: ['./purchase-Receipt-list.component.scss']
+  styleUrls: ['./purchase-Receipt-list.component.scss'],
+  providers: [VendorManagementService]
 })
 export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
   allGridData: PurchaseReceiptMaster[] = [];
@@ -27,14 +30,15 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
   allVendors: SelectModel[] = [];
   contextMenuItems: GridContextMenu[] = [];
   selectedFilterDate: any;
-  vendorKeys: AppSelectOptionKeys = { textField: 'text', valueField: 'value' };
+  displayPoPayments = false;
+  vendorDetails: VendorDetails = <VendorDetails>{};
   constructor(
     private purchaseReceiptService: PurchaseReceiptService,
     private purchaseOrderService: PurchaseOrderService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private router: Router,
-
+    private vendorManagementService: VendorManagementService,
     private purchaseReceiptEditDataService: PurchaseReceiptEditDataService
   ) {
     super();
@@ -71,6 +75,14 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
         .subscribe(() => this.loadGrid());
       return;
     }
+    if (selectedRow.action === ContextMenuConstants.Ids.PaymentDetails) {
+      this.displayPoPayments = false;
+      this.vendorManagementService.get(this.editData?.vendorid).subscribe(vendorData => {
+        this.vendorDetails = vendorData;
+        this.displayPoPayments = true;
+      });
+      return;
+    }
     this.openDialog(false);
   }
   searchItems() {
@@ -79,6 +91,7 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     }
   }
   openDialog(isNew): void {
+    this.displayPoPayments = false;
     this.displayModal = false;
     if (isNew) {
       this.editData = <PurchaseReceiptMaster>{};

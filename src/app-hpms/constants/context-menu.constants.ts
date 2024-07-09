@@ -27,6 +27,7 @@ export const ContextMenuConstants = {
     View_EditDischargeBill: 'View/Edit Discharge Bill',
     MoveMedicineToPharmacy: 'MoveMedicineToPharmacy',
     ItemDetails: 'ItemDetails',
+    PaymentDetails: 'PaymentDetails',
     WardDetails: 'WardDetails'
   }
 };

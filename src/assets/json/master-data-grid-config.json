@@ -25,6 +25,10 @@
         "displayName": "Order Id"
       },
       {
+        "name": "vendorName",
+        "displayName": "Vendor Name"
+      },
+      {
         "name": "orderdate",
         "displayName": "Order Date",
         "type": "date"
@@ -48,6 +52,10 @@
       {
         "name": "subtotal",
         "displayName": "Total Price"
+      },
+      {
+        "name": "paymentAmount",
+        "displayName": "Paid Amount"
       }
     ]
   },
