@@ -1,10 +1,11 @@
 {
   "projects": {
-    "default": "usha-nursing-home",
+    "default": "vpchpms",
     "vinayaga": "vinayahapolyclinic",
     "shyamhospital": "shyam-hospital",
     "ushanurshinghome": "usha-nursing-home",
-    "sumeraka": "sumerakadental"
+    "sumeraka": "sumerakadental",
+    "vpchpms": "vpchpms"
   },
   "targets": {},
   "etags": {}

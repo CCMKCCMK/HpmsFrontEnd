@@ -30,7 +30,7 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
   allVendors: SelectModel[] = [];
   contextMenuItems: GridContextMenu[] = [];
   selectedFilterDate: any;
-  displayPoPayments = false;
+  private _displayPoPayments = false;
   vendorDetails: VendorDetails = <VendorDetails>{};
   constructor(
     private purchaseReceiptService: PurchaseReceiptService,
@@ -76,10 +76,12 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
       return;
     }
     if (selectedRow.action === ContextMenuConstants.Ids.PaymentDetails) {
-      this.displayPoPayments = false;
+      this._displayPoPayments = false;
       this.vendorManagementService.get(this.editData?.vendorid).subscribe(vendorData => {
         this.vendorDetails = vendorData;
-        this.displayPoPayments = true;
+        setTimeout(() => {
+          this._displayPoPayments = true;
+        }, 500);
       });
       return;
     }
@@ -91,7 +93,6 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     }
   }
   openDialog(isNew): void {
-    this.displayPoPayments = false;
     this.displayModal = false;
     if (isNew) {
       this.editData = <PurchaseReceiptMaster>{};
@@ -100,7 +101,12 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
       this.displayModal = true;
     }, 300);
   }
+
+  get displayPoPayments() {
+    return this._displayPoPayments;
+  }
   onModalClose($event) {
+    this._displayPoPayments = false;
     if ($event) {
       this.displayModal = false;
       this.loadGrid();

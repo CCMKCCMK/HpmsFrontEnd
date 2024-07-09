@@ -29,8 +29,8 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
   selectedVendor: number = -1;
   contextMenuItems: GridContextMenu[] = [];
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;
-  displayPoPayments = false;
   vendorDetails: VendorDetails = <VendorDetails>{};
+  private _displayPoPayments = false;
   constructor(
     private purchaseOrderService: PurchaseOrderService,
     private confirmDialogService: ConfirmDialogService,
@@ -73,14 +73,19 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
       return;
     }
     if (selectedRow.action === ContextMenuConstants.Ids.PaymentDetails) {
-      this.displayPoPayments = false;
+      this._displayPoPayments = false;
       this.vendorManagementService.get(this.editData?.vendorid).subscribe(vendorData => {
         this.vendorDetails = vendorData;
-        this.displayPoPayments = true;
+        setTimeout(() => {
+          this._displayPoPayments = true;
+        }, 500);
       });
       return;
     }
     this.openDialog(false);
+  }
+  get displayPoPayments() {
+    return this._displayPoPayments;
   }
   searchItems($event) {
     this.queryFilter = $event?.id as QueryFilterAttribute;
@@ -88,7 +93,6 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     this.loadGrid();
   }
   openDialog(isNew): void {
-    this.displayPoPayments = false;
     this.displayModal = false;
     if (isNew) {
       this.editData = <PurchaseOrderMaster>{};
@@ -98,6 +102,7 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     }, 300);
   }
   onModalClose($event) {
+    this._displayPoPayments = true;
     if ($event) {
       this.displayModal = false;
       this.loadGrid();
