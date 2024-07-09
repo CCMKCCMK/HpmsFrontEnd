@@ -9,9 +9,10 @@ import { Observable } from 'rxjs';
 @Injectable()
 export class PurchaseReportService {
   constructor(private purchaseOrderService: PurchaseOrderService, private fieldHelperService: FieldHelperService) {}
-  getPurchaseItemsByDate(date: string): Observable<PurchaseOrderMaster[]> {
+  getPurchaseItemsByDate(date: string, toDate: string): Observable<PurchaseOrderMaster[]> {
     const formattedDate = this.fieldHelperService.formatDateValue(date);
-    return this.purchaseOrderService.getPurchaseItemsByDate(formattedDate);
+    const formattedToDate = this.fieldHelperService.formatDateValue(toDate);
+    return this.purchaseOrderService.getPurchaseItemsByDate(formattedDate, formattedToDate);
   }
   getPurchaseDetailsById(id: number): Observable<PurchaseOrderDetails[]> {
     return this.purchaseOrderService.getAllDetails(id);

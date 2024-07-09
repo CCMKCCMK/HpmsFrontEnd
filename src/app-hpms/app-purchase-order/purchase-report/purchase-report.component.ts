@@ -16,6 +16,7 @@ import { PurchaseOrderService } from '../purchase-order-list/services/purchase-o
 })
 export class PurchaseReportComponent extends BaseFields implements OnInit {
   selectedDate: string;
+  selectedToDate: string;
   purchaseOrders: PurchaseOrderMaster[] = [];
   _purchaseOrderDetails: PurchaseOrderDetails[] = [];
   constructor(
@@ -37,6 +38,9 @@ export class PurchaseReportComponent extends BaseFields implements OnInit {
   }
   onSelectedDateChange($event) {
     this.selectedDate = $event;
+  }
+  onSelectedToDateChange($event) {
+    this.selectedToDate = $event;
   }
   fetchChildren(purchaseOrder: PurchaseOrderMaster) {
     const hasDetails = this.purchaseOrderDetails?.some(x => x?.poid === purchaseOrder?.poid);
@@ -66,10 +70,10 @@ export class PurchaseReportComponent extends BaseFields implements OnInit {
     return this._purchaseOrderDetails;
   }
   private loadGrid() {
-    if (!this.selectedDate) {
+    if (!this.selectedDate || !this.selectedToDate) {
       return of([]);
     }
-    return this.purchaseReportService.getPurchaseItemsByDate(this.selectedDate).pipe(
+    return this.purchaseReportService.getPurchaseItemsByDate(this.selectedDate, this.selectedToDate).pipe(
       tap(response => {
         this.purchaseOrders = response;
       })

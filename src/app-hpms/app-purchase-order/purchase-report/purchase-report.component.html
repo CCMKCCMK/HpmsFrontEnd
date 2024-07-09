@@ -8,12 +8,17 @@
             <div class="card-block">
                 <div class="card-text">
                     <div class="clr-row">
-                        <div class="clr-col-md-9">
-                            <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Purchase Date'"
+                        <div class="clr-col-md-4">
+                            <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'From Date'"
                                 [selectedDate]="selectedDate"
                                 (dateChange)="onSelectedDateChange($event)"></hpms-custom-date-picker>
                         </div>
-                        <div class="clr-col-md-3">
+                        <div class="clr-col-md-4">
+                            <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'To Date'"
+                                [selectedDate]="selectedToDate"
+                                (dateChange)="onSelectedToDateChange($event)"></hpms-custom-date-picker>
+                        </div>
+                        <div class="clr-col-md-4">
                             <button class="btn btn-primary search-button-margin" (click)="searchClick()">
                                 <clr-icon shape="search"></clr-icon> Search
                             </button>

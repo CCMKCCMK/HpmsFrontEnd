@@ -64,8 +64,8 @@ export class PurchaseOrderService {
       })
     );
   }
-  getPurchaseItemsByDate(date: string): Observable<PurchaseOrderMaster[]> {
-    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.purchaseReport + date;
+  getPurchaseItemsByDate(date: string, toDate: string): Observable<PurchaseOrderMaster[]> {
+    const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.purchaseReport + date + '/' + toDate;
     return this.baseService.get<PurchaseOrderMaster[]>(uri).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
