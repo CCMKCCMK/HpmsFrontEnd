@@ -92,7 +92,7 @@ export class HpmsGridComponent implements OnInit {
       return;
     }
     let filteredResult = [];
-    this.columns.forEach(column => {
+    this.columns?.forEach(column => {
       const filteredData = this._tempDataSource.filter(
         x => x[column.name] && x[column.name]?.toString().toLowerCase().indexOf(searchKey) > -1
       );
