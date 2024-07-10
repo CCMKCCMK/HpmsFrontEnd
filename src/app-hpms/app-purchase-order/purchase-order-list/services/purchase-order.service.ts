@@ -10,6 +10,7 @@ import { PurchaseOrderMaster } from '../model/purchase-order-master.model';
 import { PurchaseOrderDetails } from '../model/purchase-order-details.model';
 import { UntypedFormArray, UntypedFormBuilder, Validators } from '@angular/forms';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
+import { PurchaseGstReport } from '../model/purchase-gst-report.model';
 @Injectable()
 export class PurchaseOrderService {
   private _data: PurchaseOrderMaster;
@@ -64,9 +65,9 @@ export class PurchaseOrderService {
       })
     );
   }
-  getPurchaseItemsByDate(date: string, toDate: string): Observable<PurchaseOrderMaster[]> {
+  getPurchaseGstReportByDate(date: string, toDate: string): Observable<PurchaseGstReport[]> {
     const uri = ApiUrl.PurchaseOrder.PurchaseOrderMaster.purchaseReport + date + '/' + toDate;
-    return this.baseService.get<PurchaseOrderMaster[]>(uri).pipe(
+    return this.baseService.get<PurchaseGstReport[]>(uri).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, PurchaseOrderMasterConstant.message.error.allFetchError);
       })
@@ -124,7 +125,13 @@ export class PurchaseOrderService {
       })
     );
   }
-
+  getPurchaseGstReportGridSettings() {
+    return this.baseService.getJson<any>(ApiUrl.reportGridSettings).pipe(
+      map(response => {
+        return response?.purchaseGstReportGrid;
+      })
+    );
+  }
   getPurchaseOrderMasterGridSettings() {
     return this.baseService.getJson(ApiUrl.masterDataGridSettings).pipe(
       map((response: any) => {

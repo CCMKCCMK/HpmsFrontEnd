@@ -2,17 +2,17 @@ import { Injectable } from '@angular/core';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ExcelConfig } from '@shared/models/excel.config.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
+import { PurchaseGstReport } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-gst-report.model';
 import { PurchaseOrderDetails } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-order-details.model';
-import { PurchaseOrderMaster } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-order-master.model';
 import { PurchaseOrderService } from 'app-hpms/app-purchase-order/purchase-order-list/services/purchase-order.service';
 import { Observable } from 'rxjs';
 @Injectable()
 export class PurchaseReportService {
   constructor(private purchaseOrderService: PurchaseOrderService, private fieldHelperService: FieldHelperService) {}
-  getPurchaseItemsByDate(date: string, toDate: string): Observable<PurchaseOrderMaster[]> {
+  getPurchaseItemsByDate(date: string, toDate: string): Observable<PurchaseGstReport[]> {
     const formattedDate = this.fieldHelperService.formatDateValue(date);
     const formattedToDate = this.fieldHelperService.formatDateValue(toDate);
-    return this.purchaseOrderService.getPurchaseItemsByDate(formattedDate, formattedToDate);
+    return this.purchaseOrderService.getPurchaseGstReportByDate(formattedDate, formattedToDate);
   }
   getPurchaseDetailsById(id: number): Observable<PurchaseOrderDetails[]> {
     return this.purchaseOrderService.getAllDetails(id);
@@ -37,6 +37,6 @@ export class PurchaseReportService {
     return excelConfig;
   }
   getReportGridSettings(): Observable<any> {
-    return this.purchaseOrderService.getPurchaseOrderMasterGridSettings();
+    return this.purchaseOrderService.getPurchaseGstReportGridSettings();
   }
 }

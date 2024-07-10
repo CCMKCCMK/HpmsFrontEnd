@@ -5,9 +5,8 @@ import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { PurchaseReportService } from './service/purchase-report.service';
-import { PurchaseOrderDetails } from '../purchase-order-list/model/purchase-order-details.model';
-import { PurchaseOrderMaster } from '../purchase-order-list/model/purchase-order-master.model';
 import { PurchaseOrderService } from '../purchase-order-list/services/purchase-order.service';
+import { PurchaseGstReport } from '../purchase-order-list/model/purchase-gst-report.model';
 @Component({
   selector: 'hpms-purchase-report',
   templateUrl: './purchase-report.component.html',
@@ -17,8 +16,7 @@ import { PurchaseOrderService } from '../purchase-order-list/services/purchase-o
 export class PurchaseReportComponent extends BaseFields implements OnInit {
   selectedDate: string;
   selectedToDate: string;
-  purchaseOrders: PurchaseOrderMaster[] = [];
-  _purchaseOrderDetails: PurchaseOrderDetails[] = [];
+  gridData: PurchaseGstReport[] = [];
   constructor(
     private purchaseReportService: PurchaseReportService,
     private snackBarService: SnackBarService,
@@ -33,7 +31,7 @@ export class PurchaseReportComponent extends BaseFields implements OnInit {
     });
   }
   searchClick() {
-    this.purchaseOrders = [];
+    this.gridData = [];
     this.loadGrid().subscribe();
   }
   onSelectedDateChange($event) {
@@ -42,32 +40,13 @@ export class PurchaseReportComponent extends BaseFields implements OnInit {
   onSelectedToDateChange($event) {
     this.selectedToDate = $event;
   }
-  fetchChildren(purchaseOrder: PurchaseOrderMaster) {
-    const hasDetails = this.purchaseOrderDetails?.some(x => x?.poid === purchaseOrder?.poid);
-    if (hasDetails) {
-      return;
-    }
-    const temPoDetails = this._purchaseOrderDetails;
-    this._purchaseOrderDetails = [];
-    this.purchaseReportService.getPurchaseDetailsById(purchaseOrder?.poid).subscribe(items => {
-      this._purchaseOrderDetails = temPoDetails?.length > 0 ? temPoDetails.concat(items) : items;
-    });
-  }
-
-  resetStackView() {
-    this.purchaseOrders = [];
-    this._purchaseOrderDetails = [];
-  }
   exportToExcel() {
-    if (this.columnDefinition?.length > 0 && this.purchaseOrders?.length > 0) {
-      const execlConfig = this.purchaseReportService.getExcelConfig(this.columnDefinition, this.purchaseOrders, 'Purchase Report');
+    if (this.columnDefinition?.length > 0 && this.gridData?.length > 0) {
+      const execlConfig = this.purchaseReportService.getExcelConfig(this.columnDefinition, this.gridData, 'Purchase Report');
       this.excelService.generateExcel(execlConfig);
     } else {
       this.snackBarService.errorNotification('No Data', 'There is no records to export.');
     }
-  }
-  get purchaseOrderDetails(): PurchaseOrderDetails[] {
-    return this._purchaseOrderDetails;
   }
   private loadGrid() {
     if (!this.selectedDate || !this.selectedToDate) {
@@ -75,7 +54,7 @@ export class PurchaseReportComponent extends BaseFields implements OnInit {
     }
     return this.purchaseReportService.getPurchaseItemsByDate(this.selectedDate, this.selectedToDate).pipe(
       tap(response => {
-        this.purchaseOrders = response;
+        this.gridData = response;
       })
     );
   }

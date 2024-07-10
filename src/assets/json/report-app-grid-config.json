@@ -301,7 +301,7 @@
     },
     {
       "name": "billName",
-      "displayName": "BillName",
+      "displayName": "Bill Name",
       "disableSorting": false
     },
     {
@@ -329,6 +329,59 @@
     {
       "name": "tax",
       "displayName": "Tax",
+      "disableSorting": false
+    }
+  ],
+  "purchaseGstReportGrid": [
+    {
+      "name": "orderId",
+      "displayName": "Order Id",
+      "disableSorting": false
+    },
+    {
+      "name": "itemName",
+      "displayName": "Particulars Name",
+      "disableSorting": false
+    },
+    {
+      "name": "quantity",
+      "displayName": "Order Quantity",
+      "disableSorting": false
+    },
+    {
+      "name": "expiryDate",
+      "displayName": "Expiry Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
+      "name": "batchNo",
+      "displayName": "Batch No",
+      "disableSorting": false
+    },
+    {
+      "name": "vendorName",
+      "displayName": "Vendor Name",
+      "disableSorting": false
+    },
+    {
+      "name": "contact",
+      "displayName": "Contact",
+      "disableSorting": false
+    },
+    {
+      "name": "price",
+      "displayName": "Price",
+      "disableSorting": false
+    },
+    {
+      "name": "cGST",
+      "displayName": "CGST",
+      "disableSorting": false
+    },
+    {
+      "name": "sGST",
+      "displayName": "SGST",
       "disableSorting": false
     }
   ]
