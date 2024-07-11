@@ -65,7 +65,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
     }
   }
   updateMedicineStock() {
-    if (this.newQuantity > 0) {
+    if (this.newQuantity >= 0) {
       this.drugsService.updateMedicineStock(this.editDrug?.drugId, this.newQuantity).subscribe(() => {
         this._displayModal = false;
         this.loadDrugs();
