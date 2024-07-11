@@ -20,7 +20,8 @@ export const MedicalBillConstants = {
       allDrugsError: 'No drug details found',
       noRecordsFound: 'No records found',
       alreadyAdded: 'Medicine Already Added in the Bill.',
-      inValidQuantity: 'Invalid quantity,please add at leat one medicine.'
+      inValidQuantity: 'Invalid quantity,please add at leat one medicine.',
+      inValidBatch: 'Invalid Batch No,please enter valid batch number.'
     }
   }
 };

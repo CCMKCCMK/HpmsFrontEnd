@@ -71,6 +71,7 @@
                     <thead>
                       <tr>
                         <th class="item-Select-column">Medicine Name</th>
+                        <th class="quantity-col">Batch No</th>
                         <th class="quantity-col">Quantity</th>
                         <th class="btn-remove-column">Action</th>
                       </tr>
@@ -80,6 +81,12 @@
                         <hpms-app-select-search [dataSource]="allDrugs" [optionKeys]="optionKeys"
                           (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
                         </hpms-app-select-search>
+                      </td>
+                      <td class="quantity-col">
+                        <div class="mrgn-bill-item-input">
+                          <input placeholder="Batch Number" type="text" [(ngModel)]="batchNumber"
+                            [ngModelOptions]="{ standalone: true }" />
+                        </div>
                       </td>
                       <td class="quantity-col">
                         <div class="mrgn-bill-item-input">

@@ -58,6 +58,7 @@ export class MedicalBillComponent implements OnInit {
   allPatients: PatientBooking[] = [];
   optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
   isDetailsLoaded = false;
+  batchNumber = '';
   quantity: number = 0;
   itemCost: number = 0;
   taxAmount: number = 0;
@@ -163,6 +164,10 @@ export class MedicalBillComponent implements OnInit {
       return;
     }
     if (!this.selectedDrug || this.selectedDrug?.id <= 0) {
+      return;
+    }
+    if (this.selectedDrug?.batchNumber && this.selectedDrug?.batchNumber?.toLowerCase() !== this.batchNumber?.trim()?.toLowerCase()) {
+      this.snackBarService.infoNotification('Batch No', MedicalBillConstants.message.error.inValidBatch);
       return;
     }
     if (this.quantity <= 0) {
