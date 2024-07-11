@@ -177,6 +177,7 @@ export class MedicalBillComponent implements OnInit {
     this.drugsService.validateAddNewDrug(this.selectedDrug?.id, this.quantity).subscribe(() => {
       this.addNewRow();
       this.quantity = 0;
+      this.batchNumber = '';
     });
   }
   calculateMedicinePrice() {
@@ -186,7 +187,6 @@ export class MedicalBillComponent implements OnInit {
         this.selectedDrug?.cGstPercent,
         this.selectedDrug?.sGstPercent
       );
-      debugger;
       let price = billAmountWithTax?.priceWithoutGst * this.quantity;
       let taxtAmount = billAmountWithTax?.taxtAmount * this.quantity;
       const discounPercentage = this.formGroup.controls['discounPercentage']?.value;
