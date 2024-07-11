@@ -375,12 +375,12 @@
       "disableSorting": false
     },
     {
-      "name": "cGST",
+      "name": "cgst",
       "displayName": "CGST",
       "disableSorting": false
     },
     {
-      "name": "sGST",
+      "name": "sgst",
       "displayName": "SGST",
       "disableSorting": false
     }

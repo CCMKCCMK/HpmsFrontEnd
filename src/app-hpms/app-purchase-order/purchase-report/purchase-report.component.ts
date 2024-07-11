@@ -42,7 +42,8 @@ export class PurchaseReportComponent extends BaseFields implements OnInit {
   }
   exportToExcel() {
     if (this.columnDefinition?.length > 0 && this.gridData?.length > 0) {
-      const execlConfig = this.purchaseReportService.getExcelConfig(this.columnDefinition, this.gridData, 'Purchase Report');
+      var currentDate = new Date().toString();
+      const execlConfig = this.purchaseReportService.getExcelConfig(this.columnDefinition, this.gridData, 'Purchase Report' + currentDate);
       this.excelService.generateExcel(execlConfig);
     } else {
       this.snackBarService.errorNotification('No Data', 'There is no records to export.');
