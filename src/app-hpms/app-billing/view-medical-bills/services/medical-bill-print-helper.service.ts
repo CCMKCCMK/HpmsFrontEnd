@@ -15,6 +15,7 @@ import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-managemen
 import { tap, map } from 'rxjs/operators';
 import { MedicalBilling } from '../model/medical-billing';
 import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
+import { ThermalPrintBillDetails } from '@reusables/thermal-printing/model/thermal-print-line';
 
 @Injectable({ providedIn: 'root' })
 export class MedicalBillPrintHelperService {
@@ -32,6 +33,7 @@ export class MedicalBillPrintHelperService {
     const thermalPrintData: ThermalPrintData = <ThermalPrintData>{
       header: <ThermalPrintHeader>{},
       footer: <ThermalPrintFooter>{},
+      thermalPrintBillDetails: <ThermalPrintBillDetails>{},
       thermalPrintBody: <ThermalPrintBody>{}
     };
     return this.pharmacyManagementService.getAll().pipe(
@@ -49,14 +51,18 @@ export class MedicalBillPrintHelperService {
           { name: '₹', alignment: 'right' }
         ];
         const rows = [];
-        let total = 0.0;
         this.data.medicalBillingDetails.forEach(billDetail => {
-          const columns = [billDetail.drugName, billDetail?.quantity.toString(), billDetail?.itemCost.toFixed(2)];
-          total += billDetail?.itemCost;
+          const itemConst = billDetail?.itemCost + (billDetail?.taxAmount || 0);
+          const columns = [billDetail.drugName, billDetail?.quantity.toString(), itemConst.toFixed(2)];
           rows.push(columns);
         });
-        rows.push(['Sub Total', '', total.toFixed(2)]);
+        rows.push(['Sub Total', '', this.data?.billAmount.toFixed(2)]);
         thermalPrintData.thermalPrintBody.rows = rows;
+        thermalPrintData.thermalPrintBillDetails.billDate = this.billDate;
+        thermalPrintData.thermalPrintBillDetails.billId = this.billNo;
+        thermalPrintData.thermalPrintBillDetails.name = this.data?.billName;
+        thermalPrintData.thermalPrintBillDetails.contact = this.data.contact;
+        thermalPrintData.thermalPrintBillDetails.billAmount = this.data?.billAmount;
       }),
       map(() => {
         return thermalPrintData;
@@ -131,7 +137,7 @@ export class MedicalBillPrintHelperService {
     this.printData.details = details;
     const detailColumn1 = [
       { text: 'Bill # :', width: '*', bold: true, alignment: 'left' },
-      { text: this.appCustomSettingsService.settings?.medicalBillPrefix + this.data?.billId.toString(), width: '*', alignment: 'left' },
+      { text: this.billNo, width: '*', alignment: 'left' },
       { text: 'Name :', width: '*', bold: true, alignment: 'left' },
       { text: this.data?.billName, width: '*', alignment: 'left' }
     ];
@@ -139,9 +145,15 @@ export class MedicalBillPrintHelperService {
       { text: 'Contact :', width: '*', bold: true, alignment: 'left' },
       { text: this.data?.contact, width: '*', alignment: 'left' },
       { text: 'Date :', width: '*', bold: true, alignment: 'left' },
-      { text: this.fieldHelperService.formatDateValue(this.data?.billDate), width: '*', alignment: 'left' }
+      { text: this.billDate, width: '*', alignment: 'left' }
     ];
     const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [{ columns: detailColumn1 }, { columns: detailColumn2 }];
     this.printData.details.printDetailAdditionalRows = printDetailAdditionalRows;
+  }
+  private get billNo() {
+    return this.appCustomSettingsService.settings?.medicalBillPrefix + this.data?.billId.toString();
+  }
+  private get billDate() {
+    return this.fieldHelperService.formatDateValue(this.data?.billDate);
   }
 }

@@ -7,3 +7,10 @@ export interface ThermalPrintLine {
   isUnderLine?: boolean;
   fontStyle?: string;
 }
+export interface ThermalPrintBillDetails {
+  name?: string;
+  contact?: string;
+  billDate?: string;
+  billId?: string;
+  billAmount?: number;
+}
