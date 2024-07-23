@@ -45,14 +45,14 @@
                 <th *ngFor="let headerColumn of dataSource.thermalPrintBody.columnHeaders"
                     [style.font-weight]="headerColumn.bold ? 'bold' :'normal'"
                     [style.text-align]="headerColumn.alignment ? headerColumn.alignment :'left'"
-                    style="max-width: 6rem;width: 6rem;font-size: 1rem;font-weight: bold">{{headerColumn.name}}
+                    style="max-width: 6rem;width: 6rem;font-size: 0.6rem;font-weight: bold">{{headerColumn.name}}
                 </th>
             </tr>
         </thead>
         <tbody>
             <tr *ngFor="let rowItem of dataSource.thermalPrintBody.rows">
                 <td *ngFor="let columnArrayItem of rowItem;let columnIndex=index;" style="max-width: 6rem;width: 6rem;
-                font-size: 1rem;font-weight: bold;"
+                font-size: 0.6rem;font-weight: bold;"
                     [style.text-align]="dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment ? dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment :'left'">
                     {{columnArrayItem}}
                 </td>

@@ -47,7 +47,7 @@ export class MedicalBillPrintHelperService {
         thermalPrintData.thermalPrintBody.isTable = true;
         thermalPrintData.thermalPrintBody.columnHeaders = [
           { name: 'Name', alignment: 'left' },
-          { name: 'Q.', alignment: 'center' },
+          { name: 'Q.', alignment: 'right' },
           { name: '₹', alignment: 'right' }
         ];
         const rows = [];
