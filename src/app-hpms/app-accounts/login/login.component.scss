@@ -1,149 +1,172 @@
-@keyframes fadeInOpacity {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-.fadein {
-  opacity: 1;
-  animation-name: fadeInOpacity;
-  animation-iteration-count: 1;
-  animation-timing-function: ease-in;
-  animation-duration: 0.5s;
-}
-.page-wrap {
-  width: 95%;
-  height: 90%;
-  background-color: var(--color-white-1);
-  margin-top: 3%;
-  margin-left: 3%;
-  display: flex;
-  flex-direction: row;
-  border-radius: 15px;
-  overflow: hidden;
-  perspective: 1px;
-  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15), 0px 6px 25px rgba(0, 0, 0, 0.35);
-  align-items: center;
-}
-.logo-section {
-  flex: 50%;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  background-color: #fff;
-  border-right: 1px solid #eee;
-  h1 {
-    font-size: 1.8rem;
-    text-transform: uppercase;
-    margin-left: 10px;
-  }
-  .logo {
-    height: 70px;
-    margin-top: -25px;
-    margin-left: 20px;
-  }
-}
-.login-section {
-  flex: 50%;
-  justify-content: center;
-  align-items: center;
-
-  h1 {
-    text-transform: uppercase;
-    font-size: 21px;
-    margin-bottom: 15px;
-  }
-  form {
-    width: 70%;
-  }
-}
-.form-group {
-  margin-bottom: 15px;
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  label {
-    flex: 0 0 30%;
-    font-size: 17px;
-    margin-right: 10px;
-    color: var(--color-label-text); //#8a81e8;
-    margin-top: 5px;
-    display: none;
-  }
-  .input-control {
-    flex: 1;
-    border: 1px solid #eaeaea;
-    border-radius: 4px;
-    padding: 13px 9px;
-    align-self: center;
-    &:focus {
-      outline: none;
-      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.35);
-    }
-  }
-  ::-webkit-input-placeholder {
-    color: #ccc;
-  }
+* {
+  box-sizing: border-box;
 }
 
-.btn-login {
-  background-color: var(--color-gradient-1);
-  color: var(--color-white-1);
-  flex: 0 0 80%;
-  border: none;
-  padding: 16px;
-  border-radius: 20px;
-  border: 1px solid #eaeaea;
-  margin-top: 15px;
-  cursor: pointer;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+/* */
+.profile {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 3rem;
+  width: 90%;
+  max-width: 300px;
+  background-color: #1b2028;
+  border-radius: 16px;
+  position: relative;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  text-align: center;
+  color: #f1f3f3;
+  background-image: linear-gradient(135deg, rgba(117, 46, 123, 0.35), rgba9115, 774, 88, 0.1) (#1b2028 20%, #1b2028 100%);
+}
+
+.wrapper {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1140px;
+  min-height: calc(100vh - 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: flex;
+  background: #ffffff;
+  box-shadow: 0 0 5px #999999;
+}
+
+.login .col-left,
+.login .col-right {
+  padding: 30px;
+  display: flex;
+}
+.login .col-left {
+  width: 60%;
+  clip-path: polygon(0 0, 0% 100%, 100% 0);
+  background: #00364d;
+}
+.login .col-right {
+  padding: 60px 30px;
+  width: 50%;
+  margin-left: -10%;
+}
+.login .login-text {
+  position: relative;
+  width: 100%;
+  color: #ffffff;
+}
+.login .login-text h2 {
+  margin: 0 0 15px 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+.login .login-text p {
+  margin: 0 0 20px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  // line-height: 22px;
+}
+.login .login-text .btn {
+  display: inline block;
+  font-family: poppins;
   font-size: 16px;
-  transition: all 0.3s ease-in-out;
-  &:hover {
-    background-color: #00364d;
-    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.25), 0px 6px 15px rgba(0, 0, 0, 0.15);
-    transform: scale(1.2);
-    color: #fff;
-  }
+  padding: 7px 20px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-radius: 30px;
+  color: #ffffff;
+  outline: none;
+  border: 1px solid #ffffff;
+  box-shadow: inset 0 0 0 0 #ffffff;
+  transition: 0.3s;
 }
-.pConent {
-  font-size: 0.8rem;
+.login .login-text .btn:hover {
+  color: #2aa15f;
+  box-shadow: inset 150px 0 0 0 #ffffff;
+}
+.login .login-form {
+  position: relative;
+  width: 100;
+}
+.login .login-form h2 {
+  margin: 0 0 15px 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.login .login-form p {
+  margin: 0 0 10px 0;
   text-align: left;
-  color: #777;
-  a {
-    color: var(--color-gradient-1);
-  }
+  color: #666666;
+  font-size: 15px;
 }
-
-.hidden {
-  display: none;
+.login .login-form p:last-child {
+  margin: 0;
+  padding-top: 3px;
 }
-
-/* Responsive layout - makes a one column layout instead of a two-column layout */
-@media (max-width: 800px) {
-  .page-wrap {
-    flex-direction: column;
-  }
-  .logo-section,
-  .login-section {
-    flex: 100%;
-  }
-  .login-section {
-    h1 {
-      text-align: center;
-    }
-    form {
-      width: 100%;
-    }
-    .pConent {
-      font-size: 0.6rem;
-      text-align: center;
-      color: #777;
-      a {
-        color: var(--color-gradient-1);
-      }
-    }
-  }
+.login .login-form p a {
+  color: #2aa15f;
+  font-size: 14px;
+  text-decoration: none;
+}
+.login .login-form label {
+  display: block;
+  width: 100%;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+}
+.login .login-form p:last-child label {
+  width: 60%;
+  float: left;
+}
+.login .login-form label span {
+  color: #ff574e;
+  padding-left: 2px;
+}
+.login .login-form input {
+  display: block;
+  width: 100%;
+  height: 35px;
+  padding: 0 10px;
+  outline: none;
+  border: 1px solid #cccccc;
+  border-radius: 30px;
+}
+.login .login-form input:focus {
+  border-color: #ff574e;
+}
+.login .login-form button,
+.login .login-form [type='submit'] {
+  display: inline-block;
+  width: 100%;
+  margin-top: 5px;
+  color: #2aa15f;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid #2aa15f;
+  border-radius: 30px;
+  box-shadow: inset 0 0 0 0 #2aa15f;
+  transition: 0.3s;
+}
+.login .login-form [type='submit']:hover {
+  color: #ffffff;
+  box-shadow: inset 150px 0 0 0 #2aa15f;
 }
