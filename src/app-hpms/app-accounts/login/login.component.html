@@ -1,38 +1,41 @@
-<body>
-  <div class="wrapper login">
-    <div class="container">
-      <div class="col-left">
-        <div class="login-text">
-          <h2>POIGAI HPMS</h2>
-          <p>A digital solution to solve real world problem in managing
-            <br>hospital and patient details.
-          </p>
+<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="wrapper login">
+      <div class="container">
+        <div class="col-left">
+          <div class="login-text">
+            <h2>POIGAI HPMS</h2>
+            <p>A digital solution to solve real world problem in managing
+              <br>hospital and patient details.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <div class="col-right">
-        <div class="login-form">
-          <h2>Login</h2>
-          <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-            <p>
-              <label>Email address<span>*</span>
-              </label>
-              <input type="text" placeholder="User Name" name="email" formControlName="username" required>
-            </p>
-            <p>
-              <label>Password<span>*</span></label>
-              <input type="password" placeholder="password" formControlName="password" required>
-            </p>
-            <p>
-              <input type="submit" value="Sign In" id="btn1" [disabled]="isValidForm?null:true">
-            </p>
-            <p>
-              <a href="https://vigoanalytics.com/" target="_blank" id="vigo">
-                Powered By ViGo Analytics</a>
-            </p>
+        <div class="col-right">
+          <div class="login-form">
+            <h2>Login</h2>
+            <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+              <p>
+                <label>Email address<span>*</span>
+                </label>
+                <input type="text" placeholder="User Name" name="email" formControlName="username" required>
+              </p>
+              <p>
+                <label>Password<span>*</span></label>
+                <input type="password" placeholder="password" formControlName="password" required>
+              </p>
+              <p>
+                <input type="submit" value="Sign In" id="btn1" [disabled]="isValidForm?null:true">
+              </p>
+              <p>
+                <a href="https://vigoanalytics.com/" target="_blank" id="vigo">
+                  Powered By ViGo Analytics</a>
+              </p>
 
-          </form>
+            </form>
+          </div>
         </div>
       </div>
     </div>
   </div>
+</div>
