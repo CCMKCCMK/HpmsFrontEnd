@@ -31,6 +31,19 @@
                 </div>
               </div>
               <div class="clr-row">
+                <div class="clr-col-md-12">
+                  <label required>Prescribed Doctor</label>
+                  <select name="prescribedDoctor" [(ngModel)]="selectedDoctorValue" formControlName="prescribedDoctor"
+                    (change)="onSelectedDoctorChange()">
+                    <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
+                  </select>
+                  <span class="required-validation"
+                    *ngIf="!formGroup.controls['prescribedDoctor'].valid && formGroup.controls['prescribedDoctor'].touched">
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+              <div class="clr-row">
                 <div class="clr-col-md-6">
                   <label required>Name</label>
                   <input placeholder="Name" type="text" formControlName="billName" />

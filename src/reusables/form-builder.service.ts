@@ -48,6 +48,7 @@ export class HpmsFormBuilderService {
       contact: ['', [Validators.required, Validators.pattern('[0-9 ]{10}')]],
       discountAmount: [0],
       paidAmount: [0, [Validators.required]],
+      prescribedDoctor: ['', [Validators.required]],
       laboratoryBillingDetails: this.formBuilder.array([])
     });
     return formGroup;
@@ -59,6 +60,7 @@ export class HpmsFormBuilderService {
       contact: ['', [Validators.required, Validators.pattern('[0-9 ]{10}')]],
       discounPercentage: [0],
       paidAmount: [0, [Validators.required]],
+      prescribedDoctor: ['', [Validators.required]],
       medicalBillingDetails: this.formBuilder.array([])
     });
     return formGroup;

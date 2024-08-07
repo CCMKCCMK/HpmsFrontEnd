@@ -3,7 +3,7 @@ import { UntypedFormBuilder, UntypedFormGroup, Validators, UntypedFormArray, Abs
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { LaboratoryBillsService } from '../services/laboratory-bills.service';
 import { LaboratoryBilling, LaboratoryBillingDetails } from '../model/laboratory-billing';
-import { Observable, of } from 'rxjs';
+import { forkJoin, Observable, of } from 'rxjs';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { LaboratoryBillsConstants } from '../constants/laboratory-bills-constants';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -19,6 +19,8 @@ import { LabMedicalTests } from 'app-hpms/app-billing/view-medical-tests/model/l
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { LaboratoryBillTemplate } from 'app-hpms/app-billing/view-laboratory-bill-template/laboratory-bill-template/model/laboratory-bill-template';
 import { BaseTaxCalculatorService } from 'app-hpms/commons/services/base-tax-calculator.service';
+import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
+import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
 @Component({
   selector: 'hpms-laboratory-bill',
   templateUrl: './laboratory-bill.component.html',
@@ -51,6 +53,8 @@ export class LaboratoryBillComponent implements OnInit {
   itemCost: number = 0;
   testResult: string = '';
   discountAmount: number = 0;
+  selectedDoctorValue: string;
+  allDoctors: DoctorsMaster[] = [];
   private selectedTest: InvoiceDropDown;
   private _fromTemplate = false;
   private _showThermalPrint = false;
@@ -63,6 +67,7 @@ export class LaboratoryBillComponent implements OnInit {
     private fieldHelperService: FieldHelperService,
     private laboratoryBillPrintHelperService: LaboratoryBillPrintHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
+    private doctorManagementService: DoctorManagementService,
     private baseTaxCalculatorService: BaseTaxCalculatorService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.laboratoryBill);
@@ -74,11 +79,13 @@ export class LaboratoryBillComponent implements OnInit {
   }
   loadDropdowns() {
     this.isDetailsLoaded = false;
-    this.loadLabBillById().subscribe(response => {
-      const isEdit = this.editItem && this.editItem.hasOwnProperty('billId') && this.editItem.billId > 0;
+    forkJoin([this.doctorManagementService.getAll(), this.loadLabBillById()]).subscribe(responses => {
+      this.allDoctors = responses[0] || [];
+      this.selectedDoctorValue = this.allDoctors?.length > 0 ? this.allDoctors[0].name : '';
+      const isEdit = this.editItem && this.editItem.hasOwnProperty('billId') && this.editItem?.billId > 0;
       this.isDetailsLoaded = !isEdit;
       if (isEdit) {
-        this.editItem.laboratoryBillingDetails = response ? response : [];
+        this.editItem.laboratoryBillingDetails = responses[1] ? responses[1] : [];
         this.editItemForm();
         this.isDetailsLoaded = true;
       }
@@ -97,6 +104,8 @@ export class LaboratoryBillComponent implements OnInit {
   editItemForm() {
     this.formGroup.controls['billName'].setValue(this.editItem.billName ? this.editItem.billName.toString() : '');
     this.formGroup.controls['contact'].setValue(this.editItem.contact ? this.editItem.contact.toString() : '');
+    this.selectedDoctorValue = this.editItem?.prescribedDoctor;
+    this.formGroup.controls['prescribedDoctor'].setValue(this.editItem?.prescribedDoctor);
     const billDetails = this.editItem.laboratoryBillingDetails;
     if (!billDetails || billDetails.length === 0) {
       return;

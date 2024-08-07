@@ -300,6 +300,11 @@
       "disableSorting": false
     },
     {
+      "name": "prescribedDoctor",
+      "displayName": "Prescribed By",
+      "disableSorting": false
+    },
+    {
       "name": "billName",
       "displayName": "Bill Name",
       "disableSorting": false

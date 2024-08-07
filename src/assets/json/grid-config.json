@@ -186,6 +186,11 @@
     "viewBill": {
       "columnConfig": [
         {
+          "name": "prescribedDoctor",
+          "displayName": "Prescribed Doctor",
+          "disableSorting": false
+        },
+        {
           "name": "billName",
           "displayName": "Bill Name",
           "disableSorting": false

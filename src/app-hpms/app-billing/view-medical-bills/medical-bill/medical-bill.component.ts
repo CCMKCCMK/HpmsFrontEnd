@@ -3,7 +3,7 @@ import { UntypedFormBuilder, UntypedFormGroup, Validators, UntypedFormArray, Abs
 import { MedicalBilling, MedicalBillingDetails } from '../model/medical-billing';
 import { MedicalBillService } from '../services/medical-bill.service';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
-import { Observable, of } from 'rxjs';
+import { forkJoin, Observable, of } from 'rxjs';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { MedicalBillConstants } from '../constants/medical-bill-constants';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
@@ -22,6 +22,8 @@ import { MedicalBillTemplate } from 'app-hpms/app-billing/view-medical-bill-temp
 import { ActivatedRoute, Router } from '@angular/router';
 import { MedicalSalesDetailService } from '../services/medical-sales-detail.service';
 import { BaseTaxCalculatorService } from 'app-hpms/commons/services/base-tax-calculator.service';
+import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
+import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -63,6 +65,8 @@ export class MedicalBillComponent implements OnInit {
   itemCost: number = 0;
   taxAmount: number = 0;
   itemDiscountCost: number = 0;
+  selectedDoctorValue: string;
+  allDoctors: DoctorsMaster[] = [];
   private selectedDrug: InvoiceDropDown;
   private _fromPrescription = false;
   private _showThermalPrint = false;
@@ -80,6 +84,7 @@ export class MedicalBillComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
     private medicalSalesDetailService: MedicalSalesDetailService,
     private baseTaxCalculatorService: BaseTaxCalculatorService,
+    private doctorManagementService: DoctorManagementService,
     private router: Router
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
@@ -98,15 +103,25 @@ export class MedicalBillComponent implements OnInit {
   }
   loadDropdowns() {
     this.isDetailsLoaded = false;
-    this.loadMedicalBillById().subscribe(responses => {
+    forkJoin([this.doctorManagementService.getAll(), this.loadMedicalBillById()]).subscribe(responses => {
+      this.allDoctors = responses[0] || [];
+      this.selectedDoctorValue = this.allDoctors?.length > 0 ? this.allDoctors[0].name : '';
       const isEdit = this.editItem && this.editItem.hasOwnProperty('billId') && this.editItem?.billId > 0;
       this.isDetailsLoaded = !isEdit;
       if (isEdit) {
-        this.editItem.medicalBillingDetails = responses ? responses : [];
+        this.editItem.medicalBillingDetails = responses[1] ? responses[1] : [];
         this.editItemForm();
         this.isDetailsLoaded = true;
       }
     });
+  }
+  onSelectedDoctorChange() {
+    const doctor = this.allDoctors?.find(x => x.name === this.selectedDoctorValue);
+    if (doctor) {
+      if (this.formGroup?.controls) {
+        this.formGroup.controls['consultingfee'].setValue(doctor.fee);
+      }
+    }
   }
   onPrint($event: PrintAction) {
     this.medicalBillPrintHelperService.print(this.editItem, $event);
@@ -116,6 +131,8 @@ export class MedicalBillComponent implements OnInit {
     this.formGroup.controls['contact'].setValue(this.editItem.contact ? this.editItem.contact.toString() : '');
     this.formGroup.controls['paidAmount'].setValue(this.editItem?.paidAmount);
     this.formGroup.controls['discounPercentage'].setValue(this.editItem?.discountAmount);
+    this.selectedDoctorValue = this.editItem?.prescribedDoctor;
+    this.formGroup.controls['prescribedDoctor'].setValue(this.editItem?.prescribedDoctor);
     const medicalBillDetails = this.editItem.medicalBillingDetails;
     if (medicalBillDetails && medicalBillDetails.length === 0) {
       return;

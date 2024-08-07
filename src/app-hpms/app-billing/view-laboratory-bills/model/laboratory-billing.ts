@@ -13,6 +13,7 @@ export interface LaboratoryBilling {
   allTests?: any[];
   discountAmount?: number;
   paidAmount?: number;
+  prescribedDoctor?: string;
 }
 
 export interface LaboratoryBillingDetails {
