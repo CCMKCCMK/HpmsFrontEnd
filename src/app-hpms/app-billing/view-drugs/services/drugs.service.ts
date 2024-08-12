@@ -88,7 +88,6 @@ export class DrugsService extends DataCacheHelper {
       })
     );
   }
-
   loadDrugsByIds(drugIds: number[]): Observable<InvoiceDropDown[]> {
     const prescriptionDrugs: PrescriptionDrugs = { drugIds: drugIds };
     return this.baseService.post(ApiUrl.getDrugsByPrescription, prescriptionDrugs).pipe(

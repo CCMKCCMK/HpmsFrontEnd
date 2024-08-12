@@ -34,6 +34,7 @@ export const ApiUrl = {
   deleteUser: 'authentication/deleteUser?loginEmailId=',
   getAllDrugs: 'drugs/allDrugs/',
   updateDrugQuantity: 'drugs/UpdateMedicineStock',
+  stockCountInfo: 'drugs/stockCountInfo?medicineName=',
   getDrugsDropDown: 'drugs/drugsDropDown',
   getDrugsByPrescription: 'drugs/drugsByIds',
   getDrug: 'drugs/drugs/',

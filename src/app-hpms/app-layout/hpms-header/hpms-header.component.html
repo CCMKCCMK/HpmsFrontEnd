@@ -7,7 +7,7 @@
   <div class="header-nav" [clr-nav-level]="1">
     <div *ngFor="let menuItem of menuItems"
       class="nav-link nav-text url-identity {{ menuItem.path === activeMenuPath ? 'active' : '' }}"
-      (click)="onMenuClick(menuItem.path)" title="{{ menuItem.title }}" routerLinkActive="active" tabindex="-1">
+      (click)="onMenuClick(menuItem.path)" title="{{ menuItem.title }}">
       {{ menuItem.title }}
     </div>
   </div>

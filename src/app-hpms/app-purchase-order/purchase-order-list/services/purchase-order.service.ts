@@ -132,6 +132,9 @@ export class PurchaseOrderService {
       })
     );
   }
+  getStockCountInfo(medicineName: string): Observable<string[]> {
+    return this.baseService.get(ApiUrl.stockCountInfo + medicineName);
+  }
   getPurchaseOrderMasterGridSettings() {
     return this.baseService.getJson(ApiUrl.masterDataGridSettings).pipe(
       map((response: any) => {

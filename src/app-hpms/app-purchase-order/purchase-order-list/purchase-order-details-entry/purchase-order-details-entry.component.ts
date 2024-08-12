@@ -32,6 +32,7 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
   allMedicines: MedicineMaster[];
   selectedRowItem: SelectedPurchaseOrderDetail = <SelectedPurchaseOrderDetail>{};
   allDosages: DrugDosage[] = [];
+  private stockCountInfo: string[] = [];
   private _loadDetails = false;
   private subscription: Subscription;
   private _dataSource: PurchaseOrderDetails = <PurchaseOrderDetails>{};
@@ -81,7 +82,14 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     if ($event) {
       this.formGroup.controls.drugid.setValue($event?.mid);
       this.formGroup.controls.drugname.setValue($event?.medicinename);
+      this.getStockCountInfo($event?.medicinename);
     }
+  }
+  getStockCountInfo(medicineName: string) {
+    this.purchaseOrderService.getStockCountInfo(medicineName).subscribe(x => (this.stockCountInfo = x));
+  }
+  get stockCountToolTipArray(): string[] {
+    return this.stockCountInfo || [];
   }
 
   getErrorMessage() {

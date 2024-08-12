@@ -1,8 +1,18 @@
 {
   "reportGrid": [
     {
+      "name": "vendorName",
+      "displayName": "Vendor Name",
+      "disableSorting": false
+    },
+    {
       "name": "name",
       "displayName": "Name",
+      "disableSorting": false
+    },
+    {
+      "name": "availableOrder",
+      "displayName": "Available Order",
       "disableSorting": false
     },
     {
@@ -123,6 +133,11 @@
       "disableSorting": false
     },
     {
+      "name": "vendorName",
+      "displayName": "Vendor Name",
+      "disableSorting": false
+    },
+    {
       "name": "expiryDate",
       "displayName": "Expiry Date",
       "type": "date",
@@ -158,6 +173,11 @@
     {
       "name": "drugName",
       "displayName": "Drug Name",
+      "disableSorting": false
+    },
+    {
+      "name": "vendorName",
+      "displayName": "Vendor Name",
       "disableSorting": false
     },
     {
@@ -290,6 +310,11 @@
       "disableSorting": false
     },
     {
+      "name": "VendorName",
+      "displayName": "Vendor Name",
+      "disableSorting": false
+    },
+    {
       "name": "quantity",
       "displayName": "Sold Quantity",
       "disableSorting": false
@@ -325,10 +350,19 @@
       "displayName": "Batch No",
       "disableSorting": false
     },
-
     {
       "name": "price",
       "displayName": "Price",
+      "disableSorting": false
+    },
+    {
+      "name": "cgstPercentage",
+      "displayName": "CGST %",
+      "disableSorting": false
+    },
+    {
+      "name": "sgstPercentage",
+      "displayName": "SGST %",
       "disableSorting": false
     },
     {
@@ -377,6 +411,16 @@
     {
       "name": "price",
       "displayName": "Price",
+      "disableSorting": false
+    },
+    {
+      "name": "cGstPercent",
+      "displayName": "CGST %",
+      "disableSorting": false
+    },
+    {
+      "name": "sGstPercent",
+      "displayName": "SGST %",
       "disableSorting": false
     },
     {

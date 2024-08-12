@@ -87,6 +87,11 @@
           "disableSorting": false
         },
         {
+          "name": "vendorName",
+          "displayName": "Vendor Name",
+          "disableSorting": false
+        },
+        {
           "name": "availableOrder",
           "displayName": "Available Order",
           "disableSorting": false

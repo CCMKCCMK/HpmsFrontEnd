@@ -17,7 +17,7 @@ import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/scre
 })
 export class HpmsHeaderComponent implements OnInit, OnDestroy {
   _menuItems: any[];
-  _activeMenuPath = '';
+  _activeChildMenuPath = '';
   collapsed = false;
   _showAbout = false;
   private masterDataRoute = RootROUTES[1]?.path;
@@ -39,7 +39,7 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   onMenuClick(path: string) {
     const childRoute = this.menuService.getDefaultChildRoute(path);
     this.headerMenuService.setActiveRoute(path);
-    this._activeMenuPath = childRoute;
+    this._activeChildMenuPath = childRoute;
     //this.helperService.redirectToURL(childRoute);
   }
   logout() {
@@ -65,7 +65,7 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
     return title ? title.substring(0, 3) : '';
   }
   get hasMasterRoute(): boolean {
-    return this._activeMenuPath?.indexOf(this.masterDataRoute) > -1;
+    return this._activeChildMenuPath?.indexOf(this.masterDataRoute) > -1;
   }
   get userName(): string {
     return this.helperService?.userName;
@@ -93,7 +93,7 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
     return this._menuItems;
   }
   get activeMenuPath() {
-    return this._activeMenuPath;
+    return this._activeChildMenuPath;
   }
   get showAbout() {
     return this._showAbout;
@@ -104,7 +104,7 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   private subscribeActiveMenu() {
     this.activeMenuSub = this.headerMenuService.activeRoutePath$
       .pipe(filter(x => Boolean(x)))
-      .subscribe(routePath => (this._activeMenuPath = routePath));
+      .subscribe(routePath => (this._activeChildMenuPath = routePath));
   }
   ngOnDestroy(): void {
     if (this.activeMenuSub) {
