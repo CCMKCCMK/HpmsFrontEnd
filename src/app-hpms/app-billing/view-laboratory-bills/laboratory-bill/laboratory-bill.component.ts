@@ -59,6 +59,7 @@ export class LaboratoryBillComponent implements OnInit {
   private _fromTemplate = false;
   private _showThermalPrint = false;
   private _thermalPrintData: ThermalPrintData;
+  private _disableSaveOnSubmit = false;
   constructor(
     private formBuilder: UntypedFormBuilder,
     private laboratoryBillsService: LaboratoryBillsService,
@@ -183,6 +184,9 @@ export class LaboratoryBillComponent implements OnInit {
     this._showThermalPrint = false;
   }
   onSubmit(laboratoryBilling: LaboratoryBilling) {
+    if (this._disableSaveOnSubmit) {
+      return;
+    }
     laboratoryBilling.createdDate = laboratoryBilling.billDate = new Date();
     if (this.editItem && this.editItem.billId > 0) {
       laboratoryBilling.billId = this.editItem.billId;
@@ -192,9 +196,16 @@ export class LaboratoryBillComponent implements OnInit {
     }
     laboratoryBilling.billAmount = this.billTotal;
     laboratoryBilling.patientId = this.patientId || null;
-    this.laboratoryBillsService.save(laboratoryBilling).subscribe(() => this.closeEdit.emit(true));
+    this._disableSaveOnSubmit = true;
+    this.laboratoryBillsService.save(laboratoryBilling).subscribe(() => {
+      this._disableSaveOnSubmit = false;
+      this.closeEdit.emit(true);
+    });
   }
   get allowSave() {
+    if (this._disableSaveOnSubmit) {
+      return 'disabled';
+    }
     let isValidItem = true;
     if (this.displayRowList) {
       for (let index = 0; index < this.laboratoryBillingDetails.controls.length; index++) {

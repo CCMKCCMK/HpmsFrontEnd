@@ -1,9 +1,10 @@
 {
-  "medicalBillPrefix": "UH-MB-CG-",
-  "labBillPrefix": "UH-LR-CG-",
-  "intereimBillPrefix": "UH-IB-CG-",
-  "patientIdPrefix": "UH-PT-CG-",
-  "prescriptionPrefix": "UH-PTPRE-CG-",
-  "dischargeBillPrefix": "UH-PTDCB-CG-",
-  "invoiceDefaultFontSize": 8
+  "medicalBillPrefix": "ViGo-MB-CG-",
+  "labBillPrefix": "ViGo-LR-CG-",
+  "intereimBillPrefix": "ViGo-IB-CG-",
+  "patientIdPrefix": "ViGo-PT-CG-",
+  "prescriptionPrefix": "ViGo-PTPRE-CG-",
+  "dischargeBillPrefix": "ViGo-PTDCB-CG-",
+  "invoiceDefaultFontSize": 8,
+  "disableBatchNumberValidation": true
 }

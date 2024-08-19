@@ -17,13 +17,13 @@ import { MedicalBillPrintHelperService } from '../services/medical-bill-print-he
 import { filter } from 'rxjs/operators';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
-import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { MedicalBillTemplate } from 'app-hpms/app-billing/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MedicalSalesDetailService } from '../services/medical-sales-detail.service';
 import { BaseTaxCalculatorService } from 'app-hpms/commons/services/base-tax-calculator.service';
 import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
 import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
+import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -69,9 +69,8 @@ export class MedicalBillComponent implements OnInit {
   allDoctors: DoctorsMaster[] = [];
   private selectedDrug: InvoiceDropDown;
   private _fromPrescription = false;
-  private _showThermalPrint = false;
-  private _thermalPrintData: ThermalPrintData;
   private _fromMedicalBill = false;
+  private _disableSaveOnSubmit = false;
   constructor(
     private formBuilder: UntypedFormBuilder,
     private formBuilderService: HpmsFormBuilderService,
@@ -85,7 +84,8 @@ export class MedicalBillComponent implements OnInit {
     private medicalSalesDetailService: MedicalSalesDetailService,
     private baseTaxCalculatorService: BaseTaxCalculatorService,
     private doctorManagementService: DoctorManagementService,
-    private router: Router
+    private router: Router,
+    private appCustomSettingsService: AppCustomSettingsService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
   }
@@ -183,7 +183,11 @@ export class MedicalBillComponent implements OnInit {
     if (!this.selectedDrug || this.selectedDrug?.id <= 0) {
       return;
     }
-    if (this.selectedDrug?.batchNumber && this.selectedDrug?.batchNumber?.toLowerCase() !== this.batchNumber?.trim()?.toLowerCase()) {
+    if (
+      !this.appCustomSettingsService?.settings?.disableBatchNumberValidation &&
+      this.selectedDrug?.batchNumber &&
+      this.selectedDrug?.batchNumber?.toLowerCase() !== this.batchNumber?.trim()?.toLowerCase()
+    ) {
       this.snackBarService.infoNotification('Batch No', MedicalBillConstants.message.error.inValidBatch);
       return;
     }
@@ -272,17 +276,14 @@ export class MedicalBillComponent implements OnInit {
     return HpmsGlobalConstant.requiredAlert;
   }
   onThermalPrint() {
-    this._showThermalPrint = false;
-    this.medicalBillPrintHelperService.getThermalPrint(this.editItem).subscribe(data => {
-      this._thermalPrintData = data;
-      this._showThermalPrint = true;
-    });
+    this.medicalBillPrintHelperService.getThermalPrint(this.editItem).subscribe(data => {});
   }
 
-  onModalClose($event) {
-    this._showThermalPrint = false;
-  }
+  onModalClose() {}
   onSubmit(medicalBill: MedicalBilling) {
+    if (this._disableSaveOnSubmit) {
+      return;
+    }
     medicalBill.createdDate = medicalBill.billDate = new Date();
     if (this.editItem?.billId > 0) {
       medicalBill.isEdit = this.editItem.isEdit;
@@ -294,10 +295,12 @@ export class MedicalBillComponent implements OnInit {
     }
     medicalBill.billAmount = this.billTotal;
     medicalBill.patientId = this.patientId || null;
+    this._disableSaveOnSubmit = true;
     this.medicalBillService
       .save(medicalBill)
       .pipe(filter(result => result))
       .subscribe(() => {
+        this._disableSaveOnSubmit = false;
         if (this._fromMedicalBill) {
           this.router.navigate(['billingHome/medicalBilling']);
         }
@@ -319,6 +322,9 @@ export class MedicalBillComponent implements OnInit {
     return total;
   }
   get allowSave() {
+    if (this._disableSaveOnSubmit) {
+      return 'disabled';
+    }
     let isValidItem = true;
     if (this.displayRowList) {
       for (let index = 0; index < this.medicalBillingDetails.controls.length; index++) {

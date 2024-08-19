@@ -6,4 +6,5 @@ export interface AppCustomSettings {
   prescriptionPrefix: string;
   dischargeBillPrefix: string;
   invoiceDefaultFontSize: number;
+  disableBatchNumberValidation: boolean;
 }
