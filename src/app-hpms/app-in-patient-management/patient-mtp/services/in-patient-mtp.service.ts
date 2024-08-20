@@ -81,7 +81,7 @@ export class InPatientMtpService {
     });
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
-    excelConfig.title = title || 'View Patient MTP';
+    excelConfig.title = [title || 'View Patient MTP'];
     excelConfig.fileNameWithoutExtension = 'PatientMtp';
     excelConfig.sheetName = 'MTP Report';
     return excelConfig;

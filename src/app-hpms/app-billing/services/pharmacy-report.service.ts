@@ -4,6 +4,8 @@ import { ExcelConfig } from '@shared/models/excel.config.model';
 import { BaseService } from '@shared/services/base.service';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
+import { PharmacyRegistration } from 'app-hpms/app-admin/pharmacy-management/model/pharmacy-registration.model';
+import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { PeriodicReport } from 'app-hpms/commons/model/periodic-report.model';
 import { ReportRequest } from 'app-hpms/commons/model/report-request.model';
@@ -12,11 +14,18 @@ import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { of } from 'rxjs';
 import { Observable } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError, concatMap, map, tap } from 'rxjs/operators';
 
 @Injectable()
 export class PharmacyReportService {
-  constructor(private baseService: BaseService, private fieldHelperService: FieldHelperService, private snackBarService: SnackBarService) {}
+  private pharmacyRegistration: PharmacyRegistration;
+  constructor(
+    private baseService: BaseService,
+    private fieldHelperService: FieldHelperService,
+    private pharmacyManagementService: PharmacyManagementService,
+
+    private snackBarService: SnackBarService
+  ) {}
   getMedicineExpiryReport(date: string, expiryInDays: number): Observable<Drugs[]> {
     const formattedDate = this.fieldHelperService.formatDateValue(date);
     const url = ApiUrl.Reports.PharmacyReport.GetMedicineExpiryReports.replace('{date}', formattedDate);
@@ -64,7 +73,13 @@ export class PharmacyReportService {
     return isSalesReport ? this.getSalesReports(reportRequest) : this.getReports(reportRequest);
   }
   getReportGridSettings(isSalesReport?: boolean): Observable<any> {
-    return this.baseService.getJson<any>(ApiUrl.reportGridSettings).pipe(
+    return this.pharmacyManagementService.getAll().pipe(
+      tap(pharmacyDetails => {
+        if (pharmacyDetails?.length > 0) {
+          this.pharmacyRegistration = pharmacyDetails[0];
+        }
+      }),
+      concatMap(() => this.baseService.getJson<any>(ApiUrl.reportGridSettings)),
       map(response => {
         return isSalesReport ? response?.salesReportGrid : response?.reportGrid;
       }),
@@ -75,7 +90,13 @@ export class PharmacyReportService {
     );
   }
   getPharmacyReportGridSettings(gridKey: string): Observable<any> {
-    return this.baseService.getJson<any>(ApiUrl.reportGridSettings).pipe(
+    return this.pharmacyManagementService.getAll().pipe(
+      tap(pharmacyDetails => {
+        if (pharmacyDetails?.length > 0) {
+          this.pharmacyRegistration = pharmacyDetails[0];
+        }
+      }),
+      concatMap(() => this.baseService.getJson<any>(ApiUrl.reportGridSettings)),
       map(response => {
         return response && response[gridKey] ? response[gridKey] : [];
       }),
@@ -99,7 +120,17 @@ export class PharmacyReportService {
     });
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
-    excelConfig.title = title || 'View List of Drugs';
+    if (this.pharmacyRegistration) {
+      const titleRows = [
+        this.pharmacyRegistration?.name,
+        this.pharmacyRegistration?.address,
+        this.pharmacyRegistration?.email,
+        this.pharmacyRegistration?.phone,
+        `GST#: ${this?.pharmacyRegistration?.gst}`,
+        title || 'View List of Drugs'
+      ];
+      excelConfig.title = titleRows;
+    }
     excelConfig.fileNameWithoutExtension = title;
     excelConfig.sheetName = 'Sheet1';
     return excelConfig;

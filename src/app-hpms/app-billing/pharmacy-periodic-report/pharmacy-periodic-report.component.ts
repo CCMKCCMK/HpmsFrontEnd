@@ -5,6 +5,7 @@ import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { of } from 'rxjs';
 import { concatMap, tap } from 'rxjs/operators';
 import { PharmacyReportService } from '../services/pharmacy-report.service';
+import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 
 @Component({
   selector: 'hpms-pharmacy-periodic-report',
@@ -17,6 +18,8 @@ export class PharmacyPeriodicReportComponent extends BaseFields {
   endDate: string;
   gridData: any[];
   private isSalesReport: boolean;
+  private isDrugLicenseReport: boolean;
+  private excelColumnDefinition: GridColumns[] = [];
   constructor(
     private pharmacyReportService: PharmacyReportService,
     private excelService: ExcelService,
@@ -26,13 +29,13 @@ export class PharmacyPeriodicReportComponent extends BaseFields {
   }
   searchClick() {
     this.gridData = [];
-    this.loadGrid().subscribe();
+    this.loadGrid().subscribe(() => this.filterColumnsByReportSettings());
   }
   exportToExcel() {
-    if (this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0) {
+    if (this.excelColumnDefinition?.length > 0 && this.gridData?.length > 0) {
       const title = this.isSalesReport ? 'Sales Report from ' : 'Medical bills from ';
       const execlConfig = this.pharmacyReportService.getExcelConfig(
-        this.columnDefinition,
+        this.excelColumnDefinition,
         this.gridData,
         title + this.startDate + ' to ' + this.endDate
       );
@@ -50,6 +53,20 @@ export class PharmacyPeriodicReportComponent extends BaseFields {
 
   salesReportChange($event) {
     this.isSalesReport = $event?.target?.checked;
+    if (this.isSalesReport) {
+      const excluedColumns = ['availableOrder', 'prescribedDoctor'];
+      this.excelColumnDefinition = this.columnDefinition.filter(x => !(excluedColumns.indexOf(x.name) > -1));
+    } else {
+      this.excelColumnDefinition = this.columnDefinition;
+    }
+  }
+  drugLicenseReportChange($event) {
+    if (this.isDrugLicenseReport) {
+      const excluedColumns = ['availableOrder', 'vendorName'];
+      this.excelColumnDefinition = this.columnDefinition.filter(x => !(excluedColumns.indexOf(x.name) > -1));
+    } else {
+      this.excelColumnDefinition = this.columnDefinition;
+    }
   }
   private loadGrid() {
     if (!this.startDate) {
@@ -68,5 +85,23 @@ export class PharmacyPeriodicReportComponent extends BaseFields {
         this.columnDefinition = columns;
       })
     );
+  }
+  private filterColumnsByReportSettings() {
+    if (!this.isSalesReport && !this.isDrugLicenseReport) {
+      this.excelColumnDefinition = this.columnDefinition;
+      return;
+    }
+    if (this.isSalesReport) {
+      const salesExcluedColumns = ['availableOrder', 'prescribedDoctor'];
+      this.excelColumnDefinition = this.columnDefinition.filter(x => !(salesExcluedColumns.indexOf(x.name) > -1));
+    } else {
+      this.excelColumnDefinition = this.columnDefinition;
+    }
+    if (this.isDrugLicenseReport) {
+      const excluedColumns = ['availableOrder', 'vendorName'];
+      this.excelColumnDefinition = this.columnDefinition.filter(x => !(excluedColumns.indexOf(x.name) > -1));
+    } else {
+      this.excelColumnDefinition = this.columnDefinition;
+    }
   }
 }

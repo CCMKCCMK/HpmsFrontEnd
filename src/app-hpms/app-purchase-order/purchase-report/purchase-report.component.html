@@ -2,8 +2,9 @@
     <div class="clr-col-lg-12 clr-col-md-12 clr-col-12">
         <div class="card">
             <div class="card-header">
-                <clr-icon *ngIf="gridData.length > 0" shape="export" title="Export Report to Excel"
-                    (click)="exportToExcel()"></clr-icon>
+                <span *ngIf="gridData.length > 0" (click)="exportToExcel()">Export To Excel
+                    <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
+                </span>
             </div>
             <div class="card-block">
                 <div class="card-text">

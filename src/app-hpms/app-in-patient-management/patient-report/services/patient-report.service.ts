@@ -77,7 +77,7 @@ export class PatientReportService {
     });
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
-    excelConfig.title = 'View List of Patient ';
+    excelConfig.title = ['View List of Patient '];
     excelConfig.fileNameWithoutExtension = 'Patient Report';
     excelConfig.sheetName = 'Sheet Patient Report';
     return excelConfig;

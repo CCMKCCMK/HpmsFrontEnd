@@ -13,10 +13,13 @@ export class ExcelService {
     // Create workbook and worksheet
     const workbook = new Workbook();
     const worksheet = workbook.addWorksheet(excelConfig.sheetName);
-
     // Add Row and formatting
-    const titleRow = worksheet.addRow([excelConfig.title]);
-    titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true };
+    excelConfig.title?.forEach(rowItem => {
+      if (rowItem) {
+        const titleRow = worksheet.addRow([rowItem]);
+        titleRow.font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true };
+      }
+    });
     worksheet.addRow([]);
     const subTitleRow = worksheet.addRow(['Date : ' + this.fieldHelperService.formatDateValue(new Date())]);
     // Add Header Row

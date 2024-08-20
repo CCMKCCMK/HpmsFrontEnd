@@ -29,7 +29,7 @@ export class SalesReportService {
     });
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
-    excelConfig.title = title || 'Sales Report';
+    excelConfig.title = [title || 'Sales Report'];
     excelConfig.fileNameWithoutExtension = 'Sales Details';
     excelConfig.sheetName = 'Sheet Sales';
     return excelConfig;

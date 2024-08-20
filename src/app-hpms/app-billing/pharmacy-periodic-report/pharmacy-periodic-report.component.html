@@ -2,8 +2,9 @@
   <div class="clr-col-lg-12 clr-col-md-12 clr-col-12">
     <div class="card">
       <div class="card-header">
-        <clr-icon *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0" shape="export"
-          title="Export Report to Excel" (click)="exportToExcel()"></clr-icon>
+        <span *ngIf="gridData.length > 0" (click)="exportToExcel()">Export To Excel
+          <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
+        </span>
       </div>
       <div class="card-block">
         <div class="card-text">
@@ -16,13 +17,20 @@
               <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'End Date'" [selectedDate]="endDate"
                 (dateChange)="endDateChange($event)"></hpms-custom-date-picker>
             </div>
-            <div class="clr-col-md-3">
+            <div class="clr-col-md-2">
               <clr-toggle-wrapper>
                 <input type="checkbox" clrToggle name="isSalesReport" (change)="salesReportChange($event)" />
                 <label>Is Sales Report</label>
               </clr-toggle-wrapper>
             </div>
-            <div class="clr-col-md-3">
+            <div class="clr-col-md-2">
+              <clr-toggle-wrapper>
+                <input type="checkbox" clrToggle name="isDrugLicenseReport"
+                  (change)="drugLicenseReportChange($event)" />
+                <label>Is Drug License</label>
+              </clr-toggle-wrapper>
+            </div>
+            <div class="clr-col-md-2">
               <button class="btn btn-primary search-button-margin" (click)="searchClick()">
                 <clr-icon shape="search"></clr-icon> Search
               </button>

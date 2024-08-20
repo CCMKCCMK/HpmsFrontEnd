@@ -91,7 +91,7 @@ export class DischargeBillMasterService {
     });
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
-    excelConfig.title = title || 'View Patient Discharge Bill';
+    excelConfig.title = [title || 'View Patient Discharge Bill'];
     excelConfig.fileNameWithoutExtension = 'Patient Discharge Bill';
     excelConfig.sheetName = 'Discharge Bill';
     return excelConfig;

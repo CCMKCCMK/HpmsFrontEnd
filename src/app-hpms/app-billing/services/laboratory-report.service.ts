@@ -56,7 +56,7 @@ export class LaboratoryReportService {
     });
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
-    excelConfig.title = 'View List of Medical Tests';
+    excelConfig.title = ['View List of Medical Tests'];
     excelConfig.fileNameWithoutExtension = 'Medical Tests';
     excelConfig.sheetName = 'Sheet Medical Report';
     return excelConfig;

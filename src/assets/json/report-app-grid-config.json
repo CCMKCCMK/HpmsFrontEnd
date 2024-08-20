@@ -310,7 +310,7 @@
       "disableSorting": false
     },
     {
-      "name": "VendorName",
+      "name": "vendorName",
       "displayName": "Vendor Name",
       "disableSorting": false
     },
