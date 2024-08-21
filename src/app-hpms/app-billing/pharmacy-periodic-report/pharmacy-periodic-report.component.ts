@@ -87,17 +87,13 @@ export class PharmacyPeriodicReportComponent extends BaseFields {
     );
   }
   private filterColumnsByReportSettings() {
-    if (!this.isSalesReport && !this.isDrugLicenseReport) {
-      this.excelColumnDefinition = this.columnDefinition;
-      return;
-    }
-    if (this.isSalesReport) {
+    if (this.isSalesReport && this.isDrugLicenseReport) {
+      const bothExcluedColumns = ['availableOrder', 'prescribedDoctor', 'vendorName'];
+      this.excelColumnDefinition = this.columnDefinition.filter(x => !(bothExcluedColumns.indexOf(x.name) > -1));
+    } else if (this.isSalesReport) {
       const salesExcluedColumns = ['availableOrder', 'prescribedDoctor'];
       this.excelColumnDefinition = this.columnDefinition.filter(x => !(salesExcluedColumns.indexOf(x.name) > -1));
-    } else {
-      this.excelColumnDefinition = this.columnDefinition;
-    }
-    if (this.isDrugLicenseReport) {
+    } else if (this.isDrugLicenseReport) {
       const excluedColumns = ['availableOrder', 'vendorName'];
       this.excelColumnDefinition = this.columnDefinition.filter(x => !(excluedColumns.indexOf(x.name) > -1));
     } else {
