@@ -130,6 +130,21 @@ export class HelperService {
     }
     return domainName;
   }
+  groupAndSum(arr, groupKey, sumKey) {
+    var result = [];
+    arr.reduce(function (res, value) {
+      if (!res[value[groupKey]]) {
+        const resultGroup = {};
+        resultGroup[groupKey] = value[groupKey];
+        resultGroup[sumKey] = 0;
+        res[value[groupKey]] = resultGroup;
+        result.push(res[value[groupKey]]);
+      }
+      res[value[groupKey]][sumKey] += value[sumKey];
+      return res;
+    }, {});
+    return result;
+  }
   get isSpecialUser(): boolean {
     const storageItem = this.getLocalStorage(StorageKey.IsRootUser);
     return Boolean(storageItem) && storageItem.toLowerCase() === 'true';

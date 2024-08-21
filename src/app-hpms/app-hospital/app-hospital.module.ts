@@ -11,7 +11,6 @@ import { LaboratoyHeaderComponent } from './headers/laboratoy-header/laboratoy-h
 import { PharmacyHeaderComponent } from './headers/pharmacy-header/pharmacy-header.component';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
 import { PatientLabTestBookingComponent } from './patient-lab-test-booking/patient-lab-test-booking.component';
 import { EditPatientLabTestBookingComponent } from './patient-lab-test-booking/edit-patient-lab-test-booking/edit-patient-lab-test-booking.component';
 import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
@@ -45,8 +44,7 @@ const components = [
   PharmacyHeaderComponent,
   PatientLabTestBookingComponent,
   EditPatientLabTestBookingComponent,
-  PatientLabTestBookingQueueComponent,
-  HpmsDatePipe
+  PatientLabTestBookingQueueComponent
 ];
 @NgModule({
   imports: modules,

@@ -61,6 +61,7 @@ export class PharmacyPeriodicReportComponent extends BaseFields {
     }
   }
   drugLicenseReportChange($event) {
+    this.isDrugLicenseReport = $event?.target?.checked;
     if (this.isDrugLicenseReport) {
       const excluedColumns = ['availableOrder', 'vendorName'];
       this.excelColumnDefinition = this.columnDefinition.filter(x => !(excluedColumns.indexOf(x.name) > -1));

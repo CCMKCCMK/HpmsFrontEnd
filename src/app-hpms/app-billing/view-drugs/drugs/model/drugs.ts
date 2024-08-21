@@ -14,6 +14,7 @@ export interface Drugs {
   dosagepower?: string | null;
   batchno: string;
   vendorid?: number;
+  vendorName?: string;
   movedMedicine?: number;
   taxIds?: number[];
   cGstPercent?: number;

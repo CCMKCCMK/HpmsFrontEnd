@@ -36,6 +36,7 @@ import { BillEntityTypeConfigComponent } from './view-bill-entity-type-config/bi
 import { TaxMasterComponent } from './tax-master/tax-master.component';
 import { EditTaxComponent } from './tax-master/edit-tax/edit-tax.component';
 import { ReturnMedicalBillComponent } from './return-medical-bill/return-medical-bill.component';
+import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
 const componentDec = [
   ViewDrugDosageComponent,
   ViewDrugFrequencyComponent,
@@ -66,10 +67,11 @@ const componentDec = [
   LaboratoryBillTemplateComponent,
   TaxMasterComponent,
   EditTaxComponent,
-  ReturnMedicalBillComponent
+  ReturnMedicalBillComponent,
+  HpmsDatePipe
 ];
 @NgModule({
-  declarations: componentDec,
+  declarations: [componentDec],
   exports: componentDec,
   imports: [
     CommonModule,
