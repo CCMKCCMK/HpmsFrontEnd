@@ -1,18 +1,18 @@
 <clr-tabs>
   <clr-tab>
     <button clrTabLink id="link1">Appointment View</button>
-    <clr-tab-content id="content1" *clrIfActive>
+    <clr-tab-content id="content1">
       <div class="clr-row">
         <div class="clr-col-md-12">
           <br />
-          <hpms-patient-booking-detail></hpms-patient-booking-detail>
+          <hpms-patient-booking-detail (onPatientListLoad)="onPatientListLoad($event)"></hpms-patient-booking-detail>
         </div>
       </div>
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink id="link1">Calender View</button>
-    <clr-tab-content id="content1" *clrIfActive>
+    <button clrTabLink id="link2">Calender View</button>
+    <clr-tab-content id="content2">
       <div class="clr-row">
         <div class="clr-col-md-12">
           <br />
@@ -80,8 +80,8 @@
                 </button>
               </div>
               <div class="card-text">
-                <hpms-grid *ngIf="columnDefinition.length > 0 && allPatientDetails && allPatientDetails.length > 0"
-                  [dataSource]="allPatientDetails" [enableEditContextMenu]="true"
+                <hpms-grid *ngIf="columnDefinition.length > 0 && allInPatientDetails && allInPatientDetails.length > 0"
+                  [dataSource]="allInPatientDetails" [enableEditContextMenu]="true"
                   (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition"
                   [contextMenuItems]="contextMenuItems">
                 </hpms-grid>

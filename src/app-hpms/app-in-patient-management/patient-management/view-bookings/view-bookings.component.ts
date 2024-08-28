@@ -26,6 +26,7 @@ import { DischargeBillValidationService } from './services/discharge-bill-valida
 })
 export class ViewBookingsComponent extends BaseFields implements OnInit {
   allPatientDetails: PatientBooking[] = [];
+  allInPatientDetails: PatientBooking[] = [];
   editPatient: PatientBooking = <PatientBooking>{};
   contextMenuItems = [];
   selectedAppointmentDate: string = '';
@@ -53,6 +54,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     // this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.bookingStatusList = this.bookingService.getBookingStatus(this.isInPatient);
     this.loadDefaults();
+    this.loadPatientBooking();
   }
   onGridRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
@@ -67,15 +69,30 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     return this.queryFilterAttribute === QueryFilterAttribute.appointmentDate ? this.filterValue : '';
   }
   loadPatientBooking() {
-    this.allPatientDetails = [];
     if (!this.filterValue) {
       return;
     }
+    if (this.isInPatient) {
+      this.allInPatientDetails = [];
+    } else {
+      this.allPatientDetails = [];
+    }
     this.bookingService.loadPatientList(this.queryFilterAttribute, this.filterValue, this.isInPatient).subscribe(response => {
       if (response) {
-        this.allPatientDetails = response as PatientBooking[];
+        const patientBookingList = response as PatientBooking[];
+        if (this.isInPatient) {
+          this.allInPatientDetails = patientBookingList;
+        } else {
+          this.allPatientDetails = patientBookingList;
+        }
       }
     });
+  }
+  onPatientListLoad($event: PatientBooking[]) {
+    if ($event?.length > 0) {
+      this.allPatientDetails = $event;
+      this.bookingView = BookingView.OP;
+    }
   }
   openDialog(isNew: boolean): void {
     if (isNew) {
@@ -151,7 +168,6 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     }
     this.searchList = filterList;
     this.defineGridConfig();
-    this.loadPatientBooking();
   }
   private OpenEvents() {
     this._openModalById = '';
@@ -239,8 +255,14 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   private updatePatientQueue() {
     this.editPatient.bookingstatus = this.selectedBookingStatusValue;
-    const itemIndex = this.allPatientDetails.findIndex(item => item.bookingid === this.editPatient?.bookingid);
-    this.allPatientDetails[itemIndex] = this.editPatient;
+    let itemIndex = -1;
+    if (this.isInPatient) {
+      itemIndex = this.allInPatientDetails.findIndex(item => item.bookingid === this.editPatient?.bookingid);
+      this.allInPatientDetails[itemIndex] = this.editPatient;
+    } else {
+      itemIndex = this.allPatientDetails.findIndex(item => item.bookingid === this.editPatient?.bookingid);
+      this.allPatientDetails[itemIndex] = this.editPatient;
+    }
     this.selectedBookingStatusValue = AppointmentStatus.Confirmed;
   }
   private defineGridConfig() {

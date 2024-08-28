@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { PatientBooking } from '../online-booking/models/patient-booking';
 import { PatientCardPrintHelperService } from '../../patient-registration/services/patient-card.service';
 import { BookingService } from '../services/booking.service';
@@ -17,6 +17,7 @@ import { PatientRegistrationService } from '../../patient-registration/services/
   providers: [BookingService, PatientCardPrintHelperService, DischargeBillValidationService]
 })
 export class PatientBookingDetailComponent extends BaseFields implements OnInit {
+  @Output() onPatientListLoad = new EventEmitter<PatientBooking[]>();
   allPatientDetails: PatientBooking[] = [];
   editPatient: PatientBooking = <PatientBooking>{};
   private queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
@@ -127,6 +128,7 @@ export class PatientBookingDetailComponent extends BaseFields implements OnInit 
       if (response) {
         this.allPatientDetails = response as PatientBooking[];
         this.editPatient = this.allPatientDetails[0];
+        this.onPatientListLoad.emit(this.allPatientDetails);
       }
     });
   }

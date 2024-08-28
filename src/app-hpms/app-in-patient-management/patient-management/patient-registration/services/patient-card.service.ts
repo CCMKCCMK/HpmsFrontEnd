@@ -63,7 +63,8 @@ export class PatientCardPrintHelperService {
     const thermalPrintData: ThermalPrintData = <ThermalPrintData>{
       header: <ThermalPrintHeader>{},
       footer: <ThermalPrintFooter>{},
-      thermalPrintBody: <ThermalPrintBody>{}
+      thermalPrintBody: <ThermalPrintBody>{},
+      thermalPrintBillDetails: {}
     };
     return this.hospitalManagementService.get(0).pipe(
       tap(header => {
@@ -80,30 +81,6 @@ export class PatientCardPrintHelperService {
           }
         ];
         thermalPrintData.thermalPrintBody.rows = [[name], ['Dr .' + doctorName], ['TOKEN # ' + token], [appointmentDate], [fee]];
-        // thermalPrintData.thermalPrintBody.printData = [
-        //   {
-        //     data: name,
-        //     bold: true,
-        //     alignment: 'left',
-        //     fontSize: 16,
-        //     isBarCodeText: false
-        //   },
-        //   {
-        //     data: 'TOKEN # ' + token,
-        //     bold: true,
-        //     alignment: 'left',
-        //     fontSize: 16,
-        //     isBarCodeText: false
-        //   },
-        //   {
-        //     data: appointmentDate,
-        //     bold: true,
-        //     alignment: 'left',
-        //     fontSize: 12,
-        //     isBarCodeText: false,
-        //     fontStyle: 'italic'
-        //   }
-        // ];
       }),
       map(() => {
         return thermalPrintData;
