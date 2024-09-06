@@ -14,6 +14,8 @@ import { PurchaseOrderService } from '../services/purchase-order.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PoDetailsModalResponse } from '../model/podetails-modal-response';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
+import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
+import { concatMap, filter } from 'rxjs/operators';
 @Component({
   selector: 'hpms-purchase-order-details-entry',
   templateUrl: './purchase-order-details-entry.component.html',
@@ -43,7 +45,8 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     private fieldHelperService: FieldHelperService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private purchaseOrderService: PurchaseOrderService,
-    private snackBarService: SnackBarService
+    private snackBarService: SnackBarService,
+    private confirmDialogService: ConfirmDialogService
   ) {}
 
   ngOnInit(): void {
@@ -112,8 +115,31 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     if (this.dataSource?.detailid > 0) {
       data['detailid'] = this.dataSource?.detailid;
     }
+    let confirmationMessageText = '';
+    if (data?.gstPercent === 0 && data?.gstValue === 0) {
+      confirmationMessageText = `CGST & SGST value is set to 0%.Do you still want to continue with 0%`;
+    }
+    if (data?.gstPercent > 0 && data?.gstValue === 0) {
+      confirmationMessageText = `CGST value is ${data?.gstPercent} ,SGST value is 0%.Do you still want to continue with 0% for SGST`;
+    }
+    if (data?.gstPercent === 0 && data?.gstValue > 0) {
+      confirmationMessageText = `SGST value is ${data?.gstPercent} ,CGST value is 0%.Do you still want to continue with 0% for CGST`;
+    }
     data.poid = this.dataSource?.poid;
-    this.purchaseOrderService.saveDetail(data).subscribe(data => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: data }));
+    if (!confirmationMessageText) {
+      this.savePoDetails(data).subscribe(() => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: data }));
+      return;
+    }
+    this.confirmDialogService
+      .confirmDialog('', confirmationMessageText)
+      .pipe(
+        filter(value => value),
+        concatMap(() => this.savePoDetails(data))
+      )
+      .subscribe(() => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: data }));
+  }
+  private savePoDetails(data: PurchaseOrderDetails) {
+    return this.purchaseOrderService.saveDetail(data);
   }
   private loadDefaults() {
     if (!this.isEdit) {

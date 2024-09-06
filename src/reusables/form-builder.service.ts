@@ -391,9 +391,9 @@ export class HpmsFormBuilderService {
       freecount: [''],
       discountpercent: [''],
       discountvalue: [''],
-      gstPercent: [''],
+      gstPercent: [0, [Validators.required]],
       totalPrice: [''],
-      gstValue: [''],
+      gstValue: [0, [Validators.required]],
       amount: ['']
     });
     return formGroup;

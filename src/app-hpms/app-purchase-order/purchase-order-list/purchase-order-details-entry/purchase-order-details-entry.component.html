@@ -192,8 +192,12 @@
             <label>CGST (%)</label>
         </div>
         <div class="clr-col-md-6">
-            <input placeholder="CGST (%)" type="number" formControlName="gstPercent"
+            <input placeholder="CGST (%)" type="number" min="0" formControlName="gstPercent"
                 (input)="calculateRowDataValues()" />
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['gstPercent'].valid && formGroup.controls['gstPercent'].touched">
+                {{ getErrorMessage() }}
+            </span>
         </div>
     </div>
     <div class="clr-row">
@@ -201,7 +205,12 @@
             <label>SGST (%)</label>
         </div>
         <div class="clr-col-md-6">
-            <input placeholder="SGST (%)" type="number" formControlName="gstValue" (input)="calculateRowDataValues()" />
+            <input placeholder="SGST (%)" type="number" min="0" formControlName="gstValue"
+                (input)="calculateRowDataValues()" />
+            <span class="required-validation"
+                *ngIf="!formGroup.controls['gstValue'].valid && formGroup.controls['gstValue'].touched">
+                {{ getErrorMessage() }}
+            </span>
         </div>
     </div>
     <div class="clr-row">

@@ -1,4 +1,4 @@
-<clr-modal [(clrModalOpen)]="showPopup" [clrModalClosable]="false">
+<clr-modal [(clrModalOpen)]="showPopup" [clrModalClosable]="false" style="position: absolute; z-index: 20000;">
   <h3 class="modal-title">{{ title }}</h3>
   <div class="modal-body" *ngIf="showPopup">
     <p>
