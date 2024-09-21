@@ -21,12 +21,12 @@ export class UserSettingsPreloaderService {
       return this.preLoadUserSettings();
     }
     this.clrearUserSession();
-    return of();
+
+    return of({});
   }
   preLoadUserSettings() {
     return this.screenPermissionValidatorService.initOnLoad().pipe(
       delay(500),
-      concatMap(() => this.appSettingsService.initApplicationSettings()),
       concatMap(() => this.instantNotificationSignalRService.initialize()),
       tap(() => {
         let redirectUrl = this.router?.url;

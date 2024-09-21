@@ -6,6 +6,7 @@ export class HeaderMenuService {
   protected _displayHeaderNav = new Subject<boolean>();
   setActiveRoute(routePath: string) {
     this._activeRoutePath.next(routePath);
+    this.displayHeaderNav(true);
   }
   displayHeaderNav(value: boolean) {
     this._displayHeaderNav.next(value);

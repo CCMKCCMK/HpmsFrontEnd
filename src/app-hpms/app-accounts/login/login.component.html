@@ -39,3 +39,27 @@
     </div>
   </div>
 </div>
+<div *ngIf="displayDemoUserCredentials">
+  <div class="clr-row">
+    <div class="clr-col-md-12" style="text-align: center;">
+      <i>Please use below demo details to play around HPMS system</i>
+    </div>
+  </div>
+  <table class="table table-compact">
+    <thead>
+      <tr>
+        <th>Admin User Credentials</th>
+        <th>Reception Credentials</th>
+        <th>Sales Credentials</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td *ngFor="let item of demoUserCredentials">
+          <span><strong>User Name :</strong>{{item.userName}}</span>,<span><strong>Password
+              :</strong>{{item.password}}</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

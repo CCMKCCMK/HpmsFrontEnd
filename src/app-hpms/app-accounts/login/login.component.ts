@@ -6,6 +6,11 @@ import { emailregex } from 'app-hpms/constants/App.Constants';
 import { UserLogin } from '../model/user-login';
 import { LoginService } from './services/login.service';
 import { UserSettingsPreloaderService } from '@shared/services/user-settings-pre-loader.service';
+import { AppSettingsService } from 'app-hpms/services/app-settings.service';
+import { DemoUserCredentials } from 'app-hpms/commons/model/demo-user-credentials';
+import { concatMap, delay } from 'rxjs/operators';
+import { ApplicationSettings } from 'app-hpms/commons/model/application-settings.model';
+import { ConfigService } from '@shared/services/config-service';
 
 @Component({
   selector: 'hpms-login',
@@ -18,16 +23,35 @@ export class LoginComponent implements OnInit {
   titleAlert = '';
   userLogin: UserLogin;
   param = { productName: environment.productName };
+  private _applicationSettings: ApplicationSettings;
   constructor(
     private formBuilder: UntypedFormBuilder,
     private loginService: LoginService,
     private languageService: LanguageService,
+    private configService: ConfigService,
+    private appSettingsService: AppSettingsService,
     private userSettingsPreloaderService: UserSettingsPreloaderService
   ) {}
 
   ngOnInit() {
-    this.userSettingsPreloaderService.init().subscribe();
+    this.configService
+      .initCustomConfigBeforeLogin()
+      .pipe(
+        delay(500),
+        concatMap(() => this.appSettingsService.initApplicationSettings()),
+        concatMap(() => this.userSettingsPreloaderService.init())
+      )
+      .subscribe(() => {
+        this._applicationSettings = this.appSettingsService?.applicationSettings;
+      });
     this.createForm();
+  }
+  get displayDemoUserCredentials(): boolean {
+    return this._applicationSettings?.displayDemoUserCredentials;
+  }
+
+  get demoUserCredentials(): DemoUserCredentials[] {
+    return this._applicationSettings?.demoUserCredentials;
   }
 
   createForm() {
@@ -74,7 +98,7 @@ export class LoginComponent implements OnInit {
     return this.languageService.translate('accounts.login.errMessage5');
   }
   get isValidForm() {
-    return this.formGroup.valid;
+    return this.formGroup?.valid;
   }
   onSubmit(userLogin: UserLogin) {
     if (!this.formGroup.valid) {

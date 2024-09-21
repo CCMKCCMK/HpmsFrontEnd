@@ -34,7 +34,7 @@ a {
   margin: 0 auto;
   width: 100%;
   max-width: 1140px;
-  min-height: calc(100vh - 2.5rem);
+  min-height: calc(100vh - 7rem);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -137,7 +137,7 @@ a {
   float: left;
 }
 .login .login-form label span {
-  color: #ff574e;
+  color: #00364d;
   padding-left: 2px;
 }
 .login .login-form input {
@@ -150,7 +150,7 @@ a {
   border-radius: 30px;
 }
 .login .login-form input:focus {
-  border-color: #ff574e;
+  border-color: #00364d;
 }
 .login .login-form button,
 .login .login-form [type='submit'] {

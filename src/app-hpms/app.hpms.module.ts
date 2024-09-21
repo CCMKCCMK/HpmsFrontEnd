@@ -65,6 +65,7 @@ registerLocaleData(locale);
   bootstrap: [AppComponent]
 })
 export class AppHpmsModule {}
+
 export function appInitializerFn(configService: ConfigService) {
   return () => {
     return configService.initCustomConfig();
