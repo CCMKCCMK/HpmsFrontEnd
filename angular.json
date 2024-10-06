@@ -31,6 +31,7 @@
               "node_modules/handsontable/dist/handsontable.full.css"
             ],
             "scripts": [
+              "node_modules/apexcharts/dist/apexcharts.min.js",
               "node_modules/jquery/dist/jquery.min.js",
               "node_modules/html2canvas/dist/html2canvas.min.js",
               "node_modules/@webcomponents/webcomponentsjs/custom-elements-es5-adapter.js",
