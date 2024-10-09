@@ -80,9 +80,9 @@ export class PoPaymentComponent extends BaseFields implements OnInit {
     }
     this.openDialog(true);
   }
-  loadHospitalBlocks() {
+  loadPayments() {
     this.allGridData = [];
-    this.purchaseOrderPaymentService.all(this._poId).subscribe(req => {
+    this.purchaseOrderPaymentService.all(this.poId).subscribe(req => {
       this.allGridData = req;
     });
   }
@@ -126,7 +126,7 @@ export class PoPaymentComponent extends BaseFields implements OnInit {
     });
   }
   private loadDefault() {
-    this.loadHospitalBlocks();
+    this.loadPayments();
   }
 
   private downloadFile() {

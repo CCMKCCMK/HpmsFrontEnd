@@ -1,7 +1,6 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search PO'" (searchClick)="searchItems($event)">
-    </hpms-filter-items>
+    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search PO'" (searchClick)="searchItems($event)"> </hpms-filter-items>
   </div>
 </div>
 <div class="clr-row">
@@ -19,21 +18,45 @@
       <div class="card-block">
         <div class="card-text">
           <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
-              [contextMenuItems]="contextMenuItems" [columns]="columnDefinition"> </hpms-grid>
+            <hpms-grid
+              (gridRowSelect)="onGridRowSelect($event)"
+              [dataSource]="allGridData"
+              [contextMenuItems]="contextMenuItems"
+              [columns]="columnDefinition"
+            >
+            </hpms-grid>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
-<hpms-sliding-modal *ngIf="displayModal" [modalId]="'purchaseOrder'" [displayModal]="displayModal"
-  [modalTitle]="'Purchase Order'" [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'purchaseOrder'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Purchase Order'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose($event)"
+>
   <hpms-purchase-order-entry [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-purchase-order-entry>
 </hpms-sliding-modal>
-<hpms-sliding-modal *ngIf="displayPoPayments" [modalId]="'purchaseOrder'" [displayModal]="displayPoPayments"
-  [modalTitle]="'Purchase Order Payment Details'" [cancelText]="'Close'" [modalSize]="'lg'"
-  (closeEdit)="onModalClose($event)">
-  <hpms-po-payment [vendorDetails]="vendorDetails" [purchaseOrderMaster]="editData" [poId]="editData.poid"
-    [discountAmount]="editData.discountvalue" [poAmount]="editData.subtotal"></hpms-po-payment>
+<hpms-sliding-modal
+  *ngIf="displayPoPayments"
+  [modalId]="'purchaseOrder'"
+  [displayModal]="displayPoPayments"
+  [modalTitle]="'Purchase Order Payment Details'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (closeEdit)="onModalClose($event)"
+>
+  <hpms-po-payment
+    *ngIf="displayPoPayments"
+    [poId]="editData.poid"
+    [vendorDetails]="vendorDetails"
+    [purchaseOrderMaster]="editData"
+    [discountAmount]="editData.discountvalue"
+    [poAmount]="editData.subtotal"
+  ></hpms-po-payment>
 </hpms-sliding-modal>
