@@ -481,6 +481,12 @@ export const ApiUrl = {
       all: 'inPatientSchedule/all',
       delete: 'inPatientSchedule/delete/'
     },
+    OutPatientSchedule: {
+      save: 'outPatientSchedule/save',
+      get: 'outPatientSchedule/get/',
+      all: 'outPatientSchedule/all',
+      delete: 'outPatientSchedule/delete/'
+    },
     PatientMtp: {
       save: 'InPatientMtp/save',
       get: 'InPatientMtp/get/',

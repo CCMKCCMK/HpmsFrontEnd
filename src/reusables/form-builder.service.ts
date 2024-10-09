@@ -518,6 +518,17 @@ export class HpmsFormBuilderService {
       predecitedbillamount: [''],
       finalbillamount: ['']
     });
+
+    return formGroup;
+  }
+  getOutPatientScheduleForm(): UntypedFormGroup {
+    const formGroup = this.formBuilder.group({
+      patientid: [''],
+      summary: [''],
+      nextVisit: [''],
+      remainderInDays: ['']
+    });
+
     return formGroup;
   }
   getInPatientMtpForm(): UntypedFormGroup {

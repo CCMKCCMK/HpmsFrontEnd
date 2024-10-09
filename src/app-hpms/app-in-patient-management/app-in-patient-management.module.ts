@@ -40,6 +40,8 @@ import { PatientAppointmentDetailService } from './patient-management/patient-ap
 import { PatientPeriodicReportComponent } from './patient-report/patient-periodic-report/patient-periodic-report.component';
 import { PatientReportByFilterComponent } from './patient-report/patient-report-by-filter/patient-report-by-filter.component';
 import { PatientBookingDetailComponent } from './patient-management/view-bookings/patient-booking-detail/patient-booking-detail.component';
+import { OutPatientScheduleComponent } from './out-patient-schedule/out-patient-schedule.component';
+import { EditOutPatientScheduleComponent } from './out-patient-schedule/edit-out-patient-schedule/edit-out-patient-schedule.component';
 
 const modules = [
   CommonModule,
@@ -87,7 +89,9 @@ const components = [
   PrescriptionTemplateComponent,
   PatientPeriodicReportComponent,
   PatientReportByFilterComponent,
-  PatientBookingDetailComponent
+  PatientBookingDetailComponent,
+  OutPatientScheduleComponent,
+  EditOutPatientScheduleComponent
 ];
 
 @NgModule({

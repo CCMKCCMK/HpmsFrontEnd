@@ -1,0 +1,38 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label> Next Visit Date</label>
+    </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="nextVisit"
+        [placeholder]="'Next Visit'"
+        [selectedDate]="selectedNextVisitDate"
+        (dateChange)="nextVistDateOnChange($event)"
+      >
+      </hpms-custom-date-picker>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Remainder In Days</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Remainder In Days" type="number" formControlName="remainderInDays" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Summary</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Summary" formControlName="summary"></textarea>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
+  </div>
+</form>

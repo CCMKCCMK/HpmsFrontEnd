@@ -1,29 +1,40 @@
 <div class="clr-row" *ngIf="!isDischarged">
-    <div class="clr-col-md-12">
-        <button (click)="openDialog(true)" class="btn btn-primary pull-right">
-            New Schedule
-            <clr-icon shape="plus"></clr-icon>
-        </button>
-    </div>
+  <div class="clr-col-md-12">
+    <button (click)="openDialog(true)" class="btn btn-primary pull-right">
+      New Schedule
+      <clr-icon shape="plus"></clr-icon>
+    </button>
+  </div>
 </div>
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <div class="card">
-            <div class="card-header">Manage Patient Schedule</div>
-            <div class="card-block">
-                <div class="card-text">
-                    <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-                        <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
-                            [enableEditContextMenu]="!isDischarged" [columns]="columnDefinition"> </hpms-grid>
-                    </div>
-                </div>
-            </div>
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-header">Manage Patient Schedule</div>
+      <div class="card-block">
+        <div class="card-text">
+          <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
+            <hpms-grid
+              (gridRowSelect)="onGridRowSelect($event)"
+              [dataSource]="allGridData"
+              [enableEditContextMenu]="!isDischarged"
+              [columns]="columnDefinition"
+            >
+            </hpms-grid>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>
-<hpms-sliding-modal *ngIf="displayModal" [modalId]="'ipSchedule'" [displayModal]="displayModal"
-    [modalTitle]="'In Patient Schedule'" [cancelText]="'Close'" [modalSize]="'lg'"
-    (onModalClose)="onModalClose($event)">
-    <hpms-edit-in-patient-schedule [dataSource]="editData" [patientId]="patientId" (closeEdit)="onModalClose($event)">
-    </hpms-edit-in-patient-schedule>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'ipSchedule'"
+  [displayModal]="displayModal"
+  [modalTitle]="'In Patient Schedule'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-edit-in-patient-schedule [dataSource]="editData" [bookingId]="bookingId" [patientId]="patientId" (closeEdit)="onModalClose($event)">
+  </hpms-edit-in-patient-schedule>
 </hpms-sliding-modal>

@@ -181,5 +181,25 @@
         "disableSorting": false
       }
     ]
+  },
+  "viewOutPatientSchedule": {
+    "columnConfig": [
+      {
+        "name": "nextVisit",
+        "displayName": "Next Visit",
+        "disableSorting": false,
+        "type": "date"
+      },
+      {
+        "name": "remainderInDays",
+        "displayName": "Remainder In Days",
+        "disableSorting": false
+      },
+      {
+        "name": "summary",
+        "displayName": "Summary",
+        "disableSorting": false
+      }
+    ]
   }
 }
