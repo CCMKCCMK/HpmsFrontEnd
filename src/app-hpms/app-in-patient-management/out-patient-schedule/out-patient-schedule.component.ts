@@ -68,7 +68,7 @@ export class OutPatientScheduleComponent extends BaseFields implements OnInit {
     });
   }
   private loadGrid() {
-    this.outPatientScheduleService.getAll(this.patientId).subscribe(response => {
+    this.outPatientScheduleService.getAll(this.patientId, this.bookingId).subscribe(response => {
       this.allGridData = Extension.isValidObject(response) ? response : undefined;
     });
   }

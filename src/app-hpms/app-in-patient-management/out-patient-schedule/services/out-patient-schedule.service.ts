@@ -28,8 +28,8 @@ export class OutPatientScheduleService {
       })
     );
   }
-  getAll(patientId: number): Observable<OutPatientSchedule[]> {
-    const url = `${ApiUrl.InPatient.OutPatientSchedule.all}/${patientId}`;
+  getAll(patientId: number, bookingId: number): Observable<OutPatientSchedule[]> {
+    const url = `${ApiUrl.InPatient.OutPatientSchedule.all}/${patientId}/${bookingId}`;
     return this.baseService.get<OutPatientSchedule[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);

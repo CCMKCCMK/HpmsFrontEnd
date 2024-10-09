@@ -3,15 +3,13 @@
     <button clrTabLink>Patient Details</button>
     <clr-tab-content *clrIfActive="true">
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-
         <div class="clr-row">
           <div class="clr-col-md-4">
             <label required>Name</label>
           </div>
           <div class="clr-col-md-8">
             <input placeholder="Name" type="text" formControlName="patientname" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -25,8 +23,7 @@
               <option value="-1">None</option>
               <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
             </select>
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['gender'].valid && formGroup.controls['gender'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['gender'].valid && formGroup.controls['gender'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -36,8 +33,14 @@
             <label required>Date of Birth</label>
           </div>
           <div class="clr-col-md-8">
-            <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="dob"
-              [placeholder]="'Date of Birth'" [selectedDate]="selectedDob" (dateChange)="dobChange($event)">
+            <hpms-custom-date-picker
+              [alloWTimeStamp]="false"
+              [isRequired]="true"
+              formControlName="dob"
+              [placeholder]="'Date of Birth'"
+              [selectedDate]="selectedDob"
+              (dateChange)="dobChange($event)"
+            >
             </hpms-custom-date-picker>
           </div>
         </div>
@@ -56,8 +59,10 @@
           </div>
           <div class="clr-col-md-8">
             <textarea placeholder="Patient Address" formControlName="patientaddress"></textarea>
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched">
+            <span
+              class="required-validation"
+              *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched"
+            >
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -68,8 +73,7 @@
           </div>
           <div class="clr-col-md-8">
             <input placeholder="Please enter valid 10 digit mobile number" type="text" formControlName="contact" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -80,8 +84,10 @@
           </div>
           <div class="clr-col-md-8">
             <input placeholder="Email" type="text" formControlName="patientemailid" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched">
+            <span
+              class="required-validation"
+              *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched"
+            >
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -99,14 +105,11 @@
             <label class="clr-sr-only">Password</label>
           </div>
           <div class="clr-col-md-8">
-            <input type="password" name="patientpassword" readonly placeholder="Password"
-              formControlName="patientPassword" />
+            <input type="password" name="patientpassword" readonly placeholder="Password" formControlName="patientPassword" />
           </div>
         </div>
         <div class="clr-row" *ngIf="isEditPatient">
-          <div class="clr-col-md-4">
-            Download Qr Code
-          </div>
+          <div class="clr-col-md-4">Download Qr Code</div>
           <div class="clr-col-md-8">
             <p>
               <span class="btn btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
@@ -119,35 +122,43 @@
         </div>
         <div class="clr-row">
           <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right">
-              <clr-icon shape="floppy"></clr-icon> Save
-            </button>
+            <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
           </div>
         </div>
       </form>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="patientId>0">
+  <clr-tab *ngIf="patientId > 0">
+    <button clrTabLink>Out Patient Schedule</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-out-patient-schedule [bookingId]="0" [patientId]="patientId"></hpms-out-patient-schedule>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab *ngIf="patientId > 0">
+    <button clrTabLink>In Patient Schedule</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-in-patient-schedule [bookingId]="0" [patientId]="patientId"></hpms-in-patient-schedule>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab *ngIf="patientId > 0">
     <button clrTabLink>Medical Bills</button>
     <clr-tab-content *clrIfActive>
-      <hpms-view-medical-bills [patientId]="patientId" [patientName]="patientName">
-      </hpms-view-medical-bills>
+      <hpms-view-medical-bills [patientId]="patientId" [patientName]="patientName"> </hpms-view-medical-bills>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="patientId>0">
+  <clr-tab *ngIf="patientId > 0">
     <button clrTabLink>Laboratory Bills</button>
     <clr-tab-content *clrIfActive>
-      <hpms-view-laboratory-bills [patientId]="patientId" [patientName]="patientName">
-      </hpms-view-laboratory-bills>
+      <hpms-view-laboratory-bills [patientId]="patientId" [patientName]="patientName"> </hpms-view-laboratory-bills>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="patientId>0">
+  <clr-tab *ngIf="patientId > 0">
     <button clrTabLink>Radiology Reports</button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-radiology [patientId]="patientId"></hpms-in-patient-radiology>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="patientId>0">
+  <clr-tab *ngIf="patientId > 0">
     <button clrTabLink>Admission(Ward & Bed)</button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bed-map [patientId]="patientId" [loadByPatientId]="true"></hpms-patient-bed-map>
