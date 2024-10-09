@@ -204,16 +204,16 @@ export class HelperService {
     let error = response?.error;
     // this.parseErrorMessageFrom(response);
     //If api is not available redirect the applciation to login page
-    if (error?.status === HttpStatusCodes.ServiceNotAvailable) {
+    if (error?.status === HttpStatusCodes.ServiceNotAvailable || response?.status === HttpStatusCodes.ServiceNotAvailable) {
       this.clearLocalStorage();
       window.location.href = '/#/login';
       return of({});
     }
-    if (error?.status === HttpStatusCodes.NotFound) {
+    if (response?.status === HttpStatusCodes.ServiceNotAvailable || error?.status === HttpStatusCodes.NotFound) {
       message = defaultValue;
     } else {
       const defaultError = ''; // 'Error while processing your request, please try again later.';
-      message = error?.error && error?.error?.message ? error.error.message : defaultError;
+      message = error ? error?.message : defaultError;
     }
     if (message) {
       this.snackBarService.errorNotification('', message);
