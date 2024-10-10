@@ -1,70 +1,80 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="loadForm">
-    <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button type="submit" [disabled]="allowSave" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> Save
-            </button>
-            <br />
-        </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" [disabled]="allowSave" class="btn btn-primary-outline pull-right">
+        <clr-icon shape="floppy"></clr-icon> Save
+      </button>
+      <br />
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label required>Bill Item</label>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-app-select-search [dataSource]="billEntityTypes" [defaultSelectedItem]="defaultSelectedEntityType"
-                [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }" [placeHolder]="'Select Entity'"
-                (OnSelectedItemChange)="OnSelectedEntityChange($event)">
-            </hpms-app-select-search>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label required>Bill Item</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label required>Quantity</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Quantity" min="1" type="number" formControlName="quantity"
-                (keyup)="calculateAmount()" />
-        </div>
+    <div class="clr-col-md-8">
+      <hpms-app-select-search
+        [dataSource]="billEntityTypes"
+        [defaultSelectedItem]="defaultSelectedEntityType"
+        [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }"
+        [placeHolder]="'Select Entity'"
+        (OnSelectedItemChange)="OnSelectedEntityChange($event)"
+      >
+      </hpms-app-select-search>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Price</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Price" readonly min="1" type="number" formControlName="price" />
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label required>Quantity</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Discount Amount</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Discount Amount" min="0" type="number" formControlName="discountAmount"
-                (keyup)="calculateAmount()" />
-        </div>
+    <div class="clr-col-md-8">
+      <input
+        placeholder="Quantity"
+        min="1"
+        type="number"
+        formControlName="quantity"
+        style="margin-top: 0.5rem"
+        (keyup)="calculateAmount()"
+      />
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Amount</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Amount" readonly type="number" formControlName="amount" />
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Price</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Paid Amount</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Paid Amount" min="0" type="number" formControlName="paidAmount" />
-        </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Price" readonly min="1" type="number" formControlName="price" />
     </div>
-    <div class="clr-row balance-txt-color" *ngIf="balanceAmountText">
-        <div class="clr-col-md-4">
-        </div>
-        <div class="clr-col-md-8">
-            <i><strong> {{balanceAmountText}}</strong></i>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Discount Amount</label>
     </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Discount Amount" min="0" type="number" formControlName="discountAmount" (keyup)="calculateAmount()" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Amount</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Amount" readonly type="number" formControlName="amount" />
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Paid Amount</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Paid Amount" min="0" type="number" formControlName="paidAmount" />
+    </div>
+  </div>
+  <div class="clr-row balance-txt-color" *ngIf="balanceAmountText">
+    <div class="clr-col-md-4"></div>
+    <div class="clr-col-md-8">
+      <i
+        ><strong> {{ balanceAmountText }}</strong></i
+      >
+    </div>
+  </div>
 </form>
