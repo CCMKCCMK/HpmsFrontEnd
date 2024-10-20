@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { of, Observable } from 'rxjs';
+import { of, Observable, throwError } from 'rxjs';
 import { SnackBarService } from './snack.bar.service';
 import { DatePipe } from '@angular/common';
 import { AppDateFormatt, HttpStatusCodes, PatientUserCredentails, StorageKey } from 'app-hpms/constants/App.Enums';
@@ -218,7 +218,10 @@ export class HelperService {
     if (message) {
       this.snackBarService.errorNotification('', message);
     }
-    return of({});
+    if (error?.status === HttpStatusCodes.NotFound) {
+      return of({});
+    }
+    return throwError(() => new Error(message));
   }
 
   // parseErrorMessageFrom(response: HttpErrorResponse): string | undefined {
