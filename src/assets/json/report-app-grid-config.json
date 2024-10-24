@@ -105,6 +105,17 @@
       "disableSorting": false
     },
     {
+      "name": "batchno",
+      "displayName": "Batch Number",
+      "disableSorting": false
+    },
+    {
+      "name": "orderDate",
+      "displayName": "Order Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
       "name": "expiryDate",
       "displayName": "Expiry Date",
       "type": "date",
@@ -113,11 +124,6 @@
     {
       "name": "sellingPrice",
       "displayName": "Selling Price",
-      "disableSorting": false
-    },
-    {
-      "name": "batchno",
-      "displayName": "Batch Number",
       "disableSorting": false
     },
     {
@@ -130,6 +136,17 @@
     {
       "name": "drugName",
       "displayName": "Drug Name",
+      "disableSorting": false
+    },
+    {
+      "name": "batchno",
+      "displayName": "Batch Number",
+      "disableSorting": false
+    },
+    {
+      "name": "orderDate",
+      "displayName": "Order Date",
+      "type": "date",
       "disableSorting": false
     },
     {
@@ -146,11 +163,6 @@
     {
       "name": "sellingPrice",
       "displayName": "Selling Price",
-      "disableSorting": false
-    },
-    {
-      "name": "batchno",
-      "displayName": "Batch Number",
       "disableSorting": false
     },
     {
@@ -176,6 +188,17 @@
       "disableSorting": false
     },
     {
+      "name": "batchno",
+      "displayName": "Batch Number",
+      "disableSorting": false
+    },
+    {
+      "name": "orderDate",
+      "displayName": "Order Date",
+      "type": "date",
+      "disableSorting": false
+    },
+    {
       "name": "vendorName",
       "displayName": "Vendor Name",
       "disableSorting": false
@@ -189,11 +212,6 @@
     {
       "name": "sellingPrice",
       "displayName": "Selling Price",
-      "disableSorting": false
-    },
-    {
-      "name": "batchno",
-      "displayName": "Batch Number",
       "disableSorting": false
     },
     {
@@ -375,6 +393,12 @@
     {
       "name": "orderId",
       "displayName": "Order Id",
+      "disableSorting": false
+    },
+    {
+      "name": "orderDate",
+      "displayName": "Order Date",
+      "type": "date",
       "disableSorting": false
     },
     {

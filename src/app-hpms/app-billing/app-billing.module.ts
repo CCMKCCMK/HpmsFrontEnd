@@ -21,7 +21,6 @@ import { MedicineExpiryReportComponent } from './medicine-expiry-report/medicine
 import { MedicineStockReportComponent } from './medicine-stock-report/medicine-stock-report.component';
 import { PharmacyPeriodicReportComponent } from './pharmacy-periodic-report/pharmacy-periodic-report.component';
 import { PharmacyRackReportComponent } from './pharmacy-rack-report/pharmacy-rack-report.component';
-import { SalesReportComponent } from './sales-report/sales-report.component';
 import { LaboratoryBillTemplateComponent } from './view-laboratory-bill-template/laboratory-bill-template/laboratory-bill-template.component';
 import { ViewLaboratoryBillTemplateComponent } from './view-laboratory-bill-template/view-laboratory-bill-template.component';
 import { MedicalBillTemplateComponent } from './view-medical-bill-template/medical-bill-template/medical-bill-template.component';
@@ -58,7 +57,6 @@ const componentDec = [
   MedicineStockReportComponent,
   PharmacyRackReportComponent,
   PurchaseReportComponent,
-  SalesReportComponent,
   LaboratortPeriodicReportComponent,
   MedicalTestReportComponent,
   ViewMedicalBillTemplateComponent,

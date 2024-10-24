@@ -87,8 +87,14 @@
           "disableSorting": false
         },
         {
-          "name": "vendorName",
-          "displayName": "Vendor Name",
+          "name": "batchno",
+          "displayName": "Batch Number",
+          "disableSorting": false
+        },
+        {
+          "name": "orderDate",
+          "displayName": "Order Date",
+          "type": "date",
           "disableSorting": false
         },
         {
@@ -110,6 +116,11 @@
         {
           "name": "sellingPrice",
           "displayName": "Selling Price",
+          "disableSorting": false
+        },
+        {
+          "name": "vendorName",
+          "displayName": "Vendor Name",
           "disableSorting": false
         },
         {

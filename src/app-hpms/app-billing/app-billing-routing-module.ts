@@ -8,7 +8,6 @@ import { ViewLaboratoryBillTemplateComponent } from './view-laboratory-bill-temp
 import { ViewMedicalBillTemplateComponent } from './view-medical-bill-template/view-medical-bill-template.component';
 import { MedicalBillComponent } from './view-medical-bills/medical-bill/medical-bill.component';
 import { LaboratoryBillComponent } from './view-laboratory-bills/laboratory-bill/laboratory-bill.component';
-import { SalesReportComponent } from './sales-report/sales-report.component';
 import { MedicineExpiryReportComponent } from './medicine-expiry-report/medicine-expiry-report.component';
 import { MedicineStockReportComponent } from './medicine-stock-report/medicine-stock-report.component';
 import { PharmacyPeriodicReportComponent } from './pharmacy-periodic-report/pharmacy-periodic-report.component';
@@ -41,7 +40,6 @@ export const BillingRouting: Routes = [
       { path: 'laboratoryBill/:id', component: LaboratoryBillComponent },
       { path: 'mBillTemplate', component: ViewMedicalBillTemplateComponent },
       { path: 'lBillTemplate', component: ViewLaboratoryBillTemplateComponent },
-      { path: 'salesReport', component: SalesReportComponent },
       { path: 'expiryReport', component: MedicineExpiryReportComponent },
       { path: 'stockReport', component: MedicineStockReportComponent },
       { path: 'editPharmacyStock', component: ViewDrugsComponent },
