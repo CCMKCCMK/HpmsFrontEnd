@@ -19,6 +19,7 @@ import { ViewBillEntityTypeConfigComponent } from './view-bill-entity-type-confi
 import { TaxMasterComponent } from './tax-master/tax-master.component';
 import { ReturnMedicalBillComponent } from './return-medical-bill/return-medical-bill.component';
 import { ViewDrugsComponent } from './view-drugs/view-drugs.component';
+import { DrugsComponent } from './view-drugs/drugs/drugs.component';
 export const BillingRouting: Routes = [
   {
     path: '',
@@ -42,7 +43,9 @@ export const BillingRouting: Routes = [
       { path: 'lBillTemplate', component: ViewLaboratoryBillTemplateComponent },
       { path: 'expiryReport', component: MedicineExpiryReportComponent },
       { path: 'stockReport', component: MedicineStockReportComponent },
+      { path: 'viewPharmacyPurchase', component: ViewDrugsComponent },
       { path: 'editPharmacyStock', component: ViewDrugsComponent },
+      { path: 'editMedicine/:id', component: DrugsComponent },
       { path: 'pharmacyReport', component: PharmacyPeriodicReportComponent },
       { path: 'pharmacyRackReport', component: PharmacyRackReportComponent },
       { path: 'labSalesReport', component: LaboratortPeriodicReportComponent },

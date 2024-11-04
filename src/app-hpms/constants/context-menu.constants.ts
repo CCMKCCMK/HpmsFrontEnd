@@ -26,6 +26,7 @@ export const ContextMenuConstants = {
     ThermalPrint: 'ThermalPrint',
     View_EditDischargeBill: 'View/Edit Discharge Bill',
     MoveMedicineToPharmacy: 'MoveMedicineToPharmacy',
+    UpdateStock: 'UpdateStock',
     ItemDetails: 'ItemDetails',
     PaymentDetails: 'PaymentDetails',
     WardDetails: 'WardDetails'

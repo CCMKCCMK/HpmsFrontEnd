@@ -1,9 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-      </button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
   </div>
   <div class="clr-row">
@@ -14,45 +12,65 @@
         <div class="clr-row">
           <div class="clr-col-md-4">
             <label>Medicine Name</label>
-            <input placeholder="Medicine Name" type="text" formControlName="drugName" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['drugName'].valid && formGroup.controls['drugName'].touched">
-              {{ getErrorMessage() }}
-            </span>
+            <hpms-app-select-search
+              [dataSource]="allMedicines"
+              [optionKeys]="{ textField: 'medicinename', valueField: 'medicinename' }"
+              [defaultSelectedItem]="selectedMedicine"
+              (OnSelectedItemChange)="OnSelectedMedicineChange($event)"
+            >
+            </hpms-app-select-search>
           </div>
           <div class="clr-col-md-4">
             <label>Order Date</label>
-            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" [alloWTimeStamp]="false"
-              formControlName="orderDate" [placeholder]="'Order Date'" [selectedDate]="selectedOrderDate"
-              (dateChange)="orderDateChange($event)"></hpms-custom-date-picker>
+            <hpms-custom-date-picker
+              [isRequired]="true"
+              [alloWTimeStamp]="false"
+              [alloWTimeStamp]="false"
+              formControlName="orderDate"
+              [placeholder]="'Order Date'"
+              [selectedDate]="selectedOrderDate"
+              (dateChange)="orderDateChange($event)"
+            ></hpms-custom-date-picker>
           </div>
           <div class="clr-col-md-4">
             <label>Manufactured Date</label>
-            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="manufactureDate"
-              [placeholder]="'Manufactured Date'" [selectedDate]="selectedManufacturingDate"
-              (dateChange)="manufacturedChange($event)"></hpms-custom-date-picker>
+            <hpms-custom-date-picker
+              [isRequired]="true"
+              [alloWTimeStamp]="false"
+              formControlName="manufactureDate"
+              [placeholder]="'Manufactured Date'"
+              [selectedDate]="selectedManufacturingDate"
+              (dateChange)="manufacturedChange($event)"
+            ></hpms-custom-date-picker>
           </div>
         </div>
         <div class="clr-row">
           <div class="clr-col-md-4">
             <label>Exipry Date</label>
-            <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="expiryDate"
-              [placeholder]="'Exipry Date'" [selectedDate]="selectedExpiryDate" (dateChange)="expiryDateChange($event)">
+            <hpms-custom-date-picker
+              [isRequired]="true"
+              [alloWTimeStamp]="false"
+              formControlName="expiryDate"
+              [placeholder]="'Exipry Date'"
+              [selectedDate]="selectedExpiryDate"
+              (dateChange)="expiryDateChange($event)"
+            >
             </hpms-custom-date-picker>
           </div>
           <div class="clr-col-md-4">
             <label>Purchase Price</label>
             <input placeholder="Purchase Price" type="text" formControlName="buyingPrice" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['buyingPrice'].valid && formGroup.controls['buyingPrice'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['buyingPrice'].valid && formGroup.controls['buyingPrice'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
           <div class="clr-col-md-4">
             <label>MRP</label>
             <input placeholder="MRP" type="text" formControlName="sellingPrice" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
+            <span
+              class="required-validation"
+              *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched"
+            >
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -61,32 +79,30 @@
           <div class="clr-col-md-4" *ngIf="!isEditItem">
             <label>Order Count</label>
             <input placeholder="Order Count" type="text" formControlName="availableOrder" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['availableOrder'].valid && formGroup.controls['availableOrder'].touched">
+            <span
+              class="required-validation"
+              *ngIf="!formGroup.controls['availableOrder'].valid && formGroup.controls['availableOrder'].touched"
+            >
               {{ getErrorMessage() }}
             </span>
           </div>
           <div class="clr-col-md-4" *ngIf="isEditItem">
-            <label title="Existing Order in store {{ existingOrder }}">Order Count <clr-icon *ngIf="existingOrder"
-                shape="briefcase">
-              </clr-icon> {{ existingOrder }}
+            <label title="Existing Order in store {{ existingOrder }}"
+              >Order Count <clr-icon *ngIf="existingOrder" shape="briefcase"> </clr-icon> {{ existingOrder }}
             </label>
             <input placeholder="Order Count" type="text" formControlName="newOrder" />
-
           </div>
           <div class="clr-col-md-4">
             <label>Rack Number</label>
             <input placeholder="Rack Number" type="text" formControlName="rackNumber" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['rackNumber'].valid && formGroup.controls['rackNumber'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['rackNumber'].valid && formGroup.controls['rackNumber'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
           <div class="clr-col-md-4">
             <label>Batch Number</label>
             <input placeholder="Batch Number" type="text" formControlName="batchno" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['batchno'].valid && formGroup.controls['batchno'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['batchno'].valid && formGroup.controls['batchno'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -97,23 +113,13 @@
       <fieldset class="form-fs-border">
         <legend class="form-fs-border">Vendor Details</legend>
         <div class="control-group">
-          <hpms-app-select-search [dataSource]="allVendors" [optionKeys]="vendorKeys"
-            [defaultSelectedItem]="selectedVendor" (OnSelectedItemChange)="OnSelectedVendorChange($event)">
+          <hpms-app-select-search
+            [dataSource]="allVendors"
+            [optionKeys]="vendorKeys"
+            [defaultSelectedItem]="selectedVendor"
+            (OnSelectedItemChange)="OnSelectedVendorChange($event)"
+          >
           </hpms-app-select-search>
-        </div>
-      </fieldset>
-      <fieldset class="form-fs-border tax-details">
-        <legend class="form-fs-border">Tax Details</legend>
-        <div class="control-group">
-          <div class="clr-row">
-            <div class="clr-col-md-12">
-              <label>Select Tax</label>
-              <hpms-app-select-search [dataSource]="allTaxDetails"
-                [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }" [defaultSelectedItem]="selectedTax"
-                [allowMultiSelect]="true" [placeHolder]="'Select Tax'" (OnSelectedItemChange)="onTaxChange($event)">
-              </hpms-app-select-search>
-            </div>
-          </div>
         </div>
       </fieldset>
     </div>

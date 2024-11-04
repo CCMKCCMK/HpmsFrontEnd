@@ -8,6 +8,8 @@ import { concatMap, filter } from 'rxjs/operators';
 import { SearchListDrugs } from 'app-hpms/constants/query-filter.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
+import { Router } from '@angular/router';
+import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 
 @Component({
   selector: 'hpms-view-drugs',
@@ -25,13 +27,16 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
   constructor(
     private drugsService: DrugsService,
     private confirmDialogService: ConfirmDialogService,
-    private hpmsContextMenuService: HpmsContextMenuService
+    private hpmsContextMenuService: HpmsContextMenuService,
+    private router: Router
   ) {
     super();
   }
 
   ngOnInit() {
-    this.contextMenuItems = this.hpmsContextMenuService.UpdateMedicineStock;
+    if (!this.isPharmachyStockManagement) {
+      this.contextMenuItems = this.hpmsContextMenuService.UpdateMedicineStock;
+    }
     this.loadDefaults();
   }
 
@@ -51,6 +56,10 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
         .subscribe(() => this.loadDrugs());
       return;
     }
+    if (selectedRow.action === DrugsConstants.action.edit) {
+      this.router.navigate(['billingHome/editMedicine', this.editDrug?.drugId]);
+      return;
+    }
     this.openDialog();
   }
   get displayModal() {
@@ -58,6 +67,9 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
   }
   get modalTitle(): string {
     return 'Edit ' + this.editDrug?.drugName + ' Quantity';
+  }
+  get isPharmachyStockManagement(): boolean {
+    return window.location?.href?.indexOf('viewPharmacyPurchase') > -1;
   }
   newQuantityChange($event) {
     if ($event?.target?.value) {
@@ -95,6 +107,9 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
   onModalClose() {
     this._displayModal = false;
     this.loadDrugs();
+  }
+  addNewStock() {
+    this.router.navigate(['billingHome/editMedicine', 0]);
   }
   private defineGridConfig() {
     this.drugsService.getGridSettings().subscribe(success => {

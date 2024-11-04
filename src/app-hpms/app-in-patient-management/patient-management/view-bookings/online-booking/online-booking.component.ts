@@ -202,7 +202,6 @@ export class OnlineBookingComponent implements OnInit {
     if (!this.formGroup.valid || !this.validFormControl) {
       return;
     }
-    let data = this.data;
     this.bookingService.savePatient(patientBooking).subscribe(savedData => {
       this.data = savedData;
       this.router.navigate(['patientHome/patientBooking', this.data.bookingid, this.isInPatient]);

@@ -60,7 +60,6 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   }
 
   onPatientNameChange($event) {
-    debugger;
     if ($event?.target?.value) {
       this.selectedPatientValue = $event?.target?.value;
     }

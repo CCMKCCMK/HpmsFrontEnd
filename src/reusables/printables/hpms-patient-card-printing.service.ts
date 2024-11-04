@@ -18,8 +18,6 @@ export class HpmsCardPrintingService {
         //Columns Array
         columns: documentColumns
       });
-      debugger;
-
       contentRow.push(doctCurrentRow);
     }
     const pdfDocument = {

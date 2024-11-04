@@ -6,14 +6,16 @@ export class HpmsFormBuilderService {
   constructor(private formBuilder: UntypedFormBuilder) {}
   getDrugForm(): UntypedFormGroup {
     const formGroup = this.formBuilder.group({
+      drugId: [0],
       drugName: ['', [Validators.required]],
       manufactureDate: ['', [Validators.required]],
       expiryDate: ['', [Validators.required]],
       orderDate: ['', [Validators.required]],
-      buyingPrice: ['', [Validators.required]],
-      sellingPrice: ['', [Validators.required]],
+      buyingPrice: [0, [Validators.required]],
+      sellingPrice: [0, [Validators.required]],
       availableOrder: [1],
       newOrder: [0],
+      vendorid: [0],
       rackNumber: ['', [Validators.required]],
       batchno: ['', [Validators.required]]
     });

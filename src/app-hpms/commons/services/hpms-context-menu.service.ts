@@ -275,7 +275,7 @@ export class HpmsContextMenuService {
       {
         text: 'Update Stock',
         title: 'Update Stock',
-        id: 'UpdateStock',
+        id: ContextMenuConstants.Ids.UpdateStock,
         icon: 'refresh'
       }
     ];

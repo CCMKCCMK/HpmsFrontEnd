@@ -55,6 +55,16 @@ export class DrugsService extends DataCacheHelper {
       })
     );
   }
+  loadMedicineById(id: number): Observable<Drugs> {
+    if (id === 0) {
+      return of(<Drugs>{});
+    }
+    return this.baseService.get<Drugs>(ApiUrl.getDrug + id).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);
+      })
+    );
+  }
   loadMedicinesFromMaster(): Observable<InvoiceDropDown[]> {
     if (this._medicineMasterList?.length > 0) {
       return of(this._medicineMasterList);

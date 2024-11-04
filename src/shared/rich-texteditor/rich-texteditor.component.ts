@@ -43,9 +43,7 @@ export class RichTexteditorComponent implements OnInit, OnDestroy {
     this.form = new FormGroup({
       editorContent: new FormControl({ value: '', disabled: false }, Validators.required())
     });
-    debugger;
     this.form?.valueChanges.subscribe(x => {
-      debugger;
       this.htmlOutput.emit(x['editorContent']);
     });
   }
