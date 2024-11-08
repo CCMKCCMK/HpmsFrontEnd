@@ -78,6 +78,11 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { preload: true }
   },
+  {
+    path: GlobalConstant.hpmsTermsConditions,
+    loadChildren: () => import('./app-terms-conditions/app-terms-conditions.module').then(m => m.AppTermsConditionsModule),
+    data: { preload: true }
+  },
   { path: 'notfound', component: PageNotFoundComponent },
   { path: '**', redirectTo: 'notfound' }
 ];

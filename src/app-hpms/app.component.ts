@@ -20,7 +20,8 @@ export class AppComponent implements OnDestroy {
   private _displayMenuSubscription: Subscription;
   private _isMenuVisible = new BehaviorSubject<boolean>(false);
   private isLoginScreen = true;
-  private loginRoute = 'login';
+  private topBarHiddenRoutes = ['login', 'termsAndCondition', 'privacyPolicy'];
+  private routeUrl: string;
   toolBarItems: RouteData[] = [];
   parentPath: string = '';
   constructor(
@@ -49,13 +50,14 @@ export class AppComponent implements OnDestroy {
     this._displayMenuSubscription?.unsubscribe();
   }
   get isLoggedIn() {
-    return this.helperService.hasActiveToken();
+    return this.helperService.hasActiveToken() && !this.hideMenusByRouteUrl;
   }
   get isMenuVisible$(): Observable<boolean> {
     return this._isMenuVisible.asObservable();
   }
   private initSiteLayoutMenuVisibility(routeUrl: string) {
-    this.userSettingsPreloaderService.init().subscribe(() => this.setMenuVisibilityBasedOnRouteURL(routeUrl));
+    this.routeUrl = routeUrl;
+    this.userSettingsPreloaderService.init().subscribe(() => this.setMenuVisibilityBasedOnRouteURL());
   }
 
   private subscribeSubMenus() {
@@ -64,16 +66,20 @@ export class AppComponent implements OnDestroy {
       this.toolBarItems = this.menuService.getModuleMenus(routePath);
     });
   }
-  private setMenuVisibilityBasedOnRouteURL(routeUrl: string) {
-    const rootRoutePath = routeUrl.startsWith('/') ? routeUrl.substring(1) : routeUrl;
-    if (rootRoutePath !== this.loginRoute) {
-      this.setMenuVisibilityTo(true);
-    } else {
+  private setMenuVisibilityBasedOnRouteURL() {
+    if (this.hideMenusByRouteUrl) {
       this.setMenuVisibilityTo(false);
+    } else {
+      this.setMenuVisibilityTo(true);
     }
   }
+  private get hideMenusByRouteUrl(): boolean {
+    const rootRoutePath = this.routeUrl?.startsWith('/') ? this.routeUrl?.substring(1) : this.routeUrl;
+    const pathUri = rootRoutePath?.substring(rootRoutePath.lastIndexOf('/') + 1);
+    return this.topBarHiddenRoutes.indexOf(pathUri) > -1;
+  }
   private checkForLoginScreen(url) {
-    this.isLoginScreen = url === GlobalConstant.DefaultRoute || url === GlobalConstant.DefaultRoute + this.loginRoute;
+    this.isLoginScreen = url === GlobalConstant.DefaultRoute || url === GlobalConstant.DefaultRoute + this.topBarHiddenRoutes[0];
   }
   private setMenuVisibilityTo(state: boolean) {
     this._isMenuVisible.next(state);

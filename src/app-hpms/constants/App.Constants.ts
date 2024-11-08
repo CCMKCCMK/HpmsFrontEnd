@@ -18,6 +18,7 @@ export const GlobalConstant = {
   hpmsInventory: 'hpmsInventory',
   hpmsWard: 'hpmsWard',
   hpmsPatientBill: 'hpmsPatientBill',
+  hpmsTermsConditions: 'hpmsTermsConditions',
   language: 'language'
 };
 
