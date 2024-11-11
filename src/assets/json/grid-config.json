@@ -432,11 +432,6 @@
           "name": "contact",
           "displayName": "Contact",
           "disableSorting": false
-        },
-        {
-          "name": "patientemailid",
-          "displayName": "Email",
-          "disableSorting": false
         }
       ]
     },

@@ -7,11 +7,12 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
-import { QrCodeConfig, RoutePaths } from 'app-hpms/constants/App.Enums';
+import { PatientIdTypes, QrCodeConfig, RoutePaths } from 'app-hpms/constants/App.Enums';
 import { PatientCardPrintHelperService } from './services/patient-card.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { HelperService } from '@shared/services/helper.service';
 import { PatientSaveResponse } from './model/patient-save-response.model';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 
 @Component({
   selector: 'hpms-patient-registration',
@@ -26,6 +27,10 @@ export class PatientRegistrationComponent implements OnInit {
   selectedDob: any;
   genderList: String[] = [];
   dateFieldConfig: DateFieldConfig;
+  imagePath: any;
+  imgURL: any;
+  selectedIdType: any;
+  idTypesMapping = PatientIdTypes;
   data: PatientRegistration = <PatientRegistration>{};
   @Input() set dataSource(value: any) {
     this.data = value;
@@ -38,7 +43,8 @@ export class PatientRegistrationComponent implements OnInit {
     private fieldHelperService: FieldHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private snackBarService: SnackBarService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientRegistration);
   }
@@ -56,9 +62,13 @@ export class PatientRegistrationComponent implements OnInit {
       this.calculateAge();
     }
     this.setFromattedDateOfBirth(selectedDob);
+    this.imgURL = this.data?.imageUrl ? this.data.imageUrl : '';
     this.formGroup.controls['patientaddress'].setValue(this.data?.patientaddress);
     this.formGroup.controls['contact'].setValue(this.data?.contact);
     this.formGroup.controls['customid'].setValue(this.data?.customid);
+    this.formGroup.controls['idProof'].setValue(this.data?.idProof);
+    this.selectedIdType = this.idTypes[this.data?.idType];
+    this.formGroup.controls['idType'].setValue(this.selectedIdType);
     const loginCredentials = this.helperService.getPatientLoginCredentials(this.data?.patientid, this.data?.patientname);
     this.setPatientLoginCredentails(loginCredentials?.username, loginCredentials?.password);
   }
@@ -77,12 +87,20 @@ export class PatientRegistrationComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
+  get idTypes() {
+    const idTypes = Object.values(PatientIdTypes).filter(x => typeof x === 'string');
+    return idTypes;
+  }
   onSubmit(data: PatientRegistration) {
     if (this.data !== undefined && this.data.patientid > 0) {
       data.patientid = this.data.patientid;
     }
     if (!this.formGroup.valid) {
       return;
+    }
+    data.idType = this.idTypesMapping[data.idType];
+    if (this.imgURL) {
+      data['imageUrl'] = this.imgURL;
     }
     this.patientRegistrationService.save(data).subscribe((res: PatientSaveResponse) => {
       if (res?.patientId > 0) {
@@ -95,10 +113,29 @@ export class PatientRegistrationComponent implements OnInit {
       this.closeEdit.emit(false);
     });
   }
-  isEditPatient(): boolean {
-    return this.data?.patientid > 0;
+  get isEditPatient(): boolean {
+    const isEdit = this.data?.patientid > 0;
+    return isEdit;
   }
 
+  preview(files) {
+    if (files.length === 0) {
+      return;
+    }
+
+    const mimeType = files[0].type;
+    if (mimeType.match(/image\/*/) == null) {
+      this.snackBarService.errorNotification('Id Proof', 'Only images are supported.');
+      return;
+    }
+
+    const reader = new FileReader();
+    this.imagePath = files;
+    reader.readAsDataURL(files[0]);
+    reader.onload = _event => {
+      this.imgURL = reader.result;
+    };
+  }
   dobChange($event) {
     if (this.formGroup?.controls) {
       this.setFromattedDateOfBirth($event);

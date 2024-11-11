@@ -1,3 +1,5 @@
+import { PatientIdTypes } from 'app-hpms/constants/App.Enums';
+
 export interface PatientRegistration {
   patientid: number;
   patientname: string;
@@ -12,5 +14,9 @@ export interface PatientRegistration {
   qrCodeContent: string;
   qrCodeBase64: string;
   customid: string;
-  patientPassword:string;
+  patientPassword: string;
+  idProof?: string;
+  idProofData?: any;
+  imageUrl?: string;
+  idType?: any;
 }

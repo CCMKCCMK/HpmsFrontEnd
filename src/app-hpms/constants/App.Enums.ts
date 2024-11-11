@@ -157,3 +157,12 @@ export enum UserActions {
   Edit = 'edit',
   Delete = 'delete'
 }
+export enum PatientIdTypes {
+  PAN,
+  VOTERSID,
+  AADHAR,
+  OFFICEIDCARD,
+  FAMILYCARD,
+  DRIVINGLICENSE,
+  PASSPORT
+}
