@@ -92,7 +92,7 @@ export class EditWardComponent implements OnInit {
     this.hospitalWardService.save(data).subscribe(wardId => {
       this.data.wardid = wardId;
       const maxBeds = this.formGroup?.controls['maxbeds']?.value;
-      this.router.navigate([
+      this.helperService.redirectToRouteWithParam([
         'hpmsWard/editBed',
         this.selectedBlock,
         this.selectedFloor,

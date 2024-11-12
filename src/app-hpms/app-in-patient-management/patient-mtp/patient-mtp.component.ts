@@ -9,6 +9,7 @@ import { SearchListPatientMtp } from 'app-hpms/constants/query-filter.constant';
 import { concatMap, filter } from 'rxjs/operators';
 import { Mtp } from './model/mtp.model';
 import { InPatientMtpService } from './services/in-patient-mtp.service';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-patient-mtp',
@@ -24,7 +25,8 @@ export class PatientMtpComponent extends BaseFields implements OnInit {
   constructor(
     private inPatientMtpService: InPatientMtpService,
     private excelService: ExcelService,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private helperService: HelperService
   ) {
     super();
   }
@@ -70,13 +72,8 @@ export class PatientMtpComponent extends BaseFields implements OnInit {
     });
   }
   openDialog(isNew): void {
-    this.displayModal = false;
-    if (isNew) {
-      this.editData = <Mtp>{};
-    }
-    setTimeout(() => {
-      this.displayModal = true;
-    }, 300);
+    const id = isNew ? 0 : this.editData?.mtpid;
+    this.helperService.redirectToRouteWithParam(['patientHome/patientMtpReports', id]);
   }
   onModalClose($event) {
     if ($event) {

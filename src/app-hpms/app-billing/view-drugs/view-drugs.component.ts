@@ -8,8 +8,7 @@ import { concatMap, filter } from 'rxjs/operators';
 import { SearchListDrugs } from 'app-hpms/constants/query-filter.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
-import { Router } from '@angular/router';
-import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-view-drugs',
@@ -28,7 +27,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
     private drugsService: DrugsService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private router: Router
+    private helperService: HelperService
   ) {
     super();
   }
@@ -57,7 +56,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
       return;
     }
     if (selectedRow.action === DrugsConstants.action.edit) {
-      this.router.navigate(['billingHome/editMedicine', this.editDrug?.drugId]);
+      this.helperService.redirectToRouteWithParam(['billingHome/editMedicine', this.editDrug?.drugId]);
       return;
     }
     this.openDialog();
@@ -109,7 +108,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
     this.loadDrugs();
   }
   addNewStock() {
-    this.router.navigate(['billingHome/editMedicine', 0]);
+    this.helperService.redirectToRouteWithParam(['billingHome/editMedicine', 0]);
   }
   private defineGridConfig() {
     this.drugsService.getGridSettings().subscribe(success => {

@@ -2,13 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { SelectModel } from 'app-hpms/commons/model/select.model';
-import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { Extension } from '@shared/extensions/extension';
 import { concatMap, filter, tap } from 'rxjs/operators';
 import { GridContextMenu } from '@shared/custom-controls/model/grid-contex-menu.model';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
-import { Router } from '@angular/router';
 import { PurchaseReceiptMasterConstant } from './constants/purchase-receipt-master.constant';
 import { PurchaseReceiptMaster } from './model/purchase-receipt-master.model';
 import { PurchaseReceiptEditDataService } from './services/purchase-receipt-edit-data.service';
@@ -16,6 +14,7 @@ import { PurchaseReceiptService } from './services/purchase-receipt.service';
 import { PurchaseOrderService } from '../purchase-order-list/services/purchase-order.service';
 import { VendorDetails } from '../vendor-management/model/vendor-details.model';
 import { VendorManagementService } from '../vendor-management/services/vendor-management.service';
+import { HelperService } from '@shared/services/helper.service';
 @Component({
   selector: 'hpms-purchase-Receipt-list',
   templateUrl: './purchase-Receipt-list.component.html',
@@ -37,7 +36,7 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     private purchaseOrderService: PurchaseOrderService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private router: Router,
+    private helperService: HelperService,
     private vendorManagementService: VendorManagementService,
     private purchaseReceiptEditDataService: PurchaseReceiptEditDataService
   ) {
@@ -59,7 +58,7 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     this.editData = selectedRow.data as PurchaseReceiptMaster;
     if (this.actionType === ContextMenuConstants.Ids.ItemDetails) {
       this.purchaseReceiptEditDataService.poMaster = this.editData;
-      this.router.navigate(['hpmsPurchase/purchaseReceipt', this.editData?.poid || 0, this.editData.vendorid]);
+      this.helperService.redirectToRouteWithParam(['hpmsPurchase/purchaseReceipt', this.editData?.poid || 0, this.editData.vendorid]);
       return;
     }
     if (selectedRow.action === PurchaseReceiptMasterConstant.action.delete) {

@@ -188,7 +188,7 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     this.editPrescription.allFrequency = response[1];
     this.patientAppointmentDetailService.doctorsPrescription = this.editPrescription;
     if (!this.fromBooking) {
-      this.router.navigate(['patientHome/prescription', this.editPrescription?.bookingid || 0]);
+      this.helperService.redirectToRouteWithParam(['patientHome/prescription', this.editPrescription?.bookingid || 0]);
     }
   }
 

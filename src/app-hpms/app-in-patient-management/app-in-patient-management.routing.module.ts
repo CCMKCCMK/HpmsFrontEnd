@@ -13,6 +13,7 @@ import { ViewPatientHistoryComponent } from './view-patient-history/view-patient
 import { PrescriptionComponent } from './prescription-management/view-prescriptions/prescription/prescription.component';
 import { PatientPeriodicReportComponent } from './patient-report/patient-periodic-report/patient-periodic-report.component';
 import { PatientReportByFilterComponent } from './patient-report/patient-report-by-filter/patient-report-by-filter.component';
+import { PatientMtpEditComponent } from './patient-mtp/patient-mtp-edit/patient-mtp-edit.component';
 
 export const HospitalRouting: Routes = [
   {
@@ -41,6 +42,7 @@ export const HospitalRouting: Routes = [
         component: PrescriptionComponent
       },
       { path: 'patientIntrimReport', component: PatientBillReportComponent },
+      { path: 'patientMtpReports/:id', component: PatientMtpEditComponent },
       { path: 'patientMtpReports', component: PatientMtpComponent },
       { path: 'prescriptionTemplate', component: ViewPrescriptionTemplateComponent },
       { path: 'reportByDate', component: PatientPeriodicReportComponent },

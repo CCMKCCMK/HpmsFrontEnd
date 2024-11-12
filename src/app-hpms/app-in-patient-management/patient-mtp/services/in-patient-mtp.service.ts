@@ -34,16 +34,14 @@ export class InPatientMtpService {
     );
   }
   get(id): Observable<Mtp> {
+    if (id === 0) {
+      return of(<Mtp>{});
+    }
     if (this._data) {
       return of(this._data);
     }
     const url = ApiUrl.InPatient.PatientMtp.get + id;
-    return this.baseService.get<Mtp>(url).pipe(
-      tap(response => (this._data = response)),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
-      })
-    );
+    return this.baseService.get<Mtp>(url).pipe(tap(response => (this._data = response)));
   }
   delete(id) {
     const url = ApiUrl.InPatient.PatientMtp.delete + id;

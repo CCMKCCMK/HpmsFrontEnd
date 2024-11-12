@@ -37,6 +37,9 @@ export class InventoryManagementService {
     );
   }
   get(id): Observable<InventoryManagement> {
+    if (id === 0) {
+      return of(<InventoryManagement>{});
+    }
     if (this._data) {
       return of(this._data);
     }

@@ -8,6 +8,8 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { HospitalLicense } from '../models/hospital-license.model';
 import { LicenseRegistrationService } from '../services/license-registration.service';
+import { ActivatedRoute } from '@angular/router';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-license-entries',
@@ -18,11 +20,6 @@ import { LicenseRegistrationService } from '../services/license-registration.ser
 export class LicenseEntriesComponent implements OnInit {
   formGroup: UntypedFormGroup;
   data: HospitalLicense = <HospitalLicense>{};
-  @Input() set dataSource(value: any) {
-    this.data = value;
-    this.ngOnInit();
-  }
-  @Output() closeEdit = new EventEmitter<boolean>();
   renewalDate: any;
   isRenewed: any;
   fileData: any;
@@ -33,14 +30,22 @@ export class LicenseEntriesComponent implements OnInit {
     private licenseRegistrationService: LicenseRegistrationService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private snackBarService: SnackBarService,
-    private fieldHelperServiced: FieldHelperService
+    private fieldHelperServiced: FieldHelperService,
+    private activatedRoute: ActivatedRoute,
+    private helperService: HelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.licenseHome);
   }
 
   ngOnInit() {
     this.createForm();
-    this.loadDefaults();
+    const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
+    this.licenseRegistrationService.get(id).subscribe(data => {
+      this.data = data;
+      if (id > 0) {
+        this.editDataForm();
+      }
+    });
   }
   editDataForm() {
     this.formGroup.controls['licensename'].setValue(this.data.licensename ? this.data.licensename : '');
@@ -68,17 +73,12 @@ export class LicenseEntriesComponent implements OnInit {
     }
     data.urlData = this.urlData;
     data.fileName = this.fileName;
-    this.licenseRegistrationService.save(data).subscribe(() => this.closeEdit.emit(true));
+    this.licenseRegistrationService.save(data).subscribe(() => this.helperService.redirectToRouteWithParam(['hpmsInventory/licenseHome']));
   }
   renewalDateChange($event) {
     this.renewalDate = $event;
     if (this.formGroup?.controls) {
       this.formGroup.controls['renewaldate'].setValue($event);
-    }
-  }
-  private loadDefaults() {
-    if (this.data && this.data.hpmlid > 0) {
-      this.editDataForm();
     }
   }
   chooseFile(files) {

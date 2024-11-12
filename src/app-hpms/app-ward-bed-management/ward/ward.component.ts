@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
@@ -7,7 +7,7 @@ import { Ward } from '../model/ward.model';
 import { HospitalWardService } from './services/hospital-ward.service';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
-import { Router } from '@angular/router';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-ward',
@@ -25,7 +25,7 @@ export class WardComponent extends BaseFields implements OnInit {
     private hospitalWardService: HospitalWardService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
-    private router: Router
+    private helperService: HelperService
   ) {
     super();
   }
@@ -55,7 +55,7 @@ export class WardComponent extends BaseFields implements OnInit {
         return;
       }
       case ContextMenuConstants.Ids.WardDetails:
-        this.router.navigate([
+        this.helperService.redirectToRouteWithParam([
           'hpmsWard/editBed',
           this.editItem?.blockId,
           this.editItem?.floorid,

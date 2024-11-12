@@ -14,7 +14,7 @@ import { QrScannerService } from '@shared/app-hpms-qr-code/services/qr-scanner.s
 import { QrScannerResult } from '@shared/app-hpms-qr-code/model/qr-scanner-result.model';
 import { PatientCardPrintHelperService } from './patient-registration/services/patient-card.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
-import { Router } from '@angular/router';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-patient-management',
@@ -35,7 +35,7 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   private _openScanner = false;
   private qrCodeScannerSearchType: QrCodeScannerType = QrCodeScannerType.PatientBooking;
   constructor(
-    private router: Router,
+    private helperService: HelperService,
     private patientRegistrationService: PatientRegistrationService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
@@ -83,10 +83,10 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   }
   openBookingDialog(isInPatient) {
     this.patientBooking = <PatientBooking>{ patientid: this.editPatient?.patientid };
-    this.router.navigate(['patientHome/patientBooking', this.editPatient?.patientid, isInPatient]);
+    this.helperService.redirectToRouteWithParam(['patientHome/patientBooking', this.editPatient?.patientid, isInPatient]);
   }
   openHistoryDialog() {
-    this.router.navigate(['patientHome/patientHistory/', this.editPatient?.patientid]);
+    this.helperService.redirectToRouteWithParam(['patientHome/patientHistory/', this.editPatient?.patientid]);
   }
   onModalClose($event) {
     this._modalId = '';

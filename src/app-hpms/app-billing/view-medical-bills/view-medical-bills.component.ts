@@ -19,6 +19,7 @@ import { PermissionService } from 'app-hpms/services/permission.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { Router } from '@angular/router';
 import { MedicalSalesDetailService } from './services/medical-sales-detail.service';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-view-medical-bills',
@@ -56,7 +57,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     private hpmsContextMenuService: HpmsContextMenuService,
     private medicalBillPrintHelperService: MedicalBillPrintHelperService,
     private permissionService: PermissionService,
-    private router: Router,
+    private helperService: HelperService,
     private medicalSalesDetailService: MedicalSalesDetailService
   ) {
     super();
@@ -164,7 +165,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
       .subscribe(() => {
         this._showBill = this.fromBooking;
         if (!this.fromBooking) {
-          this.router.navigate(['billingHome/medicalBilling', this.editItem?.billId || 0]);
+          this.helperService.redirectToRouteWithParam(['billingHome/medicalBilling', this.editItem?.billId || 0]);
         }
       });
   }

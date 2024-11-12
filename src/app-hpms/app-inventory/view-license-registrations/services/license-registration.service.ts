@@ -36,6 +36,9 @@ export class LicenseRegistrationService {
     );
   }
   get(id): Observable<HospitalLicense> {
+    if (id === 0) {
+      return of(<HospitalLicense>{});
+    }
     if (this._data) {
       return of(this._data);
     }

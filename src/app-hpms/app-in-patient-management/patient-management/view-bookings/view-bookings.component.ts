@@ -16,8 +16,8 @@ import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { PatientCardPrintHelperService } from '../patient-registration/services/patient-card.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { PatientAppointmentDetailService } from '../patient-appointment-detail.service';
-import { Router } from '@angular/router';
 import { DischargeBillValidationService } from './services/discharge-bill-validation.service';
+import { HelperService } from '@shared/services/helper.service';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
@@ -43,7 +43,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
-    private router: Router,
+    private helperService: HelperService,
     private patientAppointmentDetailService: PatientAppointmentDetailService,
     private dischargeBillValidationService: DischargeBillValidationService
   ) {
@@ -51,7 +51,6 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    // this.filterValue = this.fieldHelperService.formatDateValue(new Date());
     this.bookingStatusList = this.bookingService.getBookingStatus(this.isInPatient);
     this.loadDefaults();
     this.loadPatientBooking();
@@ -101,7 +100,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.editPatient.isInPatient = this.isInPatient;
     this.patientAppointmentDetailService.patientAppointmentData = this.editPatient;
     const routeParam = this.editPatient?.bookingid.toString();
-    this.router.navigate(['patientHome/patientBooking', routeParam, this.isInPatient]);
+    this.helperService.redirectToRouteWithParam(['patientHome/patientBooking', routeParam, this.isInPatient]);
   }
   bookingClick($event: HpmsCalendar) {
     this.selectedAppointmentDate = $event?.selectedDate;
@@ -212,7 +211,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   openHistoryDialog() {
     const routeParam = (this.paitentId || 0).toString();
-    this.router.navigate(['patientHome/patientHistory/', routeParam]);
+    this.helperService.redirectToRouteWithParam(['patientHome/patientHistory/', routeParam]);
   }
   private printToken() {
     this.patientCardPrintHelperService

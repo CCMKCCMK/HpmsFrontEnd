@@ -11,11 +11,11 @@ import { PurchaseOrderService } from './services/purchase-order.service';
 import { GridContextMenu } from '@shared/custom-controls/model/grid-contex-menu.model';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
-import { Router } from '@angular/router';
 import { PurchaseEditDataService } from './services/purchase-edit-data.service';
 import { SearchListPurchaseOrderReceipt } from 'app-hpms/constants/query-filter.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { VendorDetails } from '../vendor-management/model/vendor-details.model';
+import { HelperService } from '@shared/services/helper.service';
 @Component({
   selector: 'hpms-purchase-order-list',
   templateUrl: './purchase-order-list.component.html',
@@ -35,7 +35,7 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     private purchaseOrderService: PurchaseOrderService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private router: Router,
+    private helperService: HelperService,
     private purchaseEditDataService: PurchaseEditDataService,
     private vendorManagementService: VendorManagementService
   ) {
@@ -56,7 +56,7 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     this.editData = selectedRow.data as PurchaseOrderMaster;
     if (this.actionType === ContextMenuConstants.Ids.ItemDetails) {
       this.purchaseEditDataService.poMaster = this.editData;
-      this.router.navigate(['hpmsPurchase/purchaseOrder', this.editData?.poid || 0, this.editData.vendorid]);
+      this.helperService.redirectToRouteWithParam(['hpmsPurchase/purchaseOrder', this.editData?.poid || 0, this.editData.vendorid]);
       return;
     }
     if (selectedRow.action === PurchaseOrderMasterConstant.action.delete) {

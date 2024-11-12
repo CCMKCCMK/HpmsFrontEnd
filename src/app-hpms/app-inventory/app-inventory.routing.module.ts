@@ -4,6 +4,8 @@ import { InventoryHomeComponent } from './inventory-home/inventory-home.componen
 import { ViewLicenseRegistrationsComponent } from './view-license-registrations/view-license-registrations.component';
 import { ViewInventoryTypeComponent } from './view-inventory-type/view-inventory-type.component';
 import { ViewInventoryComponent } from './view-inventory/view-inventory.component';
+import { EditInventoryComponent } from './view-inventory/edit-inventory/edit-inventory.component';
+import { LicenseEntriesComponent } from './view-license-registrations/license-entries/license-entries.component';
 export const routeConfig: Routes = [
   {
     path: '',
@@ -15,8 +17,10 @@ export const routeConfig: Routes = [
         pathMatch: 'full'
       },
       { path: 'inventoryhome', component: ViewInventoryComponent },
+      { path: 'inventoryhome/:id', component: EditInventoryComponent },
       { path: 'inventoryType', component: ViewInventoryTypeComponent },
-      { path: 'licenseHome', component: ViewLicenseRegistrationsComponent }
+      { path: 'licenseHome', component: ViewLicenseRegistrationsComponent },
+      { path: 'licenseHome/:id', component: LicenseEntriesComponent }
     ]
   }
 ];

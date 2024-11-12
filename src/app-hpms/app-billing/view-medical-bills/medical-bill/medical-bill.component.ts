@@ -24,6 +24,7 @@ import { BaseTaxCalculatorService } from 'app-hpms/commons/services/base-tax-cal
 import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
 import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
 import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-medical-bill',
@@ -84,7 +85,7 @@ export class MedicalBillComponent implements OnInit {
     private medicalSalesDetailService: MedicalSalesDetailService,
     private baseTaxCalculatorService: BaseTaxCalculatorService,
     private doctorManagementService: DoctorManagementService,
-    private router: Router,
+    private helperService: HelperService,
     private appCustomSettingsService: AppCustomSettingsService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.medicalBilling);
@@ -302,7 +303,7 @@ export class MedicalBillComponent implements OnInit {
       .subscribe(() => {
         this._disableSaveOnSubmit = false;
         if (this._fromMedicalBill) {
-          this.router.navigate(['billingHome/medicalBilling']);
+          this.helperService.redirectToRouteWithParam(['billingHome/medicalBilling']);
         }
       });
   }

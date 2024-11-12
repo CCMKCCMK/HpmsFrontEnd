@@ -1,23 +1,25 @@
 <div class="clr-row">
-  <div class="clr-col-md-6">
-    <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Interim Bill Date'"
-      [selectedDate]="selectedAppointmentDate" (dateChange)="appointmentDateChange($event)">
+  <div class="clr-col-md-4">
+    <hpms-custom-date-picker
+      [isRequired]="true"
+      [placeholder]="'Interim Bill Date'"
+      [selectedDate]="selectedAppointmentDate"
+      (dateChange)="appointmentDateChange($event)"
+    >
     </hpms-custom-date-picker>
   </div>
-  <div class="clr-col-md-6">
-    <button (click)="searchItems()" class="btn btn-outline pull-right">
+  <div class="clr-col-md-2">
+    <button (click)="searchItems()" class="btn btn-outline">
       <clr-icon shape="search"></clr-icon>
     </button>
-    <button class="btn btn-primary pull-right" *ngIf="patientIntrimBillReport && patientIntrimBillReport.length > 0"
-      (click)="exportToExcel()">
+  </div>
+  <div class="clr-col-md-2" *ngIf="patientIntrimBillReport && patientIntrimBillReport.length > 0">
+    <button class="btn btn-primary" (click)="exportToExcel()">
       <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
     </button>
   </div>
-</div>
-<div class="clr-row" *ngIf="showAddBill">
-  <div class="clr-col-md-12">
-    <button class="btn btn-sm btn-primary-outline pull-right" (click)="addNewIntrimBill()">Add New Bill</button>
-
+  <div class="clr-col-md-4" *ngIf="showAddBill">
+    <button class="btn btn-primary-outline pull-right" (click)="addNewIntrimBill()">Add New Bill</button>
   </div>
 </div>
 <hr *ngIf="hasGridData" />
@@ -29,8 +31,7 @@
 <hr *ngIf="hasGridData" />
 <div class="clr-row" *ngIf="hasGridData">
   <div class="clr-col-md-12">
-    <hpms-grid [dataSource]="patientIntrimBillReport" [enableEditContextMenu]="false" [columns]="columnDefinition">
-    </hpms-grid>
+    <hpms-grid [dataSource]="patientIntrimBillReport" [enableEditContextMenu]="false" [columns]="columnDefinition"> </hpms-grid>
   </div>
 </div>
 
@@ -38,27 +39,41 @@
   <hr />
   <div class="clr-col-md-12">No records found</div>
 </div>
-<hpms-sliding-modal *ngIf="showNewBill" [modalId]="'intrimBillNew'" [displayModal]="showNewBill"
-  [modalTitle]="'New Interim Bill'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+<hpms-sliding-modal
+  *ngIf="showNewBill"
+  [modalId]="'intrimBillNew'"
+  [displayModal]="showNewBill"
+  [modalTitle]="'New Interim Bill'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <hpms-app-select-search [dataSource]="allPatients" [optionKeys]="{ textField: 'text', valueField: 'value' }"
-        [defaultSelectedItem]="selectedPatientValue" [placeHolder]="'Select Patient'"
-        (OnSelectedItemChange)="OnSelectedPatientChange($event)">
+      <hpms-app-select-search
+        [dataSource]="allPatients"
+        [optionKeys]="{ textField: 'text', valueField: 'value' }"
+        [defaultSelectedItem]="selectedPatientValue"
+        [placeHolder]="'Select Patient'"
+        (OnSelectedItemChange)="OnSelectedPatientChange($event)"
+      >
       </hpms-app-select-search>
     </div>
     <div class="clr-col-md-4">
       <input type="text" class="form-control" placeholder="Patient Name" (keyup)="onPatientNameChange($event)" />
     </div>
     <div class="clr-col-md-4">
-      <button type="button" class="btn btn-primary-outline btn-sm" (click)="displayBillDetail()">Go</button>
+      <button type="button" class="btn btn-primary-outline" (click)="displayBillDetail()">Go</button>
     </div>
   </div>
 
   <div class="clr-row" *ngIf="displayIntrimBillItems">
     <div class="clr-col-md-12">
-      <hpms-patient-bill-edit [patientId]="selectedPatientId" [bookingId]="0"
-        [appointmentDate]="billAppointmentDate"></hpms-patient-bill-edit>
+      <hpms-patient-bill-edit
+        [patientId]="selectedPatientId"
+        [bookingId]="0"
+        [appointmentDate]="billAppointmentDate"
+      ></hpms-patient-bill-edit>
     </div>
   </div>
 </hpms-sliding-modal>

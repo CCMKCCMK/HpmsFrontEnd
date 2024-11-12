@@ -15,6 +15,7 @@ import { forkJoin } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { MedicineMaster } from 'app-hpms/app-purchase-order/medicine-list/model/medicine-master.model';
 import { MedicineMasterService } from 'app-hpms/app-purchase-order/medicine-list/services/medicine-master.service';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-drugs',
@@ -53,7 +54,8 @@ export class DrugsComponent implements OnInit {
     private medicineMasterService: MedicineMasterService,
     private formBuilderService: HpmsFormBuilderService,
     private vendorManagementService: VendorManagementService,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private helperService: HelperService
   ) {}
 
   ngOnInit() {
@@ -129,8 +131,7 @@ export class DrugsComponent implements OnInit {
     this.drugsService.saveDrugs(drug).subscribe(medicineId => {
       this.data.drugId = medicineId;
       if (this.loadFromRoute) {
-        window.location.href = '/#/billingHome/editMedicine/' + medicineId;
-        window.location.reload();
+        this.helperService.reloadRouteByUrl('/#/billingHome/editMedicine/' + medicineId);
       } else {
         this.closeEdit.emit(true);
       }

@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
+import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import * as moment from 'moment';
 
 @Injectable()
 export class DischargeBillValidationService {
-  constructor(private snackBarService: SnackBarService, private router: Router) {}
+  constructor(private snackBarService: SnackBarService, private helperService: HelperService) {}
   validateDischargeDate(dischargeDate: string, appointmentDate: string): boolean {
     const isValidDate = this.isValidDate(dischargeDate, appointmentDate);
     if (!isValidDate) {
@@ -18,7 +18,7 @@ export class DischargeBillValidationService {
     return isValidDate;
   }
   redirectToDischargeBill(patientId: number, bookingId: number): void {
-    this.router.navigate(['hpmsPatientBill/patientDischargeBill', patientId, bookingId]);
+    this.helperService.redirectToRouteWithParam(['hpmsPatientBill/patientDischargeBill', patientId, bookingId]);
   }
   private isValidDate(dischargeDate: string, appointmentDate: string): boolean {
     if (!appointmentDate || !dischargeDate) {

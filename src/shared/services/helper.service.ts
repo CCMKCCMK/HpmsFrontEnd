@@ -77,9 +77,15 @@ export class HelperService {
     }
     return result;
   }
-
+  redirectToRouteWithParam(routeData: any) {
+    this.router.navigate(routeData);
+  }
   redirectToURL(url: string) {
     this.router.navigate([url]);
+  }
+  reloadRouteByUrl(urlToLoad: string) {
+    window.location.href = urlToLoad;
+    window.location.reload();
   }
   logOut(url: string) {
     this.redirectToURL(url);

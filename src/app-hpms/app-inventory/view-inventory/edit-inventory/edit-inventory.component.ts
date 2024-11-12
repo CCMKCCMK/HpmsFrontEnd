@@ -12,6 +12,8 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 import { forkJoin } from 'rxjs';
 import { InventoryManagement } from '../model/inventory-management.model';
 import { InventoryManagementService } from '../services/inventory-management.service';
+import { ActivatedRoute } from '@angular/router';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-edit-inventory',
@@ -22,11 +24,6 @@ import { InventoryManagementService } from '../services/inventory-management.ser
 export class EditInventoryComponent implements OnInit {
   formGroup: UntypedFormGroup;
   data: InventoryManagement = <InventoryManagement>{};
-  @Input() set dataSource(value: any) {
-    this.data = value;
-    this.ngOnInit();
-  }
-  @Output() closeEdit = new EventEmitter<boolean>();
   inventoryTypeList: InventoryType[] = [];
   vendorList: SelectModel[] = [];
   selectedVendor: number;
@@ -41,14 +38,23 @@ export class EditInventoryComponent implements OnInit {
     private inventoryManagementService: InventoryManagementService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private inventoryTypeService: InventoryTypeService,
-    private vendorManagementService: VendorManagementService
+    private vendorManagementService: VendorManagementService,
+    private activatedRoute: ActivatedRoute,
+    private helperService: HelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.inventoryHome);
   }
 
   ngOnInit() {
     this.createForm();
+    const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
     this.loadDefaults();
+    this.inventoryManagementService.get(id).subscribe(data => {
+      this.data = data;
+      if (id > 0) {
+        this.editDataForm();
+      }
+    });
   }
   editDataForm() {
     this.formGroup.controls['itemname'].setValue(this.data.itemname ? this.data.itemname : '');
@@ -87,7 +93,9 @@ export class EditInventoryComponent implements OnInit {
       data.faulteddate = null;
     }
     data.capturedImages = this.capturedImages || null;
-    this.inventoryManagementService.save(data).subscribe(() => this.closeEdit.emit(true));
+    this.inventoryManagementService
+      .save(data)
+      .subscribe(() => this.helperService.redirectToRouteWithParam(['hpmsInventory/inventoryhome']));
   }
   onSelectedVendor($event: SelectModel) {
     if ($event) {
@@ -128,9 +136,6 @@ export class EditInventoryComponent implements OnInit {
     forkJoin([this.inventoryTypeService.getAll(), this.vendorManagementService.getVendorList()]).subscribe(response => {
       this.inventoryTypeList = Extension.isValidObject(response[0]) ? response[0] : undefined;
       this.vendorList = Extension.isValidObject(response[1]) ? response[1] : undefined;
-      if (this.data && this.data.inventoryid > 0) {
-        this.editDataForm();
-      }
     });
   }
 }

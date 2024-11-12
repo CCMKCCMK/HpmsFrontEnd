@@ -13,8 +13,8 @@ import { tap } from 'rxjs/operators';
 import { Extension } from '@shared/extensions/extension';
 import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { Router } from '@angular/router';
 import { PurchaseEditDataService } from '../services/purchase-edit-data.service';
+import { HelperService } from '@shared/services/helper.service';
 @Component({
   selector: 'hpms-purchase-order-entry',
   templateUrl: './purchase-order-entry.component.html',
@@ -37,7 +37,7 @@ export class PurchaseOrderEntryComponent implements OnInit {
   }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
-    private router: Router,
+    private helperService: HelperService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private purchaseOrderService: PurchaseOrderService,
     private routeAccessPermissionService: RouteAccessPermissionService,
@@ -107,7 +107,7 @@ export class PurchaseOrderEntryComponent implements OnInit {
     }
   }
   private redirectToDetails() {
-    this.router.navigate(['hpmsPurchase/purchaseOrder', this.data?.poid || 0, this.selectedVendor]);
+    this.helperService.redirectToRouteWithParam(['hpmsPurchase/purchaseOrder', this.data?.poid || 0, this.selectedVendor]);
   }
   private loadDefaults() {
     this.loadVendors().subscribe(response => {

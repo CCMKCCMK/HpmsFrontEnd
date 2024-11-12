@@ -4,7 +4,7 @@ import { HelperService } from '@shared/services/helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { TextEditorReportConstants } from '../constants/text-editor-report.constant';
 import { RichTextReport } from '../model/rich-text-report.model';
@@ -21,6 +21,13 @@ export class TextEditorReportService {
         return this.helperService.catchHttpError(err, TextEditorReportConstants.message.error.allFetchError);
       })
     );
+  }
+  get(id: number): Observable<RichTextReport> {
+    if (id === 0) {
+      return of(<RichTextReport>{});
+    }
+    const url = ApiUrl.HospitalReports.RichTextReport.get + id;
+    return this.baseService.get<RichTextReport>(url);
   }
   all(queryFilterAttribute: QueryFilterAttribute, filterValue?: string): Observable<RichTextReport[]> {
     if (!filterValue) {

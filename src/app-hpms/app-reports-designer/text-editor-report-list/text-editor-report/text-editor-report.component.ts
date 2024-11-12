@@ -9,6 +9,8 @@ import { TextEditorReportTemplateService } from '../../services/text-editor-repo
 import { RichTextReport } from '../../model/rich-text-report.model';
 import { RichTextReportTemplate } from '../../model/rich-text-report-template.model';
 import { TextEditorPrintingService } from '../../services/text-editor-printing.service';
+import { ActivatedRoute } from '@angular/router';
+import { HelperService } from '@shared/services/helper.service';
 @Component({
   selector: 'hpms-text-editor-report',
   templateUrl: './text-editor-report.component.html',
@@ -26,7 +28,9 @@ export class TextEditorReportComponent implements OnInit {
   private _patientSignatureUrl = '';
   private _doctorSignatureUrl = '';
   private _displayEditor = false;
+  private fromRoute: boolean = false;
   @Input() set dataSource(value: any) {
+    this.fromRoute = false;
     this.data = value;
     this.ngOnInit();
   }
@@ -36,14 +40,25 @@ export class TextEditorReportComponent implements OnInit {
     private textEditorReportService: TextEditorReportService,
     private textEditorReportTemplateService: TextEditorReportTemplateService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private textEditorPrintingService: TextEditorPrintingService
+    private textEditorPrintingService: TextEditorPrintingService,
+    private activatedRoute: ActivatedRoute,
+    private helperService: HelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.textEditorReport);
   }
 
   ngOnInit() {
+    this.fromRoute = false;
+    const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
     this.createForm();
     this.loadDefaults();
+    this.textEditorReportService.get(id).subscribe(data => {
+      this.data = data;
+      if (id > 0) {
+        this.fromRoute = true;
+        this.editDataForm();
+      }
+    });
   }
   editDataForm() {
     this.displayEditor = true;
@@ -93,6 +108,10 @@ export class TextEditorReportComponent implements OnInit {
       data['doctorSignature'] = this._doctorSignatureUrl;
     }
     this.textEditorReportService.save(data).subscribe(() => {
+      if (this.fromRoute) {
+        this.helperService.redirectToRouteWithParam(['hpmsReportDesigner/textEditorReport']);
+        return;
+      }
       if (data?.rtid > 0) {
         this.closeEdit.emit(true);
         return;
@@ -154,8 +173,5 @@ export class TextEditorReportComponent implements OnInit {
     this.textEditorReportTemplateService.all().subscribe(data => {
       this.allTemplates = data;
     });
-    if (this.data && this.data.rtid > 0) {
-      this.editDataForm();
-    }
   }
 }

@@ -10,6 +10,7 @@ import { concatMap, filter } from 'rxjs/operators';
 import { LicenseRegistrationConstant } from './constants/license-registration.constant';
 import { HospitalLicense } from './models/hospital-license.model';
 import { LicenseRegistrationService } from './services/license-registration.service';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-view-license-registrations',
@@ -26,7 +27,8 @@ export class ViewLicenseRegistrationsComponent extends BaseFields implements OnI
     private licenseRegistrationService: LicenseRegistrationService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private snackBarService: SnackBarService
+    private snackBarService: SnackBarService,
+    private helperService: HelperService
   ) {
     super();
   }
@@ -63,13 +65,8 @@ export class ViewLicenseRegistrationsComponent extends BaseFields implements OnI
     this.openDialog(false);
   }
   openDialog(isNew): void {
-    this.displayModal = false;
-    if (isNew) {
-      this.editData = <HospitalLicense>{};
-    }
-    setTimeout(() => {
-      this.displayModal = true;
-    }, 300);
+    const id = isNew ? 0 : this.editData?.hpmlid;
+    this.helperService.redirectToRouteWithParam(['hpmsInventory/licenseHome', id]);
   }
   onModalClose($event) {
     if ($event) {

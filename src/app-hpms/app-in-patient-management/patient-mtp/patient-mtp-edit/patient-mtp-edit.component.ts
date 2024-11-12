@@ -8,6 +8,8 @@ import { Mtp } from '../model/mtp.model';
 import { InPatientMtpService } from '../services/in-patient-mtp.service';
 import { DoctorManagementService } from 'app-hpms/app-hospital/app-doctor/doctor-management/services/doctor-management.service';
 import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-master.model';
+import { ActivatedRoute } from '@angular/router';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-patient-mtp-edit',
@@ -15,30 +17,36 @@ import { DoctorsMaster } from 'app-hpms/app-hospital/app-doctor/model/doctors-ma
   styleUrls: ['./patient-mtp-edit.component.scss']
 })
 export class PatientMtpEditComponent implements OnInit {
+  @Input() set dataSource(value: any) {
+    this.data = value;
+    this.ngOnInit();
+  }
+  @Output() closeEdit = new EventEmitter<boolean>();
   selectedMtpDate: any;
   allDoctors: DoctorsMaster[] = [];
   medicalPracticenor: number;
   secondMedicalPracticenor: number;
   data: Mtp = <Mtp>{};
   formGroup: UntypedFormGroup;
-
-  @Input() set dataSource(value: any) {
-    this.data = value;
-    this.ngOnInit();
-  }
-  @Output() closeEdit = new EventEmitter<boolean>();
-
+  private fromRoute: boolean = false;
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private doctorManagementService: DoctorManagementService,
     private inPatientScheduleService: InPatientMtpService,
-    private routeAccessPermissionService: RouteAccessPermissionService
+    private routeAccessPermissionService: RouteAccessPermissionService,
+    private activatedRoute: ActivatedRoute,
+    private helperService: HelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.manageInPatientMtp);
   }
   ngOnInit() {
+    const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
+    this.fromRoute = id > 0;
     this.createForm();
-    this.loadDefaults();
+    this.inPatientScheduleService.get(id).subscribe(data => {
+      this.data = data;
+      this.loadDefaults();
+    });
   }
   editDataForm() {
     this.selectedMtpDate = this.data.dateofmtp ? new Date(this.data.dateofmtp) : undefined;
@@ -71,7 +79,9 @@ export class PatientMtpEditComponent implements OnInit {
     if (!this.formGroup.valid) {
       return;
     }
-    this.inPatientScheduleService.save(data).subscribe(() => this.closeEdit.emit(true));
+    this.inPatientScheduleService
+      .save(data)
+      .subscribe(() => this.helperService.redirectToRouteWithParam(['patientHome/patientMtpReports']));
   }
 
   private loadDefaults() {

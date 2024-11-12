@@ -204,7 +204,7 @@ export class OnlineBookingComponent implements OnInit {
     }
     this.bookingService.savePatient(patientBooking).subscribe(savedData => {
       this.data = savedData;
-      this.router.navigate(['patientHome/patientBooking', this.data.bookingid, this.isInPatient]);
+      this.helperService.redirectToRouteWithParam(['patientHome/patientBooking', this.data.bookingid, this.isInPatient]);
     });
   }
   redirectToDischargeBill() {

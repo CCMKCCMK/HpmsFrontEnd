@@ -8,6 +8,7 @@ import { RichTextReport } from '../model/rich-text-report.model';
 import { TextEditorReportConstants } from '../constants/text-editor-report.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { SearchRichTextReport } from 'app-hpms/constants/query-filter.constant';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-text-editor-report-list',
@@ -20,7 +21,11 @@ export class TextEditorReportListComponent extends BaseFields implements OnInit 
   allGridData: RichTextReport[] = [];
   editData: RichTextReport = <RichTextReport>{};
   displayModal = false;
-  constructor(private textEditorReportService: TextEditorReportService, private confirmDialogService: ConfirmDialogService) {
+  constructor(
+    private textEditorReportService: TextEditorReportService,
+    private helperService: HelperService,
+    private confirmDialogService: ConfirmDialogService
+  ) {
     super();
   }
 
@@ -53,13 +58,8 @@ export class TextEditorReportListComponent extends BaseFields implements OnInit 
   }
 
   openDialog(isNew): void {
-    this.displayModal = false;
-    if (isNew) {
-      this.editData = <RichTextReport>{};
-    }
-    setTimeout(() => {
-      this.displayModal = true;
-    }, 300);
+    const id = isNew ? 0 : this.editData?.rtid;
+    this.helperService.redirectToRouteWithParam(['hpmsReportDesigner/textEditorReport', id]);
   }
   onModalClose($event) {
     if ($event) {

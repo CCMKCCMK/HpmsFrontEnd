@@ -9,6 +9,7 @@ import { filter, concatMap } from 'rxjs/operators';
 import { InventoryConstant } from './constants/inventory.constant';
 import { InventoryManagement } from './model/inventory-management.model';
 import { InventoryManagementService } from './services/inventory-management.service';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-view-inventory',
@@ -25,7 +26,8 @@ export class ViewInventoryComponent extends BaseFields implements OnInit {
     private inventoryManagementService: InventoryManagementService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private snackBarService: SnackBarService
+    private snackBarService: SnackBarService,
+    private helperService: HelperService
   ) {
     super();
   }
@@ -62,13 +64,8 @@ export class ViewInventoryComponent extends BaseFields implements OnInit {
     this.openDialog(false);
   }
   openDialog(isNew): void {
-    this.displayModal = false;
-    if (isNew) {
-      this.editData = <InventoryManagement>{};
-    }
-    setTimeout(() => {
-      this.displayModal = true;
-    }, 300);
+    const id = isNew ? 0 : this.editData?.inventoryid;
+    this.helperService.redirectToRouteWithParam(['hpmsInventory/inventoryhome', id]);
   }
   onModalClose($event) {
     if ($event) {
