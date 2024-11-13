@@ -2,13 +2,13 @@ import { Observable, of } from 'rxjs';
 import { HelperService } from '@shared/services/helper.service';
 import { BaseService } from '@shared/services/base.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
-import { map, catchError, concatMap, tap } from 'rxjs/operators';
+import { map, catchError, concatMap, tap, filter } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { UserLogin } from 'app-hpms/app-accounts/model/user-login';
 import { LoginResponse } from 'app-hpms/app-accounts/model/LoginResponse';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { environment } from '@environments/environment';
-import { StorageKey } from 'app-hpms/constants/App.Enums';
+import { HttpStatusCodes, StorageKey } from 'app-hpms/constants/App.Enums';
 import { UserSettingsPreloaderService } from '@shared/services/user-settings-pre-loader.service';
 
 @Injectable()
@@ -84,11 +84,12 @@ export class LoginService {
         concatMap(() => this.userSettingsPreloaderService.preLoadUserSettings()),
         catchError(err => {
           loginError = true;
-          if (err?.status !== 0) {
+          if (err?.error?.code === HttpStatusCodes.InvalidPassword) {
             this.inValidAttemptCount++;
           }
+          const errorMessage = this.helperService.catchHttpError(err, '');
           this.userSettingsPreloaderService.clrearUserSession();
-          return this.helperService.catchHttpError(err, '');
+          return errorMessage;
         })
       )
       .subscribe();

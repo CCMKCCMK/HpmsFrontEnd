@@ -197,6 +197,7 @@ export class HelperService {
     localStorage.removeItem(StorageKey.UserName);
     localStorage.removeItem(StorageKey.GeneralSettings);
     localStorage.removeItem(GlobalConstant.accessToken);
+    this.userMenus = [];
     this._userName = '';
   }
 
@@ -222,26 +223,13 @@ export class HelperService {
       message = error ? error?.message : defaultError;
     }
     if (message) {
-      this.snackBarService.errorNotification('', message);
+      this.snackBarService.errorNotification('Error', message);
     }
     if (error?.status === HttpStatusCodes.NotFound) {
       return of({});
     }
     return throwError(() => new Error(message));
   }
-
-  // parseErrorMessageFrom(response: HttpErrorResponse): string | undefined {
-  //   if (response && response.error) {
-  //     let error = response.error;
-  //     if (typeof response.error === 'string') {
-  //       error = JSON.parse(response.error);
-  //     }
-  //     if (error && error.code && error.code !== 500 && error.message) {
-  //       return error.message;
-  //     }
-  //     return '';
-  //   }
-  // }
   getGenderList(): string[] {
     return ['Male', 'Female', 'Transgender'];
   }

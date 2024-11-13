@@ -68,7 +68,9 @@ export enum ConfirmDialogResponse {
 }
 export enum HttpStatusCodes {
   NotFound = 404,
-  ServiceNotAvailable = 0
+  ServiceNotAvailable = 0,
+  InvalidPassword = 3,
+  PreConditionFailed = 4
 }
 export enum RoutePaths {
   medicalBilling = 'medicalBilling',

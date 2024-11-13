@@ -1,5 +1,4 @@
 import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
-import { AppSettingsService } from 'app-hpms/services/app-settings.service';
 import { InstantNotificationSignalRService } from './instant-notification-signalR-service';
 import { delay, concatMap, tap } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
@@ -13,7 +12,6 @@ export class UserSettingsPreloaderService {
     private router: Router,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
     private screenPermissionValidatorService: ScreenPermissionValidatorService,
-    private appSettingsService: AppSettingsService,
     private helperService: HelperService
   ) {}
   init() {
@@ -40,9 +38,6 @@ export class UserSettingsPreloaderService {
   }
 
   clrearUserSession() {
-    if (this.router?.url?.indexOf('login') > -1) {
-      return;
-    }
     this.helperService.clearLocalStorage();
     this.instantNotificationSignalRService.stop();
     this.helperService.redirectToURL(GlobalConstant.loginRoute);

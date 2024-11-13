@@ -50,7 +50,7 @@ export class AppComponent implements OnDestroy {
     this._displayMenuSubscription?.unsubscribe();
   }
   get isLoggedIn() {
-    return this.helperService.hasActiveToken() && !this.hideMenusByRouteUrl;
+    return this.helperService.hasActiveToken() && this.helperService?.userMenus?.length > 0 && !this.hideMenusByRouteUrl;
   }
   get isMenuVisible$(): Observable<boolean> {
     return this._isMenuVisible.asObservable();
