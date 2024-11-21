@@ -4,7 +4,7 @@
       <div class="card-header">Manage Tax</div>
       <div class="card-block">
         <div class="card-title">
-          <button (click)="openTaxMasterDialog(true)" class="btn btn-primary pull-right">
+          <button (click)="openTaxMasterDialog(true)" class="btn btn-primary-outline pull-right">
             Add New
             <clr-icon shape="plus"></clr-icon>
           </button>
@@ -12,16 +12,22 @@
         <div class="card-text">
           <hpms-grid
             *ngIf="taxMasterColumnDefinition.length > 0 && allTaxMasterDetails && allTaxMasterDetails.length > 0"
-            (gridRowSelect)="onGridTaxMasterRowSelect($event)" [columns]="taxMasterColumnDefinition"
-            [dataSource]="allTaxMasterDetails">
+            (gridRowSelect)="onGridTaxMasterRowSelect($event)"
+            [columns]="taxMasterColumnDefinition"
+            [dataSource]="allTaxMasterDetails"
+          >
           </hpms-grid>
         </div>
       </div>
     </div>
   </div>
 </div>
-<hpms-sliding-modal [modalId]="'taxMaster'" [displayModal]="openEditTax" [modalTitle]="'Tax Edit'" [modalSize]="'lg'"
-  (onModalClose)="onTaxMasterModalClose($event)">
-  <hpms-edit-tax *ngIf="openEditTax" [dataSource]="taxMasterData"
-    (closeEdit)="onTaxMasterModalClose($event)"></hpms-edit-tax>
+<hpms-sliding-modal
+  [modalId]="'taxMaster'"
+  [displayModal]="openEditTax"
+  [modalTitle]="'Tax Edit'"
+  [modalSize]="'lg'"
+  (onModalClose)="onTaxMasterModalClose($event)"
+>
+  <hpms-edit-tax *ngIf="openEditTax" [dataSource]="taxMasterData" (closeEdit)="onTaxMasterModalClose($event)"></hpms-edit-tax>
 </hpms-sliding-modal>

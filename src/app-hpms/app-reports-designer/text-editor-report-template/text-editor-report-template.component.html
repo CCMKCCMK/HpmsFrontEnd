@@ -1,30 +1,33 @@
 <div class="clr-row" *ngIf="refreshReportTemplate">
   <div class="clr-col-md-11">
-    <hpms-app-select-search [dataSource]="refreshedTemplates" [defaultSelectedItem]="selectedTemplate"
-      [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }" [placeHolder]="'Select Template to edit'"
-      (OnSelectedItemChange)="OnSelectedTemplateChange($event)">
+    <hpms-app-select-search
+      [dataSource]="refreshedTemplates"
+      [defaultSelectedItem]="selectedTemplate"
+      [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
+      [placeHolder]="'Select Template to edit'"
+      (OnSelectedItemChange)="OnSelectedTemplateChange($event)"
+    >
     </hpms-app-select-search>
   </div>
   <div class="clr-col-md-1" *ngIf="refreshReportTemplate && hasSelectedTemplate">
-    <button type="button" (click)="deleteReportTemplate()" class="btn btn-danger-outline pull-right"><clr-icon
-        shape="trash"></clr-icon>
+    <button type="button" (click)="deleteReportTemplate()" class="btn btn-danger-outline pull-right">
+      <clr-icon shape="trash"></clr-icon>
     </button>
   </div>
 </div>
 
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <button type="button" (click)="newReportTemplate()" class="btn btn-primary-outline pull-right"><clr-icon
-        shape="plus"></clr-icon>
-      New Report Template</button>
+    <button type="button" (click)="newReportTemplate()" class="btn btn-primary-outline pull-right">
+      <clr-icon shape="plus"></clr-icon> New Report Template
+    </button>
   </div>
 </div>
 
 <div class="clr-row" *ngIf="refreshReportTemplate">
   <div class="clr-col-md-12">
     <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>
-        Save</button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
 
       <div class="clr-row">
         <div class="clr-col-md-4">
@@ -32,8 +35,7 @@
         </div>
         <div class="clr-col-md-8">
           <input size="40" placeholder="Template Name" type="text" formControlName="templatename" />
-          <span class="required-validation"
-            *ngIf="!formGroup.controls['templatename'].valid && formGroup.controls['templatename'].touched">
+          <span class="required-validation" *ngIf="!formGroup.controls['templatename'].valid && formGroup.controls['templatename'].touched">
             {{ getErrorMessage() }}
           </span>
         </div>

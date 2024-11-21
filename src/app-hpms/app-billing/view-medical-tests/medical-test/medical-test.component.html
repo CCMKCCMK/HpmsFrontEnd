@@ -7,8 +7,7 @@
           <div class="clr-col-md-4"><label>Test Name</label></div>
           <div class="clr-col-md-8">
             <input placeholder="Test Name" type="text" formControlName="testName" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['testName'].valid && formGroup.controls['testName'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['testName'].valid && formGroup.controls['testName'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -17,8 +16,7 @@
           <div class="clr-col-md-4"><label>Display Name</label></div>
           <div class="clr-col-md-8">
             <input placeholder="Display Name" type="text" formControlName="displayName" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['displayName'].valid && formGroup.controls['displayName'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['displayName'].valid && formGroup.controls['displayName'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -27,8 +25,10 @@
           <div class="clr-col-md-4"><label>Selling Price</label></div>
           <div class="clr-col-md-8">
             <input placeholder="Selling Price" type="text" formControlName="sellingPrice" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched">
+            <span
+              class="required-validation"
+              *ngIf="!formGroup.controls['sellingPrice'].valid && formGroup.controls['sellingPrice'].touched"
+            >
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -36,8 +36,7 @@
         <div class="clr-row" *ngIf="displayEditor">
           <div class="clr-col-md-4"><strong>Normal Value</strong></div>
           <div class="clr-col-md-8">
-            <hpms-rich-texteditor [htmlContent]="htmlContent"
-              (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
+            <hpms-rich-texteditor [htmlContent]="htmlContent" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
           </div>
         </div>
       </fieldset>
@@ -48,9 +47,14 @@
         <div class="control-group">
           <div class="clr-row">
             <div class="clr-col-md-12" *ngIf="allTaxDetails && allTaxDetails.length > 0">
-              <hpms-app-select-search [allowMultiSelect]="'true'" [dataSource]="allTaxDetails"
-                [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }" [defaultSelectedItem]="selectedTax"
-                [placeHolder]="'Select Tax'" (OnSelectedItemChange)="onTaxChange($event)">
+              <hpms-app-select-search
+                [allowMultiSelect]="'true'"
+                [dataSource]="allTaxDetails"
+                [optionKeys]="{ textField: 'taxName', valueField: 'taxId' }"
+                [defaultSelectedItem]="selectedTax"
+                [placeHolder]="'Select Tax'"
+                (OnSelectedItemChange)="onTaxChange($event)"
+              >
               </hpms-app-select-search>
             </div>
           </div>
@@ -60,9 +64,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon>Save
-      </button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>Save</button>
     </div>
   </div>
 </form>

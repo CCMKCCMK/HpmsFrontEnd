@@ -2,7 +2,8 @@
   <div class="clr-col-lg-12 clr-col-md-12 clr-col-12">
     <div class="card">
       <div class="card-header">
-        <span *ngIf="gridData && gridData.length > 0" (click)="exportToExcel()">Export To Excel
+        <span *ngIf="gridData && gridData.length > 0" (click)="exportToExcel()"
+          >Export To Excel
           <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
         </span>
       </div>
@@ -10,12 +11,20 @@
         <div class="card-text">
           <div class="clr-row">
             <div class="clr-col-md-3">
-              <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Start Date'" [selectedDate]="startDate"
-                (dateChange)="startDateChange($event)"></hpms-custom-date-picker>
+              <hpms-custom-date-picker
+                [alloWTimeStamp]="false"
+                [placeholder]="'Start Date'"
+                [selectedDate]="startDate"
+                (dateChange)="startDateChange($event)"
+              ></hpms-custom-date-picker>
             </div>
             <div class="clr-col-md-3">
-              <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'End Date'" [selectedDate]="endDate"
-                (dateChange)="endDateChange($event)"></hpms-custom-date-picker>
+              <hpms-custom-date-picker
+                [alloWTimeStamp]="false"
+                [placeholder]="'End Date'"
+                [selectedDate]="endDate"
+                (dateChange)="endDateChange($event)"
+              ></hpms-custom-date-picker>
             </div>
             <div class="clr-col-md-2">
               <clr-toggle-wrapper>
@@ -25,13 +34,12 @@
             </div>
             <div class="clr-col-md-2">
               <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="isDrugLicenseReport"
-                  (change)="drugLicenseReportChange($event)" />
+                <input type="checkbox" clrToggle name="isDrugLicenseReport" (change)="drugLicenseReportChange($event)" />
                 <label>Is Drug License</label>
               </clr-toggle-wrapper>
             </div>
             <div class="clr-col-md-2">
-              <button class="btn btn-primary search-button-margin" (click)="searchClick()">
+              <button class="btn btn-primary-outline search-button-margin" (click)="searchClick()">
                 <clr-icon shape="search"></clr-icon> Search
               </button>
             </div>
@@ -43,8 +51,12 @@
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-grid *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0" [enableEditContextMenu]="false"
-      [dataSource]="gridData" [columns]="columnDefinition">
+    <hpms-grid
+      *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
+      [enableEditContextMenu]="false"
+      [dataSource]="gridData"
+      [columns]="columnDefinition"
+    >
     </hpms-grid>
   </div>
 </div>

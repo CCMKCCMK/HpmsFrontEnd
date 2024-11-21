@@ -7,13 +7,16 @@
   <clr-dg-column *ngFor="let column of columns" [clrDgField]="column.name"> {{ column.displayName }}</clr-dg-column>
   <clr-dg-column> Actions </clr-dg-column>
   <clr-dg-row *clrDgItems="let data of dataSource">
-    <clr-dg-cell *ngFor="let column of columns">{{ data[column.name] | hpmsGridColumnFilter : column.type }}
-    </clr-dg-cell>
+    <clr-dg-cell *ngFor="let column of columns">{{ data[column.name] | hpmsGridColumnFilter : column.type }} </clr-dg-cell>
     <clr-dg-cell class="grid-action-column">
       <clr-button-group class="btn-sm btn-primary-outline">
-        <clr-button [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-sm btn-primary-outline'"
-          *ngFor="let menuItem of defaultContextMenus" title="{{ menuItem.text }}" [clrInMenu]="true"
-          (click)="rowActionClick(menuItem.id, data)">
+        <clr-button
+          [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-sm btn-primary-outline'"
+          *ngFor="let menuItem of defaultContextMenus"
+          title="{{ menuItem.text }}"
+          [clrInMenu]="true"
+          (click)="rowActionClick(menuItem.id, data)"
+        >
           <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }}
         </clr-button>
       </clr-button-group>

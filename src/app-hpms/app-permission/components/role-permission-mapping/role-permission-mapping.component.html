@@ -1,7 +1,6 @@
 <div class="clr-row">
   <div class="clr-col-md-8">
-    <hpms-app-select-search [dataSource]="roleList" [optionKeys]="optionKeys"
-      (OnSelectedItemChange)="OnSelectedItemChange($event)">
+    <hpms-app-select-search [dataSource]="roleList" [optionKeys]="optionKeys" (OnSelectedItemChange)="OnSelectedItemChange($event)">
     </hpms-app-select-search>
   </div>
   <div class="clr-col-md-4">
@@ -12,8 +11,14 @@
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12 menu-list-height" *ngIf="hasData">
-    <hpms-tree-list [sourceMatchKey]="'path'" [defaultMatchKey]="'routePath'" [displayKey]="'title'"
-      [selectionKey]="'isSelected'" [dataSource]="dataSource" [defaultSelectedMenus]="selectedMenusOnLoad"
-      (selectedItemChange)="selectedItemChange($event)"></hpms-tree-list>
+    <hpms-tree-list
+      [sourceMatchKey]="'path'"
+      [defaultMatchKey]="'routePath'"
+      [displayKey]="'title'"
+      [selectionKey]="'isSelected'"
+      [dataSource]="dataSource"
+      [defaultSelectedMenus]="selectedMenusOnLoad"
+      (selectedItemChange)="selectedItemChange($event)"
+    ></hpms-tree-list>
   </div>
 </div>

@@ -5,8 +5,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Name" type="text" formControlName="itemname" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['itemname'].valid && formGroup.controls['itemname'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['itemname'].valid && formGroup.controls['itemname'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -16,9 +15,14 @@
       <label required>Inventory Type</label>
     </div>
     <div class="clr-col-md-8">
-      <hpms-app-select-search *ngIf="inventoryTypeList && inventoryTypeList.length > 0" [dataSource]="inventoryTypeList"
-        [placeHolder]="'Inventory Type'" [optionKeys]="{ textField: 'name', valueField: 'ivytypeid' }"
-        [defaultSelectedItem]="selectedInventoryType" (OnSelectedItemChange)="onSelectedInventoryType($event)">
+      <hpms-app-select-search
+        *ngIf="inventoryTypeList && inventoryTypeList.length > 0"
+        [dataSource]="inventoryTypeList"
+        [placeHolder]="'Inventory Type'"
+        [optionKeys]="{ textField: 'name', valueField: 'ivytypeid' }"
+        [defaultSelectedItem]="selectedInventoryType"
+        (OnSelectedItemChange)="onSelectedInventoryType($event)"
+      >
       </hpms-app-select-search>
     </div>
   </div>
@@ -35,8 +39,14 @@
       <label required>Purchase Date</label>
     </div>
     <div class="clr-col-md-8">
-      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="manufacturigdate"
-        [placeholder]="'Purchase Date'" [selectedDate]="purchaseDate" (dateChange)="purchaseDateChange($event)">
+      <hpms-custom-date-picker
+        [alloWTimeStamp]="false"
+        [isRequired]="true"
+        formControlName="manufacturigdate"
+        [placeholder]="'Purchase Date'"
+        [selectedDate]="purchaseDate"
+        (dateChange)="purchaseDateChange($event)"
+      >
       </hpms-custom-date-picker>
     </div>
   </div>
@@ -51,7 +61,6 @@
   <div class="clr-row">
     <div class="clr-col-md-4">
       <label required>Guarrenty In No. of Months</label>
-
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Guarrenty In Year" type="number" formControlName="guarretyperiod" />
@@ -62,9 +71,14 @@
       <label required>Vendor</label>
     </div>
     <div class="clr-col-md-8">
-      <hpms-app-select-search *ngIf="vendorList && vendorList.length > 0" [dataSource]="vendorList"
-        [placeHolder]="'Vendor'" [optionKeys]="{ textField: 'text', valueField: 'value' }"
-        [defaultSelectedItem]="selectedVendor" (OnSelectedItemChange)="onSelectedVendor($event)">
+      <hpms-app-select-search
+        *ngIf="vendorList && vendorList.length > 0"
+        [dataSource]="vendorList"
+        [placeHolder]="'Vendor'"
+        [optionKeys]="{ textField: 'text', valueField: 'value' }"
+        [defaultSelectedItem]="selectedVendor"
+        (OnSelectedItemChange)="onSelectedVendor($event)"
+      >
       </hpms-app-select-search>
     </div>
   </div>
@@ -83,8 +97,14 @@
       <label>Faulted On</label>
     </div>
     <div class="clr-col-md-8">
-      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="faulteddate"
-        [placeholder]="'Faulted On'" [selectedDate]="faultedDate" (dateChange)="faultedDateChange($event)">
+      <hpms-custom-date-picker
+        [alloWTimeStamp]="false"
+        [isRequired]="true"
+        formControlName="faulteddate"
+        [placeholder]="'Faulted On'"
+        [selectedDate]="faultedDate"
+        (dateChange)="faultedDateChange($event)"
+      >
       </hpms-custom-date-picker>
     </div>
   </div>
@@ -93,7 +113,6 @@
       <label>Repair Solution</label>
     </div>
     <div class="clr-col-md-8">
-
       <textarea placeholder="Repair Solution" formControlName="repairsolution"></textarea>
     </div>
   </div>
@@ -106,9 +125,7 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-4">
-      Capture Files
-    </div>
+    <div class="clr-col-md-4">Capture Files</div>
     <div class="clr-col-md-8">
       <button type="button" class="btn btn-primary-outline scanner-margin" *ngIf="!allowCamera" (click)="openCamera()">
         <clr-icon shape="video-camera"></clr-icon>
@@ -117,15 +134,12 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <hpms-camera-file-upload [displayVideo]="allowCamera" (selectedItems)="onCaptureItems($event)">
-      </hpms-camera-file-upload>
+      <hpms-camera-file-upload [displayVideo]="allowCamera" (selectedItems)="onCaptureItems($event)"> </hpms-camera-file-upload>
     </div>
   </div>
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-      </button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
   </div>
 </form>

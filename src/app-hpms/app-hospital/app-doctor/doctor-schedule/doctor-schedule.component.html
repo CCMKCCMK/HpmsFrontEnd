@@ -1,12 +1,16 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-filter-items [alloWTimeStamp]="true" [filterList]="searchList" [filterTitle]="'Search Doctor Schedule'"
-      (searchClick)="searchClick($event)"></hpms-filter-items>
+    <hpms-filter-items
+      [alloWTimeStamp]="true"
+      [filterList]="searchList"
+      [filterTitle]="'Search Doctor Schedule'"
+      (searchClick)="searchClick($event)"
+    ></hpms-filter-items>
   </div>
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <button (click)="openDialog(true)" class="btn btn-primary pull-right">
+    <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
       New Schedule
       <clr-icon shape="plus"></clr-icon>
     </button>
@@ -19,15 +23,21 @@
       <div class="card-block">
         <div class="card-text">
           <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
-              [columns]="columnDefinition"> </hpms-grid>
+            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
-<hpms-sliding-modal *ngIf="displayModal" [modalId]="'doctorSchedule'" [displayModal]="displayModal"
-  [modalTitle]="'Doctor Schedule'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'doctorSchedule'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Doctor Schedule'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
   <hpms-edit-doctor-schedule [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-edit-doctor-schedule>
 </hpms-sliding-modal>

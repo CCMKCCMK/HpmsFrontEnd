@@ -1,102 +1,112 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Name & Address</label>
-        </div>
-        <div class="clr-col-md-8">
-            <textarea placeholder="Name & Address" formControlName="patientnameandaddress"></textarea>
-        </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Name & Address</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Date of Mtp</label>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-custom-date-picker [isRequired]="true" formControlName="dateofmtp" [placeholder]="'Date of Mtp'"
-                [selectedDate]="selectedMtpDate" (dateChange)="dateOfMtpOnChange($event)">
-            </hpms-custom-date-picker>
-        </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Name & Address" formControlName="patientnameandaddress"></textarea>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Medical Practitioner</label>
-        </div>
-        <div class="clr-col-md-8">
-            <select name="dsrid" [(ngModel)]="medicalPracticenor" formControlName="medicalpracticenor">
-                <option value="-1">None</option>
-                <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
-            </select>
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['medicalpracticenor'].valid && formGroup.controls['medicalpracticenor'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Date of Mtp</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Second opinion Doctor</label>
-        </div>
-        <div class="clr-col-md-8">
-            <select name="dsrid" [(ngModel)]="secondMedicalPracticenor" formControlName="secondopinionpracticenor">
-                <option value="-1">None</option>
-                <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
-            </select>
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['secondopinionpracticenor'].valid && formGroup.controls['secondopinionpracticenor'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="dateofmtp"
+        [placeholder]="'Date of Mtp'"
+        [selectedDate]="selectedMtpDate"
+        (dateChange)="dateOfMtpOnChange($event)"
+      >
+      </hpms-custom-date-picker>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label> Gestational age</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Gestational age" type="text" formControlName="gestationalge" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['gestationalge'].valid && formGroup.controls['gestationalge'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Medical Practitioner</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label> Name of Scan Center</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Name of Scan Center" type="text" formControlName="nameofscancenter" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['nameofscancenter'].valid && formGroup.controls['nameofscancenter'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+    <div class="clr-col-md-8">
+      <select name="dsrid" [(ngModel)]="medicalPracticenor" formControlName="medicalpracticenor">
+        <option value="-1">None</option>
+        <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
+      </select>
+      <span
+        class="required-validation"
+        *ngIf="!formGroup.controls['medicalpracticenor'].valid && formGroup.controls['medicalpracticenor'].touched"
+      >
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label> Number of Living Child</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Number of Living Child" type="number" formControlName="nooflivingchild" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['nooflivingchild'].valid && formGroup.controls['nooflivingchild'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Second opinion Doctor</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Reason For Mtp</label>
-        </div>
-        <div class="clr-col-md-8">
-            <textarea placeholder="Reason For Mtp" formControlName="reasonformtp"></textarea>
-        </div>
+    <div class="clr-col-md-8">
+      <select name="dsrid" [(ngModel)]="secondMedicalPracticenor" formControlName="secondopinionpracticenor">
+        <option value="-1">None</option>
+        <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
+      </select>
+      <span
+        class="required-validation"
+        *ngIf="!formGroup.controls['secondopinionpracticenor'].valid && formGroup.controls['secondopinionpracticenor'].touched"
+      >
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> Save
-            </button>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label> Gestational age</label>
     </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Gestational age" type="text" formControlName="gestationalge" />
+      <span class="required-validation" *ngIf="!formGroup.controls['gestationalge'].valid && formGroup.controls['gestationalge'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label> Name of Scan Center</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Name of Scan Center" type="text" formControlName="nameofscancenter" />
+      <span
+        class="required-validation"
+        *ngIf="!formGroup.controls['nameofscancenter'].valid && formGroup.controls['nameofscancenter'].touched"
+      >
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label> Number of Living Child</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Number of Living Child" type="number" formControlName="nooflivingchild" />
+      <span
+        class="required-validation"
+        *ngIf="!formGroup.controls['nooflivingchild'].valid && formGroup.controls['nooflivingchild'].touched"
+      >
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Reason For Mtp</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Reason For Mtp" formControlName="reasonformtp"></textarea>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
+  </div>
 </form>
 <br />

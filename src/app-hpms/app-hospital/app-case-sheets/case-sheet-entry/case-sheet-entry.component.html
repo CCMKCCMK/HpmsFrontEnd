@@ -5,15 +5,18 @@
         <button clrTabLink>Single Entry</button>
         <clr-tab-content *clrIfActive>
           <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-
             <div class="clr-row">
               <div class="clr-col-md-4">
                 <label for="fname">Patient</label>
               </div>
               <div class="clr-col-md-8">
-                <hpms-app-select-search [dataSource]="allPatients"
-                  [optionKeys]="{ textField: 'text', valueField: 'value' }" [defaultSelectedItem]="selectedPatientValue"
-                  [placeHolder]="'Select Patient'" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
+                <hpms-app-select-search
+                  [dataSource]="allPatients"
+                  [optionKeys]="{ textField: 'text', valueField: 'value' }"
+                  [defaultSelectedItem]="selectedPatientValue"
+                  [placeHolder]="'Select Patient'"
+                  (OnSelectedItemChange)="OnSelectedPatientChange($event)"
+                >
                 </hpms-app-select-search>
               </div>
             </div>
@@ -24,8 +27,7 @@
               </div>
               <div class="clr-col-md-8">
                 <input placeholder="Name" type="text" formControlName="name" />
-                <span class="required-validation"
-                  *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+                <span class="required-validation" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
                   {{ getErrorMessage() }}
                 </span>
               </div>
@@ -45,8 +47,12 @@
                 <label for="dob">Date of birth</label>
               </div>
               <div class="clr-col-md-8">
-                <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Date of Birth'"
-                  [selectedDate]="selectedDob" (dateChange)="dobChange($event)">
+                <hpms-custom-date-picker
+                  [alloWTimeStamp]="false"
+                  [placeholder]="'Date of Birth'"
+                  [selectedDate]="selectedDob"
+                  (dateChange)="dobChange($event)"
+                >
                 </hpms-custom-date-picker>
               </div>
             </div>
@@ -67,8 +73,7 @@
                   <option value="-1">None</option>
                   <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
                 </select>
-                <span class="required-validation"
-                  *ngIf="!formGroup.controls['sex'].valid && formGroup.controls['sex'].touched">
+                <span class="required-validation" *ngIf="!formGroup.controls['sex'].valid && formGroup.controls['sex'].touched">
                   {{ getErrorMessage() }}
                 </span>
               </div>
@@ -125,10 +130,13 @@
                 <label for="diasgnostic">Existing Disorder</label>
               </div>
               <div class="clr-col-md-8">
-                <hpms-app-select-search [dataSource]="allDiagnostics"
+                <hpms-app-select-search
+                  [dataSource]="allDiagnostics"
                   [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
-                  [defaultSelectedItem]="selectedDisorder" [placeHolder]="'Existing Disorder'"
-                  (OnSelectedItemChange)="OnSelectedDiseaseChange($event)">
+                  [defaultSelectedItem]="selectedDisorder"
+                  [placeHolder]="'Existing Disorder'"
+                  (OnSelectedItemChange)="OnSelectedDiseaseChange($event)"
+                >
                 </hpms-app-select-search>
               </div>
             </div>
@@ -137,8 +145,7 @@
                 <label for="patientCsUniqId">Patient Unique Id/OP Id</label>
               </div>
               <div class="clr-col-md-8">
-                <input placeholder="Patient Unique Id/OP Id" name="patientCsUniqId" type="text"
-                  formControlName="patientCsUniqId" />
+                <input placeholder="Patient Unique Id/OP Id" name="patientCsUniqId" type="text" formControlName="patientCsUniqId" />
               </div>
             </div>
             <div class="clr-row">
@@ -146,11 +153,15 @@
                 <label for="dateTime">Date & Time</label>
               </div>
               <div class="clr-col-md-8">
-                <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Date & Time'"
-                  [selectedDate]="selectedFileDate" (dateChange)="fileDateChange($event)">
+                <hpms-custom-date-picker
+                  [alloWTimeStamp]="false"
+                  [isRequired]="true"
+                  [placeholder]="'Date & Time'"
+                  [selectedDate]="selectedFileDate"
+                  (dateChange)="fileDateChange($event)"
+                >
                 </hpms-custom-date-picker>
-                <span class="required-validation"
-                  *ngIf="!formGroup.controls['fileDate'].valid && formGroup.controls['fileDate'].touched">
+                <span class="required-validation" *ngIf="!formGroup.controls['fileDate'].valid && formGroup.controls['fileDate'].touched">
                   {{ getErrorMessage() }}
                 </span>
               </div>
@@ -182,12 +193,9 @@
 
             <div class="clr-row">
               <div class="clr-col-md-12">
-                <button type="submit" class="btn btn-primary-outline pull-right">
-                  <clr-icon shape="floppy"></clr-icon> Save
-                </button>
+                <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
               </div>
             </div>
-
           </form>
 
           <div class="clr-row" *ngIf="caseSheetId > 0">

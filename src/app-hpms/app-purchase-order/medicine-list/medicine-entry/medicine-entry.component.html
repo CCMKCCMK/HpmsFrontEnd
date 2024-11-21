@@ -5,8 +5,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Name" type="text" formControlName="medicinename" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['medicinename'].valid && formGroup.controls['medicinename'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['medicinename'].valid && formGroup.controls['medicinename'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -31,9 +30,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-      </button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
   </div>
 </form>

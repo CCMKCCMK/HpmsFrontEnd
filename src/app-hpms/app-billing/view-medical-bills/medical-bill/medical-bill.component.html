@@ -8,20 +8,33 @@
             <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
               <div class="clr-row">
                 <div class="clr-col-md-12">
-                  <button *ngIf="billTotal > 0" class="btn btn-info-outline" type="button">Grand Total :{{
-                    billTotal | number: '1.2-2' }}</button>
-                  <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
-                    (click)="onPrint(2)">
+                  <button *ngIf="billTotal > 0" class="btn btn-info-outline" type="button">
+                    Grand Total :{{ billTotal | number : '1.2-2' }}
+                  </button>
+                  <button
+                    type="button"
+                    *ngIf="editItem && editItem.billId > 0"
+                    class="btn btn-info-outline pull-right"
+                    (click)="onPrint(2)"
+                  >
                     <clr-icon shape="printer"></clr-icon>
                     Print
                   </button>
-                  <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
-                    (click)="onThermalPrint()">
+                  <button
+                    type="button"
+                    *ngIf="editItem && editItem.billId > 0"
+                    class="btn btn-info-outline pull-right"
+                    (click)="onThermalPrint()"
+                  >
                     <clr-icon shape="copy"></clr-icon>
                     Thermal Print
                   </button>
-                  <button type="button" *ngIf="editItem && editItem.billId > 0" class="btn btn-info-outline pull-right"
-                    (click)="onPrint(0)">
+                  <button
+                    type="button"
+                    *ngIf="editItem && editItem.billId > 0"
+                    class="btn btn-info-outline pull-right"
+                    (click)="onPrint(0)"
+                  >
                     <clr-icon shape="download"></clr-icon>
                     Download
                   </button>
@@ -33,12 +46,18 @@
               <div class="clr-row">
                 <div class="clr-col-md-12">
                   <label required>Prescribed Doctor</label>
-                  <select name="prescribedDoctor" [(ngModel)]="selectedDoctorValue" formControlName="prescribedDoctor"
-                    (change)="onSelectedDoctorChange()">
+                  <select
+                    name="prescribedDoctor"
+                    [(ngModel)]="selectedDoctorValue"
+                    formControlName="prescribedDoctor"
+                    (change)="onSelectedDoctorChange()"
+                  >
                     <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
                   </select>
-                  <span class="required-validation"
-                    *ngIf="!formGroup.controls['prescribedDoctor'].valid && formGroup.controls['prescribedDoctor'].touched">
+                  <span
+                    class="required-validation"
+                    *ngIf="!formGroup.controls['prescribedDoctor'].valid && formGroup.controls['prescribedDoctor'].touched"
+                  >
                     {{ getErrorMessage() }}
                   </span>
                 </div>
@@ -47,17 +66,14 @@
                 <div class="clr-col-md-6">
                   <label required>Name</label>
                   <input placeholder="Name" type="text" formControlName="billName" />
-                  <span class="required-validation"
-                    *ngIf="!formGroup.controls['billName'].valid && formGroup.controls['billName'].touched">
+                  <span class="required-validation" *ngIf="!formGroup.controls['billName'].valid && formGroup.controls['billName'].touched">
                     {{ getErrorMessage() }}
                   </span>
                 </div>
                 <div class="clr-col-md-6">
                   <label required>Contact</label>
-                  <input placeholder="Please enter valid 10 digit mobile number" type="text"
-                    formControlName="contact" />
-                  <span class="required-validation"
-                    *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+                  <input placeholder="Please enter valid 10 digit mobile number" type="text" formControlName="contact" />
+                  <span class="required-validation" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
                     {{ getErrorMessage() }}
                   </span>
                 </div>
@@ -66,11 +82,15 @@
                 <div class="clr-col-md-6">
                   <label required>Paid Amount</label>
                   <input placeholder="Paid Amount" type="text" formControlName="paidAmount" />
-                  <span class="required-validation"
-                    *ngIf="!formGroup.controls['paidAmount'].valid && formGroup.controls['paidAmount'].touched">
+                  <span
+                    class="required-validation"
+                    *ngIf="!formGroup.controls['paidAmount'].valid && formGroup.controls['paidAmount'].touched"
+                  >
                     {{ getErrorMessage() }}
                   </span>
-                  <i *ngIf="balanceAmountText" class="balance-amount-txt"><strong> {{balanceAmountText}}</strong></i>
+                  <i *ngIf="balanceAmountText" class="balance-amount-txt"
+                    ><strong> {{ balanceAmountText }}</strong></i
+                  >
                 </div>
                 <div class="clr-col-md-6">
                   <label>Discount Percentage</label>
@@ -91,25 +111,36 @@
                     </thead>
                     <tbody>
                       <td class="item-Select-column">
-                        <hpms-app-select-search [dataSource]="allDrugs" [optionKeys]="optionKeys"
-                          (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
+                        <hpms-app-select-search
+                          [dataSource]="allDrugs"
+                          [optionKeys]="optionKeys"
+                          (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
+                        >
                         </hpms-app-select-search>
                       </td>
                       <td class="quantity-col">
                         <div class="mrgn-bill-item-input">
-                          <input placeholder="Batch Number" type="text" [(ngModel)]="batchNumber"
-                            [ngModelOptions]="{ standalone: true }" />
+                          <input placeholder="Batch Number" type="text" [(ngModel)]="batchNumber" [ngModelOptions]="{ standalone: true }" />
                         </div>
                       </td>
                       <td class="quantity-col">
                         <div class="mrgn-bill-item-input">
-                          <input placeholder="Quantity" type="number" (input)="calculateMedicinePrice()"
-                            [(ngModel)]="quantity" [ngModelOptions]="{ standalone: true }" />
+                          <input
+                            placeholder="Quantity"
+                            type="number"
+                            (input)="calculateMedicinePrice()"
+                            [(ngModel)]="quantity"
+                            [ngModelOptions]="{ standalone: true }"
+                          />
                         </div>
                       </td>
                       <td class="btn-remove-column">
-                        <button type="button" title="Add new Drug" class="btn btn-primary pull-right mrgn-bill-item-btn"
-                          (click)="addRowItem()">
+                        <button
+                          type="button"
+                          title="Add new Drug"
+                          class="btn btn-primary-outline pull-right mrgn-bill-item-btn"
+                          (click)="addRowItem()"
+                        >
                           <clr-icon shape="plus"></clr-icon>
                           Add New Drug
                         </button>
@@ -134,12 +165,14 @@
                       </tr>
                     </thead>
                     <tbody formArrayName="medicalBillingDetails">
-
-                      <tr *ngFor="let item of medicalBillingDetails.controls; let pointIndex = index"
-                        [formGroupName]="pointIndex">
+                      <tr *ngFor="let item of medicalBillingDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
                         <td class="btn-remove-column" *ngIf="allowBillRowDelete">
-                          <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline"
-                            (click)="deleteRowItem(pointIndex)">
+                          <button
+                            type="button"
+                            title="Remove Drug"
+                            class="btn btn-icon btn-danger-outline"
+                            (click)="deleteRowItem(pointIndex)"
+                          >
                             <clr-icon shape="times-circle"></clr-icon>
                           </button>
                         </td>
@@ -147,8 +180,7 @@
                           {{ getMedicineNameById(item) }}
                         </td>
                         <td class="quantity-col">
-                          <input placeholder="Quantity" type="number" (input)="calculatePrice(pointIndex)"
-                            formControlName="quantity" />
+                          <input placeholder="Quantity" type="number" (input)="calculatePrice(pointIndex)" formControlName="quantity" />
                         </td>
                         <td class="details-input-column-one">
                           {{ item?.value['itemCost'] - item?.value['discountAmount'] }}
@@ -161,7 +193,7 @@
                           {{ item?.value['taxAmount'] }}
                         </td>
                         <td class="details-input-column-one">
-                          {{ getTotalAmount(item)| number: '1.2-2' }}
+                          {{ getTotalAmount(item) | number : '1.2-2' }}
                         </td>
                       </tr>
                     </tbody>
@@ -170,7 +202,7 @@
                         <td colspan="4">
                           <div class="pull-right">
                             <strong>Bill Total:</strong>
-                            {{ billTotal | number: '1.2-2' }}
+                            {{ billTotal | number : '1.2-2' }}
                           </div>
                         </td>
                       </tr>

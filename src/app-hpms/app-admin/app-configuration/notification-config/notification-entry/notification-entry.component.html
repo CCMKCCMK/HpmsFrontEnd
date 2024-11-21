@@ -1,11 +1,12 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-
   <div class="clr-row">
     <div class="clr-col-md-4">Notification Name</div>
     <div class="clr-col-md-8">
       <input placeholder="Notification Name" type="text" formControlName="notificationname" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['notificationname'].valid && formGroup.controls['notificationname'].touched">
+      <span
+        class="required-validation"
+        *ngIf="!formGroup.controls['notificationname'].valid && formGroup.controls['notificationname'].touched"
+      >
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -17,8 +18,8 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-12"><button type="submit" class="btn btn-primary-outline pull-right"><clr-icon
-          shape="floppy"></clr-icon>
-        Save</button></div>
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
   </div>
 </form>

@@ -1,5 +1,10 @@
-<clr-modal [(clrModalOpen)]="open" [clrModalClosable]="false" [clrModalSize]="'lg'" [clrModalStaticBackdrop]="true"
-  class="permission-error">
+<clr-modal
+  [(clrModalOpen)]="open"
+  [clrModalClosable]="false"
+  [clrModalSize]="'lg'"
+  [clrModalStaticBackdrop]="true"
+  class="permission-error"
+>
   <h4 class="modal-title">Access Denied</h4>
   <div class="modal-body" *ngIf="open">
     <p>
@@ -9,6 +14,6 @@
     <p class="access-denied-text">You do not have access to execute this operation.</p>
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-outline" (click)="close()">Ok</button>
+    <button type="button" class="btn btn-primary" (click)="close()">Ok</button>
   </div>
 </clr-modal>

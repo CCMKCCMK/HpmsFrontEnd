@@ -1,54 +1,45 @@
 <form clrForm clrLayout="compact" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <div class="clr-row">
-        <div class="clr-col-md-4">Entity Type</div>
-        <div class="clr-col-md-8">
-            <input placeholder="Entity Type" type="text" formControlName="entitytype" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['entitytype'].valid && formGroup.controls['entitytype'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">Entity Type</div>
+    <div class="clr-col-md-8">
+      <input placeholder="Entity Type" type="text" formControlName="entitytype" />
+      <span class="required-validation" *ngIf="!formGroup.controls['entitytype'].valid && formGroup.controls['entitytype'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">Charge</div>
-        <div class="clr-col-md-8">
-            <input placeholder="Charge" type="text" formControlName="charge" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['charge'].valid && formGroup.controls['charge'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">Charge</div>
+    <div class="clr-col-md-8">
+      <input placeholder="Charge" type="text" formControlName="charge" />
+      <span class="required-validation" *ngIf="!formGroup.controls['charge'].valid && formGroup.controls['charge'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">CGST (%)</div>
-        <div class="clr-col-md-8">
-            <input placeholder="CGST (%)" type="text" formControlName="cGstPercent" />
-
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">CGST (%)</div>
+    <div class="clr-col-md-8">
+      <input placeholder="CGST (%)" type="text" formControlName="cGstPercent" />
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">SGST (%)</div>
-        <div class="clr-col-md-8">
-            <input placeholder="sGST (%)" type="text" formControlName="sGstPercent" />
-
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">SGST (%)</div>
+    <div class="clr-col-md-8">
+      <input placeholder="sGST (%)" type="text" formControlName="sGstPercent" />
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">Is Active</div>
-        <div class="clr-col-md-8">
-            <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="isdeleted" formControlName="isdeleted" required
-                    [(ngModel)]="isDeleted" />
-
-            </clr-toggle-wrapper>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">Is Active</div>
+    <div class="clr-col-md-8">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isdeleted" formControlName="isdeleted" required [(ngModel)]="isDeleted" />
+      </clr-toggle-wrapper>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>
-                Save</button>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
-
-
+  </div>
 </form>

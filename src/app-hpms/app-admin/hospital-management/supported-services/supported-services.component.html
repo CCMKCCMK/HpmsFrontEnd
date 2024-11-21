@@ -1,6 +1,6 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <button (click)="openDialog(true)" class="btn btn-primary pull-right">
+    <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
       New Service
       <clr-icon shape="plus"></clr-icon>
     </button>
@@ -12,16 +12,26 @@
       <div class="card-header">Manage Service</div>
       <div class="card-block">
         <div class="card-text">
-          <hpms-grid *ngIf="gridData && gridData.length > 0" (gridRowSelect)="onGridRowSelect($event)"
-            [dataSource]="gridData" [columns]="columnDefinition">
+          <hpms-grid
+            *ngIf="gridData && gridData.length > 0"
+            (gridRowSelect)="onGridRowSelect($event)"
+            [dataSource]="gridData"
+            [columns]="columnDefinition"
+          >
           </hpms-grid>
         </div>
       </div>
     </div>
   </div>
 </div>
-<hpms-sliding-modal *ngIf="displayModal" [modalId]="'service'" [displayModal]="displayModal" [modalTitle]="'Service'"
-  [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
-  <hpms-edit-supported-services [dataSource]="editData" (closeEdit)="onModalClose($event)">
-  </hpms-edit-supported-services>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'service'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Service'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-edit-supported-services [dataSource]="editData" (closeEdit)="onModalClose($event)"> </hpms-edit-supported-services>
 </hpms-sliding-modal>

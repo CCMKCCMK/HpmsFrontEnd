@@ -1,41 +1,61 @@
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Medical Bills'"
-            (searchClick)="searchClick($event)"></hpms-filter-items>
-    </div>
+  <div class="clr-col-md-12">
+    <hpms-filter-items
+      [filterList]="searchList"
+      [filterTitle]="'Search Medical Bills'"
+      (searchClick)="searchClick($event)"
+    ></hpms-filter-items>
+  </div>
 </div>
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <div class="card">
-            <div class="card-header">Medical Bills</div>
-            <div class="card-block">
-                <div class="card-text">
-                    <hpms-grid *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
-                        [dataSource]="allGridData" (gridRowSelect)="onGridRowSelect($event)"
-                        [columns]="columnDefinition" [enableEditContextMenu]="false"
-                        [contextMenuItems]="contextMenuItems">
-                    </hpms-grid>
-                </div>
-            </div>
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-header">Medical Bills</div>
+      <div class="card-block">
+        <div class="card-text">
+          <hpms-grid
+            *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
+            [dataSource]="allGridData"
+            (gridRowSelect)="onGridRowSelect($event)"
+            [columns]="columnDefinition"
+            [enableEditContextMenu]="false"
+            [contextMenuItems]="contextMenuItems"
+          >
+          </hpms-grid>
         </div>
+      </div>
     </div>
+  </div>
 </div>
-<hpms-sliding-modal *ngIf="showBill" [displayModal]="showBill" [modalId]="'mbillModel'"
-    [modalTitle]="'Return Medical Bill'" [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose()">
-    <div class="clr-row">
-        <div class="clr-col-md-6">
-            <h3>{{modalTitle}}</h3>
-        </div>
+<hpms-sliding-modal
+  *ngIf="showBill"
+  [displayModal]="showBill"
+  [modalId]="'mbillModel'"
+  [modalTitle]="'Return Medical Bill'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose()"
+>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <h3>{{ modalTitle }}</h3>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-6">
-            <input type="number" placeholder="Return Quantity" class="form-control" [(ngModel)]="newQuantity"
-                [ngModelOptions]="{ standalone: true }" (keyup)="newQuantityChange($event)" />
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <input
+        type="number"
+        placeholder="Return Quantity"
+        class="form-control"
+        [(ngModel)]="newQuantity"
+        [ngModelOptions]="{ standalone: true }"
+        (keyup)="newQuantityChange($event)"
+      />
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-6">
-            <button class="btn btn-sm btn-primary-outline" type="button" (click)="returnBill()">Return Medicine</button>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-6">
+      <button class="btn btn-sm btn-primary-outline" type="button" (click)="returnBill()">Return Medicine</button>
     </div>
+  </div>
 </hpms-sliding-modal>

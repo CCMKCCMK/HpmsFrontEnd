@@ -1,20 +1,29 @@
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <button (click)="openDrugFrequencyDialog(true)" class="btn btn-primary pull-right">
-            New Drug Frequency
-            <clr-icon shape="plus"></clr-icon>
-        </button>
-    </div>
+  <div class="clr-col-md-12">
+    <button (click)="openDrugFrequencyDialog(true)" class="btn btn-primary-outline pull-right">
+      New Drug Frequency
+      <clr-icon shape="plus"></clr-icon>
+    </button>
+  </div>
 </div>
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <hpms-grid *ngIf="allDrugFrequency && allDrugFrequency.length > 0"
-            (gridRowSelect)="onGridDrugFrequencyRowSelect($event)" [columns]="drugFrequencyColumnDefinition"
-            [dataSource]="allDrugFrequency">
-        </hpms-grid>
-    </div>
+  <div class="clr-col-md-12">
+    <hpms-grid
+      *ngIf="allDrugFrequency && allDrugFrequency.length > 0"
+      (gridRowSelect)="onGridDrugFrequencyRowSelect($event)"
+      [columns]="drugFrequencyColumnDefinition"
+      [dataSource]="allDrugFrequency"
+    >
+    </hpms-grid>
+  </div>
 </div>
-<hpms-sliding-modal [modalId]="'drugFrequency'" [displayModal]="showModal" [modalTitle]="'Drug Frequency'"
-    [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
-    <hpms-drug-frequency *ngIf="showModal" [dataSource]="drugFrequencyData"></hpms-drug-frequency>
+<hpms-sliding-modal
+  [modalId]="'drugFrequency'"
+  [displayModal]="showModal"
+  [modalTitle]="'Drug Frequency'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-drug-frequency *ngIf="showModal" [dataSource]="drugFrequencyData"></hpms-drug-frequency>
 </hpms-sliding-modal>

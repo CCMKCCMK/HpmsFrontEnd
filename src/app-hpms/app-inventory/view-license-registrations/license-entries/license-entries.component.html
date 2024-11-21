@@ -5,8 +5,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Name" type="text" formControlName="licensename" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['licensename'].valid && formGroup.controls['licensename'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['licensename'].valid && formGroup.controls['licensename'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -32,8 +31,14 @@
       <label required>Renewal Date</label>
     </div>
     <div class="clr-col-md-8">
-      <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" formControlName="renewaldate"
-        [placeholder]="'Renewal Date'" [selectedDate]="renewalDate" (dateChange)="renewalDateChange($event)">
+      <hpms-custom-date-picker
+        [alloWTimeStamp]="false"
+        [isRequired]="true"
+        formControlName="renewaldate"
+        [placeholder]="'Renewal Date'"
+        [selectedDate]="renewalDate"
+        (dateChange)="renewalDateChange($event)"
+      >
       </hpms-custom-date-picker>
     </div>
   </div>
@@ -48,9 +53,7 @@
     </div>
   </div>
   <div class="clr-row">
-    <div class="clr-col-md-4">
-      Choose Scanned File
-    </div>
+    <div class="clr-col-md-4">Choose Scanned File</div>
     <div class="clr-col-md-8">
       <button type="button" class="btn btn-primary-outline file-upload-margin" (click)="fileInput.click()">
         <clr-icon shape="cloud"></clr-icon>
@@ -61,9 +64,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-      </button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
   </div>
 </form>

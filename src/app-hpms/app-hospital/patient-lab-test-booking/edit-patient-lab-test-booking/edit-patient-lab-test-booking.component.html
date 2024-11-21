@@ -1,141 +1,149 @@
 <div class="clr-row" *ngIf="!hasData">
-    <div class="clr-col-md-9">Patient details not available for booking.</div>
+  <div class="clr-col-md-9">Patient details not available for booking.</div>
 </div>
 <clr-tabs *ngIf="hasData">
-    <clr-tab>
-        <button clrTabLink>Booking Info</button>
-        <clr-tab-content *clrIfActive="true">
-            <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)"
-                *ngIf="hasData">
-                <clr-accordion>
-                    <clr-accordion-panel>
-                        <clr-accordion-title>Booking Data</clr-accordion-title>
-                        <clr-accordion-content>
-                            <div class="clr-row">
-                                <div class="clr-col-md-4">
-                                    <label>Select Patient</label>
-                                </div>
-                                <div class="clr-col-md-8">
-                                    <hpms-app-select-search [dataSource]="allPatients"
-                                        [optionKeys]="{ textField: 'text', valueField: 'value' }"
-                                        [defaultSelectedItem]="selectedPatientValue" [placeHolder]="'Select Patient'"
-                                        (OnSelectedItemChange)="OnSelectedPatientChange($event)">
-                                    </hpms-app-select-search>
-                                </div>
-                            </div>
-                            <div class="clr-row">
-                                <div class="clr-col-md-4">
-                                    <label>Total Bill Cost</label>
-                                </div>
-                                <div class="clr-col-md-8">
-                                    <input placeholder="Diagnosis Cost" type="number" min="50"
-                                        formControlName="testfee" />
-                                    <span class="required-validation"
-                                        *ngIf="!formGroup.controls['testfee'].valid && formGroup.controls['testfee'].touched">
-                                        {{ getErrorMessage() }}
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="clr-row">
-                                <div class="clr-col-md-4">
-                                    <label>Select a Doctor</label>
-                                </div>
-                                <div class="clr-col-md-8">
-                                    <select name="doctortoconsult" [(ngModel)]="selectedDoctorValue"
-                                        formControlName="doctortoconsult">
-                                        <option value="-1">None</option>
-                                        <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}
-                                        </option>
-                                    </select>
-                                    <span class="required-validation"
-                                        *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched">
-                                        {{ getErrorMessage() }}
-                                    </span>
-                                </div>
-                            </div>
-                        </clr-accordion-content>
-                    </clr-accordion-panel>
-
-                    <clr-accordion-panel>
-                        <clr-accordion-title>Appointment Details</clr-accordion-title>
-                        <clr-accordion-content>
-                            <div class="clr-row">
-                                <div class="clr-col-md-4">
-                                    <label>Select Appointment Status</label>
-                                </div>
-                                <div class="clr-col-md-8">
-                                    <select name="bookingstatus" [(ngModel)]="selectedBookingValue"
-                                        formControlName="bookingstatus">
-                                        <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}
-                                        </option>
-                                    </select>
-                                    <span class="required-validation"
-                                        *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched">
-                                        {{ getErrorMessage() }}
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="clr-row">
-                                <div class="clr-col-md-4">
-                                    <label>Appointment Date</label>
-                                </div>
-                                <div class="clr-col-md-8">
-                                    <hpms-custom-date-picker [isRequired]="true" formControlName="appointmentdate"
-                                        [min]="appDateFieldConfig.fieldMinDate" [max]="appDateFieldConfig.fieldMaxDate"
-                                        [placeholder]="'Appointment Date'" [selectedDate]="selectedAppointmentDate"
-                                        (dateChange)="appointmentDateChange($event)"></hpms-custom-date-picker>
-                                </div>
-                            </div>
-                            <div class="clr-row">
-                                <div class="clr-col-md-4">
-                                    <label>Cubical</label>
-                                </div>
-                                <div class="clr-col-md-8">
-                                    <input type="text" formControlName="cubical" placeholder="Cubical" />
-                                </div>
-                            </div>
-                        </clr-accordion-content>
-                    </clr-accordion-panel>
-                    <clr-accordion-panel>
-                        <clr-accordion-title>Other Details</clr-accordion-title>
-                        <clr-accordion-content>
-                            <div class="clr-row">
-                                <div class="clr-col-md-4">
-                                    <label>Diagnosis Notes</label>
-                                </div>
-                                <div class="clr-col-md-8">
-
-                                    <textarea placeholder="Consulting Notes"
-                                        formControlName="generalinstruction"></textarea>
-                                </div>
-                            </div>
-                        </clr-accordion-content>
-                    </clr-accordion-panel>
-                </clr-accordion>
-                <div class="clr-row">
-                    <div class="clr-col-md-12">
-                        <button type="submit" class="btn btn-primary-outline pull-right">
-                            <clr-icon shape="floppy"></clr-icon> Save
-                        </button>
-                        <button type="button" class="btn btn-primary-outline pull-right" (click)="printToken()"
-                            [disabled]="!hasPatientToken">
-                            <clr-icon shape="copy"></clr-icon> Print Token
-                        </button>
-                    </div>
+  <clr-tab>
+    <button clrTabLink>Booking Info</button>
+    <clr-tab-content *clrIfActive="true">
+      <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
+        <clr-accordion>
+          <clr-accordion-panel>
+            <clr-accordion-title>Booking Data</clr-accordion-title>
+            <clr-accordion-content>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Select Patient</label>
                 </div>
-            </form>
-        </clr-tab-content>
-    </clr-tab>
-    <clr-tab *ngIf="isEditBooking">
-        <button clrTabLink>Laboratory Bills</button>
-        <clr-tab-content *clrIfActive>
-            <hpms-view-laboratory-bills [fromBooking]="true" [patientId]="patientId" [patientName]="patientName">
-            </hpms-view-laboratory-bills>
-        </clr-tab-content>
-    </clr-tab>
+                <div class="clr-col-md-8">
+                  <hpms-app-select-search
+                    [dataSource]="allPatients"
+                    [optionKeys]="{ textField: 'text', valueField: 'value' }"
+                    [defaultSelectedItem]="selectedPatientValue"
+                    [placeHolder]="'Select Patient'"
+                    (OnSelectedItemChange)="OnSelectedPatientChange($event)"
+                  >
+                  </hpms-app-select-search>
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Total Bill Cost</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input placeholder="Diagnosis Cost" type="number" min="50" formControlName="testfee" />
+                  <span class="required-validation" *ngIf="!formGroup.controls['testfee'].valid && formGroup.controls['testfee'].touched">
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Select a Doctor</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <select name="doctortoconsult" [(ngModel)]="selectedDoctorValue" formControlName="doctortoconsult">
+                    <option value="-1">None</option>
+                    <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
+                  </select>
+                  <span
+                    class="required-validation"
+                    *ngIf="!formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched"
+                  >
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+            </clr-accordion-content>
+          </clr-accordion-panel>
+
+          <clr-accordion-panel>
+            <clr-accordion-title>Appointment Details</clr-accordion-title>
+            <clr-accordion-content>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Select Appointment Status</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <select name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
+                    <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
+                  </select>
+                  <span
+                    class="required-validation"
+                    *ngIf="!formGroup.controls['bookingstatus'].valid && formGroup.controls['bookingstatus'].touched"
+                  >
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Appointment Date</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <hpms-custom-date-picker
+                    [isRequired]="true"
+                    formControlName="appointmentdate"
+                    [min]="appDateFieldConfig.fieldMinDate"
+                    [max]="appDateFieldConfig.fieldMaxDate"
+                    [placeholder]="'Appointment Date'"
+                    [selectedDate]="selectedAppointmentDate"
+                    (dateChange)="appointmentDateChange($event)"
+                  ></hpms-custom-date-picker>
+                </div>
+              </div>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Cubical</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <input type="text" formControlName="cubical" placeholder="Cubical" />
+                </div>
+              </div>
+            </clr-accordion-content>
+          </clr-accordion-panel>
+          <clr-accordion-panel>
+            <clr-accordion-title>Other Details</clr-accordion-title>
+            <clr-accordion-content>
+              <div class="clr-row">
+                <div class="clr-col-md-4">
+                  <label>Diagnosis Notes</label>
+                </div>
+                <div class="clr-col-md-8">
+                  <textarea placeholder="Consulting Notes" formControlName="generalinstruction"></textarea>
+                </div>
+              </div>
+            </clr-accordion-content>
+          </clr-accordion-panel>
+        </clr-accordion>
+        <div class="clr-row">
+          <div class="clr-col-md-12">
+            <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+            <button type="button" class="btn btn-primary-outline pull-right" (click)="printToken()" [disabled]="!hasPatientToken">
+              <clr-icon shape="copy"></clr-icon> Print Token
+            </button>
+          </div>
+        </div>
+      </form>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab *ngIf="isEditBooking">
+    <button clrTabLink>Laboratory Bills</button>
+    <clr-tab-content *clrIfActive>
+      <hpms-view-laboratory-bills [fromBooking]="true" [patientId]="patientId" [patientName]="patientName"> </hpms-view-laboratory-bills>
+    </clr-tab-content>
+  </clr-tab>
 </clr-tabs>
-<hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'thermalPrintBillModel'" [modalTitle]="'Print Token'"
-    [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
-    <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"
-        (closeEdit)="onModalClose($event)"></hpms-thermal-print-layout>
+<hpms-sliding-modal
+  [displayModal]="showThermalPrint"
+  [modalId]="'thermalPrintBillModel'"
+  [modalTitle]="'Print Token'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-thermal-print-layout
+    *ngIf="showThermalPrint"
+    [dataSource]="thermalPrintData"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-thermal-print-layout>
 </hpms-sliding-modal>

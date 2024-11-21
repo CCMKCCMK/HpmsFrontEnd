@@ -1,19 +1,28 @@
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <button (click)="openDiseaseDialog(true)" class="btn btn-primary pull-right">
-            New Diagnosis <clr-icon shape="plus"></clr-icon>
-        </button>
-    </div>
+  <div class="clr-col-md-12">
+    <button (click)="openDiseaseDialog(true)" class="btn btn-primary-outline pull-right">
+      New Diagnosis <clr-icon shape="plus"></clr-icon>
+    </button>
+  </div>
 </div>
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <hpms-grid *ngIf="diseaseColumnDefinition.length > 0 && allDisease && allDisease.length > 0"
-            (gridRowSelect)="onGridDiseaseRowSelect($event)" [columns]="diseaseColumnDefinition"
-            [dataSource]="allDisease">
-        </hpms-grid>
-    </div>
+  <div class="clr-col-md-12">
+    <hpms-grid
+      *ngIf="diseaseColumnDefinition.length > 0 && allDisease && allDisease.length > 0"
+      (gridRowSelect)="onGridDiseaseRowSelect($event)"
+      [columns]="diseaseColumnDefinition"
+      [dataSource]="allDisease"
+    >
+    </hpms-grid>
+  </div>
 </div>
-<hpms-sliding-modal [modalId]="'disease'" [displayModal]="showModal" [modalTitle]="'Disease'" [cancelText]="'Close'"
-    [modalSize]="'md'" (onModalClose)="onModalClose($event)">
-    <hpms-disease *ngIf="showModal" [dataSource]="diseaseData"></hpms-disease>
+<hpms-sliding-modal
+  [modalId]="'disease'"
+  [displayModal]="showModal"
+  [modalTitle]="'Disease'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-disease *ngIf="showModal" [dataSource]="diseaseData"></hpms-disease>
 </hpms-sliding-modal>

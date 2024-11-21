@@ -1,9 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-      </button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
   </div>
   <div class="clr-row">
@@ -12,8 +10,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Name" type="text" formControlName="reportname" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -24,8 +21,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Please enter valid 10 digit mobile number" type="text" formControlName="contact" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -35,9 +31,12 @@
       <label>Select Template</label>
     </div>
     <div class="clr-col-md-8">
-      <hpms-app-select-search [dataSource]="allTemplates"
-        [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }" [placeHolder]="'Select Template'"
-        (OnSelectedItemChange)="OnSelectedTemplateChange($event)">
+      <hpms-app-select-search
+        [dataSource]="allTemplates"
+        [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
+        [placeHolder]="'Select Template'"
+        (OnSelectedItemChange)="OnSelectedTemplateChange($event)"
+      >
       </hpms-app-select-search>
     </div>
   </div>
@@ -52,20 +51,42 @@
 <div class="clr-row">
   <div class="clr-col-6">
     <clr-toggle-wrapper class="cs-checkbox">
-      <input type="checkbox" clrToggle id="usePatientSignature" name="usePatientSignature" #usePatientSignature
-        [(ngModel)]="usePatientSign" (change)="onUsePatientSignature($event)" />
+      <input
+        type="checkbox"
+        clrToggle
+        id="usePatientSignature"
+        name="usePatientSignature"
+        #usePatientSignature
+        [(ngModel)]="usePatientSign"
+        (change)="onUsePatientSignature($event)"
+      />
       <label>Use Patient Signature</label>
     </clr-toggle-wrapper>
-    <hpms-signature-pad #patientSignature [defaultSign]="patientSignatureUrl"
-      (signatureClick)="onPatienSignatureClick($event)" *ngIf="usePatientSign"></hpms-signature-pad>
+    <hpms-signature-pad
+      #patientSignature
+      [defaultSign]="patientSignatureUrl"
+      (signatureClick)="onPatienSignatureClick($event)"
+      *ngIf="usePatientSign"
+    ></hpms-signature-pad>
   </div>
   <div class="clr-col-6">
     <clr-toggle-wrapper class="cs-checkbox">
-      <input type="checkbox" clrToggle id="useDoctorSignature" name="useDoctorSignature" #useDoctorSignature
-        [(ngModel)]="useDoctorSign" (change)="onUseDoctorSignature($event)" />
+      <input
+        type="checkbox"
+        clrToggle
+        id="useDoctorSignature"
+        name="useDoctorSignature"
+        #useDoctorSignature
+        [(ngModel)]="useDoctorSign"
+        (change)="onUseDoctorSignature($event)"
+      />
       <label>Use Doctor Signature</label>
     </clr-toggle-wrapper>
-    <hpms-signature-pad #doctorSignature [defaultSign]="doctorSignatureUrl"
-      (signatureClick)="onDoctorSignatureClick($event)" *ngIf="useDoctorSign"></hpms-signature-pad>
+    <hpms-signature-pad
+      #doctorSignature
+      [defaultSign]="doctorSignatureUrl"
+      (signatureClick)="onDoctorSignatureClick($event)"
+      *ngIf="useDoctorSign"
+    ></hpms-signature-pad>
   </div>
 </div>

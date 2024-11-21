@@ -1,16 +1,29 @@
 <div *ngIf="loadGrid">
-    <hot-table class="hot" [data]="config.dataSource" height="auto" [afterGetColHeader]="alignHeaders"
-        [colHeaders]="config.colHeaders" [rowHeaders]="true" [dropdownMenu]="true"
-        [hiddenColumns]="config.hiddenColumns" [contextMenu]="true" [multiColumnSorting]="true" [filters]="true"
-        [afterOnCellMouseDown]="changeCheckboxCell" [afterGetColHeader]="alignHeaders"
-        [afterGetRowHeader]="drawCheckboxInRowHeaders" [beforeRenderer]="addClassesToRows"
-        licenseKey="{{config.licenseKey}}" [afterChange]="detectChanges">
-
-    </hot-table>
+  <hot-table
+    class="hot"
+    [data]="config.dataSource"
+    height="auto"
+    [afterGetColHeader]="alignHeaders"
+    [colHeaders]="config.colHeaders"
+    [rowHeaders]="true"
+    [dropdownMenu]="true"
+    [hiddenColumns]="config.hiddenColumns"
+    [contextMenu]="true"
+    [multiColumnSorting]="true"
+    [filters]="true"
+    [afterOnCellMouseDown]="changeCheckboxCell"
+    [afterGetColHeader]="alignHeaders"
+    [afterGetRowHeader]="drawCheckboxInRowHeaders"
+    [beforeRenderer]="addClassesToRows"
+    licenseKey="{{ config.licenseKey }}"
+    [afterChange]="detectChanges"
+  >
+  </hot-table>
 </div>
 <div class="clr-row" *ngIf="displayFinishButton">
-    <div class="clr-col-md-12">
-        <button type="button" class="btn btn-primary pull-right" (click)="finishEditing()">
-            <clr-icon shape="install"></clr-icon> Finished Editing</button>
-    </div>
+  <div class="clr-col-md-12">
+    <button type="button" class="btn btn-primary-outline pull-right" (click)="finishEditing()">
+      <clr-icon shape="install"></clr-icon> Finished Editing
+    </button>
+  </div>
 </div>

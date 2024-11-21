@@ -1,82 +1,110 @@
 <br />
 <div class="clr-row">
-    <div class="clr-col-md-2">
-        <strong>Total :</strong>
-    </div>
-    <div class="clr-col-md-2">
-        <strong>{{subTotal| number: '1.2-2'}}</strong>
-    </div>
-    <div class="clr-col-md-8">
-        <button type="button" class="btn btn-primary-outline pull-right action-add-button" (click)="addItem()">
-            <clr-icon shape="plus"></clr-icon> Add
-        </button>
-        <button type="button" *ngIf="hasItemsforDownload"
-            class="btn btn-success-outline action-detail-row-button pull-right " (click)="download()"
-            title="Download Patient Bills">
-            <clr-icon shape="download"></clr-icon>
-        </button>
-    </div>
+  <div class="clr-col-md-2">
+    <strong>Total :</strong>
+  </div>
+  <div class="clr-col-md-2">
+    <strong>{{ subTotal | number : '1.2-2' }}</strong>
+  </div>
+  <div class="clr-col-md-8">
+    <button type="button" class="btn btn-primary-outline pull-right action-add-button" (click)="addItem()">
+      <clr-icon shape="plus"></clr-icon> Add
+    </button>
+    <button
+      type="button"
+      *ngIf="hasItemsforDownload"
+      class="btn btn-success-outline action-detail-row-button pull-right"
+      (click)="download()"
+      title="Download Patient Bills"
+    >
+      <clr-icon shape="download"></clr-icon>
+    </button>
+  </div>
 </div>
 <hr />
 <div class="clr-row">
-    <div class="clr-col-md-2">
-        <strong>Item</strong>
-    </div>
-    <div class="clr-col-md-1">
-        <strong>Quantity</strong>
-    </div>
-    <div class="clr-col-md-2">
-        <strong>Price</strong>
-    </div>
-    <div class="clr-col-md-2" addItemByPermission>
-        <strong>Discount Amount</strong>
-    </div>
-    <div class="clr-col-md-1">
-        <strong>Amount</strong>
-    </div>
-    <div class="clr-col-md-1">
-
-        <strong>Paid Amount</strong>
-    </div>
-    <div class="clr-col-md-2">
-        <strong>Action</strong>
-    </div>
+  <div class="clr-col-md-2">
+    <strong>Item</strong>
+  </div>
+  <div class="clr-col-md-1">
+    <strong>Quantity</strong>
+  </div>
+  <div class="clr-col-md-2">
+    <strong>Price</strong>
+  </div>
+  <div class="clr-col-md-2" addItemByPermission>
+    <strong>Discount Amount</strong>
+  </div>
+  <div class="clr-col-md-1">
+    <strong>Amount</strong>
+  </div>
+  <div class="clr-col-md-1">
+    <strong>Paid Amount</strong>
+  </div>
+  <div class="clr-col-md-2">
+    <strong>Action</strong>
+  </div>
 </div>
 <hr />
-<div class="clr-row" *ngFor="let item of patientIntrimBills;let idx=index;">
-    <div class="clr-col-md-2">
-        <strong> {{item.entitytype}}</strong>
-    </div>
-    <div class="clr-col-md-1">
-        {{item.quantity| number: '1.2-2'}}
-    </div>
-    <div class="clr-col-md-2">
-        {{item.price| number: '1.2-2'}}
-    </div>
-    <div class="clr-col-md-2">
-        {{item.discountAmount| number: '1.2-2'}}
-    </div>
-    <div class="clr-col-md-1">
-        {{item.amount| number: '1.2-2'}}
-    </div>
-    <div class="clr-col-md-1">
-        <strong> {{item.paidAmount| number: '1.2-2'}}</strong>
-    </div>
-    <div class="clr-col-md-2">
-        <button type="button" class="btn btn-sm btn-primary-outline action-detail-row-button" title="Edit Item"
-            (click)="editItem(item)" addItemByPermission [routeName]="'patientIntrimReport'" [action]="'edit'">
-            <clr-icon shape="pencil"></clr-icon>
-        </button>
-        <button type="button" class="btn btn-sm btn-danger-outline action-detail-row-button" title="Delete Item"
-            (click)="deleteItem(idx)" addItemByPermission [routeName]="'patientIntrimReport'" [action]="'delete'">
-            <clr-icon shape="trash"></clr-icon>
-        </button>
-    </div>
+<div class="clr-row" *ngFor="let item of patientIntrimBills; let idx = index">
+  <div class="clr-col-md-2">
+    <strong> {{ item.entitytype }}</strong>
+  </div>
+  <div class="clr-col-md-1">
+    {{ item.quantity | number : '1.2-2' }}
+  </div>
+  <div class="clr-col-md-2">
+    {{ item.price | number : '1.2-2' }}
+  </div>
+  <div class="clr-col-md-2">
+    {{ item.discountAmount | number : '1.2-2' }}
+  </div>
+  <div class="clr-col-md-1">
+    {{ item.amount | number : '1.2-2' }}
+  </div>
+  <div class="clr-col-md-1">
+    <strong> {{ item.paidAmount | number : '1.2-2' }}</strong>
+  </div>
+  <div class="clr-col-md-2">
+    <button
+      type="button"
+      class="btn btn-sm btn-primary-outline action-detail-row-button"
+      title="Edit Item"
+      (click)="editItem(item)"
+      addItemByPermission
+      [routeName]="'patientIntrimReport'"
+      [action]="'edit'"
+    >
+      <clr-icon shape="pencil"></clr-icon>
+    </button>
+    <button
+      type="button"
+      class="btn btn-sm btn-danger-outline action-detail-row-button"
+      title="Delete Item"
+      (click)="deleteItem(idx)"
+      addItemByPermission
+      [routeName]="'patientIntrimReport'"
+      [action]="'delete'"
+    >
+      <clr-icon shape="trash"></clr-icon>
+    </button>
+  </div>
 </div>
-<hpms-sliding-modal *ngIf="displayModal" [modalId]="'interimBills'" [displayModal]="displayModal"
-    [modalTitle]="'Interim Bill Details'" [cancelText]="'Close'" [modalSize]="'md'"
-    (onModalClose)="onModalClose($event)">
-    <hpms-patient-bill-entry [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate"
-        [billEntityTypes]="billEntityTypes" [dataSource]="patientIntrimBill"
-        (closeOnEdit)="closeOnEdit($event)"></hpms-patient-bill-entry>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'interimBills'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Interim Bill Details'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-patient-bill-entry
+    [patientId]="patientId"
+    [bookingId]="bookingId"
+    [appointmentDate]="appointmentDate"
+    [billEntityTypes]="billEntityTypes"
+    [dataSource]="patientIntrimBill"
+    (closeOnEdit)="closeOnEdit($event)"
+  ></hpms-patient-bill-entry>
 </hpms-sliding-modal>

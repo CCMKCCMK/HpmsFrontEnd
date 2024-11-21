@@ -4,8 +4,12 @@
       <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
         <div class="clr-row">
           <div class="clr-col-md-12">
-            <button type="button" *ngIf="editPrescription && editPrescription.prescId > 0"
-              class="btn btn-info-outline pull-right" (click)="onPrint()">
+            <button
+              type="button"
+              *ngIf="editPrescription && editPrescription.prescId > 0"
+              class="btn btn-info-outline pull-right"
+              (click)="onPrint()"
+            >
               <clr-icon shape="printer"></clr-icon>
               Print
             </button>
@@ -24,8 +28,7 @@
               <option value="-1">None</option>
               <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
             </select>
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['doctorName'].valid && formGroup.controls['doctorName'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['doctorName'].valid && formGroup.controls['doctorName'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -35,8 +38,12 @@
             <label><strong>Select a Patient</strong></label>
           </div>
           <div class="clr-col-md-8">
-            <hpms-app-select-search [dataSource]="allPatients" [optionKeys]="{ textField: 'text', valueField: 'value' }"
-              [defaultSelectedItem]="selectedPatientValue" (OnSelectedItemChange)="OnSelectedPatientChange($event)">
+            <hpms-app-select-search
+              [dataSource]="allPatients"
+              [optionKeys]="{ textField: 'text', valueField: 'value' }"
+              [defaultSelectedItem]="selectedPatientValue"
+              (OnSelectedItemChange)="OnSelectedPatientChange($event)"
+            >
             </hpms-app-select-search>
           </div>
         </div>
@@ -56,34 +63,45 @@
               <tbody>
                 <tr>
                   <td class="item-Select-column">
-                    <hpms-app-select-search [dataSource]="allDrugs" [optionKeys]="optionKeys"
-                      (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
+                    <hpms-app-select-search
+                      [dataSource]="allDrugs"
+                      [optionKeys]="optionKeys"
+                      (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
+                    >
                     </hpms-app-select-search>
                   </td>
                   <td class="quantity-col">
-                    <div style="margin-top: 1.1rem !important;">
-                      <input [(ngModel)]="quantity" class="form-control" [ngModelOptions]="{ standalone: true }"
-                        placeholder="Quantity" type="number" min="1" />
+                    <div style="margin-top: 1.1rem !important">
+                      <input
+                        [(ngModel)]="quantity"
+                        class="form-control"
+                        [ngModelOptions]="{ standalone: true }"
+                        placeholder="Quantity"
+                        type="number"
+                        min="1"
+                      />
                     </div>
                   </td>
                   <td class="presc-column">
                     <div class="frequency-margin mrgn-bill-item-select">
                       <select name="frequency" [(ngModel)]="selectedFrequency" [ngModelOptions]="{ standalone: true }">
                         <option value="-1" selected>None</option>
-                        <option *ngFor="let item of allFrequency" [ngValue]="item.frequency">{{ item.frequency }}
-                        </option>
+                        <option *ngFor="let item of allFrequency" [ngValue]="item.frequency">{{ item.frequency }}</option>
                       </select>
                     </div>
                   </td>
                   <td class="presc-column">
                     <div class="instruction-margin mrgn-bill-item-input">
-                      <textarea placeholder="Instructions" [(ngModel)]="instructions"
-                        [ngModelOptions]="{ standalone: true }"></textarea>
+                      <textarea placeholder="Instructions" [(ngModel)]="instructions" [ngModelOptions]="{ standalone: true }"></textarea>
                     </div>
                   </td>
                   <td class="btn-remove-column">
-                    <button type="button" title="Add new Drug" class="btn btn-primary pull-right mrgn-bill-item-btn"
-                      (click)="addDrug()">
+                    <button
+                      type="button"
+                      title="Add new Drug"
+                      class="btn btn-primary-outline pull-right mrgn-bill-item-btn"
+                      (click)="addDrug()"
+                    >
                       <clr-icon shape="plus"></clr-icon>
                       Add New Drug
                     </button>
@@ -107,11 +125,9 @@
                 </tr>
               </thead>
               <tbody formArrayName="doctorsPrescriptionDetails">
-                <tr *ngFor="let item of doctorsPrescriptionDetails.controls; let pointIndex = index"
-                  [formGroupName]="pointIndex">
+                <tr *ngFor="let item of doctorsPrescriptionDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
                   <td class="btn-remove-column">
-                    <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline"
-                      (click)="deleteDrug(pointIndex)">
+                    <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline" (click)="deleteDrug(pointIndex)">
                       <clr-icon shape="times-circle"></clr-icon>
                     </button>
                   </td>

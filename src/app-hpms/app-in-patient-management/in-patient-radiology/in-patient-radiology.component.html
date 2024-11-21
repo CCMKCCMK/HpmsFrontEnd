@@ -1,29 +1,40 @@
 <div class="clr-row" *ngIf="!isDischarged">
-    <div class="clr-col-md-12">
-        <button (click)="openDialog(true)" class="btn btn-primary pull-right">
-            New Report
-            <clr-icon shape="plus"></clr-icon>
-        </button>
-    </div>
+  <div class="clr-col-md-12">
+    <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
+      New Report
+      <clr-icon shape="plus"></clr-icon>
+    </button>
+  </div>
 </div>
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <div class="card">
-            <div class="card-header">Manage Radiology Reports For I/P</div>
-            <div class="card-block">
-                <div class="card-text">
-                    <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-                        <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
-                            [enableEditContextMenu]="!isDischarged" [columns]="columnDefinition"> </hpms-grid>
-                    </div>
-                </div>
-            </div>
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-header">Manage Radiology Reports For I/P</div>
+      <div class="card-block">
+        <div class="card-text">
+          <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
+            <hpms-grid
+              (gridRowSelect)="onGridRowSelect($event)"
+              [dataSource]="allGridData"
+              [enableEditContextMenu]="!isDischarged"
+              [columns]="columnDefinition"
+            >
+            </hpms-grid>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>
-<hpms-sliding-modal *ngIf="displayModal" [modalId]="'ipRadiologyMap'" [displayModal]="displayModal"
-    [modalTitle]="'Radiology Reports For I/P'" [cancelText]="'Close'" [modalSize]="'lg'"
-    (onModalClose)="onModalClose($event)">
-    <hpms-edit-in-patient-radiology [dataSource]="editData" [patientId]="patientId" (closeEdit)="onModalClose($event)">
-    </hpms-edit-in-patient-radiology>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'ipRadiologyMap'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Radiology Reports For I/P'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-edit-in-patient-radiology [dataSource]="editData" [patientId]="patientId" (closeEdit)="onModalClose($event)">
+  </hpms-edit-in-patient-radiology>
 </hpms-sliding-modal>

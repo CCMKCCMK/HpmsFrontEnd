@@ -1,44 +1,45 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Schedule Date</label>
+    </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="scheduletime"
+        [placeholder]="'Schedule Date'"
+        [selectedDate]="selectedScheduleDate"
+        (dateChange)="scheduledOnChange($event)"
+      >
+      </hpms-custom-date-picker>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Doctor</label>
+    </div>
+    <div class="clr-col-md-8">
+      <select name="dsrid" [(ngModel)]="selectedDoctorValue" formControlName="dsrid">
+        <option value="-1">None</option>
+        <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
+      </select>
+      <span class="required-validation" *ngIf="!formGroup.controls['dsrid'].valid && formGroup.controls['dsrid'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Description</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Description" formControlName="notes"></textarea>
+    </div>
+  </div>
 
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Schedule Date</label>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-custom-date-picker [isRequired]="true" formControlName="scheduletime" [placeholder]="'Schedule Date'"
-                [selectedDate]="selectedScheduleDate" (dateChange)="scheduledOnChange($event)">
-            </hpms-custom-date-picker>
-        </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Doctor</label>
-        </div>
-        <div class="clr-col-md-8">
-            <select name="dsrid" [(ngModel)]="selectedDoctorValue" formControlName="dsrid">
-                <option value="-1">None</option>
-                <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
-            </select>
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['dsrid'].valid && formGroup.controls['dsrid'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
-    </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Description</label>
-        </div>
-        <div class="clr-col-md-8">
-            <textarea placeholder="Description" formControlName="notes"></textarea>
-        </div>
-    </div>
-
-    <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> Save
-            </button>
-        </div>
-    </div>
+  </div>
 </form>

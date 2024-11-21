@@ -1,200 +1,202 @@
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <div class="custom_card bg-c-light-blue order-card" style="min-height: 7.5rem !important;">
-            <div class="card-block">
-                <div class="clr-row">
-                    <div class="clr-col-md-10">
-                        <h6 class="m-b-20">Good Day <strong>Hello </strong>{{editPatient.patientName}}</h6>
-                        <h2 class="text-right"><i class="fa fa-user f-left"></i><span>
-                                Have a nice day and don't forget to take care of your health!
-                            </span></h2>
-                    </div>
-                    <div class="clr-col-md-2">
-                        <hpms-custom-date-picker class=" pull-right" [isRequired]="true"
-                            [placeholder]="'Filter By Date'" [selectedDate]="filterValue"
-                            (dateChange)="dateFilterChange($event)">
-                        </hpms-custom-date-picker>
-                    </div>
-                </div>
-
-            </div>
+  <div class="clr-col-md-12">
+    <div class="custom_card bg-c-light-blue order-card" style="min-height: 7.5rem !important">
+      <div class="card-block">
+        <div class="clr-row">
+          <div class="clr-col-md-10">
+            <h6 class="m-b-20">Good Day <strong>Hello </strong>{{ editPatient.patientName }}</h6>
+            <h2 class="text-right">
+              <i class="fa fa-user f-left"></i><span> Have a nice day and don't forget to take care of your health! </span>
+            </h2>
+          </div>
+          <div class="clr-col-md-2">
+            <hpms-custom-date-picker
+              class="pull-right"
+              [isRequired]="true"
+              [placeholder]="'Filter By Date'"
+              [selectedDate]="filterValue"
+              (dateChange)="dateFilterChange($event)"
+            >
+            </hpms-custom-date-picker>
+          </div>
         </div>
-
+      </div>
     </div>
+  </div>
 </div>
 <div class="clr-row" *ngIf="hasBooingList">
-    <div class="clr-col-md-4">
-        <article class="leaderboard lb-size">
-            <header>
-                <h1 class="leaderboard__title"><span class="leaderboard__title--top">Patient </span></h1>
-            </header>
+  <div class="clr-col-md-4">
+    <article class="leaderboard lb-size">
+      <header>
+        <h1 class="leaderboard__title"><span class="leaderboard__title--top">Patient </span></h1>
+      </header>
 
-            <main class="leaderboard__profiles">
-                <article class="leaderboard__profile" *ngFor="let item of allPatientDetails"
-                    (click)="onPatientClick(item)">
-                    <span class="leaderboard__picture"><i class="fa fa-user f-left font_img"></i></span>
-                    <span class="leaderboard__name">{{item.patientName}}</span>
-                    <span class="leaderboard__value">{{item.consultingroom}} -
-                        ({{item.patientToken }})- ({{item.doctortoconsult}}) </span>
-                </article>
-            </main>
+      <main class="leaderboard__profiles">
+        <article class="leaderboard__profile" *ngFor="let item of allPatientDetails" (click)="onPatientClick(item)">
+          <span class="leaderboard__picture"><i class="fa fa-user f-left font_img"></i></span>
+          <span class="leaderboard__name">{{ item.patientName }}</span>
+          <span class="leaderboard__value">{{ item.consultingroom }} - ({{ item.patientToken }})- ({{ item.doctortoconsult }}) </span>
         </article>
-    </div>
-    <div class="clr-col-md-8">
-        <div class="clr-row">
-            <div class="clr-col-md-6">
-                <div class="custom_card bg-c-light-blue order-card">
-                    <div class="card-title card-title-pb">
-                        <h6 class="m-b-20">Consultation</h6>
-                    </div>
-                    <div class="card-block ">
-
-                        <div class="clr-row">
-                            <div class="clr-col-md-3"><span class="leaderboard__picture"><i
-                                        class="fa fa-user f-left font_img"></i></span></div>
-                            <div class="clr-col-md-8">{{editPatient.patientName}}</div>
-                        </div>
-                        <div class="clr-row">
-                            <div class="clr-col-md-12">
-                                <strong>Diagnosis:</strong><small
-                                    style="font-size: x-small;font-weight: bold;">{{editPatient.diseasename}}</small>
-                            </div>
-                        </div>
-                        <div class="clr-row">
-                            <div class="clr-col-md-6" *ngIf="isPatientSelected">
-                                <span title="Height"> <i
-                                        class="fa fa-male f-left font_img"></i>{{editPatient.height}}</span>
-                            </div>
-                            <div class="clr-col-md-6" *ngIf="isPatientSelected">
-                                <span title="weight"> <i
-                                        class="fa fa-user-secret f-left font_img"></i>{{editPatient.weight}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-footer" *ngIf="isPatientSelected">
-                        <button class="btn btn-sm btn-link" style="color: white;" (click)="openBookingStatus()">Update
-                            Status</button>
-                    </div>
-                </div>
-            </div>
-            <div class="clr-col-md-6">
-                <div class="custom_card bg-c-light-blue order-card" style="height: 10rem;">
-                    <div class="card-title card-title-pb">
-                        <h6 class="m-b-20">Card</h6>
-                    </div>
-                    <div class="card-block ">
-                        <div class="clr-row">
-                            <div class="clr-col-md-6">
-                                <hpms-qr-code-generator [text]="qrCodeContent" [size]="140"></hpms-qr-code-generator>
-                            </div>
-                            <div class="clr-col-md-3" *ngIf="isPatientSelected">
-                                <button class="btn btn-sm btn-link download-btn" title="Download Card"
-                                    (click)="downloadQrCode()">
-                                    <i class="fa fa-download f-left font_img"></i>
-                                </button>
-                            </div>
-                            <div class="clr-col-md-3" *ngIf="isPatientSelected">
-                                <button class="btn btn-sm btn-link download-btn" title="Print Token"
-                                    (click)="printToken()">
-                                    <i class="fa fa-print f-left font_img"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="clr-row">
-            <div class="clr-col-md-3">
-                <div class="custom_card bg-c-light-blue measurement-card">
-                    <div class="card-title card-title-pb">
-                        <h6 class="m-b-20">Pulse Rate</h6>
-                    </div>
-                    <div class="card-block ">
-                        <div class="clr-row">
-                            <div class="clr-col-md-12">
-                                <span class="leaderboard__picture"><i class="fa fa-heart f-left font_img"></i></span>
-                                <span class="measurement-reading">{{editPatient.pr}}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="clr-col-md-3">
-                <div class="custom_card bg-c-light-blue measurement-card">
-                    <div class="card-title card-title-pb">
-                        <h6 class="m-b-20">Blood Pressure</h6>
-                    </div>
-                    <div class="card-block ">
-                        <div class="clr-row">
-                            <div class="clr-col-md-12">
-                                <span class="leaderboard__picture"><i class="fa fa-tint f-left font_img"></i></span>
-                                <span class="measurement-reading">{{editPatient.bp}}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="clr-col-md-3">
-                <div class="custom_card bg-c-light-blue measurement-card">
-                    <div class="card-title card-title-pb">
-                        <h6 class="m-b-20">Temprature</h6>
-                    </div>
-                    <div class="card-block ">
-                        <div class="clr-row">
-                            <div class="clr-col-md-12">
-                                <span class="leaderboard__picture"><i
-                                        class="fa fa-thermometer-full f-left font_img"></i></span>
-                                <span class="measurement-reading">{{editPatient.temprature}}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="clr-col-md-3">
-                <div class="custom_card bg-c-light-blue measurement-card">
-                    <div class="card-title card-title-pb">
-                        <h6 class="m-b-20">SPO2</h6>
-                    </div>
-                    <div class="card-block ">
-                        <div class="clr-row">
-                            <div class="clr-col-md-12">
-                                <span class="leaderboard__picture"><i
-                                        class="fa fa-heartbeat f-left font_img"></i></span>
-                                <span class="measurement-reading">{{editPatient.spo2}}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<hpms-sliding-modal [displayModal]="showThermalPrint" [modalId]="'ThermalPrint'" [modalTitle]="'Print Token'"
-    [cancelText]="'Close'" [modalSize]="'lg'">
-    <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"></hpms-thermal-print-layout>
-</hpms-sliding-modal>
-<hpms-sliding-modal *ngIf="displayUpdateBooking" [displayModal]="displayUpdateBooking"
-    [modalId]="'UpdatePatientBookingStatus'" [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
-    [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+      </main>
+    </article>
+  </div>
+  <div class="clr-col-md-8">
     <div class="clr-row">
-        <div class="clr-col-md-3"><label for="bookingstatus">Select Bookign Status</label></div>
-        <div class="clr-col-md-3">
-            <select name="bookingstatus" [(ngModel)]="selectedBookingStatusValue">
-                <option value="-1">None</option>
-                <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
-            </select>
-
+      <div class="clr-col-md-6">
+        <div class="custom_card bg-c-light-blue order-card">
+          <div class="card-title card-title-pb">
+            <h6 class="m-b-20">Consultation</h6>
+          </div>
+          <div class="card-block">
+            <div class="clr-row">
+              <div class="clr-col-md-3">
+                <span class="leaderboard__picture"><i class="fa fa-user f-left font_img"></i></span>
+              </div>
+              <div class="clr-col-md-8">{{ editPatient.patientName }}</div>
+            </div>
+            <div class="clr-row">
+              <div class="clr-col-md-12">
+                <strong>Diagnosis:</strong><small style="font-size: x-small; font-weight: bold">{{ editPatient.diseasename }}</small>
+              </div>
+            </div>
+            <div class="clr-row">
+              <div class="clr-col-md-6" *ngIf="isPatientSelected">
+                <span title="Height"> <i class="fa fa-male f-left font_img"></i>{{ editPatient.height }}</span>
+              </div>
+              <div class="clr-col-md-6" *ngIf="isPatientSelected">
+                <span title="weight"> <i class="fa fa-user-secret f-left font_img"></i>{{ editPatient.weight }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer" *ngIf="isPatientSelected">
+            <button class="btn btn-sm btn-link" style="color: white" (click)="openBookingStatus()">Update Status</button>
+          </div>
         </div>
-        <div class="clr-col-md-4">
-            <button class="btn btn-primary-outline pull-right" (click)="updatePatientBooking()">
-                <clr-icon shape="refresh"></clr-icon> Update Status
-            </button>
+      </div>
+      <div class="clr-col-md-6">
+        <div class="custom_card bg-c-light-blue order-card" style="height: 10rem">
+          <div class="card-title card-title-pb">
+            <h6 class="m-b-20">Card</h6>
+          </div>
+          <div class="card-block">
+            <div class="clr-row">
+              <div class="clr-col-md-6">
+                <hpms-qr-code-generator [text]="qrCodeContent" [size]="140"></hpms-qr-code-generator>
+              </div>
+              <div class="clr-col-md-3" *ngIf="isPatientSelected">
+                <button class="btn btn-sm btn-link download-btn" title="Download Card" (click)="downloadQrCode()">
+                  <i class="fa fa-download f-left font_img"></i>
+                </button>
+              </div>
+              <div class="clr-col-md-3" *ngIf="isPatientSelected">
+                <button class="btn btn-sm btn-link download-btn" title="Print Token" (click)="printToken()">
+                  <i class="fa fa-print f-left font_img"></i>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
+    <div class="clr-row">
+      <div class="clr-col-md-3">
+        <div class="custom_card bg-c-light-blue measurement-card">
+          <div class="card-title card-title-pb">
+            <h6 class="m-b-20">Pulse Rate</h6>
+          </div>
+          <div class="card-block">
+            <div class="clr-row">
+              <div class="clr-col-md-12">
+                <span class="leaderboard__picture"><i class="fa fa-heart f-left font_img"></i></span>
+                <span class="measurement-reading">{{ editPatient.pr }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clr-col-md-3">
+        <div class="custom_card bg-c-light-blue measurement-card">
+          <div class="card-title card-title-pb">
+            <h6 class="m-b-20">Blood Pressure</h6>
+          </div>
+          <div class="card-block">
+            <div class="clr-row">
+              <div class="clr-col-md-12">
+                <span class="leaderboard__picture"><i class="fa fa-tint f-left font_img"></i></span>
+                <span class="measurement-reading">{{ editPatient.bp }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clr-col-md-3">
+        <div class="custom_card bg-c-light-blue measurement-card">
+          <div class="card-title card-title-pb">
+            <h6 class="m-b-20">Temprature</h6>
+          </div>
+          <div class="card-block">
+            <div class="clr-row">
+              <div class="clr-col-md-12">
+                <span class="leaderboard__picture"><i class="fa fa-thermometer-full f-left font_img"></i></span>
+                <span class="measurement-reading">{{ editPatient.temprature }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clr-col-md-3">
+        <div class="custom_card bg-c-light-blue measurement-card">
+          <div class="card-title card-title-pb">
+            <h6 class="m-b-20">SPO2</h6>
+          </div>
+          <div class="card-block">
+            <div class="clr-row">
+              <div class="clr-col-md-12">
+                <span class="leaderboard__picture"><i class="fa fa-heartbeat f-left font_img"></i></span>
+                <span class="measurement-reading">{{ editPatient.spo2 }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<hpms-sliding-modal
+  [displayModal]="showThermalPrint"
+  [modalId]="'ThermalPrint'"
+  [modalTitle]="'Print Token'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+>
+  <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"></hpms-thermal-print-layout>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  *ngIf="displayUpdateBooking"
+  [displayModal]="displayUpdateBooking"
+  [modalId]="'UpdatePatientBookingStatus'"
+  [modalTitle]="'Update Patient Booking for ' + editPatient.patientName"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <div class="clr-row">
+    <div class="clr-col-md-3"><label for="bookingstatus">Select Bookign Status</label></div>
+    <div class="clr-col-md-3">
+      <select name="bookingstatus" [(ngModel)]="selectedBookingStatusValue">
+        <option value="-1">None</option>
+        <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
+      </select>
+    </div>
+    <div class="clr-col-md-4">
+      <button class="btn btn-primary-outline pull-right" (click)="updatePatientBooking()">
+        <clr-icon shape="refresh"></clr-icon> Update Status
+      </button>
+    </div>
+  </div>
 </hpms-sliding-modal>
 <div class="clr-row" *ngIf="!hasBooingList">
-    <div class="clr-col-md-12">
-        <div class="alert alert-info">No bookings found.</div>
-    </div>
+  <div class="clr-col-md-12">
+    <div class="alert alert-info">No bookings found.</div>
+  </div>
 </div>

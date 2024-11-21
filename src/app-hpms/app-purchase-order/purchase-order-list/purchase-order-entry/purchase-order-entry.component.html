@@ -1,9 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save and Go Details
-      </button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save and Go Details</button>
       <br />
     </div>
   </div>
@@ -12,8 +10,12 @@
       <label required>Vendor </label>
     </div>
     <div class="clr-col-md-8">
-      <hpms-app-select-search [dataSource]="allVendors" [optionKeys]="vendorKeys" [defaultSelectedItem]="selectedVendor"
-        (OnSelectedItemChange)="OnSelectedVendorChange($event)">
+      <hpms-app-select-search
+        [dataSource]="allVendors"
+        [optionKeys]="vendorKeys"
+        [defaultSelectedItem]="selectedVendor"
+        (OnSelectedItemChange)="OnSelectedVendorChange($event)"
+      >
       </hpms-app-select-search>
     </div>
   </div>
@@ -23,8 +25,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Order Id" type="text" formControlName="orderid" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['orderid'].valid && formGroup.controls['orderid'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['orderid'].valid && formGroup.controls['orderid'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -34,8 +35,14 @@
       <label required>Order Date</label>
     </div>
     <div class="clr-col-md-8">
-      <hpms-custom-date-picker [isRequired]="true" [alloWTimeStamp]="false" formControlName="orderdate"
-        [placeholder]="'Order Date'" [selectedDate]="orderDate" (dateChange)="orderDateChange($event)">
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        [alloWTimeStamp]="false"
+        formControlName="orderdate"
+        [placeholder]="'Order Date'"
+        [selectedDate]="orderDate"
+        (dateChange)="orderDateChange($event)"
+      >
       </hpms-custom-date-picker>
     </div>
   </div>
@@ -45,8 +52,10 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Cash Discount (%)" type="number" formControlName="discountpercent" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['discountpercent'].valid && formGroup.controls['discountpercent'].touched">
+      <span
+        class="required-validation"
+        *ngIf="!formGroup.controls['discountpercent'].valid && formGroup.controls['discountpercent'].touched"
+      >
         {{ getErrorMessage() }}
       </span>
     </div>

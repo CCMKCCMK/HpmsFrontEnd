@@ -1,24 +1,23 @@
 <div class="clr-row">
-    <div class="clr-col-md-4">
-        <label for="noOfRecord">No. of Records</label>
-    </div>
-    <div class="clr-col-md-3">
-        <input placeholder="No. of Records" name="noOfRecord" (change)="updateNumerValue($event)" type="number" />
-    </div>
-    <div class="clr-col-md-3">
-        <button type="button" class="btn btn-primary-outline pull-right" (click)="updateExcelRow()">
-            <clr-icon shape="plus"></clr-icon> New Entry
-        </button>
-    </div>
-    <div class="clr-col-md-2">
-        <button type="button" *ngIf="hasEditRecord" class="btn btn-primary-outline pull-right"
-            (click)="saveMultipleItems()">
-            <clr-icon shape="floppy"></clr-icon> Save
-        </button>
-    </div>
+  <div class="clr-col-md-4">
+    <label for="noOfRecord">No. of Records</label>
+  </div>
+  <div class="clr-col-md-3">
+    <input placeholder="No. of Records" name="noOfRecord" (change)="updateNumerValue($event)" type="number" />
+  </div>
+  <div class="clr-col-md-3">
+    <button type="button" class="btn btn-primary-outline pull-right" (click)="updateExcelRow()">
+      <clr-icon shape="plus"></clr-icon> New Entry
+    </button>
+  </div>
+  <div class="clr-col-md-2">
+    <button type="button" *ngIf="hasEditRecord" class="btn btn-primary-outline pull-right" (click)="saveMultipleItems()">
+      <clr-icon shape="floppy"></clr-icon> Save
+    </button>
+  </div>
 </div>
 <div class="clr-row" *ngIf="displayGrid">
-    <div class="clr-col-md-12">
-        <hpms-excel-table [config]="config" (editRowsChanged)="editRowsChanged($event)"></hpms-excel-table>
-    </div>
+  <div class="clr-col-md-12">
+    <hpms-excel-table [config]="config" (editRowsChanged)="editRowsChanged($event)"></hpms-excel-table>
+  </div>
 </div>

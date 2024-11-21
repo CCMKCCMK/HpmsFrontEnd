@@ -37,7 +37,9 @@
                   </h6>
                   <h6 class="text-uppercase text-primary">
                     Total :
-                    <span>RUPEE <label id="lblTotalTop">{{ poMaster.grandTotal }}</label></span>
+                    <span
+                      >RUPEE <label id="lblTotalTop">{{ poMaster.grandTotal }}</label></span
+                    >
                   </h6>
                 </div>
               </div>
@@ -51,8 +53,13 @@
                   <a type="button" href="/#/hpmsPurchase/purchaseOrder" class="btn btn-secondary">Purchase Order</a>
                 </div>
                 <div class="clr-col-sm-6 text-right">
-                  <button id="NewPurchaseOrderDetailButton" class="btn btn-primary-outline" type="button"
-                    (click)="addNewDetails()" data-busy-text="Processing...">
+                  <button
+                    id="NewPurchaseOrderDetailButton"
+                    class="btn btn-primary-outline"
+                    type="button"
+                    (click)="addNewDetails()"
+                    data-busy-text="Processing..."
+                  >
                     <i class="fa fa-plus"></i>
                     <span>New</span>
                   </button>
@@ -65,174 +72,393 @@
                   <table class="table table-compact" role="grid">
                     <thead>
                       <tr role="row">
-                        <th class="sorting_disabled" rowspan="1" colspan="1" style="width: 2rem" aria-label="Actions">
-                          Actions
-                        </th>
-                        <th class="sorting_asc" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 53.3px" aria-sort="ascending"
-                          aria-label="Product: activate to sort column descending">
+                        <th class="sorting_disabled" rowspan="1" colspan="1" style="width: 2rem" aria-label="Actions">Actions</th>
+                        <th
+                          class="sorting_asc"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 53.3px"
+                          aria-sort="ascending"
+                          aria-label="Product: activate to sort column descending"
+                        >
                           Product
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 66.975px" aria-label="Price: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 66.975px"
+                          aria-label="Price: activate to sort column ascending"
+                        >
                           Price
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 135.6px"
-                          aria-label="Manufacturing Date: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 135.6px"
+                          aria-label="Manufacturing Date: activate to sort column ascending"
+                        >
                           MRP
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 59.4px" aria-label="Quantity: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 59.4px"
+                          aria-label="Quantity: activate to sort column ascending"
+                        >
                           Quantity
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 65.725px" aria-label="Batch No.: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 65.725px"
+                          aria-label="Batch No.: activate to sort column ascending"
+                        >
                           Batch No.
                         </th>
 
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 118.15px"
-                          aria-label="Expiry Date: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 118.15px"
+                          aria-label="Expiry Date: activate to sort column ascending"
+                        >
                           Expiry Date
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 122.35px"
-                          aria-label="Conversion Factor: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 122.35px"
+                          aria-label="Conversion Factor: activate to sort column ascending"
+                        >
                           Package/Conversion Factor
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 59.025px" aria-label="Rack No.: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 59.025px"
+                          aria-label="Rack No.: activate to sort column ascending"
+                        >
                           Rack No.
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 41.5px" aria-label="GST %: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 41.5px"
+                          aria-label="GST %: activate to sort column ascending"
+                        >
                           CGST %
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 67.1125px"
-                          aria-label="GST Value: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 67.1125px"
+                          aria-label="GST Value: activate to sort column ascending"
+                        >
                           SGST %
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 32.3px" aria-label="freeCount: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 32.3px"
+                          aria-label="freeCount: activate to sort column ascending"
+                        >
                           Free Count
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 32.3px" aria-label="Old: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 32.3px"
+                          aria-label="Old: activate to sort column ascending"
+                        >
                           Last Free Count
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 62.9625px"
-                          aria-label="Sub Total: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 62.9625px"
+                          aria-label="Sub Total: activate to sort column ascending"
+                        >
                           Sub Total
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 59.725px" aria-label="Disc Amt: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 59.725px"
+                          aria-label="Disc Amt: activate to sort column ascending"
+                        >
                           Disc Amt
                         </th>
                         <!-- <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable"
                                             rowspan="1" colspan="1" style="width: 72.4px;"
                                             aria-label="Before Tax: activate to sort column ascending">Before Tax</th> -->
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 55.5375px" aria-label="Tax Amt: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 55.5375px"
+                          aria-label="Tax Amt: activate to sort column ascending"
+                        >
                           Tax Amt
                         </th>
-                        <th class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 34.025px" aria-label="Total: activate to sort column ascending">
+                        <th
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 34.025px"
+                          aria-label="Total: activate to sort column ascending"
+                        >
                           Total
                         </th>
                       </tr>
                     </thead>
                     <tbody *ngIf="loadGridData">
-                      <tr *ngFor="let item of purchaseOrderDetails"
-                        [ngClass]="item.isMovedToReceipt?'approved-bg':'draft-bg'">
+                      <tr *ngFor="let item of purchaseOrderDetails" [ngClass]="item.isMovedToReceipt ? 'approved-bg' : 'draft-bg'">
                         <td class="sorting_disabled" rowspan="1" colspan="1" aria-label="Actions" style="width: 2rem">
                           <div class="btn-group btn-primary-outline">
-                            <button class="btn btn-sm btn-primary-outline" title="Edit" type="button"
-                              (click)="editDetails(item)" [attr.disabled]="item.isMovedToReceipt ? true : null">
+                            <button
+                              class="btn btn-sm btn-primary-outline"
+                              title="Edit"
+                              type="button"
+                              (click)="editDetails(item)"
+                              [attr.disabled]="item.isMovedToReceipt ? true : null"
+                            >
                               <i class="fa fa-pencil"></i>
                             </button>
-                            <button class="btn btn-sm btn-danger-outline" title="Delete" type="button"
-                              (click)="deleteDetails(item)" [attr.disabled]="item.isMovedToReceipt ? true : null">
+                            <button
+                              class="btn btn-sm btn-danger-outline"
+                              title="Delete"
+                              type="button"
+                              (click)="deleteDetails(item)"
+                              [attr.disabled]="item.isMovedToReceipt ? true : null"
+                            >
                               <i class="fa fa-trash"></i>
                             </button>
                           </div>
                         </td>
-                        <td class="sorting_asc" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 53.3px" aria-sort="ascending"
-                          aria-label="Product: activate to sort column descending">
+                        <td
+                          class="sorting_asc"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 53.3px"
+                          aria-sort="ascending"
+                          aria-label="Product: activate to sort column descending"
+                        >
                           {{ item.drugname }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 66.975px" aria-label="Price: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 66.975px"
+                          aria-label="Price: activate to sort column ascending"
+                        >
                           {{ item.unitprice }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 66.975px" aria-label="Price: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 66.975px"
+                          aria-label="Price: activate to sort column ascending"
+                        >
                           {{ item.mrp }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 59.4px" aria-label="Quantity: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 59.4px"
+                          aria-label="Quantity: activate to sort column ascending"
+                        >
                           {{ item.quantity }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 65.725px" aria-label="Batch No.: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 65.725px"
+                          aria-label="Batch No.: activate to sort column ascending"
+                        >
                           {{ item.batchno }}
                         </td>
                         <!-- <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1" colspan="1"
                         style="width: 135.6px" aria-label="Manufacturing Date: activate to sort column ascending">
                         {{ item.manufacturedate | date : 'mediumDate' }}
                       </td> -->
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 118.15px"
-                          aria-label="Expiry Date: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 118.15px"
+                          aria-label="Expiry Date: activate to sort column ascending"
+                        >
                           {{ item.expirydate | date : 'mediumDate' }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 122.35px"
-                          aria-label="Conversion Factor: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 122.35px"
+                          aria-label="Conversion Factor: activate to sort column ascending"
+                        >
                           {{ item.conversionfactor }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 59.025px" aria-label="Rack No.: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 59.025px"
+                          aria-label="Rack No.: activate to sort column ascending"
+                        >
                           {{ item.rackNumber }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 41.5px" aria-label="GST %: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 41.5px"
+                          aria-label="GST %: activate to sort column ascending"
+                        >
                           {{ item.gstPercent }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 67.1125px"
-                          aria-label="GST Value: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 67.1125px"
+                          aria-label="GST Value: activate to sort column ascending"
+                        >
                           {{ item.gstValue | number : '1.2' }}
                         </td>
-                        <td [ngClass]=" item.freecount!==item.oldFreeCount ?'free-count-bg': ''" tabindex="0"
-                          aria-controls="PurchaseOrderDetailsTable" rowspan="1" colspan="1" style="width: 32.3px"
-                          aria-label="Uom: activate to sort column ascending">
-                          {{ item.freecount
-                          }}
+                        <td
+                          [ngClass]="item.freecount !== item.oldFreeCount ? 'free-count-bg' : ''"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 32.3px"
+                          aria-label="Uom: activate to sort column ascending"
+                        >
+                          {{ item.freecount }}
                         </td>
-                        <th [ngClass]=" item.freecount!==item.oldFreeCount ?'free-count-bg': ''" tabindex="0"
-                          aria-controls="PurchaseOrderDetailsTable" rowspan="1" colspan="1" style="width: 32.3px"
-                          aria-label="Old: activate to sort column ascending">
+                        <th
+                          [ngClass]="item.freecount !== item.oldFreeCount ? 'free-count-bg' : ''"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 32.3px"
+                          aria-label="Old: activate to sort column ascending"
+                        >
                           {{ item.oldFreeCount | number : '1.2' }}
                         </th>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 62.9625px"
-                          aria-label="Sub Total: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 62.9625px"
+                          aria-label="Sub Total: activate to sort column ascending"
+                        >
                           {{ item.amount - calculateTaxForRowItem(item) | number : '1.2' }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 59.725px" aria-label="Disc Amt: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 59.725px"
+                          aria-label="Disc Amt: activate to sort column ascending"
+                        >
                           {{ item.discountvalue | number : '1.2' }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 55.5375px" aria-label="Tax Amt: activate to sort column ascending">
-                          {{calculateTaxForRowItem(item) | number : '1.2' }}
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 55.5375px"
+                          aria-label="Tax Amt: activate to sort column ascending"
+                        >
+                          {{ calculateTaxForRowItem(item) | number : '1.2' }}
                         </td>
-                        <td class="sorting" tabindex="0" aria-controls="PurchaseOrderDetailsTable" rowspan="1"
-                          colspan="1" style="width: 34.025px" aria-label="Total: activate to sort column ascending">
+                        <td
+                          class="sorting"
+                          tabindex="0"
+                          aria-controls="PurchaseOrderDetailsTable"
+                          rowspan="1"
+                          colspan="1"
+                          style="width: 34.025px"
+                          aria-label="Total: activate to sort column ascending"
+                        >
                           {{ item.amount | number : '1.2' }}
                         </td>
                       </tr>
@@ -275,19 +501,32 @@
         </div>
         <hr />
       </div>
-
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="enablePayment">
     <button clrTabLink>Payments</button>
     <clr-tab-content *clrIfActive>
-      <hpms-po-payment [vendorDetails]="vendorDetails" [purchaseOrderMaster]="poMaster" [poId]="poMaster.poid"
-        [discountAmount]="poMaster.discountvalue" [poAmount]="poMaster.grandTotal"></hpms-po-payment>
+      <hpms-po-payment
+        [vendorDetails]="vendorDetails"
+        [purchaseOrderMaster]="poMaster"
+        [poId]="poMaster.poid"
+        [discountAmount]="poMaster.discountvalue"
+        [poAmount]="poMaster.grandTotal"
+      ></hpms-po-payment>
     </clr-tab-content>
   </clr-tab>
 </clr-tabs>
-<hpms-sliding-modal *ngIf="displayModal" [modalId]="'poDetails'" [displayModal]="displayModal"
-  [modalTitle]="'PO Details'" [cancelText]="'Close'" [modalSize]="'xl'">
-  <hpms-purchase-order-details-entry [discountPercentage]="discountPercentage" [dataSource]="dataSource"
-    (closeEdit)="onModalClose($event)"></hpms-purchase-order-details-entry>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'poDetails'"
+  [displayModal]="displayModal"
+  [modalTitle]="'PO Details'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+>
+  <hpms-purchase-order-details-entry
+    [discountPercentage]="discountPercentage"
+    [dataSource]="dataSource"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-purchase-order-details-entry>
 </hpms-sliding-modal>

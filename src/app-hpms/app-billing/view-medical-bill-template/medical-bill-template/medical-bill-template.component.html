@@ -18,8 +18,10 @@
                   <div>
                     <label>Name</label>
                     <input placeholder="Name" type="text" formControlName="templateName" />
-                    <span class="required-validation"
-                      *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched">
+                    <span
+                      class="required-validation"
+                      *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched"
+                    >
                       {{ getErrorMessage() }}
                     </span>
                   </div>
@@ -32,19 +34,31 @@
                   <table class="table">
                     <tbody>
                       <td class="item-Select-column">
-                        <hpms-app-select-search [dataSource]="allDrugs" [optionKeys]="optionKeys"
-                          (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
+                        <hpms-app-select-search
+                          [dataSource]="allDrugs"
+                          [optionKeys]="optionKeys"
+                          (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
+                        >
                         </hpms-app-select-search>
                       </td>
                       <td class="quantity-col">
                         <div class="mrgn-bill-item-input">
-                          <input placeholder="Quantity" type="number" (input)="calculateMedicinePrice()"
-                            [(ngModel)]="quantity" [ngModelOptions]="{ standalone: true }" />
+                          <input
+                            placeholder="Quantity"
+                            type="number"
+                            (input)="calculateMedicinePrice()"
+                            [(ngModel)]="quantity"
+                            [ngModelOptions]="{ standalone: true }"
+                          />
                         </div>
                       </td>
                       <td class="btn-remove-column">
-                        <button type="button" title="Add new Drug"
-                          class="btn btn-primary-outline pull-right mrgn-bill-item-btn" (click)="addRowItem()">
+                        <button
+                          type="button"
+                          title="Add new Drug"
+                          class="btn btn-primary-outline pull-right mrgn-bill-item-btn"
+                          (click)="addRowItem()"
+                        >
                           <clr-icon shape="plus"></clr-icon>
                           Add New Drug
                         </button>
@@ -65,11 +79,14 @@
                       </tr>
                     </thead>
                     <tbody formArrayName="medicallBillDetailTemplates">
-                      <tr *ngFor="let item of medicallBillDetailTemplates.controls; let pointIndex = index"
-                        [formGroupName]="pointIndex">
+                      <tr *ngFor="let item of medicallBillDetailTemplates.controls; let pointIndex = index" [formGroupName]="pointIndex">
                         <td class="btn-remove-column">
-                          <button type="button" title="Remove Drug" class="btn btn-icon btn-danger-outline"
-                            (click)="deleteRowItem(pointIndex)">
+                          <button
+                            type="button"
+                            title="Remove Drug"
+                            class="btn btn-icon btn-danger-outline"
+                            (click)="deleteRowItem(pointIndex)"
+                          >
                             <clr-icon shape="times-circle"></clr-icon>
                           </button>
                         </td>
@@ -78,8 +95,7 @@
                         </td>
                         <td class="quantity-col">
                           <div>
-                            <input placeholder="Quantity" type="number" (input)="calculatePrice(pointIndex)"
-                              formControlName="quantity" />
+                            <input placeholder="Quantity" type="number" (input)="calculatePrice(pointIndex)" formControlName="quantity" />
                           </div>
                         </td>
                         <td class="details-input-column-one">

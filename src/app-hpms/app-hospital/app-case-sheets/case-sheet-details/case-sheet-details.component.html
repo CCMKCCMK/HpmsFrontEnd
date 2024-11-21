@@ -1,74 +1,84 @@
 <ng-container>
-    <form [formGroup]="formGroup">
-
-        <div class="clr-row">
-            <div class="clr-col-md-12">
-                <button type="button" [disabled]="!enableSave" (click)="onSubmit(formGroup.value)"
-                    class="btn btn-primary-outline pull-right">
-                    <clr-icon shape="plus"></clr-icon> Add Case Sheet File
-                </button>
-            </div>
+  <form [formGroup]="formGroup">
+    <div class="clr-row">
+      <div class="clr-col-md-12">
+        <button type="button" [disabled]="!enableSave" (click)="onSubmit(formGroup.value)" class="btn btn-primary-outline pull-right">
+          <clr-icon shape="plus"></clr-icon> Add Case Sheet File
+        </button>
+      </div>
+    </div>
+    <div class="clr-row">
+      <div class="clr-col-md-4">
+        <label for="name">Name</label>
+      </div>
+      <div class="clr-col-md-8">
+        <input placeholder="Name" type="text" formControlName="name" />
+        <span class="required-validation" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+          {{ getErrorMessage() }}
+        </span>
+      </div>
+    </div>
+    <div class="clr-row">
+      <div class="clr-col-md-4">
+        <label for="name">Upload Date</label>
+      </div>
+      <div class="clr-col-md-8">
+        <hpms-custom-date-picker
+          [alloWTimeStamp]="false"
+          [isRequired]="true"
+          [placeholder]="'Upload Date'"
+          [selectedDate]="selectedUploadDate"
+          (dateChange)="uploadDateChange($event)"
+        >
+        </hpms-custom-date-picker>
+      </div>
+    </div>
+    <div class="clr-row">
+      <div class="clr-col-md-4">
+        <label for="notes">Notes</label>
+      </div>
+      <div class="clr-col-md-8">
+        <textarea name="notes" placeholder="Notes" formControlName="notes"></textarea>
+      </div>
+    </div>
+    <div class="clr-row">
+      <div class="clr-col-md-4">
+        <label for="notes">Use Camera Upload</label>
+      </div>
+      <div class="clr-col-md-8">
+        <clr-toggle-wrapper class="cs-checkbox">
+          <input
+            type="checkbox"
+            clrToggle
+            id="useCameraUploadInput"
+            name="useCameraUploadInput"
+            #useCameraUploadInput
+            (change)="onCameraUploadChange($event)"
+          />
+        </clr-toggle-wrapper>
+      </div>
+    </div>
+    <div class="clr-row">
+      <div class="clr-col-md-12">
+        <div *ngIf="!useCameraUpload">
+          <button type="button" class="btn btn-icon" (click)="fileInput.click()">
+            <clr-icon shape="upload"></clr-icon>
+          </button>
+          <input hidden (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
+          <img class="logo-preview logo-margin" [src]="urlData" *ngIf="isImage" />
         </div>
-        <div class="clr-row">
-            <div class="clr-col-md-4">
-                <label for="name">Name</label>
-            </div>
-            <div class="clr-col-md-8">
-                <input placeholder="Name" type="text" formControlName="name" />
-                <span class="required-validation"
-                    *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
-                    {{ getErrorMessage() }}
-                </span>
-            </div>
-        </div>
-        <div class="clr-row">
-            <div class="clr-col-md-4">
-                <label for="name">Upload Date</label>
-            </div>
-            <div class="clr-col-md-8">
-                <hpms-custom-date-picker [alloWTimeStamp]="false" [isRequired]="true" [placeholder]="'Upload Date'"
-                    [selectedDate]="selectedUploadDate" (dateChange)="uploadDateChange($event)">
-                </hpms-custom-date-picker>
-            </div>
-        </div>
-        <div class="clr-row">
-            <div class="clr-col-md-4">
-                <label for="notes">Notes</label>
-            </div>
-            <div class="clr-col-md-8">
-                <textarea name="notes" placeholder="Notes" formControlName="notes"></textarea>
-            </div>
-        </div>
-        <div class="clr-row">
-            <div class="clr-col-md-4">
-                <label for="notes">Use Camera Upload</label>
-            </div>
-            <div class="clr-col-md-8">
-                <clr-toggle-wrapper class="cs-checkbox">
-                    <input type="checkbox" clrToggle id="useCameraUploadInput" name="useCameraUploadInput"
-                        #useCameraUploadInput (change)="onCameraUploadChange($event)" />
-
-                </clr-toggle-wrapper>
-            </div>
-        </div>
-        <div class="clr-row">
-            <div class="clr-col-md-12">
-                <div *ngIf="!useCameraUpload">
-                    <button type="button" class="btn btn-icon" (click)="fileInput.click()">
-                        <clr-icon shape="upload"></clr-icon>
-                    </button>
-                    <input hidden (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
-                    <img class="logo-preview logo-margin" [src]="urlData" *ngIf="isImage" />
-                </div>
-                <hpms-camera-file-upload *ngIf="useCameraUpload" [displayVideo]="useCameraUpload"
-                    (selectedItems)="capturedItems($event)"></hpms-camera-file-upload>
-            </div>
-        </div>
-    </form>
+        <hpms-camera-file-upload
+          *ngIf="useCameraUpload"
+          [displayVideo]="useCameraUpload"
+          (selectedItems)="capturedItems($event)"
+        ></hpms-camera-file-upload>
+      </div>
+    </div>
+  </form>
 </ng-container>
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <hr />
-        <hpms-view-case-sheet-details [caseSheetId]="caseSheetId"></hpms-view-case-sheet-details>
-    </div>
+  <div class="clr-col-md-12">
+    <hr />
+    <hpms-view-case-sheet-details [caseSheetId]="caseSheetId"></hpms-view-case-sheet-details>
+  </div>
 </div>

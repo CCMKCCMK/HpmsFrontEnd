@@ -2,7 +2,7 @@
   <div class="container-fluid">
     <div class="clr-row" *ngIf="!allGridData || allGridData.length === 0">
       <div class="clr-col-md-8">
-        <button (click)="openDialog(true)" class="btn btn-primary pull-right">
+        <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
           New Laboratory
           <clr-icon shape="plus"></clr-icon>
         </button>
@@ -15,8 +15,7 @@
           <div class="card-block">
             <div class="card-text">
               <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-                <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData"
-                  [columns]="columnDefinition"> </hpms-grid>
+                <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
               </div>
             </div>
           </div>
@@ -27,11 +26,15 @@
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <hpms-sliding-modal [modalId]="'labRegistration'" [displayModal]="displayModal"
-      [modalTitle]="'Laboratory Registration'" [cancelText]="'Close'" [modalSize]="'xl'"
-      (onModalClose)="onModalClose($event)">
-      <hpms-lab-registration *ngIf="displayModal" [dataSource]="editData"
-        (closeEdit)="onModalClose($event)"></hpms-lab-registration>
+    <hpms-sliding-modal
+      [modalId]="'labRegistration'"
+      [displayModal]="displayModal"
+      [modalTitle]="'Laboratory Registration'"
+      [cancelText]="'Close'"
+      [modalSize]="'xl'"
+      (onModalClose)="onModalClose($event)"
+    >
+      <hpms-lab-registration *ngIf="displayModal" [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-lab-registration>
     </hpms-sliding-modal>
   </div>
 </div>

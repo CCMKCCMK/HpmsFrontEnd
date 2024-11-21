@@ -1,176 +1,277 @@
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <div class="card">
-            <h3 class="card-header">Discharge Bill Breakups </h3>
-            <div class="card-block">
-                <div class="clr-row" *ngIf="hasMasterDetails">
-
-                    <div class="clr-col-md-4">
-                        <table class="table table-compact">
-                            <tbody>
-                                <tr>
-                                    <th>Patient Name :</th>
-                                    <td>{{ dcBillMaster.patientName }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Date :</th>
-                                    <td>{{ dcBillMaster.billDate | date : 'fullDate' }}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="clr-col-md-4">
-                        <h6 class="m-b-20">
-                            Bill Number <span># {{ dcBillMaster.billNumber }} /DCB</span>
-                        </h6>
-                        <h6 class="text-uppercase text-primary">
-                            Total :
-                            <span>RUPEE <label id="lblTotalTop">{{grandTotal | number : '1.2' }}</label></span>
-                        </h6>
-                    </div>
-                </div>
-                <div class="clr-row">
-                    <div class="clr-col-12">
-                        <i>* Un-editable, only Draft document is editable.</i>
-                    </div>
-                </div>
-                <div class="clr-row">
-                    <div class="clr-col-sm-6 text-left">
-                        <a type="button" href="/#/hpmsPatientBill/patientDischargeBill/{{patientId}}/{{bookingId}}"
-                            class="btn btn-secondary">Discharge Bill
-                        </a>
-                    </div>
-                    <div class="clr-col-sm-6 text-right">
-                        <button *ngIf="dcBillDetails.length>0" id="printBillDetailButton"
-                            class="btn btn-primary-outline" type="button" (click)="print()"
-                            data-busy-text="Processing...">
-                            <i class="fa fa-print"></i>
-                            <span>Print</span>
-                        </button>
-                        <button id="NewDischargeBillDetailButton" class="btn btn-primary-outline" type="button"
-                            (click)="addNewDetails()" data-busy-text="Processing...">
-                            <i class="fa fa-plus"></i>
-                            <span>New</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="clr-row">
-                <div class="clr-col-md-12">
-                    <div class="detail-scroll-rows">
-                        <table class="table table-compact" role="grid">
-                            <thead>
-                                <tr role="row">
-                                    <th class="sorting_disabled" rowspan="1" colspan="1" style="width: 2rem"
-                                        aria-label="Actions">Actions
-                                    </th>
-                                    <th class="sorting_asc" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 53.3px" aria-sort="ascending"
-                                        aria-label="Product: activate to sort column descending">
-                                        Particulars
-                                    </th>
-                                    <th class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 66.975px"
-                                        aria-label="Price: activate to sort column ascending">
-                                        Date
-                                    </th>
-                                    <th class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 66.975px"
-                                        aria-label="Price: activate to sort column ascending">
-                                        Quantity
-                                    </th>
-                                    <th class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 59.4px"
-                                        aria-label="Quantity: activate to sort column ascending">
-                                        Price
-                                    </th>
-                                    <th class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 59.725px"
-                                        aria-label="Disc Amt: activate to sort column ascending">
-                                        Discount %
-                                    </th>
-                                    <th class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 34.025px"
-                                        aria-label="Total: activate to sort column ascending">
-                                        Sub Total
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody *ngIf="loadGridData">
-                                <tr *ngFor="let item of dcBillDetails">
-                                    <td class="sorting_disabled" rowspan="1" colspan="1" aria-label="Actions"
-                                        style="width: 2rem">
-                                        <div class="btn-group btn-primary-outline">
-                                            <button class="btn btn-sm btn-primary-outline" title="Edit"
-                                                [disabled]="item.id===0" type="button" (click)="editDetails(item)">
-                                                <i class="fa fa-pencil"></i>
-                                            </button>
-                                            <button class="btn btn-sm btn-danger-outline" title="Delete"
-                                                [disabled]="item.id===0" type="button" (click)="deleteDetails(item)">
-                                                <i class="fa fa-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                    <td class="sorting_asc" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 53.3px" aria-sort="ascending"
-                                        aria-label="Product: activate to sort column descending">
-                                        {{ item.particulars }}
-                                    </td>
-                                    <td class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 66.975px"
-                                        aria-label="Price: activate to sort column ascending">
-                                        {{ item.itemDate | date : 'fullDate' }}
-                                    </td>
-                                    <td class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 66.975px"
-                                        aria-label="Price: activate to sort column ascending">
-                                        {{ item.quantity }}
-                                    </td>
-                                    <td class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 59.4px"
-                                        aria-label="Quantity: activate to sort column ascending">
-                                        {{ item.rate| number : '1.2' }}
-                                    </td>
-                                    <td class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 59.725px"
-                                        aria-label="Disc Amt: activate to sort column ascending">
-                                        {{ item.discountPercent | number : '1.2' }}
-                                    </td>
-                                    <td class="sorting" tabindex="0" aria-controls="dischargeBillDetailsTable"
-                                        rowspan="1" colspan="1" style="width: 34.025px"
-                                        aria-label="Total: activate to sort column ascending">
-                                        {{ item.subTotal | number : '1.2' }}
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-12">
-                <table class="table table-responsive invoice-table invoice-total">
-                    <tbody>
-                        <tr *ngIf="grandTotal > 0">
-                            <th>SubTotal :</th>
-                            <td>
-                                RUPEE <label id="lblSubTotalBottom">{{grandTotal | number : '1.2' }}</label>
-                            </td>
-                        </tr>
-                        <tr *ngIf="discountvalue > 0">
-                            <th>Discount Amount :</th>
-                            <td>
-                                RUPEE <label id="lblDiscAmtBottom">{{ discountvalue | number : '1.2' }}</label>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+  <div class="clr-col-md-12">
+    <div class="card">
+      <h3 class="card-header">Discharge Bill Breakups</h3>
+      <div class="card-block">
+        <div class="clr-row" *ngIf="hasMasterDetails">
+          <div class="clr-col-md-4">
+            <table class="table table-compact">
+              <tbody>
+                <tr>
+                  <th>Patient Name :</th>
+                  <td>{{ dcBillMaster.patientName }}</td>
+                </tr>
+                <tr>
+                  <th>Date :</th>
+                  <td>{{ dcBillMaster.billDate | date : 'fullDate' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="clr-col-md-4">
+            <h6 class="m-b-20">
+              Bill Number <span># {{ dcBillMaster.billNumber }} /DCB</span>
+            </h6>
+            <h6 class="text-uppercase text-primary">
+              Total :
+              <span
+                >RUPEE <label id="lblTotalTop">{{ grandTotal | number : '1.2' }}</label></span
+              >
+            </h6>
+          </div>
         </div>
+        <div class="clr-row">
+          <div class="clr-col-12">
+            <i>* Un-editable, only Draft document is editable.</i>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-sm-6 text-left">
+            <a type="button" href="/#/hpmsPatientBill/patientDischargeBill/{{ patientId }}/{{ bookingId }}" class="btn btn-secondary"
+              >Discharge Bill
+            </a>
+          </div>
+          <div class="clr-col-sm-6 text-right">
+            <button
+              *ngIf="dcBillDetails.length > 0"
+              id="printBillDetailButton"
+              class="btn btn-primary-outline"
+              type="button"
+              (click)="print()"
+              data-busy-text="Processing..."
+            >
+              <i class="fa fa-print"></i>
+              <span>Print</span>
+            </button>
+            <button
+              id="NewDischargeBillDetailButton"
+              class="btn btn-primary-outline"
+              type="button"
+              (click)="addNewDetails()"
+              data-busy-text="Processing..."
+            >
+              <i class="fa fa-plus"></i>
+              <span>New</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="clr-row">
+        <div class="clr-col-md-12">
+          <div class="detail-scroll-rows">
+            <table class="table table-compact" role="grid">
+              <thead>
+                <tr role="row">
+                  <th class="sorting_disabled" rowspan="1" colspan="1" style="width: 2rem" aria-label="Actions">Actions</th>
+                  <th
+                    class="sorting_asc"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 53.3px"
+                    aria-sort="ascending"
+                    aria-label="Product: activate to sort column descending"
+                  >
+                    Particulars
+                  </th>
+                  <th
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 66.975px"
+                    aria-label="Price: activate to sort column ascending"
+                  >
+                    Date
+                  </th>
+                  <th
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 66.975px"
+                    aria-label="Price: activate to sort column ascending"
+                  >
+                    Quantity
+                  </th>
+                  <th
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 59.4px"
+                    aria-label="Quantity: activate to sort column ascending"
+                  >
+                    Price
+                  </th>
+                  <th
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 59.725px"
+                    aria-label="Disc Amt: activate to sort column ascending"
+                  >
+                    Discount %
+                  </th>
+                  <th
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 34.025px"
+                    aria-label="Total: activate to sort column ascending"
+                  >
+                    Sub Total
+                  </th>
+                </tr>
+              </thead>
+              <tbody *ngIf="loadGridData">
+                <tr *ngFor="let item of dcBillDetails">
+                  <td class="sorting_disabled" rowspan="1" colspan="1" aria-label="Actions" style="width: 2rem">
+                    <div class="btn-group btn-primary-outline">
+                      <button
+                        class="btn btn-sm btn-primary-outline"
+                        title="Edit"
+                        [disabled]="item.id === 0"
+                        type="button"
+                        (click)="editDetails(item)"
+                      >
+                        <i class="fa fa-pencil"></i>
+                      </button>
+                      <button
+                        class="btn btn-sm btn-danger-outline"
+                        title="Delete"
+                        [disabled]="item.id === 0"
+                        type="button"
+                        (click)="deleteDetails(item)"
+                      >
+                        <i class="fa fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                  <td
+                    class="sorting_asc"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 53.3px"
+                    aria-sort="ascending"
+                    aria-label="Product: activate to sort column descending"
+                  >
+                    {{ item.particulars }}
+                  </td>
+                  <td
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 66.975px"
+                    aria-label="Price: activate to sort column ascending"
+                  >
+                    {{ item.itemDate | date : 'fullDate' }}
+                  </td>
+                  <td
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 66.975px"
+                    aria-label="Price: activate to sort column ascending"
+                  >
+                    {{ item.quantity }}
+                  </td>
+                  <td
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 59.4px"
+                    aria-label="Quantity: activate to sort column ascending"
+                  >
+                    {{ item.rate | number : '1.2' }}
+                  </td>
+                  <td
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 59.725px"
+                    aria-label="Disc Amt: activate to sort column ascending"
+                  >
+                    {{ item.discountPercent | number : '1.2' }}
+                  </td>
+                  <td
+                    class="sorting"
+                    tabindex="0"
+                    aria-controls="dischargeBillDetailsTable"
+                    rowspan="1"
+                    colspan="1"
+                    style="width: 34.025px"
+                    aria-label="Total: activate to sort column ascending"
+                  >
+                    {{ item.subTotal | number : '1.2' }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-12">
+        <table class="table table-responsive invoice-table invoice-total">
+          <tbody>
+            <tr *ngIf="grandTotal > 0">
+              <th>SubTotal :</th>
+              <td>
+                RUPEE <label id="lblSubTotalBottom">{{ grandTotal | number : '1.2' }}</label>
+              </td>
+            </tr>
+            <tr *ngIf="discountvalue > 0">
+              <th>Discount Amount :</th>
+              <td>
+                RUPEE <label id="lblDiscAmtBottom">{{ discountvalue | number : '1.2' }}</label>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <hr />
+  </div>
+  <hr />
 </div>
-<hpms-sliding-modal *ngIf="displayModal" [modalId]="'dcBillDetails'" [displayModal]="displayModal"
-    [modalTitle]="'Discharge Bill Details'" [cancelText]="'Close'" [modalSize]="'xl'">
-    <hpms-edit-discharge-bill-details [dataSource]="dataSource" [masterId]="masterId"
-        (closeEdit)="closeOnEdit($event)"></hpms-edit-discharge-bill-details>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'dcBillDetails'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Discharge Bill Details'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+>
+  <hpms-edit-discharge-bill-details
+    [dataSource]="dataSource"
+    [masterId]="masterId"
+    (closeEdit)="closeOnEdit($event)"
+  ></hpms-edit-discharge-bill-details>
 </hpms-sliding-modal>

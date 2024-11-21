@@ -1,169 +1,179 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-    </button>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Schedule Time</label>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-custom-date-picker [isRequired]="true" formControlName="scheduletime" [placeholder]="'Schedule Time'"
-                [selectedDate]="selectedScheduleTime" (dateChange)="scheduledOnChange($event)">
-            </hpms-custom-date-picker>
-        </div>
+  <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Schedule Time</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Nurse</label>
-        </div>
-        <div class="clr-col-md-8">
-
-            <select name="nurseid" [(ngModel)]="selectedNurse" formControlName="nurseid">
-                <option value="-1">None</option>
-                <option *ngFor="let item of nurses" [ngValue]="item.loginAddress">{{ item.name }}</option>
-            </select>
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['nurseid'].valid && formGroup.controls['nurseid'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="scheduletime"
+        [placeholder]="'Schedule Time'"
+        [selectedDate]="selectedScheduleTime"
+        (dateChange)="scheduledOnChange($event)"
+      >
+      </hpms-custom-date-picker>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Work Shift</label>
-        </div>
-        <div class="clr-col-md-8">
-
-            <select name="workshift" [(ngModel)]="selectedWorkShift" formControlName="workshift">
-                <option value="-1">None</option>
-                <option *ngFor="let item of workshifts" [ngValue]="item">{{ workShifts[item] }}</option>
-            </select>
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['workshift'].valid && formGroup.controls['workshift'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Nurse</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Scheduled Hours</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Scheduled Hours" type="number" formControlName="scheduledhours" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['scheduledhours'].valid && formGroup.controls['scheduledhours'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+    <div class="clr-col-md-8">
+      <select name="nurseid" [(ngModel)]="selectedNurse" formControlName="nurseid">
+        <option value="-1">None</option>
+        <option *ngFor="let item of nurses" [ngValue]="item.loginAddress">{{ item.name }}</option>
+      </select>
+      <span class="required-validation" *ngIf="!formGroup.controls['nurseid'].valid && formGroup.controls['nurseid'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Schedule End Time</label>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-custom-date-picker [isRequired]="true" formControlName="schedulendtime"
-                [placeholder]="'Schedule End Time'" [selectedDate]="selectedEndScheduleTime"
-                (dateChange)="scheduledEndTimeOnChange($event)">
-            </hpms-custom-date-picker>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Work Shift</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Notes</label>
-        </div>
-        <div class="clr-col-md-8">
-            <textarea placeholder="Notes" formControlName="notes"></textarea>
-        </div>
+    <div class="clr-col-md-8">
+      <select name="workshift" [(ngModel)]="selectedWorkShift" formControlName="workshift">
+        <option value="-1">None</option>
+        <option *ngFor="let item of workshifts" [ngValue]="item">{{ workShifts[item] }}</option>
+      </select>
+      <span class="required-validation" *ngIf="!formGroup.controls['workshift'].valid && formGroup.controls['workshift'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row" *ngIf="isDetailsLoaded">
-        <br />
-        <br />
-        <div class="clr-col-md-12">
-            <table class="table">
-                <tbody>
-                    <td class="item-Select-column">
-                        <hpms-app-select-search [dataSource]="allDoctorsPrescriptions"
-                            [optionKeys]="doctorsPrescriptionsKeys"
-                            (OnSelectedItemChange)="onSelectedPrescriptionChange($event)">
-                        </hpms-app-select-search>
-                    </td>
-                    <td class="item-Select-column">
-                        <hpms-app-select-search [dataSource]="alloctorsPrescriptionDetails"
-                            [optionKeys]="alloctorsPrescriptionDetailsKeys"
-                            (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)">
-                        </hpms-app-select-search>
-                    </td>
-                    <td class="btn-remove-column">
-                        <button type="button" title="Add new Test" class="btn btn-primary pull-right"
-                            (click)="addRowItem()">
-                            <clr-icon shape="plus"></clr-icon>
-                            Add New Test
-                        </button>
-                    </td>
-                </tbody>
-            </table>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Scheduled Hours</label>
     </div>
-    <div class="clr-row" *ngIf="displayRowList">
-        <div class="clr-col-md-12">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th class="btn-remove-column">Action</th>
-                        <th class="item-column">Medicine Name</th>
-                        <th class="details-input-column-one">Scheduled Time</th>
-                        <th class="details-input-column-one">Medicine Given Time</th>
-                        <th class="details-input-column-one">On Time</th>
-                        <th class="details-input-column-one">Over Due</th>
-                        <th class="details-input-column-one">Notes</th>
-                    </tr>
-                </thead>
-                <tbody formArrayName="patientMedicineSchedules">
-                    <tr *ngFor="let item of patientMedicineSchedules.controls; let pointIndex = index"
-                        [formGroupName]="pointIndex">
-                        <td class="btn-remove-column">
-                            <button type="button" title="Remove Test" class="btn btn-icon btn-danger-outline"
-                                (click)="deleteRowItem(pointIndex)">
-                                <clr-icon shape="times-circle"></clr-icon>
-                            </button>
-                        </td>
-                        <td class="item-column">
-                            {{ getMedicineNameById(item) }}
-                        </td>
-                        <td class="details-input-column-one">
-                            <hpms-custom-date-picker [isRequired]="true" formControlName="scheduledMedicineTime"
-                                [placeholder]="'Scheduled Time'" [selectedDate]="scheduledMedicineTime"
-                                (dateChange)="OnScheduledMedicineTimeChange($event,pointIndex)">
-                            </hpms-custom-date-picker>
-                        </td>
-                        <td class="details-input-column-one">
-                            <hpms-custom-date-picker [isRequired]="true" formControlName="medicinegiventime"
-                                [placeholder]="'Medicine Given Time'" [selectedDate]="selectedMedicineGivenTime"
-                                (dateChange)="scheduledOnMedGiveTimeChange($event,pointIndex)">
-                            </hpms-custom-date-picker>
-                        </td>
-                        <td class="details-input-column-one">
-                            <clr-toggle-wrapper>
-                                <input type="checkbox" disabled clrToggle name="onTime" />
-                                <label>On Time</label>
-                            </clr-toggle-wrapper>
-                        </td>
-                        <td class="details-input-column-one">
-                            <clr-toggle-wrapper>
-                                <input type="checkbox" disabled clrToggle name="overdue" />
-                                <label>Overdue</label>
-                            </clr-toggle-wrapper>
-                        </td>
-                        <td class="details-input-column-one">
-                            <div>
-                                <label>Notes</label>
-                                <textarea placeholder="Notes" formControlName="scheduleNotes"></textarea>
-                            </div>
-                        </td>
-
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Scheduled Hours" type="number" formControlName="scheduledhours" />
+      <span class="required-validation" *ngIf="!formGroup.controls['scheduledhours'].valid && formGroup.controls['scheduledhours'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Schedule End Time</label>
+    </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="schedulendtime"
+        [placeholder]="'Schedule End Time'"
+        [selectedDate]="selectedEndScheduleTime"
+        (dateChange)="scheduledEndTimeOnChange($event)"
+      >
+      </hpms-custom-date-picker>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Notes</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Notes" formControlName="notes"></textarea>
+    </div>
+  </div>
+  <div class="clr-row" *ngIf="isDetailsLoaded">
+    <br />
+    <br />
+    <div class="clr-col-md-12">
+      <table class="table">
+        <tbody>
+          <td class="item-Select-column">
+            <hpms-app-select-search
+              [dataSource]="allDoctorsPrescriptions"
+              [optionKeys]="doctorsPrescriptionsKeys"
+              (OnSelectedItemChange)="onSelectedPrescriptionChange($event)"
+            >
+            </hpms-app-select-search>
+          </td>
+          <td class="item-Select-column">
+            <hpms-app-select-search
+              [dataSource]="alloctorsPrescriptionDetails"
+              [optionKeys]="alloctorsPrescriptionDetailsKeys"
+              (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
+            >
+            </hpms-app-select-search>
+          </td>
+          <td class="btn-remove-column">
+            <button type="button" title="Add new Test" class="btn btn-primary-outline pull-right" (click)="addRowItem()">
+              <clr-icon shape="plus"></clr-icon>
+              Add New Test
+            </button>
+          </td>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="clr-row" *ngIf="displayRowList">
+    <div class="clr-col-md-12">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="btn-remove-column">Action</th>
+            <th class="item-column">Medicine Name</th>
+            <th class="details-input-column-one">Scheduled Time</th>
+            <th class="details-input-column-one">Medicine Given Time</th>
+            <th class="details-input-column-one">On Time</th>
+            <th class="details-input-column-one">Over Due</th>
+            <th class="details-input-column-one">Notes</th>
+          </tr>
+        </thead>
+        <tbody formArrayName="patientMedicineSchedules">
+          <tr *ngFor="let item of patientMedicineSchedules.controls; let pointIndex = index" [formGroupName]="pointIndex">
+            <td class="btn-remove-column">
+              <button type="button" title="Remove Test" class="btn btn-icon btn-danger-outline" (click)="deleteRowItem(pointIndex)">
+                <clr-icon shape="times-circle"></clr-icon>
+              </button>
+            </td>
+            <td class="item-column">
+              {{ getMedicineNameById(item) }}
+            </td>
+            <td class="details-input-column-one">
+              <hpms-custom-date-picker
+                [isRequired]="true"
+                formControlName="scheduledMedicineTime"
+                [placeholder]="'Scheduled Time'"
+                [selectedDate]="scheduledMedicineTime"
+                (dateChange)="OnScheduledMedicineTimeChange($event, pointIndex)"
+              >
+              </hpms-custom-date-picker>
+            </td>
+            <td class="details-input-column-one">
+              <hpms-custom-date-picker
+                [isRequired]="true"
+                formControlName="medicinegiventime"
+                [placeholder]="'Medicine Given Time'"
+                [selectedDate]="selectedMedicineGivenTime"
+                (dateChange)="scheduledOnMedGiveTimeChange($event, pointIndex)"
+              >
+              </hpms-custom-date-picker>
+            </td>
+            <td class="details-input-column-one">
+              <clr-toggle-wrapper>
+                <input type="checkbox" disabled clrToggle name="onTime" />
+                <label>On Time</label>
+              </clr-toggle-wrapper>
+            </td>
+            <td class="details-input-column-one">
+              <clr-toggle-wrapper>
+                <input type="checkbox" disabled clrToggle name="overdue" />
+                <label>Overdue</label>
+              </clr-toggle-wrapper>
+            </td>
+            <td class="details-input-column-one">
+              <div>
+                <label>Notes</label>
+                <textarea placeholder="Notes" formControlName="scheduleNotes"></textarea>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </form>

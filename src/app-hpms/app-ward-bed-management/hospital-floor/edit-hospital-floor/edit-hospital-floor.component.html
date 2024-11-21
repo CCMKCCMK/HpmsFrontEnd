@@ -1,55 +1,50 @@
 <div class="clr-row">
-    <div class="clr-col-md-4">
-        <label>Select Block</label>
-    </div>
-    <div class="clr-col-md-8">
-        <select name="blockid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
-            <option value="-1">None</option>
-            <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }}</option>
-        </select>
-    </div>
+  <div class="clr-col-md-4">
+    <label>Select Block</label>
+  </div>
+  <div class="clr-col-md-8">
+    <select name="blockid" [(ngModel)]="selectedBlock" (change)="hospitalBlockChange()">
+      <option value="-1">None</option>
+      <option *ngFor="let item of hospitalBlocks" [ngValue]="item.blockid">{{ item.blockname }}</option>
+    </select>
+  </div>
 </div>
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Floor Name/No</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Floor Name/No" type="text" formControlName="floorname" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['floorname'].valid && formGroup.controls['floorname'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Floor Name/No</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Maximum Wards</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Maximum Wards" type="number" formControlName="maxwards" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['maxwards'].valid && formGroup.controls['maxwards'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Floor Name/No" type="text" formControlName="floorname" />
+      <span class="required-validation" *ngIf="!formGroup.controls['floorname'].valid && formGroup.controls['floorname'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Is Active</label>
-        </div>
-        <div class="clr-col-md-8">
-            <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required
-                    [(ngModel)]="isActive" />
-            </clr-toggle-wrapper>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Maximum Wards</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> Save
-            </button>
-        </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Maximum Wards" type="number" formControlName="maxwards" />
+      <span class="required-validation" *ngIf="!formGroup.controls['maxwards'].valid && formGroup.controls['maxwards'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Is Active</label>
+    </div>
+    <div class="clr-col-md-8">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required [(ngModel)]="isActive" />
+      </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
+  </div>
 </form>

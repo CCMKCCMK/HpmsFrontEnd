@@ -1,20 +1,29 @@
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <button (click)="openDrugDosageDialog(true)" class="btn btn-primary pull-right">
-            New Drug Dosage
-            <clr-icon shape="plus"></clr-icon>
-        </button>
-    </div>
+  <div class="clr-col-md-12">
+    <button (click)="openDrugDosageDialog(true)" class="btn btn-primary-outline pull-right">
+      New Drug Dosage
+      <clr-icon shape="plus"></clr-icon>
+    </button>
+  </div>
 </div>
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <hpms-grid *ngIf="allDrugDosageDetails && allDrugDosageDetails.length > 0"
-            (gridRowSelect)="onGridDrugDosageRowSelect($event)" [columns]="drugDosageColumnDefinition"
-            [dataSource]="allDrugDosageDetails">
-        </hpms-grid>
-    </div>
+  <div class="clr-col-md-12">
+    <hpms-grid
+      *ngIf="allDrugDosageDetails && allDrugDosageDetails.length > 0"
+      (gridRowSelect)="onGridDrugDosageRowSelect($event)"
+      [columns]="drugDosageColumnDefinition"
+      [dataSource]="allDrugDosageDetails"
+    >
+    </hpms-grid>
+  </div>
 </div>
-<hpms-sliding-modal [modalId]="'drugDosase'" [displayModal]="showModal" [modalTitle]="'Drug Dosage'"
-    [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
-    <hpms-drug-dosage *ngIf="showModal" [dataSource]="drugDosageData"></hpms-drug-dosage>
+<hpms-sliding-modal
+  [modalId]="'drugDosase'"
+  [displayModal]="showModal"
+  [modalTitle]="'Drug Dosage'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-drug-dosage *ngIf="showModal" [dataSource]="drugDosageData"></hpms-drug-dosage>
 </hpms-sliding-modal>

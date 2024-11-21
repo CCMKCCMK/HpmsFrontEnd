@@ -1,55 +1,61 @@
 <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Select Doctor</label>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-app-select-search [dataSource]="allDoctors" [optionKeys]="{ textField: 'name', valueField: 'docid' }"
-                [defaultSelectedItem]="selectedDoctorValue" (OnSelectedItemChange)="onSelectedDoctorChange($event)">
-            </hpms-app-select-search>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Select Doctor</label>
+    </div>
+    <div class="clr-col-md-8">
+      <hpms-app-select-search
+        [dataSource]="allDoctors"
+        [optionKeys]="{ textField: 'name', valueField: 'docid' }"
+        [defaultSelectedItem]="selectedDoctorValue"
+        (OnSelectedItemChange)="onSelectedDoctorChange($event)"
+      >
+      </hpms-app-select-search>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Description</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea formControlName="scheduledescription" name="Description"></textarea>
 
-        </div>
+      <span
+        class="required-validation"
+        *ngIf="!formGroup.controls['scheduledescription'].valid && formGroup.controls['scheduledescription'].touched"
+      >
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Description</label>
-        </div>
-        <div class="clr-col-md-8">
-            <textarea formControlName="scheduledescription" name="Description"></textarea>
-
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['scheduledescription'].valid && formGroup.controls['scheduledescription'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Scheduled On</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Scheduled On</label>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-custom-date-picker [isRequired]="true" formControlName="scheduledon" [placeholder]="'Scheduled On'"
-                [selectedDate]="selectedScheduleDate" (dateChange)="scheduledOnChange($event)">
-            </hpms-custom-date-picker>
-        </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="scheduledon"
+        [placeholder]="'Scheduled On'"
+        [selectedDate]="selectedScheduleDate"
+        (dateChange)="scheduledOnChange($event)"
+      >
+      </hpms-custom-date-picker>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Send Remainder</label>
-        </div>
-        <div class="clr-col-md-8">
-            <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="isActive" formControlName="sendremainder"
-                    [(ngModel)]="sendRemainder" />
-
-            </clr-toggle-wrapper>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Send Remainder</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> Save
-            </button>
-        </div>
+    <div class="clr-col-md-8">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isActive" formControlName="sendremainder" [(ngModel)]="sendRemainder" />
+      </clr-toggle-wrapper>
     </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
+  </div>
 </form>

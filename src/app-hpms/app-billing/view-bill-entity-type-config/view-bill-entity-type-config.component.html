@@ -1,22 +1,29 @@
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <button (click)="openBillTypeEntityDialog(true)" class="btn btn-primary pull-right">
-            New Bill Particulars
-            <clr-icon shape="plus"></clr-icon>
-        </button>
-    </div>
+  <div class="clr-col-md-12">
+    <button (click)="openBillTypeEntityDialog(true)" class="btn btn-primary-outline pull-right">
+      New Bill Particulars
+      <clr-icon shape="plus"></clr-icon>
+    </button>
+  </div>
 </div>
 <div class="clr-row">
-    <div class="clr-col-md-12">
-        <hpms-grid
-            *ngIf="billEntityTypeColumnDefinition.length > 0 && allBillEntityType && allBillEntityType.length > 0"
-            (gridRowSelect)="onGridBillEntityTypeRowSelect($event)" [columns]="billEntityTypeColumnDefinition"
-            [dataSource]="allBillEntityType">
-        </hpms-grid>
-    </div>
+  <div class="clr-col-md-12">
+    <hpms-grid
+      *ngIf="billEntityTypeColumnDefinition.length > 0 && allBillEntityType && allBillEntityType.length > 0"
+      (gridRowSelect)="onGridBillEntityTypeRowSelect($event)"
+      [columns]="billEntityTypeColumnDefinition"
+      [dataSource]="allBillEntityType"
+    >
+    </hpms-grid>
+  </div>
 </div>
-<hpms-sliding-modal [modalId]="'billEntity'" [displayModal]="showModal" [modalTitle]="'Bill Entity'"
-    [cancelText]="'Close'" [modalSize]="'md'" (onModalClose)="onModalClose($event)">
-    <hpms-bill-entity-type-config [dataSource]="editBillEntityType" *ngIf="showModal">
-    </hpms-bill-entity-type-config>
+<hpms-sliding-modal
+  [modalId]="'billEntity'"
+  [displayModal]="showModal"
+  [modalTitle]="'Bill Entity'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-bill-entity-type-config [dataSource]="editBillEntityType" *ngIf="showModal"> </hpms-bill-entity-type-config>
 </hpms-sliding-modal>

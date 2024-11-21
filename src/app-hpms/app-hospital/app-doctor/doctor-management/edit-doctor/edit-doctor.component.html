@@ -1,5 +1,4 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-
   <div class="clr-row">
     <div class="clr-col-md-4">
       <label>Name</label>
@@ -17,8 +16,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Qualification" type="text" formControlName="qualification" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['qualification'].valid && formGroup.controls['qualification'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['qualification'].valid && formGroup.controls['qualification'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -29,8 +27,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Login Email Id" type="email" formControlName="loginEmailId" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['loginEmailId'].valid && formGroup.controls['loginEmailId'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['loginEmailId'].valid && formGroup.controls['loginEmailId'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -41,8 +38,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Contact" type="text" formControlName="contact" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -53,8 +49,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Specilization" type="text" formControlName="specilization" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['specilization'].valid && formGroup.controls['specilization'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['specilization'].valid && formGroup.controls['specilization'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -65,8 +60,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Reg No" type="text" formControlName="regno" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['regno'].valid && formGroup.controls['regno'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['regno'].valid && formGroup.controls['regno'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -89,16 +83,12 @@
     <div class="clr-col-md-8">
       <clr-toggle-wrapper>
         <input type="checkbox" clrToggle name="isactive" formControlName="isactive" required [(ngModel)]="isActive" />
-
       </clr-toggle-wrapper>
     </div>
   </div>
   <div class="clr-row">
-
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
-      </button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
   </div>
 </form>

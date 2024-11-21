@@ -16,8 +16,7 @@
     </div>
     <div class="clr-col-md-8">
       <textarea placeholder="Address" formControlName="address"></textarea>
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['address'].valid && formGroup.controls['address'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['address'].valid && formGroup.controls['address'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -28,8 +27,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Phone" type="text" formControlName="phone" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['phone'].valid && formGroup.controls['phone'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['phone'].valid && formGroup.controls['phone'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -40,8 +38,7 @@
     </div>
     <div class="clr-col-md-8">
       <input placeholder="Email" type="text" formControlName="email" />
-      <span class="required-validation"
-        *ngIf="!formGroup.controls['email'].valid && formGroup.controls['email'].touched">
+      <span class="required-validation" *ngIf="!formGroup.controls['email'].valid && formGroup.controls['email'].touched">
         {{ getErrorMessage() }}
       </span>
     </div>
@@ -56,9 +53,7 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon>
-        Save</button>
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
     </div>
   </div>
-
 </form>

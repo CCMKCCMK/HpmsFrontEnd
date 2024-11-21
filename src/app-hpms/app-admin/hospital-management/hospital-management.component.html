@@ -14,8 +14,10 @@
           </div>
           <div class="clr-col-md-8">
             <input placeholder="Name" type="text" formControlName="hospitalName" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['hospitalName'].valid && formGroup.controls['hospitalName'].touched">
+            <span
+              class="required-validation"
+              *ngIf="!formGroup.controls['hospitalName'].valid && formGroup.controls['hospitalName'].touched"
+            >
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -26,8 +28,7 @@
           </div>
           <div class="clr-col-md-8">
             <input placeholder="Managed By" type="text" formControlName="managedBy" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['managedBy'].valid && formGroup.controls['managedBy'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['managedBy'].valid && formGroup.controls['managedBy'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -39,8 +40,7 @@
           </div>
           <div class="clr-col-md-8">
             <clr-toggle-wrapper>
-              <input type="checkbox" clrToggle name="isoCertified" formControlName="isoCertified" required
-                [(ngModel)]="isoCertified" />
+              <input type="checkbox" clrToggle name="isoCertified" formControlName="isoCertified" required [(ngModel)]="isoCertified" />
             </clr-toggle-wrapper>
           </div>
         </div>
@@ -65,8 +65,10 @@
           </div>
           <div class="clr-col-md-8">
             <textarea placeholder="Address" formControlName="hospitalAddress"></textarea>
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['hospitalAddress'].valid && formGroup.controls['hospitalAddress'].touched">
+            <span
+              class="required-validation"
+              *ngIf="!formGroup.controls['hospitalAddress'].valid && formGroup.controls['hospitalAddress'].touched"
+            >
               {{ getErrorMessage() }}
             </span>
           </div>
@@ -77,8 +79,7 @@
           </div>
           <div class="clr-col-md-8">
             <input type="text" placeholder="Contact" formControlName="contact" />
-            <span class="required-validation"
-              *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+            <span class="required-validation" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
               {{ getErrorMessage() }}
             </span>
           </div>

@@ -1,8 +1,6 @@
 <div class="clr-row" *ngIf="hasExportData">
   <div class="clr-col-md-12">
-    <div class="btn btn-primary-outline export-button" (click)="exportToPdf()">
-      Export To Pdf
-    </div>
+    <div class="btn btn-primary-outline export-button" (click)="exportToPdf()">Export To Pdf</div>
   </div>
 </div>
 <div class="clr-row">
@@ -10,10 +8,8 @@
     <div class="NgxEditor__Wrapper editor-size">
       <form [formGroup]="form">
         <div class="editor">
-          <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
-          </ngx-editor-menu>
-          <ngx-editor [editor]="editor" formControlName="editorContent">
-          </ngx-editor>
+          <ngx-editor-menu [editor]="editor" [toolbar]="toolbar"> </ngx-editor-menu>
+          <ngx-editor [editor]="editor" formControlName="editorContent"> </ngx-editor>
         </div>
       </form>
     </div>

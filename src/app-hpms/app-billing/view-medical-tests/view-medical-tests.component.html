@@ -4,22 +4,31 @@
       <div class="card-header">Manage Medical Test</div>
       <div class="card-block">
         <div class="card-title">
-          <button (click)="openDialog(true)" class="btn btn-primary pull-right">
+          <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
             New Medical Test
             <clr-icon shape="plus"></clr-icon>
           </button>
         </div>
         <div class="card-text">
-          <hpms-grid *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
-            [dataSource]="allGridData" (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition">
+          <hpms-grid
+            *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
+            [dataSource]="allGridData"
+            (gridRowSelect)="onGridRowSelect($event)"
+            [columns]="columnDefinition"
+          >
           </hpms-grid>
         </div>
       </div>
     </div>
   </div>
 </div>
-<hpms-sliding-modal [displayModal]="displayModal" [modalId]="'testModel'" [modalTitle]="'Medical Test'"
-  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose()">
-  <hpms-medical-test *ngIf="displayModal" [dataSource]="editItem">
-  </hpms-medical-test>
+<hpms-sliding-modal
+  [displayModal]="displayModal"
+  [modalId]="'testModel'"
+  [modalTitle]="'Medical Test'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="onModalClose()"
+>
+  <hpms-medical-test *ngIf="displayModal" [dataSource]="editItem"> </hpms-medical-test>
 </hpms-sliding-modal>

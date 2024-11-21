@@ -1,56 +1,50 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Name</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Name" type="text" formControlName="taxName" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['taxName'].valid && formGroup.controls['taxName'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Name</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Description</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Description" type="text" formControlName="taxDescription" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['taxDescription'].valid && formGroup.controls['taxDescription'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Name" type="text" formControlName="taxName" />
+      <span class="required-validation" *ngIf="!formGroup.controls['taxName'].valid && formGroup.controls['taxName'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Percentage</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Percentage" type="number" formControlName="percentage" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['percentage'].valid && formGroup.controls['percentage'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Description</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Is Active</label>
-        </div>
-        <div class="clr-col-md-8">
-            <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required
-                    [(ngModel)]="isActive" />
-            </clr-toggle-wrapper>
-        </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Description" type="text" formControlName="taxDescription" />
+      <span class="required-validation" *ngIf="!formGroup.controls['taxDescription'].valid && formGroup.controls['taxDescription'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> Save
-            </button>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Percentage</label>
     </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Percentage" type="number" formControlName="percentage" />
+      <span class="required-validation" *ngIf="!formGroup.controls['percentage'].valid && formGroup.controls['percentage'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Is Active</label>
+    </div>
+    <div class="clr-col-md-8">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required [(ngModel)]="isActive" />
+      </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
+  </div>
 </form>

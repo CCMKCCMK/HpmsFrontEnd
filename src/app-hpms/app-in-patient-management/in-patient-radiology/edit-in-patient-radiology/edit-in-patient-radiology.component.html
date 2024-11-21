@@ -1,51 +1,51 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Report Date</label>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-custom-date-picker [isRequired]="true" formControlName="reportdate" [placeholder]="'Report Date'"
-                [selectedDate]="selectedReportDate" (dateChange)="reportDateOnChange($event)">
-            </hpms-custom-date-picker>
-        </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Report Date</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Report Name</label>
-        </div>
-        <div class="clr-col-md-8">
-            <input placeholder="Report Name" type="text" formControlName="reportname" />
-            <span class="required-validation"
-                *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
-                {{ getErrorMessage() }}
-            </span>
-        </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker
+        [isRequired]="true"
+        formControlName="reportdate"
+        [placeholder]="'Report Date'"
+        [selectedDate]="selectedReportDate"
+        (dateChange)="reportDateOnChange($event)"
+      >
+      </hpms-custom-date-picker>
     </div>
-    <div class="clr-row" *ngIf="displayEditor">
-        <div class="clr-col-md-4">
-            <strong>Findings</strong>
-        </div>
-        <div class="clr-col-md-8">
-            <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
-        </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Report Name</label>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-4">
-            <label>Is Available</label>
-        </div>
-        <div class="clr-col-md-8">
-            <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="isavailable" formControlName="isavailable" />
-            </clr-toggle-wrapper>
-        </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Report Name" type="text" formControlName="reportname" />
+      <span class="required-validation" *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
+        {{ getErrorMessage() }}
+      </span>
     </div>
-    <div class="clr-row">
-        <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right">
-                <clr-icon shape="floppy"></clr-icon> Save
-            </button>
-        </div>
+  </div>
+  <div class="clr-row" *ngIf="displayEditor">
+    <div class="clr-col-md-4">
+      <strong>Findings</strong>
     </div>
-
+    <div class="clr-col-md-8">
+      <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Is Available</label>
+    </div>
+    <div class="clr-col-md-8">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isavailable" formControlName="isavailable" />
+      </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
+  </div>
 </form>
