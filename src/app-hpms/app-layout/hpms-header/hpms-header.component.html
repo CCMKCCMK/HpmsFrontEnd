@@ -122,15 +122,13 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <button type="button" class="btn btn-primary-outline" (click)="onActionClick(0)">View Details</button>
-    </div>
-    <div class="clr-col-md-4">
-      <button type="button" class="btn btn-primary-outline" (click)="onActionClick(1)">New Appointment Booking</button>
-    </div>
-    <div class="clr-col-md-4">
-      <button type="button" class="btn btn-primary-outline" (click)="onActionClick(2)">View History</button>
-    </div>
-  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th><button type="button" class="btn btn-primary-outline" (click)="onActionClick(0)">View Details</button></th>
+        <th><button type="button" class="btn btn-primary-outline" (click)="onActionClick(1)">New Appointment Booking</button></th>
+        <th><button type="button" class="btn btn-primary-outline" (click)="onActionClick(2)">View History</button></th>
+      </tr>
+    </thead>
+  </table>
 </hpms-sliding-modal>
