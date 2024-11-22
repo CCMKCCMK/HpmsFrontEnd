@@ -14,6 +14,7 @@ import { PrescriptionComponent } from './prescription-management/view-prescripti
 import { PatientPeriodicReportComponent } from './patient-report/patient-periodic-report/patient-periodic-report.component';
 import { PatientReportByFilterComponent } from './patient-report/patient-report-by-filter/patient-report-by-filter.component';
 import { PatientMtpEditComponent } from './patient-mtp/patient-mtp-edit/patient-mtp-edit.component';
+import { PatientRegistrationComponent } from './patient-management/patient-registration/patient-registration.component';
 
 export const HospitalRouting: Routes = [
   {
@@ -26,6 +27,7 @@ export const HospitalRouting: Routes = [
         pathMatch: 'full'
       },
       { path: 'patientRegistration', component: PatientManagementComponent },
+      { path: 'patientRegistration/:patientId', component: PatientRegistrationComponent },
       { path: 'patientBooking', component: ViewBookingsComponent },
       {
         path: 'patientBooking/:bookingId/:isInPatient',

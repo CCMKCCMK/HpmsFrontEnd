@@ -47,16 +47,6 @@
   </div>
 </div>
 <hpms-sliding-modal
-  [displayModal]="modalId === 'patientRegister'"
-  [modalId]="'patientRegister'"
-  [modalTitle]="'Patient Registration'"
-  [cancelText]="'Close'"
-  [modalSize]="'xl'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-patient-registration *ngIf="modalId === 'patientRegister'" [dataSource]="editPatient"> </hpms-patient-registration>
-</hpms-sliding-modal>
-<hpms-sliding-modal
   [displayModal]="showBooking"
   [modalId]="'patientBooking'"
   [modalTitle]="'Patient Booking'"

@@ -14,6 +14,7 @@ import { AppLandingLayoutComponent } from './app-landing-layout/app-landing-layo
 import { AppHpmsLanguageModule } from 'app-hpms/app-hpms-language/app-hpms-language.module';
 import { ScreenPermissionModalComponent } from './screen-permission-modal/screen-permission-modal.component';
 import { FormsModule } from '@angular/forms';
+import { AutoCompleteModule } from '@reusables/appautocomplete/autocomplete/auto-complete-module';
 const components = [
   HpmsFooterComponent,
   HpmsNavbarComponent,
@@ -25,7 +26,16 @@ const components = [
   ScreenPermissionModalComponent
 ];
 @NgModule({
-  imports: [CommonModule, RouterModule, FormsModule, AppHpmsLanguageModule, CustomControlsModule, AppHpmsQrCodeModule, AccountModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    FormsModule,
+    AppHpmsLanguageModule,
+    CustomControlsModule,
+    AutoCompleteModule,
+    AppHpmsQrCodeModule,
+    AccountModule
+  ],
   declarations: components,
   exports: components
 })

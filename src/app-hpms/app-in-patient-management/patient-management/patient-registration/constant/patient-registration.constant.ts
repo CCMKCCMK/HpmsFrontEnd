@@ -19,3 +19,8 @@ export const PatientRegistrationConstants = {
     }
   }
 };
+export enum PatientManagementActions {
+  Details,
+  Booking,
+  History
+}

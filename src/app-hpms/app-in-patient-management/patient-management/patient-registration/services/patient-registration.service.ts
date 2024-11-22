@@ -54,6 +54,9 @@ export class PatientRegistrationService extends DataCacheHelper {
     return this.baseService.get<PatientRegistration[]>(url);
   }
   get(id): Observable<PatientRegistration> {
+    if (id === 0) {
+      return of(<PatientRegistration>{});
+    }
     const url = ApiUrl.PatientManagement.Registration.get + id;
     return this.baseService.get<PatientRegistration>(url).pipe(
       catchError(err => {

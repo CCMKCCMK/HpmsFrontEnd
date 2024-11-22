@@ -10,6 +10,9 @@ import { HeaderMenuService } from '../services/header-menu.service';
 import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
+import { GlobalPatientSearchService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/global-patient-search.service';
+import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
+import { PatientManagementActions } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/constant/patient-registration.constant';
 @Component({
   selector: 'hpms-header',
   templateUrl: './hpms-header.component.html',
@@ -20,8 +23,13 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   _activeChildMenuPath = '';
   collapsed = false;
   _showAbout = false;
+  searchKey: any;
+  keyword = 'text';
   private masterDataRoute = RootROUTES[1]?.path;
   private activeMenuSub: Subscription;
+  private _patientDdl: PatientDropdown[] = [];
+  private selectedPatient: PatientDropdown;
+  private _displayPatientModal: boolean;
   constructor(
     private headerMenuService: HeaderMenuService,
     private menuService: MenuService,
@@ -29,7 +37,8 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
     private qrScannerService: QrScannerService,
     private permissionService: PermissionService,
     private changePasswordService: ChangePasswordService,
-    private screenPermissionValidatorService: ScreenPermissionValidatorService
+    private screenPermissionValidatorService: ScreenPermissionValidatorService,
+    private globalPatientSearchService: GlobalPatientSearchService
   ) {
     this.subscribeActiveMenu();
   }
@@ -63,6 +72,50 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   getTitleForFloatingButton(title: string) {
     return title ? title.substring(0, 3) : '';
   }
+
+  selectEvent(item: PatientDropdown) {
+    this.selectedPatient = item;
+    this._displayPatientModal = true;
+  }
+
+  onChangeSearch(val: string) {
+    if (val && val?.length > 2) {
+      this.globalPatientSearchService.getPatientList(val).subscribe(ddlData => {
+        this._patientDdl = ddlData;
+      });
+    }
+    // fetch remote data from here
+    // And reassign the 'data' which is binded to 'data' property.
+  }
+
+  onFocused(e) {
+    // do something when input is focused
+  }
+  onModalClose($event) {
+    this._displayPatientModal = false;
+  }
+  onActionClick(patientManagementActions: PatientManagementActions) {
+    let routeParam = [];
+    switch (patientManagementActions) {
+      case PatientManagementActions.Details:
+        routeParam = ['patientHome/patientRegistration', this.selectedPatient?.value];
+        break;
+      case PatientManagementActions.Booking:
+        routeParam = ['patientHome/patientBooking', this.selectedPatient?.value, 0];
+        break;
+      case PatientManagementActions.History:
+        routeParam = ['patientHome/patientHistory', this.selectedPatient?.value];
+        break;
+    }
+    this._displayPatientModal = false;
+    this.helperService.redirectToRouteWithParam(routeParam);
+  }
+  get patientModalTitle(): string {
+    return 'Choose Action For ' + this.selectedPatient?.text;
+  }
+  get displayPatientModal(): boolean {
+    return this._displayPatientModal;
+  }
   get hasMasterRoute(): boolean {
     return this._activeChildMenuPath?.indexOf(this.masterDataRoute) > -1;
   }
@@ -71,6 +124,9 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   }
   get hasPatientBookingAccess(): boolean {
     return this.screenPermissionValidatorService.hasPatientBookingAccess;
+  }
+  get patientDdl(): PatientDropdown[] {
+    return this._patientDdl;
   }
 
   get isDoctor(): boolean {

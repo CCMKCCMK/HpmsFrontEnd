@@ -76,17 +76,15 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     return QueryFilterAttribute.mobileno;
   }
   openDialog(isNew) {
-    if (isNew) {
-      this.editPatient = <PatientRegistration>{};
-    }
-    this.openModal('patientRegister');
+    const patientId = isNew ? 0 : this.editPatient?.patientid;
+    this.helperService.redirectToRouteWithParam(['patientHome/patientRegistration', patientId]);
   }
   openBookingDialog(isInPatient) {
     this.patientBooking = <PatientBooking>{ patientid: this.editPatient?.patientid };
     this.helperService.redirectToRouteWithParam(['patientHome/patientBooking', this.editPatient?.patientid, isInPatient]);
   }
   openHistoryDialog() {
-    this.helperService.redirectToRouteWithParam(['patientHome/patientHistory/', this.editPatient?.patientid]);
+    this.helperService.redirectToRouteWithParam(['patientHome/patientHistory', this.editPatient?.patientid]);
   }
   onModalClose($event) {
     this._modalId = '';

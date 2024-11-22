@@ -85,7 +85,8 @@ export const ApiUrl = {
       get: 'patientRegistration/get/',
       getAll: 'patientRegistration/all/{filterBy}?value=',
       delete: 'patientRegistration/delete/',
-      getPatientList: 'patientRegistration/getPatientList'
+      getPatientList: 'patientRegistration/getPatientList',
+      getPatientsBySearchKey: 'patientRegistration/getPatientsBySearchKey?searchKey='
     },
     Booking: {
       save: 'patientBooking/save',

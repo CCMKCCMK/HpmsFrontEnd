@@ -58,8 +58,7 @@ export class OnlineBookingComponent implements OnInit {
     private helperService: HelperService,
     private activatedRoute: ActivatedRoute,
     private patientAppointmentDetailService: PatientAppointmentDetailService,
-    private dischargeBillValidationService: DischargeBillValidationService,
-    private router: Router
+    private dischargeBillValidationService: DischargeBillValidationService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientBooking);
   }

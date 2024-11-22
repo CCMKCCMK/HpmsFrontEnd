@@ -13,6 +13,7 @@ import { PrintAction } from '@reusables/printables/constants/print-action';
 import { HelperService } from '@shared/services/helper.service';
 import { PatientSaveResponse } from './model/patient-save-response.model';
 import { SnackBarService } from '@shared/services/snack.bar.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'hpms-patient-registration',
@@ -32,10 +33,6 @@ export class PatientRegistrationComponent implements OnInit {
   selectedIdType: any;
   idTypesMapping = PatientIdTypes;
   data: PatientRegistration = <PatientRegistration>{};
-  @Input() set dataSource(value: any) {
-    this.data = value;
-    this.ngOnInit();
-  }
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
@@ -44,13 +41,19 @@ export class PatientRegistrationComponent implements OnInit {
     private routeAccessPermissionService: RouteAccessPermissionService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
     private helperService: HelperService,
+    private activatedRoute: ActivatedRoute,
     private snackBarService: SnackBarService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientRegistration);
   }
 
   ngOnInit() {
-    this.loadDefaults();
+    this.createForm();
+    const id = parseInt(this.activatedRoute.snapshot.paramMap.get('patientId'));
+    this.patientRegistrationService.get(id).subscribe(data => {
+      this.data = data;
+      this.loadDefaults();
+    });
   }
   loadFormOnEdit() {
     this.selectedGender = this.data.gender ? this.data.gender : '-1';
@@ -75,7 +78,6 @@ export class PatientRegistrationComponent implements OnInit {
   loadDefaults() {
     this.genderList = this.patientRegistrationService.genders;
     this.dateFieldConfig = this.fieldHelperService.dateControlConfig;
-    this.createForm();
     this.onAgeChange();
     if (this.data !== undefined && this.data.patientid > 0) {
       this.loadFormOnEdit();
@@ -169,13 +171,16 @@ export class PatientRegistrationComponent implements OnInit {
   downloadQrCode() {
     this.patientCardPrintHelperService.printSingleCard(this.data, PrintAction.open);
   }
-  private setPatientLoginCredentails(userName, password) {
-    this.formGroup.controls['patientemailid'].setValue(userName);
-    this.formGroup.controls['patientPassword'].setValue(password);
+  backToPatients() {
+    this.helperService.redirectToRouteWithParam(['patientHome/patientRegistration']);
   }
   setFromattedDateOfBirth(dateValue) {
     this.selectedDob = this.fieldHelperService.formatDateValue(dateValue);
     this.formGroup.controls['dob'].setValue(this.selectedDob);
+  }
+  private setPatientLoginCredentails(userName, password) {
+    this.formGroup.controls['patientemailid'].setValue(userName);
+    this.formGroup.controls['patientPassword'].setValue(password);
   }
   private onAgeChange() {
     this.formGroup.controls['age']?.valueChanges?.subscribe(ageValue => {
