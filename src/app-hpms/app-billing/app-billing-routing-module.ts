@@ -29,6 +29,7 @@ export const BillingRouting: Routes = [
   { path: 'tax', component: TaxMasterComponent },
   { path: 'drugFrequency', component: ViewDrugFrequencyComponent },
   { path: 'billEntity', component: ViewBillEntityTypeConfigComponent },
+  { path: 'medicalBilling', component: ViewMedicalBillsComponent },
   { path: 'medicalBilling/:id', component: MedicalBillComponent },
   { path: 'returnBill', component: ReturnMedicalBillComponent },
   { path: 'laboratoryBill', component: ViewLaboratoryBillsComponent },

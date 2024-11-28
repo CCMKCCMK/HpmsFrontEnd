@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { HelperService } from '@shared/services/helper.service';
-import { HeaderMenuService } from 'app-hpms/app-layout/services/header-menu.service';
 import { RoleScreenPermission } from 'app-hpms/app-permission/models/role-screen-permission.model';
 import { UserScreenPermission } from 'app-hpms/app-permission/models/user-screen-permission.model';
 import { RoleScreenPermissionService } from 'app-hpms/app-permission/services/role-screen-permission.service';
@@ -16,12 +15,10 @@ export class ScreenPermissionValidatorService {
   constructor(
     private userScreenPermissionService: UserScreenPermissionService,
     private roleScreenPermissionService: RoleScreenPermissionService,
-    private headerMenuService: HeaderMenuService,
     private helperService: HelperService,
     private router: Router
   ) {}
   initOnLoad() {
-    this.headerMenuService.displayHeaderNav(true);
     if (this.helperService.isSpecialUser) {
       return of([]);
     }

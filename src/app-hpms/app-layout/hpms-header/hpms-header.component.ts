@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { MenuService } from 'app-hpms/services/menu.service';
 import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
@@ -6,9 +6,6 @@ import { QrScannerService } from '@shared/app-hpms-qr-code/services/qr-scanner.s
 import { ChangePasswordService } from 'app-hpms/app-accounts/change-password/services/change-password.service';
 import { RootROUTES } from 'app-hpms/constants/route.constant';
 import { PermissionService } from 'app-hpms/services/permission.service';
-import { HeaderMenuService } from '../services/header-menu.service';
-import { filter } from 'rxjs/operators';
-import { Subscription } from 'rxjs';
 import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/screen-permission-validator.service';
 import { GlobalPatientSearchService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/global-patient-search.service';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
@@ -18,7 +15,8 @@ import { PatientManagementActions } from 'app-hpms/app-in-patient-management/pat
   templateUrl: './hpms-header.component.html',
   styleUrls: ['./hpms-header.component.scss']
 })
-export class HpmsHeaderComponent implements OnInit, OnDestroy {
+export class HpmsHeaderComponent implements OnInit {
+  @Output() headerNavClick = new EventEmitter<string>();
   _menuItems: any[];
   _activeChildMenuPath = '';
   collapsed = false;
@@ -26,12 +24,10 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   searchKey: any;
   keyword = 'text';
   private masterDataRoute = RootROUTES[1]?.path;
-  private activeMenuSub: Subscription;
   private _patientDdl: PatientDropdown[] = [];
   private selectedPatient: PatientDropdown;
   private _displayPatientModal: boolean;
   constructor(
-    private headerMenuService: HeaderMenuService,
     private menuService: MenuService,
     private helperService: HelperService,
     private qrScannerService: QrScannerService,
@@ -47,18 +43,17 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   }
   onMenuClick(path: string) {
     const childRoute = this.menuService.getDefaultChildRoute(path);
-    this.headerMenuService.setActiveRoute(path);
+    this.headerNavClick.emit(path);
     this._activeChildMenuPath = childRoute;
   }
   logout() {
-    this.headerMenuService.displayHeaderNav(false);
     this.helperService.clearLocalStorage();
     this.helperService.logOut(GlobalConstant.loginRoute);
   }
 
   loadDashboard() {
     this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
-    this.headerMenuService.setActiveRoute(GlobalConstant.hpmsDahboardHome);
+    //this.headerMenuService.setActiveRoute(GlobalConstant.hpmsDahboardHome);
   }
   about() {
     this._showAbout = false;
@@ -157,13 +152,8 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
     this.qrScannerService.setOpenScannerCamera($event);
   }
   private subscribeActiveMenu() {
-    this.activeMenuSub = this.headerMenuService.activeRoutePath$
-      .pipe(filter(x => Boolean(x)))
-      .subscribe(routePath => (this._activeChildMenuPath = routePath));
-  }
-  ngOnDestroy(): void {
-    if (this.activeMenuSub) {
-      this.activeMenuSub?.unsubscribe();
-    }
+    // this.activeMenuSub = this.headerMenuService.activeRoutePath$
+    //   .pipe(filter(x => Boolean(x)))
+    //   .subscribe(routePath => (this._activeChildMenuPath = routePath));
   }
 }

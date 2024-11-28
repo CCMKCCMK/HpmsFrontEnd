@@ -1,14 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { MenuService } from 'app-hpms/services/menu.service';
-import { HeaderMenuService } from '../services/header-menu.service';
 import { filter } from 'rxjs/operators';
 import { UserSettingsPreloaderService } from '@shared/services/user-settings-pre-loader.service';
 import { ChatService } from '@shared/services/chat.service';
 import { ChatAdapter } from 'ng-chat';
 import { HpmsHubAdapter } from '@shared/hpms-hub-adapter/hpms-hub-adapter';
 import { HelperService } from '@shared/services/helper.service';
-import { BehaviorSubject, Observable, Subscription } from 'rxjs';
 import { NavigationStart, Router } from '@angular/router';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
@@ -28,7 +26,6 @@ export class AppLandingLayoutComponent implements OnInit {
   constructor(
     private helperService: HelperService,
     public menuService: MenuService,
-    private headerMenuService: HeaderMenuService,
     private chatService: ChatService,
     private userSettingsPreloaderService: UserSettingsPreloaderService,
     private router: Router
@@ -40,12 +37,8 @@ export class AppLandingLayoutComponent implements OnInit {
       if (this.isLoggedIn && !this.isLoginScreen) {
         // this.turnOnSignalRSubscribers();
         this.initSiteLayoutMenuVisibility(event.url);
-      } else {
-        //    this.turnOffSignalRSubscribers();
-        // this.setMenuVisibilityTo(false);
       }
     });
-    this.subscribeSubMenus();
   }
   get isLoggedIn() {
     return this.helperService.hasActiveToken() && this.helperService?.userMenus?.length > 0 && !this.hideMenusByRouteUrl;
@@ -55,11 +48,9 @@ export class AppLandingLayoutComponent implements OnInit {
     this.userSettingsPreloaderService.init().subscribe();
   }
 
-  private subscribeSubMenus() {
-    this.headerMenuService.activeRoutePath$.pipe(filter(x => Boolean(x))).subscribe(routePath => {
-      this.parentPath = routePath;
-      this.toolBarItems = this.menuService.getModuleMenus(routePath);
-    });
+  headerNavClick($routePath: string) {
+    this.parentPath = $routePath;
+    this.toolBarItems = this.menuService.getModuleMenus($routePath);
   }
   private get hideMenusByRouteUrl(): boolean {
     const rootRoutePath = this.routeUrl?.startsWith('/') ? this.routeUrl?.substring(1) : this.routeUrl;
