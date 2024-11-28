@@ -14,6 +14,7 @@ import { InventoryManagement } from '../model/inventory-management.model';
 import { InventoryManagementService } from '../services/inventory-management.service';
 import { ActivatedRoute } from '@angular/router';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
 @Component({
   selector: 'hpms-edit-inventory',
@@ -95,7 +96,7 @@ export class EditInventoryComponent implements OnInit {
     data.capturedImages = this.capturedImages || null;
     this.inventoryManagementService
       .save(data)
-      .subscribe(() => this.helperService.redirectToRouteWithParam(['hpmsInventory/inventoryhome']));
+      .subscribe(() => this.helperService.redirectToRouteWithParam([GlobalConstant.hpmsLayout + '/hpmsInventory/inventoryhome']));
   }
   onSelectedVendor($event: SelectModel) {
     if ($event) {

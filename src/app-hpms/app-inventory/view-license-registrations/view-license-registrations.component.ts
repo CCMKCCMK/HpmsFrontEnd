@@ -11,6 +11,7 @@ import { LicenseRegistrationConstant } from './constants/license-registration.co
 import { HospitalLicense } from './models/hospital-license.model';
 import { LicenseRegistrationService } from './services/license-registration.service';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
 @Component({
   selector: 'hpms-view-license-registrations',
@@ -66,7 +67,7 @@ export class ViewLicenseRegistrationsComponent extends BaseFields implements OnI
   }
   openDialog(isNew): void {
     const id = isNew ? 0 : this.editData?.hpmlid;
-    this.helperService.redirectToRouteWithParam(['hpmsInventory/licenseHome', id]);
+    this.helperService.redirectToRouteWithParam([GlobalConstant.hpmsLayout + '/hpmsInventory/licenseHome', id]);
   }
   onModalClose($event) {
     if ($event) {

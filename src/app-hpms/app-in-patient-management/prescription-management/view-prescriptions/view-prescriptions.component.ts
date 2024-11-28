@@ -21,6 +21,7 @@ import { MedicalBillService } from 'app-hpms/app-billing/view-medical-bills/serv
 import { PatientAppointmentDetailService } from 'app-hpms/app-in-patient-management/patient-management/patient-appointment-detail.service';
 import { Router } from '@angular/router';
 import { DrugFrequency } from 'app-hpms/app-billing/model/drug-frequency.model';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
 @Component({
   selector: 'hpms-view-prescriptions',
@@ -188,7 +189,10 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     this.editPrescription.allFrequency = response[1];
     this.patientAppointmentDetailService.doctorsPrescription = this.editPrescription;
     if (!this.fromBooking) {
-      this.helperService.redirectToRouteWithParam(['patientHome/prescription', this.editPrescription?.bookingid || 0]);
+      this.helperService.redirectToRouteWithParam([
+        GlobalConstant.hpmsLayout + '/patientHome/prescription',
+        this.editPrescription?.bookingid || 0
+      ]);
     }
   }
 

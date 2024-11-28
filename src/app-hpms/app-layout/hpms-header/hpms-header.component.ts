@@ -98,13 +98,13 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
     let routeParam = [];
     switch (patientManagementActions) {
       case PatientManagementActions.Details:
-        routeParam = ['patientHome/patientRegistration', this.selectedPatient?.value];
+        routeParam = [GlobalConstant.hpmsLayout + '/patientHome/patientRegistration', this.selectedPatient?.value];
         break;
       case PatientManagementActions.Booking:
-        routeParam = ['patientHome/patientBooking', this.selectedPatient?.value, 0];
+        routeParam = [GlobalConstant.hpmsLayout + '/patientHome/patientBooking', this.selectedPatient?.value, 0];
         break;
       case PatientManagementActions.History:
-        routeParam = ['patientHome/patientHistory', this.selectedPatient?.value];
+        routeParam = [GlobalConstant.hpmsLayout + '/patientHome/patientHistory', this.selectedPatient?.value];
         break;
     }
     this._displayPatientModal = false;

@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { HpmsHomeComponent } from './hpms-home.component';
 import { PageNotFoundComponent } from 'app-hpms/page-not-found/page-not-found.component';
 import { PatientLabTestBookingComponent } from './patient-lab-test-booking/patient-lab-test-booking.component';
 import { PatientLabTestBookingQueueComponent } from './patient-lab-test-booking/patient-lab-test-booking-queue/patient-lab-test-booking-queue.component';
@@ -12,25 +11,19 @@ import { DoctorServiceMapComponent } from './app-doctor/doctor-service-map/docto
 export const HospitalRouting: Routes = [
   {
     path: '',
-    component: HpmsHomeComponent,
-    children: [
-      {
-        path: '',
-        redirectTo: 'doctorHome',
-        pathMatch: 'full'
-      },
+    redirectTo: 'doctorHome',
+    pathMatch: 'full'
+  },
 
-      { path: 'medicalTest', component: ViewMedicalTestsComponent },
-      { path: 'labTestBooking', component: PatientLabTestBookingComponent },
-      { path: 'labTestBookingQueue', component: PatientLabTestBookingQueueComponent },
-      { path: 'doctorHome', component: DoctorManagementComponent },
-      { path: 'doctorSchedule', component: DoctorScheduleComponent },
-      { path: 'doctorService', component: DoctorServiceMapComponent },
-      { path: 'caseSheets', component: ViewCaseSheetsComponent },
-      { path: 'notfound', component: PageNotFoundComponent },
-      { path: '**', redirectTo: 'notfound' }
-    ]
-  }
+  { path: 'medicalTest', component: ViewMedicalTestsComponent },
+  { path: 'labTestBooking', component: PatientLabTestBookingComponent },
+  { path: 'labTestBookingQueue', component: PatientLabTestBookingQueueComponent },
+  { path: 'doctorHome', component: DoctorManagementComponent },
+  { path: 'doctorSchedule', component: DoctorScheduleComponent },
+  { path: 'doctorService', component: DoctorServiceMapComponent },
+  { path: 'caseSheets', component: ViewCaseSheetsComponent },
+  { path: 'notfound', component: PageNotFoundComponent },
+  { path: '**', redirectTo: 'notfound' }
 ];
 @NgModule({
   imports: [RouterModule.forChild(HospitalRouting)],

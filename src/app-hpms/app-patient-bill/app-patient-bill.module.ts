@@ -11,7 +11,6 @@ import { DischargeBillMasterComponent } from './discharge-bill-master/discharge-
 import { EditDischargeBillMasterComponent } from './discharge-bill-master/edit-discharge-bill-master/edit-discharge-bill-master.component';
 import { AppPatientBillRoutingModule } from './app-patient-bill-routing.module';
 import { PatientBillEntryComponent } from './patient-bill-edit/patient-bill-entry/patient-bill-entry.component';
-import { PatientBillHomeComponent } from './patient-bill-home/patient-bill-home.component';
 
 const modules = [
   CommonModule,
@@ -22,7 +21,6 @@ const modules = [
   AppRichTextEditorModule
 ];
 const declarations = [
-  PatientBillHomeComponent,
   PatientBillEditComponent,
   PatientBillEntryComponent,
   PatientBillReportComponent,

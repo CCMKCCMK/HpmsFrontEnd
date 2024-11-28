@@ -16,6 +16,7 @@ import { SearchListPurchaseOrderReceipt } from 'app-hpms/constants/query-filter.
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { VendorDetails } from '../vendor-management/model/vendor-details.model';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
   selector: 'hpms-purchase-order-list',
   templateUrl: './purchase-order-list.component.html',
@@ -56,7 +57,11 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     this.editData = selectedRow.data as PurchaseOrderMaster;
     if (this.actionType === ContextMenuConstants.Ids.ItemDetails) {
       this.purchaseEditDataService.poMaster = this.editData;
-      this.helperService.redirectToRouteWithParam(['hpmsPurchase/purchaseOrder', this.editData?.poid || 0, this.editData.vendorid]);
+      this.helperService.redirectToRouteWithParam([
+        GlobalConstant.hpmsLayout + '/hpmsPurchase/purchaseOrder',
+        this.editData?.poid || 0,
+        this.editData.vendorid
+      ]);
       return;
     }
     if (selectedRow.action === PurchaseOrderMasterConstant.action.delete) {

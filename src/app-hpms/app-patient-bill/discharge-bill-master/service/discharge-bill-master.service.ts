@@ -12,6 +12,7 @@ import { Observable } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { DischargeBillMaster } from '../model/discharge-bill-master.model';
 import { Router } from '@angular/router';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
 @Injectable({
   providedIn: 'root'
@@ -74,7 +75,12 @@ export class DischargeBillMasterService {
     );
   }
   redirectToDetail(id: number, patientId: number, bookingId: number) {
-    this.helperService.redirectToRouteWithParam(['hpmsPatientBill/patientDischargeBillDetails', id, patientId, bookingId]);
+    this.helperService.redirectToRouteWithParam([
+      GlobalConstant.hpmsLayout + '/hpmsPatientBill/patientDischargeBillDetails',
+      id,
+      patientId,
+      bookingId
+    ]);
   }
 
   getExcelConfig(columns: GridColumns[], data: any[], title = ''): ExcelConfig {

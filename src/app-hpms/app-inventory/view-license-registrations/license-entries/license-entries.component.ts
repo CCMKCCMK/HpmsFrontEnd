@@ -10,6 +10,7 @@ import { HospitalLicense } from '../models/hospital-license.model';
 import { LicenseRegistrationService } from '../services/license-registration.service';
 import { ActivatedRoute } from '@angular/router';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
 @Component({
   selector: 'hpms-license-entries',
@@ -73,7 +74,9 @@ export class LicenseEntriesComponent implements OnInit {
     }
     data.urlData = this.urlData;
     data.fileName = this.fileName;
-    this.licenseRegistrationService.save(data).subscribe(() => this.helperService.redirectToRouteWithParam(['hpmsInventory/licenseHome']));
+    this.licenseRegistrationService
+      .save(data)
+      .subscribe(() => this.helperService.redirectToRouteWithParam([GlobalConstant.hpmsLayout + '/hpmsInventory/licenseHome']));
   }
   renewalDateChange($event) {
     this.renewalDate = $event;

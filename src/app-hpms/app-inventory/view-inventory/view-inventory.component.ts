@@ -10,6 +10,7 @@ import { InventoryConstant } from './constants/inventory.constant';
 import { InventoryManagement } from './model/inventory-management.model';
 import { InventoryManagementService } from './services/inventory-management.service';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
 @Component({
   selector: 'hpms-view-inventory',
@@ -65,7 +66,7 @@ export class ViewInventoryComponent extends BaseFields implements OnInit {
   }
   openDialog(isNew): void {
     const id = isNew ? 0 : this.editData?.inventoryid;
-    this.helperService.redirectToRouteWithParam(['hpmsInventory/inventoryhome', id]);
+    this.helperService.redirectToRouteWithParam([GlobalConstant.hpmsLayout + '/hpmsInventory/inventoryhome', id]);
   }
   onModalClose($event) {
     if ($event) {

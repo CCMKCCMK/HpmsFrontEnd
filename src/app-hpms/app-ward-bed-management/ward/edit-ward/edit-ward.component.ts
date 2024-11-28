@@ -15,6 +15,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 import { tap } from 'rxjs/operators';
 import { HospitalWardService } from '../services/hospital-ward.service';
 import { Router } from '@angular/router';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
 @Component({
   selector: 'hpms-edit-ward',
@@ -93,7 +94,7 @@ export class EditWardComponent implements OnInit {
       this.data.wardid = wardId;
       const maxBeds = this.formGroup?.controls['maxbeds']?.value;
       this.helperService.redirectToRouteWithParam([
-        'hpmsWard/editBed',
+        GlobalConstant.hpmsLayout + '/hpmsWard/editBed',
         this.selectedBlock,
         this.selectedFloor,
         this.wardId,

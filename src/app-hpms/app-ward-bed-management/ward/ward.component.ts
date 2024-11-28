@@ -8,6 +8,7 @@ import { HospitalWardService } from './services/hospital-ward.service';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
 @Component({
   selector: 'hpms-ward',
@@ -56,7 +57,7 @@ export class WardComponent extends BaseFields implements OnInit {
       }
       case ContextMenuConstants.Ids.WardDetails:
         this.helperService.redirectToRouteWithParam([
-          'hpmsWard/editBed',
+          GlobalConstant.hpmsLayout + '/hpmsWard/editBed',
           this.editItem?.blockId,
           this.editItem?.floorid,
           this.editItem?.wardid,

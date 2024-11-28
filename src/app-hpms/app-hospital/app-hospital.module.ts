@@ -5,7 +5,6 @@ import { AppHospitalRoutingModule } from './app-hospital.routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
-import { HpmsHomeComponent } from './hpms-home.component';
 import { HospitalHeaderComponent } from './headers/hospital-header/hospital-header.component';
 import { LaboratoyHeaderComponent } from './headers/laboratoy-header/laboratoy-header.component';
 import { PharmacyHeaderComponent } from './headers/pharmacy-header/pharmacy-header.component';
@@ -38,7 +37,6 @@ const modules = [
   AppDoctorModule
 ];
 const components = [
-  HpmsHomeComponent,
   HospitalHeaderComponent,
   LaboratoyHeaderComponent,
   PharmacyHeaderComponent,

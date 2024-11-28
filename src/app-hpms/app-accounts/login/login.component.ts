@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
     this.configService
       .initCustomConfigBeforeLogin()
       .pipe(
-        delay(500),
+        delay(50),
         concatMap(() => this.appSettingsService.initApplicationSettings()),
         concatMap(() => this.userSettingsPreloaderService.init())
       )

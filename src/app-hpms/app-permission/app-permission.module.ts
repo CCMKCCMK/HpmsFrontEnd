@@ -1,5 +1,4 @@
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { PermissionHomeComponent } from './components/permission-home/permission-home.component';
 import { RolePermissionMappingComponent } from './components/role-permission-mapping/role-permission-mapping.component';
 import { UserPermissionMappingComponent } from './components/user-permission-mapping/user-permission-mapping.component';
 import { NgModule } from '@angular/core';
@@ -16,7 +15,6 @@ const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsM
   declarations: [
     UserPermissionMappingComponent,
     RolePermissionMappingComponent,
-    PermissionHomeComponent,
     UserScreenPermissionComponent,
     RoleScreenPermissionComponent
   ],

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { Extension } from '@shared/extensions/extension';
-import { concatMap, delay, filter, tap } from 'rxjs/operators';
+import { concatMap, filter, tap } from 'rxjs/operators';
 import { HospitalSupportedService } from './services/hospital-supported-service';
 import { SupportedService } from './model/supported-service.model';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';

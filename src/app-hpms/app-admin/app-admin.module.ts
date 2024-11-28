@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { AdminHomeComponent } from './admin-home.component';
 import { HospitalManagementComponent } from './hospital-management/hospital-management.component';
 import { AppAdminRouteConfigModule } from './app-admin.routing.module';
 import { RegisterPharmacyDetailComponent } from './pharmacy-management/register-pharmacy-detail/register-pharmacy-detail.component';
@@ -26,7 +25,6 @@ const modules = [
   AppRichTextEditorModule
 ];
 const components = [
-  AdminHomeComponent,
   DiseaseComponent,
   HospitalManagementComponent,
   RegisterPharmacyDetailComponent,

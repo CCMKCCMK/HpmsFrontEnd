@@ -32,7 +32,7 @@ export class VerticalNavBarComponent {
   }
 
   onMenuClick(menu: RouteData) {
-    this.helperService.redirectToURL(menu?.path);
+    this.helperService.redirectToURL(GlobalConstant.hpmsLayout + '/' + menu?.path);
     this.setSelecteMenu(menu);
   }
   setSelecteMenu(menu: RouteData) {
@@ -77,6 +77,6 @@ export class VerticalNavBarComponent {
 
   private redirectToDefaultRouteOn(menu: RouteData) {
     const defaultRoute = menu?.node?.length > 0 ? menu.node[0]?.path : menu?.path;
-    this.helperService.redirectToURL(defaultRoute);
+    this.helperService.redirectToURL(GlobalConstant.hpmsLayout + '/' + defaultRoute);
   }
 }

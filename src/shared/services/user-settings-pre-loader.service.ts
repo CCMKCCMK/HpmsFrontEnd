@@ -24,7 +24,7 @@ export class UserSettingsPreloaderService {
   }
   preLoadUserSettings() {
     return this.screenPermissionValidatorService.initOnLoad().pipe(
-      delay(500),
+      delay(150),
       concatMap(() => this.instantNotificationSignalRService.initialize()),
       tap(() => {
         let redirectUrl = this.router?.url;

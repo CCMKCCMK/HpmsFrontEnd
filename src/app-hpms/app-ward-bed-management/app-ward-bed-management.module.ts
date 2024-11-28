@@ -9,7 +9,6 @@ import { WardComponent } from './ward/ward.component';
 import { EditWardComponent } from './ward/edit-ward/edit-ward.component';
 import { PatientBedMapComponent } from './patient-bed-map/patient-bed-map.component';
 import { EditPatientBedMapComponent } from './patient-bed-map/edit-patient-bed-map/edit-patient-bed-map.component';
-import { WardHomeComponent } from './ward-home/ward-home.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { AppWardBedManagementRoutingModule } from './app-ward-bed-management.routing.module';
@@ -31,7 +30,6 @@ const modules = [
 ];
 
 const components = [
-  WardHomeComponent,
   HospitalBlockComponent,
   EditHospitalBlockComponent,
   HospitalFloorComponent,

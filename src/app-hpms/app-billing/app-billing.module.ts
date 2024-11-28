@@ -12,7 +12,6 @@ import { ViewMedicalBillsComponent } from './view-medical-bills/view-medical-bil
 import { ViewMedicalTestsComponent } from './view-medical-tests/view-medical-tests.component';
 import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-printing.module';
 import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
-import { BillingHomeComponent } from './billing-home/billing-home.component';
 import { AppBillingRoutingModule } from './app-billing-routing-module';
 import { PurchaseReportComponent } from 'app-hpms/app-purchase-order/purchase-report/purchase-report.component';
 import { LaboratortPeriodicReportComponent } from './laboratort-periodic-report/laboratort-periodic-report.component';
@@ -43,7 +42,6 @@ const componentDec = [
   BillEntityTypeConfigComponent,
   DrugDosageComponent,
   DrugFrequencyComponent,
-  BillingHomeComponent,
   DrugsComponent,
   MedicalTestComponent,
   LaboratoryBillComponent,

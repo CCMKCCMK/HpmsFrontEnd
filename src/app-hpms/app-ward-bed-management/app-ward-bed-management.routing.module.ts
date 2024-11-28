@@ -7,26 +7,19 @@ import { HospitalFloorComponent } from './hospital-floor/hospital-floor.componen
 import { WardComponent } from './ward/ward.component';
 import { OpscheduledPatientsComponent } from './available-patients/opscheduled-patients/opscheduled-patients.component';
 import { AdmittedPatientsComponent } from './available-patients/admitted-patients/admitted-patients.component';
-import { WardHomeComponent } from './ward-home/ward-home.component';
 export const routeConfig: Routes = [
   {
     path: '',
-    component: WardHomeComponent,
-    children: [
-      {
-        path: '',
-        redirectTo: 'hospitalBlock',
-        pathMatch: 'full'
-      },
-      { path: 'editBed/:selectedBlock/:selectedFloor/:wardId/:maxBeds/:wardType/:chargePerDay:/:editBeds', component: EditBedComponent },
-      { path: 'operationTheater', component: OperationTheaterComponent },
-      { path: 'hospitalBlock', component: HospitalBlockComponent },
-      { path: 'hospitalFloor', component: HospitalFloorComponent },
-      { path: 'hospitalWard', component: WardComponent },
-      { path: 'admittedPatients', component: AdmittedPatientsComponent },
-      { path: 'operationSchedule', component: OpscheduledPatientsComponent }
-    ]
-  }
+    redirectTo: 'hospitalBlock',
+    pathMatch: 'full'
+  },
+  { path: 'editBed/:selectedBlock/:selectedFloor/:wardId/:maxBeds/:wardType/:chargePerDay:/:editBeds', component: EditBedComponent },
+  { path: 'operationTheater', component: OperationTheaterComponent },
+  { path: 'hospitalBlock', component: HospitalBlockComponent },
+  { path: 'hospitalFloor', component: HospitalFloorComponent },
+  { path: 'hospitalWard', component: WardComponent },
+  { path: 'admittedPatients', component: AdmittedPatientsComponent },
+  { path: 'operationSchedule', component: OpscheduledPatientsComponent }
 ];
 @NgModule({
   imports: [RouterModule.forChild(routeConfig)],

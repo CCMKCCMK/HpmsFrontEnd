@@ -11,6 +11,7 @@ import { RichTextReportTemplate } from '../../model/rich-text-report-template.mo
 import { TextEditorPrintingService } from '../../services/text-editor-printing.service';
 import { ActivatedRoute } from '@angular/router';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
   selector: 'hpms-text-editor-report',
   templateUrl: './text-editor-report.component.html',
@@ -109,7 +110,7 @@ export class TextEditorReportComponent implements OnInit {
     }
     this.textEditorReportService.save(data).subscribe(() => {
       if (this.fromRoute) {
-        this.helperService.redirectToRouteWithParam(['hpmsReportDesigner/textEditorReport']);
+        this.helperService.redirectToRouteWithParam([GlobalConstant.hpmsLayout + '/hpmsReportDesigner/textEditorReport']);
         return;
       }
       if (data?.rtid > 0) {

@@ -6,7 +6,6 @@ import { ViewInventoryTypeComponent } from './view-inventory-type/view-inventory
 import { EditInventoryTypeComponent } from './view-inventory-type/edit-inventory-type/edit-inventory-type.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
-import { InventoryHomeComponent } from './inventory-home/inventory-home.component';
 import { AppInventoryRoutingModule } from './app-inventory.routing.module';
 import { LicenseEntriesComponent } from './view-license-registrations/license-entries/license-entries.component';
 import { ViewLicenseRegistrationsComponent } from './view-license-registrations/view-license-registrations.component';
@@ -15,7 +14,6 @@ import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 const modules = [CommonModule, FormsModule, ReactiveFormsModule, CustomControlsModule, AppInventoryRoutingModule, AppRichTextEditorModule];
 @NgModule({
   declarations: [
-    InventoryHomeComponent,
     ViewInventoryComponent,
     EditInventoryComponent,
     ViewInventoryTypeComponent,

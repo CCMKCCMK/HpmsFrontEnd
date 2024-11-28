@@ -28,7 +28,6 @@ import { AppBillingModule } from 'app-hpms/app-billing/app-billing.module';
 import { ViewPatientHistoryComponent } from './view-patient-history/view-patient-history.component';
 import { ThermalPrintingModule } from '@reusables/thermal-printing/thermal-printing.module';
 import { AppPatientBillModule } from 'app-hpms/app-patient-bill/app-patient-bill.module';
-import { PatientHomeComponent } from './patient-home/patient-home.component';
 import { AppPatientRoutingModule } from './app-in-patient-management.routing.module';
 import { AppWardBedManagementModule } from 'app-hpms/app-ward-bed-management/app-ward-bed-management.module';
 import { AppHpmsQrCodeModule } from '@shared/app-hpms-qr-code/app-hpms-qr-code.module';
@@ -63,7 +62,6 @@ const modules = [
 ];
 
 const components = [
-  PatientHomeComponent,
   InPatientDoctorsMapComponent,
   EditInPatientDoctorMapComponent,
   InPatientRadiologyComponent,

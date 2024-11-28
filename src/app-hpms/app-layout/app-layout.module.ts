@@ -15,6 +15,8 @@ import { AppHpmsLanguageModule } from 'app-hpms/app-hpms-language/app-hpms-langu
 import { ScreenPermissionModalComponent } from './screen-permission-modal/screen-permission-modal.component';
 import { FormsModule } from '@angular/forms';
 import { AutoCompleteModule } from '@reusables/appautocomplete/autocomplete/auto-complete-module';
+import { ClarityModule } from '@clr/angular';
+import { LoaderModule } from '@shared/loader/loader.module';
 const components = [
   HpmsFooterComponent,
   HpmsNavbarComponent,
@@ -30,11 +32,13 @@ const components = [
     CommonModule,
     RouterModule,
     FormsModule,
+    ClarityModule,
     AppHpmsLanguageModule,
     CustomControlsModule,
     AutoCompleteModule,
     AppHpmsQrCodeModule,
-    AccountModule
+    AccountModule,
+    LoaderModule
   ],
   declarations: components,
   exports: components

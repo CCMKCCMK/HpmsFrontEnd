@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { PatientHomeComponent } from './patient-home/patient-home.component';
 import { PatientBillReportComponent } from 'app-hpms/app-patient-bill/patient-bill-report/patient-bill-report.component';
 import { ViewPrescriptionsComponent } from './prescription-management/view-prescriptions/view-prescriptions.component';
 import { PatientManagementComponent } from './patient-management/patient-management.component';
@@ -19,38 +18,32 @@ import { PatientRegistrationComponent } from './patient-management/patient-regis
 export const HospitalRouting: Routes = [
   {
     path: '',
-    component: PatientHomeComponent,
-    children: [
-      {
-        path: '',
-        redirectTo: 'patientBooking',
-        pathMatch: 'full'
-      },
-      { path: 'patientRegistration', component: PatientManagementComponent },
-      { path: 'patientRegistration/:patientId', component: PatientRegistrationComponent },
-      { path: 'patientBooking', component: ViewBookingsComponent },
-      {
-        path: 'patientBooking/:bookingId/:isInPatient',
-        component: OnlineBookingComponent
-      },
-      {
-        path: 'patientHistory/:patientId',
-        component: ViewPatientHistoryComponent
-      },
-      { path: 'patinetBookingQueue', component: PatientBookingQueueComponent },
-      { path: 'prescription', component: ViewPrescriptionsComponent },
-      {
-        path: 'prescription/:bookingId',
-        component: PrescriptionComponent
-      },
-      { path: 'patientIntrimReport', component: PatientBillReportComponent },
-      { path: 'patientMtpReports/:id', component: PatientMtpEditComponent },
-      { path: 'patientMtpReports', component: PatientMtpComponent },
-      { path: 'prescriptionTemplate', component: ViewPrescriptionTemplateComponent },
-      { path: 'reportByDate', component: PatientPeriodicReportComponent },
-      { path: 'genericReport', component: PatientReportByFilterComponent }
-    ]
-  }
+    redirectTo: 'patientBooking',
+    pathMatch: 'full'
+  },
+  { path: 'patientRegistration', component: PatientManagementComponent },
+  { path: 'patientRegistration/:patientId', component: PatientRegistrationComponent },
+  { path: 'patientBooking', component: ViewBookingsComponent },
+  {
+    path: 'patientBooking/:bookingId/:isInPatient',
+    component: OnlineBookingComponent
+  },
+  {
+    path: 'patientHistory/:patientId',
+    component: ViewPatientHistoryComponent
+  },
+  { path: 'patinetBookingQueue', component: PatientBookingQueueComponent },
+  { path: 'prescription', component: ViewPrescriptionsComponent },
+  {
+    path: 'prescription/:bookingId',
+    component: PrescriptionComponent
+  },
+  { path: 'patientIntrimReport', component: PatientBillReportComponent },
+  { path: 'patientMtpReports/:id', component: PatientMtpEditComponent },
+  { path: 'patientMtpReports', component: PatientMtpComponent },
+  { path: 'prescriptionTemplate', component: ViewPrescriptionTemplateComponent },
+  { path: 'reportByDate', component: PatientPeriodicReportComponent },
+  { path: 'genericReport', component: PatientReportByFilterComponent }
 ];
 @NgModule({
   imports: [RouterModule.forChild(HospitalRouting)],

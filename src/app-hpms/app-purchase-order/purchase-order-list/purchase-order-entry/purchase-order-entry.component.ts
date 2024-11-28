@@ -15,6 +15,7 @@ import { FieldHelperService } from '@shared/services/field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PurchaseEditDataService } from '../services/purchase-edit-data.service';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
   selector: 'hpms-purchase-order-entry',
   templateUrl: './purchase-order-entry.component.html',
@@ -107,7 +108,11 @@ export class PurchaseOrderEntryComponent implements OnInit {
     }
   }
   private redirectToDetails() {
-    this.helperService.redirectToRouteWithParam(['hpmsPurchase/purchaseOrder', this.data?.poid || 0, this.selectedVendor]);
+    this.helperService.redirectToRouteWithParam([
+      GlobalConstant.hpmsLayout + '/hpmsPurchase/purchaseOrder',
+      this.data?.poid || 0,
+      this.selectedVendor
+    ]);
   }
   private loadDefaults() {
     this.loadVendors().subscribe(response => {

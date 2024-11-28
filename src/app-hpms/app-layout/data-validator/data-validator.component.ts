@@ -4,6 +4,7 @@ import { HospitalManagementService } from 'app-hpms/app-admin/hospital-managemen
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { DrugDosageService } from 'app-hpms/app-billing/services/drug-dosage.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { RootROUTES } from 'app-hpms/constants/route.constant';
 import { PermissionService } from 'app-hpms/services/permission.service';
 import { forkJoin, of } from 'rxjs';
@@ -79,6 +80,6 @@ export class DataValidatorComponent implements OnInit {
   }
   close() {
     this._opened = false;
-    this.helperService.redirectToURL(this.masterDataRoute + '/adminHome');
+    this.helperService.redirectToURL(this.masterDataRoute + GlobalConstant.hpmsLayout + '/adminHome');
   }
 }

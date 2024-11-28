@@ -15,6 +15,7 @@ import { PurchaseOrderService } from '../purchase-order-list/services/purchase-o
 import { VendorDetails } from '../vendor-management/model/vendor-details.model';
 import { VendorManagementService } from '../vendor-management/services/vendor-management.service';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 @Component({
   selector: 'hpms-purchase-Receipt-list',
   templateUrl: './purchase-Receipt-list.component.html',
@@ -58,7 +59,11 @@ export class PurchaseReceiptListComponent extends BaseFields implements OnInit {
     this.editData = selectedRow.data as PurchaseReceiptMaster;
     if (this.actionType === ContextMenuConstants.Ids.ItemDetails) {
       this.purchaseReceiptEditDataService.poMaster = this.editData;
-      this.helperService.redirectToRouteWithParam(['hpmsPurchase/purchaseReceipt', this.editData?.poid || 0, this.editData.vendorid]);
+      this.helperService.redirectToRouteWithParam([
+        GlobalConstant.hpmsLayout + '/hpmsPurchase/purchaseReceipt',
+        this.editData?.poid || 0,
+        this.editData.vendorid
+      ]);
       return;
     }
     if (selectedRow.action === PurchaseReceiptMasterConstant.action.delete) {

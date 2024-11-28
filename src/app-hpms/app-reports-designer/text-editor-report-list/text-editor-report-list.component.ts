@@ -9,6 +9,7 @@ import { TextEditorReportConstants } from '../constants/text-editor-report.const
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { SearchRichTextReport } from 'app-hpms/constants/query-filter.constant';
 import { HelperService } from '@shared/services/helper.service';
+import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 
 @Component({
   selector: 'hpms-text-editor-report-list',
@@ -59,7 +60,7 @@ export class TextEditorReportListComponent extends BaseFields implements OnInit 
 
   openDialog(isNew): void {
     const id = isNew ? 0 : this.editData?.rtid;
-    this.helperService.redirectToRouteWithParam(['hpmsReportDesigner/textEditorReport', id]);
+    this.helperService.redirectToRouteWithParam([GlobalConstant.hpmsLayout + '/hpmsReportDesigner/textEditorReport', id]);
   }
   onModalClose($event) {
     if ($event) {

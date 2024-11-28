@@ -11,7 +11,6 @@ import { AppRichTextEditorModule } from '@shared/app-rich-text-editor.module';
 import { PurchaseEnrtyMainComponent } from './purchase-order-list/purchase-enrty-main/purchase-enrty-main.component';
 import { PurchaseOrderDetailsEntryComponent } from './purchase-order-list/purchase-order-details-entry/purchase-order-details-entry.component';
 import { PurchaseOrderService } from './purchase-order-list/services/purchase-order.service';
-import { PoLayoutComponent } from './po-layout/po-layout.component';
 import { AppPurchaseRoutingModule } from './app-purchase-order.routing.module';
 import { ClarityModule } from '@clr/angular';
 import { PurchaseReceiptListComponent } from './purchase-receipt-list/purchase-receipt-list.component';
@@ -41,7 +40,6 @@ const modules = [
     PurchaseOrderDetailListComponent,
     PurchaseEnrtyMainComponent,
     PurchaseOrderDetailsEntryComponent,
-    PoLayoutComponent,
     PurchaseReceiptListComponent,
     PurchaseReceiptEnrtyMainComponent,
     PoPaymentComponent,
