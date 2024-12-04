@@ -1,6 +1,6 @@
 {
   "apiBaseUrl": "http://localhost:51727/api/",
-  "notificationHub": "hpmsNotificationHub",
+  "notificationHub": "hpmsHub",
   "supportedLanguages": ["en", "ta", "te", "ml", "kn", "hi"],
   "defaultLanguage": "en",
   "//shayamhospitalapi": "https://shyamhospitalapi.vigotechconsulting.in/api/",

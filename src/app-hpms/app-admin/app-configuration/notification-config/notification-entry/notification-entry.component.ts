@@ -6,6 +6,7 @@ import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { NotificationConfigService } from '../services/notification-config.service';
 import { NotificationConfig } from '../model/notification-config.model';
+import { AllowedNotifications } from '../constants/allowed-notifications.enum';
 
 @Component({
   selector: 'hpms-notification-entry',
@@ -16,6 +17,13 @@ import { NotificationConfig } from '../model/notification-config.model';
 export class NotificationEntryComponent implements OnInit {
   formGroup: UntypedFormGroup;
   data: NotificationConfig = <NotificationConfig>{};
+  notificationNames: string[] = [
+    AllowedNotifications.NotifyNewMedicinesToPharmacy,
+    AllowedNotifications.PatientBookingQueue,
+    AllowedNotifications.PatientBookingToDoctor,
+    AllowedNotifications.PrescriptionToPharmacy
+  ];
+  selectedNotification: string = '';
   isenabled: boolean;
   @Input() set dataSource(value: any) {
     this.data = value;
@@ -34,7 +42,9 @@ export class NotificationEntryComponent implements OnInit {
     this.createForm();
     this.loadDefaults();
   }
+  onNotificationNameChange() {}
   editDataForm() {
+    this.selectedNotification = this.data?.notificationname;
     this.formGroup.controls['notificationname'].setValue(this.data?.notificationname);
     this.formGroup.controls['notes'].setValue(this.data?.notes);
   }

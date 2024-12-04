@@ -2,7 +2,14 @@
   <div class="clr-row">
     <div class="clr-col-md-4">Notification Name</div>
     <div class="clr-col-md-8">
-      <input placeholder="Notification Name" type="text" formControlName="notificationname" />
+      <select
+        name="notificationname"
+        [(ngModel)]="selectedNotification"
+        formControlName="notificationname"
+        (change)="onNotificationNameChange()"
+      >
+        <option *ngFor="let item of notificationNames" [ngValue]="item">{{ item }}</option>
+      </select>
       <span
         class="required-validation"
         *ngIf="!formGroup.controls['notificationname'].valid && formGroup.controls['notificationname'].touched"
