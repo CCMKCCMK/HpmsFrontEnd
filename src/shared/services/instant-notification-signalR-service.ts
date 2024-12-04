@@ -7,6 +7,7 @@ import { SnackBarService } from './snack.bar.service';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { ConfigService } from './config-service';
 import { Observable, of } from 'rxjs';
+import { SignalRHubConstants } from '@shared/hpms-hub-adapter/signalr-hub.constants';
 
 @Injectable({
   providedIn: 'root'
@@ -19,8 +20,7 @@ export class InstantNotificationSignalRService {
   initialize(): Observable<any> {
     this.loginUser = this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
     this.createConnection();
-    this.registerOnServerEvents();
-    this.startConnection();
+    this.startConnection(true);
     return of({});
   }
 
@@ -36,26 +36,33 @@ export class InstantNotificationSignalRService {
     this._hubConnection.serverTimeoutInMilliseconds = environment.serverTimeoutInMilliseconds;
   }
 
-  private startConnection(): void {
+  private startConnection(subscribeReceive?: Boolean): void {
     if (!this._hubConnection) {
       return;
     }
     this._hubConnection
       .start()
-      .then(() => {})
-      .catch(() => {
-        // setTimeout(() => {
-        //   this.startConnection();
-        // }, 300);
+      .then(() => {
+        console.log('Connection established with SignalR hub');
+        if (subscribeReceive) {
+          this.registerOnServerEvents();
+        }
+      })
+      .catch(error => {
+        console.error('Error connecting to SignalR hub:', error);
       });
   }
 
   private registerOnServerEvents(): void {
-    this._hubConnection.on(this.loginUser, (response: SignalRNotificationResponse) => {
-      this.snackBarService.infoNotification('Alert', response?.data);
+    this._hubConnection.on(SignalRHubConstants.HpmsSendNotification, (response: SignalRNotificationResponse) => {
+      if (this.loginUser === response?.receiveUser) {
+        this.snackBarService.infoNotification('Alert', response?.data);
+      }
     });
-    this._hubConnection.onclose(() => {
-      this.startConnection();
-    });
+    this._hubConnection.onclose(() =>
+      setTimeout(() => {
+        this.startConnection();
+      }, 5000)
+    );
   }
 }

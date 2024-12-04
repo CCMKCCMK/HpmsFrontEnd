@@ -9,7 +9,7 @@ export const environment = {
   productName: 'ViGo Analytics',
   QRLabel: 'VIGO',
   version: '1.0.0',
-  serverTimeoutInMilliseconds: 5000,
+  serverTimeoutInMilliseconds: 10000,
   bookingRefreshInterval: 60000, //Refresh every 1 minutes
   buildExternalUi: false
 };
