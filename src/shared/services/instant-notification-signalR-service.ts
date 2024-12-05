@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HubConnection, HubConnectionBuilder } from '@Microsoft/signalr';
+import { HubConnection, HubConnectionBuilder, HubConnectionState } from '@Microsoft/signalr';
 import { environment } from '@environments/environment';
 import { HelperService } from './helper.service';
 import { SignalRNotificationResponse } from '@shared/models/signalR-notification-reponse.model';
@@ -37,7 +37,7 @@ export class InstantNotificationSignalRService {
   }
 
   private startConnection(subscribeReceive?: Boolean): void {
-    if (!this._hubConnection) {
+    if (!this._hubConnection || this._hubConnection.state === HubConnectionState.Connected) {
       return;
     }
     this._hubConnection

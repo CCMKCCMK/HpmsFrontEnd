@@ -134,8 +134,8 @@ export class PurchaseEnrtyMainComponent implements OnInit {
     this._poMaster.totalquantity = dataItems?.length || 0;
     this._poMaster.subtotal = data.reduce((a, b) => a + +b?.totalPrice, 0);
     this._poMaster.freecount = data.reduce((a, b) => a + +b?.freecount, 0);
-    this._poMaster.discountpercent = data.reduce((a, b) => a + +b?.discountpercent, 0);
-    this._poMaster.discountvalue = data.reduce((a, b) => a + +b?.discountvalue, 0);
+    this._poMaster.discountpercent = data.reduce((a, b) => a + +b?.discountpercent, 0) / data?.length;
+    this._poMaster.discountvalue = data.reduce((a, b) => a + +b?.discountvalue, 0) / data?.length;
     this._poMaster.taxPercent = data.reduce((a, b) => a + +b?.gstPercent + b?.gstValue, 0);
     this._poMaster.taxPercent = this._poMaster.taxPercent / this._poMaster.totalquantity;
     this._poMaster.grandTotal = data.reduce((a, b) => a + +b?.amount, 0);
