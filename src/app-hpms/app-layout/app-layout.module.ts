@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { NgChatModule } from 'ng-chat';
 import { HpmsFooterComponent } from './hpms-footer/hpms.footer.component';
 import { HpmsHeaderComponent } from './hpms-header/hpms-header.component';
 import { AboutComponent } from './about/about.component';
@@ -33,6 +34,7 @@ const components = [
     RouterModule,
     FormsModule,
     ClarityModule,
+    NgChatModule,
     AppHpmsLanguageModule,
     CustomControlsModule,
     AutoCompleteModule,

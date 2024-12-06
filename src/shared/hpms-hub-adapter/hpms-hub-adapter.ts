@@ -1,4 +1,3 @@
-import { ChatService } from '@shared/services/chat.service';
 import { ChatAdapter, IChatGroupAdapter, Group, Message, ParticipantResponse } from 'ng-chat';
 import { Observable, of } from 'rxjs';
 import * as signalR from '@Microsoft/signalr';
@@ -6,10 +5,11 @@ import { catchError, tap } from 'rxjs/operators';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { SignalRNotificationResponse } from '@shared/models/signalR-notification-reponse.model';
 import { SignalRHubConstants } from './signalr-hub.constants';
+import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
 
 export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
   private friendList: ParticipantResponse[];
-  constructor(private chatService: ChatService) {
+  constructor(private instantNotificationSignalRService: InstantNotificationSignalRService) {
     super();
     this.initializeConnection();
   }
@@ -23,20 +23,14 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
   }
 
   get hubConnection(): signalR.HubConnection {
-    return this.chatService.chatHub;
+    return this.instantNotificationSignalRService.chatHub;
   }
 
   private initializeConnection(): void {
-    this.chatService.createChatHub();
-
-    this.hubConnection
-      .start()
-      .then(() => {
-        this.joinRoom();
-
-        this.initializeListeners();
-      })
-      .catch(err => console.log(`Error while starting Chat connection: ${err}`));
+    setTimeout(() => {
+      this.joinRoom();
+      this.initializeListeners();
+    }, 800);
   }
 
   private initializeListeners(): void {
@@ -61,7 +55,7 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
 
     this.hubConnection.on(SignalRHubConstants.HpmsSendNotification, (response: SignalRNotificationResponse) => {
       if (response?.receiveUser == this.loginUserEmailId) {
-        this.chatService.infoNotification(response);
+        this.instantNotificationSignalRService.infoNotification(response);
       }
     });
   }
@@ -75,7 +69,7 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
   listFriends(): Observable<ParticipantResponse[]> {
     // List connected users to show in the friends list
     // Sending the userId from the request body as this is just a demo
-    return this.chatService.loadChatUsers(this.loginUserEmailId).pipe(
+    return this.instantNotificationSignalRService.loadChatUsers(this.loginUserEmailId).pipe(
       tap((res: any) => (this.friendList = res)),
       catchError((error: any) => Observable.throw(error.error || 'Server error'))
     );

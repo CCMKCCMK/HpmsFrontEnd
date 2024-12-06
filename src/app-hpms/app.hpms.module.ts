@@ -14,7 +14,6 @@ import { TokenInterceptor } from './services/token-interceptor ';
 import { FormsModule } from '@angular/forms';
 import { registerLocaleData } from '@angular/common';
 import locale from '@angular/common/locales/en';
-import { NgChatModule } from 'ng-chat';
 import { ConfigService } from '@shared/services/config-service';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
@@ -35,7 +34,6 @@ registerLocaleData(locale);
     CustomControlsModule,
     AppHpmsRoutingModule,
     AppHpmsLanguageModule,
-    NgChatModule,
     AppLayoutModule,
     TranslateModule.forRoot({
       loader: {

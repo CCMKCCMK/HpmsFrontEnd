@@ -6,32 +6,25 @@ import { HelperService } from './helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { of } from 'rxjs';
 import { Router } from '@angular/router';
+import { ChatService } from './chat.service';
 @Injectable({ providedIn: 'root' })
 export class UserSettingsPreloaderService {
   constructor(
     private router: Router,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
     private screenPermissionValidatorService: ScreenPermissionValidatorService,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private chatService: ChatService
   ) {}
-  init() {
-    if (this.helperService.hasActiveToken()) {
-      return this.preLoadUserSettings();
-    }
-    this.clrearUserSession();
-
-    return of({});
-  }
   preLoadUserSettings() {
     return this.screenPermissionValidatorService.initOnLoad().pipe(
-      delay(150),
       concatMap(() => this.instantNotificationSignalRService.initialize()),
+      concatMap(() => this.chatService.initChatAdapter()),
       tap(() => {
         let redirectUrl = this.router?.url;
         if (this.helperService.hasActiveToken() && (redirectUrl?.length <= 3 || redirectUrl.indexOf('login') > -1)) {
           redirectUrl = GlobalConstant.hpmsDahboardHome;
         }
-        this.helperService.enableChatWindow();
         this.helperService.redirectToURL(redirectUrl);
       })
     );

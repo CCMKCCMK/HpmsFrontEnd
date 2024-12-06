@@ -5,20 +5,20 @@
   <hpms-screen-permission-modal></hpms-screen-permission-modal>
   <hpms-confirmation></hpms-confirmation>
   <ng-snotify></ng-snotify>
-  <ng-chat
-    *ngIf="chatEnabled"
-    [adapter]="adapter"
-    [groupAdapter]="adapter"
-    [isCollapsed]="true"
-    [userId]="userId"
-    [title]="'Users'"
-    [isViewportOnMobileEnabled]="true"
-    viewportWidthCalculationEnabled="true"
-  ></ng-chat>
   <div class="content-container">
     <hpms-vertical-nav-bar *ngIf="isLoggedIn" [parentPath]="parentPath" [toolBarItems]="toolBarItems"></hpms-vertical-nav-bar>
     <div class="content-area">
       <router-outlet></router-outlet>
     </div>
   </div>
+  <ng-chat
+    *ngIf="chatEnabled"
+    [adapter]="chatAdapter"
+    [groupAdapter]="chatAdapter"
+    [isCollapsed]="true"
+    [userId]="userId"
+    [title]="'Users'"
+    [isViewportOnMobileEnabled]="true"
+    viewportWidthCalculationEnabled="true"
+  ></ng-chat>
 </clr-main-container>

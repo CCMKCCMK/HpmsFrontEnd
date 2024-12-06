@@ -6,7 +6,6 @@ import { DatePipe } from '@angular/common';
 import { AppDateFormatt, HttpStatusCodes, PatientUserCredentails, StorageKey } from 'app-hpms/constants/App.Enums';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
-import { ChatService } from './chat.service';
 import { ConfigService } from './config-service';
 import { GeneralSettings } from 'app-hpms/app-accounts/model/general-settings.model';
 import { BookingStatus } from '@shared/constants/booking-status.enum';
@@ -18,10 +17,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 export class HelperService {
   private _userName: string;
 
+  private topBarHiddenRoutes = ['login', 'termsAndCondition', 'privacyPolicy'];
   constructor(
     private router: Router,
     private snackBarService: SnackBarService,
-    private chatService: ChatService,
     private configService: ConfigService,
     private appCustomSettingsService: AppCustomSettingsService
   ) {}
@@ -29,14 +28,6 @@ export class HelperService {
   // return the global window object
   get nativeWindow(): any {
     return window;
-  }
-
-  enableChatWindow() {
-    this.chatService.enableChat();
-  }
-
-  disableChatWindow() {
-    this.chatService.disableChat();
   }
 
   get userName(): string {
@@ -190,7 +181,6 @@ export class HelperService {
   }
 
   clearLocalStorage() {
-    this.disableChatWindow();
     localStorage.removeItem(StorageKey.UserRole);
     localStorage.removeItem(StorageKey.UserMenu);
     localStorage.removeItem(StorageKey.LoginUserEmailId);
@@ -260,5 +250,11 @@ export class HelperService {
       PatientUserCredentails.DefaultPasswordSuffix;
 
     return { username: userName.toLowerCase(), password: password };
+  }
+
+  hideMenusByRouteUrl(routeUrl: string): boolean {
+    const rootRoutePath = routeUrl?.startsWith('/') ? routeUrl?.substring(1) : routeUrl;
+    const pathUri = rootRoutePath?.substring(rootRoutePath.lastIndexOf('/') + 1);
+    return this.topBarHiddenRoutes.indexOf(pathUri) > -1;
   }
 }

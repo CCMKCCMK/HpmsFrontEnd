@@ -8,6 +8,10 @@ import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { ConfigService } from './config-service';
 import { Observable, of } from 'rxjs';
 import { SignalRHubConstants } from '@shared/hpms-hub-adapter/signalr-hub.constants';
+import { BaseService } from './base.service';
+import { ApiUrl } from 'app-hpms/constants/api.url.constant';
+import { ParticipantResponse } from 'ng-chat';
+import { tap, catchError } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +19,12 @@ import { SignalRHubConstants } from '@shared/hpms-hub-adapter/signalr-hub.consta
 export class InstantNotificationSignalRService {
   private _hubConnection: HubConnection;
   private loginUser: string = '';
-  constructor(private helperService: HelperService, private snackBarService: SnackBarService, private configService: ConfigService) {}
+  constructor(
+    private helperService: HelperService,
+    private snackBarService: SnackBarService,
+    private baseService: BaseService,
+    private configService: ConfigService
+  ) {}
 
   initialize(): Observable<any> {
     this.loginUser = this.helperService.getLocalStorage(StorageKey.LoginUserEmailId);
@@ -24,11 +33,30 @@ export class InstantNotificationSignalRService {
     return of({});
   }
 
+  loadChatUsers(loginEmailId: string): Observable<ParticipantResponse[]> {
+    const url = ApiUrl.Chat.ItemsList + loginEmailId;
+    return this.baseService.get(url).pipe(
+      tap((items: ParticipantResponse[]) => {
+        //this.hideChatWindow = items?.length > 0;
+      }),
+      catchError(() => {
+        // this.hideChatWindow = false;
+        return [];
+      })
+    );
+  }
   public stop() {
     if (this._hubConnection) {
       this._hubConnection.stop();
       this._hubConnection = undefined;
     }
+  }
+
+  get chatHub() {
+    return this._hubConnection;
+  }
+  infoNotification(response) {
+    this.snackBarService.infoNotification('Alert', response?.data);
   }
   private createConnection() {
     const hubUrl = `${this.configService?.configuration?.apiBaseUrl}${this.configService?.configuration?.notificationHub}`;
@@ -54,8 +82,10 @@ export class InstantNotificationSignalRService {
   }
 
   private registerOnServerEvents(): void {
-    this._hubConnection.on(this.loginUser, (response: SignalRNotificationResponse) => {
-      this.snackBarService.infoNotification('Alert', response?.data);
+    this._hubConnection.on(SignalRHubConstants.HpmsSendNotification, (response: SignalRNotificationResponse) => {
+      if (response?.receiveUser == this.loginUser) {
+        this.snackBarService.infoNotification('Alert', response?.data);
+      }
     });
     this._hubConnection.onclose(() =>
       setTimeout(() => {

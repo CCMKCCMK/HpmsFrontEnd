@@ -2,15 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { environment } from '@environments/environment';
 import { LanguageService } from '@shared/services/language.service';
-import { emailregex } from 'app-hpms/constants/App.Constants';
+import { emailregex, GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { UserLogin } from '../model/user-login';
 import { LoginService } from './services/login.service';
-import { UserSettingsPreloaderService } from '@shared/services/user-settings-pre-loader.service';
 import { AppSettingsService } from 'app-hpms/services/app-settings.service';
 import { DemoUserCredentials } from 'app-hpms/commons/model/demo-user-credentials';
 import { concatMap, delay } from 'rxjs/operators';
 import { ApplicationSettings } from 'app-hpms/commons/model/application-settings.model';
 import { ConfigService } from '@shared/services/config-service';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-login',
@@ -25,21 +25,24 @@ export class LoginComponent implements OnInit {
   param = { productName: environment.productName };
   private _applicationSettings: ApplicationSettings;
   constructor(
+    private helperService: HelperService,
     private formBuilder: UntypedFormBuilder,
     private loginService: LoginService,
     private languageService: LanguageService,
     private configService: ConfigService,
-    private appSettingsService: AppSettingsService,
-    private userSettingsPreloaderService: UserSettingsPreloaderService
+    private appSettingsService: AppSettingsService
   ) {}
 
   ngOnInit() {
+    if (this.isLoggedIn) {
+      this.helperService.redirectToURL(GlobalConstant.hpmsDahboardHome);
+      return;
+    }
     this.configService
       .initCustomConfigBeforeLogin()
       .pipe(
         delay(50),
-        concatMap(() => this.appSettingsService.initApplicationSettings()),
-        concatMap(() => this.userSettingsPreloaderService.init())
+        concatMap(() => this.appSettingsService.initApplicationSettings())
       )
       .subscribe(() => {
         this._applicationSettings = this.appSettingsService?.applicationSettings;
@@ -50,6 +53,9 @@ export class LoginComponent implements OnInit {
     return this._applicationSettings?.displayDemoUserCredentials;
   }
 
+  get isLoggedIn() {
+    return this.helperService.hasActiveToken() && this.helperService?.userMenus?.length > 0;
+  }
   get demoUserCredentials(): DemoUserCredentials[] {
     return this._applicationSettings?.demoUserCredentials;
   }
