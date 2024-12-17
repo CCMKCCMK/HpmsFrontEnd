@@ -7,6 +7,7 @@ import { RouteAccessPermissionService } from 'app-hpms/services/route-access-per
 import { NotificationConfigService } from '../services/notification-config.service';
 import { NotificationConfig } from '../model/notification-config.model';
 import { AllowedNotifications } from '../constants/allowed-notifications.enum';
+import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 
 @Component({
   selector: 'hpms-notification-entry',
@@ -18,7 +19,11 @@ export class NotificationEntryComponent implements OnInit {
   formGroup: UntypedFormGroup;
   data: NotificationConfig = <NotificationConfig>{};
   notificationNames: string[] = [
+    AllowedNotifications.NotifyDischargeBill,
+    AllowedNotifications.NotifyIntrimBill,
     AllowedNotifications.NotifyNewMedicinesToPharmacy,
+    AllowedNotifications.NotifyPharmacyBillDetails,
+    AllowedNotifications.NotifyStockUpdate,
     AllowedNotifications.PatientBookingQueue,
     AllowedNotifications.PatientBookingToDoctor,
     AllowedNotifications.PrescriptionToPharmacy

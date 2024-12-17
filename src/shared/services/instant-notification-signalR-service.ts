@@ -82,10 +82,8 @@ export class InstantNotificationSignalRService {
   }
 
   private registerOnServerEvents(): void {
-    this._hubConnection.on(SignalRHubConstants.HpmsSendNotification, (response: SignalRNotificationResponse) => {
-      if (response?.receiveUser == this.loginUser) {
-        this.snackBarService.infoNotification('Alert', response?.data);
-      }
+    this._hubConnection.on(this.loginUser, (response: SignalRNotificationResponse) => {
+      this.snackBarService.infoNotification('Alert', response?.data);
     });
     this._hubConnection.onclose(() =>
       setTimeout(() => {

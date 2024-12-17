@@ -7,6 +7,9 @@ import { UserNotificationMap } from './model/user-notification-map.model';
 import { UserNotificationMapService } from './services/user-notification-map.service';
 import { UserNotificationMapConstant } from './constants/user-notification-map.constant';
 import { NotificationConfigService } from '../notification-config/services/notification-config.service';
+import { UserRegistration } from 'app-hpms/commons/model/user-registration.model';
+import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'hpms-user-notification-map',
@@ -18,7 +21,13 @@ export class UserNotificationMapComponent extends BaseFields implements OnInit {
   allGridData: UserNotificationMap[] = [];
   editData: UserNotificationMap = <UserNotificationMap>{};
   displayModal = false;
-  constructor(private UuerNotificationMapService: UserNotificationMapService, private confirmDialogService: ConfirmDialogService) {
+
+  private _allUsers: UserRegistration[] = [];
+  constructor(
+    private userNotificationMapService: UserNotificationMapService,
+    private confirmDialogService: ConfirmDialogService,
+    private adminDashboardService: AdminDashboardService
+  ) {
     super();
   }
 
@@ -41,7 +50,7 @@ export class UserNotificationMapComponent extends BaseFields implements OnInit {
         )
         .pipe(
           filter(value => value),
-          concatMap(() => this.UuerNotificationMapService.delete(this.editData.mapid))
+          concatMap(() => this.userNotificationMapService.delete(this.editData.mapid))
         )
         .subscribe(() => this.loadGrid());
       return;
@@ -49,13 +58,22 @@ export class UserNotificationMapComponent extends BaseFields implements OnInit {
     this.openDialog(false);
   }
   private defineGridConfig() {
-    this.UuerNotificationMapService.getGridSettings().subscribe(columnConfig => {
+    this.userNotificationMapService.getGridSettings().subscribe(columnConfig => {
       this.columnDefinition = columnConfig;
     });
   }
   private loadGrid() {
-    this.UuerNotificationMapService.getAll().subscribe(response => {
-      this.allGridData = Extension.isValidObject(response) ? response : undefined;
+    forkJoin([this.adminDashboardService.getUsers(), this.userNotificationMapService.getAll()]).subscribe(response => {
+      this._allUsers = Extension.isValidObject(response[0]) ? response[0] : [];
+      this.allGridData = Extension.isValidObject(response[1]) ? response[1] : [];
+      if (this.allGridData) {
+        this.allGridData.forEach(mappedItem => {
+          const userInfo = this._allUsers?.find(x => x?.loginAddress === mappedItem?.loginEmailId);
+          if (userInfo) {
+            mappedItem.userName = userInfo?.name;
+          }
+        });
+      }
     });
   }
   openDialog(isNew): void {
