@@ -7,9 +7,9 @@ import { GlobalConstant } from './constants/App.Constants';
 import { AppLandingLayoutComponent } from './app-layout/app-landing-layout/app-landing-layout.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '', redirectTo: 'loginLayout', pathMatch: 'full' },
   {
-    path: 'login',
+    path: 'loginLayout',
     loadChildren: () => import('./app-accounts/account.module').then(m => m.AccountModule),
     data: { preload: true }
   },

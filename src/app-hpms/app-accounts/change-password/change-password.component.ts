@@ -52,7 +52,7 @@ export class ChangePasswordComponent implements OnInit {
     this.changePasswordService.changePassword(changePassword).subscribe(() => {
       this.close();
       this.helperService.clearLocalStorage();
-      this.helperService.logOut(GlobalConstant.loginRoute);
+      this.helperService.logOut(GlobalConstant.loginHome);
     });
   }
 

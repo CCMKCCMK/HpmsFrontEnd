@@ -33,6 +33,6 @@ export class UserSettingsPreloaderService {
   clrearUserSession() {
     this.helperService.clearLocalStorage();
     this.instantNotificationSignalRService.stop();
-    this.helperService.redirectToURL(GlobalConstant.loginRoute);
+    this.helperService.redirectToURL(GlobalConstant.loginHome);
   }
 }

@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 export class TokenInterceptor implements HttpInterceptor {
   constructor(public helperService: HelperService) {}
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    if (!(request.url.indexOf(GlobalConstant.loginRoute) > -1)) {
+    if (!(request.url.indexOf(GlobalConstant.loginHome) > -1)) {
       const bearerToken = 'Bearer ' + this.helperService.getAccessToken();
       const authReq = request.clone({
         headers: new HttpHeaders({

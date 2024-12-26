@@ -8,11 +8,12 @@ import { GlobalConstant } from './constants/App.Constants';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
+  private redirectRoutesOnReload = ['notfound', 'loginHome'];
   constructor(private helperService: HelperService) {}
   ngOnInit(): void {
     const routeUrl = window?.location?.hash?.substring(1);
-    if (routeUrl && routeUrl.lastIndexOf('login') > -1 && !this.isLoggedIn) {
-      this.helperService.redirectToURL(GlobalConstant.loginRoute);
+    if (routeUrl && this.redirectRoutesOnReload.some(x => routeUrl.lastIndexOf(x) > -1) && !this.isLoggedIn) {
+      this.helperService.redirectToURL(GlobalConstant.loginHome);
     }
   }
 

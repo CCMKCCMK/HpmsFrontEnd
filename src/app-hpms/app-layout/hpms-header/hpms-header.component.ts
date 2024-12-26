@@ -48,7 +48,7 @@ export class HpmsHeaderComponent implements OnInit {
   }
   logout() {
     this.helperService.clearLocalStorage();
-    this.helperService.logOut(GlobalConstant.loginRoute);
+    this.helperService.logOut(GlobalConstant.loginHome);
   }
 
   loadDashboard() {

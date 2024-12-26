@@ -45,7 +45,7 @@ export class VerticalNavBarComponent {
   logout() {
     this.helperService.clearLocalStorage();
     this.instantNotificationSignalRService.stop();
-    this.helperService.logOut(GlobalConstant.loginRoute);
+    this.helperService.logOut(GlobalConstant.loginHome);
   }
 
   private setNavMenus(value: RouteData[]) {

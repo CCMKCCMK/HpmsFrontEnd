@@ -13,7 +13,7 @@ export class AuthGuard implements CanActivate {
       return true;
     } else {
       this.helperService.clearLocalStorage();
-      this.router.navigate([GlobalConstant.loginRoute], { queryParams: { redirectUrl: state.url } });
+      this.router.navigate([GlobalConstant.loginHome], { queryParams: { redirectUrl: state.url } });
       return false;
     }
   }

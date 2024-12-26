@@ -32,7 +32,7 @@ export class MenuService {
     if (defaultRouteFromPermissionedItem) {
       defaultRouteFromPermissionedItem = rootModelPath + '/' + defaultRouteFromPermissionedItem;
     } else {
-      defaultRouteFromPermissionedItem = GlobalConstant.loginRoute;
+      defaultRouteFromPermissionedItem = GlobalConstant.loginHome;
     }
 
     return defaultRouteFromPermissionedItem;
@@ -48,7 +48,7 @@ export class MenuService {
     if (defaultRouteFromPermissionedItem) {
       defaultRouteFromPermissionedItem = defaultRouteFromPermissionedItem;
     } else {
-      defaultRouteFromPermissionedItem = GlobalConstant.loginRoute;
+      defaultRouteFromPermissionedItem = GlobalConstant.loginHome;
     }
 
     return defaultRouteFromPermissionedItem;
