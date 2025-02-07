@@ -1,13 +1,5 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
-      New Service
-      <clr-icon shape="plus"></clr-icon>
-    </button>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
     <div class="card">
       <div class="card-header">Manage Service</div>
       <div class="card-block">
@@ -18,6 +10,9 @@
             [dataSource]="gridData"
             [columns]="columnDefinition"
           >
+            <button (click)="openDialog(true)" class="btn btn-icon btn-primary pull-right" title="Add">
+              <clr-icon shape="plus"></clr-icon>
+            </button>
           </hpms-grid>
         </div>
       </div>

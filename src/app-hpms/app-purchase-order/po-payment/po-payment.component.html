@@ -5,52 +5,23 @@
     >
   </div>
 </div>
-<div class="clr-row" *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-  <div class="clr-col-md-6">
-    <button class="btn btn-primary-outline" (click)="downloadInvoice()"><clr-icon shape="printer"></clr-icon> Print Invoice</button>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-9">
-    <div class="card">
-      <div class="card-header">Manage PO Payments</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-grid
-            *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
-            [dataSource]="allGridData"
-            (gridRowSelect)="onGridRowSelect($event)"
-            [columns]="columnDefinition"
-            [contextMenuItems]="contextMenuItems"
-          >
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="clr-col-md-3" *ngIf="enableAdd">
-    <div class="clr-row new-item-margin">
-      <div class="clr-col-md-12">
-        <div class="card">
-          <div class="card-header">
-            <span class="short-cut-font" (click)="openDialog(false)">
-              New Payment
-              <clr-icon shape="plus"></clr-icon>
-            </span>
-          </div>
-          <div class="card-block">
-            <div class="card-text">
-              <p class="short-cut-font">
-                <i> Allows to create new purchase payment details.</i>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
+<hpms-grid
+  [dataSource]="allGridData"
+  (gridRowSelect)="onGridRowSelect($event)"
+  [columns]="columnDefinition"
+  [contextMenuItems]="contextMenuItems"
+>
+  <button class="btn btn-primary btn-icon pull-right" (click)="openDialog(false)" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+  <button
+    class="btn btn-primary btn-icon pull-right"
+    *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
+    (click)="downloadInvoice()"
+  >
+    <clr-icon shape="printer"></clr-icon> Print Invoice
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   [displayModal]="displayModal"
   [modalId]="'blockModal'"

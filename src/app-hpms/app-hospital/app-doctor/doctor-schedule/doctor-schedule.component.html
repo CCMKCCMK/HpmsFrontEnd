@@ -1,35 +1,14 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-filter-items
-      [alloWTimeStamp]="true"
-      [filterList]="searchList"
-      [filterTitle]="'Search Doctor Schedule'"
-      (searchClick)="searchClick($event)"
-    ></hpms-filter-items>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
-      New Schedule
-      <clr-icon shape="plus"></clr-icon>
-    </button>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <div class="card">
-      <div class="card-header">Manage Doctor Schedule</div>
-      <div class="card-block">
-        <div class="card-text">
-          <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<hpms-filter-items
+  [alloWTimeStamp]="true"
+  [filterList]="searchList"
+  [filterTitle]="'Search Doctor Schedule'"
+  (searchClick)="searchClick($event)"
+></hpms-filter-items>
+<hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition">
+  <button (click)="openDialog(true)" class="btn btn-primary btnicon pull-right" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   *ngIf="displayModal"
   [modalId]="'doctorSchedule'"

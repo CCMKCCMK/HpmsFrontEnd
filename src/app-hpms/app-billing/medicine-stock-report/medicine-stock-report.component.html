@@ -1,35 +1,27 @@
 <div class="clr-row">
-  <div class="clr-col-lg-12 clr-col-md-12 clr-col-12">
-    <div class="card">
-      <div class="card-header">
-        <clr-icon *ngIf="displayGrid" shape="export" title="Export Report to Excel" (click)="exportToExcel()"></clr-icon>
-      </div>
-      <div class="card-block">
-        <div class="card-text">
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <button class="btn btn-primary-outline search-button-margin" (click)="searchClick()">
-                <clr-icon shape="search"></clr-icon> Search
-              </button>
-            </div>
-            <div class="clr-col-md-4" *ngIf="gridData && gridData.length > 0">
-              <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="groupByMedicine" (change)="groupByMedicine($event)" />
-                <label>View Group By Medicine</label>
-              </clr-toggle-wrapper>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="clr-col-md-4">
+    <button class="btn btn-primary-outline search-button-margin" (click)="searchClick()">
+      <clr-icon shape="search"></clr-icon> Search
+    </button>
+  </div>
+  <div class="clr-col-md-4" *ngIf="gridData && gridData.length > 0">
+    <clr-toggle-wrapper>
+      <input type="checkbox" clrToggle name="groupByMedicine" (change)="groupByMedicine($event)" />
+      <label>View Group By Medicine</label>
+    </clr-toggle-wrapper>
   </div>
 </div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-grid *ngIf="displayGrid; else groupedView" [enableEditContextMenu]="false" [dataSource]="gridData" [columns]="columnDefinition">
-    </hpms-grid>
-  </div>
-</div>
+<hpms-grid *ngIf="displayGrid; else groupedView" [enableEditContextMenu]="false" [dataSource]="gridData" [columns]="columnDefinition">
+  <button
+    (click)="exportToExcel()"
+    title="Export Report to Excel"
+    *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
+    class="btn btn-primary btn-icon pull-right"
+    title="Add"
+  >
+    <clr-icon shape="export"></clr-icon>
+  </button>
+</hpms-grid>
 <ng-template #groupedView>
   <div class="clr-row" *ngIf="tempGroupByResult?.length > 0">
     <div class="clr-col-md-12">

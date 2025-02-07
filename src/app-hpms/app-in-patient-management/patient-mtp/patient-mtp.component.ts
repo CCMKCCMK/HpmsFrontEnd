@@ -73,7 +73,7 @@ export class PatientMtpComponent extends BaseFields implements OnInit {
   }
   openDialog(isNew): void {
     const id = isNew ? 0 : this.editData?.mtpid;
-    this.helperService.redirectToRouteWithParam(['patientHome/patientMtpReports', id]);
+    this.helperService.redirectToRouteWithParam(['layout/patientHome/patientMtpReports', id]);
   }
   onModalClose($event) {
     if ($event) {

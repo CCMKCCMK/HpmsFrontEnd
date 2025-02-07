@@ -18,7 +18,7 @@ export class DischargeBillValidationService {
     return isValidDate;
   }
   redirectToDischargeBill(patientId: number, bookingId: number): void {
-    this.helperService.redirectToRouteWithParam(['hpmsPatientBill/patientDischargeBill', patientId, bookingId]);
+    this.helperService.redirectToRouteWithParam(['layout/hpmsPatientBill/patientDischargeBill', patientId, bookingId]);
   }
   private isValidDate(dischargeDate: string, appointmentDate: string): boolean {
     if (!appointmentDate || !dischargeDate) {

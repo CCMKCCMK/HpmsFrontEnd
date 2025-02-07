@@ -1,9 +1,12 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <input type="text" placeholder="Search" class="form-control" (keyup)="filterGrid($event)" />
-  </div>
-</div>
 <clr-datagrid class="grid-size">
+  <clr-dg-action-bar class="grid-top-bar">
+    <div class="clr-row">
+      <div class="clr-col-md-4">
+        <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
+      </div>
+      <div class="clr-col-md-8"><ng-content></ng-content></div>
+    </div>
+  </clr-dg-action-bar>
   <clr-dg-column *ngFor="let column of columns" [clrDgField]="column.name"> {{ column.displayName }}</clr-dg-column>
   <clr-dg-column> Actions </clr-dg-column>
   <clr-dg-row *clrDgItems="let data of dataSource">

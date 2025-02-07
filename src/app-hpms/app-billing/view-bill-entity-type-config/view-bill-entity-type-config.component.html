@@ -1,22 +1,12 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <button (click)="openBillTypeEntityDialog(true)" class="btn btn-primary-outline pull-right">
-      New Bill Particulars
-      <clr-icon shape="plus"></clr-icon>
-    </button>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-grid
-      *ngIf="billEntityTypeColumnDefinition.length > 0 && allBillEntityType && allBillEntityType.length > 0"
-      (gridRowSelect)="onGridBillEntityTypeRowSelect($event)"
-      [columns]="billEntityTypeColumnDefinition"
-      [dataSource]="allBillEntityType"
-    >
-    </hpms-grid>
-  </div>
-</div>
+<hpms-grid
+  (gridRowSelect)="onGridBillEntityTypeRowSelect($event)"
+  [columns]="billEntityTypeColumnDefinition"
+  [dataSource]="allBillEntityType"
+>
+  <button (click)="openBillTypeEntityDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   [modalId]="'billEntity'"
   [displayModal]="showModal"

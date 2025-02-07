@@ -1,36 +1,5 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Drugs'" (searchClick)="searchItems($event)"></hpms-filter-items>
-  </div>
-</div>
-<div class="clr-row" *ngIf="isPharmachyStockManagement">
-  <div class="clr-col-md-12">
-    <button type="button" title="Add new Drug" class="btn btn-primary-outline pull-right" (click)="addNewStock()">
-      <clr-icon shape="plus"></clr-icon>
-      Add New Stock
-    </button>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <div class="card">
-      <div class="card-header">Medicine List</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-grid
-            *ngIf="columnDefinition.length > 0 && allDrugDetails && allDrugDetails.length > 0"
-            [dataSource]="allDrugDetails"
-            [enableEditContextMenu]="isPharmachyStockManagement"
-            (gridRowSelect)="onGridRowSelect($event)"
-            [columns]="columnDefinition"
-            [contextMenuItems]="contextMenuItems"
-          >
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Drugs'" (searchClick)="searchItems($event)"></hpms-filter-items>
+
 <hpms-sliding-modal
   *ngIf="displayModal"
   [displayModal]="displayModal"

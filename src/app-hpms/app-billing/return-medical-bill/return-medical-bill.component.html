@@ -1,32 +1,12 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-filter-items
-      [filterList]="searchList"
-      [filterTitle]="'Search Medical Bills'"
-      (searchClick)="searchClick($event)"
-    ></hpms-filter-items>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <div class="card">
-      <div class="card-header">Medical Bills</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-grid
-            *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
-            [dataSource]="allGridData"
-            (gridRowSelect)="onGridRowSelect($event)"
-            [columns]="columnDefinition"
-            [enableEditContextMenu]="false"
-            [contextMenuItems]="contextMenuItems"
-          >
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Medical Bills'" (searchClick)="searchClick($event)"></hpms-filter-items>
+<hpms-grid
+  [dataSource]="allGridData"
+  (gridRowSelect)="onGridRowSelect($event)"
+  [columns]="columnDefinition"
+  [enableEditContextMenu]="false"
+  [contextMenuItems]="contextMenuItems"
+>
+</hpms-grid>
 <hpms-sliding-modal
   *ngIf="showBill"
   [displayModal]="showBill"

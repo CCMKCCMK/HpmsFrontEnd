@@ -1,40 +1,19 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-filter-items
-      [filterList]="searchList"
-      [filterTitle]="'Search Discharge Bill'"
-      (searchClick)="searchClick($event)"
-    ></hpms-filter-items>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
-      New Discharge Bill
-      <clr-icon shape="plus"></clr-icon>
-    </button>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <div class="card">
-      <div class="card-header">Manage Discharge Bill</div>
-      <div class="card-block">
-        <div class="card-text">
-          <div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-            <hpms-grid
-              (gridRowSelect)="onGridRowSelect($event)"
-              [dataSource]="allGridData"
-              [contextMenuItems]="contextMenuItems"
-              [columns]="columnDefinition"
-            >
-            </hpms-grid>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<hpms-filter-items
+  [filterList]="searchList"
+  [filterTitle]="'Search Discharge Bill'"
+  (searchClick)="searchClick($event)"
+></hpms-filter-items>
+<hpms-grid
+  (gridRowSelect)="onGridRowSelect($event)"
+  [dataSource]="allGridData"
+  [contextMenuItems]="contextMenuItems"
+  [columns]="columnDefinition"
+>
+  <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right">
+    New Discharge Bill
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   *ngIf="displayModal"
   [modalId]="'dischargeBills'"

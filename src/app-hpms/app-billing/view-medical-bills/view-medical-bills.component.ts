@@ -165,7 +165,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
       .subscribe(() => {
         this._showBill = this.fromBooking;
         if (!this.fromBooking) {
-          this.helperService.redirectToRouteWithParam(['billingHome/medicalBilling', this.editItem?.billId || 0]);
+          this.helperService.redirectToRouteWithParam(['layout/billingHome/medicalBilling', this.editItem?.billId || 0]);
         }
       });
   }

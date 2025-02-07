@@ -1,6 +1,6 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink id="link1">Appointment View</button>
+    <button clrTabLink id="link1" title="Appointments"><clr-icon shape="bars"></clr-icon></button>
     <clr-tab-content id="content1">
       <div class="clr-row">
         <div class="clr-col-md-12">
@@ -11,7 +11,7 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink id="link2">Calender View</button>
+    <button clrTabLink id="link2" title="Scheduled"><clr-icon shape="calendar"></clr-icon></button>
     <clr-tab-content id="content2">
       <div class="clr-row">
         <div class="clr-col-md-12">
@@ -26,88 +26,49 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink (click)="tabClick(0)">Out Patient Details</button>
+    <button clrTabLink (click)="tabClick(0)" title="Out Patient "><clr-icon shape="users"></clr-icon></button>
     <clr-tab-content>
-      <div class="clr-row">
-        <div class="clr-col-md-12">
-          <hpms-filter-items
-            [filterList]="searchList"
-            [defaultSelectedFilterId]="defaultSelectedFilterId"
-            [filterTitle]="'Search Out Patients'"
-            (searchClick)="searchClick($event)"
-          >
-          </hpms-filter-items>
-        </div>
-      </div>
-
-      <div class="clr-row">
-        <div class="clr-col-md-12">
-          <div class="card">
-            <div class="card-header">Out Patient Bookings</div>
-            <div class="card-block">
-              <div class="card-title">
-                <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
-                  New Out Patient Booking
-                  <clr-icon shape="plus"></clr-icon>
-                </button>
-              </div>
-              <div class="card-text">
-                <hpms-grid
-                  *ngIf="columnDefinition.length > 0 && allPatientDetails && allPatientDetails.length > 0"
-                  [dataSource]="allPatientDetails"
-                  [enableEditContextMenu]="true"
-                  (gridRowSelect)="onGridRowSelect($event)"
-                  [columns]="columnDefinition"
-                  [contextMenuItems]="contextMenuItems"
-                >
-                </hpms-grid>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <hpms-filter-items
+        [filterList]="searchList"
+        [defaultSelectedFilterId]="defaultSelectedFilterId"
+        [filterTitle]="'Search Out Patients'"
+        (searchClick)="searchClick($event)"
+      >
+      </hpms-filter-items>
+      <hpms-grid
+        [dataSource]="allPatientDetails"
+        [enableEditContextMenu]="true"
+        (gridRowSelect)="onGridRowSelect($event)"
+        [columns]="columnDefinition"
+        [contextMenuItems]="contextMenuItems"
+      >
+        <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
+          <clr-icon shape="plus"></clr-icon>
+        </button>
+      </hpms-grid>
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink id="InPatient" (click)="tabClick(1)">In Patient Details</button>
+    <button clrTabLink id="InPatient" (click)="tabClick(1)" title="In Patient"><clr-icon shape="building"></clr-icon></button>
     <clr-tab-content id="InPatientContent">
-      <div class="clr-row">
-        <div class="clr-col-md-12">
-          <hpms-filter-items
-            [filterList]="searchList"
-            [defaultSelectedFilterId]="defaultSelectedFilterId"
-            [filterTitle]="'Search In Patients'"
-            (searchClick)="searchClick($event)"
-          >
-          </hpms-filter-items>
-        </div>
-      </div>
-      <div class="clr-row">
-        <div class="clr-col-md-12">
-          <div class="card">
-            <div class="card-header">In Patient Bookings</div>
-            <div class="card-block">
-              <div class="card-title">
-                <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
-                  New In Patient Booking
-                  <clr-icon shape="plus"></clr-icon>
-                </button>
-              </div>
-              <div class="card-text">
-                <hpms-grid
-                  *ngIf="columnDefinition.length > 0 && allInPatientDetails && allInPatientDetails.length > 0"
-                  [dataSource]="allInPatientDetails"
-                  [enableEditContextMenu]="true"
-                  (gridRowSelect)="onGridRowSelect($event)"
-                  [columns]="columnDefinition"
-                  [contextMenuItems]="contextMenuItems"
-                >
-                </hpms-grid>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <hpms-filter-items
+        [filterList]="searchList"
+        [defaultSelectedFilterId]="defaultSelectedFilterId"
+        [filterTitle]="'Search In Patients'"
+        (searchClick)="searchClick($event)"
+      >
+      </hpms-filter-items>
+      <hpms-grid
+        [dataSource]="allInPatientDetails"
+        [enableEditContextMenu]="true"
+        (gridRowSelect)="onGridRowSelect($event)"
+        [columns]="columnDefinition"
+        [contextMenuItems]="contextMenuItems"
+      >
+        <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
+          <clr-icon shape="plus"></clr-icon>
+        </button>
+      </hpms-grid>
     </clr-tab-content>
   </clr-tab>
 </clr-tabs>

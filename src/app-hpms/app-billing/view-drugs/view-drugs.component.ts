@@ -56,7 +56,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
       return;
     }
     if (selectedRow.action === DrugsConstants.action.edit) {
-      this.helperService.redirectToRouteWithParam(['billingHome/editMedicine', this.editDrug?.drugId]);
+      this.helperService.redirectToRouteWithParam(['layout/billingHome/editMedicine', this.editDrug?.drugId]);
       return;
     }
     this.openDialog();
@@ -108,7 +108,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
     this.loadDrugs();
   }
   addNewStock() {
-    this.helperService.redirectToRouteWithParam(['billingHome/editMedicine', 0]);
+    this.helperService.redirectToRouteWithParam(['layout/billingHome/editMedicine', 0]);
   }
   private defineGridConfig() {
     this.drugsService.getGridSettings().subscribe(success => {

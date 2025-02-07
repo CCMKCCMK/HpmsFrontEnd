@@ -172,7 +172,7 @@ export class PatientRegistrationComponent implements OnInit {
     this.patientCardPrintHelperService.printSingleCard(this.data, PrintAction.open);
   }
   backToPatients() {
-    this.helperService.redirectToRouteWithParam(['patientHome/patientRegistration']);
+    this.helperService.redirectToRouteWithParam(['layout/patientHome/patientRegistration']);
   }
   setFromattedDateOfBirth(dateValue) {
     this.selectedDob = this.fieldHelperService.formatDateValue(dateValue);

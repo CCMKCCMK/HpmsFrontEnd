@@ -1,27 +1,8 @@
-<div class="clr-row">
-  <div class="clr-col-md-10">
-    <div class="card">
-      <div class="card-header">Manage Tax</div>
-      <div class="card-block">
-        <div class="card-title">
-          <button (click)="openTaxMasterDialog(true)" class="btn btn-primary-outline pull-right">
-            Add New
-            <clr-icon shape="plus"></clr-icon>
-          </button>
-        </div>
-        <div class="card-text">
-          <hpms-grid
-            *ngIf="taxMasterColumnDefinition.length > 0 && allTaxMasterDetails && allTaxMasterDetails.length > 0"
-            (gridRowSelect)="onGridTaxMasterRowSelect($event)"
-            [columns]="taxMasterColumnDefinition"
-            [dataSource]="allTaxMasterDetails"
-          >
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<hpms-grid (gridRowSelect)="onGridTaxMasterRowSelect($event)" [columns]="taxMasterColumnDefinition" [dataSource]="allTaxMasterDetails">
+  <button (click)="openTaxMasterDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   [modalId]="'taxMaster'"
   [displayModal]="openEditTax"

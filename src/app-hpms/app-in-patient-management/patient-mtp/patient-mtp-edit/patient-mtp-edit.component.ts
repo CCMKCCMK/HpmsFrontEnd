@@ -81,7 +81,7 @@ export class PatientMtpEditComponent implements OnInit {
     }
     this.inPatientScheduleService
       .save(data)
-      .subscribe(() => this.helperService.redirectToRouteWithParam(['patientHome/patientMtpReports']));
+      .subscribe(() => this.helperService.redirectToRouteWithParam(['layout/patientHome/patientMtpReports']));
   }
 
   private loadDefaults() {

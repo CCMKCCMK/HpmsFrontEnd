@@ -1,44 +1,21 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-filter-items [filterList]="searchList"
-      [filterTitle]="'Search Medicines (Type all to load entire medicine list)'"
-      (searchClick)="searchClick($event)"></hpms-filter-items>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-9">
-    <div class="card">
-      <div class="card-header">Manage Medicines</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-grid *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
-            (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition">
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="clr-col-md-3" addItemByPermission>
-    <div class="clr-row new-item-margin">
-      <div class="clr-col-md-12">
-        <div class="card">
-          <div class="card-header">
-            <span class="short-cut-font" (click)="openDialog(true)">
-              New Medicine
-              <clr-icon shape="plus"></clr-icon>
-            </span>
-          </div>
-          <div class="card-block">
-            <div class="card-text">
-              <i> Allows to create new medicine if not exist in the master data.</i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<hpms-sliding-modal *ngIf="displayModal" [modalId]="'medicineMaster'" [displayModal]="displayModal"
-  [modalTitle]="'Medicine'" [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
+<hpms-filter-items
+  [filterList]="searchList"
+  [filterTitle]="'Search Medicines (Type all to load entire medicine list)'"
+  (searchClick)="searchClick($event)"
+></hpms-filter-items>
+<hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition">
+  <button class="btn btn-primary btn-icon pull-right" title="Add" (click)="openDialog(true)">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'medicineMaster'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Medicine'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
   <hpms-medicine-entry [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-medicine-entry>
 </hpms-sliding-modal>

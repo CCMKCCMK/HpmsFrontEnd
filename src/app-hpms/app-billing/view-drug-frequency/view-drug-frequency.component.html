@@ -1,22 +1,8 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <button (click)="openDrugFrequencyDialog(true)" class="btn btn-primary-outline pull-right">
-      New Drug Frequency
-      <clr-icon shape="plus"></clr-icon>
-    </button>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-grid
-      *ngIf="allDrugFrequency && allDrugFrequency.length > 0"
-      (gridRowSelect)="onGridDrugFrequencyRowSelect($event)"
-      [columns]="drugFrequencyColumnDefinition"
-      [dataSource]="allDrugFrequency"
-    >
-    </hpms-grid>
-  </div>
-</div>
+<hpms-grid (gridRowSelect)="onGridDrugFrequencyRowSelect($event)" [columns]="drugFrequencyColumnDefinition" [dataSource]="allDrugFrequency">
+  <button (click)="openDrugFrequencyDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   [modalId]="'drugFrequency'"
   [displayModal]="showModal"

@@ -1,22 +1,8 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <button (click)="openDrugDosageDialog(true)" class="btn btn-primary-outline pull-right">
-      New Drug Dosage
-      <clr-icon shape="plus"></clr-icon>
-    </button>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-grid
-      *ngIf="allDrugDosageDetails && allDrugDosageDetails.length > 0"
-      (gridRowSelect)="onGridDrugDosageRowSelect($event)"
-      [columns]="drugDosageColumnDefinition"
-      [dataSource]="allDrugDosageDetails"
-    >
-    </hpms-grid>
-  </div>
-</div>
+<hpms-grid (gridRowSelect)="onGridDrugDosageRowSelect($event)" [columns]="drugDosageColumnDefinition" [dataSource]="allDrugDosageDetails">
+  <button (click)="openDrugDosageDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   [modalId]="'drugDosase'"
   [displayModal]="showModal"

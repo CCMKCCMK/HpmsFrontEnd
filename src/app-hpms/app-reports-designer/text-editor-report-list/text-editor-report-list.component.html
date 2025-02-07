@@ -1,30 +1,10 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Report'" (searchClick)="searchItems($event)"></hpms-filter-items>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
-      New Text Editor Report
-      <clr-icon shape="plus"></clr-icon>
-    </button>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <div class="card">
-      <div class="card-header">Manage Text Editor Report</div>
-      <div class="card-block">
-        <div class="card-text">
-          <div *ngIf="columnDefinition && columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-            <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition"> </hpms-grid>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Report'" (searchClick)="searchItems($event)"></hpms-filter-items>
+
+<hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition">
+  <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   *ngIf="displayModal"
   [modalId]="'richTextEditorReport'"

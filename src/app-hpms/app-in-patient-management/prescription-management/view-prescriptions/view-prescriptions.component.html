@@ -1,54 +1,45 @@
-<div class="clr-row">
-  <div class="clr-col-md-12" *ngIf="!fromBooking">
-    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Prescription'"
-      (searchClick)="searchClick($event)"></hpms-filter-items>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-9">
-    <div class="card">
-      <div class="card-header">Patient Prescription Details</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-grid *ngIf="columnDefinition.length > 0 && allPrescriptionDetails && allPrescriptionDetails.length > 0"
-            [enableEditContextMenu]="!fromBooking" [dataSource]="allPrescriptionDetails"
-            (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition"
-            [contextMenuItems]="contextMenuItems">
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="clr-col-md-3" addItemByPermission>
-    <div class="clr-row new-item-margin">
-      <div class="clr-col-md-12">
-        <div class="card">
-          <div class="card-header">
-            <span class="short-cut-font" (click)="openDialog(true)">
-              New Prescription
-              <clr-icon shape="plus"></clr-icon>
-            </span>
-          </div>
-          <div class="card-block">
-            <div class="card-text">
-              <p class="short-cut-font">
-                <i> Allows to create new prescription for patient.</i>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<hpms-sliding-modal [displayModal]="showPrescriptionModal" [modalId]="'prescriptionModal'" [modalTitle]="'Prescription'"
-  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
-  <hpms-prescription *ngIf="showPrescriptionModal" [fromBooking]="true" [patientId]="patientId"
-    [doctorName]="doctorName" [dataSource]="editPrescription" [fromPrescription]="true"
-    (closeEdit)="onModalClose($event)"></hpms-prescription>
+<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Prescription'" (searchClick)="searchClick($event)"></hpms-filter-items>
+<hpms-grid
+  [enableEditContextMenu]="!fromBooking"
+  [dataSource]="allPrescriptionDetails"
+  (gridRowSelect)="onGridRowSelect($event)"
+  [columns]="columnDefinition"
+  [contextMenuItems]="contextMenuItems"
+>
+  <button class="btn btn-primary btn-icon pull-right" title="Add" addItemByPermission (click)="openDialog(true)">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
+<hpms-sliding-modal
+  [displayModal]="showPrescriptionModal"
+  [modalId]="'prescriptionModal'"
+  [modalTitle]="'Prescription'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-prescription
+    *ngIf="showPrescriptionModal"
+    [fromBooking]="true"
+    [patientId]="patientId"
+    [doctorName]="doctorName"
+    [dataSource]="editPrescription"
+    [fromPrescription]="true"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-prescription>
 </hpms-sliding-modal>
-<hpms-sliding-modal [displayModal]="showMedicalBill" [modalId]="'mbillModel'" [modalTitle]="'Medical Bill'"
-  [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
-  <hpms-medical-bill *ngIf="showMedicalBill" [dataSource]="medicalBillData" [fromPrescription]="true"
-    (closeEdit)="onModalClose($event)"></hpms-medical-bill>
+<hpms-sliding-modal
+  [displayModal]="showMedicalBill"
+  [modalId]="'mbillModel'"
+  [modalTitle]="'Medical Bill'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-medical-bill
+    *ngIf="showMedicalBill"
+    [dataSource]="medicalBillData"
+    [fromPrescription]="true"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-medical-bill>
 </hpms-sliding-modal>

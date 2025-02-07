@@ -1,50 +1,35 @@
 <div class="clr-row">
-  <div class="clr-col-lg-12 clr-col-md-12 clr-col-12">
-    <div class="card">
-      <div class="card-header">
-        <span *ngIf="gridData && gridData.length > 0" (click)="exportToExcel()"
-          >Export To Excel
-          <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
-        </span>
-      </div>
-      <div class="card-block">
-        <div class="card-text">
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <hpms-custom-date-picker
-                [alloWTimeStamp]="false"
-                [placeholder]="'From Date'"
-                [selectedDate]="selectedDate"
-                (dateChange)="onSelectedDateChange($event)"
-              ></hpms-custom-date-picker>
-            </div>
-            <div class="clr-col-md-4">
-              <hpms-custom-date-picker
-                [alloWTimeStamp]="false"
-                [placeholder]="'To Date'"
-                [selectedDate]="selectedToDate"
-                (dateChange)="onSelectedToDateChange($event)"
-              ></hpms-custom-date-picker>
-            </div>
-            <div class="clr-col-md-4">
-              <button class="btn btn-primary-outline search-button-margin" (click)="searchClick()">
-                <clr-icon shape="search"></clr-icon> Search
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="clr-col-md-4">
+    <hpms-custom-date-picker
+      [alloWTimeStamp]="false"
+      [placeholder]="'From Date'"
+      [selectedDate]="selectedDate"
+      (dateChange)="onSelectedDateChange($event)"
+    ></hpms-custom-date-picker>
+  </div>
+  <div class="clr-col-md-4">
+    <hpms-custom-date-picker
+      [alloWTimeStamp]="false"
+      [placeholder]="'To Date'"
+      [selectedDate]="selectedToDate"
+      (dateChange)="onSelectedToDateChange($event)"
+    ></hpms-custom-date-picker>
+  </div>
+  <div class="clr-col-md-4">
+    <button class="btn btn-primary-outline search-button-margin" (click)="searchClick()">
+      <clr-icon shape="search"></clr-icon> Search
+    </button>
   </div>
 </div>
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-grid
-      *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
-      [enableEditContextMenu]="false"
-      [dataSource]="gridData"
-      [columns]="columnDefinition"
-    >
-    </hpms-grid>
-  </div>
-</div>
+
+<hpms-grid [enableEditContextMenu]="false" [dataSource]="gridData" [columns]="columnDefinition">
+  <button
+    (click)="exportToExcel()"
+    title="Export Report to Excel"
+    *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
+    class="btn btn-primary btn-icon pull-right"
+    title="Add"
+  >
+    <clr-icon shape="export"></clr-icon>
+  </button>
+</hpms-grid>

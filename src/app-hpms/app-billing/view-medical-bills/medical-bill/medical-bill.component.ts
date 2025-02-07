@@ -303,7 +303,7 @@ export class MedicalBillComponent implements OnInit {
       .subscribe(() => {
         this._disableSaveOnSubmit = false;
         if (this._fromMedicalBill) {
-          this.helperService.redirectToRouteWithParam(['billingHome/medicalBilling']);
+          this.helperService.redirectToRouteWithParam(['layout/billingHome/medicalBilling']);
         }
       });
   }

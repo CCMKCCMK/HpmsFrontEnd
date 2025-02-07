@@ -1,54 +1,40 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Prescription'"
-      (searchClick)="searchClick($event)"></hpms-filter-items>
-  </div>
-</div>
-<div class="clr-row">
-  <div class="clr-col-md-9">
-    <div class="card">
-      <div class="card-header">Prescription Template Details</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-grid *ngIf="columnDefinition.length > 0 && allPrescriptionDetails && allPrescriptionDetails.length > 0"
-            [dataSource]="allPrescriptionDetails" (gridRowSelect)="onGridRowSelect($event)" [columns]="columnDefinition"
-            [contextMenuItems]="contextMenuItems">
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="clr-col-md-3">
-    <div class="clr-row new-item-margin">
-      <div class="clr-col-md-12">
-        <div class="card">
-          <div class="card-header">
-            <span class="short-cut-font" (click)="openDialog(true, false)">
-              New Prescription Template
-              <clr-icon shape="plus"></clr-icon>
-            </span>
-          </div>
-          <div class="card-block">
-            <div class="card-text">
-              <p class="short-cut-font">
-                <i> Allows to create new prescription template.</i>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Prescription'" (searchClick)="searchClick($event)"></hpms-filter-items>
+<hpms-grid
+  [dataSource]="allPrescriptionDetails"
+  (gridRowSelect)="onGridRowSelect($event)"
+  [columns]="columnDefinition"
+  [contextMenuItems]="contextMenuItems"
+>
+  <button class="btn btn-primary btn-icon pull-right" title="Add" (click)="openDialog(true, false)">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 
-<hpms-sliding-modal [modalId]="'prescriptionModal'" [modalTitle]="'Patient Prescription'" [cancelText]="'Close'"
-  [modalSize]="'lg'" [displayModal]="modalId === 'prescriptionModal'" (onModalClose)="onModalClose($event)">
-  <hpms-prescription *ngIf="modalId === 'prescriptionModal'" (closeEdit)="onModalClose($event)"
-    [templateDataSource]="prescriptionData"></hpms-prescription>
+<hpms-sliding-modal
+  [modalId]="'prescriptionModal'"
+  [modalTitle]="'Patient Prescription'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  [displayModal]="modalId === 'prescriptionModal'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-prescription
+    *ngIf="modalId === 'prescriptionModal'"
+    (closeEdit)="onModalClose($event)"
+    [templateDataSource]="prescriptionData"
+  ></hpms-prescription>
 </hpms-sliding-modal>
-<hpms-sliding-modal [modalId]="'prescriptionTemplateModal'" [modalTitle]="'Prescription Template'"
-  [cancelText]="'Close'" [modalSize]="'xl'" [displayModal]="modalId === 'prescriptionTemplateModal'"
-  (onModalClose)="onModalClose($event)">
-  <hpms-prescription-template *ngIf="modalId === 'prescriptionTemplateModal'" [dataSource]="prescriptionData"
-    (closeEdit)="onModalClose($event)"></hpms-prescription-template>
+<hpms-sliding-modal
+  [modalId]="'prescriptionTemplateModal'"
+  [modalTitle]="'Prescription Template'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  [displayModal]="modalId === 'prescriptionTemplateModal'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-prescription-template
+    *ngIf="modalId === 'prescriptionTemplateModal'"
+    [dataSource]="prescriptionData"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-prescription-template>
 </hpms-sliding-modal>

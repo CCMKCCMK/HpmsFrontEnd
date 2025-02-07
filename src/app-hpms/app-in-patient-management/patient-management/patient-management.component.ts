@@ -77,14 +77,14 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
   }
   openDialog(isNew) {
     const patientId = isNew ? 0 : this.editPatient?.patientid;
-    this.helperService.redirectToRouteWithParam(['patientHome/patientRegistration', patientId]);
+    this.helperService.redirectToRouteWithParam(['layout/patientHome/patientRegistration', patientId]);
   }
   openBookingDialog(isInPatient) {
     this.patientBooking = <PatientBooking>{ patientid: this.editPatient?.patientid };
-    this.helperService.redirectToRouteWithParam(['patientHome/patientBooking', this.editPatient?.patientid, isInPatient]);
+    this.helperService.redirectToRouteWithParam(['layout/patientHome/patientBooking', this.editPatient?.patientid, isInPatient]);
   }
   openHistoryDialog() {
-    this.helperService.redirectToRouteWithParam(['patientHome/patientHistory', this.editPatient?.patientid]);
+    this.helperService.redirectToRouteWithParam(['layout/patientHome/patientHistory', this.editPatient?.patientid]);
   }
   onModalClose($event) {
     this._modalId = '';

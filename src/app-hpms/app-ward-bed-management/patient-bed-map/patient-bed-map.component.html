@@ -1,44 +1,30 @@
-<div class="clr-row">
-    <div class="clr-col-md-9">
-        <div class="card">
-            <div class="card-header">Manage Beds For Patient</div>
-            <div class="card-block">
-                <div class="card-text">
-                    <hpms-grid *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
-                        [dataSource]="allGridData" (gridRowSelect)="onGridRowSelect($event)"
-                        [enableEditContextMenu]="!loadByPatientId" [columns]="columnDefinition">
-                    </hpms-grid>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="clr-col-md-3">
-        <div class="clr-row new-item-margin">
-            <div class="clr-col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        <span class="short-cut-font" (click)="openDialog(false)">
-                            Admit to Bed
-                            <clr-icon shape="plus"></clr-icon>
-                        </span>
-                    </div>
-                    <div class="card-block">
-                        <div class="card-text">
-                            <p class="short-cut-font">
-                                <i> Allows to allocate bed for patient.</i>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<hpms-grid
+  [dataSource]="allGridData"
+  (gridRowSelect)="onGridRowSelect($event)"
+  [enableEditContextMenu]="!loadByPatientId"
+  [columns]="columnDefinition"
+>
+  <button class="btn btn-primary btn-icon pull-right" title="Add" (click)="openDialog(false)">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 
-<hpms-sliding-modal [displayModal]="displayModal" [modalId]="'wards'" [modalTitle]="'Ward Details'"
-    [cancelText]="'Close'" [modalSize]="'xl'" (onModalClose)="onModalClose($event)">
-    <hpms-edit-patient-bed-map *ngIf="displayModal" [selectedAdmissionDate]="selectedAdmissionDate"
-        [selectedDischargeDate]="selectedDischargeDate" [dataSource]="editItem" [patientId]="patientId"
-        [bookingId]="bookingId" (closeEdit)="onModalClose($event)">
-    </hpms-edit-patient-bed-map>
+<hpms-sliding-modal
+  [displayModal]="displayModal"
+  [modalId]="'wards'"
+  [modalTitle]="'Ward Details'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-edit-patient-bed-map
+    *ngIf="displayModal"
+    [selectedAdmissionDate]="selectedAdmissionDate"
+    [selectedDischargeDate]="selectedDischargeDate"
+    [dataSource]="editItem"
+    [patientId]="patientId"
+    [bookingId]="bookingId"
+    (closeEdit)="onModalClose($event)"
+  >
+  </hpms-edit-patient-bed-map>
 </hpms-sliding-modal>
