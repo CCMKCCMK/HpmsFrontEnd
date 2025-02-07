@@ -3,7 +3,7 @@
 </div>
 <clr-tabs *ngIf="hasData">
   <clr-tab>
-    <button clrTabLink>Booking Info</button>
+    <button clrTabLink><clr-icon shape="clipboard" title="Booking Details"></clr-icon></button>
     <clr-tab-content *clrIfActive="true">
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
         <clr-accordion>
@@ -127,7 +127,7 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="isEditBooking">
-    <button clrTabLink>Laboratory Bills</button>
+    <button clrTabLink><clr-icon shape="details" title="Laboratory Bills"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-laboratory-bills [fromBooking]="true" [patientId]="patientId" [patientName]="patientName"> </hpms-view-laboratory-bills>
     </clr-tab-content>

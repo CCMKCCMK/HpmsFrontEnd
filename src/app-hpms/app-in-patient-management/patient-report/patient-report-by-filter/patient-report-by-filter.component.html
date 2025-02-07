@@ -1,6 +1,6 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink>View Patient Report By Filter</button>
+    <button clrTabLink><clr-icon shape="filter-grid" title="Patient Report By Filter"></clr-icon></button>
     <clr-tab-content *clrIfActive="true">
       <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search'" (searchClick)="searchItems($event)"> </hpms-filter-items>
       <hpms-grid [enableEditContextMenu]="false" [dataSource]="gridData" [columns]="columnDefinition">
@@ -17,13 +17,13 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink>Patient Bill Report</button>
+    <button clrTabLink><clr-icon shape="details" title="Patient Bill Report"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bill-report [showAddBill]="false"></hpms-patient-bill-report>
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink title="View Patient Report by appointment date range">By Appointment Date</button>
+    <button clrTabLink><clr-icon shape="calender" title="By Appointment Date"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-periodic-report></hpms-patient-periodic-report>
     </clr-tab-content>

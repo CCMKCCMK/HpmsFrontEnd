@@ -1,6 +1,6 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink title="Hospital Details">Hospital Details</button>
+    <button clrTabLink title="Hospital Details"><clr-icon shape="building" title="Hospital Details"></clr-icon></button>
     <clr-tab-content *clrIfActive="true">
       <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
         <div class="clr-row">
@@ -138,7 +138,9 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink title="Supported Services">Supported Services</button>
+    <button clrTabLink title="Supported Services">
+      <clr-icon shape="cross-hand-click" title="Supported Services"></clr-icon>
+    </button>
     <clr-tab-content *clrIfActive>
       <hpms-supported-services></hpms-supported-services>
     </clr-tab-content>

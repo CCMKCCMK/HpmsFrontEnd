@@ -5,7 +5,7 @@
 </div>
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink>Booking Info</button>
+    <button clrTabLink id="link1" title="Booking Info"><clr-icon shape="timeline"></clr-icon></button>
     <clr-tab-content *clrIfActive="true">
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
         <clr-accordion>
@@ -260,56 +260,56 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="isBookingSaved">
-    <button clrTabLink>Interim Bills</button>
+    <button clrTabLink title="Patient Bills"><clr-icon shape="details"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bill-edit [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate"> </hpms-patient-bill-edit>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="isBookingSaved">
-    <button clrTabLink>Medical Bills</button>
+    <button clrTabLink title="Medical Bills"><clr-icon shape="view-list"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-medical-bills [fromBooking]="true" [patientName]="patientName" [patientId]="patientId"> </hpms-view-medical-bills>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="isBookingSaved">
-    <button clrTabLink>Laboratory Bills</button>
+    <button clrTabLink><clr-icon shape="copy-to-clipboard" title="Laboratory Bills"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-laboratory-bills [fromBooking]="true" [patientId]="patientId" [patientName]="patientName"> </hpms-view-laboratory-bills>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="isBookingSaved">
-    <button clrTabLink>Prescriptions</button>
+    <button clrTabLink title="Prescriptions"><clr-icon shape="clipboard"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-prescriptions [fromBooking]="true" [patientName]="patientName" [doctorName]="selectedDoctorValue" [patientId]="patientId">
       </hpms-view-prescriptions>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="!inPatientSpecific">
-    <button clrTabLink>Patient Schedule</button>
+    <button clrTabLink title="Out Patient Schedule"><clr-icon shape="users"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-out-patient-schedule [bookingId]="bookingId" [patientId]="patientId"></hpms-out-patient-schedule>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="inPatientSpecific">
-    <button clrTabLink>Patient Schedule</button>
+    <button clrTabLink title="In Patient Schedule"><clr-icon shape="building"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-schedule [bookingId]="bookingId" [patientId]="patientId"></hpms-in-patient-schedule>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="inPatientSpecific">
-    <button clrTabLink>Consulting Doctors</button>
+    <button clrTabLink title="Consulting Doctors"><clr-icon shape="user"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-doctors-map [patientId]="patientId" [isDischarged]="dischargeBillGenerated"></hpms-in-patient-doctors-map>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="inPatientSpecific">
-    <button clrTabLink>Radiology</button>
+    <button clrTabLink><clr-icon shape="view-cards" title="Radiology Reports"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-radiology [patientId]="patientId" [isDischarged]="dischargeBillGenerated"></hpms-in-patient-radiology>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="inPatientSpecific">
-    <button clrTabLink>Admission(Ward & Bed)</button>
+    <button clrTabLink><clr-icon shape="list" title="Admission(Ward & Bed)"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bed-map
         [patientId]="patientId"
@@ -321,7 +321,7 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="inPatientSpecific">
-    <button clrTabLink>Operation Theater</button>
+    <button clrTabLink><clr-icon shape="crosshairs" title="Operation Theater"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-operation-theater-map [patientId]="patientId" [bookingId]="bookingId" [isDischarged]="dischargeBillGenerated">
       </hpms-patient-operation-theater-map>

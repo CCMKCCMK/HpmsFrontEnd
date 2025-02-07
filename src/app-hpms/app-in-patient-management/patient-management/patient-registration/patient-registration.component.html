@@ -1,6 +1,6 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink>Patient Details</button>
+    <button clrTabLink><clr-icon shape="details" title="Patient Details"></clr-icon></button>
     <clr-tab-content *clrIfActive="true">
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
         <fieldset class="form-fs-border">
@@ -181,37 +181,37 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0">
-    <button clrTabLink>Out Patient Schedule</button>
+    <button clrTabLink><clr-icon shape="users" title="Out Patient Schedule"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-out-patient-schedule [bookingId]="0" [patientId]="patientId"></hpms-out-patient-schedule>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0">
-    <button clrTabLink>In Patient Schedule</button>
+    <button clrTabLink><clr-icon shape="building" title="In Patient Schedule"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-schedule [bookingId]="0" [patientId]="patientId"></hpms-in-patient-schedule>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0">
-    <button clrTabLink>Medical Bills</button>
+    <button clrTabLink title="Medical Bills"><clr-icon shape="view-list"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-medical-bills [patientId]="patientId" [patientName]="patientName"> </hpms-view-medical-bills>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0">
-    <button clrTabLink>Laboratory Bills</button>
+    <button clrTabLink><clr-icon shape="copy-to-clipboard" title="Laboratory Bills"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-laboratory-bills [patientId]="patientId" [patientName]="patientName"> </hpms-view-laboratory-bills>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0">
-    <button clrTabLink>Radiology Reports</button>
+    <button clrTabLink><clr-icon shape="view-cards" title="Radiology Reports"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-radiology [patientId]="patientId"></hpms-in-patient-radiology>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0">
-    <button clrTabLink>Admission(Ward & Bed)</button>
+    <button clrTabLink><clr-icon shape="list" title="Admission(Ward & Bed)"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bed-map [patientId]="patientId" [loadByPatientId]="true"></hpms-patient-bed-map>
     </clr-tab-content>
