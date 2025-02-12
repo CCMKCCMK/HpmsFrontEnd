@@ -1,6 +1,6 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink id="link1"><clr-icon shape="calender" title="Calender View"></clr-icon></button>
+    <button clrTabLink id="link1"><clr-icon shape="calendar" title="Calendar View"></clr-icon></button>
     <clr-tab-content id="content1" *clrIfActive>
       <div class="clr-row">
         <div class="clr-col-md-12">
@@ -17,50 +17,19 @@
   <clr-tab>
     <button clrTabLink><clr-icon shape="clipboard" title="Booking Details"></clr-icon></button>
     <clr-tab-content *clrIfActive="true">
-      <div class="clr-row">
-        <div class="clr-col-12">
-          <br />
-          <clr-accordion>
-            <clr-accordion-panel>
-              <clr-accordion-title>Filter Lab Test Bookings </clr-accordion-title>
-              <clr-accordion-content *clrIfExpanded>
-                <hpms-filter-items
-                  [filterList]="searchList"
-                  [filterTitle]="'Search Laboratory Appointments'"
-                  (searchClick)="searchClick($event)"
-                >
-                </hpms-filter-items>
-              </clr-accordion-content>
-            </clr-accordion-panel>
-          </clr-accordion>
-        </div>
-      </div>
-
-      <div class="clr-row">
-        <div class="clr-col-md-12">
-          <div class="card">
-            <div class="card-header">Lab Test Bookings</div>
-            <div class="card-block">
-              <div class="card-title">
-                <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right">
-                  New Booking
-                  <clr-icon shape="plus"></clr-icon>
-                </button>
-              </div>
-              <div class="card-text" *ngIf="allPatientLabTesting?.length > 0">
-                <hpms-grid
-                  (gridRowSelect)="onGridRowSelect($event)"
-                  [dataSource]="allPatientLabTesting"
-                  [contextMenuItems]="contextMenuItems"
-                  [enableEditContextMenu]="true"
-                  [columns]="columnDefinition"
-                >
-                </hpms-grid>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Laboratory Appointments'" (searchClick)="searchClick($event)">
+      </hpms-filter-items>
+      <hpms-grid
+        (gridRowSelect)="onGridRowSelect($event)"
+        [dataSource]="allPatientLabTesting"
+        [contextMenuItems]="contextMenuItems"
+        [enableEditContextMenu]="true"
+        [columns]="columnDefinition"
+      >
+        <button (click)="openDialog(true)" class="btn btn-icon btn-primary pull-right" title="Add">
+          <clr-icon shape="plus"></clr-icon>
+        </button>
+      </hpms-grid>
     </clr-tab-content>
   </clr-tab>
 </clr-tabs>

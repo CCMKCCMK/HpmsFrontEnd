@@ -34,12 +34,12 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
   }
 
   private initializeListeners(): void {
-    this.hubConnection.on(SignalRHubConstants.HpmsChatMessageReceived, (participant, message) => {
+    this.hubConnection?.on(SignalRHubConstants.HpmsChatMessageReceived, (participant, message) => {
       // Handle the received message to ng-chat
       this.onMessageReceived(participant, message);
     });
 
-    this.hubConnection.on(SignalRHubConstants.HpmsChatActiveUsersListUpdate, (participantsResponse: Array<ParticipantResponse>) => {
+    this.hubConnection?.on(SignalRHubConstants.HpmsChatActiveUsersListUpdate, (participantsResponse: Array<ParticipantResponse>) => {
       // Use polling for the friends list for this simple group example
       // If you want to use push notifications you will have to send filtered messages through your hub instead of using the "All" broadcast channel
       participantsResponse.forEach(item => {
@@ -53,7 +53,7 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
       this.onFriendsListChanged(this.friendList);
     });
 
-    this.hubConnection.on(SignalRHubConstants.HpmsSendNotification, (response: SignalRNotificationResponse) => {
+    this.hubConnection?.on(SignalRHubConstants.HpmsSendNotification, (response: SignalRNotificationResponse) => {
       if (response?.receiveUser == this.loginUserEmailId) {
         this.instantNotificationSignalRService.infoNotification(response);
       }
@@ -62,7 +62,7 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
 
   joinRoom(): void {
     if (this.hubConnection && this.hubConnection.state == signalR.HubConnectionState.Connected) {
-      this.hubConnection.send(SignalRHubConstants.HpmsChatJoin, this.userName, this.loginUserEmailId);
+      this.hubConnection?.send(SignalRHubConstants.HpmsChatJoin, this.userName, this.loginUserEmailId);
     }
   }
 
@@ -84,11 +84,11 @@ export class HpmsHubAdapter extends ChatAdapter implements IChatGroupAdapter {
   sendMessage(message: Message): void {
     if (this.hubConnection && this.hubConnection.state == signalR.HubConnectionState.Connected) {
       message.fromId = this.loginUserEmailId;
-      this.hubConnection.send(SignalRHubConstants.HpmsChatsendMessage, message);
+      this.hubConnection?.send(SignalRHubConstants.HpmsChatsendMessage, message);
     }
   }
 
   groupCreated(group: Group): void {
-    this.hubConnection.send(SignalRHubConstants.HpmsChatGroupCreated, group);
+    this.hubConnection?.send(SignalRHubConstants.HpmsChatGroupCreated, group);
   }
 }

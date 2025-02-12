@@ -1,24 +1,8 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <div class="card">
-      <div class="card-header">Manage Service</div>
-      <div class="card-block">
-        <div class="card-text">
-          <hpms-grid
-            *ngIf="gridData && gridData.length > 0"
-            (gridRowSelect)="onGridRowSelect($event)"
-            [dataSource]="gridData"
-            [columns]="columnDefinition"
-          >
-            <button (click)="openDialog(true)" class="btn btn-icon btn-primary pull-right" title="Add">
-              <clr-icon shape="plus"></clr-icon>
-            </button>
-          </hpms-grid>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="gridData" [columns]="columnDefinition">
+  <button (click)="openDialog(true)" class="btn btn-icon btn-primary pull-right" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   *ngIf="displayModal"
   [modalId]="'service'"

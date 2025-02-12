@@ -4,7 +4,7 @@
       <div class="clr-col-md-4">
         <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
       </div>
-      <div class="clr-col-md-8"><ng-content></ng-content></div>
+      <div class="clr-col-md-8" id="btn-place-holder"><ng-content></ng-content></div>
     </div>
   </clr-dg-action-bar>
   <clr-dg-column *ngFor="let column of columns" [clrDgField]="column.name"> {{ column.displayName }}</clr-dg-column>
@@ -26,7 +26,7 @@
     </clr-dg-cell>
   </clr-dg-row>
 
-  <clr-dg-footer>
+  <clr-dg-footer *ngIf="dataSource.length > 0">
     <clr-dg-pagination #pagination [clrDgPageSize]="10">
       <clr-dg-page-size [clrPageSizeOptions]="[10, 20, 50, 100]">records per page</clr-dg-page-size>
       {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of {{ pagination.totalItems }} records
