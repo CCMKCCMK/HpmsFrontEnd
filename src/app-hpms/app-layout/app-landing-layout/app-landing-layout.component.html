@@ -8,6 +8,13 @@
   <div class="content-container">
     <hpms-vertical-nav-bar *ngIf="isLoggedIn" [parentPath]="parentPath" [toolBarItems]="toolBarItems"></hpms-vertical-nav-bar>
     <div class="content-area">
+      <ul class="breadcrumb" *ngIf="breadcrumbList.length > 0">
+        <li *ngFor="let breadcrumb of breadcrumbList" class="breadcrumb-item">
+          <span>
+            {{ breadcrumb.name }}
+          </span>
+        </li>
+      </ul>
       <router-outlet></router-outlet>
     </div>
   </div>

@@ -7,6 +7,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 import { InstantNotificationSignalRService } from '@shared/services/instant-notification-signalR-service';
 import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { ChatService } from '@shared/services/chat.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'hpms-app-landing-layout',
@@ -17,13 +18,17 @@ export class AppLandingLayoutComponent implements OnInit, OnDestroy {
   private routeUrl: string;
   toolBarItems: RouteData[] = [];
   parentPath: string = '';
+  breadcrumbList: Array<any> = [];
   constructor(
+    private _router: Router,
     private helperService: HelperService,
     public menuService: MenuService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
     private chatService: ChatService
   ) {}
   ngOnInit(): void {
+    this.convertMenus();
+    this.listenRouting();
     this.chatService?.initChatAdapter()?.subscribe();
   }
   ngOnDestroy(): void {
@@ -50,5 +55,40 @@ export class AppLandingLayoutComponent implements OnInit, OnDestroy {
   private disposeSignalRAndChat() {
     this.instantNotificationSignalRService?.stop();
     this.chatService.disposeAdapter();
+  }
+  private convertMenus() {
+    if (this.menuService?.flatRouteItems?.length === 0) {
+      this.menuService.convertHierarchyRouteToFlattRoute(this.menuService.menus);
+    }
+  }
+
+  private listenRouting() {
+    let routerUrl: string, routerList: Array<any>, target: any;
+    this._router.events.subscribe((router: any) => {
+      routerUrl = router.urlAfterRedirects;
+      if (routerUrl && typeof routerUrl === 'string') {
+        const layOut = '/layout';
+        const fullUrlWithoutLayout = routerUrl?.substring(layOut.length + 1);
+        const currentPath = this.menuService?.flatRouteItems?.find(x => x?.path === fullUrlWithoutLayout);
+        this.breadcrumbList = [];
+        this.upateParentPathBreadCrumb(currentPath);
+        this.breadcrumbList = this.breadcrumbList.reverse();
+      }
+    });
+  }
+  private upateParentPathBreadCrumb(currentPath: any) {
+    if (currentPath) {
+      const isExist = this.breadcrumbList?.find(x => x?.name === currentPath?.title && x?.path === currentPath?.path);
+      if (!isExist) {
+        this.breadcrumbList.push({
+          name: currentPath.title,
+          path: currentPath?.path
+        });
+      }
+      const previousPath = this.menuService?.flatRouteItems?.find(x => x?.path === currentPath?.parentPath);
+      if (previousPath) {
+        this.upateParentPathBreadCrumb(previousPath);
+      }
+    }
   }
 }

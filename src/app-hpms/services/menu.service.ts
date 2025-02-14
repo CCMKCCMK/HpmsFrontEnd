@@ -2,9 +2,12 @@ import { Injectable } from '@angular/core';
 import { RouteData } from 'app-hpms/commons/model/route-data.model';
 import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
+import { RoutePermissionHelper } from 'app-hpms/app-permission/services/route-permission-helper.service';
 @Injectable({ providedIn: 'root' })
-export class MenuService {
-  constructor(private helperService: HelperService) {}
+export class MenuService extends RoutePermissionHelper {
+  constructor(private helperService: HelperService) {
+    super();
+  }
 
   get menus(): RouteData[] {
     const userMenus = this.helperService.userMenus;
