@@ -1,37 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-@import url('https://unpkg.com/phosphor-icons@1.4.2/src/css/icons.css');
-:root {
-  --c-gray-900: #000000;
-  --c-gray-800: #1f1f1f;
-  --c-gray-700: #2e2e2e;
-  --c-gray-600: #313131;
-  --c-gray-500: #969593;
-  --c-gray-400: #a6a6a6;
-  --c-gray-300: #bdbbb7;
-  --c-gray-200: #f1f1f1;
-  --c-gray-100: #ffffff;
-
-  --c-green-500: #45ffbc;
-  --c-olive-500: #e3ffa8;
-
-  --c-white: var(--c-gray-100);
-
-  --c-text-primary: var(--c-gray-100);
-  --c-text-secondary: var(--c-gray-200);
-  --c-text-tertiary: var(--c-gray-500);
-}
-
-body {
-  line-height: 1.5;
-  min-height: 100vh;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  background-color: var(--c-gray-900);
-  color: var(--c-text-primary);
-  display: flex;
-  padding-top: 3vw;
-  padding-bottom: 3vw;
-  justify-content: center;
-}
+@import url('../../../assets/css/nucleoapp-icons.css');
 
 *,
 *:before,
@@ -64,8 +31,6 @@ a {
 
 .app {
   min-height: 80vh;
-  width: 95%;
-  max-width: 1600px;
   background-color: var(--c-gray-800);
   padding: 2vw 4vw 6vw;
   display: flex;
@@ -77,6 +42,7 @@ a {
   grid-template-columns: minmax(min-content, 175px) minmax(max-content, 1fr) minmax(max-content, 400px);
   column-gap: 4rem;
   align-items: flex-end;
+  background-color: var(--c-gray-800);
   @media (max-width: 1200px) {
     display: flex;
     align-items: center;
@@ -121,7 +87,7 @@ a {
   height: 100%;
   display: grid;
   grid-template-columns: minmax(min-content, 175px) minmax(max-content, 1fr) minmax(min-content, 400px);
-
+  color: var(--c-text-tertiary);
   column-gap: 4rem;
   padding-top: 2.5rem;
 
@@ -141,13 +107,10 @@ a {
     display: none;
   }
 }
-
-.app-body-sidebar {
-}
-
 .footer {
   margin-top: auto;
   h1 {
+    color: var(--c-text-tertiary);
     font-size: 1.5rem;
     line-height: 1.125;
     display: flex;
@@ -191,6 +154,7 @@ a {
   flex-direction: column;
   line-height: 1.25;
   margin-left: 0.75rem;
+  font-size: 0.8rem;
   span:first-child {
     color: var(--c-text-primary);
   }
@@ -416,6 +380,7 @@ a {
     flex-direction: column;
     line-height: 1.375;
     margin-left: 0.5rem;
+    color: var(--c-text-tertiary);
     span:first-child {
       font-weight: 600;
     }
@@ -431,6 +396,7 @@ a {
   & > h2 {
     font-size: 1.5rem;
     margin-bottom: 1.25rem;
+    color: var(--c-text-tertiary);
   }
 }
 
@@ -532,6 +498,7 @@ a {
   border-bottom: 1px solid var(--c-gray-600);
   h2 {
     font-size: 1.5rem;
+    color: var(--c-text-tertiary);
   }
 }
 
@@ -708,6 +675,7 @@ a {
 .payment-section {
   & > h2 {
     font-size: 1.5rem;
+    color: var(--c-text-tertiary);
   }
 }
 

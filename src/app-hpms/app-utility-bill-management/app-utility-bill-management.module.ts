@@ -6,6 +6,7 @@ import { TransactionHistoryComponent } from './transaction-history/transaction-h
 import { TransactionFilterComponent } from './transaction-filter/transaction-filter.component';
 import { TransactionFailedComponent } from './transaction-failed/transaction-failed.component';
 import { PaymentDetailsComponent } from './payment-details/payment-details.component';
+import { AppUtilityBillManagementRoutingModule } from './app-utility-bill-management.routing.module';
 
 @NgModule({
   declarations: [
@@ -16,6 +17,6 @@ import { PaymentDetailsComponent } from './payment-details/payment-details.compo
     TransactionFailedComponent,
     PaymentDetailsComponent
   ],
-  imports: [CommonModule]
+  imports: [CommonModule, AppUtilityBillManagementRoutingModule]
 })
 export class AppUtilityBillManagementModule {}

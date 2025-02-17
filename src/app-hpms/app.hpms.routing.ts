@@ -79,14 +79,20 @@ const routes: Routes = [
         data: { preload: true }
       },
       {
-        path: GlobalConstant.hpmsPatientBill,
-        loadChildren: () => import('./app-patient-bill/app-patient-bill.module').then(m => m.AppPatientBillModule),
+        path: GlobalConstant.hpmsUtility,
+        loadChildren: () =>
+          import('./app-utility-bill-management/app-utility-bill-management.module').then(m => m.AppUtilityBillManagementModule),
+        canActivate: [AuthGuard],
+        data: { preload: true }
+      },
+      {
+        path: GlobalConstant.hpmsScheduler,
+        loadChildren: () => import('./app-diagnosis-scheduler/app-diagnosis-scheduler.module').then(m => m.AppDiagnosisSchedulerModule),
         canActivate: [AuthGuard],
         data: { preload: true }
       }
     ]
   },
-
   {
     path: GlobalConstant.hpmsTermsConditions,
     loadChildren: () => import('./app-terms-conditions/app-terms-conditions.module').then(m => m.AppTermsConditionsModule),

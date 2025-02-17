@@ -8,8 +8,7 @@ import { EditDiagnosisScheduleComponent } from './diagnosis-schedule/edit-diagno
 import { EditDiagnosisScheduleChargesComponent } from './diagnosis-schedule-charges/edit-diagnosis-schedule-charges/edit-diagnosis-schedule-charges.component';
 import { EditDiagnosisScheduleDetailsComponent } from './diagnosis-schedule-details/edit-diagnosis-schedule-details/edit-diagnosis-schedule-details.component';
 import { EditDiagnosisSchedulePaymentsComponent } from './diagnosis-schedule-payments/edit-diagnosis-schedule-payments/edit-diagnosis-schedule-payments.component';
-
-
+import { AppDiagnosisSchedulerRoutingModule } from './app-diagnosis-scheduler.routing.module';
 
 @NgModule({
   declarations: [
@@ -22,8 +21,6 @@ import { EditDiagnosisSchedulePaymentsComponent } from './diagnosis-schedule-pay
     EditDiagnosisScheduleDetailsComponent,
     EditDiagnosisSchedulePaymentsComponent
   ],
-  imports: [
-    CommonModule
-  ]
+  imports: [CommonModule, AppDiagnosisSchedulerRoutingModule]
 })
-export class AppDiagnosisSchedulerModule { }
+export class AppDiagnosisSchedulerModule {}
