@@ -6,24 +6,21 @@
           <img src="https://assets.codepen.io/285131/almeria-logo.svg" />
         </span>
         <h1 class="logo-title">
-          <span>Almeria</span>
-          <span>NeoBank</span>
+          <span>{{ hospitalName }}</span>
         </h1>
       </div>
     </div>
     <div class="app-header-navigation">
       <div class="tabs">
-        <a href="#"> Overview </a>
-        <a href="#" class="active"> Payments </a>
-        <a href="#"> Cards </a>
-        <a href="#"> Account </a>
-        <a href="#"> System </a>
-        <a href="#"> Business </a>
+        <span id="Overview" class="{{ isActive('Overview') }}" (click)="onTabClick('Overview')"> Overview </span>
+        <!-- <span id="Payments" class="{{ isActive('Payments') }}" (click)="onTabClick('Payments')"> Payments </span>
+        <span id="Cards" class="{{ isActive('Cards') }}" (click)="onTabClick('Cards')"> Cards </span>
+        <span id="Business" class="{{ isActive('Business') }}" (click)="onTabClick('Business')">Business </span> -->
       </div>
     </div>
     <div class="app-header-actions">
       <button class="user-profile">
-        <span>Matheo Peterson</span>
+        <span>{{ hospitalName }}</span>
         <span>
           <img src="https://assets.codepen.io/285131/almeria-avatar.jpeg" />
         </span>
@@ -46,38 +43,22 @@
   <div class="app-body">
     <div class="app-body-navigation">
       <nav class="navigation">
-        <a href="#">
+        <span (click)="onMenuClick('Dashboard')">
           <i class="ph-browsers"></i>
           <span>Dashboard</span>
-        </a>
-        <a href="#">
-          <i class="ph-check-square"></i>
-          <span>Scheduled</span>
-        </a>
-        <a href="#">
-          <i class="ph-swap"></i>
-          <span>Transfers</span>
-        </a>
-        <a href="#">
+        </span>
+        <span (click)="onMenuClick('Master')">
           <i class="ph-file-text"></i>
-          <span>Templates</span>
-        </a>
-        <a href="#">
-          <i class="ph-globe"></i>
-          <span>SWIFT</span>
-        </a>
-        <a href="#">
-          <i class="ph-clipboard-text"></i>
-          <span>Exchange</span>
-        </a>
+          <span>Master</span>
+        </span>
       </nav>
-      <footer class="footer">
+      <!-- <footer class="footer">
         <h1>Almeria<small>©</small></h1>
         <div>
           Almeria ©<br />
           All Rights Reserved 2021
         </div>
-      </footer>
+      </footer> -->
     </div>
     <div class="app-body-main-content">
       <section class="service-section">

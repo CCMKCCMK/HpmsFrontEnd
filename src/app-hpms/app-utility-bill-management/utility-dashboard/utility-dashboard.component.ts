@@ -6,10 +6,18 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./utility-dashboard.component.scss']
 })
 export class UtilityDashboardComponent implements OnInit {
+  selectedTab: string = 'Overview';
+  hospitalName: string = '';
+  constructor() {}
 
-  constructor() { }
-
-  ngOnInit(): void {
+  ngOnInit(): void {}
+  onTabClick(id: string) {
+    this.selectedTab = id;
   }
-
+  onMenuClick(id: string) {
+    this.selectedTab = id;
+  }
+  isActive(tabId: string) {
+    return tabId === this.selectedTab ? 'active' : '';
+  }
 }

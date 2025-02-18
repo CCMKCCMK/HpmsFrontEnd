@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EditUtilityComponent } from './edit-utility.component';
+import { UtilityTypeComponent } from './utility-type.component';
 
-describe('EditUtilityComponent', () => {
-  let component: EditUtilityComponent;
-  let fixture: ComponentFixture<EditUtilityComponent>;
+describe('UtilityTypeComponent', () => {
+  let component: UtilityTypeComponent;
+  let fixture: ComponentFixture<UtilityTypeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ EditUtilityComponent ]
+      declarations: [ UtilityTypeComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EditUtilityComponent);
+    fixture = TestBed.createComponent(UtilityTypeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
