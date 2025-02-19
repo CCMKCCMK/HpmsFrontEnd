@@ -689,4 +689,12 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getUtilityMasterForm() {
+    const formGroup = this.formBuilder.group({
+      id: [0],
+      serviceType: ['', [Validators.required]],
+      serviceDescription: ['']
+    });
+    return formGroup;
+  }
 }

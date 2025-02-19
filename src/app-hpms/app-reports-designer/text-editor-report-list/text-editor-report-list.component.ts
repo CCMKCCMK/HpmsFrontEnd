@@ -47,7 +47,7 @@ export class TextEditorReportListComponent extends BaseFields implements OnInit 
           filter(value => value),
           concatMap(() => this.textEditorReportService.delete(this.editData.rtid))
         )
-        .subscribe(() => this.loadDefaults());
+        .subscribe(() => this.loadGrid());
       return;
     }
     this.openDialog(false);

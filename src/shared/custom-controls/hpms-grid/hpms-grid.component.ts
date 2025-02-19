@@ -49,6 +49,9 @@ export class HpmsGridComponent implements OnInit {
     };
     this.gridRowSelect.emit(actionData);
   }
+  get hasGridData(): boolean {
+    return this.dataSource?.length > 0;
+  }
   private defineDefaultMenus() {
     this.defaultContextMenus = [];
     if (this.showOnlyDeleteMenu) {

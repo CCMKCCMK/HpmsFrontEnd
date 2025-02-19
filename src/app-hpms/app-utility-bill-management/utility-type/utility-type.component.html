@@ -1,1 +1,16 @@
-<p>utility-type works!</p>
+<hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition">
+  <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right" title=" New Utility Type">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'utilityMaster'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Utility Type'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-edit-utitlity-type [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-edit-utitlity-type>
+</hpms-sliding-modal>

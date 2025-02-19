@@ -1,0 +1,14 @@
+{
+  "viewUtilityMaster": [
+    {
+      "name": "serviceType",
+      "displayName": "Name",
+      "disableSorting": false
+    },
+    {
+      "name": "serviceDescription",
+      "displayName": "Description",
+      "disableSorting": false
+    }
+  ]
+}

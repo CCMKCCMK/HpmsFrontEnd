@@ -7,6 +7,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class UtilityDashboardComponent implements OnInit {
   selectedTab: string = 'Overview';
+  selectedSubNav: string = 'Dashboard';
   hospitalName: string = '';
   constructor() {}
 
@@ -15,9 +16,15 @@ export class UtilityDashboardComponent implements OnInit {
     this.selectedTab = id;
   }
   onMenuClick(id: string) {
-    this.selectedTab = id;
+    this.selectedSubNav = id;
   }
   isActive(tabId: string) {
     return tabId === this.selectedTab ? 'active' : '';
+  }
+  isActiveNav(tabId: string) {
+    return tabId === this.selectedTab ? 'active' : '';
+  }
+  get isDashboard(): boolean {
+    return this.selectedSubNav === 'Dashboard';
   }
 }
