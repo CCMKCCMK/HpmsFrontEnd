@@ -12,9 +12,9 @@ import { UtilityServiceMaster } from '../model/utility-service-master';
 export class UtilityMasterService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: UtilityServiceMaster) {
-    return this.baseService.post(ApiUrl.UtilityServices.UtilityMaster.save, data).pipe(
+    return this.baseService.post(ApiUrl.UtilityManagement.UtilityMaster.save, data).pipe(
       map(() => {
-        this.snackBarService.successNotification('Report', GlobalMessageConstants.message.success.saveSuccessFull);
+        this.snackBarService.successNotification('Utility', GlobalMessageConstants.message.success.saveSuccessFull);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.saveError);
@@ -25,11 +25,11 @@ export class UtilityMasterService {
     if (id === 0) {
       return of(<UtilityServiceMaster>{});
     }
-    const url = ApiUrl.UtilityServices.UtilityMaster.get + id;
+    const url = ApiUrl.UtilityManagement.UtilityMaster.get + id;
     return this.baseService.get<UtilityServiceMaster>(url);
   }
   all(): Observable<UtilityServiceMaster[]> {
-    const url = ApiUrl.UtilityServices.UtilityMaster.getAll;
+    const url = ApiUrl.UtilityManagement.UtilityMaster.getAll;
     return this.baseService.get<UtilityServiceMaster[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
@@ -37,9 +37,9 @@ export class UtilityMasterService {
     );
   }
   delete(id) {
-    return this.baseService.delete(ApiUrl.UtilityServices.UtilityMaster.delete + id).pipe(
+    return this.baseService.delete(ApiUrl.UtilityManagement.UtilityMaster.delete + id).pipe(
       map(() => {
-        this.snackBarService.successNotification('Report', GlobalMessageConstants.message.success.deleteSuccessFull);
+        this.snackBarService.successNotification('Utility', GlobalMessageConstants.message.success.deleteSuccessFull);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.deleteError);

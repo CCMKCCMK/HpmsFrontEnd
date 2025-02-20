@@ -1,7 +1,12 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <input #dateTimeInput [owlDateTimeTrigger]="customDatePicker" [(ngModel)]="selectedDate"
-      [owlDateTime]="customDatePicker" (dateTimeChange)="inputChange()">
+<ng-container class="clr-row">
+  <ng-container class="clr-col-md-12">
+    <input
+      #dateTimeInput
+      [owlDateTimeTrigger]="customDatePicker"
+      [(ngModel)]="selectedDate"
+      [owlDateTime]="customDatePicker"
+      (dateTimeChange)="inputChange()"
+    />
     <owl-date-time #customDatePicker [pickerType]="'calendar'" [pickerMode]="'popup'"></owl-date-time>
-  </div>
-</div>
+  </ng-container>
+</ng-container>

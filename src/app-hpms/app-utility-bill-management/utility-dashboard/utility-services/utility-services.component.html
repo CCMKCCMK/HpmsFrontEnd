@@ -4,60 +4,31 @@
     <div class="service-section-header">
       <div class="search-field">
         <i class="ph-magnifying-glass"></i>
-        <input type="text" placeholder="Account number" />
+        <input type="text" placeholder="Name / Account number" (keyup)="searchServices($event)" />
       </div>
       <div class="dropdown-field">
-        <select>
-          <option>Home</option>
-          <option>Work</option>
+        <select #mySelect (change)="searchServicesByMasterId(mySelect.value)">
+          <option *ngFor="let item of serviceMasterList" value="{{ item.id }}">{{ item.serviceType }}</option>
         </select>
         <i class="ph-caret-down"></i>
       </div>
-      <button class="flat-button">Search</button>
+      <button class="icon-button" (click)="openDialog(true)">
+        <i class="ph-plus"></i>
+      </button>
     </div>
-    <div class="mobile-only">
+    <!-- <div class="mobile-only">
       <button class="flat-button">Toggle search</button>
-    </div>
+    </div> -->
     <div class="tiles">
-      <article class="tile">
+      <article class="tile" *ngFor="let item of allGridData">
+        <i class="ph-trash-light" (click)="deleteServices(item)"></i>
         <div class="tile-header">
-          <i class="ph-lightning-light"></i>
           <h3>
-            <span>Electricity</span>
-            <span>UrkEnergo LTD.</span>
+            <span>{{ item.name }}</span>
+            <span>{{ item.serviceRegisteredName }}</span>
           </h3>
         </div>
-        <a href="#">
-          <span>Go to service</span>
-          <span class="icon-button">
-            <i class="ph-caret-right-bold"></i>
-          </span>
-        </a>
-      </article>
-      <article class="tile">
-        <div class="tile-header">
-          <i class="ph-fire-simple-light"></i>
-          <h3>
-            <span>Heating Gas</span>
-            <span>Gazprom UA</span>
-          </h3>
-        </div>
-        <a href="#">
-          <span>Go to service</span>
-          <span class="icon-button">
-            <i class="ph-caret-right-bold"></i>
-          </span>
-        </a>
-      </article>
-      <article class="tile">
-        <div class="tile-header">
-          <i class="ph-file-light"></i>
-          <h3>
-            <span>Tax online</span>
-            <span>Kharkov 62 str.</span>
-          </h3>
-        </div>
-        <a href="#">
+        <a (click)="editServices(item)">
           <span>Go to service</span>
           <span class="icon-button">
             <i class="ph-caret-right-bold"></i>
@@ -70,3 +41,19 @@
     </div>
   </section>
 </ng-container>
+
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'utilityServices'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Services'"
+  [cancelText]="'Close'"
+  [modalSize]="'lg'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-edit-utility-services
+    [serviceMasterList]="serviceMasterList"
+    [dataSource]="editData"
+    (closeEdit)="onModalClose($event)"
+  ></hpms-edit-utility-services>
+</hpms-sliding-modal>

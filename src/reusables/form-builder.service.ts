@@ -697,4 +697,18 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+  getUtilityServicesForm() {
+    const formGroup = this.formBuilder.group({
+      id: [0],
+      billDate: ['', [Validators.required]],
+      masterId: [''],
+      isPaid: [''],
+      mobileNumber: ['', [Validators.required]],
+      name: ['', [Validators.required]],
+      remainderInDays: [''],
+      serviceNumber: [''],
+      serviceRegisteredName: ['']
+    });
+    return formGroup;
+  }
 }

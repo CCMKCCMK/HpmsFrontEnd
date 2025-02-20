@@ -603,12 +603,18 @@ export const ApiUrl = {
       getExpiredMedicineInfo: 'dashboard/getExpiredMedicineInfo/'
     }
   },
-  UtilityServices: {
+  UtilityManagement: {
     UtilityMaster: {
       get: 'utilityServiceMaster/get/',
       getAll: 'utilityServiceMaster/all',
       save: 'utilityServiceMaster/save',
       delete: 'utilityServiceMaster/delete/'
+    },
+    UtilityService: {
+      get: 'utilityService/get/',
+      getAll: 'utilityService/all',
+      save: 'utilityService/save',
+      delete: 'utilityService/delete/'
     }
   }
 };

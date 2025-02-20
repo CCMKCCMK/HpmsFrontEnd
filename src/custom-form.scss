@@ -7,11 +7,15 @@ textarea,
 input[type='email'],
 input {
   width: 100%;
-  padding: 12px;
+  padding: 0.4rem;
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: 4px !important;
   resize: vertical;
   outline: unset !important;
+  &:focus {
+    outline: none;
+    background: white;
+  }
 }
 
 label {
@@ -19,25 +23,9 @@ label {
   display: inline-block;
 }
 .clr-row {
-  margin-top: 0.1rem;
-  margin-bottom: 0.1rem;
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
 }
-/*
-button {
-  background-color: #004f43;
-  color: white;
-  padding: 12px 30px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-top: 30px;
-  float: right;
-}
-
-button:hover {
-  background-color: #018a75;
-}
-*/
 .container {
   border-radius: 5px;
   background-color: #ededed;
