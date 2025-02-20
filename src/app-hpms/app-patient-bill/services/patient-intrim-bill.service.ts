@@ -95,9 +95,9 @@ export class PatientIntrimBillService {
     });
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
-    excelConfig.title = [title || 'View Patient Intrim Bill'];
-    excelConfig.fileNameWithoutExtension = 'Patient Intrim Bill';
-    excelConfig.sheetName = 'Intrim Bill';
+    excelConfig.title = [title || 'View Patient Bill'];
+    excelConfig.fileNameWithoutExtension = 'Patient Bill';
+    excelConfig.sheetName = 'Bill';
     return excelConfig;
   }
 }

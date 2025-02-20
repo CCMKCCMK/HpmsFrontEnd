@@ -115,11 +115,7 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   }
   exportToExcel() {
     if (this.columnDefinition?.length > 0 && this.patientIntrimBillReport?.length > 0) {
-      const execlConfig = this.patientIntrimBillService.getExcelConfig(
-        this.columnDefinition,
-        this.patientIntrimBillReport,
-        'Patient Intrim Bill'
-      );
+      const execlConfig = this.patientIntrimBillService.getExcelConfig(this.columnDefinition, this.patientIntrimBillReport, 'Patient Bill');
       this.excelService.generateExcel(execlConfig);
     }
   }
