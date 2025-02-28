@@ -172,7 +172,14 @@ export class HpmsFormBuilderService {
       customid: [''],
       patientPassword: [''],
       idProof: [''],
-      idType: ['']
+      idType: [''],
+      profession: [''],
+      allergicNotes: [''],
+      referedBy: [''],
+      pregnant: [''],
+      nursingChild: [''],
+      familyPhysician: [''],
+      familyPhysicianPhone: ['']
     });
     return formGroup;
   }
@@ -708,6 +715,15 @@ export class HpmsFormBuilderService {
       remainderInDays: [''],
       serviceNumber: [''],
       serviceRegisteredName: ['']
+    });
+    return formGroup;
+  }
+  getOnGoingTreatment() {
+    const formGroup = this.formBuilder.group({
+      id: [0],
+      name: ['', [Validators.required]],
+      description: [''],
+      isActive: [true]
     });
     return formGroup;
   }

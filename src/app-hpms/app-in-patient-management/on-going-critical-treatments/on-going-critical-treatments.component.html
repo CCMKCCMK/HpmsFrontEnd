@@ -1,0 +1,17 @@
+<hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition">
+  <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
+<hpms-sliding-modal
+  *ngIf="displayModal"
+  [modalId]="'ongoingTreatment'"
+  [displayModal]="displayModal"
+  [modalTitle]="'Critical Illness'"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+  (onModalClose)="onModalClose($event)"
+>
+  <hpms-edit-on-going-critical-treatments [dataSource]="editData" (closeEdit)="onModalClose($event)">
+  </hpms-edit-on-going-critical-treatments>
+</hpms-sliding-modal>

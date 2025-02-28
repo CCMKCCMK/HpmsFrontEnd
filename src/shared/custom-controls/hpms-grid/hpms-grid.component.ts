@@ -14,7 +14,9 @@ export class HpmsGridComponent implements OnInit {
   @Input() enableSearch: boolean;
   @Input() allowMultiSelect: boolean;
   @Input() columns: GridColumns[];
-  @Input() dataSource: any[];
+  @Input() set dataSource(value: any[]) {
+    this._dataSource = value;
+  }
   @Input() contextMenuItems: GridContextMenu[];
   @Input() enableEditContextMenu = true;
   @Input() showOnlyDeleteMenu = false;
@@ -24,6 +26,7 @@ export class HpmsGridComponent implements OnInit {
   columnNames: string[] = [];
   defaultContextMenus: GridContextMenu[] = [];
   private _tempDataSource = [];
+  private _dataSource: any[];
   constructor(private screenPermissionValidatorService: ScreenPermissionValidatorService) {}
   ngOnInit(): void {
     this._tempDataSource = JSON.parse(JSON.stringify(this.dataSource));
@@ -48,6 +51,9 @@ export class HpmsGridComponent implements OnInit {
       data
     };
     this.gridRowSelect.emit(actionData);
+  }
+  get dataSource(): any[] {
+    return this._dataSource;
   }
   get hasGridData(): boolean {
     return this.dataSource?.length > 0;

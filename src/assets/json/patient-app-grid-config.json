@@ -53,5 +53,15 @@
         "type": "date"
       }
     ]
-  }
+  },
+  "viewCriticalIllness": [
+    {
+      "name": "name",
+      "displayName": "Name"
+    },
+    {
+      "name": "description",
+      "displayName": "Description"
+    }
+  ]
 }

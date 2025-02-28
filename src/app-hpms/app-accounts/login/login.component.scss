@@ -171,3 +171,59 @@ a {
   color: #ffffff;
   box-shadow: inset 150px 0 0 0 #00364d;
 }
+
+#demoTbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#demoTbl td,
+#demoTbl th {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  text-align: center;
+  font-size: 16px;
+}
+
+#demoTbl th {
+  background-color: #92c9e6;
+  color: #ffffff;
+}
+
+#demoTbl tbody tr:nth-child(even) {
+  background-color: #d1e8f5;
+}
+
+/*responsive*/
+
+@media (max-width: 500px) {
+  #demoTbl thead {
+    display: none;
+  }
+
+  #demoTbl,
+  #demoTbl tbody,
+  #demoTbl tr,
+  #demoTbl td {
+    display: block;
+    width: 100%;
+  }
+  #demoTbl tr {
+    margin-bottom: 15px;
+  }
+  #demoTbl td {
+    padding-left: 50%;
+    text-align: left;
+    position: relative;
+  }
+  #demoTbl td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 50%;
+    padding-left: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: left;
+  }
+}

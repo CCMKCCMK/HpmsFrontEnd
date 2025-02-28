@@ -19,4 +19,13 @@ export interface PatientRegistration {
   idProofData?: any;
   imageUrl?: string;
   idType?: any;
+  allergicNotes?: string;
+  profession?: string;
+  referedBy?: string;
+  pregnant?: boolean;
+  nursingChild?: boolean;
+  familyPhysician?: string;
+  familyPhysicianPhone?: string;
+  allergicMedicines?: string;
+  mainComplaints?: string;
 }

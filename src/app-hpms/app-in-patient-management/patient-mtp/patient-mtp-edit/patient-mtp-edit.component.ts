@@ -28,7 +28,6 @@ export class PatientMtpEditComponent implements OnInit {
   secondMedicalPracticenor: number;
   data: Mtp = <Mtp>{};
   formGroup: UntypedFormGroup;
-  private fromRoute: boolean = false;
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private doctorManagementService: DoctorManagementService,
@@ -41,7 +40,6 @@ export class PatientMtpEditComponent implements OnInit {
   }
   ngOnInit() {
     const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
-    this.fromRoute = id > 0;
     this.createForm();
     this.inPatientScheduleService.get(id).subscribe(data => {
       this.data = data;

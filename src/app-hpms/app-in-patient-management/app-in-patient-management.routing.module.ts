@@ -14,6 +14,7 @@ import { PatientPeriodicReportComponent } from './patient-report/patient-periodi
 import { PatientReportByFilterComponent } from './patient-report/patient-report-by-filter/patient-report-by-filter.component';
 import { PatientMtpEditComponent } from './patient-mtp/patient-mtp-edit/patient-mtp-edit.component';
 import { PatientRegistrationComponent } from './patient-management/patient-registration/patient-registration.component';
+import { OnGoingCriticalTreatmentsComponent } from './on-going-critical-treatments/on-going-critical-treatments.component';
 
 export const HospitalRouting: Routes = [
   {
@@ -43,7 +44,8 @@ export const HospitalRouting: Routes = [
   { path: 'patientMtpReports', component: PatientMtpComponent },
   { path: 'prescriptionTemplate', component: ViewPrescriptionTemplateComponent },
   { path: 'reportByDate', component: PatientPeriodicReportComponent },
-  { path: 'genericReport', component: PatientReportByFilterComponent }
+  { path: 'genericReport', component: PatientReportByFilterComponent },
+  { path: 'critialIllness', component: OnGoingCriticalTreatmentsComponent }
 ];
 @NgModule({
   imports: [RouterModule.forChild(HospitalRouting)],

@@ -1,0 +1,39 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label required>Name</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input placeholder="Name" type="text" formControlName="name" />
+      <span class="required-validation" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label required>Description</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Description" formControlName="description"></textarea>
+      <span class="required-validation" *ngIf="!formGroup.controls['description'].valid && formGroup.controls['description'].touched">
+        {{ getErrorMessage() }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label required>Is Active</label>
+    </div>
+    <div class="clr-col-md-8">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isActive" formControlName="isActive" [(ngModel)]="isActive" />
+      </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
+  </div>
+</form>

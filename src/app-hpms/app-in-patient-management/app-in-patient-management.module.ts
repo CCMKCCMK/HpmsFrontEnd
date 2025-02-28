@@ -41,7 +41,14 @@ import { PatientReportByFilterComponent } from './patient-report/patient-report-
 import { PatientBookingDetailComponent } from './patient-management/view-bookings/patient-booking-detail/patient-booking-detail.component';
 import { OutPatientScheduleComponent } from './out-patient-schedule/out-patient-schedule.component';
 import { EditOutPatientScheduleComponent } from './out-patient-schedule/edit-out-patient-schedule/edit-out-patient-schedule.component';
-
+import { PatientAllergicAndPastHistoryComponent } from './patient-management/patient-allergic-and-past-history/patient-allergic-and-past-history.component';
+import { OnGoingCriticalTreatmentsComponent } from './on-going-critical-treatments/on-going-critical-treatments.component';
+import { EditOnGoingCriticalTreatmentsComponent } from './on-going-critical-treatments/edit-on-going-critical-treatments/edit-on-going-critical-treatments.component';
+import { DentalTeethStructureComponent } from './dental-teeth-structure/dental-teeth-structure.component';
+import { OnGoingCriticalTreatmentsService } from './Services/on-going-critical-treatments.service';
+import { PatientOnGoingTreatmentsService } from './Services/patient-on-going-treatments.service';
+import { DentalPatientTeethExaminationService } from './Services/dental-patient-teeth-examination.service';
+import { PatientOGoinGTreatmentTransactionService } from './Services/patient-on-going-treatment.transaction.service';
 const modules = [
   CommonModule,
   FormsModule,
@@ -89,13 +96,23 @@ const components = [
   PatientReportByFilterComponent,
   PatientBookingDetailComponent,
   OutPatientScheduleComponent,
-  EditOutPatientScheduleComponent
+  EditOutPatientScheduleComponent,
+  DentalTeethStructureComponent,
+  PatientAllergicAndPastHistoryComponent,
+  OnGoingCriticalTreatmentsComponent,
+  EditOnGoingCriticalTreatmentsComponent
 ];
 
 @NgModule({
   declarations: components,
   imports: modules,
   exports: components,
-  providers: [PatientAppointmentDetailService]
+  providers: [
+    PatientAppointmentDetailService,
+    OnGoingCriticalTreatmentsService,
+    PatientOnGoingTreatmentsService,
+    DentalPatientTeethExaminationService,
+    PatientOGoinGTreatmentTransactionService
+  ]
 })
 export class AppInPatientManagementModule {}

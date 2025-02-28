@@ -1,0 +1,34 @@
+<clr-accordion>
+  <clr-accordion-panel>
+    <clr-accordion-title>
+      <i> Are you currently undergoing treatment for any of the following (please tick if any)</i>
+    </clr-accordion-title>
+    <clr-accordion-content>
+      <table class="table table-noborder">
+        <thead>
+          <tr>
+            <th class="left">Undergoing Treatment</th>
+            <th class="left">Treatment From</th>
+            <th class="left">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of allIllness">
+            <td class="left">
+              {{ item.name }} <clr-toggle-wrapper> <input type="checkbox" clrToggle [(ngModel)]="item.name" /> </clr-toggle-wrapper>
+            </td>
+            <td class="left">
+              <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Treatment From'" (dateChange)="treatmentFrom($event)">
+              </hpms-custom-date-picker>
+            </td>
+            <td class="left">
+              <button (click)="delete(item)" class="btn btn-icon btn-primary" title="Delete">
+                <clr-icon shape="trash"></clr-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </clr-accordion-content>
+  </clr-accordion-panel>
+</clr-accordion>

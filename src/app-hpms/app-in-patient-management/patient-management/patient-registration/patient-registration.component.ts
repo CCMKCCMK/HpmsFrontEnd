@@ -14,6 +14,7 @@ import { HelperService } from '@shared/services/helper.service';
 import { PatientSaveResponse } from './model/patient-save-response.model';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { ActivatedRoute } from '@angular/router';
+import { PatientOGoinGTreatmentTransactionService } from 'app-hpms/app-in-patient-management/Services/patient-on-going-treatment.transaction.service';
 
 @Component({
   selector: 'hpms-patient-registration',
@@ -40,6 +41,7 @@ export class PatientRegistrationComponent implements OnInit {
     private fieldHelperService: FieldHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
+    private patientOGoinGTreatmentTransactionService: PatientOGoinGTreatmentTransactionService,
     private helperService: HelperService,
     private activatedRoute: ActivatedRoute,
     private snackBarService: SnackBarService
@@ -72,6 +74,15 @@ export class PatientRegistrationComponent implements OnInit {
     this.formGroup.controls['idProof'].setValue(this.data?.idProof);
     this.selectedIdType = this.idTypes[this.data?.idType];
     this.formGroup.controls['idType'].setValue(this.selectedIdType);
+    this.formGroup.controls['allergicNotes'].setValue(this.data?.allergicNotes);
+    this.formGroup.controls['profession'].setValue(this.data?.profession);
+    this.formGroup.controls['referedBy'].setValue(this.data?.referedBy);
+    this.formGroup.controls['familyPhysician'].setValue(this.data?.familyPhysician);
+    this.formGroup.controls['familyPhysicianPhone'].setValue(this.data?.familyPhysicianPhone);
+    this.formGroup.controls['pregnant'].setValue(this.data?.pregnant);
+    this.formGroup.controls['nursingChild'].setValue(this.data?.nursingChild);
+    this.formGroup.controls['allergicMedicines'].setValue(this.data?.allergicMedicines);
+    this.formGroup.controls['mainComplaints'].setValue(this.data?.mainComplaints);
     const loginCredentials = this.helperService.getPatientLoginCredentials(this.data?.patientid, this.data?.patientname);
     this.setPatientLoginCredentails(loginCredentials?.username, loginCredentials?.password);
   }
@@ -112,6 +123,7 @@ export class PatientRegistrationComponent implements OnInit {
         this.data.patientPassword = res?.userMembershipLogin?.password;
         this.setPatientLoginCredentails(res?.userMembershipLogin?.username, res?.userMembershipLogin?.password);
       }
+      this.patientOGoinGTreatmentTransactionService.save(true);
       this.closeEdit.emit(false);
     });
   }

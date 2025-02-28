@@ -111,6 +111,26 @@ export const ApiUrl = {
       getTotalUploadedSheets: 'patientCaseSheetDetails/getTotalUploadedSheets',
       all: 'patientCaseSheetDetails/allDetailsByCaseSheet/',
       delete: 'patientCaseSheetDetails/delete/'
+    },
+    OnGoingCriticalTreatments: {
+      save: 'onGoingCriticalTreatments/save',
+      get: 'onGoingCriticalTreatments/get/',
+      all: 'onGoingCriticalTreatments/all',
+      delete: 'onGoingCriticalTreatments/delete/'
+    },
+    DentalPatientTeethExamination: {
+      save: 'dentalPatientTeethExamination/save',
+      get: 'dentalPatientTeethExamination/get/',
+      all: 'patientOnGoingTreatments/all',
+      allByPatientId: 'dentalPatientTeethExamination/all/',
+      delete: 'dentalPatientTeethExamination/delete/'
+    },
+    PatientOnGoingTreatments: {
+      save: 'patientOnGoingTreatments/save',
+      allByPatientId: 'patientOnGoingTreatments/all/',
+      get: 'patientOnGoingTreatments/get/',
+      all: 'patientOnGoingTreatments/all',
+      delete: 'patientOnGoingTreatments/delete/'
     }
   },
   TaxMaster: {

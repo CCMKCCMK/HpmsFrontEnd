@@ -21,7 +21,7 @@ export class PatientRegistrationService extends DataCacheHelper {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {
     super();
   }
-  save(data: PatientRegistration): any {
+  save(data: PatientRegistration): Observable<any> {
     this._patientSaveResponse = { patientId: 0, userMembershipLogin: { username: '', password: '' } };
     return this.baseService.post(ApiUrl.PatientManagement.Registration.save, data).pipe(
       tap(patientId => (this._patientId = patientId)),

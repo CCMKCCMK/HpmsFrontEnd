@@ -6,10 +6,10 @@
         <fieldset class="form-fs-border">
           <legend class="form-fs-border">Personal Details</legend>
           <div class="clr-row">
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-2">
               <label required>Name</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
               <input placeholder="Name" type="text" formControlName="patientname" />
               <span
                 class="required-validation"
@@ -18,12 +18,10 @@
                 {{ getErrorMessage() }}
               </span>
             </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-2">
               <label required>Select a Gender</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
               <select name="options" [(ngModel)]="selectedGender" formControlName="gender">
                 <option value="-1">None</option>
                 <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
@@ -34,10 +32,10 @@
             </div>
           </div>
           <div class="clr-row">
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-2">
               <label required>Date of Birth</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
               <hpms-custom-date-picker
                 [alloWTimeStamp]="false"
                 [isRequired]="true"
@@ -48,13 +46,10 @@
               >
               </hpms-custom-date-picker>
             </div>
-          </div>
-
-          <div class="clr-row">
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-2">
               <label required>Age</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
               <input placeholder="Age" type="text" formControlName="age" />
             </div>
           </div>
@@ -62,10 +57,10 @@
         <fieldset class="form-fs-border">
           <legend class="form-fs-border">Contact Details</legend>
           <div class="clr-row">
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-2">
               <label required>Patient Address</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
               <textarea placeholder="Patient Address" formControlName="patientaddress"></textarea>
               <span
                 class="required-validation"
@@ -74,12 +69,10 @@
                 {{ getErrorMessage() }}
               </span>
             </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-2">
               <label required>Contact</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
               <input placeholder="Please enter valid 10 digit mobile number" type="text" formControlName="contact" />
               <span class="required-validation" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
                 {{ getErrorMessage() }}
@@ -87,10 +80,10 @@
             </div>
           </div>
           <div class="clr-row" *ngIf="isEditPatient">
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-2">
               <label>Login Email Id</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
               <input placeholder="Email" type="text" formControlName="patientemailid" />
               <span
                 class="required-validation"
@@ -99,40 +92,88 @@
                 {{ getErrorMessage() }}
               </span>
             </div>
-          </div>
-          <div class="clr-row" *ngIf="isEditPatient">
-            <div class="clr-col-md-4">
+            <div class="clr-col-md-2">
               <label>Password</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
               <input type="password" name="patientpassword" readonly placeholder="Password" formControlName="patientPassword" />
             </div>
           </div>
         </fieldset>
         <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Id Proof Details</legend>
+          <legend class="form-fs-border">Id Proof & Other Details</legend>
 
           <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label class="clr-sr-only">ID Proof Type</label>
+            <div class="clr-col-md-2">
+              <label>Profession</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
+              <input type="text" name="Profession" placeholder="Profession" formControlName="profession" />
+            </div>
+            <div class="clr-col-md-2">
+              <label>Refered By</label>
+            </div>
+            <div class="clr-col-md-4">
+              <input type="text" name="RreferedBy" placeholder="Refered By" formControlName="referedBy" />
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-2">
+              <label>Pregnant</label>
+            </div>
+            <div class="clr-col-md-4">
+              <clr-toggle-wrapper>
+                <input type="checkbox" clrToggle name="pregnant" [(ngModel)]="data.pregnant" formControlName="pregnant" />
+              </clr-toggle-wrapper>
+            </div>
+            <div class="clr-col-md-2">
+              <label>Nursing a Child</label>
+            </div>
+            <div class="clr-col-md-4">
+              <clr-toggle-wrapper>
+                <input type="checkbox" clrToggle name="pregnant" [(ngModel)]="data.nursingChild" formControlName="nursingChild" />
+              </clr-toggle-wrapper>
+            </div>
+          </div>
+          <div class="clr-row">
+            <div class="clr-col-md-2">
+              <label>Family Physician</label>
+            </div>
+            <div class="clr-col-md-4">
+              <input type="text" name="familyPhysician" placeholder="Family Physician" formControlName="familyPhysician" />
+            </div>
+            <div class="clr-col-md-2">
+              <label>Family Physician Contact</label>
+            </div>
+            <div class="clr-col-md-4">
+              <input
+                type="text"
+                name="familyPhysicianPhone"
+                placeholder="Family Physician Contact"
+                formControlName="familyPhysicianPhone"
+              />
+            </div>
+          </div>
+
+          <div class="clr-row">
+            <div class="clr-col-md-2">
+              <label>ID Proof Type</label>
+            </div>
+            <div class="clr-col-md-4">
               <select name="idType" [(ngModel)]="selectedIdType" formControlName="idType">
                 <option *ngFor="let item of idTypes" [ngValue]="item">{{ item }}</option>
               </select>
             </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label class="clr-sr-only">ID Proof</label>
+            <div class="clr-col-md-2">
+              <label>ID Proof</label>
             </div>
-            <div class="clr-col-md-8">
+            <div class="clr-col-md-4">
               <input type="text" name="idType" placeholder="ID Proof" formControlName="idProof" />
             </div>
           </div>
           <div class="clr-row">
             <div class="clr-col-md-4">
-              <label class="clr-sr-only">ID Proof</label>
+              <label>Scanned ID Proof </label>
             </div>
             <div class="clr-col-md-8">
               <br />
@@ -142,6 +183,23 @@
               <input hidden accept="image/*" (change)="preview(fileInput.files)" #fileInput type="file" id="file" />
               <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
               <br />
+            </div>
+          </div>
+        </fieldset>
+        <hpms-patient-allergic-and-past-history [patientId]="patientId"></hpms-patient-allergic-and-past-history>
+        <fieldset class="form-fs-border">
+          <legend class="form-fs-border">Are you allergic to any medicines (Specify if any):</legend>
+          <div class="clr-row">
+            <div class="clr-col-md-12">
+              <textarea placeholder="Allergic Medicines" formControlName="allergicMedicines"></textarea>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="form-fs-border">
+          <legend class="form-fs-border">Your Main Complaint:</legend>
+          <div class="clr-row">
+            <div class="clr-col-md-12">
+              <textarea placeholder="Main Complaints" formControlName="mainComplaints"></textarea>
             </div>
           </div>
         </fieldset>
@@ -168,7 +226,7 @@
             </div>
           </div>
         </fieldset>
-
+        <hpms-dental-teeth-structure></hpms-dental-teeth-structure>
         <div class="clr-row">
           <div class="clr-col-md-12">
             <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
