@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ExcelConfig } from '@shared/models/excel.config.model';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { PharmacyRegistration } from 'app-hpms/app-admin/pharmacy-management/model/pharmacy-registration.model';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { PurchaseGstReport } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-gst-report.model';
@@ -15,11 +15,11 @@ export class PurchaseReportService {
   constructor(
     private purchaseOrderService: PurchaseOrderService,
     private pharmacyManagementService: PharmacyManagementService,
-    private fieldHelperService: FieldHelperService
+    private feildHelperService: FeildHelperService
   ) {}
   getPurchaseItemsByDate(date: string, toDate: string): Observable<PurchaseGstReport[]> {
-    const formattedDate = this.fieldHelperService.formatDateValue(date);
-    const formattedToDate = this.fieldHelperService.formatDateValue(toDate);
+    const formattedDate = this.feildHelperService.formatDateValue(date);
+    const formattedToDate = this.feildHelperService.formatDateValue(toDate);
     return this.purchaseOrderService.getPurchaseGstReportByDate(formattedDate, formattedToDate);
   }
   getPurchaseDetailsById(id: number): Observable<PurchaseOrderDetails[]> {

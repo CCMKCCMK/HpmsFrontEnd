@@ -13,16 +13,25 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let item of allIllness">
+          <tr *ngFor="let item of allIllnessByPatient">
             <td class="left">
-              {{ item.name }} <clr-toggle-wrapper> <input type="checkbox" clrToggle [(ngModel)]="item.name" /> </clr-toggle-wrapper>
+              {{ item.treatmentName }}
+              <clr-toggle-wrapper>
+                <input type="checkbox" [(ngModel)]="item.isActive" clrToggle />
+              </clr-toggle-wrapper>
             </td>
             <td class="left">
-              <hpms-custom-date-picker [alloWTimeStamp]="false" [placeholder]="'Treatment From'" (dateChange)="treatmentFrom($event)">
+              <hpms-custom-date-picker
+                [max]="maxDate"
+                [alloWTimeStamp]="false"
+                [selectedDate]="item.treatmentFrom"
+                [placeholder]="'Treatment From'"
+                (dateChange)="treatmentFrom($event)"
+              >
               </hpms-custom-date-picker>
             </td>
             <td class="left">
-              <button (click)="delete(item)" class="btn btn-icon btn-primary" title="Delete">
+              <button (click)="delete(item)" class="btn btn-icon btn-primary" title="Delete" [disabled]="item.id === 0 ? true : null">
                 <clr-icon shape="trash"></clr-icon>
               </button>
             </td>

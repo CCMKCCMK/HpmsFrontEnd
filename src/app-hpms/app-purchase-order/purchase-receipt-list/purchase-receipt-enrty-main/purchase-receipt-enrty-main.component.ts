@@ -12,7 +12,7 @@ import { Drugs } from 'app-hpms/app-billing/view-drugs/drugs/model/drugs';
 import { PurchaseReceiptMasterConstant } from '../constants/purchase-receipt-master.constant';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PurchaseOrderService } from 'app-hpms/app-purchase-order/purchase-order-list/services/purchase-order.service';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { forkJoin, from } from 'rxjs';
 import { Extension } from '@shared/extensions/extension';
 import { PurchaseOrderMaster } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-order-master.model';
@@ -41,7 +41,7 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     private confirmDialogService: ConfirmDialogService,
     private snackBarService: SnackBarService,
     private purchaseOrderService: PurchaseOrderService,
-    private fieldHelperService: FieldHelperService
+    private feildHelperService: FeildHelperService
   ) {}
   ngOnInit(): void {
     this.id = this.route.snapshot.paramMap.get('id');
@@ -71,9 +71,9 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
     this.medicineToMove.buyingPrice = data?.unitprice;
     this.medicineToMove.cGstPercent = data?.gstPercent;
     this.medicineToMove.sGstPercent = data?.gstValue;
-    this.medicineToMove.manufactureDate = this.fieldHelperService.formatDateValue(data?.manufacturedate);
-    this.medicineToMove.expiryDate = this.fieldHelperService.formatDateValue(data.expirydate);
-    this.medicineToMove.orderDate = this.fieldHelperService.formatDateValue(new Date());
+    this.medicineToMove.manufactureDate = this.feildHelperService.formatDateValue(data?.manufacturedate);
+    this.medicineToMove.expiryDate = this.feildHelperService.formatDateValue(data.expirydate);
+    this.medicineToMove.orderDate = this.feildHelperService.formatDateValue(new Date());
     this.medicineToMove.vendorid = parseInt(this.vendorId);
     this.medicineToMove.sellingPrice = data?.mrp / data.conversionfactor;
     this.setModalTitle();

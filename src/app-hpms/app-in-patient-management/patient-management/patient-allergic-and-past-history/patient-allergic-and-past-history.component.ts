@@ -1,10 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { OnGoingCriticalTreatments } from 'app-hpms/app-in-patient-management/model/on-going-critical-treatments.model';
 import { PatientOnGoingTreatments } from 'app-hpms/app-in-patient-management/model/patient-on-going-treatments.model';
 import { OnGoingCriticalTreatmentsService } from 'app-hpms/app-in-patient-management/Services/on-going-critical-treatments.service';
 import { PatientOGoinGTreatmentTransactionService } from 'app-hpms/app-in-patient-management/Services/patient-on-going-treatment.transaction.service';
 import { PatientOnGoingTreatmentsService } from 'app-hpms/app-in-patient-management/Services/patient-on-going-treatments.service';
-import { filter } from 'rxjs/operators';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
+import { from } from 'rxjs';
+import { concatMap, filter, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'hpms-patient-allergic-and-past-history',
@@ -13,34 +17,106 @@ import { filter } from 'rxjs/operators';
 })
 export class PatientAllergicAndPastHistoryComponent implements OnInit {
   @Input() set patientId(value: number) {
-    this._patientId = value;
+    this._patientId = value || 0;
+    this.init();
   }
   displayModal: boolean;
   allIllness: OnGoingCriticalTreatments[] = [];
   allIllnessByPatient!: PatientOnGoingTreatments[];
+  maxDate: any;
   private _patientId: number;
   constructor(
     private onGoingCriticalTreatmentsService: OnGoingCriticalTreatmentsService,
     private patientOnGoingTreatmentsService: PatientOnGoingTreatmentsService,
-    private patientOGoinGTreatmentTransactionService: PatientOGoinGTreatmentTransactionService
+    private patientOGoinGTreatmentTransactionService: PatientOGoinGTreatmentTransactionService,
+    private feildHelperService: FeildHelperService,
+    private confirmDialogService: ConfirmDialogService
   ) {}
-
   ngOnInit(): void {
-    this.loadCriticalIllness();
-    this.patientOGoinGTreatmentTransactionService.saveCritialIllness.pipe(filter(x => x)).subscribe(() => {
-      // this.patientOnGoingTreatmentsService.save();
-    });
+    this.patientOGoinGTreatmentTransactionService.saveCritialIllness
+      .pipe(
+        filter(x => x),
+        concatMap(() => this.savePatientIlleness())
+      )
+      .subscribe();
   }
   get patientId(): number {
     return this._patientId;
   }
-  delete(item) {}
+  delete(item: PatientOnGoingTreatments) {
+    this.confirmDialogService
+      .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
+      .pipe(
+        filter(value => value),
+        concatMap(() => this.patientOnGoingTreatmentsService.delete(item?.id))
+      )
+      .subscribe(() => this.init());
+  }
   onModalClose($event) {
     this.displayModal = false;
   }
-  treatmentFrom($event) {}
+  treatmentFrom($event) {
+    debugger;
+  }
+
+  private init(): void {
+    this.loadCriticalIllness();
+    this.maxDate = this.feildHelperService.getDateRangeValue();
+  }
   private loadCriticalIllness() {
-    this.patientOnGoingTreatmentsService.getAllByPatientId(this._patientId).subscribe(x => (this.allIllnessByPatient = x));
-    this.onGoingCriticalTreatmentsService.getAll().subscribe(x => (this.allIllness = x));
+    this.onGoingCriticalTreatmentsService
+      .getAll()
+      ?.pipe(
+        tap(allIllness => {
+          allIllness?.forEach(x => (x.isActive = false));
+          this.allIllness = allIllness;
+        }),
+        concatMap(() => this.patientOnGoingTreatmentsService.getAllByPatientId(this._patientId))
+      )
+      .subscribe(patientCritialIllness => {
+        this.allIllnessByPatient = patientCritialIllness;
+        this.mapPatientIllness();
+      });
+  }
+  private mapPatientIllness() {
+    if (this.patientId === 0) {
+      this.allIllnessByPatient = [];
+      this.allIllness?.forEach(x => {
+        this.allIllnessByPatient.push({
+          id: 0,
+          patientId: this._patientId,
+          treatmentId: x?.id,
+          treatmentName: x?.name,
+          treatmentFrom: '',
+          isActive: x?.isActive
+        });
+      });
+    } else {
+      let mappedIds: any[] = [];
+      this.allIllnessByPatient?.forEach(x => {
+        const treatment = this.allIllness?.find(t => t?.id === x?.treatmentId);
+        x['treatmentName'] = treatment?.name;
+        x['isActive'] = true;
+        mappedIds.push(x?.treatmentId);
+      });
+      this?.allIllness?.forEach(tt => {
+        if (!(mappedIds.indexOf(tt?.id) > -1)) {
+          this.allIllnessByPatient.push({
+            id: 0,
+            patientId: this._patientId,
+            treatmentId: tt?.id,
+            treatmentName: tt?.name,
+            treatmentFrom: '',
+            isActive: tt?.isActive
+          });
+        }
+      });
+    }
+  }
+  private savePatientIlleness() {
+    const saveNewIllness = this.allIllnessByPatient?.filter(x => x?.id === 0);
+    return from(saveNewIllness).pipe(
+      concatMap((postModel: PatientOnGoingTreatments) => this.patientOnGoingTreatmentsService.save(postModel))
+    );
   }
 }

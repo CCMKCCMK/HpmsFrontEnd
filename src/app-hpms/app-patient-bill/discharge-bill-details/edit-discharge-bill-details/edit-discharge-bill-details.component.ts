@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { DischargeBillDetails } from '../model/discharge-bill-details.model';
@@ -38,7 +38,7 @@ export class EditDischargeBillDetailsComponent {
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private dischargeBillDetailService: DischargeBillDetailService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private billEntityTypeConfigService: BillEntityTypeConfigService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.dischargeBill);
@@ -53,7 +53,7 @@ export class EditDischargeBillDetailsComponent {
   }
   editDataForm() {
     this.formGroup.controls['id'].setValue(this.dataSource?.id);
-    this.formGroup.controls['itemDate'].setValue(this.fieldHelperService.formatDateValue(this.dataSource?.itemDate));
+    this.formGroup.controls['itemDate'].setValue(this.feildHelperService.formatDateValue(this.dataSource?.itemDate));
     this.formGroup.controls['masterId'].setValue(this.dataSource?.masterId);
     this.formGroup.controls['particulars'].setValue(this.dataSource?.particulars);
     this.formGroup.controls['discountPercent'].setValue(this.dataSource?.discountPercent);

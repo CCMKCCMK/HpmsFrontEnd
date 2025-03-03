@@ -8,7 +8,7 @@ import * as moment from 'moment';
 import { Extension } from '@shared/extensions/extension';
 
 @Injectable({ providedIn: 'root' })
-export class FieldHelperService {
+export class FeildHelperService {
   private datePipe = new DatePipe('en-Us');
   constructor(private appSettingsService: AppSettingsService) {}
   get dateControlConfig(): DateFieldConfig {
@@ -18,9 +18,13 @@ export class FieldHelperService {
     };
     return fieldConfig;
   }
-  getDateRangeValue(days: number): string {
+  getDateRangeValue(days?: number): string {
     const dateValue = new Date();
-    dateValue.setDate(dateValue.getDate() + days);
+    if (days) {
+      dateValue.setDate(dateValue.getDate() + days);
+    } else {
+      dateValue.setDate(dateValue.getDate());
+    }
     const convertedDate = moment(dateValue);
     return convertedDate.format(AppDateFormatt.EstSlashSeperated);
   }

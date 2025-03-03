@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Extension } from '@shared/extensions/extension';
 import { ExcelService } from '@shared/services/excel.service';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
@@ -9,7 +9,6 @@ import { QueryFilterAttribute, RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpdel';
 import { PatientIntrimBillService } from '../services/patient-intrim-bill.service';
-import { EventEmitter } from 'stream';
 
 @Component({
   selector: 'hpms-patient-bill-report',
@@ -18,7 +17,8 @@ import { EventEmitter } from 'stream';
   providers: [PatientIntrimBillService]
 })
 export class PatientBillReportComponent extends BaseFields implements OnInit {
-  selectedAppointmentDate: string = '';
+  fromDate: string = '';
+  toDate: string = '';
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
   patientIntrimBillReport: PatientIntrimBillReport[] = [];
   allPatients: PatientDropdown[] = [];
@@ -27,7 +27,7 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   private _showNewBill = false;
   private _displayIntrimBillItems = false;
   constructor(
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private excelService: ExcelService,
     private patientIntrimBillService: PatientIntrimBillService,
     private routeAccessPermissionService: RouteAccessPermissionService,
@@ -43,13 +43,18 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
     });
     this.defineGridConfig();
   }
-  appointmentDateChange($event) {
+  billFromDateChange($event) {
     this.resetBillDefault();
-    this.selectedAppointmentDate = $event;
+    this.fromDate = $event;
+  }
+  billToDateChange($event) {
+    this.resetBillDefault();
+    this.toDate = $event;
   }
   searchItems() {
     this.resetBillDefault();
-    this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date(this.selectedAppointmentDate));
+    this.fromDate = this.feildHelperService.formatDateValue(new Date(this.fromDate));
+    this.toDate = this.feildHelperService.formatDateValue(new Date(this.toDate));
     this.loadReport();
   }
 
@@ -79,9 +84,7 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   }
   loadReport() {
     this.patientIntrimBillReport = [];
-    this.patientIntrimBillService
-      .getIntrimBillReport(this.selectedAppointmentDate)
-      .subscribe(data => (this.patientIntrimBillReport = data));
+    this.patientIntrimBillService.getIntrimBillReport(this.fromDate, this.toDate).subscribe(data => (this.patientIntrimBillReport = data));
   }
   get showNewBill(): boolean {
     return this._showNewBill;
@@ -93,7 +96,7 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
     return this.selectedPatientValue ? parseInt(this.selectedPatientValue) : 0;
   }
   get billAppointmentDate() {
-    return this.fieldHelperService.formatDateValue(new Date());
+    return this.feildHelperService.formatDateValue(new Date());
   }
   get hasGridData(): boolean {
     return this.patientIntrimBillReport?.length > 0;

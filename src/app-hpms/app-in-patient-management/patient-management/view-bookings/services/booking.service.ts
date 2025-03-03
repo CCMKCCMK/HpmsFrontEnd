@@ -13,7 +13,7 @@ import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { PatientBookingFilter } from '../online-booking/models/patient-booking-filter.model';
 import { BookingStatus } from '@shared/constants/booking-status.enum';
 import { CompareBy } from '@shared/constants/compare-by.enum';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 import { MedicalTestService } from 'app-hpms/app-billing/view-medical-tests/services/medical-test.service';
 @Injectable()
@@ -26,7 +26,7 @@ export class BookingService {
     private drugsService: DrugsService,
     private drugFrequencyService: DrugFrequencyService,
     private medicalTestService: MedicalTestService,
-    private fieldHelperService: FieldHelperService
+    private feildHelperService: FeildHelperService
   ) {}
   loadPatientList(queryFilter?: QueryFilterAttribute, value?: string, isInpatient?: boolean): Observable<PatientBooking[]> {
     const filterByDoctor = this.helperService.loggedInAsDoctor;
@@ -40,7 +40,7 @@ export class BookingService {
     return this.baseService.post(url, patientBookingFilter);
   }
   savePatient(patientBooking: PatientBooking) {
-    patientBooking.appointmentdate = this.fieldHelperService.formatDateValue(patientBooking.appointmentdate);
+    patientBooking.appointmentdate = this.feildHelperService.formatDateValue(patientBooking.appointmentdate);
     return this.baseService.post(ApiUrl.PatientManagement.Booking.save, patientBooking).pipe(
       tap(() => {
         this.snackBarService.successNotification('Patient Booking', BookingConstants.message.success.patientBookingMessage);
@@ -124,7 +124,7 @@ export class BookingService {
     if (bookingStatus !== BookingStatus.Discharged || !admissionDate || !dischargeDate) {
       return bookingStatus;
     }
-    const isValidDischargeDate = this.fieldHelperService.compareDate(admissionDate, dischargeDate, CompareBy.GreaterThan);
+    const isValidDischargeDate = this.feildHelperService.compareDate(admissionDate, dischargeDate, CompareBy.GreaterThan);
     if (!isValidDischargeDate) {
       return bookingStatus;
     }
@@ -141,7 +141,7 @@ export class BookingService {
       this.snackBarService.simpleAlert('Please enter discharge date', 'In Patient');
       return false;
     }
-    const isValidDischargeDate = this.fieldHelperService.compareDate(admissionDate, dischargeDate, CompareBy.GreaterThan);
+    const isValidDischargeDate = this.feildHelperService.compareDate(admissionDate, dischargeDate, CompareBy.GreaterThan);
     if (!isValidDischargeDate) {
       this.snackBarService.simpleAlert('Discharge Date must be greater than admission date', 'In Patient');
     }

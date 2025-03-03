@@ -8,7 +8,6 @@ import { concatMap, filter } from 'rxjs/operators';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants';
 import { AppointmentStatus, FilterInterval, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
-import { FieldHelperService } from '@shared/services/field-helper.service';
 import { HpmsCalendar } from './booking-calendar/model/hpms-calendar.model';
 import { BookingView } from './online-booking/models/booking-view.enum';
 import { InPatientSearchFilters } from 'app-hpms/constants/query-filter.constant';
@@ -18,6 +17,7 @@ import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-prin
 import { PatientAppointmentDetailService } from '../patient-appointment-detail.service';
 import { DischargeBillValidationService } from './services/discharge-bill-validation.service';
 import { HelperService } from '@shared/services/helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
@@ -33,13 +33,14 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   bookingStatusList: string[] = [];
   selectedBookingStatusValue: string = AppointmentStatus.Confirmed;
   selectedDischargeDate: any;
+  displayPrescription: boolean;
   private _openModalById: string = '';
   private bookingView: BookingView = BookingView.OP;
   private queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.appointmentDate;
   private _thermalPrintData: ThermalPrintData;
   constructor(
     private bookingService: BookingService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
@@ -64,8 +65,14 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.editPatient = selectedRow.data as PatientBooking;
     this.OpenEvents();
   }
+
   get booKingDateValue() {
-    return this.queryFilterAttribute === QueryFilterAttribute.appointmentDate ? this.filterValue : '';
+    let viewDate = '';
+    const allPatientDetails = this.isInPatient ? this.allInPatientDetails : this.allPatientDetails;
+    if (allPatientDetails?.length > 0) {
+      viewDate = allPatientDetails[0].appointmentdate;
+    }
+    return viewDate;
   }
   loadPatientBooking() {
     if (!this.filterValue) {
@@ -184,10 +191,13 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
           .subscribe(() => this.loadPatientBooking());
         return;
       }
+      case ContextMenuConstants.Ids.CreatePatientPrescription:
+        this.displayPrescription = false;
+        setTimeout(() => {
+          this.displayPrescription = true;
+        }, 500);
+        break;
       case BookingConstants.action.edit:
-        // if (this.isInPatient && this.bookingService.isPatientAlreadyDischarged(this.editPatient)) {
-        //   break;
-        // }
         this.openDialog(false);
         break;
       case ContextMenuConstants.Ids.PatientHistory:
@@ -218,7 +228,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
       .printPatientToken(
         this.editPatient?.patientName,
         this.editPatient?.patientToken,
-        this.fieldHelperService.formatDateValue(this.editPatient?.appointmentdate),
+        this.feildHelperService.formatDateValue(this.editPatient?.appointmentdate),
         this.editPatient?.doctortoconsult,
         this.editPatient?.consultingfee
       )

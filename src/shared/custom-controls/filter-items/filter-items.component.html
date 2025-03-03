@@ -23,6 +23,7 @@
       [placeholder]="searchPlaceHolder"
       [(ngModel)]="filterValue"
       #filterText
+      (keyup.enter)="searchItemClick()"
     />
   </div>
   <div class="clr-col-md-3">

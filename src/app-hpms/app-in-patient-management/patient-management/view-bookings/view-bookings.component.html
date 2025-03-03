@@ -1,16 +1,5 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink id="link1" title="Appointments"><clr-icon shape="bars"></clr-icon></button>
-    <clr-tab-content id="content1">
-      <div class="clr-row">
-        <div class="clr-col-md-12">
-          <br />
-          <hpms-patient-booking-detail (onPatientListLoad)="onPatientListLoad($event)"></hpms-patient-booking-detail>
-        </div>
-      </div>
-    </clr-tab-content>
-  </clr-tab>
-  <clr-tab>
     <button clrTabLink id="link2" title="Scheduled"><clr-icon shape="calendar"></clr-icon></button>
     <clr-tab-content id="content2">
       <div class="clr-row">
@@ -111,4 +100,19 @@
   [modalSize]="'lg'"
 >
   <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData"></hpms-thermal-print-layout>
+</hpms-sliding-modal>
+<hpms-sliding-modal
+  [displayModal]="displayPrescription"
+  [modalId]="'displayPrescription'"
+  [modalTitle]="'Prescription'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+>
+  <hpms-view-prescriptions
+    *ngIf="displayPrescription"
+    [fromBooking]="true"
+    [patientName]="editPatient.patientName"
+    [doctorName]="editPatient.doctortoconsult"
+    [patientId]="patientId"
+  ></hpms-view-prescriptions>
 </hpms-sliding-modal>

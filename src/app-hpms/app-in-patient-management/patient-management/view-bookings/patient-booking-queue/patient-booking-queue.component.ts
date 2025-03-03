@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { BookingService } from '../services/booking.service';
 import { PatientBooking } from '../online-booking/models/patient-booking';
 import { AppointmentStatus, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
@@ -17,7 +17,7 @@ export class PatientBookingQueueComponent extends BaseFields implements OnInit, 
   selectedAppointmentDate: string = '';
   interval: any;
   openModal = false;
-  constructor(private bookingService: BookingService, private fieldHelperService: FieldHelperService) {
+  constructor(private bookingService: BookingService, private feildHelperService: FeildHelperService) {
     super();
   }
 
@@ -40,7 +40,7 @@ export class PatientBookingQueueComponent extends BaseFields implements OnInit, 
     }
   }
   private loadDefaults() {
-    const defaultValue = this.fieldHelperService.formatDateValue(new Date());
+    const defaultValue = this.feildHelperService.formatDateValue(new Date());
     this.selectedAppointmentDate = defaultValue;
     this.loadPatientBooking();
   }

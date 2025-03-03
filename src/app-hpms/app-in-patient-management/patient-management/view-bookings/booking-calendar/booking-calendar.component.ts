@@ -3,8 +3,8 @@ import { startOfDay, isSameDay, isSameMonth } from 'date-fns';
 import { Subject } from 'rxjs';
 import { CalendarEvent, CalendarEventAction, CalendarEventTimesChangedEvent, CalendarView } from 'angular-calendar';
 import { PatientBooking } from '../online-booking/models/patient-booking';
-import { FieldHelperService } from '@shared/services/field-helper.service';
 import { HpmsCalendar } from './model/hpms-calendar.model';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 
 const colors: any = {
   red: {
@@ -50,7 +50,7 @@ export class BookingCalendarComponent {
   private selectedDate: any;
   private _allPatientDetails: PatientBooking[];
 
-  constructor(private fieldHelperService: FieldHelperService) {}
+  constructor(private feildHelperService: FeildHelperService) {}
   get allPatientDetails(): PatientBooking[] {
     return this._allPatientDetails || [];
   }
@@ -79,7 +79,7 @@ export class BookingCalendarComponent {
   parsePatientDetails() {
     if (this.allPatientDetails?.length > 0) {
       for (let index = 0; index < this.allPatientDetails.length; index++) {
-        const appointmentDate = this.fieldHelperService.formatDateValue(this.allPatientDetails[index].appointmentdate);
+        const appointmentDate = this.feildHelperService.formatDateValue(this.allPatientDetails[index].appointmentdate);
         const title = this.allPatientDetails[index].patientName + ' booked appointment on ' + appointmentDate;
         this.events.push({
           id: this.allPatientDetails[index].bookingid,
@@ -113,7 +113,7 @@ export class BookingCalendarComponent {
   }
   //Fires during Previous/Today/ Next click
   closeOpenMonthViewDay($event) {
-    this.selectedDate = this.fieldHelperService.formatDateValue(new Date($event));
+    this.selectedDate = this.feildHelperService.formatDateValue(new Date($event));
     this.activeDayIsOpen = false;
     this.bookingClick.emit({ view: this.calendarView, selectedDate: this.selectedDate });
   }

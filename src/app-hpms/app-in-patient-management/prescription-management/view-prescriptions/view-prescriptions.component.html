@@ -1,4 +1,9 @@
-<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Prescription'" (searchClick)="searchClick($event)"></hpms-filter-items>
+<hpms-filter-items
+  *ngIf="!fromBooking"
+  [filterList]="searchList"
+  [filterTitle]="'Search Prescription'"
+  (searchClick)="searchClick($event)"
+></hpms-filter-items>
 <hpms-grid
   [enableEditContextMenu]="!fromBooking"
   [dataSource]="allPrescriptionDetails"

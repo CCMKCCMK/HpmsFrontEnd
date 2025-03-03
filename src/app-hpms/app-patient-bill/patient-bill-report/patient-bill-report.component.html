@@ -1,20 +1,23 @@
-<div class="clr-row">
-  <div class="clr-col-md-4">
-    <hpms-custom-date-picker
-      [isRequired]="true"
-      [placeholder]="'Interim Bill Date'"
-      [selectedDate]="selectedAppointmentDate"
-      (dateChange)="appointmentDateChange($event)"
-    >
+<div class="clr-row filter-size">
+  <div class="clr-col-md-2">
+    <label><strong>Appointment From Date</strong></label>
+  </div>
+  <div class="clr-col-md-3">
+    <hpms-custom-date-picker [isRequired]="true" [selectedDate]="fromDate" (dateChange)="billFromDateChange($event)">
     </hpms-custom-date-picker>
   </div>
-  <div class="clr-col-md-4">
-    <button (click)="searchItems()" class="btn btn-outline">
+  <div class="clr-col-md-2">
+    <label><strong>Appointment To Date</strong></label>
+  </div>
+  <div class="clr-col-md-3">
+    <hpms-custom-date-picker [isRequired]="true" [selectedDate]="toDate" (dateChange)="billToDateChange($event)"> </hpms-custom-date-picker>
+  </div>
+  <div class="clr-col-md-2">
+    <button (click)="searchItems()" class="btn btn-icon btn-primary">
       <clr-icon shape="search"></clr-icon>
     </button>
   </div>
 </div>
-<hr *ngIf="hasGridData" />
 <div class="clr-row" *ngIf="hasGridData">
   <div class="clr-col-md-12">
     <button class="btn btn-info-outline" type="button">Grand Total :{{ grandTotal | number : '1.2-2' }}</button>

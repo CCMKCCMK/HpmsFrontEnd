@@ -1,10 +1,10 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 
 @Pipe({ name: 'hpmsDatePipe' })
 export class HpmsDatePipe implements PipeTransform {
-  constructor(private fieldHelperService: FieldHelperService) {}
+  constructor(private feildHelperService: FeildHelperService) {}
   transform(date: Date | string): string {
-    return this.fieldHelperService.formatDateValue(date);
+    return this.feildHelperService.formatDateValue(date);
   }
 }

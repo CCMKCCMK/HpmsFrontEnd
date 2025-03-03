@@ -14,7 +14,7 @@ import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
 import { LaboratoryBillPrintHelperService } from '../services/laboratory-bill-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { LabMedicalTests } from 'app-hpms/app-billing/view-medical-tests/model/lab-medical-tests';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { LaboratoryBillTemplate } from 'app-hpms/app-billing/view-laboratory-bill-template/laboratory-bill-template/model/laboratory-bill-template';
@@ -65,7 +65,7 @@ export class LaboratoryBillComponent implements OnInit {
     private laboratoryBillsService: LaboratoryBillsService,
     private formBuilderService: HpmsFormBuilderService,
     private snackBarService: SnackBarService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private laboratoryBillPrintHelperService: LaboratoryBillPrintHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private doctorManagementService: DoctorManagementService,
@@ -230,7 +230,7 @@ export class LaboratoryBillComponent implements OnInit {
     let totlaPrice = 0.0;
     for (let index = 0; index < this.laboratoryBillingDetails?.controls?.length; index++) {
       const unformattedPrice = this.laboratoryBillingDetails?.controls[index]?.value?.itemCost;
-      const formattedPrice = this.fieldHelperService.formatFixedPoint(unformattedPrice);
+      const formattedPrice = this.feildHelperService.formatFixedPoint(unformattedPrice);
       this.laboratoryBillingDetails.controls[index].value.itemCost = formattedPrice;
       totlaPrice = totlaPrice + formattedPrice;
     }

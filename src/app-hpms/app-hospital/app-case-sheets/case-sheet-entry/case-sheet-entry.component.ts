@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { Extension } from '@shared/extensions/extension';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
@@ -46,7 +46,7 @@ export class CaseSheetEntryComponent implements OnInit {
     private patientCaseSheetService: PatientCaseSheetService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private adminDashboardService: AdminDashboardService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private drowpdownSettingsService: DropDownSettingsService,
     private patientRegistrationService: PatientRegistrationService
   ) {
@@ -65,8 +65,8 @@ export class CaseSheetEntryComponent implements OnInit {
     this.selectedState = this.data?.state;
     this.selectedDisorder = this.data?.patientAddictedTo;
     this.selectedPatientValue = this.data?.patientid;
-    this.selectedDob = this.fieldHelperService.formatDateValue(selectedDob);
-    this.selectedFileDate = this.fieldHelperService.formatDateValue(this.data?.fileDate);
+    this.selectedDob = this.feildHelperService.formatDateValue(selectedDob);
+    this.selectedFileDate = this.feildHelperService.formatDateValue(this.data?.fileDate);
     this.formGroup.controls['name'].setValue(this.data?.name);
     this.formGroup.controls['csid'].setValue(this.data?.csid);
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue);
@@ -112,7 +112,7 @@ export class CaseSheetEntryComponent implements OnInit {
   calculateAge() {
     const dobValue = this.formGroup?.controls?.dob?.value;
     if (dobValue) {
-      var age = this.fieldHelperService.calculateAge(dobValue);
+      var age = this.feildHelperService.calculateAge(dobValue);
       this.formGroup.controls['age'].setValue(age);
     }
   }

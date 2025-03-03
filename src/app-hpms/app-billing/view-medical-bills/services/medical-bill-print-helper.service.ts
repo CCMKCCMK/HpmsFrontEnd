@@ -10,7 +10,7 @@ import { ThermalPrintBody } from '@reusables/thermal-printing/model/thermal-prin
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { ThermalPrintFooter } from '@reusables/thermal-printing/model/thermal-print-footer.model';
 import { ThermalPrintHeader } from '@reusables/thermal-printing/model/thermal-print-header.model';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { tap, map } from 'rxjs/operators';
 import { MedicalBilling } from '../model/medical-billing';
@@ -25,7 +25,7 @@ export class MedicalBillPrintHelperService {
   constructor(
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private pharmacyManagementService: PharmacyManagementService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private appCustomSettingsService: AppCustomSettingsService
   ) {}
   getThermalPrint(data: MedicalBilling) {
@@ -154,6 +154,6 @@ export class MedicalBillPrintHelperService {
     return this.appCustomSettingsService.settings?.medicalBillPrefix + this.data?.billId.toString();
   }
   private get billDate() {
-    return this.fieldHelperService.formatDateValue(this.data?.billDate);
+    return this.feildHelperService.formatDateValue(this.data?.billDate);
   }
 }

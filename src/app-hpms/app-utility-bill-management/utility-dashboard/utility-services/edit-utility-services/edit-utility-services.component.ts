@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { UtilityServiceMaster } from 'app-hpms/app-utility-bill-management/model/utility-service-master';
 import { UtilityServices } from 'app-hpms/app-utility-bill-management/model/utility-services';
 import { UtilityServicesService } from 'app-hpms/app-utility-bill-management/services/utility-services.service';
@@ -27,7 +27,7 @@ export class EditUtilityServicesComponent implements OnInit {
   private _serviceMasterList: UtilityServiceMaster[] = [];
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private utilityServicesService: UtilityServicesService
   ) {}
@@ -41,7 +41,7 @@ export class EditUtilityServicesComponent implements OnInit {
   }
   dateFilterChange($event) {
     if ($event) {
-      const billDate = this.fieldHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
+      const billDate = this.feildHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
       this.formGroup.controls['billDate'].setValue(billDate);
     }
   }

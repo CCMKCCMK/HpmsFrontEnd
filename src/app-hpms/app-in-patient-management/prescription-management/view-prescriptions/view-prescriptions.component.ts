@@ -167,6 +167,10 @@ export class ViewPrescriptionsComponent extends BaseFields implements OnInit {
     return this.prescriptionService.loadPrescriptionDetailsById(this.editPrescription?.prescId);
   }
   private loadDefaults() {
+    if (this.fromBooking) {
+      this.queryFilterAttribute = QueryFilterAttribute.patientid;
+      this.filterValue = this.patientId;
+    }
     const hist = !this.helperService?.appGeneralSettings?.hasPharmacy || this.permisssionService.isPatient;
     this.contextMenuItems = hist ? this.hpmsContextMenuService.PatientHistory.splice(0, 1) : this.hpmsContextMenuService.PatientHistory;
     this.searchList = PrescriptionSearch;

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -31,7 +31,7 @@ export class LicenseEntriesComponent implements OnInit {
     private licenseRegistrationService: LicenseRegistrationService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private snackBarService: SnackBarService,
-    private fieldHelperServiced: FieldHelperService,
+    private fieldHelperServiced: FeildHelperService,
     private activatedRoute: ActivatedRoute,
     private helperService: HelperService
   ) {

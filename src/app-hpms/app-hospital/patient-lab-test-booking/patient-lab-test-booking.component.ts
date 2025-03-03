@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { AppointmentStatus, FilterInterval, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
@@ -36,7 +36,7 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
   private _thermalPrintData: ThermalPrintData;
   constructor(
     private patientLabTestBookingService: PatientLabTestBookingService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
     private patientCardPrintHelperService: PatientCardPrintHelperService
@@ -45,7 +45,7 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
   }
 
   ngOnInit() {
-    const defaultValue = this.fieldHelperService.formatDateValue(new Date());
+    const defaultValue = this.feildHelperService.formatDateValue(new Date());
     this.bookingStatusList = this.patientLabTestBookingService.getLabBookingStatus();
     this.loadDefaults(defaultValue);
   }
@@ -139,7 +139,7 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
       .printPatientToken(
         this.editPatientLabTesting?.patientName,
         '',
-        this.fieldHelperService.formatDateValue(this.editPatientLabTesting?.appointmentdate),
+        this.feildHelperService.formatDateValue(this.editPatientLabTesting?.appointmentdate),
         this.editPatientLabTesting?.doctortoconsult,
         this.editPatientLabTesting?.testfee
       )
@@ -189,7 +189,7 @@ export class PatientLabTestBookingComponent extends BaseFields implements OnInit
   }
   private refreshBookingOnModalClose() {
     this._displayBooking = false;
-    this.selectedAppointmentDate = this.fieldHelperService.formatDateValue(new Date());
+    this.selectedAppointmentDate = this.feildHelperService.formatDateValue(new Date());
     this.loadPatientBooking();
   }
   private openUpdateBookingStatus() {

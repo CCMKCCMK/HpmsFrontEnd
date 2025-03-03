@@ -6,7 +6,7 @@ import { PrintData } from '@reusables/printables/models/print-data.model';
 import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-detail-additional-rows.model';
 import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
 import { DoctorsPrescription } from '../prescription/model/doctor-prescription';
 import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
@@ -21,7 +21,7 @@ export class PrescriptionPrintHelperService {
   constructor(
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private hospitalManagementService: HospitalManagementService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private appCustomSettingsService: AppCustomSettingsService
   ) {}
   print(data: DoctorsPrescription, action: PrintAction) {
@@ -102,7 +102,7 @@ export class PrescriptionPrintHelperService {
       { text: 'Contact :', width: '25%', bold: true, alignment: 'left' },
       { text: this.data?.patientPhone, width: '25%', alignment: 'left' },
       { text: 'Date :', width: '25%', bold: true, alignment: 'left' },
-      { text: this.fieldHelperService.formatDateValue(this.data?.createdDate), width: '25%', alignment: 'left' }
+      { text: this.feildHelperService.formatDateValue(this.data?.createdDate), width: '25%', alignment: 'left' }
     ];
     printDetailAdditionalRows.push({ columns: detailColumn1 }, { columns: detailColumn2 });
     const measurementColumn = [];

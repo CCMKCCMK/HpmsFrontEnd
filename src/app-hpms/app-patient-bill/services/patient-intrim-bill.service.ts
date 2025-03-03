@@ -35,9 +35,8 @@ export class PatientIntrimBillService {
     );
   }
 
-  getIntrimBillReport(bookingDate: string): Observable<PatientIntrimBillReport[]> {
-    const apiUrl =
-      ApiUrl.PatientBills.intrimBills.billReport.replace('{filterBy}', QueryFilterAttribute.createdDate.toString()) + bookingDate;
+  getIntrimBillReport(fromBookingDate: string, toBookingDate: string): Observable<PatientIntrimBillReport[]> {
+    const apiUrl = ApiUrl.PatientBills.intrimBills.billReport + fromBookingDate + '&toDate=' + toBookingDate;
     return this.baseService.get<PatientIntrimBillReport[]>(apiUrl).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);

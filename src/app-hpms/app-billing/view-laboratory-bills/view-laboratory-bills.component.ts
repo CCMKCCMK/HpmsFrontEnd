@@ -11,7 +11,7 @@ import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants'
 import { Extension } from '@shared/extensions/extension';
 import { LabMedicalTests } from '../view-medical-tests/model/lab-medical-tests';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { LaboratoryBillPrintHelperService } from './services/laboratory-bill-print-helper.service';
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
@@ -51,7 +51,7 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   private _thermalPrintData: ThermalPrintData;
   constructor(
     private laboratoryBillsService: LaboratoryBillsService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private pdfHelperService: PdfHelperService,
@@ -209,7 +209,7 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   }
   private loadByDate() {
     this.queryFilterAttribute = QueryFilterAttribute.createdDate;
-    this.filterValue = this.fieldHelperService.formatDateValue(new Date());
+    this.filterValue = this.feildHelperService.formatDateValue(new Date());
     this.loadLaboratoryBill();
   }
   private setGrandTotal() {

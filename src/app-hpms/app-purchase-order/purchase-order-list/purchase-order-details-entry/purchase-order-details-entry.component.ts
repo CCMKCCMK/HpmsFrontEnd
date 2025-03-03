@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Extension } from '@shared/extensions/extension';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { DrugDosage } from 'app-hpms/app-billing/model/drug-dosage.model';
 import { DrugDosageService } from 'app-hpms/app-billing/services/drug-dosage.service';
 import { forkJoin, Subscription } from 'rxjs';
@@ -42,7 +42,7 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
   constructor(
     private medicineMasterService: MedicineMasterService,
     private drugDosageService: DrugDosageService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private purchaseOrderService: PurchaseOrderService,
     private snackBarService: SnackBarService,
@@ -158,9 +158,9 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     this.formGroup.controls.drugid.setValue(this.dataSource.drugid);
     this.formGroup.controls.drugname.setValue(this.dataSource?.drugname);
     this.formGroup.controls.batchno.setValue(this.dataSource?.batchno);
-    this.formGroup.controls.orderdate.setValue(this.fieldHelperService.formatDateValue(this.dataSource?.orderdate));
-    this.formGroup.controls.manufacturedate.setValue(this.fieldHelperService.formatDateValue(this.dataSource?.manufacturedate));
-    this.formGroup.controls.expirydate.setValue(this.fieldHelperService.formatDateValue(this.dataSource?.expirydate));
+    this.formGroup.controls.orderdate.setValue(this.feildHelperService.formatDateValue(this.dataSource?.orderdate));
+    this.formGroup.controls.manufacturedate.setValue(this.feildHelperService.formatDateValue(this.dataSource?.manufacturedate));
+    this.formGroup.controls.expirydate.setValue(this.feildHelperService.formatDateValue(this.dataSource?.expirydate));
     this.formGroup.controls.quantity.setValue(this.dataSource?.quantity);
     this.formGroup.controls.unitprice.setValue(this.dataSource?.unitprice);
     this.formGroup.controls.conversionfactor.setValue(this.dataSource?.conversionfactor);
@@ -223,8 +223,8 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     this.selectedRowItem = {
       medicineId: data?.drugid,
       drugDosage: data?.dosagepower,
-      expiryDate: this.fieldHelperService.formatDateValue(data?.expirydate),
-      manufactringDate: this.fieldHelperService.formatDateValue(data?.manufacturedate)
+      expiryDate: this.feildHelperService.formatDateValue(data?.expirydate),
+      manufactringDate: this.feildHelperService.formatDateValue(data?.manufacturedate)
     };
   }
 

@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { PrintAction } from '@reusables/printables/constants/print-action';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
@@ -41,7 +41,7 @@ export class PatientBillEditComponent implements OnInit {
   private _displayModal = false;
   constructor(
     private patientIntrimBillService: PatientIntrimBillService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private patientIntrimBillPrintService: PatientIntrimBillPrintService,
     private patientRegistrationService: PatientRegistrationService,
     private billEntityTypeConfigService: BillEntityTypeConfigService,
@@ -70,16 +70,15 @@ export class PatientBillEditComponent implements OnInit {
   onModalClose($event) {
     this._displayModal = false;
   }
-  deleteItem($index) {
-    if ($index > -1) {
-      const removeItemId = this.patientIntrimBills[$index]?.pbid;
+  deleteItem(item: PatientIntrimBill) {
+    if (item) {
       this.confirmDialogService
         .confirmDialog(GlobalMessageConstants.message.confirmation.deleteHeader, GlobalMessageConstants.message.confirmation.deleteMessage)
         .pipe(
           filter(value => value),
-          concatMap(() => this.patientIntrimBillService.delete(removeItemId))
+          concatMap(() => this.patientIntrimBillService.delete(item?.pbid))
         )
-        .subscribe(() => this.patientIntrimBills.splice($index, 1));
+        .subscribe(() => this.initilize());
     }
   }
   get displayModal(): boolean {
@@ -138,8 +137,8 @@ export class PatientBillEditComponent implements OnInit {
     if (!item) {
       this.patientIntrimBills.push(this.patientIntrimBill);
     }
-    const bookingDate = this.fieldHelperService.formatDateValue(item.bookingdate);
-    const currentAppointmentDate = this.fieldHelperService.formatDateValue(this._appointmentDate);
+    const bookingDate = this.feildHelperService.formatDateValue(item.bookingdate);
+    const currentAppointmentDate = this.feildHelperService.formatDateValue(this._appointmentDate);
     if (bookingDate === currentAppointmentDate) {
       if (item.quantity !== this.patientIntrimBill.quantity) {
         item.quantity += this.patientIntrimBill?.quantity;
@@ -162,6 +161,7 @@ export class PatientBillEditComponent implements OnInit {
       .subscribe();
   }
   private loadItemsOnInit() {
+    this.patientIntrimBills = [];
     return this.patientIntrimBillService.getAll(this._patientId, this._bookingId).pipe(
       tap(response => {
         if (response?.length > 0) {

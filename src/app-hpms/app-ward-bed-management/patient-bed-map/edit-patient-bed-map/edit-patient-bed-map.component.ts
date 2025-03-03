@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { FieldHelperService } from '@shared/services/field-helper.service';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { HospitalBedService } from 'app-hpms/app-ward-bed-management/bed/services/hospital-bed.service';
 import { HospitalBlockService } from 'app-hpms/app-ward-bed-management/hospital-block/services/hospital-block.service';
@@ -59,17 +59,17 @@ export class EditPatientBedMapComponent implements OnInit {
     private hospitalFloorService: HospitalFloorService,
     private hospitalWardService: HospitalWardService,
     private hospitalBedService: HospitalBedService,
-    private fieldHelperService: FieldHelperService,
+    private feildHelperService: FeildHelperService,
     private formBuilderService: HpmsFormBuilderService
   ) {}
 
   ngOnInit(): void {
-    this.admissionDateFieldConfig = this.fieldHelperService.dateControlConfig;
-    this.admissionDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
-    this.admissionDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(5);
-    this.dischDateFieldConfig = this.fieldHelperService.dateControlConfig;
-    this.dischDateFieldConfig.fieldMinDate = this.fieldHelperService.getDateRangeValue(0);
-    this.dischDateFieldConfig.fieldMaxDate = this.fieldHelperService.getDateRangeValue(30);
+    this.admissionDateFieldConfig = this.feildHelperService.dateControlConfig;
+    this.admissionDateFieldConfig.fieldMinDate = this.feildHelperService.getDateRangeValue(0);
+    this.admissionDateFieldConfig.fieldMaxDate = this.feildHelperService.getDateRangeValue(5);
+    this.dischDateFieldConfig = this.feildHelperService.dateControlConfig;
+    this.dischDateFieldConfig.fieldMinDate = this.feildHelperService.getDateRangeValue(0);
+    this.dischDateFieldConfig.fieldMaxDate = this.feildHelperService.getDateRangeValue(30);
     this.createForm();
     this.loadDefaults();
   }

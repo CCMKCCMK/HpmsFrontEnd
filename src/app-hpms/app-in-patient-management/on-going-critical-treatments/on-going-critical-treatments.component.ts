@@ -5,7 +5,6 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { concatMap, filter } from 'rxjs/operators';
 import { OnGoingCriticalTreatmentsService } from '../Services/on-going-critical-treatments.service';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { Extension } from '@shared/extensions/extension';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 
@@ -57,9 +56,7 @@ export class OnGoingCriticalTreatmentsComponent extends BaseFields implements On
   }
   private loadGrid() {
     this.allGridData = [];
-    this.onGoingCriticalTreatmentsService.getAll().subscribe(response => {
-      this.allGridData = Extension.isValidObject(response) ? response : undefined;
-    });
+    this.onGoingCriticalTreatmentsService?.getAll()?.subscribe(response => (this.allGridData = response));
   }
   openDialog(isNew): void {
     if (isNew) {

@@ -5,7 +5,7 @@
 </div>
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink id="link1" title="Booking Info"><clr-icon shape="timeline"></clr-icon></button>
+    <button clrTabLink id="link1" title="Booking Info"><clr-icon shape="eye"></clr-icon></button>
     <clr-tab-content *clrIfActive="true">
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
         <clr-accordion>
