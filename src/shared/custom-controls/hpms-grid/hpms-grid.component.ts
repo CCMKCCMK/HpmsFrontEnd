@@ -52,8 +52,15 @@ export class HpmsGridComponent implements OnInit {
     };
     this.gridRowSelect.emit(actionData);
   }
+  getColumnValue(data: any, columnField: string): any {
+    const displayValue = data[columnField] || '';
+    return displayValue;
+  }
   get dataSource(): any[] {
     return this._dataSource;
+  }
+  get hasContextMenus(): boolean {
+    return this.enableEditContextMenu || this.defaultContextMenus?.length > 0;
   }
   get hasGridData(): boolean {
     return this.dataSource?.length > 0;

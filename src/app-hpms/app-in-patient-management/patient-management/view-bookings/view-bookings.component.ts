@@ -56,6 +56,9 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
     this.loadDefaults();
     this.loadPatientBooking();
   }
+  get opOnlyFeature(): boolean {
+    return this.helperService?.appGeneralSettings?.opOnlyFeature;
+  }
   onGridRowSelect(selectedRow: any) {
     if (!selectedRow.action) {
       return;

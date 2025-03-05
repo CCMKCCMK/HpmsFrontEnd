@@ -12,5 +12,5 @@ export interface PatientIntrimBill {
   discountAmount?: number;
   paidAmount?: number;
   taxAmount?: number;
-  isPending?: boolean;
+  paymentStatus?: string;
 }

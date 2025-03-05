@@ -244,31 +244,31 @@
       <hpms-out-patient-schedule [bookingId]="0" [patientId]="patientId"></hpms-out-patient-schedule>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="patientId > 0">
+  <clr-tab *ngIf="!opOnlyFeature && patientId > 0">
     <button clrTabLink><clr-icon shape="building" title="In Patient Schedule"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-schedule [bookingId]="0" [patientId]="patientId"></hpms-in-patient-schedule>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="patientId > 0">
+  <clr-tab *ngIf="patientId > 0 && hasPharmacy">
     <button clrTabLink title="Medical Bills"><clr-icon shape="view-list"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-medical-bills [patientId]="patientId" [patientName]="patientName"> </hpms-view-medical-bills>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="patientId > 0">
+  <clr-tab *ngIf="patientId > 0 && hasLaboratory">
     <button clrTabLink><clr-icon shape="copy-to-clipboard" title="Laboratory Bills"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-laboratory-bills [patientId]="patientId" [patientName]="patientName"> </hpms-view-laboratory-bills>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="patientId > 0">
+  <clr-tab *ngIf="patientId > 0 && hasRadiology">
     <button clrTabLink><clr-icon shape="view-cards" title="Radiology Reports"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-radiology [patientId]="patientId"></hpms-in-patient-radiology>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="patientId > 0">
+  <clr-tab *ngIf="!opOnlyFeature && patientId > 0">
     <button clrTabLink><clr-icon shape="list" title="Admission(Ward & Bed)"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bed-map [patientId]="patientId" [loadByPatientId]="true"></hpms-patient-bed-map>

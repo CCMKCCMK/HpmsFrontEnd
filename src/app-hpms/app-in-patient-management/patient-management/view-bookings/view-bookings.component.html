@@ -37,7 +37,7 @@
       </hpms-grid>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab>
+  <clr-tab *ngIf="!opOnlyFeature">
     <button clrTabLink id="InPatient" (click)="tabClick(1)" title="In Patient"><clr-icon shape="building"></clr-icon></button>
     <clr-tab-content id="InPatientContent">
       <hpms-filter-items

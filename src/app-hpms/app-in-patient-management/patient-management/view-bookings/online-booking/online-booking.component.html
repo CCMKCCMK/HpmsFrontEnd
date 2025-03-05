@@ -265,13 +265,13 @@
       <hpms-patient-bill-edit [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate"> </hpms-patient-bill-edit>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="isBookingSaved">
+  <clr-tab *ngIf="isBookingSaved && hasPharmacy">
     <button clrTabLink title="Medical Bills"><clr-icon shape="view-list"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-medical-bills [fromBooking]="true" [patientName]="patientName" [patientId]="patientId"> </hpms-view-medical-bills>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="isBookingSaved">
+  <clr-tab *ngIf="isBookingSaved && hasLaboratory">
     <button clrTabLink><clr-icon shape="copy-to-clipboard" title="Laboratory Bills"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-view-laboratory-bills [fromBooking]="true" [patientId]="patientId" [patientName]="patientName"> </hpms-view-laboratory-bills>
@@ -302,7 +302,7 @@
       <hpms-in-patient-doctors-map [patientId]="patientId" [isDischarged]="dischargeBillGenerated"></hpms-in-patient-doctors-map>
     </clr-tab-content>
   </clr-tab>
-  <clr-tab *ngIf="inPatientSpecific">
+  <clr-tab *ngIf="inPatientSpecific && hasRadiology">
     <button clrTabLink><clr-icon shape="view-cards" title="Radiology Reports"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-radiology [patientId]="patientId" [isDischarged]="dischargeBillGenerated"></hpms-in-patient-radiology>

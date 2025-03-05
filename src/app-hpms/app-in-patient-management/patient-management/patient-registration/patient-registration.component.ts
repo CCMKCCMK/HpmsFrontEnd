@@ -100,6 +100,21 @@ export class PatientRegistrationComponent implements OnInit {
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }
+
+  get hasRadiology(): boolean {
+    return this.helperService?.appGeneralSettings?.hasRadiology;
+  }
+
+  get hasLaboratory(): boolean {
+    return this.helperService?.appGeneralSettings?.hasLaboratory;
+  }
+
+  get hasPharmacy(): boolean {
+    return this.helperService?.appGeneralSettings?.hasPharmacy;
+  }
+  get opOnlyFeature(): boolean {
+    return this.helperService?.appGeneralSettings?.opOnlyFeature;
+  }
   get idTypes() {
     const idTypes = Object.values(PatientIdTypes).filter(x => typeof x === 'string');
     return idTypes;

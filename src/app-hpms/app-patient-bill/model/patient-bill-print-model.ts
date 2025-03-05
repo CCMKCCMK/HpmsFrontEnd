@@ -9,4 +9,5 @@ export interface PatientBillPrintModel {
   billDate: string;
   billNumber?: string;
   data: PatientIntrimBill[];
+  paymentStatus?: string;
 }

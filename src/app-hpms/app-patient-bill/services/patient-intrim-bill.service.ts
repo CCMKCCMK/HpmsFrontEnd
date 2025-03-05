@@ -7,7 +7,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { PatientIntrimBill } from '../model/patient-intrim-bill.model';
-import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpdel';
+import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.model';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ExcelConfig } from '@shared/models/excel.config.model';

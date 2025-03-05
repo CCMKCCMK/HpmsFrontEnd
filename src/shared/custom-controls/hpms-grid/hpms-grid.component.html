@@ -8,12 +8,16 @@
     </div>
   </clr-dg-action-bar>
   <ng-container *ngIf="hasGridData">
-    <clr-dg-column *ngFor="let column of columns" [clrDgField]="column.name"> {{ column.displayName }}</clr-dg-column>
-    <clr-dg-column> Actions </clr-dg-column>
+    <clr-dg-column class="grid-col-width" *ngFor="let column of columns" [clrDgField]="column.name">
+      {{ column.displayName }}</clr-dg-column
+    >
+    <clr-dg-column *ngIf="hasContextMenus"> Actions </clr-dg-column>
 
     <clr-dg-row *clrDgItems="let data of dataSource">
-      <clr-dg-cell *ngFor="let column of columns">{{ data[column.name] | hpmsGridColumnFilter : column.type }} </clr-dg-cell>
-      <clr-dg-cell class="grid-action-column">
+      <clr-dg-cell class="grid-col-width" cl *ngFor="let column of columns"
+        >{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}
+      </clr-dg-cell>
+      <clr-dg-cell class="grid-action-column" *ngIf="hasContextMenus">
         <clr-button-group class="btn-sm btn-primary-outline">
           <clr-button
             [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-sm btn-primary-outline'"

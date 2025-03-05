@@ -7,7 +7,7 @@ import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { QueryFilterAttribute, RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
-import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.mpdel';
+import { PatientIntrimBillReport } from '../model/patient-intrim-bill-report.model';
 import { PatientIntrimBillService } from '../services/patient-intrim-bill.service';
 
 @Component({

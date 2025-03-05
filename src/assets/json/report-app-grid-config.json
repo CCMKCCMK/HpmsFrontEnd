@@ -262,6 +262,10 @@
     {
       "name": "paidAmount",
       "displayName": "Paid Amount"
+    },
+    {
+      "name": "paymentStatus",
+      "displayName": "Payment Status"
     }
   ],
   "patientDischargeBill": [

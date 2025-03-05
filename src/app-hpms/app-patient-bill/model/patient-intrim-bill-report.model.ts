@@ -7,4 +7,5 @@ export interface PatientIntrimBillReport {
   bookingdate: string | null;
   billdate: string | null;
   amount?: number;
+  paymentStatus?: string;
 }

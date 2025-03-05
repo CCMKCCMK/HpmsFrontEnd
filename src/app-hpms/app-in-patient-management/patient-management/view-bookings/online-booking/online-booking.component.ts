@@ -235,10 +235,22 @@ export class OnlineBookingComponent implements OnInit {
   get isDischarged(): boolean {
     return this.data?.bookingstatus === BookingStatus.Discharged;
   }
+
+  get hasRadiology(): boolean {
+    return this.helperService?.appGeneralSettings?.hasRadiology;
+  }
+
+  get hasLaboratory(): boolean {
+    return this.helperService?.appGeneralSettings?.hasLaboratory;
+  }
+
+  get hasPharmacy(): boolean {
+    return this.helperService?.appGeneralSettings?.hasPharmacy;
+  }
   //Ends Input for patient Intrim Bills
   //Disable tabs based on Patient Type and Bookign Id
   get inPatientSpecific(): boolean {
-    return this.isInPatient && this.data?.bookingid > 0;
+    return !this.helperService.appGeneralSettings?.opOnlyFeature && this.isInPatient && this.data?.bookingid > 0;
   }
   get disableSubmitButton() {
     return !this.isInPatient ? false : this.isDischarged;
