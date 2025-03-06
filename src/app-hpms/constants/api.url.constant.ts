@@ -506,6 +506,7 @@ export const ApiUrl = {
     OutPatientSchedule: {
       save: 'outPatientSchedule/save',
       get: 'outPatientSchedule/get/',
+      notifyOpSchedule: 'outPatientSchedule/notifyOpSchedule?date=',
       all: 'outPatientSchedule/all',
       delete: 'outPatientSchedule/delete/'
     },

@@ -6,6 +6,7 @@ import { forkJoin } from 'rxjs';
 import { FeildHelperService } from '@shared/services/feild-helper.service';
 import { PieChartConfig } from '@shared/app-chart/model/pie-chart-config.model';
 import { ColumnChartConfig } from '@shared/app-chart/model/column-chart-config.model';
+import { HelperService } from '@shared/services/helper.service';
 
 @Component({
   selector: 'hpms-hpms-dashboard-view',
@@ -24,14 +25,21 @@ export class HpmsDashboardViewComponent implements OnInit {
   private _loadWidgets = false;
   private _patientCategoryChartConfig: PieChartConfig;
   private _registerPatientChartConfig: ColumnChartConfig;
-  constructor(private dashboardService: DashboardService, private feildHelperService: FeildHelperService) {}
+  constructor(
+    private helperService: HelperService,
+    private dashboardService: DashboardService,
+    private feildHelperService: FeildHelperService
+  ) {}
 
   ngOnInit(): void {
     this.filterDate = this.feildHelperService.formatDateValueToEst(new Date(), 'MM-DD-yyyy');
     this.loadDashboardWidget();
   }
   get loadWidgets(): boolean {
-    return this._loadWidgets;
+    return this._loadWidgets && !this.opOnlyFeature;
+  }
+  get opOnlyFeature(): boolean {
+    return this.helperService.appGeneralSettings?.opOnlyFeature;
   }
   dateFilterChange($event) {
     this.filterDate = this.feildHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');

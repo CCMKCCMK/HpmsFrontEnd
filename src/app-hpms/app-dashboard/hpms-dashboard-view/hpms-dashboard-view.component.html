@@ -1,139 +1,134 @@
 <div class="clr-row">
-    <div class="clr-col-md-2"><strong>My Dashboard</strong></div>
-    <div class="clr-col-md-10">
-        <hpms-custom-date-picker class=" pull-right" [isRequired]="true" [placeholder]="'Filter By Date'"
-            [selectedDate]="filterDate" (dateChange)="dateFilterChange($event)">
-        </hpms-custom-date-picker>
-    </div>
+  <div class="clr-col-md-2"><strong>My Dashboard</strong></div>
+  <div class="clr-col-md-10">
+    <hpms-custom-date-picker
+      class="pull-right"
+      [isRequired]="true"
+      [placeholder]="'Filter By Date'"
+      [selectedDate]="filterDate"
+      (dateChange)="dateFilterChange($event)"
+    >
+    </hpms-custom-date-picker>
+  </div>
 </div>
 
 <div class="clr-row" *ngIf="loadWidgets">
-    <div class="clr-col-md-8">
-        <div class="clr-row">
-            <div class="clr-col-md-12">
-                <div class="custom_card bg-c-blue order-card">
-                    <div class="card-block">
-                        <h6 class="m-b-20"><strong>Welcome Doctors,</strong></h6>
-                        <h2 class="text-right"><i class="fa fa-user-md f-left"></i><span>
-                                Today We have {{inPatients.length}} In Patients and {{outPatients.length}} Out Patients
-                            </span></h2>
-                    </div>
-                </div>
-            </div>
+  <div class="clr-col-md-8">
+    <div class="clr-row">
+      <div class="clr-col-md-12">
+        <div class="custom_card bg-c-blue order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><strong>Welcome Doctors,</strong></h6>
+            <h2 class="text-right">
+              <i class="fa fa-user-md f-left"></i
+              ><span> Today We have {{ inPatients.length }} In Patients and {{ outPatients.length }} Out Patients </span>
+            </h2>
+          </div>
         </div>
-        <div class="clr-row">
-            <div class="clr-col-md-4 clr-col-xl-4">
-                <div class="custom_card bg-c-blue order-card">
-                    <div class="card-block">
-                        <h6 class="m-b-20">OG Patient</h6>
-                        <h2 class="text-right"><i class="fa fa-female f-left"></i><span>{{ogPatientCount}}</span>
-                        </h2>
-                        <!-- <p class="m-b-0">Completed Orders<span class="f-right">351</span></p> -->
-                    </div>
-                </div>
-            </div>
-            <div class="clr-col-md-4 clr-col-xl-4">
-                <div class="custom_card bg-c-green order-card">
-                    <div class="card-block">
-                        <h6 class="m-b-20">Patient Catogory Chart</h6>
-                        <h2 class="text-right"><i class="fa fa-pie-chart f-left"></i></h2>
-                        <hpms-pie-chart *ngIf="hasPieChart;else no_Records"
-                            [config]="patientCategoryChartConfig"></hpms-pie-chart>
-                    </div>
-                </div>
-            </div>
-            <div class="clr-col-md-4 clr-col-xl-4">
-                <div class="custom_card bg-c-yellow order-card">
-                    <div class="card-block">
-                        <h6 class="m-b-20">Registered Patient</h6>
-                        <h2 class="text-right"><i class="fa fa-line-chart f-left"></i></h2>
-                        <hpms-column-chart *ngIf="hasColumnChart;else no_Records"
-                            [config]="registerPatientChartConfig"></hpms-column-chart>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="clr-row">
-            <div class="clr-col-md-12">
-                <div class="custom_card bg-c-green order-card">
-                    <div class="card-block">
-                        <h6 class="m-b-20"> <i class="fa fa-user-circle-o f-left"></i><span>Out Patients</span></h6>
-                        <div class="list-wrapper" *ngIf="outPatients.length>0;else no_Records">
-                            <article class="leaderboard">
-                                <header>
-
-                                    <h1 class="leaderboard__title"><span class="leaderboard__title--top">Out Patients
-                                        </span></h1>
-                                </header>
-
-                                <main class="leaderboard__profiles">
-                                    <article class="leaderboard__profile" *ngFor="let item of outPatients">
-                                        <span class="leaderboard__picture"><i
-                                                class="fa fa-user f-left font_img"></i></span>
-
-                                        <span class="leaderboard__name">{{item.patientName}}</span>
-                                        <span class="leaderboard__value">{{item.consultingroom}} -
-                                            ({{item.patientToken }})- ({{item.doctortoconsult}}) </span>
-                                    </article>
-
-
-                                </main>
-                            </article>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
-    <div class="clr-col-md-4">
-        <div class="clr-row">
-            <div class="clr-col-md-12">
-                <div class="custom_card bg-c-yellow order-card">
-                    <div class="card-block">
-                        <h6 class="m-b-20">Ward & Beds</h6>
-                        <h2 class="text-right">Available Beds <i
-                                class="fa fa-bed f-left"></i><span>{{availableBedInfo.count}}</span>
-                        </h2>
-                    </div>
-                </div>
-            </div>
+    <div class="clr-row">
+      <div class="clr-col-md-4 clr-col-xl-4">
+        <div class="custom_card bg-c-blue order-card">
+          <div class="card-block">
+            <h6 class="m-b-20">OG Patient</h6>
+            <h2 class="text-right">
+              <i class="fa fa-female f-left"></i><span>{{ ogPatientCount }}</span>
+            </h2>
+            <!-- <p class="m-b-0">Completed Orders<span class="f-right">351</span></p> -->
+          </div>
         </div>
-        <div class="clr-row">
-            <div class="clr-col-md-12">
-                <div class="custom_card bg-c-green order-card" style="height: 145%;">
-                    <div class="card-block">
-                        <h6 class="m-b-20"><i class="fa fa-user-plus f-left"></i><span>In Patients</span></h6>
-                        <div class="list-wrapper" *ngIf="inPatients.length>0;else no_Records">
-                            <article class="leaderboard">
-                                <header>
-
-                                    <h1 class="leaderboard__title"><span class="leaderboard__title--top">In Patients
-                                        </span></h1>
-                                </header>
-
-                                <main class="leaderboard__profiles">
-                                    <article class="leaderboard__profile" *ngFor="let item of inPatients">
-                                        <span class="leaderboard__picture"><i
-                                                class="fa fa-user f-left font_img"></i></span>
-
-                                        <span class="leaderboard__name">{{item.patientName}}</span>
-                                        <span class="leaderboard__value">{{item.consultingroom}} -
-                                            ({{item.appointmentdate |hpmsDatePipe }})- ({{item.doctortoconsult}})
-                                        </span>
-                                    </article>
-                                </main>
-                            </article>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div class="clr-col-md-4 clr-col-xl-4">
+        <div class="custom_card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20">Patient Catogory Chart</h6>
+            <h2 class="text-right"><i class="fa fa-pie-chart f-left"></i></h2>
+            <hpms-pie-chart *ngIf="hasPieChart; else no_Records" [config]="patientCategoryChartConfig"></hpms-pie-chart>
+          </div>
         </div>
+      </div>
+      <div class="clr-col-md-4 clr-col-xl-4">
+        <div class="custom_card bg-c-yellow order-card">
+          <div class="card-block">
+            <h6 class="m-b-20">Registered Patient</h6>
+            <h2 class="text-right"><i class="fa fa-line-chart f-left"></i></h2>
+            <hpms-column-chart *ngIf="hasColumnChart; else no_Records" [config]="registerPatientChartConfig"></hpms-column-chart>
+          </div>
+        </div>
+      </div>
     </div>
+    <div class="clr-row">
+      <div class="clr-col-md-12">
+        <div class="custom_card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><i class="fa fa-user-circle-o f-left"></i><span>Out Patients</span></h6>
+            <div class="list-wrapper" *ngIf="outPatients.length > 0; else no_Records">
+              <article class="leaderboard">
+                <header>
+                  <h1 class="leaderboard__title"><span class="leaderboard__title--top">Out Patients </span></h1>
+                </header>
+
+                <main class="leaderboard__profiles">
+                  <article class="leaderboard__profile" *ngFor="let item of outPatients">
+                    <span class="leaderboard__picture"><i class="fa fa-user f-left font_img"></i></span>
+
+                    <span class="leaderboard__name">{{ item.patientName }}</span>
+                    <span class="leaderboard__value"
+                      >{{ item.consultingroom }} - ({{ item.patientToken }})- ({{ item.doctortoconsult }})
+                    </span>
+                  </article>
+                </main>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="clr-col-md-4">
+    <div class="clr-row">
+      <div class="clr-col-md-12">
+        <div class="custom_card bg-c-yellow order-card">
+          <div class="card-block">
+            <h6 class="m-b-20">Ward & Beds</h6>
+            <h2 class="text-right">
+              Available Beds <i class="fa fa-bed f-left"></i><span>{{ availableBedInfo.count }}</span>
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="clr-row">
+      <div class="clr-col-md-12">
+        <div class="custom_card bg-c-green order-card" style="height: 145%">
+          <div class="card-block">
+            <h6 class="m-b-20"><i class="fa fa-user-plus f-left"></i><span>In Patients</span></h6>
+            <div class="list-wrapper" *ngIf="inPatients.length > 0; else no_Records">
+              <article class="leaderboard">
+                <header>
+                  <h1 class="leaderboard__title"><span class="leaderboard__title--top">In Patients </span></h1>
+                </header>
+
+                <main class="leaderboard__profiles">
+                  <article class="leaderboard__profile" *ngFor="let item of inPatients">
+                    <span class="leaderboard__picture"><i class="fa fa-user f-left font_img"></i></span>
+
+                    <span class="leaderboard__name">{{ item.patientName }}</span>
+                    <span class="leaderboard__value"
+                      >{{ item.consultingroom }} - ({{ item.appointmentdate | hpmsDatePipe }})- ({{ item.doctortoconsult }})
+                    </span>
+                  </article>
+                </main>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
+<hpms-op-clinic-dashboard *ngIf="opOnlyFeature" [filterDate]="filterDate"></hpms-op-clinic-dashboard>
 <ng-template #no_Records>
-    <div style="font-weight: bolder;">
-        No Records Found
-    </div>
+  <div style="font-weight: bolder">No Records Found</div>
 </ng-template>

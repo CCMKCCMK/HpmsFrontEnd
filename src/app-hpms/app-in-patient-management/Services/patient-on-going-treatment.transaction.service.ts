@@ -3,11 +3,11 @@ import { Observable, Subject } from 'rxjs';
 
 @Injectable()
 export class PatientOGoinGTreatmentTransactionService {
-  private _saveCritialIllness = new Subject<boolean>();
-  get saveCritialIllness(): Observable<boolean> {
+  private _saveCritialIllness = new Subject<number>();
+  get saveCritialIllness(): Observable<number> {
     return this._saveCritialIllness.asObservable();
   }
-  save(value: boolean) {
+  save(value: number) {
     this._saveCritialIllness.next(value);
   }
 }

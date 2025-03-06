@@ -18,6 +18,7 @@ import { CustomControlValueAccessor } from '../custom-control-value-accessor';
 })
 export class CustomDatePickerComponent extends CustomControlValueAccessor implements OnInit {
   @Input() isRequired: boolean = false;
+  @Input() rowIndex: number;
   @Input() set selectedDate(value: any) {
     if (value && value !== this.tempSelected) {
       this._selectedDate = Extension.ToNativeDate(value);
@@ -30,6 +31,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
   @Input() disableDate: boolean;
   @Input() alloWTimeStamp: boolean = true;
   @Output() dateChange = new EventEmitter();
+  @Output() rowIndexDateChange = new EventEmitter();
   selectedIstDate: any;
   private _selectedDate: any;
   private tempSelected: any;
@@ -52,6 +54,7 @@ export class CustomDatePickerComponent extends CustomControlValueAccessor implem
     }
     this.tempSelected = `${convertedDate}`;
     this.dateChange.emit(convertedDate);
+    this.rowIndexDateChange.emit({ rowIndex: this.rowIndex, value: convertedDate });
     this.updateSelectedIstDate(convertedDate);
   }
   get dateFormat() {

@@ -6,7 +6,7 @@
   <div class="clr-col-md-2">
     <strong>{{ subTotal | number : '1.2-2' }}</strong>
   </div>
-  <div class="clr-col-md-8">
+  <div class="clr-col-md-8" *ngIf="enableEdit">
     <button type="button" class="btn btn-primary-outline pull-right action-add-button" (click)="addItem()">
       <clr-icon shape="plus"></clr-icon> Add
     </button>
@@ -23,7 +23,10 @@
 </div>
 <hr />
 <div class="clr-row">
-  <div class="clr-col-md-2">
+  <div class="clr-col-md-1">
+    <strong>Date</strong>
+  </div>
+  <div class="clr-col-md-1">
     <strong>Item</strong>
   </div>
   <div class="clr-col-md-1">
@@ -41,13 +44,16 @@
   <div class="clr-col-md-1">
     <strong>Paid Amount</strong>
   </div>
-  <div class="clr-col-md-2">
+  <div class="clr-col-md-2" *ngIf="enableEdit">
     <strong>Action</strong>
   </div>
 </div>
 <hr />
 <div class="clr-row" *ngFor="let item of patientIntrimBills; let idx = index">
-  <div class="clr-col-md-2">
+  <div class="clr-col-md-1">
+    <strong> {{ item.bookingdate | hpmsDatePipe }}</strong>
+  </div>
+  <div class="clr-col-md-1">
     <strong> {{ item.entitytype }}</strong>
   </div>
   <div class="clr-col-md-1">
@@ -65,7 +71,7 @@
   <div class="clr-col-md-1">
     <strong> {{ item.paidAmount | number : '1.2-2' }}</strong>
   </div>
-  <div class="clr-col-md-2">
+  <div class="clr-col-md-2" *ngIf="enableEdit">
     <button
       type="button"
       class="btn btn-sm btn-primary-outline action-detail-row-button"

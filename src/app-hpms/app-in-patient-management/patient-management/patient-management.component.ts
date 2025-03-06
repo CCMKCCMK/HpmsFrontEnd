@@ -174,15 +174,13 @@ export class PatientManagementComponent extends BaseFields implements OnInit {
     }
   }
   private loadDefaults() {
-    this.contextMenuItems = this.hpmsContextMenuService.PatientRegistration;
+    const cntxtMenu = this.hpmsContextMenuService.PatientRegistration;
+    this.contextMenuItems = this.helperService.appGeneralSettings?.opOnlyFeature
+      ? cntxtMenu?.filter(x => x.id !== ContextMenuConstants.Ids.InPatientBooking)
+      : cntxtMenu;
     this.searchList = SearchListPatinet;
     this.defineGridConfig();
     this.loadPatientRegistration();
-  }
-  private openModal(modalId: string) {
-    setTimeout(() => {
-      this._modalId = modalId;
-    }, 300);
   }
   private subscribeQrScannerResult() {
     this.qrScannerService

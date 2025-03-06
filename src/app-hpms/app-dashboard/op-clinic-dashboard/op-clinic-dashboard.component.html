@@ -1,0 +1,16 @@
+<ng-container *ngFor="let tile of tileList; let i = index">
+  <div class="clr-row" *ngIf="i % 4 === 0">
+    <div class="clr-col-md-10" *ngFor="let tile of tileList.slice(i, i + 4)">
+      <div class="info-tile tile-sky" href="#">
+        <div class="tile-heading" (click)="openPatientDetails(tile)">
+          <div class="pull-left">{{ tile.patientName }}</div>
+        </div>
+        <div class="tile-body">
+          <div class="pull-left"><i class="fa fa-eye"></i></div>
+          <div class="pull-right" (click)="openBookingDetails(tile)"></div>
+          >{{ tile.nextVisit | hpmsDatePipe }}
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>

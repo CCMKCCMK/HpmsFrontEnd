@@ -8,7 +8,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 import { HpmsDashboardViewComponent } from './hpms-dashboard-view/hpms-dashboard-view.component';
 import { AppChartModule } from '@shared/app-chart/app-chart.module';
-const componentDec = [DashboardWidgetComponent, HpmsDashboardViewComponent, DashboardViewComponent];
+import { OpClinicDashboardComponent } from './op-clinic-dashboard/op-clinic-dashboard.component';
+const componentDec = [DashboardWidgetComponent, HpmsDashboardViewComponent, DashboardViewComponent, OpClinicDashboardComponent];
 @NgModule({
   declarations: componentDec,
   exports: componentDec,

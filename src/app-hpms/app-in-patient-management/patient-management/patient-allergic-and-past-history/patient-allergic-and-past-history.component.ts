@@ -35,8 +35,8 @@ export class PatientAllergicAndPastHistoryComponent implements OnInit {
   ngOnInit(): void {
     this.patientOGoinGTreatmentTransactionService.saveCritialIllness
       .pipe(
-        filter(x => x),
-        concatMap(() => this.savePatientIlleness())
+        filter(x => x > 0),
+        concatMap(patientId => this.savePatientIlleness(patientId))
       )
       .subscribe();
   }
@@ -55,8 +55,10 @@ export class PatientAllergicAndPastHistoryComponent implements OnInit {
   onModalClose($event) {
     this.displayModal = false;
   }
-  treatmentFrom($event) {
-    debugger;
+  rowIndexDateChange($event) {
+    if ($event && this.allIllnessByPatient?.length > 0) {
+      this.allIllnessByPatient[$event?.rowIndex].treatmentFrom = $event?.value;
+    }
   }
 
   private init(): void {
@@ -113,8 +115,10 @@ export class PatientAllergicAndPastHistoryComponent implements OnInit {
       });
     }
   }
-  private savePatientIlleness() {
-    const saveNewIllness = this.allIllnessByPatient?.filter(x => x?.id === 0);
+  private savePatientIlleness(patientId: number) {
+    this.patientId = patientId;
+    const saveNewIllness = this.allIllnessByPatient?.filter(x => x?.id === 0 && x.isActive);
+    saveNewIllness?.forEach(x => (x.patientId = patientId));
     return from(saveNewIllness).pipe(
       concatMap((postModel: PatientOnGoingTreatments) => this.patientOnGoingTreatmentsService.save(postModel))
     );

@@ -3,9 +3,11 @@
 }
 .filter-button {
   margin-left: 1rem;
+  float: right;
 }
 .search-bg {
-  width: 100%;
+  border-radius: 10px 10px 10px 10px;
+  width: 98%;
   margin-left: 1px;
   border-color: #eee;
   background-color: #eee;

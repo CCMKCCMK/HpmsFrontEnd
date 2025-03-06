@@ -27,7 +27,6 @@ export class PatientBillEditComponent implements OnInit {
   }
   @Input() set bookingId(value: number) {
     this._bookingId = value;
-    this.initilize();
   }
   @Input() set appointmentDate(value: any) {
     this._appointmentDate = value;
@@ -50,7 +49,9 @@ export class PatientBillEditComponent implements OnInit {
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.patientIntrimReport);
   }
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.initilize();
+  }
   addItem() {
     this.patientIntrimBill = <PatientIntrimBill>{};
     this._displayModal = true;
@@ -66,6 +67,9 @@ export class PatientBillEditComponent implements OnInit {
       this._displayModal = false;
       this.updateRowItem();
     }
+  }
+  get enableEdit(): boolean {
+    return this._bookingId > 0 && this._appointmentDate && this.patientId > 0;
   }
   onModalClose($event) {
     this._displayModal = false;
@@ -162,7 +166,7 @@ export class PatientBillEditComponent implements OnInit {
   }
   private loadItemsOnInit() {
     this.patientIntrimBills = [];
-    return this.patientIntrimBillService.getAll(this._patientId, this._bookingId).pipe(
+    return this.patientIntrimBillService.getAll(this._patientId, this._bookingId || 0).pipe(
       tap(response => {
         if (response?.length > 0) {
           this.patientIntrimBills = response;

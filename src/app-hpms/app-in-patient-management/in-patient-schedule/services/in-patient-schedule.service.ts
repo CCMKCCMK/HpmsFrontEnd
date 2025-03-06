@@ -8,6 +8,7 @@ import { Observable, of } from 'rxjs';
 import { InPatientSchedule } from 'app-hpms/app-in-patient-management/model/in-patient-schedule.model';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
+import { NotifyOutPatientSchedule } from 'app-hpms/app-in-patient-management/model/notify-out-patient-schedule';
 @Injectable({ providedIn: 'root' })
 export class InPatientScheduleService {
   private _data: InPatientSchedule;

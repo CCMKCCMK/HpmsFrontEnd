@@ -239,6 +239,12 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0">
+    <button clrTabLink title="Patient Bills"><clr-icon shape="view-columns"></clr-icon></button>
+    <clr-tab-content *clrIfActive>
+      <hpms-patient-bill-edit [patientId]="patientId"> </hpms-patient-bill-edit>
+    </clr-tab-content>
+  </clr-tab>
+  <clr-tab *ngIf="patientId > 0">
     <button clrTabLink><clr-icon shape="users" title="Out Patient Schedule"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-out-patient-schedule [bookingId]="0" [patientId]="patientId"></hpms-out-patient-schedule>
@@ -275,3 +281,35 @@
     </clr-tab-content>
   </clr-tab>
 </clr-tabs>
+<hpms-sliding-modal
+  [displayModal]="displayBookingRedirectionAlert"
+  [modalId]="'displayBookingRedirectionAlert'"
+  [modalTitle]="''"
+  [cancelText]="'Close'"
+  [modalSize]="'md'"
+>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <ul class="clr-timeline">
+        <li class="clr-timeline-step disabled">
+          <div class="clr-timeline-step-header">1</div>
+          <cds-icon role="img" shape="circle" aria-label="Not started"></cds-icon>
+          <div class="clr-timeline-step-body">
+            <span class="clr-timeline-step-title">Patient Registration Completed for {{ data.patientname }}</span>
+            <span class="clr-timeline-step-description">Procced to appointment booking.</span>
+          </div>
+        </li>
+        <li class="clr-timeline-step">
+          <div class="clr-timeline-step-header">2</div>
+          <cds-icon role="img" shape="dot-circle" aria-label="Current"></cds-icon>
+          <div class="clr-timeline-step-body">
+            <span class="clr-timeline-step-title">Appointment Booking For {{ data.patientname }}</span>
+            <span class="clr-timeline-step-description">
+              You will be redirected to new appointment booking after patient registeration.
+            </span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</hpms-sliding-modal>

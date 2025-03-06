@@ -13,7 +13,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let item of allIllnessByPatient">
+          <tr *ngFor="let item of allIllnessByPatient; let idx = index">
             <td class="left">
               {{ item.treatmentName }}
               <clr-toggle-wrapper>
@@ -22,18 +22,19 @@
             </td>
             <td class="left">
               <hpms-custom-date-picker
+                [rowIndex]="idx"
                 [max]="maxDate"
                 [alloWTimeStamp]="false"
                 [selectedDate]="item.treatmentFrom"
                 [placeholder]="'Treatment From'"
-                (dateChange)="treatmentFrom($event)"
+                (rowIndexDateChange)="rowIndexDateChange($event)"
               >
               </hpms-custom-date-picker>
             </td>
             <td class="left">
-              <button (click)="delete(item)" class="btn btn-icon btn-primary" title="Delete" [disabled]="item.id === 0 ? true : null">
+              <span (click)="delete(item)" class="btn btn-icon btn-primary" title="Delete" [disabled]="item.id === 0 ? true : null">
                 <clr-icon shape="trash"></clr-icon>
-              </button>
+              </span>
             </td>
           </tr>
         </tbody>

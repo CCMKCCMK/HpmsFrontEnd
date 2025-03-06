@@ -260,7 +260,7 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="isBookingSaved">
-    <button clrTabLink title="Patient Bills"><clr-icon shape="details"></clr-icon></button>
+    <button clrTabLink title="Patient Bills"><clr-icon shape="view-columns"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bill-edit [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate"> </hpms-patient-bill-edit>
     </clr-tab-content>

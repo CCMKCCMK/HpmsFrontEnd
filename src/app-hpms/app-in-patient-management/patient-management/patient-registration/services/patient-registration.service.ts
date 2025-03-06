@@ -31,6 +31,7 @@ export class PatientRegistrationService extends DataCacheHelper {
         this.snackBarService.successNotification('Patient', PatientRegistrationConstants.message.success.PatientRegistrationMessage);
       }),
       map(() => {
+        this._patientSaveResponse.patientId = this._patientId;
         return this._patientSaveResponse;
       }),
       catchError(err => {
@@ -108,6 +109,9 @@ export class PatientRegistrationService extends DataCacheHelper {
   }
   private savePatientToIdentityMembership(data: PatientRegistration) {
     this.updatePatientDropdownOnSave(data);
+    if (!this.helperService.appGeneralSettings?.allowPatientLogin) {
+      return of({});
+    }
     this._patientSaveResponse.patientId = this._patientId;
     this._patientSaveResponse.userMembershipLogin = this.helperService.getPatientLoginCredentials(this._patientId, data.patientname);
     const userRegistration: UserRegistration = {
@@ -128,6 +132,9 @@ export class PatientRegistrationService extends DataCacheHelper {
     );
   }
   private updateMembershipRole() {
+    if (!this.helperService.appGeneralSettings?.allowPatientLogin) {
+      return of({});
+    }
     const roleData: UserRoleMapping = {
       userId: null,
       userEmail: this._patientSaveResponse.userMembershipLogin?.username,

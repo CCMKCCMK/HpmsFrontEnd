@@ -8,6 +8,7 @@ import { Observable, of } from 'rxjs';
 import { AdminDashboardService } from 'app-hpms/app-admin/services/admin-dashboard.service';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { OutPatientSchedule } from '../model/out-patient-schedule.model';
+import { NotifyOutPatientSchedule } from 'app-hpms/app-in-patient-management/model/notify-out-patient-schedule';
 @Injectable()
 export class OutPatientScheduleService {
   private _data: OutPatientSchedule;
@@ -31,6 +32,15 @@ export class OutPatientScheduleService {
   getAll(patientId: number, bookingId: number): Observable<OutPatientSchedule[]> {
     const url = `${ApiUrl.InPatient.OutPatientSchedule.all}/${patientId}/${bookingId}`;
     return this.baseService.get<OutPatientSchedule[]>(url).pipe(
+      catchError(err => {
+        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
+      })
+    );
+  }
+
+  getAllOutPatientForDashboard(date: string, filterRange: number): Observable<NotifyOutPatientSchedule[]> {
+    const url = `${ApiUrl.InPatient.OutPatientSchedule.notifyOpSchedule}${date}&filterRange=${filterRange?.toString()}`;
+    return this.baseService.get<NotifyOutPatientSchedule[]>(url).pipe(
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
       })

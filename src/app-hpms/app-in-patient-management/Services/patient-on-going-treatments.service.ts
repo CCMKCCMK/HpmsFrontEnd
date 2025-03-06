@@ -12,14 +12,7 @@ import { PatientOnGoingTreatments } from '../model/patient-on-going-treatments.m
 export class PatientOnGoingTreatmentsService {
   constructor(private baseService: BaseService, private snackBarService: SnackBarService, private helperService: HelperService) {}
   save(data: PatientOnGoingTreatments) {
-    return this.baseService.post(ApiUrl.PatientManagement.PatientOnGoingTreatments.save, data).pipe(
-      map(() => {
-        this.snackBarService.successNotification('', GlobalMessageConstants.message.success.saveSuccessFull);
-      }),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.saveError);
-      })
-    );
+    return this.baseService.post(ApiUrl.PatientManagement.PatientOnGoingTreatments.save, data);
   }
   getAllByPatientId(patientId: number): Observable<PatientOnGoingTreatments[]> {
     return this.baseService
@@ -42,11 +35,7 @@ export class PatientOnGoingTreatmentsService {
       return of(<PatientOnGoingTreatments>{});
     }
     const url = ApiUrl.PatientManagement.PatientOnGoingTreatments.get + id;
-    return this.baseService.get<PatientOnGoingTreatments>(url).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
-      })
-    );
+    return this.baseService.get<PatientOnGoingTreatments>(url);
   }
   delete(id) {
     const url = ApiUrl.PatientManagement.PatientOnGoingTreatments.delete + id;

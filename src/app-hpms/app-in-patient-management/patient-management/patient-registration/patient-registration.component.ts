@@ -34,6 +34,8 @@ export class PatientRegistrationComponent implements OnInit {
   selectedIdType: any;
   idTypesMapping = PatientIdTypes;
   data: PatientRegistration = <PatientRegistration>{};
+  isNewPatientRegistration: boolean;
+  displayBookingRedirectionAlert: boolean = false;
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
@@ -51,7 +53,9 @@ export class PatientRegistrationComponent implements OnInit {
 
   ngOnInit() {
     this.createForm();
+    this.displayBookingRedirectionAlert = false;
     const id = parseInt(this.activatedRoute.snapshot.paramMap.get('patientId'));
+    this.isNewPatientRegistration = id === 0;
     this.patientRegistrationService.get(id).subscribe(data => {
       this.data = data;
       this.loadDefaults();
@@ -74,7 +78,6 @@ export class PatientRegistrationComponent implements OnInit {
     this.formGroup.controls['idProof'].setValue(this.data?.idProof);
     this.selectedIdType = this.idTypes[this.data?.idType];
     this.formGroup.controls['idType'].setValue(this.selectedIdType);
-    this.formGroup.controls['allergicNotes'].setValue(this.data?.allergicNotes);
     this.formGroup.controls['profession'].setValue(this.data?.profession);
     this.formGroup.controls['referedBy'].setValue(this.data?.referedBy);
     this.formGroup.controls['familyPhysician'].setValue(this.data?.familyPhysician);
@@ -138,7 +141,17 @@ export class PatientRegistrationComponent implements OnInit {
         this.data.patientPassword = res?.userMembershipLogin?.password;
         this.setPatientLoginCredentails(res?.userMembershipLogin?.username, res?.userMembershipLogin?.password);
       }
-      this.patientOGoinGTreatmentTransactionService.save(true);
+
+      this.patientOGoinGTreatmentTransactionService.save(res?.patientId);
+      if (this.isNewPatientRegistration) {
+        const bookingId = 0,
+          isInPatient = false;
+        this.displayBookingRedirectionAlert = true;
+        setTimeout(() => {
+          this.helperService.redirectToRouteWithParam(['layout/patientHome/patientBooking', bookingId, isInPatient]);
+        }, 1200);
+        return;
+      }
       this.closeEdit.emit(false);
     });
   }
