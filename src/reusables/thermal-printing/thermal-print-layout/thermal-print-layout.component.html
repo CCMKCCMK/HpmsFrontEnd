@@ -1,65 +1,91 @@
 <div class="thermal-print" #thermalprint id="thermalprint">
-    <img src="../../../assets/img/client-logo/logo.png" alt="Logo" />
-    <p style="margin: 0;border-top: 1px solid;border-bottom: 1px solid;max-width: 19rem;font-size: 1rem">
-        <ng-container *ngIf="dataSource.header.title">
-            <h5 style="margin: 0;">{{dataSource.header.title}}</h5>
-        </ng-container>
-        <ng-container *ngIf="dataSource.header.title2">{{dataSource.header.title2}}</ng-container>
-        <span *ngIf="dataSource.header.address"
-            style="display:block;width: 12rem;"><i>{{dataSource.header.address}}</i></span>
-        <ng-container *ngIf="dataSource.header.pincode"><br />
-            <i>{{dataSource.header.pincode}}</i></ng-container>
-        <ng-container *ngIf="dataSource.header.phone"><strong>{{dataSource.header.phone}}</strong></ng-container>
-        <ng-container *ngIf="dataSource.header.email"><br /><strong>{{dataSource.header.email}}</strong></ng-container>
-        <ng-container *ngIf="dataSource.header.gst"><br /><strong>GST # :
-                {{dataSource.header.gst}}</strong></ng-container>
-    </p>
-    <p style="margin: 0;border-top: 1px solid;border-bottom: 1px solid;max-width: 19rem;font-size: 1rem;">
-        <ng-container *ngIf="dataSource.thermalPrintBillDetails.name">
-            Name:<strong>{{dataSource.thermalPrintBillDetails.name}}</strong>
-        </ng-container>
-        <ng-container *ngIf="dataSource.thermalPrintBillDetails.contact"><br />Contact:
-            <strong>{{dataSource.thermalPrintBillDetails.contact}}</strong></ng-container>
+  <p style="margin: 0; border-top: 1px solid; border-bottom: 1px solid; max-width: 19rem; font-size: 1rem">
+    <ng-container *ngIf="dataSource.header.title">
+      <h5 style="margin: 0">{{ dataSource.header.title }}</h5>
+    </ng-container>
+    <ng-container *ngIf="dataSource.header.title2">{{ dataSource.header.title2 }}</ng-container>
+    <span *ngIf="dataSource.header.address" style="display: block; width: 12rem"
+      ><i>{{ dataSource.header.address }}</i></span
+    >
+    <ng-container *ngIf="dataSource.header.pincode"
+      ><br />
+      <i>{{ dataSource.header.pincode }}</i></ng-container
+    >
+    <ng-container *ngIf="dataSource.header.phone"
+      ><strong>{{ dataSource.header.phone }}</strong></ng-container
+    >
+    <ng-container *ngIf="dataSource.header.email"
+      ><br /><strong>{{ dataSource.header.email }}</strong></ng-container
+    >
+    <ng-container *ngIf="dataSource.header.gst"
+      ><br /><strong>GST # : {{ dataSource.header.gst }}</strong></ng-container
+    >
+  </p>
+  <p style="margin: 0; border-top: 1px solid; border-bottom: 1px solid; max-width: 19rem; font-size: 1rem">
+    <ng-container *ngIf="dataSource.thermalPrintBillDetails.name">
+      Name:<strong>{{ dataSource.thermalPrintBillDetails.name }}</strong>
+    </ng-container>
+    <ng-container *ngIf="dataSource.thermalPrintBillDetails.contact"
+      ><br />Contact: <strong>{{ dataSource.thermalPrintBillDetails.contact }}</strong></ng-container
+    >
 
-        <ng-container *ngIf="dataSource.thermalPrintBillDetails.billDate"><br />
-            Bill Date:<strong><small>{{dataSource.thermalPrintBillDetails.billDate}}</small></strong></ng-container>
-        <ng-container *ngIf="dataSource.thermalPrintBillDetails.billId"><br />Bill #
-            :<strong>{{dataSource.thermalPrintBillDetails.billId}}</strong></ng-container>
-        <ng-container *ngIf="dataSource.thermalPrintBillDetails.billAmount"><br /><strong>
-                Bill Amount: <small>{{dataSource.thermalPrintBillDetails.billAmount}}</small></strong></ng-container>
-    </p>
-    <div *ngIf="!dataSource.thermalPrintBody.isTable">
-        <ng-container *ngFor="let item of dataSource.thermalPrintBody.printData">
-            <p [style.font-weight]="item.bold ? 'bold' :'normal'"
-                [style.font-size.px]="item.fontSize>0?item.fontSize:12"
-                [style.text-align]="item.alignment ? item.alignment :'left'"
-                [style.font-style]="item.fontStyle ? item.fontStyle :'normal'" style="margin-top:0.3rem;">
-                {{item.data}}
-            </p>
-        </ng-container>
-
-    </div>
-    <table *ngIf="dataSource.thermalPrintBody.isTable">
-        <thead>
-            <tr>
-                <th *ngFor="let headerColumn of dataSource.thermalPrintBody.columnHeaders"
-                    [style.font-weight]="headerColumn.bold ? 'bold' :'normal'"
-                    [style.text-align]="headerColumn.alignment ? headerColumn.alignment :'left'"
-                    style="max-width: 6rem;width: 6rem;font-size: 0.6rem;font-weight: bold">{{headerColumn.name}}
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let rowItem of dataSource.thermalPrintBody.rows">
-                <td *ngFor="let columnArrayItem of rowItem;let columnIndex=index;" style="max-width: 6rem;width: 6rem;
-                font-size: 0.6rem;font-weight: bold;"
-                    [style.text-align]="dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment ? dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment :'left'">
-                    {{columnArrayItem}}
-                </td>
-            </tr>
-
-        </tbody>
-    </table>
-    <p style="text-align: left;margin: 0;">wishing you speedy recovery ! </p>
+    <ng-container *ngIf="dataSource.thermalPrintBillDetails.billDate"
+      ><br />
+      Bill Date:<strong
+        ><small>{{ dataSource.thermalPrintBillDetails.billDate }}</small></strong
+      ></ng-container
+    >
+    <ng-container *ngIf="dataSource.thermalPrintBillDetails.billId"
+      ><br />Bill # :<strong>{{ dataSource.thermalPrintBillDetails.billId }}</strong></ng-container
+    >
+    <ng-container *ngIf="dataSource.thermalPrintBillDetails.billAmount"
+      ><br /><strong>
+        Bill Amount: <small>{{ dataSource.thermalPrintBillDetails.billAmount }}</small></strong
+      ></ng-container
+    >
+  </p>
+  <div *ngIf="!dataSource.thermalPrintBody.isTable">
+    <ng-container *ngFor="let item of dataSource.thermalPrintBody.printData">
+      <p
+        [style.font-weight]="item.bold ? 'bold' : 'normal'"
+        [style.font-size.px]="item.fontSize > 0 ? item.fontSize : 12"
+        [style.text-align]="item.alignment ? item.alignment : 'left'"
+        [style.font-style]="item.fontStyle ? item.fontStyle : 'normal'"
+        style="margin-top: 0.3rem"
+      >
+        {{ item.data }}
+      </p>
+    </ng-container>
+  </div>
+  <table *ngIf="dataSource.thermalPrintBody.isTable">
+    <thead>
+      <tr>
+        <th
+          *ngFor="let headerColumn of dataSource.thermalPrintBody.columnHeaders"
+          [style.font-weight]="headerColumn.bold ? 'bold' : 'normal'"
+          [style.text-align]="headerColumn.alignment ? headerColumn.alignment : 'left'"
+          style="max-width: 6rem; width: 6rem; font-size: 0.6rem; font-weight: bold"
+        >
+          {{ headerColumn.name }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rowItem of dataSource.thermalPrintBody.rows">
+        <td
+          *ngFor="let columnArrayItem of rowItem; let columnIndex = index"
+          style="max-width: 6rem; width: 6rem; font-size: 0.6rem; font-weight: bold"
+          [style.text-align]="
+            dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment
+              ? dataSource.thermalPrintBody.columnHeaders[columnIndex].alignment
+              : 'left'
+          "
+        >
+          {{ columnArrayItem }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="text-align: left; margin: 0">wishing you speedy recovery !</p>
 </div>
 <button id="btnPrint" class="hidden-print" (click)="printReceipt()">Print</button>
