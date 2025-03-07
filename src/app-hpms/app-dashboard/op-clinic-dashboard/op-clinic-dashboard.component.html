@@ -1,16 +1,18 @@
-<ng-container *ngFor="let tile of tileList; let i = index">
-  <div class="clr-row" *ngIf="i % 4 === 0">
-    <div class="clr-col-md-10" *ngFor="let tile of tileList.slice(i, i + 4)">
-      <div class="info-tile tile-sky" href="#">
-        <div class="tile-heading" (click)="openPatientDetails(tile)">
-          <div class="pull-left">{{ tile.patientName }}</div>
-        </div>
-        <div class="tile-body">
-          <div class="pull-left"><i class="fa fa-eye"></i></div>
-          <div class="pull-right" (click)="openBookingDetails(tile)"></div>
-          >{{ tile.nextVisit | hpmsDatePipe }}
+<div *ngIf="tileList.length > 0">
+  <ng-container *ngFor="let tile of tileList; let i = index">
+    <div class="clr-row" *ngIf="i % 4 === 0">
+      <div class="clr-col-md-4" *ngFor="let tile of tileList.slice(i, i + 4)">
+        <div class="info-tile tile-midnightblue">
+          <div class="tile-heading" (click)="openPatientDetails(tile)" title="Click View Patient Details">
+            <div class="pull-left">{{ tile.patientName }}</div>
+          </div>
+          <div class="tile-body" (click)="openBookingDetails(tile)" title="Click View Booking Details">
+            <div class="pull-left"><i class="fa fa-group mrgn-right-fa"></i></div>
+            <div class="pull-right"></div>
+            {{ getFormattedDate(tile) }}
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</ng-container>
+  </ng-container>
+</div>

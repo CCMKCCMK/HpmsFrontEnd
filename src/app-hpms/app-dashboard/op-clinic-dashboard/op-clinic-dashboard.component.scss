@@ -1,3 +1,6 @@
+.mrgn-right-fa {
+  margin-right: 0.4rem;
+}
 .tile-heading:after,
 .tile-body:after,
 .tile-footer:after {
@@ -24,6 +27,15 @@
   margin: 0px 0px 24px;
   display: block;
   border-radius: 2px;
+  cursor: pointer;
+  &:focus {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  &:hover {
+    cursor: pointer;
+    text-decoration: underline;
+  }
 }
 
 .info-tile .tile-heading {
