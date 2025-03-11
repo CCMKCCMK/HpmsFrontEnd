@@ -14,7 +14,7 @@ import { PatientRegistrationService } from '../../patient-registration/services/
   selector: 'hpms-patient-booking-detail',
   templateUrl: './patient-booking-detail.component.html',
   styleUrls: ['./patient-booking-detail.component.scss'],
-  providers: [BookingService, PatientCardPrintHelperService, DischargeBillValidationService]
+  providers: [PatientCardPrintHelperService, DischargeBillValidationService]
 })
 export class PatientBookingDetailComponent extends BaseFields implements OnInit {
   @Output() onPatientListLoad = new EventEmitter<PatientBooking[]>();
@@ -50,7 +50,7 @@ export class PatientBookingDetailComponent extends BaseFields implements OnInit 
     this._displayUpdateBooking = false;
   }
   updatePatientBooking() {
-    this.bookingService.savePatient(this.editPatient).subscribe(() => {
+    this.bookingService.saveAppointment(this.editPatient).subscribe(() => {
       this.editPatient.bookingstatus = this.selectedBookingStatusValue;
       this._displayUpdateBooking = false;
     });

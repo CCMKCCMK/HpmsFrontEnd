@@ -39,7 +39,7 @@ export class BookingService {
     };
     return this.baseService.post(url, patientBookingFilter);
   }
-  savePatient(patientBooking: PatientBooking) {
+  saveAppointment(patientBooking: PatientBooking) {
     patientBooking.appointmentdate = this.feildHelperService.formatDateValue(patientBooking.appointmentdate);
     return this.baseService.post(ApiUrl.PatientManagement.Booking.save, patientBooking).pipe(
       tap(() => {
@@ -105,7 +105,7 @@ export class BookingService {
       })
     );
   }
-  getAllDiagnostics() {
+  getAllDiagnosis() {
     return this.adminDashboardService.getDiseases();
   }
   getBookingStatus(isInpatient: boolean) {

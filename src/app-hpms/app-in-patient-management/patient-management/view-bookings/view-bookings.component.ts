@@ -22,7 +22,7 @@ import { FeildHelperService } from '@shared/services/feild-helper.service';
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
   styleUrls: ['./view-bookings.component.scss'],
-  providers: [BookingService, PatientCardPrintHelperService, DischargeBillValidationService]
+  providers: [PatientCardPrintHelperService, DischargeBillValidationService]
 })
 export class ViewBookingsComponent extends BaseFields implements OnInit {
   allPatientDetails: PatientBooking[] = [];
@@ -248,7 +248,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   }
   updatePatientBooking() {
     this.updateInPatientBookignStatus(this.editPatient);
-    this.bookingService.savePatient(this.editPatient).subscribe(() => {
+    this.bookingService.saveAppointment(this.editPatient).subscribe(() => {
       this.updatePatientQueue();
       this._openModalById = '';
     });

@@ -49,6 +49,8 @@ import { OnGoingCriticalTreatmentsService } from './Services/on-going-critical-t
 import { PatientOnGoingTreatmentsService } from './Services/patient-on-going-treatments.service';
 import { DentalPatientTeethExaminationService } from './Services/dental-patient-teeth-examination.service';
 import { PatientOGoinGTreatmentTransactionService } from './Services/patient-on-going-treatment.transaction.service';
+import { AppointmentRegistrationService } from './patient-management/patient-registration/services/appointment-registration.service';
+import { BookingService } from './patient-management/view-bookings/services/booking.service';
 const modules = [
   CommonModule,
   FormsModule,
@@ -108,11 +110,13 @@ const components = [
   imports: modules,
   exports: components,
   providers: [
+    BookingService,
     PatientAppointmentDetailService,
     OnGoingCriticalTreatmentsService,
     PatientOnGoingTreatmentsService,
     DentalPatientTeethExaminationService,
-    PatientOGoinGTreatmentTransactionService
+    PatientOGoinGTreatmentTransactionService,
+    AppointmentRegistrationService
   ]
 })
 export class AppInPatientManagementModule {}

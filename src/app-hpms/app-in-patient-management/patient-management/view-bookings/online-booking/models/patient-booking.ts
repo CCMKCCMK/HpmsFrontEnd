@@ -9,17 +9,17 @@ export interface PatientBooking {
   dischargedate?: string | null;
   diseaseid: number | null;
   diseasename: string;
-  doctortoconsult: string;
+  doctortoconsult?: string;
   patientToken: string;
   consultingfee: number | null;
   createddate: string | null;
   generalinstruction: string;
   height?: number;
   weight?: number;
-  pr: string;
-  temprature: string;
-  bp: string;
-  spo2: string;
+  pr?: string;
+  temprature?: string;
+  bp?: string;
+  spo2?: string;
   isInPatient?: boolean;
   doctorLoginEmailId?: string;
 }

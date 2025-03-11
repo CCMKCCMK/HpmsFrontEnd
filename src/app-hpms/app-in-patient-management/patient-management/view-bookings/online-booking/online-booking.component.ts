@@ -27,7 +27,7 @@ import { DischargeBillValidationService } from '../services/discharge-bill-valid
   selector: 'hpms-online-booking',
   templateUrl: './online-booking.component.html',
   styleUrls: ['./online-booking.component.scss'],
-  providers: [BookingService, PatientCardPrintHelperService, DischargeBillValidationService]
+  providers: [PatientCardPrintHelperService, DischargeBillValidationService]
 })
 export class OnlineBookingComponent implements OnInit {
   formGroup: UntypedFormGroup;
@@ -81,7 +81,7 @@ export class OnlineBookingComponent implements OnInit {
   loadDropDowns() {
     forkJoin([
       this.doctorManagementService.getAll(),
-      this.bookingService.getAllDiagnostics(),
+      this.bookingService.getAllDiagnosis(),
       this.patientRegistrationService.getPatientList()
     ]).subscribe(response => {
       this.bookingStatusList = this.bookingService.getBookingStatus(this.isInPatient);
@@ -201,7 +201,7 @@ export class OnlineBookingComponent implements OnInit {
     if (!this.formGroup.valid || !this.validFormControl) {
       return;
     }
-    this.bookingService.savePatient(patientBooking).subscribe(savedData => {
+    this.bookingService.saveAppointment(patientBooking).subscribe(savedData => {
       this.data = savedData;
       this.helperService.redirectToRouteWithParam(['layout/patientHome/patientBooking', this.data.bookingid, this.isInPatient]);
     });

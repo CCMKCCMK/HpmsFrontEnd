@@ -9,8 +9,7 @@ import { environment } from '@environments/environment';
 @Component({
   selector: 'hpms-patient-booking-queue',
   templateUrl: './patient-booking-queue.component.html',
-  styleUrls: ['./patient-booking-queue.component.scss'],
-  providers: [BookingService]
+  styleUrls: ['./patient-booking-queue.component.scss']
 })
 export class PatientBookingQueueComponent extends BaseFields implements OnInit, OnDestroy {
   allPatientDetails: PatientBooking[] = [];

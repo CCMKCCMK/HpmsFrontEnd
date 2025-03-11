@@ -15,6 +15,10 @@ import { PatientSaveResponse } from './model/patient-save-response.model';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { ActivatedRoute } from '@angular/router';
 import { PatientOGoinGTreatmentTransactionService } from 'app-hpms/app-in-patient-management/Services/patient-on-going-treatment.transaction.service';
+import { BookingService } from '../view-bookings/services/booking.service';
+import { Disease } from 'app-hpms/app-admin/view-disease/disease/Disease';
+import { AppointmentRegistrationService } from './services/appointment-registration.service';
+import { delay } from 'rxjs/operators';
 
 @Component({
   selector: 'hpms-patient-registration',
@@ -33,6 +37,8 @@ export class PatientRegistrationComponent implements OnInit {
   imgURL: any;
   selectedIdType: any;
   idTypesMapping = PatientIdTypes;
+  allDiagnostics: Disease[] = [];
+  selectedDisease: Disease = <Disease>{ diseaseId: 0 };
   data: PatientRegistration = <PatientRegistration>{};
   isNewPatientRegistration: boolean;
   displayBookingRedirectionAlert: boolean = false;
@@ -40,6 +46,8 @@ export class PatientRegistrationComponent implements OnInit {
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private patientRegistrationService: PatientRegistrationService,
+    private bookingService: BookingService,
+    private appointmentRegistrationService: AppointmentRegistrationService,
     private feildHelperService: FeildHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
@@ -90,6 +98,7 @@ export class PatientRegistrationComponent implements OnInit {
     this.setPatientLoginCredentails(loginCredentials?.username, loginCredentials?.password);
   }
   loadDefaults() {
+    this.bookingService.getAllDiagnosis().subscribe(data => (this.allDiagnostics = data));
     this.genderList = this.patientRegistrationService.genders;
     this.dateFieldConfig = this.feildHelperService.dateControlConfig;
     this.onAgeChange();
@@ -99,6 +108,12 @@ export class PatientRegistrationComponent implements OnInit {
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getPatientRegistrationFrom();
+  }
+
+  OnSelectedDiseaseChange($event: Disease) {
+    if ($event) {
+      this.selectedDisease = $event;
+    }
   }
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
@@ -126,7 +141,7 @@ export class PatientRegistrationComponent implements OnInit {
     if (this.data !== undefined && this.data.patientid > 0) {
       data.patientid = this.data.patientid;
     }
-    if (!this.formGroup.valid) {
+    if (!this.formGroup.valid || !this.validateDiagnosisOnNewPatient) {
       return;
     }
     data.idType = this.idTypesMapping[data.idType];
@@ -144,12 +159,14 @@ export class PatientRegistrationComponent implements OnInit {
 
       this.patientOGoinGTreatmentTransactionService.save(res?.patientId);
       if (this.isNewPatientRegistration) {
-        const bookingId = 0,
-          isInPatient = false;
+        const isInPatient = false;
         this.displayBookingRedirectionAlert = true;
-        setTimeout(() => {
-          this.helperService.redirectToRouteWithParam(['layout/patientHome/patientBooking', bookingId, isInPatient]);
-        }, 1200);
+        this.appointmentRegistrationService
+          .bookAppointmentOnRegistration(this.data, this.selectedDisease?.diseaseId, this.selectedDisease?.diseaseName)
+          .pipe(delay(500))
+          .subscribe(data => {
+            this.helperService.redirectToRouteWithParam(['layout/patientHome/patientBooking', data?.bookingid, isInPatient]);
+          });
         return;
       }
       this.closeEdit.emit(false);
@@ -229,5 +246,15 @@ export class PatientRegistrationComponent implements OnInit {
         this.setFromattedDateOfBirth(dateByAge);
       }
     });
+  }
+  private get validateDiagnosisOnNewPatient() {
+    if (!this.isNewPatientRegistration) {
+      return true;
+    }
+    if (this.selectedDisease?.diseaseId === 0) {
+      this.snackBarService.infoNotification('', 'Please select diagnosis to register new patient');
+      return false;
+    }
+    return true;
   }
 }

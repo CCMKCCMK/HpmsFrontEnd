@@ -197,6 +197,18 @@
         </fieldset>
         <fieldset class="form-fs-border">
           <legend class="form-fs-border">Your Main Complaint:</legend>
+          <div class="clr-row" *ngIf="isNewPatientRegistration">
+            <div class="clr-col-md-12">
+              <hpms-app-select-search
+                [dataSource]="allDiagnostics"
+                [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
+                [defaultSelectedItem]="selectedDisease.diseaseId"
+                [placeHolder]="'Select Diagnosis'"
+                (OnSelectedItemChange)="OnSelectedDiseaseChange($event)"
+              >
+              </hpms-app-select-search>
+            </div>
+          </div>
           <div class="clr-row">
             <div class="clr-col-md-12">
               <textarea placeholder="Main Complaints" formControlName="mainComplaints"></textarea>
