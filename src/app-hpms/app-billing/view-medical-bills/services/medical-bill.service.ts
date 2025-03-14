@@ -16,7 +16,7 @@ export class MedicalBillService {
     return this.baseService.post(ApiUrl.saveMedicalBill, medicalBilling).pipe(
       concatMap(() => this.updateDrugOrder(medicalBilling.medicalBillingDetails)),
       map(() => {
-        this.snackBarService.successNotification('Medical Bill', MedicalBillConstants.message.success.savedMessage);
+        this.snackBarService.successNotification('Invoice', MedicalBillConstants.message.success.savedMessage);
         return of(true);
       }),
       catchError(err => {
@@ -75,7 +75,7 @@ export class MedicalBillService {
   delete(id) {
     return this.baseService.delete(ApiUrl.deleteMedicalBill + id).pipe(
       map(() => {
-        this.snackBarService.successNotification('Medical Bill', MedicalBillConstants.message.success.deleteMessage);
+        this.snackBarService.successNotification('Invoice', MedicalBillConstants.message.success.deleteMessage);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, MedicalBillConstants.message.error.deleteError);

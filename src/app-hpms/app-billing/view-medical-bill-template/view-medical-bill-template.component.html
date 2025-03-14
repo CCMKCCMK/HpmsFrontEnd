@@ -1,6 +1,6 @@
 <hpms-filter-items
   [filterList]="searchList"
-  [filterTitle]="'Search Medical Bill Template'"
+  [filterTitle]="'Search Invoice Template'"
   (searchClick)="searchClick($event)"
 ></hpms-filter-items>
 <hpms-grid
@@ -16,7 +16,7 @@
 <hpms-sliding-modal
   [displayModal]="displayId === 'mbillModel'"
   [modalId]="'mbillModel'"
-  [modalTitle]="'Medical Bill'"
+  [modalTitle]="'Invoice'"
   [cancelText]="'Close'"
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
@@ -30,7 +30,7 @@
 <hpms-sliding-modal
   [displayModal]="displayId === 'mbillTemplateModel'"
   [modalId]="'mbillTemplateModel'"
-  [modalTitle]="'Medical Bill Template'"
+  [modalTitle]="'Invoice Template'"
   [cancelText]="'Close'"
   [modalSize]="'xl'"
   (onModalClose)="onModalClose($event)"

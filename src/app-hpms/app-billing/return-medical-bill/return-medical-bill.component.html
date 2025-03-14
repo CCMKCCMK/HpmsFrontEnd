@@ -1,4 +1,4 @@
-<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Medical Bills'" (searchClick)="searchClick($event)"></hpms-filter-items>
+<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Invoice'" (searchClick)="searchClick($event)"></hpms-filter-items>
 <hpms-grid
   [dataSource]="allGridData"
   (gridRowSelect)="onGridRowSelect($event)"
@@ -11,7 +11,7 @@
   *ngIf="showBill"
   [displayModal]="showBill"
   [modalId]="'mbillModel'"
-  [modalTitle]="'Return Medical Bill'"
+  [modalTitle]="'Return Medical Invoice'"
   [cancelText]="'Close'"
   [modalSize]="'md'"
   (onModalClose)="onModalClose()"

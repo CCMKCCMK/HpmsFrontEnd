@@ -55,7 +55,7 @@ export class PatientIntrimBillService {
     const url = ApiUrl.PatientBills.intrimBills.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
-        this.snackBarService.successNotification('Bill Entity Type', GlobalMessageConstants.message.success.deleteSuccessFull);
+        this.snackBarService.successNotification('Bill Particulars Type', GlobalMessageConstants.message.success.deleteSuccessFull);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.deleteError);

@@ -88,8 +88,8 @@ export class HpmsContextMenuService {
     const contextMenu: GridContextMenu[] = [
       {
         icon: 'plus',
-        text: 'Create Medical Bill',
-        title: 'Create Medical Bill',
+        text: 'Create Invoice',
+        title: 'Create Invoice',
         id: ContextMenuConstants.Ids.GenerateMedicalBillTemplate
       }
     ];
@@ -116,8 +116,8 @@ export class HpmsContextMenuService {
       },
       {
         icon: 'plus',
-        text: 'Create Medical Bill',
-        title: 'Create Medical Bill',
+        text: 'Create Invoice',
+        title: 'Create Invoice',
         id: ContextMenuConstants.Ids.CreatePatientMedicalBilling
       }
     ];
@@ -127,20 +127,20 @@ export class HpmsContextMenuService {
     const contextMenu: GridContextMenu[] = [
       {
         icon: 'eye',
-        text: 'View Medical Bill',
-        title: 'View Patient Medical Bill',
+        text: 'View Invoice',
+        title: 'View Patient Invoice',
         id: ContextMenuConstants.Ids.ViewPatientMedicalBilling
       },
       {
         icon: 'download',
-        text: 'Download Medical Bill',
-        title: 'Download Patient Medical Bill',
+        text: 'Download Invoice',
+        title: 'Download Patient Invoice',
         id: ContextMenuConstants.Ids.DownloadFile
       },
       {
         icon: 'copy',
-        text: 'View/Thermal Print Medical Bill',
-        title: 'View/Thermal Print Medical Bill',
+        text: 'View/Thermal Print Invoice',
+        title: 'View/Thermal Print Invoice',
         id: ContextMenuConstants.Ids.ThermalPrint
       }
     ];
@@ -168,8 +168,8 @@ export class HpmsContextMenuService {
       },
       {
         icon: 'copy',
-        text: 'View/Thermal Print Medical Bill',
-        title: 'View/Thermal Print Medical Bill',
+        text: 'View/Thermal Print Invoice',
+        title: 'View/Thermal Print Invoice',
         id: ContextMenuConstants.Ids.ThermalPrint
       }
     ];

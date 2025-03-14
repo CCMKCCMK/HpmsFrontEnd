@@ -6,21 +6,21 @@ export const MedicalBillTemplateConstants = {
   },
   message: {
     confirmation: {
-      deletHeader: 'Delete Medical Bill Template',
-      deleteMessage: ' Are you sure to delete medical bill template!'
+      deletHeader: 'Delete Invoice Template',
+      deleteMessage: ' Are you sure to delete invoice template!'
     },
     success: {
-      savedMessage: 'Medical Bill Template Saved Successfully',
-      deleteMessage: 'Medical Bill Template deleted successfully'
+      savedMessage: 'Invoice Template Saved Successfully',
+      deleteMessage: 'Invoice Template deleted successfully'
     },
     error: {
-      saveError: 'Unable to medical bill template details',
-      listError: 'Unable to load medical bill template details',
-      deleteError: 'Unable to delete medical bill template',
+      saveError: 'Unable to save template details',
+      listError: 'Unable to load  template details',
+      deleteError: 'Unable to delete template',
       allDrugsError: 'No drug details found',
       noRecordsFound: 'No records found',
-      alreadyAdded: 'Medicine Already Added in the Bill Template.',
-      inValidQuantity: 'Invalid quantity,please add at leat one medicine.'
+      alreadyAdded: 'Item Already Added in the Bill Template.',
+      inValidQuantity: 'Invalid quantity,please add at leat one item.'
     }
   }
 };

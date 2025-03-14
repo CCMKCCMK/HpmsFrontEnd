@@ -29,7 +29,7 @@ export class DataValidatorComponent implements OnInit {
       name: 'Pharmacy Details',
       hasData: true,
       id: 'pd',
-      description: 'Required to display pharmacy details on medical bill',
+      description: 'Required to display pharmacy details on invoice',
       path: 'pharmacyDetail'
     },
     {

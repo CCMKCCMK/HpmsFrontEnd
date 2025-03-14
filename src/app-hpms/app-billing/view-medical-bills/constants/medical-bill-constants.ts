@@ -6,21 +6,21 @@ export const MedicalBillConstants = {
   },
   message: {
     confirmation: {
-      deletHeader: 'Delete Medical Bill',
-      deleteMessage: ' Are you sure to delete medical bill !'
+      deletHeader: 'Delete Invoice',
+      deleteMessage: ' Are you sure to delete Invoice !'
     },
     success: {
-      savedMessage: 'Medical Bill Saved Successfully',
-      deleteMessage: 'Medical Bill deleted successfully'
+      savedMessage: 'Invoice Saved Successfully',
+      deleteMessage: 'Invoice deleted successfully'
     },
     error: {
-      saveError: 'Unable to medical bill details',
-      listError: 'Unable to load medical bill details',
-      deleteError: 'Unable to delete medical bill',
-      allDrugsError: 'No drug details found',
+      saveError: 'Unable to save invoice details',
+      listError: 'Unable to load invoice details',
+      deleteError: 'Unable to delete Invoice',
+      allDrugsError: 'No item details found',
       noRecordsFound: 'No records found',
-      alreadyAdded: 'Medicine Already Added in the Bill.',
-      inValidQuantity: 'Invalid quantity,please add at leat one medicine.',
+      alreadyAdded: 'Item Already Added in the Bill.',
+      inValidQuantity: 'Invalid quantity,please add at leat one item.',
       inValidBatch: 'Invalid Batch No,please enter valid batch number.'
     }
   }

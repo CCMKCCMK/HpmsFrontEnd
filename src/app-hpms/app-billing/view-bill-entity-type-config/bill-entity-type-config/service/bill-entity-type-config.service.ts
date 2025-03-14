@@ -54,7 +54,7 @@ export class BillEntityTypeConfigService extends DataCacheHelper {
           filtetColumn: 'etid',
           filterValue: id
         });
-        this.snackBarService.successNotification('Bill Entity Type', GlobalMessageConstants.message.success.deleteSuccessFull);
+        this.snackBarService.successNotification('Bill Particulars Type', GlobalMessageConstants.message.success.deleteSuccessFull);
         return response;
       }),
       catchError(err => {

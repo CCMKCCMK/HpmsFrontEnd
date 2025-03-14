@@ -16,7 +16,7 @@ export class MedicalBillTemplateService {
   save(MedicalBillTemplate: MedicalBillTemplate) {
     return this.baseService.post(ApiUrl.MedicalBillTemplateManagement.MedicalBillTemplate.save, MedicalBillTemplate).pipe(
       map(() => {
-        this.snackBarService.successNotification('Medical Bill Template', MedicalBillTemplateConstants.message.success.savedMessage);
+        this.snackBarService.successNotification('Invoice Template', MedicalBillTemplateConstants.message.success.savedMessage);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, MedicalBillTemplateConstants.message.error.saveError);
@@ -44,7 +44,7 @@ export class MedicalBillTemplateService {
   delete(id) {
     return this.baseService.delete(ApiUrl.MedicalBillTemplateManagement.MedicalBillTemplate.delete + id).pipe(
       map(() => {
-        this.snackBarService.successNotification('Medical Bill Template', MedicalBillTemplateConstants.message.success.deleteMessage);
+        this.snackBarService.successNotification('Invoice Template', MedicalBillTemplateConstants.message.success.deleteMessage);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, MedicalBillTemplateConstants.message.error.deleteError);

@@ -1,4 +1,4 @@
-<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Medical Bills'" (searchClick)="searchClick($event)"></hpms-filter-items>
+<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Invoices'" (searchClick)="searchClick($event)"></hpms-filter-items>
 <div class="clr-row" *ngIf="grandTotal > 0" addItemByPermission>
   <div class="clr-col-md-12">
     <button class="btn btn-info-outline" type="button">Grand Total :{{ grandTotal | number : '1.2-2' }}</button>
@@ -18,7 +18,7 @@
 <hpms-sliding-modal
   [displayModal]="showBill"
   [modalId]="'mbillModel'"
-  [modalTitle]="'Medical Bill'"
+  [modalTitle]="'Invoice'"
   [cancelText]="'Close'"
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
