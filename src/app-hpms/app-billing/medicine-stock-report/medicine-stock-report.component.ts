@@ -19,6 +19,7 @@ export class MedicineStockReportComponent extends BaseFields implements OnInit {
   tempGroupByResult: any[] = [];
   groupByResult: any[] = [];
   groupChildren: Drugs[] = [];
+  totalStock: number = 0.0;
   @ViewChild('lazyBlock') lazyBlock!: ClrStackBlock;
   constructor(
     private pharmacyReportService: PharmacyReportService,
@@ -42,7 +43,23 @@ export class MedicineStockReportComponent extends BaseFields implements OnInit {
     if ($event?.target?.checked) {
       const groupedData = this.helperService?.groupAndSum(this.gridData, ['drugName'], ['availableOrder']);
       this.tempGroupByResult = groupedData;
-      this.groupByResult = groupedData;
+
+      groupedData?.forEach(item => {
+        const rackDetails = this.gridData?.find(x => x?.drugName === item?.drugName);
+        if (rackDetails && rackDetails?.rackNumber) {
+          this.totalStock += item?.availableOrder;
+          item.availableOrder = item.availableOrder + ` stocks in Rack Number ( ${rackDetails?.rackNumber} )`;
+        }
+      });
+      this.groupByResult = groupedData.sort(function (a, b) {
+        if (a.drugName < b.drugName) {
+          return -1;
+        }
+        if (a.drugName > b.drugName) {
+          return 1;
+        }
+        return 0;
+      });
       return;
     }
     this.groupByResult = [];
@@ -50,7 +67,7 @@ export class MedicineStockReportComponent extends BaseFields implements OnInit {
     this.tempGroupByResult = [];
   }
   get totalStockCount(): number {
-    return this.groupByResult?.length > 0 ? this.groupByResult?.reduce((n, { availableOrder }) => n + availableOrder, 0) : 0;
+    return this.groupByResult?.length > 0 ? this.totalStock : 0;
   }
   get displayGrid(): boolean {
     return this.columnDefinition?.length > 0 && this.gridData?.length > 0 && this.tempGroupByResult?.length == 0;
