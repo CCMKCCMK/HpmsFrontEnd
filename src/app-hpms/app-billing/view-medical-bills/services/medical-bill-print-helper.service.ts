@@ -96,7 +96,7 @@ export class MedicalBillPrintHelperService {
   }
   private mapHeaderRows() {
     const headerRows: PrintColumn[] = [
-      { content: 'Medicine Name' },
+      { content: 'Item Name' },
       { content: 'Batch#' },
       { content: 'Quantity' },
       { content: '' },

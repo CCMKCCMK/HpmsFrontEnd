@@ -16,7 +16,7 @@ export class MedicineMasterService {
     return this.baseService.post(ApiUrl.PurchaseOrder.MedicineMaster.save, data).pipe(
       map(() => {
         this._data = data;
-        this.snackBarService.successNotification('Medicine', MedicineMasterConstant.message.success.save);
+        this.snackBarService.successNotification('Item', MedicineMasterConstant.message.success.save);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, MedicineMasterConstant.message.error.saveError);
@@ -46,7 +46,7 @@ export class MedicineMasterService {
     const url = ApiUrl.PurchaseOrder.MedicineMaster.delete + id;
     return this.baseService.delete(url).pipe(
       map(() => {
-        this.snackBarService.successNotification('Medicine', MedicineMasterConstant.message.success.deleteSuccessFull);
+        this.snackBarService.successNotification('Item', MedicineMasterConstant.message.success.deleteSuccessFull);
       }),
       catchError(err => {
         return this.helperService.catchHttpError(err, MedicineMasterConstant.message.error.deleteError);

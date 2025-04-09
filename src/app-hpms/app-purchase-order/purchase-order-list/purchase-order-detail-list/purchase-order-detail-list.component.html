@@ -4,11 +4,11 @@
   <div class="clr-col-md-12">
     <clr-accordion>
       <clr-accordion-panel>
-        <clr-accordion-title>Filter By Medicine Name</clr-accordion-title>
+        <clr-accordion-title>Filter By Item Name</clr-accordion-title>
         <clr-accordion-content *clrIfExpanded>
           <div class="clr-row">
             <div class="clr-col-md-8">
-              <input placeholder="Medicine Name" type="text" (input)="selectedItem($event.target)" />
+              <input placeholder="Item Name" type="text" (input)="selectedItem($event.target)" />
             </div>
             <div class="clr-col-md-4">
               <button (click)="searchItems()" class="btn btn-outline pull-right">

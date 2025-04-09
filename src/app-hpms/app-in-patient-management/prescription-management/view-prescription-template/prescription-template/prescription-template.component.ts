@@ -102,11 +102,11 @@ export class PrescriptionTemplateComponent implements OnInit {
       return;
     }
     if (!this.selectedFrequency || this.selectedFrequency.toLowerCase() === 'none') {
-      this.snackBarService.infoNotification('Medicine', PrescriptionTemplateConstants.message.error.inValidFrequency);
+      this.snackBarService.infoNotification('Item', PrescriptionTemplateConstants.message.error.inValidFrequency);
       return;
     }
     if (this.quantity <= 0) {
-      this.snackBarService.infoNotification('Medicine', PrescriptionTemplateConstants.message.error.inValidQuantity);
+      this.snackBarService.infoNotification('Item', PrescriptionTemplateConstants.message.error.inValidQuantity);
       return;
     }
     this.addNewRow();
@@ -158,7 +158,7 @@ export class PrescriptionTemplateComponent implements OnInit {
     for (let index = 0; index < this.prescriptionTemplateDetails.controls.length; index++) {
       const control = this.prescriptionTemplateDetails.controls[index]['controls'].drugId;
       if (newDrugId === control?.value) {
-        this.snackBarService.infoNotification('Medicine', PrescriptionTemplateConstants.message.error.alreadyAdded);
+        this.snackBarService.infoNotification('Item', PrescriptionTemplateConstants.message.error.alreadyAdded);
         return false;
       }
     }

@@ -127,7 +127,7 @@ export class PharmacyReportService {
         this.pharmacyRegistration?.email,
         this.pharmacyRegistration?.phone,
         `GST#: ${this?.pharmacyRegistration?.gst}`,
-        title || 'View List of Drugs'
+        title || 'View List of Items'
       ];
       excelConfig.title = titleRows;
     }

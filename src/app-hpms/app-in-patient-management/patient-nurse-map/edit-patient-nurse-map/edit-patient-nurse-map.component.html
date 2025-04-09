@@ -115,9 +115,9 @@
         <thead>
           <tr>
             <th class="btn-remove-column">Action</th>
-            <th class="item-column">Medicine Name</th>
+            <th class="item-column">Item Name</th>
             <th class="details-input-column-one">Scheduled Time</th>
-            <th class="details-input-column-one">Medicine Given Time</th>
+            <th class="details-input-column-one">Item Given Time</th>
             <th class="details-input-column-one">On Time</th>
             <th class="details-input-column-one">Over Due</th>
             <th class="details-input-column-one">Notes</th>
@@ -147,7 +147,7 @@
               <hpms-custom-date-picker
                 [isRequired]="true"
                 formControlName="medicinegiventime"
-                [placeholder]="'Medicine Given Time'"
+                [placeholder]="'Item Given Time'"
                 [selectedDate]="selectedMedicineGivenTime"
                 (dateChange)="scheduledOnMedGiveTimeChange($event, pointIndex)"
               >

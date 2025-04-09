@@ -221,7 +221,7 @@ export class EditPatientNurseMapComponent implements OnInit {
       const prescriptionId = this.patientMedicineSchedules.controls[index]['controls'].prescriptionid;
       const druId = this.patientMedicineSchedules.controls[index]['controls'].drugid;
       if (this.selectedPrescriptionId === prescriptionId?.value && this.selectedDoctorsPrescriptionDetail?.drugId === druId?.value) {
-        this.snackBarService.infoNotification('Medicine schedule', 'medicine already scheduled');
+        this.snackBarService.infoNotification('MediItemcine schedule', 'item already scheduled');
         return false;
       }
     }

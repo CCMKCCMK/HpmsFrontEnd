@@ -5,16 +5,16 @@ export const MedicineMasterConstant = {
   },
   message: {
     confirmation: {
-      deleteHeader: 'Delete Medicine',
-      message: ' Are you sure to delete medicine ?'
+      deleteHeader: 'Delete item',
+      message: ' Are you sure to delete item ?'
     },
     success: {
-      save: 'Medicine saved successfully',
-      deleteSuccessFull: 'Medicine deleted successfully'
+      save: 'Item saved successfully',
+      deleteSuccessFull: 'Item deleted successfully'
     },
     error: {
-      saveError: 'Unable to save medicine',
-      deleteError: 'Unable to delete medicine',
+      saveError: 'Unable to save item',
+      deleteError: 'Unable to delete item',
       allFetchError: 'No medicine found'
     }
   }
