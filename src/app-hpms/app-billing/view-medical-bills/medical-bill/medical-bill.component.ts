@@ -193,7 +193,7 @@ export class MedicalBillComponent implements OnInit {
       return;
     }
     if (this.quantity <= 0) {
-      this.snackBarService.infoNotification('Medicine', MedicalBillConstants.message.error.inValidQuantity);
+      this.snackBarService.infoNotification('Item', MedicalBillConstants.message.error.inValidQuantity);
       return;
     }
     this.drugsService.validateAddNewDrug(this.selectedDrug?.id, this.quantity).subscribe(() => {
@@ -231,7 +231,7 @@ export class MedicalBillComponent implements OnInit {
     }
     const quantityValue = parseFloat(this.medicalBillingDetails.controls[pointIndex].value.quantity);
     if (quantityValue <= 0) {
-      // this.snackBarService.infoNotification('Medicine', MedicalBillConstants.message.error.inValidQuantity);
+      // this.snackBarService.infoNotification('Item', MedicalBillConstants.message.error.inValidQuantity);
       return;
     }
     const selectedDrug = this.medicalBillingDetails.controls[pointIndex].value.drugId;
@@ -366,7 +366,7 @@ export class MedicalBillComponent implements OnInit {
     for (let index = 0; index < this.medicalBillingDetails.controls.length; index++) {
       const control = this.medicalBillingDetails.controls[index]['controls'].drugId;
       if (newDrugId === parseInt(control?.value)) {
-        this.snackBarService.infoNotification('Medicine', MedicalBillConstants.message.error.alreadyAdded);
+        this.snackBarService.infoNotification('Item', MedicalBillConstants.message.error.alreadyAdded);
         return false;
       }
     }

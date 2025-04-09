@@ -51,7 +51,7 @@ export class PrescriptionPrintHelperService {
   }
   private mapHeaderRows() {
     const headerRows: PrintColumn[] = [
-      { content: 'Medicine Name' },
+      { content: 'Item Name' },
       { content: 'Quantity' },
       { content: 'Frequency' },
       { content: 'Instructions' }

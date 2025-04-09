@@ -7,7 +7,7 @@
   <div class="clr-col-md-4" *ngIf="gridData && gridData.length > 0">
     <clr-toggle-wrapper>
       <input type="checkbox" clrToggle name="groupByMedicine" (change)="groupByMedicine($event)" />
-      <label>View Group By Medicine</label>
+      <label>View Group By Item</label>
     </clr-toggle-wrapper>
   </div>
 </div>
@@ -30,7 +30,7 @@
   </div>
   <clr-stack-view *ngIf="tempGroupByResult?.length > 0">
     <clr-stack-block>
-      <clr-stack-label><strong>Medicine Name</strong></clr-stack-label>
+      <clr-stack-label><strong>Item Name</strong></clr-stack-label>
       <clr-stack-content><strong>Available Stock</strong></clr-stack-content>
     </clr-stack-block>
     <clr-stack-block *ngIf="totalStockCount">

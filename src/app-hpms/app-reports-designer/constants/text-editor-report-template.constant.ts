@@ -11,7 +11,7 @@ export const TextEditorReportTemplateConstants = {
     success: {
       save: 'Report Editor Template saved successfully',
       deleteSuccessFull: 'Report Editor Template deleted successfully',
-      moveMedicine: 'Medicine moved from Report Editor Template to pharmacy'
+      moveMedicine: 'Item moved from Report Editor Template to pharmacy'
     },
     error: {
       saveError: 'Unable to save ',

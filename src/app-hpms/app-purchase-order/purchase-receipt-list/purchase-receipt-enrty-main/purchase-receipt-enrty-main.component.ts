@@ -241,16 +241,16 @@ export class PurchaseReceiptEnrtyMainComponent implements OnInit {
   }
   private get hasValidData(): boolean {
     if (!this.medicineToMove.movedMedicine || this.medicineToMove.movedMedicine <= 0) {
-      this.snackBarService.errorNotification('Medicine', PurchaseReceiptMasterConstant.message.error.invalidMovedQuantity);
+      this.snackBarService.errorNotification('Item', PurchaseReceiptMasterConstant.message.error.invalidMovedQuantity);
       return false;
     }
     if (!this.medicineToMove.rackNumber) {
-      this.snackBarService.errorNotification('Medicine', PurchaseReceiptMasterConstant.message.error.invalidRackNumber);
+      this.snackBarService.errorNotification('Item', PurchaseReceiptMasterConstant.message.error.invalidRackNumber);
       return false;
     }
     if (!(this.medicineToMove?.movedMedicine <= this.dataSource?.quantity)) {
       const errorMsg = PurchaseReceiptMasterConstant.message.error.excessMovedQuantity + this.dataSource?.quantity;
-      this.snackBarService.errorNotification('Medicine', errorMsg);
+      this.snackBarService.errorNotification('Item', errorMsg);
       return false;
     }
     return true;

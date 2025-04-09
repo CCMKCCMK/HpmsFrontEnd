@@ -41,7 +41,7 @@ export class MedicineExpiryReportComponent extends BaseFields implements OnInit 
       const execlConfig = this.pharmacyReportService.getExcelConfig(
         this.columnDefinition,
         this.gridData,
-        'Drugs about to expire or expired'
+        'Items about to expire or expired'
       );
       this.excelService.generateExcel(execlConfig);
     } else {

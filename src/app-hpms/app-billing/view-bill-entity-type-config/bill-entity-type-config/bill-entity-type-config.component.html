@@ -2,7 +2,7 @@
   <div class="clr-row">
     <div class="clr-col-md-4">Particulars Type</div>
     <div class="clr-col-md-8">
-      <input placeholder="Entity Type" type="text" formControlName="entitytype" />
+      <input placeholder="Particulars" type="text" formControlName="entitytype" />
       <span class="required-validation" *ngIf="!formGroup.controls['entitytype'].valid && formGroup.controls['entitytype'].touched">
         {{ getErrorMessage() }}
       </span>

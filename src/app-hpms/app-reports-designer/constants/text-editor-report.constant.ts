@@ -11,7 +11,7 @@ export const TextEditorReportConstants = {
     success: {
       save: 'Report  saved successfully',
       deleteSuccessFull: 'Report deleted successfully',
-      moveMedicine: 'Medicine moved from Report to pharmacy'
+      moveMedicine: 'Item moved from Report to pharmacy'
     },
     error: {
       saveError: 'Unable to save',

@@ -52,7 +52,7 @@ export const PrescriptionTemplateSearch: any[] = [
 export const SearchListDrugs: any[] = [
   {
     id: QueryFilterAttribute.drugname,
-    text: 'Medicine Name'
+    text: 'Item Name'
   },
   {
     id: QueryFilterAttribute.racknumber,
@@ -60,7 +60,7 @@ export const SearchListDrugs: any[] = [
   },
   {
     id: QueryFilterAttribute.loadalldrugs,
-    text: 'Load All Medicines'
+    text: 'Load All Items'
   }
 ];
 
