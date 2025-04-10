@@ -1,5 +1,13 @@
 <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search'" (searchClick)="searchItems($event)"></hpms-filter-items>
-<hpms-grid [enableEditContextMenu]="false" [dataSource]="gridData" [columns]="columnDefinition">
+<div class="clr-row">
+  <div class="clr-col-md-12" *ngIf="gridData && gridData.length > 0">
+    <clr-toggle-wrapper class="pull-right">
+      <input type="checkbox" clrToggle name="groupByMedicine" (change)="groupByMedicine($event)" />
+      <label>View Group By Item</label>
+    </clr-toggle-wrapper>
+  </div>
+</div>
+<hpms-grid *ngIf="displayGrid; else groupedView" [enableEditContextMenu]="false" [dataSource]="gridData" [columns]="columnDefinition">
   <button
     (click)="exportToExcel()"
     title="Export Report to Excel"
@@ -10,3 +18,5 @@
     <clr-icon shape="export"></clr-icon>
   </button>
 </hpms-grid>
+
+<ng-template #groupedView> <hpms-report-groupby-item [dataSource]="gridData"></hpms-report-groupby-item> </ng-template>

@@ -35,6 +35,7 @@ import { TaxMasterComponent } from './tax-master/tax-master.component';
 import { EditTaxComponent } from './tax-master/edit-tax/edit-tax.component';
 import { ReturnMedicalBillComponent } from './return-medical-bill/return-medical-bill.component';
 import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
+import { ReportGroupbyItemComponent } from './report-groupby-item/report-groupby-item.component';
 const componentDec = [
   ViewDrugDosageComponent,
   ViewDrugFrequencyComponent,
@@ -64,6 +65,7 @@ const componentDec = [
   TaxMasterComponent,
   EditTaxComponent,
   ReturnMedicalBillComponent,
+  ReportGroupbyItemComponent,
   HpmsDatePipe
 ];
 @NgModule({

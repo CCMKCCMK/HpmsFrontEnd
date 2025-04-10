@@ -8,6 +8,7 @@ import { SearchMedicineByAndVendorRack } from 'app-hpms/constants/query-filter.c
 import { of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { PharmacyReportService } from '../services/pharmacy-report.service';
+import { HelperService } from '@shared/services/helper.service';
 @Component({
   selector: 'hpms-pharmacy-rack-report',
   templateUrl: './pharmacy-rack-report.component.html',
@@ -17,10 +18,15 @@ import { PharmacyReportService } from '../services/pharmacy-report.service';
 export class PharmacyRackReportComponent extends BaseFields implements OnInit {
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;
   gridData: Drugs[];
+  tempGroupByResult: any[] = [];
+  groupByResult: any[] = [];
+  groupChildren: Drugs[] = [];
+  totalStock: number = 0.0;
   constructor(
     private pharmacyReportService: PharmacyReportService,
     private excelService: ExcelService,
-    private snackBarService: SnackBarService
+    private snackBarService: SnackBarService,
+    private helperService: HelperService
   ) {
     super();
   }
@@ -36,6 +42,40 @@ export class PharmacyRackReportComponent extends BaseFields implements OnInit {
     this.queryFilter = parseInt($event?.id) as QueryFilterAttribute;
     this.filterValue = $event?.value;
     this.loadGrid().subscribe();
+  }
+
+  groupByMedicine($event) {
+    if ($event?.target?.checked) {
+      const groupedData = this.helperService?.groupAndSum(this.gridData, ['drugName'], ['availableOrder']);
+      this.tempGroupByResult = groupedData;
+
+      groupedData?.forEach(item => {
+        const rackDetails = this.gridData?.find(x => x?.drugName === item?.drugName);
+        if (rackDetails && rackDetails?.rackNumber) {
+          this.totalStock += item?.availableOrder;
+          item.availableOrder = item.availableOrder + ` stocks in Rack Number ( ${rackDetails?.rackNumber} )`;
+        }
+      });
+      this.groupByResult = groupedData.sort(function (a, b) {
+        if (a.drugName < b.drugName) {
+          return -1;
+        }
+        if (a.drugName > b.drugName) {
+          return 1;
+        }
+        return 0;
+      });
+      return;
+    }
+    this.groupByResult = [];
+    this.groupChildren = [];
+    this.tempGroupByResult = [];
+  }
+  get totalStockCount(): number {
+    return this.groupByResult?.length > 0 ? this.totalStock : 0;
+  }
+  get displayGrid(): boolean {
+    return this.columnDefinition?.length > 0 && this.gridData?.length > 0 && this.tempGroupByResult?.length == 0;
   }
   exportToExcel() {
     if (this.columnDefinition && this.gridData && this.columnDefinition.length > 0 && this.gridData.length > 0) {

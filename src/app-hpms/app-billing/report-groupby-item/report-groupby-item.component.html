@@ -1,0 +1,41 @@
+<div class="clr-row" *ngIf="tempGroupByResult?.length > 0">
+  <div class="clr-col-md-12">
+    <input type="text" placeholder="Search" class="form-control srch" (keyup)="filterGroupMedicine($event)" />
+  </div>
+</div>
+<clr-stack-view *ngIf="tempGroupByResult?.length > 0">
+  <clr-stack-block>
+    <clr-stack-label><strong>Item Name</strong></clr-stack-label>
+    <clr-stack-content><strong>Available Stock</strong></clr-stack-content>
+  </clr-stack-block>
+  <clr-stack-block *ngIf="totalStockCount">
+    <clr-stack-label><strong>Total Stock Count</strong></clr-stack-label>
+    <clr-stack-content
+      ><strong>{{ totalStockCount }}</strong></clr-stack-content
+    >
+  </clr-stack-block>
+  <clr-stack-block
+    #lazyBlock
+    *ngFor="let parent of groupByResult; let i = index"
+    [clrSbExpandable]="true"
+    (clrSbExpandedChange)="fetchChildren(parent)"
+    [clrStackViewLevel]="1"
+  >
+    <clr-stack-label>{{ parent.drugName }}</clr-stack-label>
+    <clr-stack-content>{{ parent.availableOrder }}</clr-stack-content>
+
+    <clr-stack-block *ngIf="groupChildren.length == 0" [clrStackViewLevel]="2">
+      <clr-spinner clrAssertive clrInline>Loading...</clr-spinner>
+    </clr-stack-block>
+
+    <clr-stack-block *ngFor="let child of groupChildren; let i = index" [clrStackViewLevel]="2">
+      <clr-stack-label>{{ child.drugName }}</clr-stack-label>
+      <clr-stack-content>
+        <div><strong>Vendor Name : </strong>{{ child.vendorName }}</div>
+        <div><strong>Expiry Date : </strong>{{ child.expiryDate | hpmsDatePipe }}</div>
+        <div><strong>Available Order: </strong>{{ child.availableOrder }}</div>
+        <div><strong>Rack Number : </strong>{{ child.rackNumber }}</div>
+      </clr-stack-content>
+    </clr-stack-block>
+  </clr-stack-block>
+</clr-stack-view>
