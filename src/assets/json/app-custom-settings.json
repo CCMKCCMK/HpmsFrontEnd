@@ -6,5 +6,6 @@
   "prescriptionPrefix": "ViGo-PTPRE-CG-",
   "dischargeBillPrefix": "ViGo-PTDCB-CG-",
   "invoiceDefaultFontSize": 8,
-  "disableBatchNumberValidation": true
+  "disableBatchNumberValidation": true,
+  "manageStockWithoutPurchase": true
 }

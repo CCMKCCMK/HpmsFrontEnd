@@ -131,7 +131,7 @@ export class DrugsComponent implements OnInit {
     this.drugsService.saveDrugs(drug).subscribe(medicineId => {
       this.data.drugId = medicineId;
       if (this.loadFromRoute) {
-        this.helperService.reloadRouteByUrl('/#/billingHome/editMedicine/' + medicineId);
+        this.helperService.reloadRouteByUrl('/#/layout/billingHome/editMedicine/' + medicineId);
       } else {
         this.closeEdit.emit(true);
       }

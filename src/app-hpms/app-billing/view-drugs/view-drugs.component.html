@@ -1,5 +1,16 @@
 <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Items'" (searchClick)="searchItems($event)"></hpms-filter-items>
-
+<hpms-grid
+  *ngIf="columnDefinition.length > 0 && allDrugDetails && allDrugDetails.length > 0"
+  [dataSource]="allDrugDetails"
+  [enableEditContextMenu]="isPharmachyStockManagement"
+  (gridRowSelect)="onGridRowSelect($event)"
+  [columns]="columnDefinition"
+  [contextMenuItems]="contextMenuItems"
+>
+  <button (click)="addNewStock()" *ngIf="allowEditStock" class="btn btn-primary btn-icon pull-right" title="Add">
+    <clr-icon shape="plus"></clr-icon>
+  </button>
+</hpms-grid>
 <hpms-sliding-modal
   *ngIf="displayModal"
   [displayModal]="displayModal"

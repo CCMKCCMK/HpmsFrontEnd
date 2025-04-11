@@ -9,6 +9,8 @@ import { SearchListDrugs } from 'app-hpms/constants/query-filter.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { HelperService } from '@shared/services/helper.service';
+import { environment } from '@environments/environment';
+import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 
 @Component({
   selector: 'hpms-view-drugs',
@@ -27,7 +29,8 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
     private drugsService: DrugsService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private appCustomSettingsService: AppCustomSettingsService
   ) {
     super();
   }
@@ -67,8 +70,11 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
   get modalTitle(): string {
     return 'Edit ' + this.editDrug?.drugName + ' Quantity';
   }
+  get allowEditStock() {
+    return this.appCustomSettingsService?.settings?.manageStockWithoutPurchase;
+  }
   get isPharmachyStockManagement(): boolean {
-    return window.location?.href?.indexOf('viewPharmacyPurchase') > -1;
+    return window.location?.href?.indexOf('viewPharmacyPurchase') > -1 || this.allowEditStock;
   }
   newQuantityChange($event) {
     if ($event?.target?.value) {
