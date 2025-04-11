@@ -3,6 +3,7 @@
   "notificationHub": "hpmsHub",
   "supportedLanguages": ["en", "ta", "te", "ml", "kn", "hi"],
   "defaultLanguage": "en",
+  "//Vpc3Miles": "https://stupefied-robinson.180-179-213-167.plesk.page/api/",
   "//shayamhospitalapi": "https://shyamhospitalapi.vigotechconsulting.in/api/",
   "//vinayagaapi": "https://gopalakrishnanc-001-site1.btempurl.com/api/",
   "//ushanurshinghome": "https://ushanurshinghome.com/api/api/"
