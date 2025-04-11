@@ -38,7 +38,7 @@ export class FilterItemsComponent {
       return;
     }
     if (this.emitWithEmpty.indexOf(parsedFilterId) > -1) {
-      this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
+      this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue?.trim() });
       // this.resetValues();
       return;
     }
@@ -47,7 +47,7 @@ export class FilterItemsComponent {
     }
 
     this.queryFilterAttribute = this.defaultSelectedFilterId as QueryFilterAttribute;
-    this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue });
+    this.searchClick.emit({ id: this.queryFilterAttribute, value: this.filterValue?.trim() });
     //  this.resetValues();
   }
   get searchPlaceHolder() {
@@ -74,13 +74,5 @@ export class FilterItemsComponent {
     if (this.selectedFilterDate) {
       this.filterValue = this.feildHelperService.formatDateValue(this.selectedFilterDate);
     }
-  }
-  private resetValues() {
-    this.filterValue = '';
-    if (this.displayDateBox) {
-      this.selectedFilterDate = undefined;
-    }
-    this.defaultSelectedFilterId = '-1';
-    this.isDateFilter = false;
   }
 }

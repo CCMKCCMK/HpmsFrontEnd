@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Drugs } from '../view-drugs/drugs/model/drugs';
 import { HelperService } from '@shared/services/helper.service';
 
@@ -41,6 +41,37 @@ export class ReportGroupbyItemComponent {
     });
   }
   get totalStockCount(): number {
-    return this.groupByResult?.length > 0 ? this.totalStock : 0;
+    return this.totalStock || 0;
+  }
+  fetchChildren(parent) {
+    this.groupChildren = [];
+    this.groupChildren = this._gridData?.filter(x => x?.drugName === parent?.drugName);
+  }
+
+  filterGroupMedicine($event) {
+    let searchKey = $event?.target?.value?.trim()?.toLowerCase();
+    if (!searchKey) {
+      this.groupByResult = this.tempGroupByResult;
+      this.updateTotalStock();
+      return;
+    }
+    const filteredData = this.tempGroupByResult.filter(
+      x =>
+        x['drugName']?.toString().toLowerCase().indexOf(searchKey) > -1 ||
+        x['availableOrder']?.toString().toLowerCase().indexOf(searchKey) > -1
+    );
+    if (filteredData?.length > 0) {
+      this.groupByResult = filteredData;
+      this.updateTotalStock();
+    }
+  }
+  private updateTotalStock() {
+    this.totalStock = 0;
+    this.groupByResult?.forEach(item => {
+      const rackDetails = this._gridData?.find(x => x?.drugName === item?.drugName);
+      if (rackDetails) {
+        this.totalStock += rackDetails?.availableOrder;
+      }
+    });
   }
 }
