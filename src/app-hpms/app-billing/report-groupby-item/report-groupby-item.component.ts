@@ -63,6 +63,9 @@ export class ReportGroupbyItemComponent {
     if (filteredData?.length > 0) {
       this.groupByResult = filteredData;
       this.updateTotalStock();
+    } else {
+      this.groupByResult = [];
+      this.totalStock = 0;
     }
   }
   private updateTotalStock() {
