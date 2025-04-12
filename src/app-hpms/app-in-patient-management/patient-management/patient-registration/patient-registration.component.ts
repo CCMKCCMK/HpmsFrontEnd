@@ -133,6 +133,10 @@ export class PatientRegistrationComponent implements OnInit {
   get opOnlyFeature(): boolean {
     return this.helperService?.appGeneralSettings?.opOnlyFeature;
   }
+
+  get isDental(): boolean {
+    return this.helperService?.appGeneralSettings?.isDental;
+  }
   get idTypes() {
     const idTypes = Object.values(PatientIdTypes).filter(x => typeof x === 'string');
     return idTypes;
