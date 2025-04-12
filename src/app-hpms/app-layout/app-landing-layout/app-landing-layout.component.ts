@@ -8,6 +8,7 @@ import { InstantNotificationSignalRService } from '@shared/services/instant-noti
 import { StorageKey } from 'app-hpms/constants/App.Enums';
 import { ChatService } from '@shared/services/chat.service';
 import { Router } from '@angular/router';
+import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 
 @Component({
   selector: 'hpms-app-landing-layout',
@@ -24,7 +25,8 @@ export class AppLandingLayoutComponent implements OnInit, OnDestroy {
     private helperService: HelperService,
     public menuService: MenuService,
     private instantNotificationSignalRService: InstantNotificationSignalRService,
-    private chatService: ChatService
+    private chatService: ChatService,
+    private appCustomSettingsService: AppCustomSettingsService
   ) {}
   ngOnInit(): void {
     this.convertMenus();
@@ -36,6 +38,9 @@ export class AppLandingLayoutComponent implements OnInit, OnDestroy {
   }
   get isLoggedIn() {
     return this.helperService.hasActiveToken() && this.helperService?.userMenus?.length > 0 && !this.hideMenusByRouteUrl;
+  }
+  get enableChat(): boolean {
+    return this.appCustomSettingsService?.settings?.enableChat;
   }
 
   headerNavClick($routePath: string) {

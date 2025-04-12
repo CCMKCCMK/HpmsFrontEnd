@@ -4,7 +4,7 @@ import { SnackBarService } from '@shared/services/snack.bar.service';
 import { HelperService } from '@shared/services/helper.service';
 import { ApiUrl } from 'app-hpms/constants/api.url.constant';
 import { catchError, map, tap } from 'rxjs/operators';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { BillEntityType } from '../model/billEntityType';
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { DataCacheHelper } from '@shared/services/data-cache-helper';
@@ -27,23 +27,11 @@ export class BillEntityTypeConfigService extends DataCacheHelper {
     );
   }
   getAll(): Observable<BillEntityType[]> {
-    if (this._itemList?.length > 0) {
-      return of(this._itemList);
-    }
-    return this.baseService.get<BillEntityType[]>(ApiUrl.HpmsMasterManagement.billEntityTypeConfig.getAll).pipe(
-      tap(response => (this._itemList = response)),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
-      })
-    );
+    return this.baseService.get<BillEntityType[]>(ApiUrl.HpmsMasterManagement.billEntityTypeConfig.getAll);
   }
   get(id): Observable<BillEntityType> {
     const url = ApiUrl.HpmsMasterManagement.billEntityTypeConfig.get.replace('{id}', id);
-    return this.baseService.get<BillEntityType>(url).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, GlobalMessageConstants.message.error.noItemsFetchError);
-      })
-    );
+    return this.baseService.get<BillEntityType>(url);
   }
   delete(id) {
     const url = ApiUrl.HpmsMasterManagement.billEntityTypeConfig.delete.replace('{id}', id);

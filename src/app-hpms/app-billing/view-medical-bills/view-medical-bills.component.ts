@@ -17,7 +17,6 @@ import { MedicalBillPrintHelperService } from './services/medical-bill-print-hel
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { PermissionService } from 'app-hpms/services/permission.service';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
-import { Router } from '@angular/router';
 import { MedicalSalesDetailService } from './services/medical-sales-detail.service';
 import { HelperService } from '@shared/services/helper.service';
 
@@ -28,7 +27,7 @@ import { HelperService } from '@shared/services/helper.service';
   providers: [MedicalBillService, PharmacyManagementService, MedicalBillPrintHelperService]
 })
 export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
-  @Input() fromBooking: boolean = false;
+  @Input() fromBooking: boolean = true;
   @Input() set patientId(value: number) {
     if (value) {
       this._patientId = value;
@@ -64,9 +63,9 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    if (this.fromBooking) {
-      return;
-    }
+    // if (this.fromBooking) {
+    //   return;
+    // }
     this.patientId = 0;
     this.loadFilters();
     this.initilize();
@@ -195,6 +194,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     return this.medicalBillService.loadDetailedItem(this.editItem.billId);
   }
   private loadByDate() {
+    this.defineGridConfig();
     this.filterValue = this.feildHelperService.formatDateValue(new Date());
     this.queryFilterAttribute = QueryFilterAttribute.createdDate;
     this.loadMedicalBill();

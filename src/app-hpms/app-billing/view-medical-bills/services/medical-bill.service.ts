@@ -49,25 +49,13 @@ export class MedicalBillService {
     );
   }
   loadMedicalBills(queryFilterAttribute: QueryFilterAttribute, filterValue: any): Observable<MedicalBilling[]> {
-    return this.baseService.get<MedicalBilling[]>(ApiUrl.getAllMedicalBill + queryFilterAttribute + '/' + filterValue).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, MedicalBillConstants.message.error.noRecordsFound);
-      })
-    );
+    return this.baseService.get<MedicalBilling[]>(ApiUrl.getAllMedicalBill + queryFilterAttribute + '/' + filterValue);
   }
   loadMedicalBillByPrescription(id: any): Observable<MedicalBilling> {
-    return this.baseService.get<MedicalBilling>(ApiUrl.getMedicalBillByPrescription + id).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, MedicalBillConstants.message.error.noRecordsFound);
-      })
-    );
+    return this.baseService.get<MedicalBilling>(ApiUrl.getMedicalBillByPrescription + id);
   }
   loadMedicalBillByTemplateId(templateId) {
-    return this.baseService.get<MedicalBilling>(ApiUrl.getMedicalBillFromBillTemplate + templateId).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, MedicalBillConstants.message.error.noRecordsFound);
-      })
-    );
+    return this.baseService.get<MedicalBilling>(ApiUrl.getMedicalBillFromBillTemplate + templateId);
   }
   private updateDrugOrder(medicalBillingDetails: MedicalBillingDetails[]) {
     return this.baseService.post(ApiUrl.updateDrugOrder, medicalBillingDetails);

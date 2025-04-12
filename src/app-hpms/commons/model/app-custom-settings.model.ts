@@ -8,4 +8,5 @@ export interface AppCustomSettings {
   invoiceDefaultFontSize: number;
   disableBatchNumberValidation: boolean;
   manageStockWithoutPurchase: boolean;
+  enableChat: boolean;
 }

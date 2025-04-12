@@ -19,6 +19,7 @@
     </div>
   </div>
   <ng-chat
+    *ngIf="enableChat"
     [adapter]="chatAdapter"
     [groupAdapter]="chatAdapter"
     [isCollapsed]="true"
