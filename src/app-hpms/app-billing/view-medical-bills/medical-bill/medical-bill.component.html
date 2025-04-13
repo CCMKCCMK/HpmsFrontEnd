@@ -5,7 +5,7 @@
         <div class="card-header">Generate Invoice</div>
         <div class="card-block">
           <div class="card-text">
-            <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+            <form [formGroup]="formGroup" class="invoice-scroll" (ngSubmit)="onSubmit(formGroup.value)">
               <div class="clr-row">
                 <div class="clr-col-md-12">
                   <button *ngIf="billTotal > 0" class="btn btn-info-outline" type="button">
