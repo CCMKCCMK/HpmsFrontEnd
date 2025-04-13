@@ -1,14 +1,14 @@
 <div class="clr-row search-bg">
-  <div class="clr-col-lg-3 clr-col-md-3 clr-col-3 search-title">
+  <div class="clr-col-md-3 search-title">
     <strong>{{ filterTitle }}</strong>
   </div>
-  <div class="clr-col-lg-3 clr-col-md-3 clr-col-3" (keyup.enter)="searchItemClick()">
+  <div class="clr-col-md-4" (keyup.enter)="searchItemClick()">
     <select name="options" [(ngModel)]="defaultSelectedFilterId" class="grid-srch-size" (change)="selectChange()">
       <option value="-1">None</option>
       <option *ngFor="let item of filterList" value="{{ item.id }}">{{ item.text }}</option>
     </select>
   </div>
-  <div class="clr-col-lg-3 clr-col-md-3 clr-col-3">
+  <div class="clr-col-md-4">
     <hpms-custom-date-picker
       *ngIf="displayDateBox"
       [alloWTimeStamp]="alloWTimeStamp"
@@ -26,7 +26,7 @@
       (keyup.enter)="searchItemClick()"
     />
   </div>
-  <div class="clr-col-md-3">
+  <div class="clr-col-md-1">
     <button (click)="searchItemClick()" class="btn btn-icon btn-primary filter-button">
       <clr-icon shape="search"></clr-icon>
     </button>
