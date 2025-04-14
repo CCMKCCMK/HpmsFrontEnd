@@ -1,19 +1,31 @@
 <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Items'" (searchClick)="searchItems($event)"></hpms-filter-items>
 <hpms-grid
   [dataSource]="allDrugDetails"
-  [enableEditContextMenu]="isPharmachyStockManagement"
+  [enableEditContextMenu]="manageStockInStore"
   (gridRowSelect)="onGridRowSelect($event)"
   [columns]="columnDefinition"
   [contextMenuItems]="contextMenuItems"
 >
-  <button (click)="addNewStock()" *ngIf="allowEditStock" class="btn btn-primary btn-icon pull-right" title="Add">
+  <button (click)="addNewStock()" *ngIf="manageStockInStore" class="btn btn-primary btn-icon pull-right" title="Add">
     <clr-icon shape="plus"></clr-icon>
   </button>
 </hpms-grid>
+
+<hpms-sliding-modal
+  [displayModal]="displayDrugsModal"
+  [modalId]="'drugModel'"
+  [modalTitle]="'Drug'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="onModalClose()"
+>
+  <hpms-drugs (closeEdit)="closeOnEdit($event)" *ngIf="displayDrugsModal" [dataSource]="drugsDataSource"></hpms-drugs>
+</hpms-sliding-modal>
+
 <hpms-sliding-modal
   *ngIf="displayModal"
   [displayModal]="displayModal"
-  [modalId]="'drugModel'"
+  [modalId]="'updateQuantity'"
   [modalTitle]="modalTitle"
   [cancelText]="'Close'"
   [modalSize]="'lg'"

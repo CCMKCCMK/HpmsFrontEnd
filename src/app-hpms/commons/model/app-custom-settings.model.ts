@@ -7,6 +7,6 @@ export interface AppCustomSettings {
   dischargeBillPrefix: string;
   invoiceDefaultFontSize: number;
   disableBatchNumberValidation: boolean;
-  manageStockWithoutPurchase: boolean;
+  manageStockInStore: boolean;
   enableChat: boolean;
 }

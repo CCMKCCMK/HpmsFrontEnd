@@ -9,7 +9,6 @@ import { SearchListDrugs } from 'app-hpms/constants/query-filter.constant';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { HpmsContextMenuService } from 'app-hpms/commons/services/hpms-context-menu.service';
 import { HelperService } from '@shared/services/helper.service';
-import { environment } from '@environments/environment';
 import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 
 @Component({
@@ -24,7 +23,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
   contextMenuItems = [];
   newQuantity = 0;
   private _displayModal = false;
-
+  private _displayDrugsModal = false;
   constructor(
     private drugsService: DrugsService,
     private confirmDialogService: ConfirmDialogService,
@@ -36,7 +35,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
   }
 
   ngOnInit() {
-    if (!this.isPharmachyStockManagement) {
+    if (!this.manageStockInStore) {
       this.contextMenuItems = this.hpmsContextMenuService.UpdateMedicineStock;
     }
     this.loadDefaults();
@@ -59,7 +58,8 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
       return;
     }
     if (selectedRow.action === DrugsConstants.action.edit) {
-      this.helperService.redirectToRouteWithParam(['layout/billingHome/editMedicine', this.editDrug?.drugId]);
+      this.displayDrugsModal = true;
+      // this.helperService.redirectToRouteWithParam(['layout/billingHome/editMedicine', this.editDrug?.drugId]);
       return;
     }
     this.openDialog();
@@ -70,11 +70,8 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
   get modalTitle(): string {
     return 'Edit ' + this.editDrug?.drugName + ' Quantity';
   }
-  get allowEditStock() {
-    return this.appCustomSettingsService?.settings?.manageStockWithoutPurchase;
-  }
-  get isPharmachyStockManagement(): boolean {
-    return window.location?.href?.indexOf('viewPharmacyPurchase') > -1 || this.allowEditStock;
+  get manageStockInStore() {
+    return this.appCustomSettingsService?.settings?.manageStockInStore;
   }
   newQuantityChange($event) {
     if ($event?.target?.value) {
@@ -96,6 +93,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
     });
   }
   openDialog() {
+    this.displayDrugsModal = false;
     this._displayModal = false;
     setTimeout(() => {
       this._displayModal = true;
@@ -111,10 +109,23 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
   }
   onModalClose() {
     this._displayModal = false;
+    this._displayDrugsModal = false;
     this.loadDrugs();
   }
+  closeOnEdit($event) {
+    this._displayDrugsModal = !$event;
+    this.loadDrugs();
+  }
+  set displayDrugsModal(value: boolean) {
+    this._displayDrugsModal = value;
+  }
+  get displayDrugsModal(): boolean {
+    return this._displayDrugsModal;
+  }
   addNewStock() {
-    this.helperService.redirectToRouteWithParam(['layout/billingHome/editMedicine', 0]);
+    this.editDrug = <Drugs>{ drugId: 0 };
+    this.displayDrugsModal = true;
+    //this.helperService.redirectToRouteWithParam(['layout/billingHome/editMedicine', 0]);
   }
   private defineGridConfig() {
     this.drugsService.getGridSettings().subscribe(success => {

@@ -62,7 +62,7 @@ export class DrugsComponent implements OnInit {
     const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id'));
     if (id === 0 || id > 0) {
       this.createForm();
-      this.loadFromRoute = true;
+      this.loadFromRoute = false;
       this.drugsService.loadMedicineById(id).subscribe(medicineDetail => {
         this.data = medicineDetail;
         this.loadDefaults();
@@ -128,6 +128,10 @@ export class DrugsComponent implements OnInit {
         return;
       }
     }
+    if (drug?.drugId > 0) {
+      drug.availableOrder += parseInt(drug?.newOrder) || 0;
+    }
+
     this.drugsService.saveDrugs(drug).subscribe(medicineId => {
       this.data.drugId = medicineId;
       if (this.loadFromRoute) {
