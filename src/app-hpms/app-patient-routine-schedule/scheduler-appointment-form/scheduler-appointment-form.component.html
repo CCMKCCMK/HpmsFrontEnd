@@ -1,0 +1,27 @@
+<clr-form [formGroup]="appointmentForm">
+  <clr-input-container>
+    <label>Date</label>
+    <input clrInput type="date" formControlName="date" />
+  </clr-input-container>
+
+  <clr-input-container>
+    <label>Time</label>
+    <input clrInput type="time" formControlName="time" />
+  </clr-input-container>
+
+  <clr-select-container>
+    <label>Recurrence</label>
+    <select clrSelect formControlName="recurrence">
+      <option *ngFor="let option of recurrenceOptions" [value]="option">{{ option }}</option>
+    </select>
+  </clr-select-container>
+
+  <clr-input-container *ngIf="showCustom()">
+    <label>Custom Pattern (e.g., Every 3 days)</label>
+    <input clrInput type="text" formControlName="customRecurrence" />
+  </clr-input-container>
+
+  <clr-form-control>
+    <button type="submit" class="btn btn-primary" (click)="onSubmit()">Schedule Appointment</button>
+  </clr-form-control>
+</clr-form>
