@@ -1,0 +1,62 @@
+<div class="clr-row notification-margin">
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-block">
+        <button class="btn btn-primary-outline pull-right"><clr-icon shape="bell"></clr-icon></button>
+        <button class="btn btn-primary pull-right"><clr-icon shape="plus"></clr-icon> New Appointment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="clr-row">
+  <div class="clr-col-md-4">
+    <hpms-dashboard-card [iconCss]="'fa fa-clock-o'" [cardLabel]="'Upcoming Appointments'" [cardValue]="'0'"></hpms-dashboard-card>
+  </div>
+  <div class="clr-col-md-4">
+    <hpms-dashboard-card [iconCss]="'fa fa-th'" [cardLabel]="'Confirmed Appointments'" [cardValue]="'10'"></hpms-dashboard-card>
+  </div>
+  <div class="clr-col-md-4">
+    <hpms-dashboard-card [iconCss]="'fa fa-th-list'" [cardLabel]="'Completed Appointments'" [cardValue]="'0'"></hpms-dashboard-card>
+  </div>
+</div>
+<div class="clr-row">
+  <div class="clr-col-md-6">
+    <h3>Upcoming Appointments</h3>
+  </div>
+  <div class="clr-col-md-6">
+    <h3 class="pull-right">View All</h3>
+  </div>
+</div>
+
+<div class="clr-row">
+  <div class="clr-col-md-12">
+    <div class="card">
+      <div class="card-block card-text-align">
+        <p>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-circle-alert h-12 w-12 text-neutral-400 mb-3"
+          >
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" x2="12" y1="8" y2="12"></line>
+            <line x1="12" x2="12.01" y1="16" y2="16"></line>
+          </svg>
+        </p>
+        <p><strong>No Upcoming Appointments</strong></p>
+        <p><i>You don't have any appointments scheduled.</i></p>
+        <p>
+          <button class="btn btn-primary">Schedule Now</button>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

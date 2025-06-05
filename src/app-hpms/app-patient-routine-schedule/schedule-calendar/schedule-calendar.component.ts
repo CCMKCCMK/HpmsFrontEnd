@@ -21,7 +21,7 @@ export class ScheduleCalendarComponent implements OnInit {
   }
 
   loadAppointments() {
-    this.appointmentService.getAppointments().subscribe(appointments => {
+    this.appointmentService.all('').subscribe(appointments => {
       this.events = appointments.flatMap(appt => {
         const dates =
           appt.recurrenceType !== 'None'

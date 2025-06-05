@@ -5,11 +5,11 @@ import { UtilityDashboardComponent } from './utility-dashboard/utility-dashboard
 export const UtilityBillManagementRouting: Routes = [
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'utilitydashboard',
     pathMatch: 'full'
   },
   {
-    path: 'dashboard',
+    path: 'utilitydashboard',
     component: UtilityDashboardComponent
   }
 ];

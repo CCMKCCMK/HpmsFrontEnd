@@ -6,10 +6,23 @@ import { ScheduleCalendarComponent } from './schedule-calendar/schedule-calendar
 import { AppointmentService } from './service/appointment.service';
 import { ClarityModule } from '@clr/angular';
 import { SchedulerAppointmentFormComponent } from './scheduler-appointment-form/scheduler-appointment-form.component';
+import { AppPatientRoutineScheduleRoutingModule } from './app-patient-routine-schedule-route.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { AppointmentDashboardComponent } from './appointment-dashboard/appointment-dashboard.component';
+import { AllAppointmentsComponent } from './all-appointments/all-appointments.component';
+import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
 
 @NgModule({
-  declarations: [ScheduleCalendarComponent, SchedulerAppointmentFormComponent],
-  imports: [CommonModule, ClarityModule, CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory })],
+  declarations: [ScheduleCalendarComponent, SchedulerAppointmentFormComponent, AppointmentDashboardComponent, AllAppointmentsComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CustomControlsModule,
+    ClarityModule,
+    AppPatientRoutineScheduleRoutingModule,
+    CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory })
+  ],
   providers: [AppointmentService]
 })
 export class AppPatientRoutineScheduleModule {}

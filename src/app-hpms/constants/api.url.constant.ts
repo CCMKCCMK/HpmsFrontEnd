@@ -637,5 +637,11 @@ export const ApiUrl = {
       save: 'utilityService/save',
       delete: 'utilityService/delete/'
     }
+  },
+  AppointmentScheduler: {
+    get: 'AppointmentScheduler/get/',
+    getAll: 'AppointmentScheduler/all/',
+    save: 'AppointmentScheduler/save',
+    delete: 'AppointmentScheduler/delete/'
   }
 };

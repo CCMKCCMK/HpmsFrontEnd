@@ -1,5 +1,5 @@
 {
-  "apiBaseUrl": "https://unruffled-leavitt.180-179-213-167.plesk.page/api/",
+  "apiBaseUrl": "http://localhost:51727/api/",
   "notificationHub": "hpmsHub",
   "supportedLanguages": ["en", "ta", "te", "ml", "kn", "hi"],
   "defaultLanguage": "en",

@@ -87,7 +87,8 @@ const routes: Routes = [
       },
       {
         path: GlobalConstant.hpmsScheduler,
-        loadChildren: () => import('./app-diagnosis-scheduler/app-diagnosis-scheduler.module').then(m => m.AppDiagnosisSchedulerModule),
+        loadChildren: () =>
+          import('./app-patient-routine-schedule/app-patient-routine-schedule.module').then(m => m.AppPatientRoutineScheduleModule),
         canActivate: [AuthGuard],
         data: { preload: true }
       }

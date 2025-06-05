@@ -23,6 +23,7 @@ import { OwlDateTimeIntl, OwlDateTimeModule, OwlNativeDateTimeModule } from '@da
 import { DashboardWidgetCardComponent } from './dashboard-widget-card/dashboard-widget-card.component';
 import { ExcelTableComponent } from './excel-table/excel-table.component';
 import { OWL_DATE_TIME_LOCALE } from '@danielmoncada/angular-datetime-picker';
+import { DashboardCardComponent } from './dashboard-card/dashboard-card.component';
 export class DefaultIntl extends OwlDateTimeIntl {
   cancelBtnLabel: 'C';
   setBtnLabel: 'S';
@@ -46,6 +47,7 @@ export class DefaultIntl extends OwlDateTimeIntl {
     CustomDatePickerComponent,
     AccessControlDirective,
     DashboardWidgetCardComponent,
+    DashboardCardComponent,
     ExcelTableComponent
   ],
   imports: [
@@ -80,6 +82,7 @@ export class DefaultIntl extends OwlDateTimeIntl {
     CustomDatePickerComponent,
     AccessControlDirective,
     DashboardWidgetCardComponent,
+    DashboardCardComponent,
     ExcelTableComponent
   ]
 })
