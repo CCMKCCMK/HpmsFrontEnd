@@ -1,8 +1,16 @@
+import { AppointmentType } from './appointment-type';
+import { RecurrenceType } from './recurrence-type';
+
 export interface Appointment {
-  id?: string;
+  id: number;
   date: string;
   time: string;
-  recurrenceType: 'None' | 'Weekly' | 'Biweekly' | 'Monthly' | 'Custom';
+  recurrenceType: RecurrenceType;
   interval?: number;
   untilDate?: string;
+  appointmentStatus?: string;
+  appointmentType: AppointmentType;
+  patientId?: number;
+  doctorId?: number;
+  description?: string;
 }

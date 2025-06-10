@@ -4,6 +4,7 @@ export enum BookingStatus {
   Confirmed = 'Confirmed',
   InProgress = 'InProgress',
   Cancelled = 'Cancelled',
+  ReScheduled = 'ReScheduled',
   ReportGenerated = 'Report Generated',
   ReportIssued = 'Report Issued',
   Completed = 'Completed',

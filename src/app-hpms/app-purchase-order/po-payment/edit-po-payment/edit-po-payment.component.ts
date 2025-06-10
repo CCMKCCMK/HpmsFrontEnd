@@ -5,8 +5,6 @@ import { PurchaseOrderPaymentService } from '../service/purchase-order-payment.s
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { PoPaymentPrintHelperService } from '../service/po-payment.print.service';
-import { PurchaseReceiptDetails } from 'app-hpms/app-purchase-order/purchase-receipt-list/model/purchase-receipt-details.model';
-import { PurchaseReceiptMaster } from 'app-hpms/app-purchase-order/purchase-receipt-list/model/purchase-receipt-master.model';
 import { VendorDetails } from 'app-hpms/app-purchase-order/vendor-management/model/vendor-details.model';
 import { PurchaseOrderMaster } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-order-master.model';
 import { PrintAction } from '@reusables/printables/constants/print-action';

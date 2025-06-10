@@ -3,7 +3,9 @@
     <div class="card">
       <div class="card-block">
         <button class="btn btn-primary-outline pull-right"><clr-icon shape="bell"></clr-icon></button>
-        <button class="btn btn-primary pull-right"><clr-icon shape="plus"></clr-icon> New Appointment</button>
+        <button class="btn btn-primary pull-right" (click)="newAppointmentClick()">
+          <clr-icon shape="plus"></clr-icon> New Appointment
+        </button>
       </div>
     </div>
   </div>
@@ -25,7 +27,7 @@
     <h3>Upcoming Appointments</h3>
   </div>
   <div class="clr-col-md-6">
-    <h3 class="pull-right">View All</h3>
+    <strong class="pull-right"><a href="#/layout/hpmsScheduler/appointments">View All</a></strong>
   </div>
 </div>
 
@@ -54,9 +56,20 @@
         <p><strong>No Upcoming Appointments</strong></p>
         <p><i>You don't have any appointments scheduled.</i></p>
         <p>
-          <button class="btn btn-primary">Schedule Now</button>
+          <button class="btn btn-primary" (click)="newAppointmentClick()">Schedule Now</button>
         </p>
       </div>
     </div>
   </div>
 </div>
+
+<hpms-sliding-modal
+  [displayModal]="displayNewAppointment"
+  [modalId]="'newAppointment'"
+  [modalTitle]="'New Appointment'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="onModalClose()"
+>
+  <hpms-scheduler-appointment-form *ngIf="displayNewAppointment"></hpms-scheduler-appointment-form>
+</hpms-sliding-modal>

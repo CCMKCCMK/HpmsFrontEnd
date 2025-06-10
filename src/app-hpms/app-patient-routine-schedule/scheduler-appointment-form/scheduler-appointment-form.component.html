@@ -1,0 +1,170 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <button
+        class="btn btn-appmt-size"
+        [ngClass]="{ 'selected-appmnt': isActiveAppointmentType('patient'), 'btn-primary-outline': !isActiveAppointmentType('patient') }"
+        (click)="patientClick()"
+      >
+        Patient
+      </button>
+    </div>
+    <div class="clr-col-md-4">
+      <button
+        class="btn btn-appmt-size"
+        [ngClass]="{ 'selected-appmnt': isActiveAppointmentType('doctor'), 'btn-primary-outline': !isActiveAppointmentType('doctor') }"
+        (click)="doctorClick()"
+      >
+        Doctor
+      </button>
+    </div>
+    <div class="clr-col-md-4">
+      <button
+        class="btn btn-appmt-size"
+        [ngClass]="{ 'selected-appmnt': isActiveAppointmentType('general'), 'btn-primary-outline': !isActiveAppointmentType('general') }"
+        (click)="generalClick()"
+      >
+        General
+      </button>
+    </div>
+  </div>
+  <div class="clr-row" *ngIf="isActiveAppointmentType('patient')">
+    <div class="clr-col-md-4">
+      <label required>Select Patient</label>
+    </div>
+    <div class="clr-col-md-8">
+      <hpms-app-select-search
+        [dataSource]="allPatients"
+        [optionKeys]="{ textField: 'text', valueField: 'value' }"
+        [defaultSelectedItem]="selectedPatientValue"
+        [placeHolder]="'Select Patient'"
+        (OnSelectedItemChange)="OnSelectedPatientChange($event)"
+      >
+      </hpms-app-select-search>
+    </div>
+  </div>
+  <div class="clr-row" *ngIf="isActiveAppointmentType('doctor')">
+    <div class="clr-col-md-4">
+      <label required>Select Doctor</label>
+    </div>
+    <div class="clr-col-md-8">
+      <select
+        name="doctortoconsult"
+        [(ngModel)]="selectedDoctorValue"
+        formControlName="doctortoconsult"
+        (change)="onSelectedDoctorChange()"
+      >
+        <option value="-1">None</option>
+        <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
+      </select>
+      <span
+        class="required-validation"
+        *ngIf="
+          isActiveAppointmentType('doctor') && !formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched
+        "
+      >
+        {{ requiredMessage }}
+      </span>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Select Date</label>
+    </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker
+        [alloWTimeStamp]="false"
+        [isRequired]="true"
+        formControlName="date"
+        [placeholder]="'Date'"
+        [selectedDate]="appointmentDate"
+        (dateChange)="appointmentDateChange($event)"
+      >
+      </hpms-custom-date-picker>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Select Time</label>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-12">
+      <ng-container *ngFor="let timeSlot of timeSlots; let i = index">
+        <div class="clr-row" *ngIf="i % 4 === 0">
+          <div class="clr-col-md-3" *ngFor="let timeSlot of timeSlots.slice(i, i + 4)">
+            <button
+              class="btn btn-appmt-size"
+              [ngClass]="{ 'selected-appmnt': isActiveTimeSlot(timeSlot), 'btn-primary-outline': !isActiveTimeSlot(timeSlot) }"
+              (click)="timeSlotClick(timeSlot)"
+            >
+              {{ timeSlot }}
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Appointment Status</label>
+    </div>
+    <div class="clr-col-md-8">
+      <select
+        name="appointmentStatus"
+        [(ngModel)]="selectedAppointmentStatus"
+        formControlName="appointmentStatus"
+        (change)="onSelectedAppointmentStatusChange()"
+      >
+        <option *ngFor="let item of appointmentStatusList" [ngValue]="item">{{ item }}</option>
+      </select>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Make this a recurring appointment</label>
+    </div>
+    <div class="clr-col-md-8">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isRecurring" (change)="recurringAppointmentChange($event)" />
+      </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row" *ngIf="isRecurringAppointment">
+    <div class="clr-col-md-4"></div>
+    <div class="clr-col-md-8">
+      <button *ngFor="let rcType of recurrenceTypes" class="btn btn-primary-outline" (click)="recurrenceTypeClick(timeSlot)">
+        {{ rcType }}
+      </button>
+    </div>
+  </div>
+  <div class="clr-row" *ngIf="isRecurringAppointment">
+    <div class="clr-col-md-4">
+      <label>Until Date</label>
+    </div>
+    <div class="clr-col-md-8">
+      <hpms-custom-date-picker
+        [alloWTimeStamp]="false"
+        [isRequired]="true"
+        formControlName="untilDate"
+        [placeholder]="'Until Date'"
+        [selectedDate]="untilDate"
+        (dateChange)="untilDateChange($event)"
+      >
+      </hpms-custom-date-picker>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
+      <label>Additional Note</label>
+    </div>
+    <div class="clr-col-md-8">
+      <textarea placeholder="Additional Note" formControlName="description"></textarea>
+    </div>
+  </div>
+</form>

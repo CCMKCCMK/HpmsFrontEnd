@@ -6,10 +6,17 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./appointment-dashboard.component.scss']
 })
 export class AppointmentDashboardComponent implements OnInit {
+  displayNewAppointment: boolean = false;
+  constructor() {}
 
-  constructor() { }
-
-  ngOnInit(): void {
+  ngOnInit(): void {}
+  newAppointmentClick() {
+    this.displayNewAppointment = false;
+    setTimeout(() => {
+      this.displayNewAppointment = true;
+    }, 500);
   }
-
+  onModalClose() {
+    this.displayNewAppointment = false;
+  }
 }

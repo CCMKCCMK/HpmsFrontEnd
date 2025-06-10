@@ -6,10 +6,16 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./all-appointments.component.scss']
 })
 export class AllAppointmentsComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
+  displayNewAppointment: boolean = false;
+  constructor() {}
+  ngOnInit(): void {}
+  newAppointmentClick() {
+    this.displayNewAppointment = false;
+    setTimeout(() => {
+      this.displayNewAppointment = true;
+    }, 500);
   }
-
+  onModalClose() {
+    this.displayNewAppointment = false;
+  }
 }

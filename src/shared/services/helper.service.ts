@@ -101,6 +101,17 @@ export class HelperService {
       : [BookingStatus.Select, BookingStatus.Confirmed, BookingStatus.InProgress, BookingStatus.Cancelled, BookingStatus.Completed];
     return bookingStatusList;
   }
+  getAppointmentBookingStatus(): string[] {
+    const bookingStatusList: string[] = [
+      BookingStatus.Select,
+      BookingStatus.Confirmed,
+      BookingStatus.InProgress,
+      BookingStatus.Completed,
+      BookingStatus.Cancelled,
+      BookingStatus.ReScheduled
+    ];
+    return bookingStatusList;
+  }
   getLabBookingStatus(): string[] {
     const bookingStatusList: string[] = [
       BookingStatus.Select,

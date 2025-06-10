@@ -728,4 +728,20 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
+
+  getAppointmentSchedulerService() {
+    const formGroup = this.formBuilder.group({
+      id: [0],
+      date: ['', [Validators.required]],
+      time: [''],
+      recurrenceType: [''],
+      interval: [''],
+      untilDate: [''],
+      appointmentType: [''],
+      appointmentStatus: [''],
+      patientId: [''],
+      doctorId: ['']
+    });
+    return formGroup;
+  }
 }

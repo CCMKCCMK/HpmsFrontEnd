@@ -43,6 +43,7 @@ export class OnlineBookingComponent implements OnInit {
   bookingStatusList: string[] = ['', '', ''];
   selectedAppointmentDate: any;
   selectedDischargeDate: any;
+
   data: PatientBooking = <PatientBooking>{};
   isInPatient: boolean;
   private _showThermalPrint = false;
