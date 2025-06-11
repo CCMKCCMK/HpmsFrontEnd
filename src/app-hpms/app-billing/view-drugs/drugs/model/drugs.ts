@@ -10,7 +10,7 @@ export interface Drugs {
   availableOrder?: any;
   newOrder?: any;
   rackNumber?: string | null;
-  strength?: string | null;
+  hsn?: string | null;
   dosagepower?: string | null;
   batchno: string;
   vendorid?: number;

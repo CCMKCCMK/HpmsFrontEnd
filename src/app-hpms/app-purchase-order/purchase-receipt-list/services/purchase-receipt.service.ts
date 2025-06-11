@@ -161,7 +161,7 @@ export class PurchaseReceiptService {
         breakupprice: [0],
         mrp: [0, [Validators.required]],
         rackNumber: ['', [Validators.required]],
-        strength: [''],
+        hsn: [''],
         dosagepower: [''],
         freecount: [0],
         discountpercent: [0],

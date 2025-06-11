@@ -398,7 +398,7 @@ export class HpmsFormBuilderService {
       breakupprice: [''],
       mrp: ['', [Validators.required]],
       rackNumber: ['', [Validators.required]],
-      strength: [''],
+      hsn: [''],
       dosagepower: [''],
       freecount: [''],
       discountpercent: [''],

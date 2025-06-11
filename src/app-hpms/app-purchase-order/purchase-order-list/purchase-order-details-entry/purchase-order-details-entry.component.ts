@@ -127,7 +127,7 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     }
     data.poid = this.dataSource?.poid;
     if (!confirmationMessageText) {
-      this.savePoDetails(data).subscribe(() => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: data }));
+      this.savePoDetails(data).subscribe(poDetail => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: poDetail }));
       return;
     }
     this.confirmDialogService
@@ -136,7 +136,7 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
         filter(value => value),
         concatMap(() => this.savePoDetails(data))
       )
-      .subscribe(() => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: data }));
+      .subscribe(poDetail => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: poDetail }));
   }
   private savePoDetails(data: PurchaseOrderDetails) {
     return this.purchaseOrderService.saveDetail(data);
@@ -167,7 +167,7 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     this.formGroup.controls.breakupprice.setValue(this.dataSource?.breakupprice);
     this.formGroup.controls.mrp.setValue(this.dataSource?.mrp);
     this.formGroup.controls.rackNumber.setValue(this.dataSource?.rackNumber);
-    this.formGroup.controls.strength.setValue(this.dataSource?.strength);
+    this.formGroup.controls.hsn.setValue(this.dataSource?.hsn);
     this.formGroup.controls.dosagepower.setValue(this.dataSource?.dosagepower);
     this.formGroup.controls.freecount.setValue(this.dataSource?.freecount);
     this.formGroup.controls.discountpercent.setValue(this.dataSource?.discountpercent);

@@ -14,7 +14,7 @@ export abstract class PurchaseDetailsBase {
   breakupprice?: number;
   mrp?: number;
   rackNumber: string;
-  strength: string;
+  hsn: string;
   dosagepower: string;
   freecount?: number;
   oldFreeCount?: number;
