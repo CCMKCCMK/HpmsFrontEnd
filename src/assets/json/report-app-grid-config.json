@@ -373,6 +373,11 @@
       "disableSorting": false
     },
     {
+      "name": "hsn",
+      "displayName": "HSN #",
+      "disableSorting": false
+    },
+    {
       "name": "price",
       "displayName": "Price",
       "disableSorting": false
@@ -424,6 +429,11 @@
     {
       "name": "batchNo",
       "displayName": "Batch No",
+      "disableSorting": false
+    },
+    {
+      "name": "hsn",
+      "displayName": "HSN #",
       "disableSorting": false
     },
     {
