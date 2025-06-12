@@ -11,9 +11,16 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppointmentDashboardComponent } from './appointment-dashboard/appointment-dashboard.component';
 import { AllAppointmentsComponent } from './all-appointments/all-appointments.component';
 import { CustomControlsModule } from '@shared/custom-controls/custom-controls.module';
+import { AppointmentListComponent } from './appointment-list/appointment-list.component';
 
 @NgModule({
-  declarations: [ScheduleCalendarComponent, SchedulerAppointmentFormComponent, AppointmentDashboardComponent, AllAppointmentsComponent],
+  declarations: [
+    ScheduleCalendarComponent,
+    SchedulerAppointmentFormComponent,
+    AppointmentDashboardComponent,
+    AppointmentListComponent,
+    AllAppointmentsComponent
+  ],
   imports: [
     CommonModule,
     FormsModule,

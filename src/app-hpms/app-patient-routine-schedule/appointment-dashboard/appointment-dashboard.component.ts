@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { AppointmentService } from '../service/appointment.service';
+import { Appointment } from '../model/appointment';
 
 @Component({
   selector: 'hpms-appointment-dashboard',
@@ -7,9 +9,19 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AppointmentDashboardComponent implements OnInit {
   displayNewAppointment: boolean = false;
-  constructor() {}
+  gridData: Appointment[] = [];
+  constructor(private appointmentService: AppointmentService) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.appointmentService.all().subscribe({
+      next: data => {
+        this.gridData = data;
+      },
+      error: error => {
+        console.error('Error fetching appointments:', error);
+      }
+    });
+  }
   newAppointmentClick() {
     this.displayNewAppointment = false;
     setTimeout(() => {
