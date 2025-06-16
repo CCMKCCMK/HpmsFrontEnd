@@ -44,6 +44,7 @@
     </div>
     <div class="clr-col-md-8">
       <hpms-app-select-search
+        formControlName="patientId"
         [dataSource]="allPatients"
         [optionKeys]="{ textField: 'text', valueField: 'value' }"
         [defaultSelectedItem]="selectedPatientValue"

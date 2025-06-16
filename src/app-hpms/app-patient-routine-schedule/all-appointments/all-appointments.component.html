@@ -3,7 +3,16 @@
     <p><strong>Appointments</strong></p>
     <p class="hdr-margin"><i>Manage your upcoming and past appointments</i></p>
   </div>
-  <div class="clr-col-md-6">
+  <div class="clr-col-md-3">
+    <hpms-custom-date-picker
+      [alloWTimeStamp]="false"
+      [placeholder]="'Date'"
+      [selectedDate]="selectedDate"
+      (dateChange)="onDateChange($event)"
+    >
+    </hpms-custom-date-picker>
+  </div>
+  <div class="clr-col-md-3">
     <button class="btn btn-primary pull-right" (click)="newAppointmentClick()"><clr-icon shape="plus"></clr-icon> New Appointment</button>
   </div>
 </div>
@@ -12,17 +21,26 @@
     <div class="card">
       <div class="card-block">
         Filter Appointments
-        <button class="btn btn-primary-outline pull-right">Completed</button>
-        <button class="btn btn-primary-outline pull-right">Cancelled</button>
-        <button class="btn btn-primary-outline pull-right">Confirmed</button>
-        <button class="btn btn-primary-outline pull-right">Pending</button>
-        <button class="btn btn-primary-outline pull-right">All</button>
+        <button class="btn btn-primary-outline pull-right" (click)="filterAppointments('Completed')">Completed</button>
+        <button class="btn btn-primary-outline pull-right" (click)="filterAppointments('Cancelled')">Cancelled</button>
+        <button class="btn btn-primary-outline pull-right" (click)="filterAppointments('Confirmed')">Confirmed</button>
+        <button class="btn btn-primary-outline pull-right" (click)="filterAppointments('Pending')">Pending</button>
+        <button class="btn btn-primary-outline pull-right" (click)="filterAppointments('')">All</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="clr-row">
+<div class="clr-row" *ngIf="!isEmpty">
+  <div class="clr-col-md-12">
+    <hpms-appointment-list
+      [gridData]="filteredGridData"
+      (reschedule)="onReschedule($event)"
+      (delete)="onDelete($event)"
+    ></hpms-appointment-list>
+  </div>
+</div>
+<div class="clr-row" *ngIf="isEmpty">
   <div class="clr-col-md-12">
     <div class="card">
       <div class="card-block card-text-align">
@@ -59,5 +77,5 @@
   [modalSize]="'xl'"
   (onModalClose)="onModalClose()"
 >
-  <hpms-scheduler-appointment-form *ngIf="displayNewAppointment"></hpms-scheduler-appointment-form>
+  <hpms-scheduler-appointment-form *ngIf="displayNewAppointment" [data]="appointmentData"></hpms-scheduler-appointment-form>
 </hpms-sliding-modal>

@@ -740,7 +740,8 @@ export class HpmsFormBuilderService {
       appointmentType: [''],
       appointmentStatus: ['', [Validators.required]],
       patientId: [''],
-      doctorId: ['']
+      doctorId: [''],
+      description: ['']
     });
     return formGroup;
   }

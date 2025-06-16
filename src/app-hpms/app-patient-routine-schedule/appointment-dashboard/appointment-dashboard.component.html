@@ -3,7 +3,6 @@
   <div class="clr-col-md-2">
     <hpms-custom-date-picker
       [alloWTimeStamp]="false"
-      formControlName="date"
       [placeholder]="'Date'"
       [selectedDate]="selectedDate"
       (dateChange)="onDateChange($event)"
@@ -36,7 +35,7 @@
 </div>
 <div class="clr-row" *ngIf="!isEmpty">
   <div class="clr-col-md-12">
-    <hpms-appointment-list [gridData]="gridData"></hpms-appointment-list>
+    <hpms-appointment-list [gridData]="gridData" (reschedule)="onReschedule($event)" (delete)="onDelete($event)"></hpms-appointment-list>
   </div>
 </div>
 <div class="clr-row" *ngIf="isEmpty">
@@ -79,5 +78,5 @@
   [modalSize]="'xl'"
   (onModalClose)="onModalClose()"
 >
-  <hpms-scheduler-appointment-form *ngIf="displayNewAppointment"></hpms-scheduler-appointment-form>
+  <hpms-scheduler-appointment-form *ngIf="displayNewAppointment" [data]="appointmentData"></hpms-scheduler-appointment-form>
 </hpms-sliding-modal>

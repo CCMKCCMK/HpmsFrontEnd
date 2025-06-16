@@ -1,4 +1,7 @@
 <!-- ...existing code... -->
+
+<input type="text" (keyup)="onSearchInputKeyup($event)" placeholder="Search appointments..." class="form-control" />
+
 <div class="appointment-list-container">
   <div class="appointment-list-header">
     <span class="header-cell">Name</span>
@@ -8,17 +11,19 @@
     <span class="header-cell">Status</span>
     <span class="header-cell">Action</span>
   </div>
-  <div class="appointment-list-row" *ngFor="let appointment of gridData">
+  <div class="appointment-list-row" *ngFor="let appointment of filteredGridData">
     <span class="cell">{{ appointment.name }}</span>
     <span class="cell">{{ appointment.date }}</span>
     <span class="cell">{{ appointment.time }}</span>
     <span class="cell">{{ appointment.appointmentType }}</span>
     <span class="cell">{{ appointment.appointmentStatus }}</span>
     <span class="cell">
-      <button class="btn btn-primary-outline clr-ml-2" (click)="onReschedule(appointment)">
-        <clr-icon shape="clock"></clr-icon> ReSchedule
+      <button class="btn btn-sm btn-primary-outline clr-ml-2" title="ReSchedule" (click)="onReschedule(appointment)">
+        <clr-icon shape="clock"></clr-icon>
       </button>
-      <button class="btn btn-primary-outline clr-ml-2" (click)="onDelete(appointment)"><clr-icon shape="trash"></clr-icon> Delete</button>
+      <button class="btn btn-sm btn-primary-outline clr-ml-2" title="Delete" (click)="onDelete(appointment)">
+        <clr-icon shape="trash"></clr-icon>
+      </button>
     </span>
   </div>
 </div>
