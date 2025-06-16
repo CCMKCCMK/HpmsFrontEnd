@@ -1,11 +1,13 @@
 <div class="clr-row clr-justify-content-between clr-align-items-center clr-mb">
   <div class="clr-col-12 clr-col-md-3 clr-font-weight-bold">Name</div>
   <div class="clr-col-12 clr-col-md-3 clr-font-weight-bold">Appointment Date</div>
+  <div class="clr-col-12 clr-col-md-3 clr-font-weight-bold">Type</div>
   <div class="clr-col-12 clr-col-md-3 clr-font-weight-bold">Status</div>
 </div>
 
 <div *ngFor="let item of gridData" class="clr-row clr-align-items-center clr-mb">
   <div class="clr-col-12 clr-col-md-3">{{ item.name }}</div>
-  <div class="clr-col-12 clr-col-md-3">{{ item.date }}</div>
-  <div class="clr-col-12 clr-col-md-3">{{ item.status }}</div>
+  <div class="clr-col-12 clr-col-md-3">{{ item.date }} {{ item.time }}</div>
+  <div class="clr-col-12 clr-col-md-3">{{ item.appointmentType }}</div>
+  <div class="clr-col-12 clr-col-md-3">{{ item.appointmentStatus }}</div>
 </div>

@@ -12,6 +12,8 @@ import { HelperService } from '@shared/services/helper.service';
 import { RecurrenceType } from '../model/recurrence-type';
 import { forkJoin } from 'rxjs';
 import { AppointmentService } from '../service/appointment.service';
+import { Extension } from '@shared/extensions/extension';
+import { SnackBarService } from '@shared/services/snack.bar.service';
 
 @Component({
   selector: 'hpms-scheduler-appointment-form',
@@ -30,6 +32,7 @@ export class SchedulerAppointmentFormComponent implements OnInit {
   selectedDoctorValue: string;
   selectedPatientValue: number;
   selectedAppointmentStatus: any;
+  selectedRecurranceType: any;
   isRecurringAppointment: boolean;
   timeSlots: string[] = [];
   selectedtimeSlot: string;
@@ -46,7 +49,8 @@ export class SchedulerAppointmentFormComponent implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private doctorManagementService: DoctorManagementService,
     private appointmentService: AppointmentService,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private snackBarService: SnackBarService // <-- Inject SnackBarService
   ) {}
 
   ngOnInit(): void {
@@ -55,6 +59,18 @@ export class SchedulerAppointmentFormComponent implements OnInit {
 
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getAppointmentSchedulerService();
+    if (this.hasPatients) {
+      this.selectedAppointmentType = AppointmentType.Patient;
+      this.formGroup.controls['appointmentType'].setValue(AppointmentType.Patient);
+    }
+    if (!this.hasPatients && this.hasDoctors) {
+      this.selectedAppointmentType = AppointmentType.Doctor;
+      this.formGroup.controls['appointmentType'].setValue(AppointmentType.Doctor);
+    }
+    if (!this.hasPatients && !this.hasDoctors) {
+      this.selectedAppointmentType = AppointmentType.General;
+      this.formGroup.controls['appointmentType'].setValue(AppointmentType.General);
+    }
   }
 
   editForm() {
@@ -67,8 +83,8 @@ export class SchedulerAppointmentFormComponent implements OnInit {
       this.formGroup.controls['date'].setValue(this.data?.date);
       this.formGroup.controls['time'].setValue(this.data?.time);
       this.formGroup.controls['recurrenceType'].setValue(this.data?.recurrenceType);
-      this.formGroup.controls['interval'].setValue(this.data?.interval);
-      this.formGroup.controls['untilDate'].setValue(this.data?.interval);
+      // this.formGroup.controls['interval'].setValue(this.data?.interval);
+      this.formGroup.controls['untilDate'].setValue(this.data?.untilDate);
       this.formGroup.controls['appointmentStatus'].setValue(this.data?.appointmentStatus);
       this.formGroup.controls['appointmentType'].setValue(this.data?.appointmentType);
       this.formGroup.controls['patientId'].setValue(this.data?.patientId);
@@ -90,9 +106,10 @@ export class SchedulerAppointmentFormComponent implements OnInit {
   }
   timeSlotClick(timeSlot: string) {
     this.selectedtimeSlot = timeSlot;
-    this.formGroup.controls['interval'].setValue(timeSlot);
+    this.formGroup.controls['time'].setValue(timeSlot);
   }
   recurrenceTypeClick(recurrenceType: RecurrenceType) {
+    this.selectedRecurranceType = recurrenceType;
     this.formGroup.controls['recurrenceType'].setValue(recurrenceType);
   }
   isActiveAppointmentType(appointmentType: string): boolean {
@@ -101,6 +118,9 @@ export class SchedulerAppointmentFormComponent implements OnInit {
 
   isActiveTimeSlot(timeSlot: string): boolean {
     return this.selectedtimeSlot === timeSlot;
+  }
+  isActiveRecurrenceType(timeSlot: string): boolean {
+    return this.selectedRecurranceType === timeSlot;
   }
   OnSelectedPatientChange($event: PatientDropdown) {
     if ($event) {
@@ -119,7 +139,82 @@ export class SchedulerAppointmentFormComponent implements OnInit {
   recurringAppointmentChange($event) {
     this.isRecurringAppointment = $event?.target?.checked;
   }
-  onSubmit(data: Appointment) {}
+  // ...existing code...
+
+  onSubmit(data: Appointment) {
+    if (!this.validateRequiredFields()) {
+      return;
+    }
+    if (!this.validateRecurringAppointment()) {
+      return;
+    }
+    this.prepareAppointmentData(data);
+
+    if (this.formGroup.valid) {
+      this.appointmentService.save(data).subscribe({
+        next: () => this.closeEdit.emit(true),
+        error: () => this.closeEdit.emit(false)
+      });
+    }
+  }
+
+  private validateRequiredFields(): boolean {
+    const appointmentType = this.formGroup.controls['appointmentType'].value;
+    const appointmentDate = this.formGroup.controls['date'].value;
+    const patientId = Number(this.formGroup.controls['patientId'].value);
+    const doctorId = Number(this.formGroup.controls['doctorId'].value);
+    const timeSlot = this.formGroup.controls['time'].value;
+
+    if (!appointmentDate) {
+      this.formGroup.controls['date'].setErrors({ required: true });
+      this.snackBarService.errorNotification('', 'Appointment date is required.');
+      return false;
+    }
+    if (!timeSlot) {
+      this.formGroup.controls['time'].setErrors({ required: true });
+      this.snackBarService.errorNotification('', 'Time slot is required.');
+      return false;
+    }
+    if (appointmentType === AppointmentType.Patient && !patientId) {
+      this.formGroup.controls['patientId'].setErrors({ required: true });
+      this.snackBarService.errorNotification('', 'Patient is required.');
+      return false;
+    }
+    if (appointmentType === AppointmentType.Doctor && !doctorId) {
+      this.formGroup.controls['doctorId'].setErrors({ required: true });
+      this.snackBarService.errorNotification('', 'Doctor is required.');
+      return false;
+    }
+    return true;
+  }
+
+  private validateRecurringAppointment(): boolean {
+    if (this.isRecurringAppointment) {
+      const untilDate = this.formGroup.controls['untilDate'].value;
+      const recurrenceType = this.formGroup.controls['recurrenceType'].value;
+
+      if (!recurrenceType) {
+        this.formGroup.controls['recurrenceType'].setErrors({ required: true });
+        this.snackBarService.errorNotification('', 'Recurrence type is required for recurring appointments.');
+        return false;
+      }
+      if (!untilDate) {
+        this.formGroup.controls['untilDate'].setErrors({ required: true });
+        this.snackBarService.errorNotification('', 'Until date is required for recurring appointments.');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private prepareAppointmentData(data: Appointment): void {
+    data.patientId = Number(this.formGroup.controls['patientId'].value) || 0;
+    data.doctorId = Number(this.formGroup.controls['doctorId'].value) || 0;
+    data.untilDate =
+      !this.isRecurringAppointment || !this.formGroup.controls['untilDate'].value ? null : this.formGroup.controls['untilDate'].value;
+  }
+
+  // ...existing code...
 
   get requiredMessage() {
     return HpmsGlobalConstant.requiredAlert;
@@ -136,12 +231,18 @@ export class SchedulerAppointmentFormComponent implements OnInit {
       this.formGroup.controls['untilDate'].setValue($event);
     }
   }
+  get hasPatients(): boolean {
+    return Array.isArray(this.allPatients) && this.allPatients.length > 0;
+  }
+  get hasDoctors(): boolean {
+    return Array.isArray(this.allDoctors) && this.allDoctors.length > 0;
+  }
   private init() {
     this.timeSlots = this.appointmentService?.getTimeSlots();
     this.appointmentStatusList = this.helperService?.getAppointmentBookingStatus();
     forkJoin([this.doctorManagementService?.getAll(), this.patientRegistrationService?.getPatientList()]).subscribe(data => {
-      this.allDoctors = data[0];
-      this.allPatients = data[1];
+      this.allDoctors = Extension.isValidObject(data[0]) ? data[0] : [];
+      this.allPatients = Extension.isValidObject(data[1]) ? data[1] : [];
       this.createForm();
       this.editForm();
     });

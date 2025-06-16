@@ -7,6 +7,8 @@
   <div class="clr-row">
     <div class="clr-col-md-4">
       <button
+        type="button"
+        [disabled]="!hasPatients"
         class="btn btn-appmt-size"
         [ngClass]="{ 'selected-appmnt': isActiveAppointmentType('patient'), 'btn-primary-outline': !isActiveAppointmentType('patient') }"
         (click)="patientClick()"
@@ -16,6 +18,8 @@
     </div>
     <div class="clr-col-md-4">
       <button
+        type="button"
+        [disabled]="!hasDoctors"
         class="btn btn-appmt-size"
         [ngClass]="{ 'selected-appmnt': isActiveAppointmentType('doctor'), 'btn-primary-outline': !isActiveAppointmentType('doctor') }"
         (click)="doctorClick()"
@@ -25,6 +29,7 @@
     </div>
     <div class="clr-col-md-4">
       <button
+        type="button"
         class="btn btn-appmt-size"
         [ngClass]="{ 'selected-appmnt': isActiveAppointmentType('general'), 'btn-primary-outline': !isActiveAppointmentType('general') }"
         (click)="generalClick()"
@@ -53,20 +58,13 @@
       <label required>Select Doctor</label>
     </div>
     <div class="clr-col-md-8">
-      <select
-        name="doctortoconsult"
-        [(ngModel)]="selectedDoctorValue"
-        formControlName="doctortoconsult"
-        (change)="onSelectedDoctorChange()"
-      >
+      <select name="doctorId" [(ngModel)]="selectedDoctorValue" formControlName="doctorId" (change)="onSelectedDoctorChange()">
         <option value="-1">None</option>
         <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
       </select>
       <span
         class="required-validation"
-        *ngIf="
-          isActiveAppointmentType('doctor') && !formGroup.controls['doctortoconsult'].valid && formGroup.controls['doctortoconsult'].touched
-        "
+        *ngIf="isActiveAppointmentType('doctor') && !formGroup.controls['doctorId'].valid && formGroup.controls['doctorId'].touched"
       >
         {{ requiredMessage }}
       </span>
@@ -99,6 +97,7 @@
         <div class="clr-row" *ngIf="i % 4 === 0">
           <div class="clr-col-md-3" *ngFor="let timeSlot of timeSlots.slice(i, i + 4)">
             <button
+              type="button"
               class="btn btn-appmt-size"
               [ngClass]="{ 'selected-appmnt': isActiveTimeSlot(timeSlot), 'btn-primary-outline': !isActiveTimeSlot(timeSlot) }"
               (click)="timeSlotClick(timeSlot)"
@@ -123,6 +122,12 @@
       >
         <option *ngFor="let item of appointmentStatusList" [ngValue]="item">{{ item }}</option>
       </select>
+      <span
+        class="required-validation"
+        *ngIf="!formGroup.controls['appointmentStatus'].valid && formGroup.controls['appointmentStatus'].touched"
+      >
+        {{ requiredMessage }}
+      </span>
     </div>
   </div>
   <div class="clr-row">
@@ -138,7 +143,13 @@
   <div class="clr-row" *ngIf="isRecurringAppointment">
     <div class="clr-col-md-4"></div>
     <div class="clr-col-md-8">
-      <button *ngFor="let rcType of recurrenceTypes" class="btn btn-primary-outline" (click)="recurrenceTypeClick(timeSlot)">
+      <button
+        type="button"
+        *ngFor="let rcType of recurrenceTypes"
+        [ngClass]="{ 'selected-appmnt': isActiveRecurrenceType(rcType), 'btn-primary-outline': !isActiveRecurrenceType(rcType) }"
+        class="btn"
+        (click)="recurrenceTypeClick(rcType)"
+      >
         {{ rcType }}
       </button>
     </div>

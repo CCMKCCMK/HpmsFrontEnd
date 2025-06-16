@@ -735,10 +735,10 @@ export class HpmsFormBuilderService {
       date: ['', [Validators.required]],
       time: [''],
       recurrenceType: [''],
-      interval: [''],
+      // interval: [''],
       untilDate: [''],
       appointmentType: [''],
-      appointmentStatus: [''],
+      appointmentStatus: ['', [Validators.required]],
       patientId: [''],
       doctorId: ['']
     });

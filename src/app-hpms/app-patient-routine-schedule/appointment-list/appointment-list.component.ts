@@ -14,9 +14,6 @@ export class AppointmentListComponent implements OnInit {
   get gridData(): Appointment[] {
     return this._gridData;
   }
-  get isEmpty(): boolean {
-    return this.gridData?.length === 0;
-  }
   constructor() {}
 
   ngOnInit(): void {}

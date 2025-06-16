@@ -1,13 +1,17 @@
 <div class="clr-row notification-margin">
-  <div class="clr-col-md-12">
-    <div class="card">
-      <div class="card-block">
-        <button class="btn btn-primary-outline pull-right"><clr-icon shape="bell"></clr-icon></button>
-        <button class="btn btn-primary pull-right" (click)="newAppointmentClick()">
-          <clr-icon shape="plus"></clr-icon> New Appointment
-        </button>
-      </div>
-    </div>
+  <div class="clr-col-md-8"></div>
+  <div class="clr-col-md-2">
+    <hpms-custom-date-picker
+      [alloWTimeStamp]="false"
+      formControlName="date"
+      [placeholder]="'Date'"
+      [selectedDate]="selectedDate"
+      (dateChange)="onDateChange($event)"
+    >
+    </hpms-custom-date-picker>
+  </div>
+  <div class="clr-col-md-2">
+    <button class="btn btn-primary" (click)="newAppointmentClick()"><clr-icon shape="plus"></clr-icon> New Appointment</button>
   </div>
 </div>
 
@@ -30,8 +34,12 @@
     <strong class="pull-right"><a href="#/layout/hpmsScheduler/appointments">View All</a></strong>
   </div>
 </div>
-
-<div class="clr-row">
+<div class="clr-row" *ngIf="!isEmpty">
+  <div class="clr-col-md-12">
+    <hpms-appointment-list [gridData]="gridData"></hpms-appointment-list>
+  </div>
+</div>
+<div class="clr-row" *ngIf="isEmpty">
   <div class="clr-col-md-12">
     <div class="card">
       <div class="card-block card-text-align">

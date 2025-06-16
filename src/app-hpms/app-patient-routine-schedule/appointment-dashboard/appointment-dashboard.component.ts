@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AppointmentService } from '../service/appointment.service';
 import { Appointment } from '../model/appointment';
+import { FeildHelperService } from '@shared/services/feild-helper.service';
 
 @Component({
   selector: 'hpms-appointment-dashboard',
@@ -9,10 +10,14 @@ import { Appointment } from '../model/appointment';
 })
 export class AppointmentDashboardComponent implements OnInit {
   displayNewAppointment: boolean = false;
-  gridData: Appointment[] = [];
-  constructor(private appointmentService: AppointmentService) {}
+  private _gridData: Appointment[] = [];
+  selectedDate: string | null = null;
+
+  constructor(private appointmentService: AppointmentService, private fieldHelperService: FeildHelperService) {}
 
   ngOnInit(): void {
+    this.selectedDate = this.fieldHelperService.formatDateValueToEst(new Date());
+    this.loadAppointments();
     this.appointmentService.all().subscribe({
       next: data => {
         this.gridData = data;
@@ -30,5 +35,26 @@ export class AppointmentDashboardComponent implements OnInit {
   }
   onModalClose() {
     this.displayNewAppointment = false;
+  }
+  onDateChange(date: string) {
+    this.selectedDate = date;
+    this.loadAppointments();
+  }
+
+  loadAppointments() {
+    this.gridData = [];
+    this.appointmentService.all(this.selectedDate).subscribe((data: Appointment[]) => {
+      this.gridData = data;
+    });
+  }
+  get isEmpty(): boolean {
+    return this.gridData?.length === 0;
+  }
+
+  get gridData(): Appointment[] {
+    return this._gridData;
+  }
+  set gridData(value: Appointment[]) {
+    this._gridData = value;
   }
 }

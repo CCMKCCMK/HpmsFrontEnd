@@ -640,7 +640,7 @@ export const ApiUrl = {
   },
   AppointmentScheduler: {
     get: 'AppointmentScheduler/get/',
-    getAll: 'AppointmentScheduler/all/',
+    getAll: 'AppointmentScheduler/all?date=',
     save: 'AppointmentScheduler/save',
     delete: 'AppointmentScheduler/delete/'
   }
