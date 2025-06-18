@@ -1,66 +1,90 @@
-// ...existing code...
-.appointment-list-container {
-  max-height: 60vh;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-}
+/* ==== Table of DIVs with CSS Grid ==== VITAL CSS ==== */
+.table-wrap {
+  /* the table wrapper */
+  margin: 2em auto;
+  max-width: 99.9%;
 
-.appointment-list-header,
-.appointment-list-row {
+  background-color: #fff;
+}
+.table-grid {
+  /* the table */
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
-  align-items: center;
-  padding: 8px 0;
+  grid-template-rows: auto;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: auto;
+  border-bottom: 2px solid #0072a3;
 }
-
-.appointment-list-row:nth-child(even) {
-  background-color: #f9f9f9;
+.table-grid.fixed-header {
+  max-height: 50rem;
+  /* ^ max-height is only req'd for sticky/fixed header row */
 }
-
-.appointment-list-header {
+.table-row {
+  /* all table rows */
+  display: grid;
+  grid-template-columns: 200px repeat(5 /* <--- change this value to add/delete columns */, minmax(90px, auto));
+  background-color: #fff;
+}
+.table-row:nth-of-type(2n),
+.table-row:nth-of-type(2n) .fixed-col {
+  /* styles the alternating rows */
+  background-color: #e5e4ef;
+}
+.table-row > div {
+  /* the individual cells */
+  padding: 0.5em;
+  align-self: center;
+  text-align: left;
+  width: 10rem;
+}
+.table-header {
+  /* the header row */
   font-weight: bold;
-  border-bottom: 2px solid #e0e0e0;
+  background-color: #0072a3;
+  color: #fff;
+  padding: 0;
+}
+.fixed-col {
+  /* the fixed cells */
+  position: -webkit-sticky;
+  position: sticky;
+  left: 0;
+  z-index: 4;
+
+  background-color: #fff;
+  padding: 1.2em !important;
+  border-right: 2px solid #0072a3;
+  text-align: left !important;
+  box-shadow: 6px 0 4px -2px #6560a366;
+}
+.table-header .fixed-col {
+  background-color: #0072a3;
+}
+.fixed-header .table-header {
+  /* 	makes the header row fixed/sticky */
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
-.appointment-list-row {
-  border-bottom: 1px solid #f0f0f0;
-  transition: background-color 0.2s;
-  &:hover {
-    background-color: #e6f7ff;
+/* responsive changes ================================= */
+@media screen and (min-width: 962px) {
+  .table-grid {
+    border-left: 2px solid #0072a3;
+    border-right: 2px solid #6560a3;
+    border-top: 0;
+    border-radius: 0.4em;
+    transition: all 0.3s ease-in-out;
+  }
+  .fixed-col {
+    box-shadow: none;
   }
 }
-
-.cell,
-.header-cell {
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 900px) {
-  .appointment-list-header,
-  .appointment-list-row {
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: minmax(40px, auto);
-  }
-  .appointment-list-header .header-cell:nth-child(n + 4),
-  .appointment-list-row .cell:nth-child(n + 4) {
-    display: none;
+@media screen and (min-width: 1080px) {
+  .table-grid {
+    font-size: 0.65rem;
+    margin: 0.2em auto;
   }
 }
-
-@media (max-width: 600px) {
-  .appointment-list-header,
-  .appointment-list-row {
-    grid-template-columns: 1fr;
-  }
-  .appointment-list-header .header-cell,
-  .appointment-list-row .cell {
-    display: block;
-    padding: 4px 0;
-  }
-}
-// ...existing

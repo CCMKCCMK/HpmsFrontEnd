@@ -2,28 +2,31 @@
 
 <input type="text" (keyup)="onSearchInputKeyup($event)" placeholder="Search appointments..." class="form-control" />
 
-<div class="appointment-list-container">
-  <div class="appointment-list-header">
-    <span class="header-cell">Name</span>
-    <span class="header-cell">Date</span>
-    <span class="header-cell">Time</span>
-    <span class="header-cell">Type</span>
-    <span class="header-cell">Status</span>
-    <span class="header-cell">Action</span>
-  </div>
-  <div class="appointment-list-row" *ngFor="let appointment of filteredGridData">
-    <span class="cell">{{ appointment.name }}</span>
-    <span class="cell">{{ appointment.date }}</span>
-    <span class="cell">{{ appointment.time }}</span>
-    <span class="cell">{{ appointment.appointmentType }}</span>
-    <span class="cell">{{ appointment.appointmentStatus }}</span>
-    <span class="cell">
-      <button class="btn btn-sm btn-primary-outline clr-ml-2" title="ReSchedule" (click)="onReschedule(appointment)">
-        <clr-icon shape="clock"></clr-icon>
-      </button>
-      <button class="btn btn-sm btn-primary-outline clr-ml-2" title="Delete" (click)="onDelete(appointment)">
-        <clr-icon shape="trash"></clr-icon>
-      </button>
-    </span>
+<div class="table-wrap">
+  <div class="table-grid fixed-header">
+    <div class="table-header table-row">
+      <div class="fixed-col">Name</div>
+      <div>Date</div>
+      <div>Time</div>
+      <div>Type</div>
+      <div>Status</div>
+      <div>Action</div>
+    </div>
+
+    <div class="table-row" *ngFor="let appointment of filteredGridData">
+      <div class="fixed-col">{{ appointment.name }}</div>
+      <div>{{ appointment.date }}</div>
+      <div>{{ appointment.time }}</div>
+      <div>{{ appointment.appointmentType }}</div>
+      <div>{{ appointment.appointmentStatus }}</div>
+      <div>
+        <button class="btn btn-sm btn-primary-outline clr-ml-2" title="ReSchedule" (click)="onReschedule(appointment)">
+          <clr-icon shape="clock"></clr-icon>
+        </button>
+        <button class="btn btn-sm btn-primary-outline clr-ml-2" title="Delete" (click)="onDelete(appointment)">
+          <clr-icon shape="trash"></clr-icon>
+        </button>
+      </div>
+    </div>
   </div>
 </div>

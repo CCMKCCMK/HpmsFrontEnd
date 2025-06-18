@@ -71,6 +71,14 @@
       </span>
     </div>
   </div>
+  <div class="clr-row" *ngIf="isActiveAppointmentType('general')">
+    <div class="clr-col-md-4">
+      <label required>Name</label>
+    </div>
+    <div class="clr-col-md-8">
+      <input type="text" formControlName="name" placeholder="Name" class="form-control" />
+    </div>
+  </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
       <label>Select Date</label>

@@ -735,7 +735,7 @@ export class HpmsFormBuilderService {
       date: ['', [Validators.required]],
       time: [''],
       recurrenceType: [''],
-      // interval: [''],
+      name: [''],
       untilDate: [''],
       appointmentType: [''],
       appointmentStatus: ['', [Validators.required]],

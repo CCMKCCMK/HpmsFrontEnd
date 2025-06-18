@@ -5,6 +5,7 @@ export interface Appointment {
   id: number;
   date: string;
   time: string;
+  name?: string;
   recurrenceType: RecurrenceType;
   interval?: number;
   untilDate?: string;

@@ -66,6 +66,7 @@ export class SchedulerAppointmentFormComponent implements OnInit {
       this.selectedAppointmentStatus = this?.data?.appointmentStatus;
       this.formGroup?.controls['id']?.setValue(this.data?.id);
       this.formGroup?.controls['date']?.setValue(this.data?.date);
+      this.formGroup?.controls['name']?.setValue(this.data?.name);
       this.formGroup?.controls['time']?.setValue(this.data?.time);
       this.formGroup.controls['recurrenceType'].setValue(this.data?.recurrenceType);
       // this.formGroup.controls['interval'].setValue(this.data?.interval);
@@ -170,6 +171,15 @@ export class SchedulerAppointmentFormComponent implements OnInit {
       this.snackBarService.errorNotification('', 'Doctor is required.');
       return false;
     }
+    if (appointmentType === AppointmentType.General) {
+      const name = this.formGroup?.controls['name'].value;
+      if (!name?.trim()) {
+        this.formGroup.controls['name'].setErrors({ required: true });
+        this.snackBarService.errorNotification('', 'Name is required for general appointments.');
+        return false;
+      }
+    }
+
     return true;
   }
 
