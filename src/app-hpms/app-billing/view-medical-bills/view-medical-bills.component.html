@@ -1,7 +1,7 @@
 <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Invoices'" (searchClick)="searchClick($event)"></hpms-filter-items>
 <div class="clr-row" *ngIf="grandTotal > 0" addItemByPermission>
   <div class="clr-col-md-12">
-    <button class="btn btn-info-outline" type="button">Grand Total :{{ grandTotal | number : '1.2-2' }}</button>
+    <strong> Bill Total :{{ grandTotal | number : '1.2-2' }} , Paid Total : {{ paidAmountTotal | number : '1.2-2' }}</strong>
   </div>
 </div>
 <hpms-grid

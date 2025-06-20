@@ -44,6 +44,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   contextMenuItems = [];
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.createdDate;
   grandTotal: number;
+  paidAmountTotal: number;
   private _showBill = false;
   private _showThermalPrint = false;
   private _patientId: number;
@@ -73,6 +74,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
   searchClick($event) {
     this.grandTotal = 0.0;
+    this.paidAmountTotal = 0.0;
     const filterKey = parseInt($event.id, 10);
     this.queryFilterAttribute = <QueryFilterAttribute>filterKey;
     this.filterValue = $event.value;
@@ -203,12 +205,11 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
     this.searchList = CommonSearch;
   }
   private setGrandTotal() {
+    this.grandTotal = 0.0;
+    this.paidAmountTotal = 0.0;
     if (this.allGridData?.length > 0) {
-      let total = 0.0;
-      this.allGridData.forEach(element => {
-        total += element?.billAmount || 0.0;
-      });
-      this.grandTotal = total;
+      this.grandTotal = this.allGridData.reduce((sum, element) => sum + (element?.billAmount || 0.0), 0.0);
+      this.paidAmountTotal = this.allGridData.reduce((sum, element) => sum + (element?.paidAmount || 0.0), 0.0);
     }
   }
   private loadDrugs() {
