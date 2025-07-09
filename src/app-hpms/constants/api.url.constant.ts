@@ -12,7 +12,6 @@ export const ApiUrl = {
   appCustomSettings: './assets/json/app-custom-settings.json',
   dropdownSettings: './assets/json/dropdown-settings.json',
   purchaseGridSettings: './assets/json/purchase-app-grid-config.json',
-  utilityGridSettings: './assets/json/utility-grid-config.json',
   login: 'authentication/login',
   lock: 'authentication/lock?loginEmailId=',
   unlock: 'authentication/unlock?loginEmailId=',
@@ -622,20 +621,6 @@ export const ApiUrl = {
       getNewAdmissionsInfo: 'dashboard/getNewAdmissionsInfo/',
       getMtpInfo: 'dashboard/getMtpInfo/',
       getExpiredMedicineInfo: 'dashboard/getExpiredMedicineInfo/'
-    }
-  },
-  UtilityManagement: {
-    UtilityMaster: {
-      get: 'utilityServiceMaster/get/',
-      getAll: 'utilityServiceMaster/all',
-      save: 'utilityServiceMaster/save',
-      delete: 'utilityServiceMaster/delete/'
-    },
-    UtilityService: {
-      get: 'utilityService/get/',
-      getAll: 'utilityService/all',
-      save: 'utilityService/save',
-      delete: 'utilityService/delete/'
     }
   },
   AppointmentScheduler: {

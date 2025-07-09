@@ -697,28 +697,6 @@ export class HpmsFormBuilderService {
     });
     return formGroup;
   }
-  getUtilityMasterForm() {
-    const formGroup = this.formBuilder.group({
-      id: [0],
-      serviceType: ['', [Validators.required]],
-      serviceDescription: ['']
-    });
-    return formGroup;
-  }
-  getUtilityServicesForm() {
-    const formGroup = this.formBuilder.group({
-      id: [0],
-      billDate: ['', [Validators.required]],
-      masterId: [''],
-      isPaid: [''],
-      mobileNumber: ['', [Validators.required]],
-      name: ['', [Validators.required]],
-      remainderInDays: [''],
-      serviceNumber: [''],
-      serviceRegisteredName: ['']
-    });
-    return formGroup;
-  }
   getOnGoingTreatment() {
     const formGroup = this.formBuilder.group({
       id: [0],

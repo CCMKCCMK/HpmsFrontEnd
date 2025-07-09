@@ -82,12 +82,12 @@ export class TextEditorReportComponent implements OnInit {
     this.displayEditor = false;
     if ($event && $event.rtid > 0) {
       this.textEditorReportTemplateService.getHtmlStringById($event.rtid).subscribe(htmlString => {
-        this.htmlString = htmlString;
-        this.formGroup.controls['htmlstring'].setValue(this.htmlString);
-      });
-      setTimeout(() => {
         this.displayEditor = true;
-      }, 1000);
+        setTimeout(() => {
+          this.htmlString = htmlString;
+          this.formGroup.controls['htmlstring'].setValue(this.htmlString);
+        }, 300);
+      });
     }
   }
   onHtmlOutput($event) {

@@ -8,5 +8,5 @@
   "invoiceDefaultFontSize": 8,
   "disableBatchNumberValidation": true,
   "manageStockInStore": true,
-  "enableChat": false
+  "enableChat": true
 }

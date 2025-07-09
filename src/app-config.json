@@ -1,5 +1,5 @@
 {
-  "apiBaseUrl": "https://vpchpmsapi.vigoanalytics.in/api/",
+  "apiBaseUrl": "http://localhost:51727/api/",
   "notificationHub": "hpmsHub",
   "supportedLanguages": ["en", "ta", "te", "ml", "kn", "hi"],
   "defaultLanguage": "en",
