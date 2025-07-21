@@ -6,6 +6,8 @@ export interface Appointment {
   date: string;
   time: string;
   name?: string;
+  patientName?: string;
+  doctorName?: string;
   recurrenceType: RecurrenceType;
   interval?: number;
   untilDate?: string;
