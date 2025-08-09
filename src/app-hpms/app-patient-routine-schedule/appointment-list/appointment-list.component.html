@@ -8,24 +8,21 @@
       <div class="fixed-col">Name</div>
       <div>Date</div>
       <div>Time</div>
-      <div>Type</div>
+      <div>Patient Name</div>
+      <div>Doctor Name</div>
       <div>Status</div>
-      <div>Action</div>
     </div>
 
     <div class="table-row" *ngFor="let appointment of filteredGridData">
       <div class="fixed-col">{{ appointment.name }}</div>
       <div>{{ appointment.date }}</div>
       <div>{{ appointment.time }}</div>
-      <div>{{ appointment.appointmentType }}</div>
-      <div>{{ appointment.appointmentStatus }}</div>
+      <div>{{ appointment.patientName }}</div>
+      <div>{{ appointment.doctorName }}</div>
       <div>
-        <button class="btn btn-sm btn-primary-outline clr-ml-2" title="ReSchedule" (click)="onReschedule(appointment)">
-          <clr-icon shape="clock"></clr-icon>
-        </button>
-        <button class="btn btn-sm btn-primary-outline clr-ml-2" title="Delete" (click)="onDelete(appointment)">
-          <clr-icon shape="trash"></clr-icon>
-        </button>
+        {{ appointment.appointmentStatus }}
+        <clr-icon shape="clock" title="ReSchedule" (click)="onReschedule(appointment)"></clr-icon>
+        <clr-icon shape="trash" title="Delete" (click)="onDelete(appointment)"></clr-icon>
       </div>
     </div>
   </div>

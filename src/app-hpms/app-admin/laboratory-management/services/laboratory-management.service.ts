@@ -28,23 +28,14 @@ export class LabManagementService {
     if (this.labRegistrations && this.labRegistrations.length > 0) {
       return of(this.labRegistrations);
     }
-    return this.baseService.get<LabRegistration[]>(ApiUrl.Laboratory.getAll).pipe(
-      tap(data => (this.labRegistrations = data)),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, LaboratoryManagementConstant.message.error.allLabFetchError);
-      })
-    );
+    return this.baseService.get<LabRegistration[]>(ApiUrl.Laboratory.getAll).pipe(tap(data => (this.labRegistrations = data)));
   }
   get(id): Observable<LabRegistration> {
     if (this._data) {
       return of(this._data);
     }
     const url = ApiUrl.Laboratory.get.replace('{id}', id);
-    return this.baseService.get<LabRegistration>(url).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, LaboratoryManagementConstant.message.error.allLabFetchError);
-      })
-    );
+    return this.baseService.get<LabRegistration>(url);
   }
   delete(id) {
     const url = ApiUrl.Laboratory.delete.replace('{id}', id);

@@ -28,24 +28,14 @@ export class PharmacyManagementService {
     if (this.pharmacyRegistration && this.pharmacyRegistration.length > 0) {
       return of(this.pharmacyRegistration);
     }
-    return this.baseService.get<PharmacyRegistration[]>(ApiUrl.Pharmacy.getAll).pipe(
-      tap(data => (this.pharmacyRegistration = data)),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, PharmacyManagementConstant.message.error.allPharmacyFetchError);
-      })
-    );
+    return this.baseService.get<PharmacyRegistration[]>(ApiUrl.Pharmacy.getAll).pipe(tap(data => (this.pharmacyRegistration = data)));
   }
   get(id): Observable<PharmacyRegistration> {
     if (this._data) {
       return of(this._data);
     }
     const url = ApiUrl.Pharmacy.get.replace('{id}', id);
-    return this.baseService.get<PharmacyRegistration>(url).pipe(
-      tap(response => (this._data = response)),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, PharmacyManagementConstant.message.error.allPharmacyFetchError);
-      })
-    );
+    return this.baseService.get<PharmacyRegistration>(url).pipe(tap(response => (this._data = response)));
   }
   delete(id) {
     const url = ApiUrl.Pharmacy.delete.replace('{id}', id);

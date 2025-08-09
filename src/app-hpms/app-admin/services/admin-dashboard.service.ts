@@ -9,6 +9,7 @@ import { DataCacheHelper } from '@shared/services/data-cache-helper';
 import { Disease } from '../view-disease/disease/Disease';
 import { Role } from 'app-hpms/commons/model/role.model';
 import { UserRegistration } from 'app-hpms/commons/model/user-registration.model';
+import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 @Injectable({ providedIn: 'root' })
 export class AdminDashboardService extends DataCacheHelper {
   private _allUsers: UserRegistration[] = [];
@@ -20,13 +21,7 @@ export class AdminDashboardService extends DataCacheHelper {
     return this.baseService.post(ApiUrl.saveDiagonistics, disease).pipe(
       map(savedId => {
         this.updateDiseaseToCache(disease, savedId);
-        this.snackBarService.successNotificationUniversel(
-          { key: 'admin.admin.message.head.disease' },
-          { key: 'admin.admin.message.success.saveDisease' }
-        );
-      }),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, 'admin.admin.message.error.saveDiseaseError');
+        this.snackBarService.successNotification('Admin', GlobalMessageConstants.message.success.saveSuccessFull);
       })
     );
   }
@@ -35,13 +30,7 @@ export class AdminDashboardService extends DataCacheHelper {
     userRegistration.dateOfBirth = this.helperService.parseDate(userRegistration.dateOfBirth);
     return this.baseService.post(ApiUrl.saveUserToMembershipIdentity, userRegistration).pipe(
       map(() => {
-        this.snackBarService.successNotificationUniversel(
-          { key: 'admin.admin.message.head.user' },
-          { key: 'admin.admin.message.success.saveUser' }
-        );
-      }),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, 'admin.admin.message.error.saveUserError');
+        this.snackBarService.successNotification('Admin', GlobalMessageConstants.message.success.saveSuccessFull);
       })
     );
   }
@@ -49,13 +38,7 @@ export class AdminDashboardService extends DataCacheHelper {
     const url = ApiUrl.deleteUser + loginEmailId;
     return this.baseService.delete(url).pipe(
       map(() => {
-        this.snackBarService.successNotificationUniversel(
-          { key: 'admin.admin.message.head.user' },
-          { key: 'admin.admin.message.success.userSuccessFull' }
-        );
-      }),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, 'admin.admin.message.error.userError');
+        this.snackBarService.successNotification('Admin', GlobalMessageConstants.message.success.deleteSuccessFull);
       })
     );
   }
@@ -67,48 +50,25 @@ export class AdminDashboardService extends DataCacheHelper {
           filtetColumn: 'diseaseId',
           filterValue: id
         });
-        this.snackBarService.successNotificationUniversel(
-          { key: 'admin.admin.message.head.disease' },
-          { key: 'admin.admin.message.success.diseaseSuccessFull' }
-        );
+        this.snackBarService.successNotification('Admin', GlobalMessageConstants.message.success.deleteSuccessFull);
         return response;
-      }),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, 'admin.admin.message.error.diseaseError');
       })
     );
   }
   getRoles(): Observable<Role[]> {
-    return this.baseService.get<Role[]>(ApiUrl.getAllRoles).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, 'admin.admin.message.error.allRolesFetchError');
-      })
-    );
+    return this.baseService.get<Role[]>(ApiUrl.getAllRoles).pipe();
   }
   getDiseases(): Observable<Disease[]> {
     if (this._itemList?.length > 0) {
       return of(this._itemList);
     }
-    return this.baseService.get<Disease[]>(ApiUrl.getAllDiagnostics).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, 'admin.admin.message.error.allDiseasesFetchError');
-      })
-    );
+    return this.baseService.get<Disease[]>(ApiUrl.getAllDiagnostics);
   }
   getGridSettings() {
-    return this.baseService.getJson(ApiUrl.gridSettings).pipe(
-      catchError(err => {
-        return this.helperService.catchHttpError(err, 'admin.admin.message.error.gridSettingsError');
-      })
-    );
+    return this.baseService.getJson(ApiUrl.gridSettings);
   }
   getUsers(): Observable<UserRegistration[]> {
-    return this.baseService.get<UserRegistration[]>(ApiUrl.getAllUsers).pipe(
-      tap(users => (this._allUsers = users)),
-      catchError(err => {
-        return this.helperService.catchHttpError(err, 'admin.admin.message.error.allUsersFetchError');
-      })
-    );
+    return this.baseService.get<UserRegistration[]>(ApiUrl.getAllUsers).pipe(tap(users => (this._allUsers = users)));
   }
   get users() {
     return this._allUsers;

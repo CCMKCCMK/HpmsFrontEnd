@@ -710,15 +710,10 @@ export class HpmsFormBuilderService {
   getAppointmentSchedulerService() {
     const formGroup = this.formBuilder.group({
       id: [0],
-      date: ['', [Validators.required]],
-      time: [''],
-      recurrenceType: [''],
-      name: [''],
-      untilDate: [''],
-      appointmentType: [''],
+      date: [''],
+      name: ['', [Validators.required]],
       appointmentStatus: ['', [Validators.required]],
-      patientId: [''],
-      doctorId: [''],
+      doctorId: ['', [Validators.required]],
       description: ['']
     });
     return formGroup;

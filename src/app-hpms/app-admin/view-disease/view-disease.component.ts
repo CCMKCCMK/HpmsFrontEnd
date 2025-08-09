@@ -58,6 +58,7 @@ export class ViewDiseaseComponent implements OnInit {
   }
   onModalClose($event) {
     this.showModal = false;
+    this.loadAllDisease().subscribe();
   }
   openDiseaseDialog(isNew): void {
     if (isNew) {

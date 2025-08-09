@@ -6,45 +6,21 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
-      <button
-        type="button"
-        [disabled]="!hasPatients"
-        class="btn btn-appmt-size"
-        [ngClass]="{ 'selected-appmnt': isActiveAppointmentType('patient'), 'btn-primary-outline': !isActiveAppointmentType('patient') }"
-        (click)="patientClick()"
-      >
-        Patient
-      </button>
+      <label required>Name</label>
     </div>
-    <div class="clr-col-md-4">
-      <button
-        type="button"
-        [disabled]="!hasDoctors"
-        class="btn btn-appmt-size"
-        [ngClass]="{ 'selected-appmnt': isActiveAppointmentType('doctor'), 'btn-primary-outline': !isActiveAppointmentType('doctor') }"
-        (click)="doctorClick()"
-      >
-        Doctor
-      </button>
-    </div>
-    <div class="clr-col-md-4">
-      <button
-        type="button"
-        class="btn btn-appmt-size"
-        [ngClass]="{ 'selected-appmnt': isActiveAppointmentType('general'), 'btn-primary-outline': !isActiveAppointmentType('general') }"
-        (click)="generalClick()"
-      >
-        General
-      </button>
+    <div class="clr-col-md-8">
+      <input type="text" formControlName="name" placeholder="Name" class="form-control" />
+      <span class="required-validation" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+        {{ requiredMessage }}
+      </span>
     </div>
   </div>
-  <div class="clr-row" *ngIf="isActiveAppointmentType('patient')">
+  <div class="clr-row">
     <div class="clr-col-md-4">
       <label required>Select Patient</label>
     </div>
     <div class="clr-col-md-8">
       <hpms-app-select-search
-        formControlName="patientId"
         [dataSource]="allPatients"
         [optionKeys]="{ textField: 'text', valueField: 'value' }"
         [defaultSelectedItem]="selectedPatientValue"
@@ -54,29 +30,18 @@
       </hpms-app-select-search>
     </div>
   </div>
-  <div class="clr-row" *ngIf="isActiveAppointmentType('doctor')">
+  <div class="clr-row">
     <div class="clr-col-md-4">
       <label required>Select Doctor</label>
     </div>
     <div class="clr-col-md-8">
       <select name="doctorId" [(ngModel)]="selectedDoctorValue" formControlName="doctorId" (change)="onSelectedDoctorChange()">
         <option value="-1">None</option>
-        <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
+        <option *ngFor="let item of allDoctors" [ngValue]="item.docid">{{ item.name }}</option>
       </select>
-      <span
-        class="required-validation"
-        *ngIf="isActiveAppointmentType('doctor') && !formGroup.controls['doctorId'].valid && formGroup.controls['doctorId'].touched"
-      >
+      <span class="required-validation" *ngIf="!formGroup.controls['doctorId'].valid && formGroup.controls['doctorId'].touched">
         {{ requiredMessage }}
       </span>
-    </div>
-  </div>
-  <div class="clr-row" *ngIf="isActiveAppointmentType('general')">
-    <div class="clr-col-md-4">
-      <label required>Name</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input type="text" formControlName="name" placeholder="Name" class="form-control" />
     </div>
   </div>
   <div class="clr-row">
