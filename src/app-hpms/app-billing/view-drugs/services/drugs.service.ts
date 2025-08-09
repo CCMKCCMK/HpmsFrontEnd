@@ -69,7 +69,7 @@ export class DrugsService extends DataCacheHelper {
     if (this._medicineMasterList?.length > 0) {
       return of(this._medicineMasterList);
     }
-    return this.baseService.get<InvoiceDropDown[]>(ApiUrl.MedicineList.all + true).pipe(
+    return this.baseService.get<InvoiceDropDown[]>(ApiUrl.MedicineList.all).pipe(
       tap(response => (this._medicineMasterList = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);
@@ -80,7 +80,7 @@ export class DrugsService extends DataCacheHelper {
     if (this._medicineList?.length > 0) {
       return of(this._medicineList);
     }
-    return this.baseService.get<InvoiceDropDown[]>(ApiUrl.MedicineList.all + loadFromMaster).pipe(
+    return this.baseService.get<InvoiceDropDown[]>(ApiUrl.MedicineList.all).pipe(
       tap(response => (this._medicineList = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);
