@@ -99,7 +99,7 @@ export class OnlineBookingComponent implements OnInit {
     this.selectedDiseaseValue = this.data?.diseaseid;
     this.selectedDoctorValue = this.data?.doctortoconsult;
     this.selectedBookingValue = this.data?.bookingstatus || undefined;
-    this.selectedPatientValue = this.data.patientid || -1;
+    this.selectedPatientValue = this.data?.patientid || -1;
     this.formGroup.controls['patientid'].setValue(this.selectedPatientValue, { disabled: true });
     this.formGroup.controls['patientPhone'].setValue(this.data?.patientPhone);
     this.formGroup.controls['diseaseid'].setValue(this.selectedDiseaseValue);
