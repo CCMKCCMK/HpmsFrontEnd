@@ -98,7 +98,7 @@ export class PatientBillEditComponent implements OnInit {
     return this._bookingId;
   }
   get appointmentDate() {
-    return this._appointmentDate;
+    return this._appointmentDate || '';
   }
   get subTotal(): number {
     let total = 0.0;
@@ -109,7 +109,7 @@ export class PatientBillEditComponent implements OnInit {
   }
   download() {
     this.patientRegistrationService.get(this._patientId).subscribe(data => {
-      const billDate = this.patientIntrimBills[0]?.billdate;
+      const billDate = this.feildHelperService.formatDateValue(this.patientIntrimBills[0]?.billdate);
       const printData: PatientBillPrintModel = {
         patientId: this._patientId,
         contact: data.contact,
@@ -174,6 +174,8 @@ export class PatientBillEditComponent implements OnInit {
             const entity = this.getEntityType(item?.etid);
             item['entitytype'] = entity?.entitytype;
             item['price'] = entity?.charge;
+            item['bookingdate'] = this.feildHelperService.formatDateValue(item?.bookingdate);
+            item['billdate'] = this.feildHelperService.formatDateValue(item?.billdate);
           });
         }
       })

@@ -1,24 +1,28 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <a type="button" href="/#/layout/patientHome/patientBooking" class="btn btn-secondary">Appointment Booking</a>
+    <a type="button" href="/#/layout/patientHome/patientBooking" class="btn btn-secondary"> Appointment Booking </a>
   </div>
 </div>
+
 <clr-tabs>
+  <!-- Booking Info Tab -->
   <clr-tab>
-    <button clrTabLink id="link1" title="Booking Info"><clr-icon shape="eye"></clr-icon></button>
+    <button clrTabLink id="link1" title="Booking Info">
+      <clr-icon shape="eye"></clr-icon>
+    </button>
     <clr-tab-content *clrIfActive="true">
       <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="hasData">
         <clr-accordion>
+          <!-- Booking Data Panel -->
           <clr-accordion-panel>
-            <clr-accordion-title
-              >Booking Data
-              <i *ngIf="inPatientSpecific"> * Un-editable, only document before discharge is editable.</i>
+            <clr-accordion-title>
+              Booking Data
+              <i *ngIf="inPatientSpecific"> * Un-editable, only document before discharge is editable. </i>
             </clr-accordion-title>
             <clr-accordion-content>
+              <!-- Select Patient -->
               <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label required>Select Patient</label>
-                </div>
+                <div class="clr-col-md-4"><label required>Select Patient</label></div>
                 <div class="clr-col-md-8">
                   <hpms-app-select-search
                     [dataSource]="allPatients"
@@ -30,11 +34,9 @@
                   </hpms-app-select-search>
                 </div>
               </div>
-
+              <!-- Select Diagnosis -->
               <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label required>Select Diagnosis</label>
-                </div>
+                <div class="clr-col-md-4"><label required>Select Diagnosis</label></div>
                 <div class="clr-col-md-8">
                   <hpms-app-select-search
                     [dataSource]="allDiagnostics"
@@ -46,11 +48,9 @@
                   </hpms-app-select-search>
                 </div>
               </div>
-
+              <!-- Select Doctor -->
               <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label required>Select a Doctor</label>
-                </div>
+                <div class="clr-col-md-4"><label required>Select a Doctor</label></div>
                 <div class="clr-col-md-8">
                   <select
                     name="doctortoconsult"
@@ -72,13 +72,13 @@
             </clr-accordion-content>
           </clr-accordion-panel>
 
+          <!-- Appointment Details Panel -->
           <clr-accordion-panel>
             <clr-accordion-title>Appointment Details</clr-accordion-title>
             <clr-accordion-content>
+              <!-- Appointment Date -->
               <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label required>Appointment Date</label>
-                </div>
+                <div class="clr-col-md-4"><label required>Appointment Date</label></div>
                 <div class="clr-col-md-8">
                   <hpms-custom-date-picker
                     [isRequired]="true"
@@ -88,13 +88,13 @@
                     [placeholder]="'Appointment Date'"
                     [selectedDate]="selectedAppointmentDate"
                     (dateChange)="appointmentDateChange($event)"
-                  ></hpms-custom-date-picker>
+                  >
+                  </hpms-custom-date-picker>
                 </div>
               </div>
+              <!-- Appointment Status -->
               <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label required>Select Appointment Status</label>
-                </div>
+                <div class="clr-col-md-4"><label required>Select Appointment Status</label></div>
                 <div class="clr-col-md-8">
                   <select name="bookingstatus" [(ngModel)]="selectedBookingValue" formControlName="bookingstatus">
                     <option *ngFor="let item of bookingStatusList" [ngValue]="item">{{ item }}</option>
@@ -107,10 +107,9 @@
                   </span>
                 </div>
               </div>
+              <!-- Patient Token (Out Patient Only) -->
               <div class="clr-row" *ngIf="!isInPatient">
-                <div class="clr-col-md-4">
-                  <label required>Patient Token</label>
-                </div>
+                <div class="clr-col-md-4"><label required>Patient Token</label></div>
                 <div class="clr-col-md-8">
                   <input placeholder="Patient Token" readonly type="number" formControlName="patientToken" />
                   <span
@@ -121,10 +120,9 @@
                   </span>
                 </div>
               </div>
+              <!-- Consulting Fee -->
               <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label required>Consulting Fee</label>
-                </div>
+                <div class="clr-col-md-4"><label required>Consulting Fee</label></div>
                 <div class="clr-col-md-8">
                   <input placeholder="Consulting Fee" readonly type="number" min="100" formControlName="consultingfee" />
                   <span
@@ -135,10 +133,9 @@
                   </span>
                 </div>
               </div>
+              <!-- Consulting Room -->
               <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label>Consulting Room</label>
-                </div>
+                <div class="clr-col-md-4"><label>Consulting Room</label></div>
                 <div class="clr-col-md-8">
                   <input type="text" formControlName="consultingroom" placeholder="Consulting Room" />
                 </div>
@@ -146,76 +143,50 @@
             </clr-accordion-content>
           </clr-accordion-panel>
 
+          <!-- Health Metrics Panel -->
           <clr-accordion-panel>
             <clr-accordion-title>Health Metrics</clr-accordion-title>
             <clr-accordion-content>
-              <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label>Height</label>
+              <ng-container
+                *ngFor="
+                  let metric of [
+                    { label: 'Height', type: 'number', control: 'height' },
+                    { label: 'Weight', type: 'number', control: 'weight' },
+                    { label: 'PR', type: 'text', control: 'pr' },
+                    { label: 'Temprature', type: 'text', control: 'temprature' },
+                    { label: 'BP', type: 'text', control: 'bp' },
+                    { label: 'SPO2', type: 'text', control: 'spo2' }
+                  ]
+                "
+              >
+                <div class="clr-row">
+                  <div class="clr-col-md-4">
+                    <label>{{ metric.label }}</label>
+                  </div>
+                  <div class="clr-col-md-8">
+                    <input [type]="metric.type" [formControlName]="metric.control" [placeholder]="metric.label" />
+                  </div>
                 </div>
-                <div class="clr-col-md-8">
-                  <input type="number" formControlName="height" placeholder="Height" />
-                </div>
-              </div>
-              <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label>Weight</label>
-                </div>
-                <div class="clr-col-md-8">
-                  <input type="number" formControlName="weight" placeholder="Weight" />
-                </div>
-              </div>
-              <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label>PR</label>
-                </div>
-                <div class="clr-col-md-8">
-                  <input type="text" formControlName="pr" placeholder="PR" />
-                </div>
-              </div>
-              <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label>Temprature</label>
-                </div>
-                <div class="clr-col-md-8">
-                  <input type="text" formControlName="temprature" placeholder="Temprature" />
-                </div>
-              </div>
-              <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label>BP</label>
-                </div>
-                <div class="clr-col-md-8">
-                  <input type="text" formControlName="bp" placeholder="BP" />
-                </div>
-              </div>
-              <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label>SPO2</label>
-                </div>
-                <div class="clr-col-md-8">
-                  <input type="text" formControlName="spo2" placeholder="Spo2" />
-                </div>
-              </div>
+              </ng-container>
             </clr-accordion-content>
           </clr-accordion-panel>
+
+          <!-- Other Details Panel -->
           <clr-accordion-panel>
             <clr-accordion-title>Other Details</clr-accordion-title>
             <clr-accordion-content>
+              <!-- In Patient Toggle -->
               <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label>In Patient</label>
-                </div>
+                <div class="clr-col-md-4"><label>In Patient</label></div>
                 <div class="clr-col-md-8">
                   <clr-toggle-wrapper>
                     <input type="checkbox" clrToggle disabled formControlName="isInPatient" name="isInPatient" [(ngModel)]="isInPatient" />
                   </clr-toggle-wrapper>
                 </div>
               </div>
+              <!-- Discharge Date (In Patient Only) -->
               <div class="clr-row" *ngIf="inPatientSpecific">
-                <div class="clr-col-md-4">
-                  <label>Discharge Date</label>
-                </div>
+                <div class="clr-col-md-4"><label>Discharge Date</label></div>
                 <div class="clr-col-md-8">
                   <hpms-custom-date-picker
                     formControlName="dischargedate"
@@ -227,10 +198,9 @@
                   </hpms-custom-date-picker>
                 </div>
               </div>
+              <!-- Consulting Notes -->
               <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <label>Consulting Notes</label>
-                </div>
+                <div class="clr-col-md-4"><label>Consulting Notes</label></div>
                 <div class="clr-col-md-8">
                   <textarea placeholder="Consulting Notes" formControlName="generalinstruction"></textarea>
                 </div>
@@ -238,6 +208,8 @@
             </clr-accordion-content>
           </clr-accordion-panel>
         </clr-accordion>
+
+        <!-- Form Buttons -->
         <div class="clr-row">
           <div class="clr-col-md-12">
             <button type="submit" [disabled]="disableSubmitButton" class="btn btn-primary-outline pull-right">
@@ -259,24 +231,29 @@
       </form>
     </clr-tab-content>
   </clr-tab>
+
+  <!-- Other Tabs -->
   <clr-tab *ngIf="isBookingSaved">
     <button clrTabLink title="Patient Bills"><clr-icon shape="view-columns"></clr-icon></button>
     <clr-tab-content *clrIfActive>
-      <hpms-patient-bill-edit [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate"> </hpms-patient-bill-edit>
+      <hpms-patient-bill-edit [patientId]="patientId" [bookingId]="bookingId" [appointmentDate]="appointmentDate"></hpms-patient-bill-edit>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="isBookingSaved && hasPharmacy">
     <button clrTabLink title="Medical Bills"><clr-icon shape="view-list"></clr-icon></button>
     <clr-tab-content *clrIfActive>
-      <hpms-view-medical-bills [fromBooking]="true" [patientName]="patientName" [patientId]="patientId"> </hpms-view-medical-bills>
+      <hpms-view-medical-bills [fromBooking]="true" [patientName]="patientName" [patientId]="patientId"></hpms-view-medical-bills>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="isBookingSaved && hasLaboratory">
     <button clrTabLink><clr-icon shape="copy-to-clipboard" title="Laboratory Bills"></clr-icon></button>
     <clr-tab-content *clrIfActive>
-      <hpms-view-laboratory-bills [fromBooking]="true" [patientId]="patientId" [patientName]="patientName"> </hpms-view-laboratory-bills>
+      <hpms-view-laboratory-bills [fromBooking]="true" [patientId]="patientId" [patientName]="patientName"></hpms-view-laboratory-bills>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="isBookingSaved">
     <button clrTabLink title="Prescriptions"><clr-icon shape="clipboard"></clr-icon></button>
     <clr-tab-content *clrIfActive>
@@ -284,30 +261,35 @@
       </hpms-view-prescriptions>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="!inPatientSpecific">
     <button clrTabLink title="Out Patient Schedule"><clr-icon shape="users"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-out-patient-schedule [bookingId]="bookingId" [patientId]="patientId"></hpms-out-patient-schedule>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="inPatientSpecific">
     <button clrTabLink title="In Patient Schedule"><clr-icon shape="building"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-schedule [bookingId]="bookingId" [patientId]="patientId"></hpms-in-patient-schedule>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="inPatientSpecific">
     <button clrTabLink title="Consulting Doctors"><clr-icon shape="user"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-doctors-map [patientId]="patientId" [isDischarged]="dischargeBillGenerated"></hpms-in-patient-doctors-map>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="inPatientSpecific && hasRadiology">
     <button clrTabLink><clr-icon shape="view-cards" title="Radiology Reports"></clr-icon></button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-radiology [patientId]="patientId" [isDischarged]="dischargeBillGenerated"></hpms-in-patient-radiology>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="inPatientSpecific">
     <button clrTabLink><clr-icon shape="list" title="Admission(Ward & Bed)"></clr-icon></button>
     <clr-tab-content *clrIfActive>
@@ -317,9 +299,11 @@
         [selectedAdmissionDate]="selectedAppointmentDate"
         [selectedDischargeDate]="selectedDischargeDate"
         [isDischarged]="dischargeBillGenerated"
-      ></hpms-patient-bed-map>
+      >
+      </hpms-patient-bed-map>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="inPatientSpecific">
     <button clrTabLink><clr-icon shape="crosshairs" title="Operation Theater"></clr-icon></button>
     <clr-tab-content *clrIfActive>
@@ -328,6 +312,8 @@
     </clr-tab-content>
   </clr-tab>
 </clr-tabs>
+
+<!-- Thermal Print Modal -->
 <hpms-sliding-modal
   [displayModal]="showThermalPrint"
   [modalId]="'thermalPrintBillModel'"
@@ -336,9 +322,6 @@
   [modalSize]="'lg'"
   (onModalClose)="onModalClose($event)"
 >
-  <hpms-thermal-print-layout
-    *ngIf="showThermalPrint"
-    [dataSource]="thermalPrintData"
-    (closeEdit)="onModalClose($event)"
-  ></hpms-thermal-print-layout>
+  <hpms-thermal-print-layout *ngIf="showThermalPrint" [dataSource]="thermalPrintData" (closeEdit)="onModalClose($event)">
+  </hpms-thermal-print-layout>
 </hpms-sliding-modal>

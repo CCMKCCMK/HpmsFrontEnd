@@ -272,7 +272,7 @@ export const ApiUrl = {
     RichTextReport: {
       save: 'richTextReport/save',
       get: 'richTextReport/get/',
-      getAll: 'richTextReport/all',
+      getAll: 'richTextReport/all/',
       delete: 'richTextReport/delete/'
     }
   },

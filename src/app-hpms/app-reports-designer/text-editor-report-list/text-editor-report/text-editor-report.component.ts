@@ -65,12 +65,14 @@ export class TextEditorReportComponent implements OnInit {
     this.displayEditor = true;
     this.formGroup.controls['reportname'].setValue(this.data?.reportname);
     this.formGroup.controls['contact'].setValue(this.data?.contact);
-    this.htmlString = this.data?.htmlstring;
-    this.formGroup.controls['htmlstring'].setValue(this.htmlString);
     this._useDoctorSignature = Boolean(this.data?.doctorSignature);
     this._usePatientSignature = Boolean(this.data?.patientSignature);
     this._patientSignatureUrl = this.data?.patientSignature;
     this._doctorSignatureUrl = this.data?.doctorSignature;
+    setTimeout(() => {
+      this.htmlString = this.data?.htmlstring;
+      this.formGroup.controls['htmlstring'].setValue(this.htmlString);
+    }, 1000);
   }
   createForm() {
     this.formGroup = this.hpmsFormBuilderService.getRichTextReportForm();

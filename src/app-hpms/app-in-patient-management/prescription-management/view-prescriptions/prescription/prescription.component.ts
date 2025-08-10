@@ -21,6 +21,7 @@ import { PrescriptionTemplate } from '../../view-prescription-template/prescript
 import { ActivatedRoute } from '@angular/router';
 import { PatientAppointmentDetailService } from 'app-hpms/app-in-patient-management/patient-management/patient-appointment-detail.service';
 import { DrugFrequency } from 'app-hpms/app-billing/model/drug-frequency.model';
+import { MedicineMaster } from 'app-hpms/app-purchase-order/medicine-list/model/medicine-master.model';
 
 @Component({
   selector: 'hpms-prescription',
@@ -53,8 +54,8 @@ export class PrescriptionComponent implements OnInit {
   editPrescription: DoctorsPrescription = <DoctorsPrescription>{};
   selectedPatientValue: number;
   selectedDoctorValue: string;
-  allDrugs: InvoiceDropDown[] = [];
-  optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
+  allDrugs: MedicineMaster[] = [];
+  optionKeys: AppSelectOptionKeys = { textField: 'medicinename', valueField: 'mid' };
   allPatients: PatientDropdown[] = [];
   allDoctors: DoctorsMaster[] = [];
   allFrequency: DrugFrequency[] = [];
@@ -66,7 +67,7 @@ export class PrescriptionComponent implements OnInit {
   selectedFrequency: string;
   quantity: number = 0;
   instructions: string;
-  private selectedDrug: InvoiceDropDown;
+  private selectedDrug: MedicineMaster;
   @Output() closeEdit = new EventEmitter<boolean>();
   constructor(
     private formBuilder: UntypedFormBuilder,
@@ -97,8 +98,8 @@ export class PrescriptionComponent implements OnInit {
     });
   }
   ngOnInit() {
-    const bookingId = parseInt(this.activatedRoute.snapshot.paramMap.get('bookingId'));
-    if (!this.fromBooking && bookingId) {
+    // const bookingId = parseInt(this.activatedRoute.snapshot.paramMap.get('bookingId'));
+    if (!this.fromBooking) {
       this.selectedPatientValue = this.patientAppointmentDetailService.patientAppointmentData?.patientid;
       this.editPrescription = this.patientAppointmentDetailService.doctorsPrescription;
       this.editPrescription['doctorName'] = this.patientAppointmentDetailService?.patientAppointmentData.doctortoconsult;
@@ -108,9 +109,16 @@ export class PrescriptionComponent implements OnInit {
     this.loadDropdowns();
   }
   loadDropdowns() {
-    forkJoin([this.doctorManagementService.getAll(), this.prescriptionService.loadAllPatients()]).subscribe(responses => {
+    forkJoin([
+      this.doctorManagementService.getAll(),
+      this.prescriptionService.loadAllPatients(),
+      this.prescriptionService.loadMedicines(),
+      this.prescriptionService.getAllDrugFrequency()
+    ]).subscribe(responses => {
       this.allDoctors = responses[0];
       this.allPatients = Extension.isValidObject(responses[1]) ? responses[1] : undefined;
+      this.allDrugs = responses[2];
+      this.allFrequency = Extension.isValidObject(responses[3]) ? responses[3] : [];
       const isEdit = this.editPrescription && this.editPrescription.prescId > 0;
       this.isDetailsLoaded = !isEdit;
       this.setSelectedItemsOnLoad();
@@ -160,7 +168,7 @@ export class PrescriptionComponent implements OnInit {
     if (!this.allowNewDrug) {
       return;
     }
-    if (!this.selectedDrug || this.selectedDrug?.id <= 0) {
+    if (!this.selectedDrug || this.selectedDrug?.mid <= 0) {
       return;
     }
     if (!this.selectedFrequency || this.selectedFrequency.toLowerCase() === 'none') {
@@ -184,8 +192,8 @@ export class PrescriptionComponent implements OnInit {
   getMedicineNameById(control: AbstractControl) {
     if (this.allDrugs && this.allDrugs.length > 0) {
       const id = control?.value['drugId'] ? parseInt(control?.value['drugId']) : 0;
-      const medicine = this.allDrugs.find(x => x.id === id);
-      return medicine ? medicine.displayName : '';
+      const medicine = this.allDrugs.find(x => x.mid === id);
+      return medicine ? medicine.medicinename : '';
     }
     return '';
   }
@@ -243,7 +251,7 @@ export class PrescriptionComponent implements OnInit {
     return true;
   }
   private get allowNewDrug(): boolean {
-    const newDrugId = this.selectedDrug.id || 0;
+    const newDrugId = this.selectedDrug?.mid || 0;
     for (let index = 0; index < this.doctorsPrescriptionDetails.controls.length; index++) {
       const control = this.doctorsPrescriptionDetails.controls[index]['controls'].drugId;
       if (newDrugId === parseInt(control?.value)) {
@@ -256,7 +264,7 @@ export class PrescriptionComponent implements OnInit {
   private addNewRow() {
     this.doctorsPrescriptionDetails.push(
       this.formBuilder.group({
-        drugId: [this.selectedDrug?.id, [Validators.required]],
+        drugId: [this.selectedDrug?.mid, [Validators.required]],
         medicineCount: [this.quantity, [Validators.required, Validators.min(1)]],
         frequency: [this.selectedFrequency, [Validators.required]],
         instructions: [this.instructions]

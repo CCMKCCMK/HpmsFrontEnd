@@ -11,6 +11,7 @@ import { PrescriptionTemplateConstants } from '../constants/prescription-templat
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model';
+import { MedicineMaster } from 'app-hpms/app-purchase-order/medicine-list/model/medicine-master.model';
 
 @Component({
   selector: 'hpms-prescription-template',
@@ -22,15 +23,15 @@ export class PrescriptionTemplateComponent implements OnInit {
   formGroup: UntypedFormGroup;
   editPrescription: PrescriptionTemplate = <PrescriptionTemplate>{};
   selectedDrugValue: string;
-  allDrugs: InvoiceDropDown[] = [];
-  optionKeys: AppSelectOptionKeys = { valueField: 'id', textField: 'text' };
+  allDrugs: MedicineMaster[] = [];
+  optionKeys: AppSelectOptionKeys = { textField: 'medicinename', valueField: 'mid' };
   allFrequency: string[] = [];
   prescTemplateDetails: PrescriptionTemplateDetail[];
   isDetailsLoaded = false;
   selectedFrequency: string;
   quantity: number = 0;
   instructions: string;
-  private selectedDrug: InvoiceDropDown;
+  private selectedDrug: MedicineMaster;
   private _modalId = '';
   @Input() set dataSource(value: PrescriptionTemplate) {
     this.editPrescription = value;
@@ -98,7 +99,7 @@ export class PrescriptionTemplateComponent implements OnInit {
     if (!this.allowNewDrug) {
       return;
     }
-    if (!this.selectedDrug || this.selectedDrug?.id <= 0) {
+    if (!this.selectedDrug || this.selectedDrug?.mid <= 0) {
       return;
     }
     if (!this.selectedFrequency || this.selectedFrequency.toLowerCase() === 'none') {
@@ -121,8 +122,8 @@ export class PrescriptionTemplateComponent implements OnInit {
   getMedicineNameById(control: AbstractControl) {
     if (this.allDrugs && this.allDrugs.length > 0) {
       const id = control?.value['drugId'] ? parseInt(control?.value['drugId']) : 0;
-      const medicine = this.allDrugs.find(x => x.id === id);
-      return medicine ? medicine.displayName : '';
+      const medicine = this.allDrugs.find(x => x?.mid === id);
+      return medicine ? medicine.medicinename : '';
     }
     return '';
   }
@@ -154,7 +155,7 @@ export class PrescriptionTemplateComponent implements OnInit {
     this.prescriptionTemplateService.save(prescription).subscribe(() => this.closeEdit.emit(true));
   }
   private get allowNewDrug(): boolean {
-    const newDrugId = this.selectedDrug.id || 0;
+    const newDrugId = this.selectedDrug.mid || 0;
     for (let index = 0; index < this.prescriptionTemplateDetails.controls.length; index++) {
       const control = this.prescriptionTemplateDetails.controls[index]['controls'].drugId;
       if (newDrugId === control?.value) {
@@ -168,7 +169,7 @@ export class PrescriptionTemplateComponent implements OnInit {
   private addNewRow() {
     this.prescriptionTemplateDetails.push(
       this.formBuilder.group({
-        drugId: [this.selectedDrug?.id, [Validators.required]],
+        drugId: [this.selectedDrug?.mid, [Validators.required]],
         medicineCount: [this.quantity, [Validators.required, Validators.min(1)]],
         frequency: [this.selectedFrequency, [Validators.required]],
         instructions: [this.instructions]

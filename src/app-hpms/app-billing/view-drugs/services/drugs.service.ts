@@ -65,11 +65,11 @@ export class DrugsService extends DataCacheHelper {
       })
     );
   }
-  loadMedicinesFromMaster(): Observable<InvoiceDropDown[]> {
+  loadMedicinesFromMaster(): Observable<any[]> {
     if (this._medicineMasterList?.length > 0) {
       return of(this._medicineMasterList);
     }
-    return this.baseService.get<InvoiceDropDown[]>(ApiUrl.MedicineList.all).pipe(
+    return this.baseService.get<any[]>(ApiUrl.MedicineList.all).pipe(
       tap(response => (this._medicineMasterList = response)),
       catchError(err => {
         return this.helperService.catchHttpError(err, DrugsConstants.message.error.drugListError);

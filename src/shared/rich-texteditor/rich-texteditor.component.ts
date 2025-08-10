@@ -20,13 +20,15 @@ export class RichTexteditorComponent implements OnInit, OnDestroy {
   editor: Editor;
   form: FormGroup;
   exportToPdf() {
-    var html = htmlToPdfmake(this.htmlContent);
+    const htmlContent = this.form?.controls['editorContent']?.value?.trim();
+    if (!Boolean(htmlContent)) {
+      return;
+    }
+    var html = htmlToPdfmake(htmlContent);
+
     const documentDefinition = { content: html };
     const reportName = 'report_' + new Date().toDateString() + '.pdf';
     pdfMake.createPdf(documentDefinition).download(reportName);
-  }
-  get hasExportData(): boolean {
-    return Boolean(this.htmlContent);
   }
   toolbar: Toolbar = [
     ['bold', 'italic'],
