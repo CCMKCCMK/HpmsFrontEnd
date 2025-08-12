@@ -31,9 +31,9 @@ export class ExcelTableComponent implements OnInit {
   };
   private _loadGrid = false;
   private _displayFinishButton = false;
-  private _config: ExcelTableConfig;
+  private _config!: ExcelTableConfig;
   ngOnInit(): void {}
-  detectChanges = (hotInstance, changes, source) => {
+  detectChanges = (hotInstance, changes: any, source: any) => {
     if (hotInstance?.length > 0) {
       this._displayFinishButton = true;
       const rowData = hotInstance[0];

@@ -25,7 +25,7 @@ export class DashboardWidgetCardComponent implements OnInit {
   private _source: any[];
   private _tempSource: any[];
   private isFilterCall = false;
-  private _isTable: boolean;
+  private _isTable!: boolean;
   private _column: any;
   private _dataSource: any;
   get source(): any[] {
@@ -46,7 +46,7 @@ export class DashboardWidgetCardComponent implements OnInit {
   get dataSource(): any {
     return this._dataSource || [];
   }
-  filterList($event) {
+  filterList($event: any) {
     this.isFilterCall = true;
     if ($event?.target.value?.length > 2) {
       const filterItems = this._tempSource?.filter(x => x?.toLowerCase()?.indexOf($event?.target?.value) > -1);

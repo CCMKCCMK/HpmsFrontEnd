@@ -1,17 +1,12 @@
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <div class="btn btn-primary-outline export-button" (click)="exportToPdf()">Export To Pdf</div>
+    <button class="btn btn-primary-outline export-button" (click)="exportToPdf()">Export To Pdf</button>
   </div>
 </div>
 <div class="clr-row">
   <div class="clr-col-md-12">
-    <div class="NgxEditor__Wrapper editor-size">
-      <form [formGroup]="form">
-        <div class="editor">
-          <ngx-editor-menu [editor]="editor" [toolbar]="toolbar"> </ngx-editor-menu>
-          <ngx-editor [editor]="editor" formControlName="editorContent"> </ngx-editor>
-        </div>
-      </form>
-    </div>
+    <form [formGroup]="form">
+      <quill-editor formControlName="editorContent" [modules]="quillConfig" class="editor-size"></quill-editor>
+    </form>
   </div>
 </div>
