@@ -56,7 +56,6 @@
               "pdfmake",
               "pikaday"
             ],
-            "baseHref": "./",
             "vendorChunk": true,
             "extractLicenses": false,
             "buildOptimizer": false,

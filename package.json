@@ -1,6 +1,9 @@
 {
   "name": "hpms-front-end",
   "version": "0.0.0",
+  "scriptsComments": {
+    "electronbuild": "src/main.js add this line under script for electron entry point main:src/main.js"
+  },
   "main": "src/main.js",
   "scripts": {
     "ng": "ng",
