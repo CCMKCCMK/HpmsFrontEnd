@@ -1,42 +1,88 @@
-<clr-datagrid class="grid-size">
-  <clr-dg-action-bar class="grid-top-bar">
+<!-- Responsive Content Area -->
+<div *ngIf="isMobileOrTablet$ | async; else gridView">
+  <!-- ===================== -->
+  <!-- TILE LAYOUT (MOBILE)  -->
+  <!-- ===================== -->
+  <div class="tile-container" *ngIf="hasGridData">
     <div class="clr-row">
-      <div class="clr-col-md-4">
+      <div class="clr-col-md-12">
         <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
       </div>
-      <div class="clr-col-md-8" id="btn-place-holder"><ng-content></ng-content></div>
     </div>
-  </clr-dg-action-bar>
-  <ng-container *ngIf="hasGridData">
-    <clr-dg-column class="grid-col-width" *ngFor="let column of columns" [clrDgField]="column.name">
-      {{ column.displayName }}</clr-dg-column
-    >
-    <clr-dg-column *ngIf="hasContextMenus"> Actions </clr-dg-column>
+    <div class="info-tile" *ngFor="let item of dataSource">
+      <div class="tile-content" (click)="rowClick(item)">
+        <div *ngFor="let col of columns" class="tile-row">
+          <strong class="tile-label">{{ col.displayName }}:</strong>
+          <span class="tile-value">{{ getColumnValue(item, col.name) | hpmsGridColumnFilter : col.type }}</span>
+        </div>
+      </div>
+      <div class="tile-actions" *ngIf="hasContextMenus">
+        <clr-dropdown>
+          <button class="btn btn-icon btn-primary-outline" clrDropdownTrigger>
+            <clr-icon shape="ellipsis-vertical"></clr-icon>
+          </button>
+          <clr-dropdown-menu clrPosition="bottom-right" *clrIfOpen>
+            <button
+              *ngFor="let menu of defaultContextMenus"
+              (click)="rowActionClick(menu.id, item)"
+              [title]="menu.title"
+              [ngClass]="menu.menuCss ? menu.menuCss : 'btn-sm btn-primary-outline'"
+              clrDropdownItem
+            >
+              <clr-icon [attr.shape]="menu.icon"></clr-icon>
+              {{ menu.text }}
+            </button>
+          </clr-dropdown-menu>
+        </clr-dropdown>
+      </div>
+    </div>
+  </div>
+</div>
 
-    <clr-dg-row *clrDgItems="let data of dataSource">
-      <clr-dg-cell class="grid-col-width" cl *ngFor="let column of columns"
-        >{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}
-      </clr-dg-cell>
-      <clr-dg-cell class="grid-action-column" *ngIf="hasContextMenus">
-        <clr-button-group class="btn-sm btn-primary-outline">
-          <clr-button
-            [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-sm btn-primary-outline'"
-            *ngFor="let menuItem of defaultContextMenus"
-            title="{{ menuItem.text }}"
-            [clrInMenu]="true"
-            (click)="rowActionClick(menuItem.id, data)"
-          >
-            <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }}
-          </clr-button>
-        </clr-button-group>
-      </clr-dg-cell>
-    </clr-dg-row>
-  </ng-container>
+<!-- ===================== -->
+<!-- GRID LAYOUT (DESKTOP) -->
+<!-- ===================== -->
+<ng-template #gridView>
+  <clr-datagrid class="grid-size">
+    <clr-dg-action-bar class="grid-top-bar">
+      <div class="clr-row">
+        <div class="clr-col-md-4">
+          <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
+        </div>
+        <div class="clr-col-md-8" id="btn-place-holder"><ng-content></ng-content></div>
+      </div>
+    </clr-dg-action-bar>
+    <ng-container *ngIf="hasGridData">
+      <clr-dg-column class="grid-col-width" *ngFor="let column of columns" [clrDgField]="column.name">
+        {{ column.displayName }}</clr-dg-column
+      >
+      <clr-dg-column *ngIf="hasContextMenus"> Actions </clr-dg-column>
 
-  <clr-dg-footer>
-    <clr-dg-pagination #pagination [clrDgPageSize]="10">
-      <clr-dg-page-size [clrPageSizeOptions]="[10, 20, 50, 100]">records per page</clr-dg-page-size>
-      {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of {{ pagination.totalItems }} records
-    </clr-dg-pagination>
-  </clr-dg-footer>
-</clr-datagrid>
+      <clr-dg-row *clrDgItems="let data of dataSource">
+        <clr-dg-cell class="grid-col-width" cl *ngFor="let column of columns"
+          >{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}
+        </clr-dg-cell>
+        <clr-dg-cell class="grid-action-column" *ngIf="hasContextMenus">
+          <clr-button-group class="btn-sm btn-primary-outline">
+            <clr-button
+              [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-sm btn-primary-outline'"
+              *ngFor="let menuItem of defaultContextMenus"
+              title="{{ menuItem.text }}"
+              [clrInMenu]="true"
+              (click)="rowActionClick(menuItem.id, data)"
+            >
+              <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }}
+            </clr-button>
+          </clr-button-group>
+        </clr-dg-cell>
+      </clr-dg-row>
+    </ng-container>
+
+    <clr-dg-footer>
+      <clr-dg-pagination #pagination [clrDgPageSize]="10">
+        <clr-dg-page-size [clrPageSizeOptions]="[10, 20, 50, 100]">records per page</clr-dg-page-size>
+        {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of {{ pagination.totalItems }} records
+      </clr-dg-pagination>
+    </clr-dg-footer>
+  </clr-datagrid>
+</ng-template>
