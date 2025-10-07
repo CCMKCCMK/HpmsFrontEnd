@@ -1,34 +1,9 @@
-.grid-size {
-  width: 98%;
-  margin-left: 0.5rem;
-  max-height: calc(100vh - 2rem) !important;
-}
-.grid-action-column {
-  text-align: left;
-  width: 8%;
-}
-.grid-top-bar {
-  border-color: #eee;
-  background-color: #eee;
-  text-align: center;
-  border-radius: 10px 10px 0px 0px;
-}
-:host::ng-deep {
-  .datagrid-outer-wrapper {
-    margin-top: -0.8rem !important;
-  }
-}
 .grid-srch-txt {
   height: 2rem;
   margin-top: 0.2rem;
   margin-left: 0.2rem;
   border-radius: 2rem;
   margin-bottom: 0.2rem;
-}
-.grid-col-width {
-  width: 10%;
-  min-width: 10%;
-  flex: none !important;
 }
 /* Add these new styles for the tile view */
 .tile-container {
@@ -79,4 +54,133 @@
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
+}
+
+.modern-grid-container {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background-color: #f9fafb;
+  transition: background 0.3s ease, color 0.3s ease;
+
+  &.dark-mode {
+    background-color: #1e293b;
+    color: #f1f5f9;
+  }
+
+  .grid-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .grid-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+
+      input {
+        padding: 0.4rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        font-size: 0.9rem;
+        min-width: 220px;
+
+        .dark-mode & {
+          background-color: #475569;
+          color: #f8fafc;
+          border: 1px solid #64748b;
+        }
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+    }
+  }
+
+  .modern-grid {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    /* Header cells */
+    clr-dg-column {
+      font-weight: 600;
+      border-bottom: 2px solid #1e40af;
+      flex: 1 1 10%;
+      .datagrid-column-wrapper {
+        justify-content: flex-start !important;
+        text-align: left !important;
+      }
+    }
+
+    /* Row cells */
+    clr-dg-cell {
+      color: #334155;
+      flex: 1 1 10%;
+      word-break: break-word;
+      .datagrid-cell-content {
+        justify-content: flex-start !important;
+        text-align: left !important;
+      }
+    }
+
+    /* Hover effect */
+    clr-dg-row {
+      transition: background-color 0.2s ease;
+    }
+
+    clr-dg-row:hover {
+      background-color: #f8fafc;
+    }
+
+    .action-btn {
+      font-size: 13px;
+      color: #2563eb;
+      padding: 0;
+      margin-right: 8px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    clr-dg-footer {
+      background-color: #f1f5f9;
+      font-size: 13px;
+      color: #555;
+      border-top: 1px solid #e2e8f0;
+      padding: 0.75rem 1rem;
+    }
+
+    /* Dark mode overrides */
+    .dark-mode & {
+      clr-dg-column {
+        background-color: #1e293b !important;
+        border-bottom: 2px solid #334155 !important;
+        color: #f8fafc !important;
+      }
+
+      clr-dg-cell {
+        color: #f1f5f9 !important;
+      }
+
+      clr-dg-row:hover {
+        background-color: #334155;
+      }
+
+      clr-dg-footer {
+        background-color: #1e293b;
+        border-top: 1px solid #334155;
+        color: #f1f5f9;
+      }
+    }
+  }
 }
