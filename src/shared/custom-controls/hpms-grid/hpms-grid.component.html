@@ -3,41 +3,49 @@
   <!-- ===================== -->
   <!-- TILE LAYOUT (MOBILE)  -->
   <!-- ===================== -->
-  <div class="tile-container" *ngIf="hasGridData">
+
+  <div class="tile-container">
     <div class="clr-row">
       <div class="clr-col-md-12">
-        <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
+        <ng-container *ngTemplateOutlet="content"></ng-container>
       </div>
     </div>
-    <div class="info-tile" *ngFor="let item of dataSource">
-      <div class="tile-content" (click)="rowClick(item)">
-        <div *ngFor="let col of columns" class="tile-row">
-          <strong class="tile-label">{{ col.displayName }}:</strong>
-          <span class="tile-value" title="{{ getColumnValue(item, col.name) | hpmsGridColumnFilter : col.type }}">{{
-            getColumnValue(item, col.name) | hpmsGridColumnFilter : col.type
-          }}</span>
+    <ng-container *ngIf="hasGridData">
+      <div class="clr-row">
+        <div class="clr-col-md-12">
+          <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
         </div>
       </div>
-      <div class="tile-actions" *ngIf="hasContextMenus">
-        <clr-dropdown>
-          <button class="btn btn-link btn-primary-outline" clrDropdownTrigger>
-            <clr-icon shape="ellipsis-vertical"></clr-icon>
-          </button>
-          <clr-dropdown-menu clrPosition="bottom-right" *clrIfOpen>
-            <button
-              *ngFor="let menu of defaultContextMenus"
-              (click)="rowActionClick(menu.id, item)"
-              [title]="menu.title"
-              [ngClass]="menu.menuCss ? menu.menuCss : 'btn-sm btn-primary-outline'"
-              clrDropdownItem
-            >
-              <clr-icon [attr.shape]="menu.icon"></clr-icon>
-              {{ menu.text }}
+      <div class="info-tile" *ngFor="let item of dataSource">
+        <div class="tile-content" (click)="rowClick(item)">
+          <div *ngFor="let col of columns" class="tile-row">
+            <strong class="tile-label">{{ col.displayName }}:</strong>
+            <span class="tile-value" title="{{ getColumnValue(item, col.name) | hpmsGridColumnFilter : col.type }}">{{
+              getColumnValue(item, col.name) | hpmsGridColumnFilter : col.type
+            }}</span>
+          </div>
+        </div>
+        <div class="tile-actions" *ngIf="hasContextMenus">
+          <clr-dropdown>
+            <button class="btn btn-link btn-primary-outline" clrDropdownTrigger>
+              <clr-icon shape="ellipsis-vertical"></clr-icon>
             </button>
-          </clr-dropdown-menu>
-        </clr-dropdown>
+            <clr-dropdown-menu clrPosition="bottom-right" *clrIfOpen>
+              <button
+                *ngFor="let menu of defaultContextMenus"
+                (click)="rowActionClick(menu.id, item)"
+                [title]="menu.title"
+                [ngClass]="menu.menuCss ? menu.menuCss : 'btn-sm btn-primary-outline'"
+                clrDropdownItem
+              >
+                <clr-icon [attr.shape]="menu.icon"></clr-icon>
+                {{ menu.text }}
+              </button>
+            </clr-dropdown-menu>
+          </clr-dropdown>
+        </div>
       </div>
-    </div>
+    </ng-container>
   </div>
 </div>
 <!-- ===================== -->
@@ -52,7 +60,7 @@
           <div class="clr-col-md-4">
             <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
           </div>
-          <div class="clr-col-md-6" id="btn-place-holder"><ng-content></ng-content></div>
+          <div class="clr-col-md-6" id="btn-place-holder"><ng-container *ngTemplateOutlet="content"></ng-container></div>
           <div class="clr-col-md-2" id="btn-place-holder">
             <button class="btn btn-sm btn-link" (click)="toggleDarkMode()">
               <clr-icon shape="moon" *ngIf="!isDarkMode"></clr-icon>
@@ -96,4 +104,7 @@
       </clr-dg-footer>
     </clr-datagrid>
   </div>
+</ng-template>
+<ng-template #content>
+  <ng-content></ng-content>
 </ng-template>
