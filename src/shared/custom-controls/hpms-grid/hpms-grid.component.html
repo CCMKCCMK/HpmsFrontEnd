@@ -1,110 +1,55 @@
-<!-- Responsive Content Area -->
-<div *ngIf="isMobileOrTablet$ | async; else gridView">
-  <!-- ===================== -->
-  <!-- TILE LAYOUT (MOBILE)  -->
-  <!-- ===================== -->
-
-  <div class="tile-container">
-    <div class="clr-row">
-      <div class="clr-col-md-12">
-        <ng-container *ngTemplateOutlet="content"></ng-container>
-      </div>
-    </div>
-    <ng-container *ngIf="hasGridData">
+<div class="modern-grid-container" [class.dark-mode]="isDarkMode">
+  <!-- Header section -->
+  <div class="grid-header">
+    <div class="grid-controls">
       <div class="clr-row">
-        <div class="clr-col-md-12">
+        <div class="clr-col-md-4">
           <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
         </div>
-      </div>
-      <div class="info-tile" *ngFor="let item of dataSource">
-        <div class="tile-content" (click)="rowClick(item)">
-          <div *ngFor="let col of columns" class="tile-row">
-            <strong class="tile-label">{{ col.displayName }}:</strong>
-            <span class="tile-value" title="{{ getColumnValue(item, col.name) | hpmsGridColumnFilter : col.type }}">{{
-              getColumnValue(item, col.name) | hpmsGridColumnFilter : col.type
-            }}</span>
-          </div>
-        </div>
-        <div class="tile-actions" *ngIf="hasContextMenus">
-          <clr-dropdown>
-            <button class="btn btn-link btn-primary-outline" clrDropdownTrigger>
-              <clr-icon shape="ellipsis-vertical"></clr-icon>
-            </button>
-            <clr-dropdown-menu clrPosition="bottom-right" *clrIfOpen>
-              <button
-                *ngFor="let menu of defaultContextMenus"
-                (click)="rowActionClick(menu.id, item)"
-                [title]="menu.title"
-                [ngClass]="menu.menuCss ? menu.menuCss : 'btn-sm btn-primary-outline'"
-                clrDropdownItem
-              >
-                <clr-icon [attr.shape]="menu.icon"></clr-icon>
-                {{ menu.text }}
-              </button>
-            </clr-dropdown-menu>
-          </clr-dropdown>
-        </div>
-      </div>
-    </ng-container>
-  </div>
-</div>
-<!-- ===================== -->
-<!-- GRID LAYOUT (DESKTOP) -->
-<!-- ===================== -->
-<ng-template #gridView>
-  <div class="modern-grid-container" [class.dark-mode]="isDarkMode">
-    <!-- Header section -->
-    <div class="grid-header">
-      <div class="grid-controls">
-        <div class="clr-row">
-          <div class="clr-col-md-4">
-            <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
-          </div>
-          <div class="clr-col-md-6" id="btn-place-holder"><ng-container *ngTemplateOutlet="content"></ng-container></div>
-          <div class="clr-col-md-2" id="btn-place-holder">
-            <button class="btn btn-sm btn-link" (click)="toggleDarkMode()">
-              <clr-icon shape="moon" *ngIf="!isDarkMode"></clr-icon>
-              <clr-icon shape="sun" *ngIf="isDarkMode"></clr-icon>
-              {{ isDarkMode ? 'Light' : 'Dark' }}
-            </button>
-          </div>
+        <div class="clr-col-md-6" id="btn-place-holder"><ng-container *ngTemplateOutlet="content"></ng-container></div>
+        <div class="clr-col-md-2" id="btn-place-holder">
+          <button class="btn btn-sm btn-link" (click)="toggleDarkMode()">
+            <clr-icon shape="moon" *ngIf="!isDarkMode"></clr-icon>
+            <clr-icon shape="sun" *ngIf="isDarkMode"></clr-icon>
+            {{ isDarkMode ? 'Light' : 'Dark' }}
+          </button>
         </div>
       </div>
     </div>
-    <clr-datagrid class="modern-grid">
-      <ng-container *ngIf="hasGridData">
-        <clr-dg-column *ngFor="let column of columns" [clrDgField]="column.name"> {{ column.displayName }}</clr-dg-column>
-        <clr-dg-column *ngIf="hasContextMenus" class="grid-action-column"> Actions </clr-dg-column>
-
-        <clr-dg-row *clrDgItems="let data of dataSource">
-          <clr-dg-cell *ngFor="let column of columns" title="{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}"
-            >{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}
-          </clr-dg-cell>
-          <clr-dg-cell *ngIf="hasContextMenus">
-            <clr-button-group class="btn-sm btn-primary-outline btn-link">
-              <clr-button
-                [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-sm btn-primary-outline'"
-                *ngFor="let menuItem of defaultContextMenus"
-                title="{{ menuItem.text }}"
-                [clrInMenu]="true"
-                (click)="rowActionClick(menuItem.id, data)"
-              >
-                <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }}
-              </clr-button>
-            </clr-button-group>
-          </clr-dg-cell>
-        </clr-dg-row>
-      </ng-container>
-
-      <clr-dg-footer>
-        <clr-dg-pagination #pagination [clrDgPageSize]="10">
-          <clr-dg-page-size [clrPageSizeOptions]="[10, 20, 50, 100]">records per page</clr-dg-page-size>
-          {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of {{ pagination.totalItems }} records
-        </clr-dg-pagination>
-      </clr-dg-footer>
-    </clr-datagrid>
   </div>
-</ng-template>
+  <clr-datagrid class="modern-grid">
+    <ng-container *ngIf="hasGridData">
+      <clr-dg-column *ngFor="let column of columns" [clrDgField]="column.name"> {{ column.displayName }}</clr-dg-column>
+      <clr-dg-column *ngIf="hasContextMenus" class="grid-action-column"> Actions </clr-dg-column>
+
+      <clr-dg-row *clrDgItems="let data of dataSource">
+        <clr-dg-cell *ngFor="let column of columns" title="{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}"
+          >{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}
+        </clr-dg-cell>
+        <clr-dg-cell *ngIf="hasContextMenus">
+          <clr-button-group class="btn-sm btn-primary-outline btn-link">
+            <clr-button
+              [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-sm btn-primary-outline'"
+              *ngFor="let menuItem of defaultContextMenus"
+              title="{{ menuItem.text }}"
+              [clrInMenu]="true"
+              (click)="rowActionClick(menuItem.id, data)"
+            >
+              <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }}
+            </clr-button>
+          </clr-button-group>
+        </clr-dg-cell>
+      </clr-dg-row>
+    </ng-container>
+
+    <clr-dg-footer>
+      <clr-dg-pagination #pagination [clrDgPageSize]="10">
+        <clr-dg-page-size [clrPageSizeOptions]="[10, 20, 50, 100]">records per page</clr-dg-page-size>
+        {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of {{ pagination.totalItems }} records
+      </clr-dg-pagination>
+    </clr-dg-footer>
+  </clr-datagrid>
+</div>
 <ng-template #content>
   <ng-content></ng-content>
 </ng-template>
