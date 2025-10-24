@@ -18,7 +18,9 @@
       <router-outlet></router-outlet>
     </div>
   </div>
-  <ng-chat
+  <app-chat></app-chat>
+
+  <!-- <ng-chat
     *ngIf="enableChat"
     [adapter]="chatAdapter"
     [groupAdapter]="chatAdapter"
@@ -27,5 +29,5 @@
     [title]="'Users'"
     [isViewportOnMobileEnabled]="true"
     viewportWidthCalculationEnabled="true"
-  ></ng-chat>
+  ></ng-chat> -->
 </clr-main-container>

@@ -18,6 +18,7 @@ import { FormsModule } from '@angular/forms';
 import { AutoCompleteModule } from '@reusables/appautocomplete/autocomplete/auto-complete-module';
 import { ClarityModule } from '@clr/angular';
 import { LoaderModule } from '@shared/loader/loader.module';
+import { AppMcpModule } from 'app-hpms/app-mcp/app-mcp.module';
 const components = [
   HpmsFooterComponent,
   HpmsNavbarComponent,
@@ -35,6 +36,7 @@ const components = [
     FormsModule,
     ClarityModule,
     NgChatModule,
+    AppMcpModule,
     AppHpmsLanguageModule,
     CustomControlsModule,
     AutoCompleteModule,

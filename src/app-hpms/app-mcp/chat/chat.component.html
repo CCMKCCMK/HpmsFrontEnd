@@ -1,0 +1,260 @@
+<!-- src/app/components/chat/chat.component.html -->
+
+<!-- Chat Widget Toggle Button (Always Visible) -->
+<div class="chat-widget-toggle" [class.widget-active]="isWidgetOpen" (click)="toggleWidget()">
+  <clr-icon shape="chat-bubble" size="24"></clr-icon>
+  <span class="toggle-text" *ngIf="!isWidgetOpen">AI Assist</span>
+  <span class="notification-badge" *ngIf="hasNewMessages && !isWidgetOpen">{{ newMessageCount }}</span>
+</div>
+
+<!-- Chat Widget Overlay -->
+<div class="chat-widget-overlay" [class.widget-open]="isWidgetOpen" [class.widget-minimized]="isMinimized">
+  <!-- Widget Header -->
+  <div class="chat-widget-header">
+    <div class="header-left">
+      <clr-icon shape="chat-bubble" size="20"></clr-icon>
+      <span class="widget-title">MCP Chat Assistant</span>
+      <!-- Connection Status Indicator -->
+      <div class="connection-indicator" [title]="getConnectionStatusText()">
+        <clr-icon
+          [attr.shape]="getConnectionStatusIcon('mcp')"
+          title="MCP"
+          [class]="connectionStatus.mcp ? 'is-success' : 'is-error'"
+          size="12"
+        ></clr-icon>
+        <clr-icon
+          [attr.shape]="getLLMConnectionStatusIcon()"
+          title="LLM"
+          [class]="hasConnectedProvider() ? 'is-success' : 'is-error'"
+          size="12"
+        ></clr-icon>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Settings/Model Selector -->
+      <clr-dropdown [clrCloseMenuOnItemClick]="false">
+        <button clrDropdownTrigger aria-label="Select AI Model" class="btn btn-icon btn-sm chat-model">
+          <clr-icon shape="cog" size="12"></clr-icon>
+          <clr-icon shape="angle" direction="down"></clr-icon>
+        </button>
+        <clr-dropdown-menu *clrIfOpen>
+          <label class="dropdown-header" aria-hidden="true">AI Models</label>
+          <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+          <ng-container *ngFor="let model of availableModels">
+            <div
+              clrDropdownItem
+              (click)="selectModel(model)"
+              [class.active]="isModelSelected(model)"
+              [disabled]="!isProviderConnected(model.provider)"
+            >
+              <span class="model-name">{{ model.model }}</span>
+            </div>
+          </ng-container>
+          <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+          <div clrDropdownItem (click)="refreshConnections()" title="Refresh Connections">
+            <clr-icon shape="refresh" size="12"></clr-icon>
+            Refresh
+          </div>
+        </clr-dropdown-menu>
+      </clr-dropdown>
+      <!-- Minimize/Restore Button -->
+      <button class="btn btn-icon btn-sm" (click)="toggleMinimize()" [title]="isMinimized ? 'Expand' : 'Minimize'">
+        <clr-icon [attr.shape]="isMinimized ? 'window-max' : 'window-min'" size="16"></clr-icon>
+      </button>
+      <!-- Close Button -->
+      <button class="btn btn-icon btn-sm" (click)="closeWidget()" title="Close Chat">
+        <clr-icon shape="times" size="16"></clr-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Connection Alerts (Compact) -->
+  <div class="widget-alerts" *ngIf="!connectionStatus.mcp || !hasConnectedProvider()">
+    <clr-alert [clrAlertType]="'warning'" [clrAlertSize]="'sm'">
+      <clr-alert-item>
+        <span class="alert-text">
+          <clr-icon shape="warning-standard" size="14"></clr-icon>
+          <span *ngIf="!connectionStatus.mcp">MCP disconnected. </span>
+          <span *ngIf="!hasConnectedProvider()">No AI providers. </span>
+        </span>
+        <clr-alert-actions>
+          <button class="btn btn-sm" (click)="refreshConnections()">Fix</button>
+        </clr-alert-actions>
+      </clr-alert-item>
+    </clr-alert>
+  </div>
+
+  <!-- Chat Content (Hidden when minimized) -->
+  <div class="chat-widget-content" *ngIf="!isMinimized">
+    <!-- Quick Actions Bar -->
+    <div class="quick-actions-bar" *ngIf="messages.length <= 1">
+      <button class="btn btn-sm btn-outline" (click)="askAboutResources()" [disabled]="isLoading || !canSendMessage">
+        <clr-icon shape="list" size="12"></clr-icon>
+        Resources
+      </button>
+      <button class="btn btn-sm btn-outline" (click)="queryDatabase()" [disabled]="isLoading || !canSendMessage">
+        <clr-icon shape="search" size="12"></clr-icon>
+        Query DB
+      </button>
+      <button class="btn btn-sm btn-outline" (click)="showTools()" [disabled]="isLoading || !canSendMessage">
+        <clr-icon shape="tools" size="12"></clr-icon>
+        Tools
+      </button>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="chat-messages" #messagesContainer>
+      <div class="messages-container">
+        <!-- Welcome Message (Compact) -->
+        <div class="welcome-message" *ngIf="messages.length === 0">
+          <clr-icon shape="chat-bubble" size="32" class="welcome-icon"></clr-icon>
+          <h4>Hi! I'm your MCP Assistant</h4>
+          <p>I can help you query your database, analyze data, and access resources through natural language.</p>
+          <div class="welcome-model-info" *ngIf="selectedModel">
+            <span class="current-model">
+              <clr-icon [shape]="getProviderIcon(selectedModel.provider)" size="14"></clr-icon>
+              Using {{ selectedModel.providerName }} - {{ selectedModel.model }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div
+          *ngFor="let message of messages; trackBy: trackByMessage"
+          class="message-wrapper"
+          [class.user-wrapper]="message.isUser"
+          [class.ai-wrapper]="!message.isUser"
+        >
+          <div
+            class="message-bubble"
+            [class.user-message]="message.isUser"
+            [class.ai-message]="!message.isUser"
+            [class.error-message]="message.isError"
+            [class.loading-message]="message.isLoading"
+          >
+            <!-- Avatar for AI messages -->
+            <div class="message-avatar" *ngIf="!message.isUser">
+              <clr-icon
+                [attr.shape]="message.isError ? 'error-standard' : 'robot'"
+                [class]="message.isError ? 'is-error' : 'is-info'"
+                size="14"
+              >
+              </clr-icon>
+            </div>
+
+            <!-- Message bubble with MCP indicators -->
+            <div class="message-content">
+              <!-- Regular message content -->
+              <div class="message-text" [innerHTML]="formatMessage(message.content)"></div>
+
+              <!-- MCP Activity Indicators -->
+              <div *ngIf="message.metadata?.toolCalls?.length > 0 || message.metadata?.resourcesUsed?.length > 0" class="mcp-activity">
+                <!-- Database tools used -->
+                <div *ngIf="message.metadata.toolCalls?.length > 0" class="mcp-tools">
+                  <clr-icon shape="wrench" size="12"></clr-icon>
+                  <span class="activity-label">Used tools:</span>
+                  <div class="tool-chips">
+                    <span
+                      *ngFor="let tool of message.metadata.toolCalls"
+                      class="tool-chip"
+                      [class.tool-success]="tool.success"
+                      [class.tool-error]="!tool.success"
+                    >
+                      {{ tool.tool }}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Resources accessed -->
+                <div *ngIf="message.metadata.resourcesUsed?.length > 0" class="mcp-resources">
+                  <clr-icon shape="folder" size="12"></clr-icon>
+                  <span class="activity-label">Referenced:</span>
+                  <div class="resource-chips">
+                    <span *ngFor="let resource of message.metadata.resourcesUsed" class="resource-chip">
+                      {{ resource }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Enhanced metadata -->
+              <div *ngIf="message.metadata" class="message-metadata">
+                <span class="provider-info">{{ message.metadata.provider }}</span>
+                <span class="separator">•</span>
+                <span class="model-info">{{ message.metadata.model }}</span>
+                <span *ngIf="message.metadata.duration" class="separator">•</span>
+                <span *ngIf="message.metadata.duration" class="duration">{{ message.metadata.duration }}ms</span>
+                <span *ngIf="message.metadata.mcpCalls > 0" class="separator">•</span>
+                <span *ngIf="message.metadata.mcpCalls > 0" class="mcp-calls">{{ message.metadata.mcpCalls }} MCP calls</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+      <!-- Current Model Display -->
+      <div class="input-header" *ngIf="selectedModel">
+        <div class="current-model-display">
+          <clr-icon [attr.shape]="getProviderIcon(selectedModel.provider)" size="12"></clr-icon>
+          <span>{{ selectedModel.model }}</span>
+          <span class="model-status" [class]="isProviderConnected(selectedModel.provider) ? 'connected' : 'disconnected'">
+            {{ isProviderConnected(selectedModel.provider) ? 'Ready' : 'Disconnected' }}
+          </span>
+        </div>
+        <button class="btn btn-sm btn-link clear-btn" (click)="clearChat()" *ngIf="messages.length > 0" title="Clear Chat">
+          <clr-icon shape="trash" size="12"></clr-icon>
+        </button>
+      </div>
+
+      <!-- Input Controls -->
+      <div class="input-controls">
+        <div class="input-wrapper">
+          <textarea
+            class="chat-input"
+            [(ngModel)]="currentMessage"
+            placeholder="Ask about your data..."
+            (keydown)="onKeyDown($event)"
+            [disabled]="isLoading || !canSendMessage"
+            rows="1"
+            [style.resize]="'none'"
+            #chatInput
+          >
+          </textarea>
+
+          <button
+            class="btn btn-primary btn-icon send-button"
+            (click)="sendMessage()"
+            [disabled]="!enableChatButton"
+            [title]="getSendButtonTooltip()"
+          >
+            <clr-spinner *ngIf="isLoading" clrInline clrSmall></clr-spinner>
+            <clr-icon *ngIf="!isLoading" shape="child-arrow" size="14"></clr-icon>
+          </button>
+        </div>
+
+        <!-- Input Help Text -->
+        <div class="input-help" *ngIf="!currentMessage.trim() && !isLoading">
+          <small>Try: "Show me all resources" or "What's in the database?"</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimized Content -->
+  <div class="minimized-content" *ngIf="isMinimized">
+    <div class="minimized-info">
+      <span *ngIf="selectedModel">{{ selectedModel.providerName }} Ready</span>
+      <span *ngIf="!selectedModel">Select AI Model</span>
+    </div>
+    <div class="minimized-actions">
+      <button class="btn btn-sm btn-primary" (click)="toggleMinimize(); focusInput()" [disabled]="!canSendMessage">Start Chat</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop (when widget is open) -->
+<div class="chat-widget-backdrop" *ngIf="isWidgetOpen && showBackdrop" (click)="closeWidget()"></div>
