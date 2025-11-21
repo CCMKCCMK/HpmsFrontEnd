@@ -17,7 +17,7 @@ import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-prin
 import { PatientAppointmentDetailService } from '../patient-appointment-detail.service';
 import { DischargeBillValidationService } from './services/discharge-bill-validation.service';
 import { HelperService } from '@shared/services/helper.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 @Component({
   selector: 'hpms-view-bookings',
   templateUrl: './view-bookings.component.html',
@@ -40,7 +40,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
   private _thermalPrintData: ThermalPrintData;
   constructor(
     private bookingService: BookingService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private hpmsContextMenuService: HpmsContextMenuService,
     private confirmDialogService: ConfirmDialogService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
@@ -231,7 +231,7 @@ export class ViewBookingsComponent extends BaseFields implements OnInit {
       .printPatientToken(
         this.editPatient?.patientName,
         this.editPatient?.patientToken,
-        this.feildHelperService.formatDateValue(this.editPatient?.appointmentdate),
+        this.dateFieldHelperService.formatDateValue(this.editPatient?.appointmentdate),
         this.editPatient?.doctortoconsult,
         this.editPatient?.consultingfee
       )

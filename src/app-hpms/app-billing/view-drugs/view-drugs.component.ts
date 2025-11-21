@@ -28,14 +28,13 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
     private drugsService: DrugsService,
     private confirmDialogService: ConfirmDialogService,
     private hpmsContextMenuService: HpmsContextMenuService,
-    private helperService: HelperService,
     private appCustomSettingsService: AppCustomSettingsService
   ) {
     super();
   }
 
   ngOnInit() {
-    if (!this.manageStockInStore) {
+    if (window.location.href.indexOf('viewPharmacyPurchase') > -1) {
       this.contextMenuItems = this.hpmsContextMenuService.UpdateMedicineStock;
     }
     this.loadDefaults();
@@ -71,7 +70,7 @@ export class ViewDrugsComponent extends BaseFields implements OnInit {
     return 'Edit ' + this.editDrug?.drugName + ' Quantity';
   }
   get manageStockInStore() {
-    return this.appCustomSettingsService?.settings?.manageStockInStore;
+    return window.location.href.indexOf('viewPharmacyPurchase') < 0;
   }
   newQuantityChange($event) {
     if ($event?.target?.value) {

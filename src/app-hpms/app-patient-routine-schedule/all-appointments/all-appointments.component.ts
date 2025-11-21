@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AppointmentService } from '../service/appointment.service';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
 import { BaseAppointmentComponent } from '../base-appointment.component';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 
 @Component({
   selector: 'hpms-all-appointments',
@@ -10,8 +10,12 @@ import { FeildHelperService } from '@shared/services/feild-helper.service';
   styleUrls: ['./all-appointments.component.scss']
 })
 export class AllAppointmentsComponent extends BaseAppointmentComponent implements OnInit {
-  constructor(appointmentService: AppointmentService, confirmDialogService: ConfirmDialogService, fieldHelperService: FeildHelperService) {
-    super(appointmentService, confirmDialogService, fieldHelperService);
+  constructor(
+    appointmentService: AppointmentService,
+    confirmDialogService: ConfirmDialogService,
+    dateFieldHelperService: DateFieldHelperService
+  ) {
+    super(appointmentService, confirmDialogService, dateFieldHelperService);
   }
   ngOnInit(): void {
     this.loadAppointments();

@@ -8,7 +8,7 @@ import * as moment from 'moment';
 import { Extension } from '@shared/extensions/extension';
 
 @Injectable({ providedIn: 'root' })
-export class FeildHelperService {
+export class DateFieldHelperService {
   private datePipe = new DatePipe('en-Us');
   constructor(private appSettingsService: AppSettingsService) {}
   get dateControlConfig(): DateFieldConfig {

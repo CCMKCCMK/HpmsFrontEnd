@@ -3,7 +3,7 @@ import { PatientBooking } from '../online-booking/models/patient-booking';
 import { PatientCardPrintHelperService } from '../../patient-registration/services/patient-card.service';
 import { BookingService } from '../services/booking.service';
 import { DischargeBillValidationService } from '../services/discharge-bill-validation.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { AppointmentStatus, QrCodeConfig, QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
@@ -30,14 +30,14 @@ export class PatientBookingDetailComponent extends BaseFields implements OnInit 
   constructor(
     private bookingService: BookingService,
     private patientRegistrationService: PatientRegistrationService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private patientCardPrintHelperService: PatientCardPrintHelperService
   ) {
     super();
   }
   ngOnInit(): void {
     this.bookingStatusList = this.bookingService.getBookingStatus(false);
-    this.filterValue = this.feildHelperService.formatDateValue(new Date());
+    this.filterValue = this.dateFieldHelperService.formatDateValue(new Date());
     this.loadPatientBooking();
   }
   onPatientClick(item: PatientBooking) {
@@ -56,7 +56,7 @@ export class PatientBookingDetailComponent extends BaseFields implements OnInit 
     });
   }
   dateFilterChange($event) {
-    this.filterValue = this.feildHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
+    this.filterValue = this.dateFieldHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
     this.loadPatientBooking();
   }
   get hasBooingList(): boolean {
@@ -109,7 +109,7 @@ export class PatientBookingDetailComponent extends BaseFields implements OnInit 
       .printPatientToken(
         this.editPatient?.patientName,
         this.editPatient?.patientToken,
-        this.feildHelperService.formatDateValue(this.editPatient?.appointmentdate),
+        this.dateFieldHelperService.formatDateValue(this.editPatient?.appointmentdate),
         this.editPatient?.doctortoconsult,
         this.editPatient?.consultingfee
       )

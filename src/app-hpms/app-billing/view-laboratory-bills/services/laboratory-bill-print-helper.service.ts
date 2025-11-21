@@ -10,7 +10,7 @@ import { ThermalPrintBody } from '@reusables/thermal-printing/model/thermal-prin
 import { ThermalPrintData } from '@reusables/thermal-printing/model/thermal-print-data.model';
 import { ThermalPrintFooter } from '@reusables/thermal-printing/model/thermal-print-footer.model';
 import { ThermalPrintHeader } from '@reusables/thermal-printing/model/thermal-print-header.model';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { LabManagementService } from 'app-hpms/app-admin/laboratory-management/services/laboratory-management.service';
 import { map, tap } from 'rxjs/operators';
 import { LaboratoryBilling } from '../model/laboratory-billing';
@@ -26,7 +26,7 @@ export class LaboratoryBillPrintHelperService {
   constructor(
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private labManagementService: LabManagementService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private appCustomSettingsService: AppCustomSettingsService
   ) {}
   print(data: LaboratoryBilling, action: PrintAction) {
@@ -127,7 +127,7 @@ export class LaboratoryBillPrintHelperService {
       { text: 'Contact :', width: '*', bold: true, alignment: 'left' },
       { text: this.data?.contact, width: '*', alignment: 'left' },
       { text: 'Date :', width: '*', bold: true, alignment: 'left' },
-      { text: this.feildHelperService.formatDateValue(this.data?.billDate), width: '*', alignment: 'left' }
+      { text: this.dateFieldHelperService.formatDateValue(this.data?.billDate), width: '*', alignment: 'left' }
     ];
     const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [{ columns: detailColumn1 }, { columns: detailColumn2 }];
     this.printData.details.printDetailAdditionalRows = printDetailAdditionalRows;

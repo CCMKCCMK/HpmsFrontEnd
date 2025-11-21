@@ -6,7 +6,7 @@ import { PrintData } from '@reusables/printables/models/print-data.model';
 import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-detail-additional-rows.model';
 import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { POPaymentPrint } from '../model/po-payment-print.model';
 
@@ -18,7 +18,7 @@ export class PoPaymentPrintHelperService {
   constructor(
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private pharmacyManagementService: PharmacyManagementService,
-    private feildHelperService: FeildHelperService
+    private dateFieldHelperService: DateFieldHelperService
   ) {}
   print(pOPaymentPrint: POPaymentPrint, action: PrintAction) {
     this.pOPaymentPrint = pOPaymentPrint;
@@ -64,7 +64,7 @@ export class PoPaymentPrintHelperService {
     this.pOPaymentPrint.purchaseOrderPayments.forEach(detail => {
       const columns: PrintColumn[] = [
         {
-          content: this.feildHelperService.formatDateValue(detail?.paymentDate)
+          content: this.dateFieldHelperService.formatDateValue(detail?.paymentDate)
         },
         { content: '' },
         {
@@ -100,7 +100,11 @@ export class PoPaymentPrintHelperService {
       { text: 'Contact :', width: '*', bold: true, alignment: 'left' },
       { text: this.pOPaymentPrint?.vendorDetails?.vendorphone, width: '*', alignment: 'left' },
       { text: 'Order Date :', width: '*', bold: true, alignment: 'left' },
-      { text: this.feildHelperService.formatDateValue(this.pOPaymentPrint?.purchaseOrderMaster.orderdate), width: '*', alignment: 'left' }
+      {
+        text: this.dateFieldHelperService.formatDateValue(this.pOPaymentPrint?.purchaseOrderMaster.orderdate),
+        width: '*',
+        alignment: 'left'
+      }
     ];
     const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [{ columns: detailColumn1 }, { columns: detailColumn2 }];
     this.printData.details.printDetailAdditionalRows = printDetailAdditionalRows;

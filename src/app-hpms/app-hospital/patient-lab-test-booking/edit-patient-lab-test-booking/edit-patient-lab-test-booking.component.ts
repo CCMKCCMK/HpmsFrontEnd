@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { Extension } from '@shared/extensions/extension';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
@@ -47,7 +47,7 @@ export class EditPatientLabTestBookingComponent implements OnInit {
     private doctorManagementService: DoctorManagementService,
     private patientRegistrationService: PatientRegistrationService,
     private formBuilderService: HpmsFormBuilderService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private patientCardPrintHelperService: PatientCardPrintHelperService
   ) {
@@ -55,9 +55,9 @@ export class EditPatientLabTestBookingComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.appDateFieldConfig = this.feildHelperService.dateControlConfig;
-    this.appDateFieldConfig.fieldMinDate = this.feildHelperService.getDateRangeValue(0);
-    this.appDateFieldConfig.fieldMaxDate = this.feildHelperService.getDateRangeValue(5);
+    this.appDateFieldConfig = this.dateFieldHelperService.dateControlConfig;
+    this.appDateFieldConfig.fieldMinDate = this.dateFieldHelperService.getDateRangeValue(0);
+    this.appDateFieldConfig.fieldMaxDate = this.dateFieldHelperService.getDateRangeValue(5);
     this.createForm();
     this.loadDropDowns();
   }
@@ -151,7 +151,7 @@ export class EditPatientLabTestBookingComponent implements OnInit {
       .printPatientToken(
         this.patientName,
         '',
-        this.feildHelperService.formatDateValue(this.selectedAppointmentDate),
+        this.dateFieldHelperService.formatDateValue(this.selectedAppointmentDate),
         this.selectedDoctorValue,
         this.formGroup.controls['testfee']?.value
       )

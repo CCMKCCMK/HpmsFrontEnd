@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Extension } from '@shared/extensions/extension';
 import { ExcelService } from '@shared/services/excel.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { BaseFields } from 'app-hpms/commons/base-fields.model';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
@@ -27,7 +27,7 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   private _showNewBill = false;
   private _displayIntrimBillItems = false;
   constructor(
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private excelService: ExcelService,
     private patientIntrimBillService: PatientIntrimBillService,
     private routeAccessPermissionService: RouteAccessPermissionService,
@@ -53,8 +53,8 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   }
   searchItems() {
     this.resetBillDefault();
-    this.fromDate = this.feildHelperService.formatDateValue(new Date(this.fromDate));
-    this.toDate = this.feildHelperService.formatDateValue(new Date(this.toDate));
+    this.fromDate = this.dateFieldHelperService.formatDateValue(new Date(this.fromDate));
+    this.toDate = this.dateFieldHelperService.formatDateValue(new Date(this.toDate));
     this.loadReport();
   }
 
@@ -96,7 +96,7 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
     return this.selectedPatientValue ? parseInt(this.selectedPatientValue) : 0;
   }
   get billAppointmentDate() {
-    return this.feildHelperService.formatDateValue(new Date());
+    return this.dateFieldHelperService.formatDateValue(new Date());
   }
   get hasGridData(): boolean {
     return this.patientIntrimBillReport?.length > 0;

@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
 import { ExcelConfig } from '@shared/models/excel.config.model';
-import { FeildHelperService } from './feild-helper.service';
+import { DateFieldHelperService } from './date-field-helper.service';
 @Injectable({
   providedIn: 'root'
 })
 export class ExcelService {
-  constructor(private feildHelperService: FeildHelperService) {}
+  constructor(private dateFieldHelperService: DateFieldHelperService) {}
 
   generateExcel(excelConfig: ExcelConfig) {
     // Create workbook and worksheet
@@ -21,7 +21,7 @@ export class ExcelService {
       }
     });
     worksheet.addRow([]);
-    const subTitleRow = worksheet.addRow(['Date : ' + this.feildHelperService.formatDateValue(new Date())]);
+    const subTitleRow = worksheet.addRow(['Date : ' + this.dateFieldHelperService.formatDateValue(new Date())]);
     // Add Header Row
     const headerRow = worksheet.addRow(excelConfig.header);
 

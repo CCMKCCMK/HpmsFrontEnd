@@ -51,7 +51,6 @@ export class OpenAIProxyService extends BaseLLMService {
       })
     );
   }
-
   chat(model: string, messages: ChatMessage[]): Observable<LLMResponse> {
     const payload = {
       model,
@@ -61,12 +60,44 @@ export class OpenAIProxyService extends BaseLLMService {
     };
 
     return this.http.post<any>(`${this.baseUrl}/chat`, payload).pipe(
-      map(response => ({
-        content: response.choices[0]?.message?.content || 'No response',
-        model: response.model,
-        usage: response.usage,
-        finish_reason: response.choices[0]?.finish_reason
-      })),
+      map(response => {
+        debugger;
+        return {
+          content: response.choices[0]?.message?.content || 'No response',
+          model: response.model,
+          usage: response.usage,
+          finish_reason: response.choices[0]?.finish_reason
+        };
+      }),
+      catchError(error => {
+        console.error('OpenAI proxy chat error:', error);
+        return throwError(() => new Error(`OpenAI Proxy Error: ${error.error?.error || error.message}`));
+      })
+    );
+  }
+
+  chatMcp(model: string, messages: ChatMessage[]): Observable<any> {
+    const payload = {
+      model,
+      messages,
+      max_tokens: 1500,
+      temperature: 0.7
+    };
+
+    return this.http.post<any>(`${this.baseUrl}/debug`, payload).pipe(
+      map(response => {
+        debugger;
+        return {
+          content: response.status || 'No response',
+          model: model,
+          usage: {
+            resourceCount: response.resourceCount || 0,
+            toolCount: response.toolCount || 0,
+            resources: response.resources || []
+          },
+          finish_reason: 'stop'
+        };
+      }),
       catchError(error => {
         console.error('OpenAI proxy chat error:', error);
         return throwError(() => new Error(`OpenAI Proxy Error: ${error.error?.error || error.message}`));

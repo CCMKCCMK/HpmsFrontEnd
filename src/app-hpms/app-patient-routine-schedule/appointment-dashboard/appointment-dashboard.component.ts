@@ -5,7 +5,7 @@ import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-d
 import { GlobalMessageConstants } from 'app-hpms/constants/global-message-constants';
 import { concatMap, filter } from 'rxjs/operators';
 import { BaseAppointmentComponent } from '../base-appointment.component';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 
 @Component({
   selector: 'hpms-appointment-dashboard',
@@ -13,12 +13,16 @@ import { FeildHelperService } from '@shared/services/feild-helper.service';
   styleUrls: ['./appointment-dashboard.component.scss']
 })
 export class AppointmentDashboardComponent extends BaseAppointmentComponent implements OnInit {
-  constructor(appointmentService: AppointmentService, confirmDialogService: ConfirmDialogService, fieldHelperService: FeildHelperService) {
-    super(appointmentService, confirmDialogService, fieldHelperService);
+  constructor(
+    appointmentService: AppointmentService,
+    confirmDialogService: ConfirmDialogService,
+    dateFieldHelperService: DateFieldHelperService
+  ) {
+    super(appointmentService, confirmDialogService, dateFieldHelperService);
   }
 
   ngOnInit(): void {
-    this.selectedDate = this.fieldHelperService.formatDateValueToEst(new Date());
+    this.selectedDate = this.dateFieldHelperService.formatDateValueToEst(new Date());
     this.loadAppointments();
   }
   newAppointmentClick() {

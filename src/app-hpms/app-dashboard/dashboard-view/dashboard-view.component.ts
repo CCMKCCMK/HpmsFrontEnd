@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { HelperService } from '@shared/services/helper.service';
 import { PermissionService } from 'app-hpms/services/permission.service';
 import { forkJoin, of } from 'rxjs';
@@ -34,7 +34,7 @@ export class DashboardViewComponent implements OnInit {
     private dashboardService: DashboardService,
     private helperService: HelperService,
     private permissionService: PermissionService,
-    private feildHelperService: FeildHelperService
+    private dateFieldHelperService: DateFieldHelperService
   ) {}
 
   get getWidth(): any {
@@ -107,11 +107,11 @@ export class DashboardViewComponent implements OnInit {
     };
   }
   ngOnInit(): void {
-    this.filterDate = this.feildHelperService.formatDateValueToEst(new Date(), 'MM-DD-yyyy');
+    this.filterDate = this.dateFieldHelperService.formatDateValueToEst(new Date(), 'MM-DD-yyyy');
     this.loadDashboardWidget();
   }
   dateFilterChange($event) {
-    this.filterDate = this.feildHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
+    this.filterDate = this.dateFieldHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
     this.loadDashboardWidget();
   }
   private loadDashboardWidget() {

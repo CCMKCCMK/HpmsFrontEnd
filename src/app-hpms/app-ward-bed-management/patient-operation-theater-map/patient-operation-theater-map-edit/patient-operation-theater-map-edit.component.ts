@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { OperationTheaterPatientMap } from 'app-hpms/app-ward-bed-management/model/operation-theater-patient-map.model';
 import { OperationTheater } from 'app-hpms/app-ward-bed-management/model/operation-theater.model';
@@ -38,17 +38,17 @@ export class PatientOperationTheaterMapEditComponent implements OnInit {
   constructor(
     private operationTheaterService: OperationTheaterService,
     private patientOperationTheaterMapService: PatientOperationTheaterMapService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private formBuilderService: HpmsFormBuilderService
   ) {}
 
   ngOnInit(): void {
-    this.surgeryStartTime = this.feildHelperService.dateControlConfig;
-    this.surgeryStartTime.fieldMinDate = this.feildHelperService.getDateRangeValue(0);
-    this.surgeryStartTime.fieldMaxDate = this.feildHelperService.getDateRangeValue(30);
-    this.surgeryEndTime = this.feildHelperService.dateControlConfig;
-    this.surgeryEndTime.fieldMinDate = this.feildHelperService.getDateRangeValue(0);
-    this.surgeryEndTime.fieldMaxDate = this.feildHelperService.getDateRangeValue(30);
+    this.surgeryStartTime = this.dateFieldHelperService.dateControlConfig;
+    this.surgeryStartTime.fieldMinDate = this.dateFieldHelperService.getDateRangeValue(0);
+    this.surgeryStartTime.fieldMaxDate = this.dateFieldHelperService.getDateRangeValue(30);
+    this.surgeryEndTime = this.dateFieldHelperService.dateControlConfig;
+    this.surgeryEndTime.fieldMinDate = this.dateFieldHelperService.getDateRangeValue(0);
+    this.surgeryEndTime.fieldMaxDate = this.dateFieldHelperService.getDateRangeValue(30);
     this.createForm();
     this.loadDefaults();
   }

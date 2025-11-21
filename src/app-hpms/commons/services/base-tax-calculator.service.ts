@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { TaxCalculatorResponse } from '../model/tax-calculator-response.model';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 
 @Injectable({ providedIn: 'root' })
 export class BaseTaxCalculatorService {
-  constructor(private feildHelperService: FeildHelperService) {}
+  constructor(private dateFieldHelperService: DateFieldHelperService) {}
   calculateTax(sellingPrice: number, cgstPercent: number, sgstPercet: number): TaxCalculatorResponse {
     //GST Amount = Original Cost – (Original Cost * (100 / (100 + GST % )) )
     //Net Price = Original Cost – GST Amount
@@ -14,7 +14,7 @@ export class BaseTaxCalculatorService {
     let netGstTax = sellingPrice - priceWithoutGst;
     // const taxtAmount = netGstTax;
     // priceWithoutGst = priceWithoutGst;
-    const totalAmount = this.feildHelperService.formatFixedPoint(priceWithoutGst + netGstTax);
+    const totalAmount = this.dateFieldHelperService.formatFixedPoint(priceWithoutGst + netGstTax);
     return { priceWithoutGst: priceWithoutGst, taxtAmount: netGstTax, totalAmountWithTax: totalAmount };
   }
 }

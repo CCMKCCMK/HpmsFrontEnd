@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ConfirmDialogService } from '@shared/custom-controls/services/confirm-dialog.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { OnGoingCriticalTreatments } from 'app-hpms/app-in-patient-management/model/on-going-critical-treatments.model';
 import { PatientOnGoingTreatments } from 'app-hpms/app-in-patient-management/model/patient-on-going-treatments.model';
 import { OnGoingCriticalTreatmentsService } from 'app-hpms/app-in-patient-management/Services/on-going-critical-treatments.service';
@@ -29,7 +29,7 @@ export class PatientAllergicAndPastHistoryComponent implements OnInit {
     private onGoingCriticalTreatmentsService: OnGoingCriticalTreatmentsService,
     private patientOnGoingTreatmentsService: PatientOnGoingTreatmentsService,
     private patientOGoinGTreatmentTransactionService: PatientOGoinGTreatmentTransactionService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private confirmDialogService: ConfirmDialogService
   ) {}
   ngOnInit(): void {
@@ -63,7 +63,7 @@ export class PatientAllergicAndPastHistoryComponent implements OnInit {
 
   private init(): void {
     this.loadCriticalIllness();
-    this.maxDate = this.feildHelperService.getDateRangeValue();
+    this.maxDate = this.dateFieldHelperService.getDateRangeValue();
   }
   private loadCriticalIllness() {
     this.onGoingCriticalTreatmentsService

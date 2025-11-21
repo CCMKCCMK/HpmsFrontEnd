@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { GridColumns } from '@shared/custom-controls/model/GridColumns';
 import { ExcelConfig } from '@shared/models/excel.config.model';
 import { BaseService } from '@shared/services/base.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PharmacyRegistration } from 'app-hpms/app-admin/pharmacy-management/model/pharmacy-registration.model';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
@@ -21,13 +21,13 @@ export class PharmacyReportService {
   private pharmacyRegistration: PharmacyRegistration;
   constructor(
     private baseService: BaseService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private pharmacyManagementService: PharmacyManagementService,
 
     private snackBarService: SnackBarService
   ) {}
   getMedicineExpiryReport(date: string, expiryInDays: number): Observable<Drugs[]> {
-    const formattedDate = this.feildHelperService.formatDateValue(date);
+    const formattedDate = this.dateFieldHelperService.formatDateValue(date);
     const url = ApiUrl.Reports.PharmacyReport.GetMedicineExpiryReports.replace('{date}', formattedDate);
     return this.baseService.get<Drugs[]>(url + expiryInDays.toString()).pipe(
       catchError(() => {

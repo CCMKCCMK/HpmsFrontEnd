@@ -126,7 +126,7 @@ Respond only with the JSON object.`;
       { role: 'user', content: planningPrompt }
     ];
 
-    return provider.chat(providerModel.model, planningMessages).pipe(
+    return provider?.chatMcp(providerModel.model, planningMessages).pipe(
       switchMap((planResponse: any) => {
         let plan;
         try {

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
@@ -31,7 +31,7 @@ export class LicenseEntriesComponent implements OnInit {
     private licenseRegistrationService: LicenseRegistrationService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private snackBarService: SnackBarService,
-    private fieldHelperServiced: FeildHelperService,
+    private dateFieldHelperServiced: DateFieldHelperService,
     private activatedRoute: ActivatedRoute,
     private helperService: HelperService
   ) {
@@ -54,7 +54,7 @@ export class LicenseEntriesComponent implements OnInit {
     this.formGroup.controls['remainderdays'].setValue(this.data.remainderdays ? this.data.remainderdays : '');
     this.formGroup.controls['scanimagepath'].setValue(this.data.scanimagepath ? this.data.scanimagepath : '');
     this.renewalDate = this.data.renewaldate ? new Date(this.data.renewaldate) : new Date();
-    this.renewalDate = this.fieldHelperServiced.formatDateValue(this.renewalDate);
+    this.renewalDate = this.dateFieldHelperServiced.formatDateValue(this.renewalDate);
     this.formGroup.controls['renewaldate'].setValue(this.renewalDate);
     this.formGroup.controls['isrenewed'].setValue(this.data.isrenewed ? this.data.isrenewed : '');
     this.urlData = this.data.urlData && this.data.urlData !== null ? this.data.urlData : '';

@@ -16,6 +16,7 @@ import { ActivatedRoute } from '@angular/router';
 import { MedicineMaster } from 'app-hpms/app-purchase-order/medicine-list/model/medicine-master.model';
 import { MedicineMasterService } from 'app-hpms/app-purchase-order/medicine-list/services/medicine-master.service';
 import { HelperService } from '@shared/services/helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 
 @Component({
   selector: 'hpms-drugs',
@@ -52,6 +53,7 @@ export class DrugsComponent implements OnInit {
   constructor(
     private drugsService: DrugsService,
     private medicineMasterService: MedicineMasterService,
+    private dateFieldHelperService: DateFieldHelperService,
     private formBuilderService: HpmsFormBuilderService,
     private vendorManagementService: VendorManagementService,
     private activatedRoute: ActivatedRoute,
@@ -71,8 +73,10 @@ export class DrugsComponent implements OnInit {
   }
   setDataForEditForm() {
     this.selectedExpiryDate = this.data.expiryDate ? new Date(this.data.expiryDate) : new Date(this.dt.getFullYear() + 1, 1, 1);
-    this.selectedManufacturingDate = this.data.manufactureDate ? new Date(this.data.manufactureDate) : new Date();
-    this.selectedOrderDate = this.data.orderDate ? new Date(this.data.orderDate) : new Date();
+    this.selectedManufacturingDate = this.data.manufactureDate
+      ? this.dateFieldHelperService.formatDateValue(this.data.manufactureDate)
+      : new Date();
+    this.selectedOrderDate = this.data.orderDate ? this.dateFieldHelperService.formatDateValue(this.data.orderDate) : new Date();
     this.selectedVendor = this.data?.vendorid;
     this.formGroup.controls['drugId'].setValue(this.data?.drugId);
     this.formGroup.controls['drugName'].setValue(this.data?.drugName);

@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NotifyOutPatientSchedule } from '../../app-in-patient-management/model/notify-out-patient-schedule';
 import { HelperService } from '@shared/services/helper.service';
 import { OutPatientScheduleService } from 'app-hpms/app-in-patient-management/out-patient-schedule/services/out-patient-schedule.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 
 @Component({
   selector: 'hpms-op-clinic-dashboard',
@@ -20,7 +20,7 @@ export class OpClinicDashboardComponent implements OnInit {
   constructor(
     private outPatientScheduleService: OutPatientScheduleService,
     private helperService: HelperService,
-    private feildHelperService: FeildHelperService
+    private dateFieldHelperService: DateFieldHelperService
   ) {}
 
   ngOnInit(): void {
@@ -32,7 +32,7 @@ export class OpClinicDashboardComponent implements OnInit {
     return this._dateValue;
   }
   getFormattedDate(notifyOutPatientSchedule: NotifyOutPatientSchedule) {
-    return this.feildHelperService.formatToDisplayDateValue(notifyOutPatientSchedule?.nextVisit);
+    return this.dateFieldHelperService.formatToDisplayDateValue(notifyOutPatientSchedule?.nextVisit);
   }
   openPatientDetails(notifyOutPatientSchedule: NotifyOutPatientSchedule) {
     this.helperService.redirectToRouteWithParam(['layout/patientHome/patientRegistration', notifyOutPatientSchedule?.patientid]);

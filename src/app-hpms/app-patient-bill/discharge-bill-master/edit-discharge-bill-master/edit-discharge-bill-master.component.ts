@@ -6,7 +6,7 @@ import { DischargeBillMasterService } from '../service/discharge-bill-master.ser
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 
 @Component({
   selector: 'hpms-edit-discharge-bill-master',
@@ -35,7 +35,7 @@ export class EditDischargeBillMasterComponent implements OnInit {
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private dischargeBillMasterService: DischargeBillMasterService,
-    private feildHelperService: FeildHelperService
+    private dateFieldHelperService: DateFieldHelperService
   ) {
     this.routeAccessPermissionService.setRouteAccess(RoutePaths.dischargeBill);
   }
@@ -66,11 +66,11 @@ export class EditDischargeBillMasterComponent implements OnInit {
     this.formGroup.controls['insuranceRefNumber'].setValue(this.data?.insuranceRefNumber);
     this.formGroup.controls['insuranceTransactionId'].setValue(this.data?.insuranceTransactionId);
     this.formGroup.controls['insuranceAmount'].setValue(this.data?.insuranceAmount);
-    this.data.billDate = this.feildHelperService.formatDateValue(this.data?.billDate);
+    this.data.billDate = this.dateFieldHelperService.formatDateValue(this.data?.billDate);
     this.formGroup.controls['billDate'].setValue(this.data?.billDate);
-    this.data.admissionDate = this.feildHelperService.formatDateValue(this.data?.admissionDate);
+    this.data.admissionDate = this.dateFieldHelperService.formatDateValue(this.data?.admissionDate);
     this.formGroup.controls['admissionDate'].setValue(this.data.admissionDate);
-    this.data.dischargeDate = this.feildHelperService.formatDateValue(this.data?.dischargeDate);
+    this.data.dischargeDate = this.dateFieldHelperService.formatDateValue(this.data?.dischargeDate);
     this.formGroup.controls['dischargeDate'].setValue(this.data?.dischargeDate);
     this.formGroup.controls['billNumber'].setValue(this.data?.billNumber);
     this.formGroup.controls['billAmount'].setValue(this.data?.billAmount);

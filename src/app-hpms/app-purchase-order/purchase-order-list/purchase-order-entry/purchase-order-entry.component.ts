@@ -11,7 +11,7 @@ import { SelectModel } from 'app-hpms/commons/model/select.model';
 import { AppSelectOptionKeys } from '@shared/custom-controls/model/app-select-option-keys';
 import { tap } from 'rxjs/operators';
 import { Extension } from '@shared/extensions/extension';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { SnackBarService } from '@shared/services/snack.bar.service';
 import { PurchaseEditDataService } from '../services/purchase-edit-data.service';
 import { HelperService } from '@shared/services/helper.service';
@@ -43,7 +43,7 @@ export class PurchaseOrderEntryComponent implements OnInit {
     private purchaseOrderService: PurchaseOrderService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private vendorManagementService: VendorManagementService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private snackBarService: SnackBarService,
     private purchaseEditDataService: PurchaseEditDataService
   ) {
@@ -62,7 +62,7 @@ export class PurchaseOrderEntryComponent implements OnInit {
   }
   editDataForm() {
     this.formGroup.controls['orderid'].setValue(this.data?.orderid);
-    this.orderDate = this.feildHelperService.formatDateValue(this.data?.orderdate);
+    this.orderDate = this.dateFieldHelperService.formatDateValue(this.data?.orderdate);
     this.formGroup.controls['orderdate'].setValue(this.orderDate);
     this.formGroup.controls['comments'].setValue(this.data?.comments);
     this.formGroup.controls['totalquantity'].setValue(this.data?.totalquantity);

@@ -15,7 +15,7 @@ import { InvoiceDropDown } from 'app-hpms/commons/model/invoice-drop-down-model'
 import { PrintAction } from '@reusables/printables/constants/print-action';
 import { MedicalBillPrintHelperService } from '../services/medical-bill-print-helper.service';
 import { filter } from 'rxjs/operators';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { DrugsService } from 'app-hpms/app-billing/view-drugs/services/drugs.service';
 import { MedicalBillTemplate } from 'app-hpms/app-billing/view-medical-bill-template/medical-bill-template/model/medical-bill-template';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -79,7 +79,7 @@ export class MedicalBillComponent implements OnInit {
     private snackBarService: SnackBarService,
     private medicalBillPrintHelperService: MedicalBillPrintHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private drugsService: DrugsService,
     private activatedRoute: ActivatedRoute,
     private medicalSalesDetailService: MedicalSalesDetailService,
@@ -317,7 +317,7 @@ export class MedicalBillComponent implements OnInit {
   getTotalAmount(control: AbstractControl) {
     const itemCost = control?.value['itemCost'] ? parseFloat(control?.value['itemCost']) : 0;
     const taxAmount = control?.value['taxAmount'] ? parseFloat(control?.value['taxAmount']) : 0;
-    const total = this.feildHelperService.formatFixedPoint(itemCost + taxAmount);
+    const total = this.dateFieldHelperService.formatFixedPoint(itemCost + taxAmount);
     return total;
   }
   get allowSave() {
@@ -344,11 +344,11 @@ export class MedicalBillComponent implements OnInit {
     let taxAmount = 0.0;
     for (let index = 0; index < this.medicalBillingDetails?.controls?.length; index++) {
       const unformattedPrice = this.medicalBillingDetails?.controls[index]?.value?.itemCost;
-      const formattedPrice = this.feildHelperService.formatFixedPoint(unformattedPrice);
+      const formattedPrice = this.dateFieldHelperService.formatFixedPoint(unformattedPrice);
       this.medicalBillingDetails.controls[index].value.itemCost = formattedPrice;
       totlaPrice = totlaPrice + formattedPrice;
       const unformattedTaxAmount = this.medicalBillingDetails?.controls[index]?.value?.taxAmount;
-      const formattedTaxAmount = this.feildHelperService.formatFixedPoint(unformattedTaxAmount);
+      const formattedTaxAmount = this.dateFieldHelperService.formatFixedPoint(unformattedTaxAmount);
       taxAmount = taxAmount + formattedTaxAmount;
     }
     return totlaPrice + taxAmount;

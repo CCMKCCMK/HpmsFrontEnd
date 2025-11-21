@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { PrintAction } from '@reusables/printables/constants/print-action';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
 import { RoutePaths } from 'app-hpms/constants/App.Enums';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
@@ -40,7 +40,7 @@ export class PatientBillEditComponent implements OnInit {
   private _displayModal = false;
   constructor(
     private patientIntrimBillService: PatientIntrimBillService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private patientIntrimBillPrintService: PatientIntrimBillPrintService,
     private patientRegistrationService: PatientRegistrationService,
     private billEntityTypeConfigService: BillEntityTypeConfigService,
@@ -109,7 +109,7 @@ export class PatientBillEditComponent implements OnInit {
   }
   download() {
     this.patientRegistrationService.get(this._patientId).subscribe(data => {
-      const billDate = this.feildHelperService.formatDateValue(this.patientIntrimBills[0]?.billdate);
+      const billDate = this.dateFieldHelperService.formatDateValue(this.patientIntrimBills[0]?.billdate);
       const printData: PatientBillPrintModel = {
         patientId: this._patientId,
         contact: data.contact,
@@ -141,8 +141,8 @@ export class PatientBillEditComponent implements OnInit {
     if (!item) {
       this.patientIntrimBills.push(this.patientIntrimBill);
     }
-    const bookingDate = this.feildHelperService.formatDateValue(item.bookingdate);
-    const currentAppointmentDate = this.feildHelperService.formatDateValue(this._appointmentDate);
+    const bookingDate = this.dateFieldHelperService.formatDateValue(item.bookingdate);
+    const currentAppointmentDate = this.dateFieldHelperService.formatDateValue(this._appointmentDate);
     if (bookingDate === currentAppointmentDate) {
       if (item.quantity !== this.patientIntrimBill.quantity) {
         item.quantity += this.patientIntrimBill?.quantity;
@@ -174,8 +174,8 @@ export class PatientBillEditComponent implements OnInit {
             const entity = this.getEntityType(item?.etid);
             item['entitytype'] = entity?.entitytype;
             item['price'] = entity?.charge;
-            item['bookingdate'] = this.feildHelperService.formatDateValue(item?.bookingdate);
-            item['billdate'] = this.feildHelperService.formatDateValue(item?.billdate);
+            item['bookingdate'] = this.dateFieldHelperService.formatDateValue(item?.bookingdate);
+            item['billdate'] = this.dateFieldHelperService.formatDateValue(item?.billdate);
           });
         }
       })

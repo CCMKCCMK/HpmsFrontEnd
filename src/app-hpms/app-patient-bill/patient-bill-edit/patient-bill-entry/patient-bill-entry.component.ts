@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { BillEntityType } from 'app-hpms/app-billing/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
 import { PatientIntrimBill } from 'app-hpms/app-patient-bill/model/patient-intrim-bill.model';
 import { PatientIntrimBillService } from 'app-hpms/app-patient-bill/services/patient-intrim-bill.service';
@@ -32,7 +32,7 @@ export class PatientBillEntryComponent {
   private _loadForm = false;
   constructor(
     private hpmsFormBuilderService: HpmsFormBuilderService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private patientIntrimBillService: PatientIntrimBillService,
     private baseTaxCalculatorService: BaseTaxCalculatorService
   ) {}
@@ -125,7 +125,7 @@ export class PatientBillEntryComponent {
     this.formGroup.controls['discountAmount'].setValue(this.dataSource?.discountAmount);
     this.formGroup.controls['amount'].setValue(this.dataSource?.amount);
     this.formGroup.controls['paidAmount'].setValue(this.dataSource?.paidAmount);
-    this.dataSource.bookingdate = this.feildHelperService.formatDateValue(this.dataSource.bookingdate);
+    this.dataSource.bookingdate = this.dateFieldHelperService.formatDateValue(this.dataSource.bookingdate);
     this.formGroup.controls['bookingdate'].setValue(this.dataSource?.bookingdate);
   }
 }

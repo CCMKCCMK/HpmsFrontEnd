@@ -11,7 +11,7 @@ import { ContextMenuConstants } from 'app-hpms/constants/context-menu.constants'
 import { DrugsService } from '../view-drugs/services/drugs.service';
 import { Drugs } from '../view-drugs/drugs/model/drugs';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { PharmacyManagementService } from 'app-hpms/app-admin/pharmacy-management/services/pharmacy-management.service';
 import { MedicalBillPrintHelperService } from './services/medical-bill-print-helper.service';
 import { PrintAction } from '@reusables/printables/constants/print-action';
@@ -51,7 +51,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   private _thermalPrintData: ThermalPrintData;
   constructor(
     private medicalBillService: MedicalBillService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private confirmDialogService: ConfirmDialogService,
     private drugsService: DrugsService,
     private hpmsContextMenuService: HpmsContextMenuService,
@@ -197,7 +197,7 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   }
   private loadByDate() {
     this.defineGridConfig();
-    this.filterValue = this.feildHelperService.formatDateValue(new Date());
+    this.filterValue = this.dateFieldHelperService.formatDateValue(new Date());
     this.queryFilterAttribute = QueryFilterAttribute.createdDate;
     this.loadMedicalBill();
   }

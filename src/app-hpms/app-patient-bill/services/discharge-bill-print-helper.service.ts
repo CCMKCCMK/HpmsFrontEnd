@@ -6,7 +6,7 @@ import { PrintData } from '@reusables/printables/models/print-data.model';
 import { PrintDetailAdditionalRows } from '@reusables/printables/models/print-detail-additional-rows.model';
 import { PrintDetail } from '@reusables/printables/models/print-detail.model';
 import { PrintRow } from '@reusables/printables/models/print-row.model';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { HospitalManagementService } from 'app-hpms/app-admin/hospital-management/service/hospital-management.service';
 import { PatientBillPrintModel } from '../model/patient-bill-print-model';
 @Injectable({ providedIn: 'root' })
@@ -19,7 +19,7 @@ export class DischargeBillPrintHelperService {
   constructor(
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private hospitalManagementService: HospitalManagementService,
-    private feildHelperService: FeildHelperService
+    private dateFieldHelperService: DateFieldHelperService
   ) {}
   print(billData: PatientBillPrintModel, action: PrintAction) {
     this.billData = billData;
@@ -89,7 +89,7 @@ export class DischargeBillPrintHelperService {
       { text: 'Contact :', width: '*', bold: true, alignment: 'left' },
       { text: this.billData?.contact, width: '*', alignment: 'left' },
       { text: 'Date :', width: '*', bold: true, alignment: 'left' },
-      { text: this.feildHelperService.formatDateValue(this.billData?.billDate), width: '*', alignment: 'left' }
+      { text: this.dateFieldHelperService.formatDateValue(this.billData?.billDate), width: '*', alignment: 'left' }
     ];
     const printDetailAdditionalRows: PrintDetailAdditionalRows[] = [{ columns: detailColumn1 }, { columns: detailColumn2 }];
     this.printData.details.printDetailAdditionalRows = printDetailAdditionalRows;

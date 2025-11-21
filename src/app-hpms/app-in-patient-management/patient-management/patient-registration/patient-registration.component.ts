@@ -5,7 +5,7 @@ import { HpmsFormBuilderService } from 'reusables/form-builder.service';
 import { PatientRegistrationService } from './services/patient-registration.service';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { RouteAccessPermissionService } from 'app-hpms/services/route-access-permission.service';
 import { PatientIdTypes, QrCodeConfig, RoutePaths } from 'app-hpms/constants/App.Enums';
 import { PatientCardPrintHelperService } from './services/patient-card.service';
@@ -48,7 +48,7 @@ export class PatientRegistrationComponent implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private bookingService: BookingService,
     private appointmentRegistrationService: AppointmentRegistrationService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
     private patientOGoinGTreatmentTransactionService: PatientOGoinGTreatmentTransactionService,
@@ -100,7 +100,7 @@ export class PatientRegistrationComponent implements OnInit {
   loadDefaults() {
     this.bookingService.getAllDiagnosis().subscribe(data => (this.allDiagnostics = data));
     this.genderList = this.patientRegistrationService.genders;
-    this.dateFieldConfig = this.feildHelperService.dateControlConfig;
+    this.dateFieldConfig = this.dateFieldHelperService.dateControlConfig;
     this.onAgeChange();
     if (this.data !== undefined && this.data.patientid > 0) {
       this.loadFormOnEdit();
@@ -209,7 +209,7 @@ export class PatientRegistrationComponent implements OnInit {
   }
 
   calculateAge() {
-    var age = this.feildHelperService.calculateAge(this.formGroup?.controls?.dob?.value);
+    var age = this.dateFieldHelperService.calculateAge(this.formGroup?.controls?.dob?.value);
     this.formGroup.controls['age'].setValue(age);
   }
   get qrCodeContent() {
@@ -236,7 +236,7 @@ export class PatientRegistrationComponent implements OnInit {
     this.helperService.redirectToRouteWithParam(['layout/patientHome/patientRegistration']);
   }
   setFromattedDateOfBirth(dateValue) {
-    this.selectedDob = this.feildHelperService.formatDateValue(dateValue);
+    this.selectedDob = this.dateFieldHelperService.formatDateValue(dateValue);
     this.formGroup.controls['dob'].setValue(this.selectedDob);
   }
   private setPatientLoginCredentails(userName, password) {
@@ -246,7 +246,7 @@ export class PatientRegistrationComponent implements OnInit {
   private onAgeChange() {
     this.formGroup.controls['age']?.valueChanges?.subscribe(ageValue => {
       if (ageValue > 0) {
-        const dateByAge = this.feildHelperService.getDateByDaysNumber(ageValue);
+        const dateByAge = this.dateFieldHelperService.getDateByDaysNumber(ageValue);
         this.setFromattedDateOfBirth(dateByAge);
       }
     });

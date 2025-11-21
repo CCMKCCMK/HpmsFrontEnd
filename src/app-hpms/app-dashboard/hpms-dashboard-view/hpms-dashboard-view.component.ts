@@ -3,7 +3,7 @@ import { DashboardService } from '../services/dashboard.service';
 import { ApplicationDashboardWidget, PatientCategoryResponse, RegisteredPatientsResponse } from '../model/application-dashboard-widget';
 import { PatientBooking } from 'app-hpms/app-in-patient-management/patient-management/view-bookings/online-booking/models/patient-booking';
 import { forkJoin } from 'rxjs';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { PieChartConfig } from '@shared/app-chart/model/pie-chart-config.model';
 import { ColumnChartConfig } from '@shared/app-chart/model/column-chart-config.model';
 import { HelperService } from '@shared/services/helper.service';
@@ -28,11 +28,11 @@ export class HpmsDashboardViewComponent implements OnInit {
   constructor(
     private helperService: HelperService,
     private dashboardService: DashboardService,
-    private feildHelperService: FeildHelperService
+    private dateFieldHelperService: DateFieldHelperService
   ) {}
 
   ngOnInit(): void {
-    this.filterDate = this.feildHelperService.formatDateValueToEst(new Date(), 'MM-DD-yyyy');
+    this.filterDate = this.dateFieldHelperService.formatDateValueToEst(new Date(), 'MM-DD-yyyy');
     this.loadDashboardWidget();
   }
   get loadWidgets(): boolean {
@@ -42,7 +42,7 @@ export class HpmsDashboardViewComponent implements OnInit {
     return this.helperService.appGeneralSettings?.opOnlyFeature;
   }
   dateFilterChange($event) {
-    this.filterDate = this.feildHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
+    this.filterDate = this.dateFieldHelperService.formatDateValueToEst($event, 'MM-DD-yyyy');
     this.loadDashboardWidget();
   }
   get hasPieChart(): boolean {

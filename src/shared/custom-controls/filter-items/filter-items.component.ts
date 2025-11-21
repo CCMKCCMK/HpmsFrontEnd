@@ -1,6 +1,6 @@
 import { Component, Input, EventEmitter, Output } from '@angular/core';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 
 @Component({
   selector: 'hpms-filter-items',
@@ -27,7 +27,7 @@ export class FilterItemsComponent {
     QueryFilterAttribute.orderDate
   ];
 
-  constructor(private feildHelperService: FeildHelperService) {}
+  constructor(private dateFieldHelperService: DateFieldHelperService) {}
   selectChange() {
     this.isDateFilter = this.hasDateAttribute();
   }
@@ -72,7 +72,7 @@ export class FilterItemsComponent {
   }
   private setDateValue() {
     if (this.selectedFilterDate) {
-      this.filterValue = this.feildHelperService.formatDateValue(this.selectedFilterDate);
+      this.filterValue = this.dateFieldHelperService.formatDateValue(this.selectedFilterDate);
     }
   }
 }

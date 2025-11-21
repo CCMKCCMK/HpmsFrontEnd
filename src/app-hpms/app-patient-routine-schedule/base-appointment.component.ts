@@ -3,7 +3,7 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { filter, concatMap } from 'rxjs/operators';
 import { Appointment } from './model/appointment';
 import { AppointmentService } from './service/appointment.service';
-import { FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 export abstract class BaseAppointmentComponent {
   private _displayNewAppointment: boolean = false;
 
@@ -15,7 +15,7 @@ export abstract class BaseAppointmentComponent {
   constructor(
     protected appointmentService: AppointmentService,
     protected confirmDialogService: ConfirmDialogService,
-    protected fieldHelperService: FeildHelperService
+    protected dateFieldHelperService: DateFieldHelperService
   ) {}
 
   newAppointmentClick() {

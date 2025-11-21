@@ -16,7 +16,7 @@ export class HpmsFormBuilderService {
       availableOrder: [1],
       newOrder: [0],
       vendorid: [0],
-      rackNumber: ['', [Validators.required]],
+      rackNumber: ['---'],
       batchno: ['', [Validators.required]]
     });
     return formGroup;

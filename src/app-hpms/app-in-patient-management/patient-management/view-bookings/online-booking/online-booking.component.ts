@@ -4,7 +4,7 @@ import { PatientBooking } from './models/patient-booking';
 import { BookingService } from '../services/booking.service';
 import { forkJoin } from 'rxjs';
 import { HpmsFormBuilderService } from 'reusables/form-builder.service';
-import { FeildHelperService as FeildHelperService } from '@shared/services/feild-helper.service';
+import { DateFieldHelperService as DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { DateFieldConfig } from '@shared/services/model/date-field-config.model';
 import { HpmsGlobalConstant } from 'app-hpms/constants/hpms-global.constants';
 import { PatientRegistrationService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/patient-registration.service';
@@ -54,7 +54,7 @@ export class OnlineBookingComponent implements OnInit {
     private patientRegistrationService: PatientRegistrationService,
     private patientCardPrintHelperService: PatientCardPrintHelperService,
     private formBuilderService: HpmsFormBuilderService,
-    private feildHelperService: FeildHelperService,
+    private dateFieldHelperService: DateFieldHelperService,
     private routeAccessPermissionService: RouteAccessPermissionService,
     private helperService: HelperService,
     private activatedRoute: ActivatedRoute,
@@ -176,7 +176,7 @@ export class OnlineBookingComponent implements OnInit {
       .printPatientToken(
         this.patientName,
         this.formGroup.controls['patientToken']?.value,
-        this.feildHelperService.formatDateValue(this.selectedAppointmentDate),
+        this.dateFieldHelperService.formatDateValue(this.selectedAppointmentDate),
         this.selectedDoctorValue,
         this.formGroup.controls['consultingfee']?.value
       )
@@ -258,13 +258,13 @@ export class OnlineBookingComponent implements OnInit {
   }
   //Ends Disable tabs based on Patient Type and Bookign Id
   private initializeBookingOnRedirection() {
-    this.appDateFieldConfig = this.feildHelperService.dateControlConfig;
-    this.appDateFieldConfig.fieldMinDate = this.feildHelperService.getDateRangeValue(0);
-    this.appDateFieldConfig.fieldMaxDate = this.feildHelperService.getDateRangeValue(5);
-    this.dischDateFieldConfig = this.feildHelperService.dateControlConfig;
-    this.dischDateFieldConfig.fieldMinDate = this.feildHelperService.getDateRangeValue(0);
-    this.dischDateFieldConfig.fieldMaxDate = this.feildHelperService.getDateRangeValue(15);
-    const selectedAppointmentDate = this.feildHelperService.getDateRangeValue(0);
+    this.appDateFieldConfig = this.dateFieldHelperService.dateControlConfig;
+    this.appDateFieldConfig.fieldMinDate = this.dateFieldHelperService.getDateRangeValue(0);
+    this.appDateFieldConfig.fieldMaxDate = this.dateFieldHelperService.getDateRangeValue(5);
+    this.dischDateFieldConfig = this.dateFieldHelperService.dateControlConfig;
+    this.dischDateFieldConfig.fieldMinDate = this.dateFieldHelperService.getDateRangeValue(0);
+    this.dischDateFieldConfig.fieldMaxDate = this.dateFieldHelperService.getDateRangeValue(15);
+    const selectedAppointmentDate = this.dateFieldHelperService.getDateRangeValue(0);
     this.createForm();
     this.appointmentDateChange(selectedAppointmentDate);
     this.setPatientToken();
