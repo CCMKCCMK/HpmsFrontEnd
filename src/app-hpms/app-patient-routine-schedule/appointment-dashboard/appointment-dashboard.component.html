@@ -16,13 +16,17 @@
 
 <div class="clr-row">
   <div class="clr-col-md-4">
-    <hpms-dashboard-card [iconCss]="'fa fa-clock-o'" [cardLabel]="'Upcoming Appointments'" [cardValue]="'0'"></hpms-dashboard-card>
+    <hpms-dashboard-card [iconCss]="'fa fa-clock-o'" [cardLabel]="'Upcoming Appointments'" [cardValue]="upcomingAppt"></hpms-dashboard-card>
   </div>
   <div class="clr-col-md-4">
-    <hpms-dashboard-card [iconCss]="'fa fa-th'" [cardLabel]="'Confirmed Appointments'" [cardValue]="'10'"></hpms-dashboard-card>
+    <hpms-dashboard-card [iconCss]="'fa fa-th'" [cardLabel]="'Confirmed Appointments'" [cardValue]="confirmedAppt"></hpms-dashboard-card>
   </div>
   <div class="clr-col-md-4">
-    <hpms-dashboard-card [iconCss]="'fa fa-th-list'" [cardLabel]="'Completed Appointments'" [cardValue]="'0'"></hpms-dashboard-card>
+    <hpms-dashboard-card
+      [iconCss]="'fa fa-th-list'"
+      [cardLabel]="'Completed Appointments'"
+      [cardValue]="completedAppt"
+    ></hpms-dashboard-card>
   </div>
 </div>
 <div class="clr-row">

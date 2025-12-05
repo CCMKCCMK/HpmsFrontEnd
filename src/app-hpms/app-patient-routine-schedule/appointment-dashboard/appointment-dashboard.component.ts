@@ -6,6 +6,7 @@ import { GlobalMessageConstants } from 'app-hpms/constants/global-message-consta
 import { concatMap, filter } from 'rxjs/operators';
 import { BaseAppointmentComponent } from '../base-appointment.component';
 import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
+import { BookingStatus } from '@shared/constants/booking-status.enum';
 
 @Component({
   selector: 'hpms-appointment-dashboard',
@@ -72,5 +73,20 @@ export class AppointmentDashboardComponent extends BaseAppointmentComponent impl
   }
   get isEmpty(): boolean {
     return this.gridData?.length === 0;
+  }
+  get upcomingAppt(): string {
+    const upcoming = this.gridData?.filter(
+      x => new Date(this.dateFieldHelperService.formatDateValueToEst(x.date)) > new Date(this.selectedDate)
+    )?.length;
+    return upcoming.toString();
+  }
+
+  get confirmedAppt(): string {
+    const confirmed = this.gridData?.filter(x => x.appointmentStatus === BookingStatus.Confirmed)?.length;
+    return confirmed.toString();
+  }
+  get completedAppt(): string {
+    const completed = this.gridData?.filter(x => x.appointmentStatus === BookingStatus.Completed)?.length;
+    return completed.toString();
   }
 }
