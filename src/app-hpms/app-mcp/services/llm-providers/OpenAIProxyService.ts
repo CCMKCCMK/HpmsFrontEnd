@@ -92,8 +92,9 @@ export class OpenAIProxyService extends BaseLLMService {
           model: model,
           usage: {
             resourceCount: response.resourceCount || 0,
+            resources_needed: response.resources || [],
             toolCount: response.toolCount || 0,
-            resources: response.resources || []
+            tools_needed: response.tools || []
           },
           finish_reason: 'stop'
         };

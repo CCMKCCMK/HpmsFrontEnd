@@ -7,4 +7,5 @@ export interface GeneralSettings {
   opOnlyFeature?: boolean;
   isDental?: boolean;
   isOpthamaology?: boolean;
+  enableLLMAI?: boolean;
 }

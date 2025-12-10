@@ -42,7 +42,9 @@ export class AppLandingLayoutComponent implements OnInit, OnDestroy {
   get enableChat(): boolean {
     return this.appCustomSettingsService?.settings?.enableChat;
   }
-
+  get enableLLMAI(): boolean {
+    return this.helperService?.appGeneralSettings?.enableLLMAI;
+  }
   headerNavClick($routePath: string) {
     this.parentPath = $routePath;
     this.toolBarItems = this.menuService.getModuleMenus($routePath);

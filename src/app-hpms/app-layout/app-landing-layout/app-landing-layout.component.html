@@ -18,7 +18,7 @@
       <router-outlet></router-outlet>
     </div>
   </div>
-  <app-chat></app-chat>
+  <app-chat *ngIf="enableLLMAI"></app-chat>
 
   <!-- <ng-chat
     *ngIf="enableChat"

@@ -69,6 +69,21 @@ When you need to query the database, I will help you execute the appropriate MCP
   }
 
   // Main chat method with full MCP integration
+  handleMcpRequest(message: string, providerModel: ProviderModel, conversationHistory: ChatMessage[] = []): Observable<ChatResponse> {
+    const startTime = Date.now();
+    const provider = this.llmFactory.getProvider(providerModel.provider);
+
+    if (!provider) {
+      return of({
+        content: `Provider ${providerModel.providerName} is not available`,
+        isError: true
+      });
+    }
+
+    // Create system prompt with MCP context
+    return this.handleDataQuery(message, provider, providerModel, conversationHistory, startTime);
+  }
+  // Main chat method with full MCP integration
   chatWithMCP(message: string, providerModel: ProviderModel, conversationHistory: ChatMessage[] = []): Observable<ChatResponse> {
     const startTime = Date.now();
     const provider = this.llmFactory.getProvider(providerModel.provider);
@@ -131,8 +146,7 @@ Respond only with the JSON object.`;
         let plan;
         try {
           // Extract JSON from response
-          const jsonMatch = planResponse.content.match(/\{[\s\S]*\}/);
-          plan = JSON.parse(jsonMatch?.[0] || '{}');
+          plan = planResponse?.usage;
         } catch (error) {
           console.error('Failed to parse planning response:', error);
           plan = { needs_tools: false, needs_resources: false };
@@ -145,13 +159,12 @@ Respond only with the JSON object.`;
         let mcpCallCount = 0;
 
         // Execute tools
-        if (plan.needs_tools && plan.tools_needed?.length > 0) {
-          plan.tools_needed.forEach((toolName: string) => {
-            const params = plan.tool_parameters?.[toolName] || {};
+        if (plan?.tools_needed?.length > 0) {
+          plan.tools_needed.forEach((toolInfo: any) => {
             mcpCalls.push(
-              this.mcpService.callTool(toolName, params).pipe(
-                map(result => ({ type: 'tool', name: toolName, result, success: true })),
-                catchError(error => of({ type: 'tool', name: toolName, result: error.message, success: false }))
+              this.mcpService.callTool(toolInfo?.name, {}).pipe(
+                map(result => ({ type: 'tool', name: toolInfo?.name, result, success: true })),
+                catchError(error => of({ type: 'tool', name: toolInfo?.name, result: error.message, success: false }))
               )
             );
             mcpCallCount++;
@@ -159,14 +172,14 @@ Respond only with the JSON object.`;
         }
 
         // Execute resource reads
-        if (plan.needs_resources && plan.resources_needed?.length > 0) {
-          plan.resources_needed.forEach((resourceName: string) => {
-            const resource = this.availableResources.find(r => r.name === resourceName);
+        if (plan?.resources_needed?.length > 0) {
+          plan.resources_needed.forEach((resourceInfo: any) => {
+            const resource = this.availableResources.find(r => r.name === resourceInfo?.name);
             if (resource) {
               mcpCalls.push(
-                this.mcpService.readResource(resource.uri).pipe(
-                  map(result => ({ type: 'resource', name: resourceName, result, success: true })),
-                  catchError(error => of({ type: 'resource', name: resourceName, result: error.message, success: false }))
+                this.mcpService.readResource(resource?.uri).pipe(
+                  map(result => ({ type: 'resource', name: resourceInfo?.name, result, success: true })),
+                  catchError(error => of({ type: 'resource', name: resourceInfo?.name, result: error.message, success: false }))
                 )
               );
               mcpCallCount++;

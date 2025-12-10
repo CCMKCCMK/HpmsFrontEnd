@@ -338,7 +338,36 @@ Let me know what you'd like to explore!`;
       timestamp: new Date()
     });
   }
-
+  sendMessageToMcp(): void {
+    // 🔥 HERE is where userMessage is declared and used
+    const userMessage = this.currentMessage.trim();
+    this.currentMessage = ''; // Clear the input
+    // this.messages = [];
+    // Add user message to chat
+    this.messages.push({
+      content: userMessage,
+      isUser: true,
+      timestamp: new Date()
+    });
+    // Add loading message
+    const loadingMessage: ChatBubble = {
+      content: 'Thinking...',
+      isUser: false,
+      timestamp: new Date(),
+      isLoading: true
+    };
+    this.messages.push(loadingMessage);
+    this.isLoading = true;
+    // Call the cloud LLM service with userMessage
+    this.mcpLLMService.chatWithMCP(userMessage, this.selectedModel, this.conversationHistory).subscribe({
+      next: (response: ChatResponse) => {
+        this.handleChatResponse(response, userMessage); // userMessage used here too
+      },
+      error: error => {
+        this.handleChatError(error);
+      }
+    });
+  }
   // COMPLETE sendMessage method with userMessage properly declared
   sendMessage(): void {
     if (!this.currentMessage.trim() || this.isLoading || !this.selectedModel) return;
