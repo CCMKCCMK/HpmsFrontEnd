@@ -30,15 +30,16 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     this._dataSource = value;
   }
   @Output() closeEdit = new EventEmitter<PoDetailsModalResponse>();
-  formGroup: UntypedFormGroup;
-  allMedicines: MedicineMaster[];
+  formGroup!: UntypedFormGroup;
+  allMedicines!: MedicineMaster[];
   selectedRowItem: SelectedPurchaseOrderDetail = <SelectedPurchaseOrderDetail>{};
   allDosages: DrugDosage[] = [];
   private stockCountInfo: string[] = [];
   private _loadDetails = false;
-  private subscription: Subscription;
+  private subscription!: Subscription;
   private _dataSource: PurchaseOrderDetails = <PurchaseOrderDetails>{};
-  private _discountPercentage: number;
+  private _discountPercentage!: number;
+  private isTaxIncludedInTotalBillAmount: boolean = false;
   constructor(
     private medicineMasterService: MedicineMasterService,
     private drugDosageService: DrugDosageService,
@@ -138,6 +139,22 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
       )
       .subscribe(poDetail => this.closeEdit.emit({ closeOnEdit: true, purchaseOrderDetails: poDetail }));
   }
+  onIsTaxIncludedChange($event: any) {
+    this.isTaxIncludedInTotalBillAmount = $event?.target?.checked;
+  }
+  calculateTaxFromTotalAmount(data: PurchaseOrderDetails) {
+    if (!data) {
+      return;
+    }
+    const quantity = this.formGroup.controls?.quantity?.value || 0;
+    const taxValue = data?.unitprice * quantity;
+    let cgstPercentageValue = data?.gstPercent / 100;
+    let sgstPercentageValue = data?.gstValue / 100;
+    if (cgstPercentageValue === 0 && sgstPercentageValue === 0) {
+      return 0;
+    }
+    return taxValue - cgstPercentageValue - sgstPercentageValue;
+  }
   private savePoDetails(data: PurchaseOrderDetails) {
     return this.purchaseOrderService.saveDetail(data);
   }
@@ -182,7 +199,7 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
   }
   private updateGstAndTotal() {
     const totalPrice = this.formGroup.controls?.totalPrice?.value;
-    //SCGST
+    //CGST
     const cGstPercent = this.formGroup.controls?.gstPercent?.value;
     //SGST
     const sGstPercent = this.formGroup.controls?.gstValue?.value;
@@ -191,7 +208,7 @@ export class PurchaseOrderDetailsEntryComponent implements OnInit, OnDestroy {
     }
     let cgstValue, sgstValue;
 
-    if (cGstPercent > 0 || sGstPercent > 0) {
+    if (!this.isTaxIncludedInTotalBillAmount && (cGstPercent > 0 || sGstPercent > 0)) {
       let cgstPercentageValue = cGstPercent / 100;
       let sgstPercentageValue = sGstPercent / 100;
       cgstValue = totalPrice * cgstPercentageValue;

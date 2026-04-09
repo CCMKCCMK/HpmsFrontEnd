@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, LOCALE_ID, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { PurchaseOrderPayment } from '../model/purchase-order-payment.model';
 import { PurchaseOrderPaymentService } from '../service/purchase-order-payment.service';
@@ -8,6 +8,7 @@ import { PoPaymentPrintHelperService } from '../service/po-payment.print.service
 import { VendorDetails } from 'app-hpms/app-purchase-order/vendor-management/model/vendor-details.model';
 import { PurchaseOrderMaster } from 'app-hpms/app-purchase-order/purchase-order-list/model/purchase-order-master.model';
 import { PrintAction } from '@reusables/printables/constants/print-action';
+import { formatNumber } from '@angular/common';
 
 @Component({
   selector: 'hpms-edit-po-payment',
@@ -32,6 +33,7 @@ export class EditPoPaymentComponent implements OnInit {
   private _allowCamera = false;
   formGroup: UntypedFormGroup;
   constructor(
+    @Inject(LOCALE_ID) public locale: string,
     private purchaseOrderPaymentService: PurchaseOrderPaymentService,
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private poPaymentPrintHelperService: PoPaymentPrintHelperService
@@ -68,9 +70,10 @@ export class EditPoPaymentComponent implements OnInit {
     const paidBalance = parseFloat(paidAmount) - amount;
     const discountText = this.discountAmount > 0 ? ' With Discount Rupees :' + this.discountAmount : '';
     return paidBalance < 0
-      ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance)) + discountText
-      : 'Remaining balance : ' + Math.round(paidBalance);
+      ? 'Remaining amount to be paid : ' + formatNumber(Math.round(Math.abs(paidBalance)), this.locale, '1.2-2') + discountText
+      : 'Remaining balance : ' + formatNumber(Math.round(paidBalance), this.locale, '1.2-2');
   }
+
   getErrorMessage() {
     return HpmsGlobalConstant.requiredAlert;
   }

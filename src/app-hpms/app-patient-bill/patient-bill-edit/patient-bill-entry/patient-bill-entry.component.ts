@@ -1,11 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, LOCALE_ID, Output } from '@angular/core';
+import { formatNumber } from '@angular/common';
 import { UntypedFormGroup } from '@angular/forms';
 import { HpmsFormBuilderService } from '@reusables/form-builder.service';
 import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
 import { BillEntityType } from 'app-hpms/app-billing/view-bill-entity-type-config/bill-entity-type-config/model/billEntityType';
 import { PatientIntrimBill } from 'app-hpms/app-patient-bill/model/patient-intrim-bill.model';
 import { PatientIntrimBillService } from 'app-hpms/app-patient-bill/services/patient-intrim-bill.service';
-import { BaseTaxCalculatorService } from 'app-hpms/commons/services/base-tax-calculator.service';
 
 @Component({
   selector: 'hpms-patient-bill-entry',
@@ -24,17 +24,17 @@ export class PatientBillEntryComponent {
     this.initilizeForm();
   }
   @Output() closeOnEdit = new EventEmitter();
-  formGroup: UntypedFormGroup;
-  selectedBillEntityType: BillEntityType;
-  defaultSelectedEntityType: number;
+  formGroup!: UntypedFormGroup;
+  selectedBillEntityType!: BillEntityType;
+  defaultSelectedEntityType!: number;
   private _billEntityTypes: BillEntityType[] = [];
-  private _dataSource: PatientIntrimBill;
+  private _dataSource!: PatientIntrimBill;
   private _loadForm = false;
   constructor(
+    @Inject(LOCALE_ID) public locale: string,
     private hpmsFormBuilderService: HpmsFormBuilderService,
     private dateFieldHelperService: DateFieldHelperService,
-    private patientIntrimBillService: PatientIntrimBillService,
-    private baseTaxCalculatorService: BaseTaxCalculatorService
+    private patientIntrimBillService: PatientIntrimBillService
   ) {}
   onSubmit(data: PatientIntrimBill) {
     if (this.dataSource?.pbid > 0) {
@@ -77,11 +77,11 @@ export class PatientBillEntryComponent {
     const paidAmount = this.formGroup.controls['paidAmount']?.value;
     const paidBalance = parseFloat(paidAmount) - parseFloat(amount);
     if (isNaN(paidBalance)) {
-      return 'Remaining amount to be paid : ' + amount;
+      return 'Remaining amount to be paid : ' + formatNumber(amount, this.locale, '1.2-2');
     }
     return paidBalance < 0
-      ? 'Remaining amount to be paid : ' + Math.round(Math.abs(paidBalance))
-      : 'Remaining balance : ' + Math.round(paidBalance);
+      ? 'Remaining amount to be paid : ' + formatNumber(Math.round(Math.abs(paidBalance)), this.locale, '1.2-2')
+      : 'Remaining balance : ' + formatNumber(Math.round(paidBalance), this.locale, '1.2-2');
   }
   get loadForm(): boolean {
     return this._loadForm;

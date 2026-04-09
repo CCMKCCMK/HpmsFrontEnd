@@ -11,7 +11,7 @@
                   <div class="clr-row">
                     <div class="clr-col-md-12">
                       <button *ngIf="billTotal > 0" class="btn btn-info-outline" type="button">
-                        Grand Total :{{ billTotal | number : '1.2-2' }}
+                        Grand Total :{{ billTotal | number: '1.2-2' }}
                       </button>
                       <button
                         type="button"
@@ -206,17 +206,17 @@
                               {{ item?.value['discountAmount'] }}
                             </td>
                             <td class="details-input-column-one">
-                              {{ item?.value['taxAmount'] }}
+                              {{ item?.value['taxAmount'] | number: '1.2' }}
                             </td>
                             <td class="details-input-column-one">
-                              {{ getTotalAmount(item) | number : '1.2-2' }}
+                              {{ getTotalAmount(item) | number: '1.2-2' }}
                             </td>
                           </tr>
                           <tr *ngIf="billTotal > 0">
                             <td colspan="5">
                               <div class="pull-right">
                                 <strong>Bill Total:</strong>
-                                {{ billTotal | number : '1.2-2' }}
+                                {{ billTotal | number: '1.2' }}
                               </div>
                             </td>
                           </tr>

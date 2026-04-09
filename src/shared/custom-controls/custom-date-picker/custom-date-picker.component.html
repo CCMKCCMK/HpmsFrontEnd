@@ -1,12 +1,32 @@
 <ng-container class="clr-row">
   <ng-container class="clr-col-md-12">
+    <!-- Visible IST display input — clicking opens the calendar -->
     <input
-      #dateTimeInput
+      #visibleInput
+      [value]="displayIstDate"
+      [placeholder]="placeholder || 'DD/MM/YYYY'"
+      [disabled]="disableDate"
       [owlDateTimeTrigger]="customDatePicker"
-      [(ngModel)]="selectedDate"
-      [owlDateTime]="customDatePicker"
-      (dateTimeChange)="inputChange()"
+      readonly
     />
-    <owl-date-time #customDatePicker [pickerType]="'calendar'" [pickerMode]="'popup'"></owl-date-time>
+
+    <!-- Hidden picker input — owns ngModel and dateTimeChange -->
+    <input
+      #hiddenInput
+      [ngModel]="_internalDate"
+      [owlDateTime]="customDatePicker"
+      [min]="min"
+      [max]="max"
+      [disabled]="disableDate"
+      (dateTimeChange)="onDateTimeChange($event)"
+      style="width: 0; height: 0; opacity: 0; position: absolute; pointer-events: none"
+    />
+
+    <owl-date-time
+      #customDatePicker
+      [pickerType]="'calendar'"
+      [pickerMode]="'popup'"
+      (afterPickerOpen)="repositionPicker()"
+    ></owl-date-time>
   </ng-container>
 </ng-container>

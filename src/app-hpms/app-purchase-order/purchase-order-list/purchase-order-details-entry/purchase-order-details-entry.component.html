@@ -185,6 +185,16 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-4">
+      <label>Is Tax Included in Bill Amount</label>
+    </div>
+    <div class="clr-col-md-6">
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle name="isTaxIncluded`" formControlName="isTaxIncluded" (change)="onIsTaxIncludedChange($event)" />
+      </clr-toggle-wrapper>
+    </div>
+  </div>
+  <div class="clr-row">
+    <div class="clr-col-md-4">
       <label>CGST (%)</label>
     </div>
     <div class="clr-col-md-6">

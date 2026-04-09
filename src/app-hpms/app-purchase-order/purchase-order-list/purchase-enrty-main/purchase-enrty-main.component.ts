@@ -97,6 +97,9 @@ export class PurchaseEnrtyMainComponent implements OnInit {
     const total = data?.unitprice * this._poMaster.totalquantity;
     let cgstPercentageValue = data?.gstPercent / 100;
     let sgstPercentageValue = data?.gstValue / 100;
+    if (cgstPercentageValue === 0 && sgstPercentageValue === 0) {
+      return 0;
+    }
     return total - cgstPercentageValue - sgstPercentageValue;
   }
   private addItem(data: PurchaseOrderDetails) {
