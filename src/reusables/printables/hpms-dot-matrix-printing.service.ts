@@ -7,6 +7,11 @@ import * as qz from 'qz-tray';
 export class HpmsDotMatrixPrintingService {
   private _printData: PrintData;
   private PAGE_WIDTH = 42; // Standard 3-inch or narrow carriage width. Adjust to 80 if on continuous wide-page sheets.
+  // If you are using a standard-size TVS printer (like MSP 240/250): Keep the private PAGE_WIDTH = 42;
+  //  variable in the code. It balances columns safely.
+
+  //  If you are using a compact TVS POS receipt printer (like the RP-45 Shoppe): The paper roll is slightly narrower.
+  //  You might want to adjust private PAGE_WIDTH = 40; inside the HpmsDotMatrixPrintingService to make sure your right-aligned totals don't accidentally overflow to a new line.
 
   // ESC/P Commands
   private ESC = '\x1B';

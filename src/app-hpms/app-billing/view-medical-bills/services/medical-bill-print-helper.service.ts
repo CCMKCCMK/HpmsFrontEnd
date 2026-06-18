@@ -94,11 +94,11 @@ export class MedicalBillPrintHelperService {
     this.mapDetailRows();
     this.mapDetails();
     if (useDotMatrix) {
-      // Process unified PrintData structural model into text commands
+    // Process unified PrintData structural model into text commands
       this.hpmsDotMatrixPrintingService.defineDocument(this.printData);
       this.hpmsDotMatrixPrintingService.print(this.action, 'Epson-LQ-310');
       // Just change the name to your local TVS printer driver string
-      this.hpmsDotMatrixPrintingService.print(this.action, 'TVS MSP 240 Star');
+      //this.hpmsDotMatrixPrintingService.print(this.action, 'TVS MSP 240 Star');
       // Just change the name to your local TVS printer driver string
       // this.hpmsDotMatrixPrintingService.print(this.action, 'TVS MSP 240 Star');
     } else {
