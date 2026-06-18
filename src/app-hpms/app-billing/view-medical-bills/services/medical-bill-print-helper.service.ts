@@ -16,6 +16,7 @@ import { tap, map } from 'rxjs/operators';
 import { MedicalBilling } from '../model/medical-billing';
 import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
 import { ThermalPrintBillDetails } from '@reusables/thermal-printing/model/thermal-print-line';
+import { HpmsDotMatrixPrintingService } from '@reusables/printables/hpms-dot-matrix-printing.service';
 
 @Injectable({ providedIn: 'root' })
 export class MedicalBillPrintHelperService {
@@ -23,6 +24,7 @@ export class MedicalBillPrintHelperService {
   private action: PrintAction;
   private data: MedicalBilling;
   constructor(
+    private hpmsDotMatrixPrintingService: HpmsDotMatrixPrintingService,
     private hpmsInvoicePrintingService: HpmsInvoicePrintingService,
     private pharmacyManagementService: PharmacyManagementService,
     private dateFieldHelperService: DateFieldHelperService,
@@ -84,15 +86,22 @@ export class MedicalBillPrintHelperService {
       this.printData.header.contact = header?.phone;
       this.printData.header.email = header?.email;
       this.printData.header.gst = 'GST # :' + header?.gst;
-      this.mapToPrinterModel();
+      this.mapToPrinterModel(false);
     });
   }
-  private mapToPrinterModel() {
+  private mapToPrinterModel(useDotMatrix: boolean) {
     this.mapHeaderRows();
     this.mapDetailRows();
     this.mapDetails();
-    this.hpmsInvoicePrintingService.defineDocument(this.printData);
-    this.hpmsInvoicePrintingService.print(this.action, `medical_invoice_${this.data?.billId}_${this.data?.billName}.pdf`);
+    if (useDotMatrix) {
+      // Process unified PrintData structural model into text commands
+      this.hpmsDotMatrixPrintingService.defineDocument(this.printData);
+      this.hpmsDotMatrixPrintingService.print(this.action, 'Epson-LQ-310');
+    } else {
+      // Default fallback to standard original pdfmake pipeline
+      this.hpmsInvoicePrintingService.defineDocument(this.printData);
+      this.hpmsInvoicePrintingService.print(this.action, `medical_invoice_${this.data?.billId}_${this.data?.billName}.pdf`);
+    }
   }
   private mapHeaderRows() {
     const headerRows: PrintColumn[] = [

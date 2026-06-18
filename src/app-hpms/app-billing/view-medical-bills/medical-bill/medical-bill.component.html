@@ -9,39 +9,49 @@
               <div class="clr-row">
                 <div class="clr-col-md-4 verticle-line-border-right">
                   <div class="clr-row">
-                    <div class="clr-col-md-12">
-                      <button *ngIf="billTotal > 0" class="btn btn-info-outline" type="button">
+                    <div class="clr-col-md-6">
+                      <button *ngIf="billTotal > 0" class="btn btn-sm btn-info-outline" type="button">
                         Grand Total :{{ billTotal | number: '1.2-2' }}
                       </button>
+                    </div>
+                    <div class="clr-col-md-3">
+                      <button type="submit" class="btn btn-sm btn-primary-outline" [disabled]="allowSave">
+                        <clr-icon shape="floppy"></clr-icon> Save
+                      </button>
+                    </div>
+                    <div class="clr-col-md-3">
                       <button
                         type="button"
                         *ngIf="editItem && editItem.billId > 0"
-                        class="btn btn-info-outline pull-right"
+                        class="btn btn-sm btn-info-outline"
                         (click)="onPrint(2)"
                       >
                         <clr-icon shape="printer"></clr-icon>
                         Print
                       </button>
+                    </div>
+                  </div>
+                  <div class="clr-row">
+                    <div class="clr-col-md-6">
                       <button
                         type="button"
                         *ngIf="editItem && editItem.billId > 0"
-                        class="btn btn-info-outline pull-right"
+                        class="btn btn-sm btn-info-outline"
                         (click)="onThermalPrint()"
                       >
                         <clr-icon shape="copy"></clr-icon>
                         Thermal Print
                       </button>
+                    </div>
+                    <div class="clr-col-md-6">
                       <button
                         type="button"
                         *ngIf="editItem && editItem.billId > 0"
-                        class="btn btn-info-outline pull-right"
+                        class="btn btn-sm btn-info-outline"
                         (click)="onPrint(0)"
                       >
                         <clr-icon shape="download"></clr-icon>
                         Download
-                      </button>
-                      <button type="submit" class="btn btn-primary-outline pull-right" [disabled]="allowSave">
-                        <clr-icon shape="floppy"></clr-icon> Save
                       </button>
                     </div>
                   </div>

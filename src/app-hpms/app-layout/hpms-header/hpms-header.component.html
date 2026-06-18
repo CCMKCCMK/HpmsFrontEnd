@@ -1,4 +1,7 @@
 <clr-header class="header header-6">
+  <button type="button" class="header-hamburger-trigger" aria-label="Open side navigation">
+    <span></span>
+  </button>
   <div class="branding">
     <div class="nav-link">
       <span class="title" title="Modern Hospital & Patient Management">Modern Hospital & Patient Management</span>
@@ -7,7 +10,8 @@
   <div class="header-nav" [clr-nav-level]="1">
     <div
       *ngFor="let menuItem of menuItems"
-      class="nav-link nav-text url-identity {{ menuItem.path === activeMenuPath ? 'active' : '' }}"
+      class="nav-link nav-text url-identity"
+      [class.active]="menuItem.path === activeMenuPath"
       (click)="onMenuClick(menuItem.path)"
       title="{{ menuItem.title }}"
     >
@@ -15,6 +19,9 @@
     </div>
   </div>
 
+  <button type="button" class="header-overflow-trigger" aria-label="Open overflow menu">
+    <span></span>
+  </button>
   <div class="app-autocomplete" [clr-nav-level]="2">
     <hpms-autocomplete
       [autoCompletePosition]="'fixed'"
