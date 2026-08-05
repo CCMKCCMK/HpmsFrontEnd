@@ -1,101 +1,108 @@
-<br />
-<div class="clr-row">
-  <div class="clr-col-md-2">
-    <strong>Total :</strong>
-  </div>
-  <div class="clr-col-md-2">
-    <strong>{{ subTotal | number : '1.2-2' }}</strong>
-  </div>
-  <div class="clr-col-md-8" *ngIf="enableEdit">
-    <button type="button" class="btn btn-primary-outline pull-right action-add-button" (click)="addItem()">
-      <clr-icon shape="plus"></clr-icon> Add
-    </button>
-    <button
-      type="button"
-      *ngIf="hasItemsforDownload"
-      class="btn btn-success-outline action-detail-row-button pull-right"
-      (click)="download()"
-      title="Download Patient Bills"
-    >
-      <clr-icon shape="download"></clr-icon>
-    </button>
+<div class="interactive-billing-container">
+  <div class="card panel-card">
+    <div class="card-header flex-between">
+      <div class="total-kpi-badge">
+        <span class="label">Interim Total:</span>
+        <span class="value">₹{{ subTotal | number : '1.2-2' }}</span>
+      </div>
+
+      <div class="header-actions" *ngIf="enableEdit">
+        <button
+          type="button"
+          *ngIf="hasItemsforDownload"
+          class="btn btn-outline m-0"
+          (click)="download()"
+          title="Download Patient Bills"
+        >
+          <clr-icon shape="download"></clr-icon> Download
+        </button>
+
+        <button type="button" class="btn btn-primary m-0" (click)="addItem()">
+          <clr-icon shape="plus"></clr-icon> Add Particular
+        </button>
+      </div>
+    </div>
+
+    <!-- Datagrid Table with Horizontal Scrollbar -->
+    <div class="card-block p-0">
+      <div class="table-responsive billing-table-scroll">
+        <table class="table table-compact table-hover billing-datagrid">
+          <thead>
+            <tr>
+              <th class="date-col">Date</th>
+              <th class="item-col">Item Particular</th>
+              <th class="qty-col">Quantity</th>
+              <th class="num-col">Price</th>
+              <th class="num-col" addItemByPermission>Discount Amount</th>
+              <th class="num-col">Amount</th>
+              <th class="num-col">Paid Amount</th>
+              <th class="action-col" *ngIf="enableEdit">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of patientIntrimBills; let idx = index">
+              <td class="date-col font-weight-bold">
+                {{ item.billdate }}
+              </td>
+              <td class="item-col font-weight-bold">
+                {{ item.entitytype }}
+              </td>
+              <td class="qty-col">
+                {{ item.quantity | number : '1.2-2' }}
+              </td>
+              <td class="num-col">
+                ₹{{ item.price | number : '1.2-2' }}
+              </td>
+              <td class="num-col text-muted">
+                ₹{{ item.discountAmount | number : '1.2-2' }}
+              </td>
+              <td class="num-col font-weight-bold color-primary">
+                ₹{{ item.amount | number : '1.2-2' }}
+              </td>
+              <td class="num-col text-success font-weight-bold">
+                ₹{{ item.paidAmount | number : '1.2-2' }}
+              </td>
+              <td class="action-col" *ngIf="enableEdit">
+                <div class="btn-group btn-link">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-icon btn-link"
+                    title="Edit Item"
+                    (click)="editItem(item)"
+                    addItemByPermission
+                    [routeName]="'patientIntrimReport'"
+                    [action]="'edit'"
+                  >
+                    <clr-icon shape="pencil"></clr-icon>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-icon btn-link danger-icon"
+                    title="Delete Item"
+                    (click)="deleteItem(item)"
+                    addItemByPermission
+                    [routeName]="'patientIntrimReport'"
+                    [action]="'delete'"
+                  >
+                    <clr-icon shape="trash"></clr-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot *ngIf="subTotal > 0">
+            <tr class="summary-row">
+              <td [attr.colspan]="enableEdit ? 5 : 4" class="text-right font-weight-bold">Total Interim Bill:</td>
+              <td class="num-col font-weight-bold total-highlight">₹{{ subTotal | number : '1.2-2' }}</td>
+              <td colspan="2"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
-<hr />
-<div class="clr-row">
-  <div class="clr-col-md-1">
-    <strong>Date</strong>
-  </div>
-  <div class="clr-col-md-1">
-    <strong>Item</strong>
-  </div>
-  <div class="clr-col-md-1">
-    <strong>Quantity</strong>
-  </div>
-  <div class="clr-col-md-2">
-    <strong>Price</strong>
-  </div>
-  <div class="clr-col-md-2" addItemByPermission>
-    <strong>Discount Amount</strong>
-  </div>
-  <div class="clr-col-md-1">
-    <strong>Amount</strong>
-  </div>
-  <div class="clr-col-md-1">
-    <strong>Paid Amount</strong>
-  </div>
-  <div class="clr-col-md-2" *ngIf="enableEdit">
-    <strong>Action</strong>
-  </div>
-</div>
-<hr />
-<div class="clr-row" *ngFor="let item of patientIntrimBills; let idx = index">
-  <div class="clr-col-md-1">
-    <strong> {{ item.billdate }}</strong>
-  </div>
-  <div class="clr-col-md-1">
-    <strong> {{ item.entitytype }}</strong>
-  </div>
-  <div class="clr-col-md-1">
-    {{ item.quantity | number : '1.2-2' }}
-  </div>
-  <div class="clr-col-md-2">
-    {{ item.price | number : '1.2-2' }}
-  </div>
-  <div class="clr-col-md-2">
-    {{ item.discountAmount | number : '1.2-2' }}
-  </div>
-  <div class="clr-col-md-1">
-    {{ item.amount | number : '1.2-2' }}
-  </div>
-  <div class="clr-col-md-1">
-    <strong> {{ item.paidAmount | number : '1.2-2' }}</strong>
-  </div>
-  <div class="clr-col-md-2" *ngIf="enableEdit">
-    <button
-      type="button"
-      class="btn btn-sm btn-primary-outline action-detail-row-button"
-      title="Edit Item"
-      (click)="editItem(item)"
-      addItemByPermission
-      [routeName]="'patientIntrimReport'"
-      [action]="'edit'"
-    >
-      <clr-icon shape="pencil"></clr-icon>
-    </button>
-    <button
-      type="button"
-      class="btn btn-sm btn-danger-outline action-detail-row-button"
-      title="Delete Item"
-      (click)="deleteItem(item)"
-      addItemByPermission
-      [routeName]="'patientIntrimReport'"
-      [action]="'delete'"
-    >
-      <clr-icon shape="trash"></clr-icon>
-    </button>
-  </div>
-</div>
+
 <hpms-sliding-modal
   *ngIf="displayModal"
   [modalId]="'interimBills'"

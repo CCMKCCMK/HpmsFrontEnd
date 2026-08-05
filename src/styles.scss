@@ -255,13 +255,13 @@ clr-modal {
   }
 }
 
-@media screen and (max-width: 768px) {
-  @include hideHamburgerOnMobileView();
-}
-
-@media screen and (max-width: 576px) {
-  @include hideHamburgerOnMobileView();
-}
+// Ensure hamburger and overflow trigger buttons remain accessible on mobile viewports
+// @media screen and (max-width: 768px) {
+//   @include hideHamburgerOnMobileView();
+// }
+// @media screen and (max-width: 576px) {
+//   @include hideHamburgerOnMobileView();
+// }
 
 clr-tabs {
   ul {

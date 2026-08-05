@@ -22,17 +22,14 @@ export class HpmsDotMatrixPrintingService {
   private CONDENSED_OFF = '\x12';
   private FORM_FEED = '\x0C'; // Cuts/Advances page perfectly
 
-  constructor() {}
+  constructor() { }
 
   defineDocument(data: PrintData) {
     this._printData = data;
   }
 
-  async print(action: PrintAction, printerName: string = 'Epson-LQ-310') {
-    if (action === PrintAction.download) {
-      console.warn('Download action not supported for raw dot-matrix streams.');
-      return;
-    }
+  async print(printerName: string = 'Epson-LQ-310') {
+
 
     const commands: string[] = [];
 

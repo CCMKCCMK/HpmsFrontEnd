@@ -41,6 +41,18 @@ export class HpmsHeaderComponent implements OnInit {
   ngOnInit(): void {
     this._menuItems = this.helperService.userMenus;
   }
+  toggleHamburgerMenu() {
+    const container = document.querySelector('.main-container, clr-main-container');
+    if (container) {
+      container.classList.toggle('open-hamburger-menu');
+    }
+  }
+  toggleOverflowMenu() {
+    const container = document.querySelector('.main-container, clr-main-container');
+    if (container) {
+      container.classList.toggle('open-overflow-menu');
+    }
+  }
   onMenuClick(path: string) {
     const childRoute = this.menuService.getDefaultChildRoute(path);
     this.headerNavClick.emit(path);

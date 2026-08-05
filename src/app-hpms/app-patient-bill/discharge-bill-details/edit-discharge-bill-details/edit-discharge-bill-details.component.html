@@ -1,87 +1,97 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-      <br />
+<div class="modal-form-container">
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="form-actions-header">
+      <button type="submit" class="btn btn-primary m-0">
+        <clr-icon shape="floppy"></clr-icon> Save Particulars
+      </button>
     </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Bill From Diagnosis</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input type="checkbox" name="displayBillDiagnosis" (change)="displayDiagnosis($event)" />
-    </div>
-  </div>
-  <div class="clr-row" *ngIf="disableByEntity">
-    <div class="clr-col-md-4">
-      <label>Diagnosis</label>
-    </div>
-    <div class="clr-col-md-8">
-      <hpms-app-select-search
-        [dataSource]="billEntityTypes"
-        [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }"
-        [placeHolder]="'Select Particulars'"
-        (OnSelectedItemChange)="OnSelectedEntityChange($event)"
-      >
-      </hpms-app-select-search>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Particulars</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Particulars" [readonly]="disableByEntity" type="text" formControlName="particulars" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Item Date</label>
-    </div>
-    <div class="clr-col-md-8">
-      <hpms-custom-date-picker
-        [isRequired]="true"
-        [alloWTimeStamp]="false"
-        formControlName="itemDate"
-        [placeholder]="'Item Date'"
-        [selectedDate]="dataSource.itemDate"
-        (dateChange)="itemDateChange($event)"
-      >
-      </hpms-custom-date-picker>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Quantity</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Quantity" min="1" type="number" formControlName="quantity" (keyup)="calculateAmount()" />
-    </div>
-  </div>
 
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Price</label>
+    <div class="card p-3 border-0 shadow-none">
+      <div class="clr-row align-items-center mb-2">
+        <div class="clr-col-12 clr-col-sm-5">
+          <label class="font-weight-bold">Bill From Diagnosis</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-7">
+          <input type="checkbox" class="clr-checkbox" name="displayBillDiagnosis" (change)="displayDiagnosis($event)" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2" *ngIf="disableByEntity">
+        <div class="clr-col-12 clr-col-sm-5">
+          <label class="field-label font-weight-bold">Diagnosis Particulars</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-7">
+          <hpms-app-select-search
+            [dataSource]="billEntityTypes"
+            [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }"
+            [placeHolder]="'Select Particulars'"
+            (OnSelectedItemChange)="OnSelectedEntityChange($event)"
+          >
+          </hpms-app-select-search>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-5">
+          <label class="field-label font-weight-bold">Particulars</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-7">
+          <input class="clr-input width-100" placeholder="Particulars" [readonly]="disableByEntity" type="text" formControlName="particulars" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-5">
+          <label class="field-label font-weight-bold">Item Date</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-7">
+          <hpms-custom-date-picker
+            [isRequired]="true"
+            [alloWTimeStamp]="false"
+            formControlName="itemDate"
+            [placeholder]="'Item Date'"
+            [selectedDate]="dataSource.itemDate"
+            (dateChange)="itemDateChange($event)"
+          >
+          </hpms-custom-date-picker>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-5">
+          <label class="field-label font-weight-bold">Quantity</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-7">
+          <input class="clr-input width-100" placeholder="Quantity" min="1" type="number" formControlName="quantity" (keyup)="calculateAmount()" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-5">
+          <label class="field-label font-weight-bold">Price (₹)</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-7">
+          <input class="clr-input width-100" placeholder="Price" type="number" [readonly]="disableByEntity" formControlName="rate" (keyup)="calculateAmount()" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-5">
+          <label class="field-label font-weight-bold">Discount %</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-7">
+          <input class="clr-input width-100" placeholder="Discount %" type="number" formControlName="discountPercent" (keyup)="calculateAmount()" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center subtotal-row">
+        <div class="clr-col-12 clr-col-sm-5">
+          <label class="subtotal-label">Computed Sub Total</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-7">
+          <span class="subtotal-value">₹{{ subTotal | number : '1.2-2' }}</span>
+        </div>
+      </div>
     </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Price" type="number" [readonly]="disableByEntity" formControlName="rate" (keyup)="calculateAmount()" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Discount %</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Discount %" type="number" formControlName="discountPercent" (keyup)="calculateAmount()" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Sub Total</label>
-    </div>
-    <div class="clr-col-md-8">
-      {{ subTotal | number : '1.2' }}
-    </div>
-  </div>
-</form>
+  </form>
+</div>

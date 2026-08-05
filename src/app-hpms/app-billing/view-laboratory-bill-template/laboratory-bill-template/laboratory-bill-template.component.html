@@ -1,107 +1,158 @@
-<div *ngIf="hasData">
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <div class="card">
-        <div class="card-header">Generate Laboratory Bill Template</div>
-        <div class="card-block">
-          <div class="card-text">
-            <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-              <div class="clr-row">
-                <div class="clr-col-md-12">
-                  <button type="submit" class="btn btn-primary-outline pull-right" [disabled]="allowSave">
-                    <clr-icon shape="floppy"></clr-icon> Save
-                  </button>
-                </div>
-              </div>
-              <div class="clr-row">
-                <div class="clr-col-md-6">
-                  <div>
-                    <label>Name</label>
-                    <input placeholder="Name" type="text" formControlName="templateName" />
-                    <span
-                      class="required-validation"
-                      *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched"
-                    >
-                      {{ getErrorMessage() }}
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="clr-row" *ngIf="isDetailsLoaded">
-                <br />
-                <br />
-                <div class="clr-col-md-12">
-                  <table class="table">
-                    <tbody>
-                      <td class="item-Select-column">
-                        <hpms-app-select-search
-                          [dataSource]="allTests"
-                          [optionKeys]="optionKeys"
-                          (OnSelectedItemChange)="OnSelectedTestItemChange($event)"
-                        >
-                        </hpms-app-select-search>
-                      </td>
-                      <td class="quantity-col">
-                        <div class="mrgn-bill-item-input">
-                          <input placeholder="Test Result" type="text" formControlName="testResult" (input)="calculateTestPrice()" />
-                        </div>
-                      </td>
-                      <td class="btn-remove-column">
-                        <button
-                          type="button"
-                          title="Add new Test"
-                          class="btn btn-primary-outline pull-right mrgn-bill-item-btn"
-                          (click)="addRowItem()"
-                        >
-                          <clr-icon shape="plus"></clr-icon>
-                          Add New Test
-                        </button>
-                      </td>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="clr-row" *ngIf="displayRowList">
-                <div class="clr-col-md-12">
-                  <table class="table">
-                    <thead>
-                      <tr>
-                        <th class="btn-remove-column">Action</th>
-                        <th class="item-column">Test Name</th>
-                        <th class="quantity-col">Test Result</th>
-                        <th class="details-input-column-one">Price</th>
-                      </tr>
-                    </thead>
-                    <tbody formArrayName="laboratoryBillDetailTemplates">
-                      <tr *ngFor="let item of laboratoryBillDetailTemplates.controls; let pointIndex = index" [formGroupName]="pointIndex">
-                        <td class="btn-remove-column">
-                          <button
-                            type="button"
-                            title="Remove Test"
-                            class="btn btn-icon btn-danger-outline"
-                            (click)="deleteRowItem(pointIndex)"
-                          >
-                            <clr-icon shape="times-circle"></clr-icon>
-                          </button>
-                        </td>
-                        <td class="item-column">
-                          {{ getTestNameById(item) }}
-                        </td>
-                        <td class="quantity-col">
-                          {{ item?.value['testResult'] }}
-                        </td>
-                        <td class="details-input-column-one">
-                          {{ item?.value['itemCost'] }}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </form>
+<div *ngIf="hasData" class="interactive-billing-container">
+  <div class="card invoice-header-card">
+    <div class="card-block">
+      <div class="invoice-toolbar-row">
+        <div class="invoice-title-badge">
+          <clr-icon shape="flask" class="title-icon"></clr-icon>
+          <div class="title-text">
+            <h3 class="card-title">Laboratory Bill Template</h3>
+            <span class="badge badge-info">
+              Template Designer
+            </span>
           </div>
+        </div>
+
+        <div class="invoice-actions-group">
+          <button
+            type="submit"
+            form="labTemplateForm"
+            class="btn btn-primary"
+            [disabled]="allowSave"
+          >
+            <clr-icon shape="floppy"></clr-icon> Save Template
+          </button>
         </div>
       </div>
     </div>
   </div>
+
+  <form [formGroup]="formGroup" id="labTemplateForm" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="clr-row">
+      <!-- Left Panel: Template Info -->
+      <div class="clr-col-12 clr-col-md-4">
+        <div class="card panel-card">
+          <div class="card-header">
+            <clr-icon shape="cog" class="header-icon"></clr-icon> Template Settings
+          </div>
+          <div class="card-block">
+            <div class="form-group">
+              <label required class="field-label">Template Name</label>
+              <input class="clr-input width-100" placeholder="Enter Template Name" type="text" formControlName="templateName" />
+              <span
+                class="required-validation"
+                *ngIf="!formGroup.controls['templateName'].valid && formGroup.controls['templateName'].touched"
+              >
+                {{ getErrorMessage() }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Test Insertion & Datagrid Table -->
+      <div class="clr-col-12 clr-col-md-8">
+        <!-- Quick Line Item Entry Bar -->
+        <div class="card panel-card item-entry-card" *ngIf="isDetailsLoaded">
+          <div class="card-header">
+            <clr-icon shape="plus-circle"></clr-icon> Add Test to Template
+          </div>
+          <div class="card-block">
+            <div class="inline-item-entry-row">
+              <div class="entry-field field-select">
+                <label class="field-label">Select Test Name</label>
+                <hpms-app-select-search
+                  [dataSource]="allTests"
+                  [optionKeys]="optionKeys"
+                  (OnSelectedItemChange)="OnSelectedTestItemChange($event)"
+                >
+                </hpms-app-select-search>
+              </div>
+
+              <div class="entry-field field-batch">
+                <label class="field-label">Test Result</label>
+                <input
+                  class="clr-input width-100"
+                  placeholder="Test Result"
+                  type="text"
+                  formControlName="testResult"
+                  (input)="calculateTestPrice()"
+                />
+              </div>
+
+              <div class="entry-field field-btn">
+                <label class="field-label invisible-label">Action</label>
+                <button
+                  type="button"
+                  title="Add New Test"
+                  class="btn btn-success add-btn"
+                  (click)="addRowItem()"
+                >
+                  <clr-icon shape="plus"></clr-icon> Add Test
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Items Table -->
+        <div class="card panel-card">
+          <div class="card-header flex-between">
+            <span><clr-icon shape="view-list"></clr-icon> Template Tests List</span>
+            <span class="badge badge-blue" *ngIf="displayRowList">
+              {{ laboratoryBillDetailTemplates?.controls?.length }} Test(s)
+            </span>
+          </div>
+
+          <div class="card-block p-0">
+            <!-- Datagrid Table with Horizontal Scroll -->
+            <div class="table-responsive billing-table-scroll" *ngIf="displayRowList">
+              <table class="table table-compact table-hover billing-datagrid">
+                <thead>
+                  <tr>
+                    <th class="action-col">Action</th>
+                    <th class="item-col">Test Description</th>
+                    <th class="qty-col">Test Result</th>
+                    <th class="num-col">Price</th>
+                  </tr>
+                </thead>
+                <tbody formArrayName="laboratoryBillDetailTemplates">
+                  <tr *ngFor="let item of laboratoryBillDetailTemplates.controls; let pointIndex = index" [formGroupName]="pointIndex">
+                    <td class="action-col">
+                      <button
+                        type="button"
+                        title="Remove Test"
+                        class="btn btn-sm btn-icon btn-link danger-icon"
+                        (click)="deleteRowItem(pointIndex)"
+                      >
+                        <clr-icon shape="trash"></clr-icon>
+                      </button>
+                    </td>
+
+                    <td class="item-col font-weight-bold">
+                      {{ getTestNameById(item) }}
+                    </td>
+
+                    <td class="qty-col">
+                      {{ item?.value['testResult'] }}
+                    </td>
+
+                    <td class="num-col font-weight-bold color-primary">
+                      ₹{{ item?.value['itemCost'] | number : '1.2-2' }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-bill-state" *ngIf="!displayRowList">
+              <clr-icon shape="flask" class="empty-icon"></clr-icon>
+              <p class="empty-text">No tests in this template yet.</p>
+              <span class="empty-subtext">Select tests above to build your template.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
 </div>

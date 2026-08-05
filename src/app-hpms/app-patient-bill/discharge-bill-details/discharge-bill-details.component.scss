@@ -1,0 +1,136 @@
+.interactive-billing-container {
+  padding: 0.5rem;
+
+  .panel-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+    .card-header {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+
+  .patient-info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+    color: #334155;
+  }
+
+  .total-kpi-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background: linear-gradient(135deg, #0072a3, #00364d);
+    color: #ffffff;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+
+    .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .value {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+  }
+
+  .billing-datagrid {
+    margin: 0;
+
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    td {
+      vertical-align: middle;
+      font-size: 0.85rem;
+    }
+
+    .action-col {
+      width: 4rem;
+      text-align: center;
+    }
+
+    .item-col {
+      min-width: 140px;
+    }
+
+    .date-col {
+      min-width: 110px;
+    }
+
+    .qty-col {
+      width: 5rem;
+    }
+
+    .num-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .danger-icon {
+      color: #e11d48;
+      &:hover {
+        color: #be123c;
+      }
+    }
+
+    .summary-row {
+      background: #f8fafc;
+      td {
+        border-top: 2px solid #cbd5e1;
+        font-size: 0.95rem;
+      }
+      .total-highlight {
+        color: #0072a3;
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  .billing-table-scroll {
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    max-width: 100%;
+    width: 100%;
+    margin-bottom: 0.5rem;
+
+    &::-webkit-scrollbar {
+      height: 8px;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+      &:hover {
+        background: #64748b;
+      }
+    }
+  }
+
+  .flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

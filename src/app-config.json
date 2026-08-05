@@ -1,7 +1,14 @@
 {
   "apiBaseUrl": "https://vpchpms3api.vigoanalytics.in/api/",
   "notificationHub": "hpmsHub",
-  "supportedLanguages": ["en", "ta", "te", "ml", "kn", "hi"],
+  "supportedLanguages": [
+    "en",
+    "ta",
+    "te",
+    "ml",
+    "kn",
+    "hi"
+  ],
   "defaultLanguage": "en",
   "//Vpc3Miles": "https://vpchpms3api.vigoanalytics.in/api/",
   "//vinayagaapi": "https://vpchpmsapi.vigoanalytics.in/api/",

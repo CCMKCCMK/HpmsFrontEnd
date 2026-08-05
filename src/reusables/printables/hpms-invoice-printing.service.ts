@@ -4,6 +4,7 @@ import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { PrintAction } from './constants/print-action';
 import { AppCustomSettingsService } from 'app-hpms/commons/services/app-custom-settings.service';
+import { HpmsDotMatrixPrintingService } from './hpms-dot-matrix-printing.service';
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
 @Injectable({ providedIn: 'root' })
 export class HpmsInvoicePrintingService {
@@ -14,10 +15,19 @@ export class HpmsInvoicePrintingService {
     content: [],
     styles: {}
   };
-  constructor(appCustomSettingsService: AppCustomSettingsService) {
+  constructor(private appCustomSettingsService: AppCustomSettingsService,
+    private hpmsDotMatrixPrintingService: HpmsDotMatrixPrintingService
+  ) {
     this.defaultFontSize = appCustomSettingsService?.settings?.invoiceDefaultFontSize;
   }
   defineDocument(data: PrintData) {
+    if (this.appCustomSettingsService?.settings?.onlyDotMatrixPrinting) {
+      this.hpmsDotMatrixPrintingService.defineDocument(data);
+      this.hpmsDotMatrixPrintingService.print(this.appCustomSettingsService?.settings?.dotMatrixPrinterName).then(() => {
+
+      });
+      return;
+    }
     this._printData = data;
     this.setDocumentWaterMark();
     this.setDocumentStyle();
@@ -30,6 +40,9 @@ export class HpmsInvoicePrintingService {
     this.setFooter();
   }
   print(printAction: PrintAction, fileName?: string) {
+    if (this.appCustomSettingsService?.settings?.onlyDotMatrixPrinting) {
+      return;
+    }
     if (printAction === PrintAction.download) {
       pdfMake.createPdf(this.docDefinition).download(fileName);
       return;

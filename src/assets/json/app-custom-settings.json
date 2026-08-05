@@ -8,5 +8,7 @@
   "invoiceDefaultFontSize": 8,
   "disableBatchNumberValidation": true,
   "manageStockInStore": true,
-  "enableChat": true
+  "enableChat": true,
+  "onlyDotMatrixPrinting": false,
+  "dotMatrixPrinterName": "Epson-LQ-310"
 }

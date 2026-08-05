@@ -1,80 +1,86 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" *ngIf="loadForm">
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="submit" [disabled]="allowSave" class="btn btn-primary-outline pull-right">
-        <clr-icon shape="floppy"></clr-icon> Save
+<div class="modal-form-container" *ngIf="loadForm">
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="form-actions-header">
+      <button type="submit" [disabled]="allowSave" class="btn btn-primary m-0">
+        <clr-icon shape="floppy"></clr-icon> Save Entry
       </button>
-      <br />
     </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label required>Bill Item</label>
+
+    <div class="card p-3 border-0 shadow-none">
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-4">
+          <label required class="field-label font-weight-bold">Bill Item / Particulars</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-8">
+          <hpms-app-select-search
+            [dataSource]="billEntityTypes"
+            [defaultSelectedItem]="defaultSelectedEntityType"
+            [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }"
+            [placeHolder]="'Select Particulars'"
+            (OnSelectedItemChange)="OnSelectedEntityChange($event)"
+          >
+          </hpms-app-select-search>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-4">
+          <label required class="field-label font-weight-bold">Quantity</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-8">
+          <input
+            class="clr-input width-100"
+            placeholder="Quantity"
+            min="1"
+            type="number"
+            formControlName="quantity"
+            (keyup)="calculateAmount()"
+          />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-4">
+          <label class="field-label font-weight-bold">Unit Price (₹)</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-8">
+          <input class="clr-input width-100" placeholder="Price" readonly min="1" type="number" formControlName="price" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-4">
+          <label class="field-label font-weight-bold">Discount Amount (₹)</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-8">
+          <input class="clr-input width-100" placeholder="Discount Amount" min="0" type="number" formControlName="discountAmount" (keyup)="calculateAmount()" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-4">
+          <label class="field-label font-weight-bold">Calculated Amount (₹)</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-8">
+          <input class="clr-input width-100" placeholder="Amount" readonly type="number" formControlName="amount" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-end mb-2">
+        <div class="clr-col-12 clr-col-sm-4">
+          <label class="field-label font-weight-bold">Paid Amount (₹)</label>
+        </div>
+        <div class="clr-col-12 clr-col-sm-8">
+          <input class="clr-input width-100" placeholder="Paid Amount" min="0" type="number" formControlName="paidAmount" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center balance-badge-box" *ngIf="balanceAmountText">
+        <div class="clr-col-12">
+          <clr-icon shape="info-circle"></clr-icon>
+          <span>{{ balanceAmountText }}</span>
+        </div>
+      </div>
     </div>
-    <div class="clr-col-md-8">
-      <hpms-app-select-search
-        [dataSource]="billEntityTypes"
-        [defaultSelectedItem]="defaultSelectedEntityType"
-        [optionKeys]="{ textField: 'entitytype', valueField: 'etid' }"
-        [placeHolder]="'Select Particulars'"
-        (OnSelectedItemChange)="OnSelectedEntityChange($event)"
-      >
-      </hpms-app-select-search>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label required>Quantity</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input
-        placeholder="Quantity"
-        min="1"
-        type="number"
-        formControlName="quantity"
-        style="margin-top: 0.5rem"
-        (keyup)="calculateAmount()"
-      />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Price</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Price" readonly min="1" type="number" formControlName="price" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Discount Amount</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Discount Amount" min="0" type="number" formControlName="discountAmount" (keyup)="calculateAmount()" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Amount</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Amount" readonly type="number" formControlName="amount" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Paid Amount</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Paid Amount" min="0" type="number" formControlName="paidAmount" />
-    </div>
-  </div>
-  <div class="clr-row balance-txt-color" *ngIf="balanceAmountText">
-    <div class="clr-col-md-4"></div>
-    <div class="clr-col-md-8">
-      <i
-        ><strong> {{ balanceAmountText }}</strong></i
-      >
-    </div>
-  </div>
-</form>
+  </form>
+</div>

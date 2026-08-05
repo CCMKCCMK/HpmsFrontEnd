@@ -9,4 +9,7 @@ export interface AppCustomSettings {
   disableBatchNumberValidation: boolean;
   manageStockInStore: boolean;
   enableChat: boolean;
+  onlyDotMatrixPrinting: boolean;
+  dotMatrixPrinterName: string;
+
 }

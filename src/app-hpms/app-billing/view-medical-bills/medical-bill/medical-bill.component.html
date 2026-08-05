@@ -1,248 +1,311 @@
-<div *ngIf="hasData">
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <div class="card">
-        <div class="card-header">Generate Invoice</div>
-        <div class="card-block">
-          <div class="card-text">
-            <form [formGroup]="formGroup" class="invoice-scroll" (ngSubmit)="onSubmit(formGroup.value)">
-              <div class="clr-row">
-                <div class="clr-col-md-4 verticle-line-border-right">
-                  <div class="clr-row">
-                    <div class="clr-col-md-6">
-                      <button *ngIf="billTotal > 0" class="btn btn-sm btn-info-outline" type="button">
-                        Grand Total :{{ billTotal | number: '1.2-2' }}
-                      </button>
-                    </div>
-                    <div class="clr-col-md-3">
-                      <button type="submit" class="btn btn-sm btn-primary-outline" [disabled]="allowSave">
-                        <clr-icon shape="floppy"></clr-icon> Save
-                      </button>
-                    </div>
-                    <div class="clr-col-md-3">
-                      <button
-                        type="button"
-                        *ngIf="editItem && editItem.billId > 0"
-                        class="btn btn-sm btn-info-outline"
-                        (click)="onPrint(2)"
-                      >
-                        <clr-icon shape="printer"></clr-icon>
-                        Print
-                      </button>
-                    </div>
-                  </div>
-                  <div class="clr-row">
-                    <div class="clr-col-md-6">
-                      <button
-                        type="button"
-                        *ngIf="editItem && editItem.billId > 0"
-                        class="btn btn-sm btn-info-outline"
-                        (click)="onThermalPrint()"
-                      >
-                        <clr-icon shape="copy"></clr-icon>
-                        Thermal Print
-                      </button>
-                    </div>
-                    <div class="clr-col-md-6">
-                      <button
-                        type="button"
-                        *ngIf="editItem && editItem.billId > 0"
-                        class="btn btn-sm btn-info-outline"
-                        (click)="onPrint(0)"
-                      >
-                        <clr-icon shape="download"></clr-icon>
-                        Download
-                      </button>
-                    </div>
-                  </div>
-                  <div class="clr-row">
-                    <div class="clr-col-md-12">
-                      <label required>Prescribed Doctor</label>
-                      <select
-                        name="prescribedDoctor"
-                        [(ngModel)]="selectedDoctorValue"
-                        formControlName="prescribedDoctor"
-                        (change)="onSelectedDoctorChange()"
-                      >
-                        <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
-                      </select>
-                      <span
-                        class="required-validation"
-                        *ngIf="!formGroup.controls['prescribedDoctor'].valid && formGroup.controls['prescribedDoctor'].touched"
-                      >
-                        {{ getErrorMessage() }}
-                      </span>
-                    </div>
-                  </div>
-                  <div class="clr-row">
-                    <div class="clr-col-md-6">
-                      <label required>Name</label>
-                      <input placeholder="Name" type="text" formControlName="billName" />
-                      <span
-                        class="required-validation"
-                        *ngIf="!formGroup.controls['billName'].valid && formGroup.controls['billName'].touched"
-                      >
-                        {{ getErrorMessage() }}
-                      </span>
-                    </div>
-                    <div class="clr-col-md-6">
-                      <label required>Contact</label>
-                      <input placeholder="Please enter valid 10 digit mobile number" type="text" formControlName="contact" />
-                      <span
-                        class="required-validation"
-                        *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched"
-                      >
-                        {{ getErrorMessage() }}
-                      </span>
-                    </div>
-                  </div>
-                  <div class="clr-row">
-                    <div class="clr-col-md-6">
-                      <label required>Paid Amount</label>
-                      <input placeholder="Paid Amount" type="text" formControlName="paidAmount" />
-                      <span
-                        class="required-validation"
-                        *ngIf="!formGroup.controls['paidAmount'].valid && formGroup.controls['paidAmount'].touched"
-                      >
-                        {{ getErrorMessage() }}
-                      </span>
-                      <i *ngIf="balanceAmountText" class="balance-amount-txt"
-                        ><strong> {{ balanceAmountText }}</strong></i
-                      >
-                    </div>
-                    <div class="clr-col-md-6">
-                      <label>Discount Percentage</label>
-                      <input placeholder="Discount %" type="number" formControlName="discounPercentage" />
-                    </div>
-                  </div>
-                </div>
-                <div class="clr-col-md-8">
-                  <div class="clr-row" *ngIf="isDetailsLoaded">
-                    <br />
-                    <div class="clr-col-md-12">
-                      <table class="table table-noborder">
-                        <thead>
-                          <tr>
-                            <th class="item-Select-column">Item Name</th>
-                            <th class="quantity-col">Batch No</th>
-                            <th class="quantity-col">Quantity</th>
-                            <th class="btn-remove-column">Action</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td class="item-Select-column">
-                              <hpms-app-select-search
-                                [dataSource]="allDrugs"
-                                [optionKeys]="optionKeys"
-                                (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
-                              >
-                              </hpms-app-select-search>
-                            </td>
-                            <td class="quantity-col">
-                              <div class="mrgn-bill-item-input">
-                                <input
-                                  placeholder="Batch Number"
-                                  type="text"
-                                  [(ngModel)]="batchNumber"
-                                  [ngModelOptions]="{ standalone: true }"
-                                />
-                              </div>
-                            </td>
-                            <td class="quantity-col">
-                              <div class="mrgn-bill-item-input">
-                                <input
-                                  placeholder="Quantity"
-                                  type="number"
-                                  (input)="calculateMedicinePrice()"
-                                  [(ngModel)]="quantity"
-                                  [ngModelOptions]="{ standalone: true }"
-                                />
-                              </div>
-                            </td>
-                            <td class="btn-remove-column">
-                              <button
-                                type="button"
-                                title="Add new Drug"
-                                class="btn btn-sm btn-icon btn-primary-outline pull-right mrgn-bill-item-btn"
-                                (click)="addRowItem()"
-                              >
-                                <clr-icon shape="plus"></clr-icon>
-                              </button>
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                  <br />
-                  <div class="clr-row" *ngIf="displayRowList">
-                    <div class="clr-col-md-12">
-                      <table class="table table-noborder" id="billDetailsTable">
-                        <thead>
-                          <tr>
-                            <th class="btn-remove-column" *ngIf="allowBillRowDelete">Action</th>
-                            <th class="item-column">Item Name</th>
-                            <th class="quantity-col">Quantity</th>
-                            <th class="quantity-col">Amount</th>
-                            <th class="details-input-column-one">Discount</th>
-                            <th class="details-input-column-one">Tax Amount</th>
-                            <th class="details-input-column-one">Total Amount</th>
-                          </tr>
-                        </thead>
-                        <tbody formArrayName="medicalBillingDetails">
-                          <tr *ngFor="let item of medicalBillingDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
-                            <td class="btn-remove-column" *ngIf="allowBillRowDelete">
-                              <button
-                                type="button"
-                                title="Remove Drug"
-                                class="btn btn-sm btn-icon btn-danger-outline"
-                                (click)="deleteRowItem(pointIndex)"
-                              >
-                                <clr-icon shape="times-circle"></clr-icon>
-                              </button>
-                            </td>
-                            <td class="item-column">
-                              {{ getMedicineNameById(item) }}
-                            </td>
-                            <td class="quantity-col">
-                              <input placeholder="Quantity" type="number" (input)="calculatePrice(pointIndex)" formControlName="quantity" />
-                            </td>
-                            <td class="details-input-column-one">
-                              {{ item?.value['itemCost'] - item?.value['discountAmount'] }}
-                            </td>
-
-                            <td class="details-input-column-one">
-                              {{ item?.value['discountAmount'] }}
-                            </td>
-                            <td class="details-input-column-one">
-                              {{ item?.value['taxAmount'] | number: '1.2' }}
-                            </td>
-                            <td class="details-input-column-one">
-                              {{ getTotalAmount(item) | number: '1.2-2' }}
-                            </td>
-                          </tr>
-                          <tr *ngIf="billTotal > 0">
-                            <td colspan="5">
-                              <div class="pull-right">
-                                <strong>Bill Total:</strong>
-                                {{ billTotal | number: '1.2' }}
-                              </div>
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </form>
+<div *ngIf="hasData" class="interactive-billing-container">
+  <!-- Invoice Top Action Bar & Header Card -->
+  <div class="card invoice-header-card">
+    <div class="card-block">
+      <div class="invoice-toolbar-row">
+        <div class="invoice-title-badge">
+          <clr-icon shape="file-group" class="title-icon"></clr-icon>
+          <div class="title-text">
+            <h3 class="card-title">Interactive Invoice & Billing</h3>
+            <span class="badge badge-info" *ngIf="editItem && editItem.billId > 0">
+              Invoice #{{ editItem.billId }}
+            </span>
+            <span class="badge badge-success" *ngIf="!editItem || !editItem.billId">
+              New Invoice
+            </span>
           </div>
+        </div>
+
+        <div class="invoice-actions-group">
+          <button
+            type="submit"
+            form="billingForm"
+            class="btn btn-primary"
+            [disabled]="allowSave"
+          >
+            <clr-icon shape="floppy"></clr-icon> Save Invoice
+          </button>
+
+          <ng-container *ngIf="editItem && editItem.billId > 0">
+            <button type="button" class="btn btn-outline" (click)="onPrint(2)">
+              <clr-icon shape="printer"></clr-icon> Print PDF
+            </button>
+
+            <button type="button" class="btn btn-outline" (click)="onThermalPrint()">
+              <clr-icon shape="bolt"></clr-icon> Thermal Print
+            </button>
+
+            <button type="button" class="btn btn-outline" (click)="onPrint(0)">
+              <clr-icon shape="download"></clr-icon> Download
+            </button>
+          </ng-container>
+        </div>
+
+        <div class="invoice-kpi-total" *ngIf="billTotal > 0">
+          <span class="kpi-label">Grand Total</span>
+          <span class="kpi-value">₹{{ billTotal | number: '1.2-2' }}</span>
         </div>
       </div>
     </div>
   </div>
-  <div class="clr-row" *ngIf="!hasData">
-    <div class="clr-col-md-9">No data found.</div>
+
+  <form [formGroup]="formGroup" id="billingForm" class="invoice-form" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="clr-row">
+      <!-- Left Panel: Customer & Settlement Metadata -->
+      <div class="clr-col-12 clr-col-md-4 clr-col-lg-4">
+        <div class="card panel-card">
+          <div class="card-header">
+            <clr-icon shape="user" class="header-icon"></clr-icon> Patient & Billing Details
+          </div>
+          <div class="card-block">
+            <div class="form-group">
+              <label required>Prescribed Doctor</label>
+              <div class="select width-100">
+                <select
+                  name="prescribedDoctor"
+                  [(ngModel)]="selectedDoctorValue"
+                  formControlName="prescribedDoctor"
+                  (change)="onSelectedDoctorChange()"
+                  class="clr-select width-100"
+                >
+                  <option *ngFor="let item of allDoctors" [ngValue]="item.name">{{ item.name }}</option>
+                </select>
+              </div>
+              <span
+                class="required-validation"
+                *ngIf="!formGroup.controls['prescribedDoctor'].valid && formGroup.controls['prescribedDoctor'].touched"
+              >
+                {{ getErrorMessage() }}
+              </span>
+            </div>
+
+            <div class="clr-row align-items-end">
+              <div class="clr-col-12 clr-col-sm-6">
+                <div class="form-group">
+                  <label required title="Patient / Billing Name" class="field-label">Patient / Billing Name</label>
+                  <input class="clr-input width-100" placeholder="Enter Name" type="text" formControlName="billName" />
+                  <span
+                    class="required-validation"
+                    *ngIf="!formGroup.controls['billName'].valid && formGroup.controls['billName'].touched"
+                  >
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="clr-col-12 clr-col-sm-6">
+                <div class="form-group">
+                  <label required title="Contact Number" class="field-label">Contact Number</label>
+                  <input class="clr-input width-100" placeholder="10 Digit Mobile" type="text" formControlName="contact" />
+                  <span
+                    class="required-validation"
+                    *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched"
+                  >
+                    {{ getErrorMessage() }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="settlement-card">
+              <div class="settlement-header">
+                <clr-icon shape="wallet"></clr-icon> Payment Settlement
+              </div>
+
+              <div class="clr-row">
+                <div class="clr-col-12 clr-col-sm-6">
+                  <div class="form-group">
+                    <label required>Paid Amount (₹)</label>
+                    <input class="clr-input width-100" placeholder="0.00" type="text" formControlName="paidAmount" />
+                    <span
+                      class="required-validation"
+                      *ngIf="!formGroup.controls['paidAmount'].valid && formGroup.controls['paidAmount'].touched"
+                    >
+                      {{ getErrorMessage() }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="clr-col-12 clr-col-sm-6">
+                  <div class="form-group">
+                    <label>Discount (%)</label>
+                    <input class="clr-input width-100" placeholder="0%" type="number" formControlName="discounPercentage" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="balance-badge-box" *ngIf="balanceAmountText">
+                <clr-icon shape="info-circle"></clr-icon>
+                <span>{{ balanceAmountText }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Interactive Line Item Entry & Invoice Datagrid -->
+      <div class="clr-col-12 clr-col-md-8 clr-col-lg-8">
+        <!-- Quick Line Item Entry Bar -->
+        <div class="card panel-card item-entry-card" *ngIf="isDetailsLoaded">
+          <div class="card-header">
+            <clr-icon shape="plus-circle"></clr-icon> Add Line Item / Medicine
+          </div>
+          <div class="card-block">
+            <div class="inline-item-entry-row">
+              <div class="entry-field field-select">
+                <label class="field-label">Select Item / Drug</label>
+                <hpms-app-select-search
+                  [dataSource]="allDrugs"
+                  [optionKeys]="optionKeys"
+                  (OnSelectedItemChange)="OnSelectedItemMedicineChange($event)"
+                >
+                </hpms-app-select-search>
+              </div>
+
+              <div class="entry-field field-batch">
+                <label class="field-label">Batch No.</label>
+                <input
+                  class="clr-input width-100"
+                  placeholder="Batch No"
+                  type="text"
+                  [(ngModel)]="batchNumber"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </div>
+
+              <div class="entry-field field-qty">
+                <label class="field-label">Qty</label>
+                <input
+                  class="clr-input width-100"
+                  placeholder="Qty"
+                  type="number"
+                  (input)="calculateMedicinePrice()"
+                  [(ngModel)]="quantity"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </div>
+
+              <div class="entry-field field-btn">
+                <label class="field-label invisible-label">Action</label>
+                <button
+                  type="button"
+                  title="Add Line Item"
+                  class="btn btn-success add-btn"
+                  (click)="addRowItem()"
+                >
+                  <clr-icon shape="plus"></clr-icon> Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoice Datagrid Table -->
+        <div class="card panel-card">
+          <div class="card-header flex-between">
+            <span><clr-icon shape="view-list"></clr-icon> Invoice Items</span>
+            <span class="badge badge-blue" *ngIf="displayRowList">
+              {{ medicalBillingDetails?.controls?.length }} Item(s)
+            </span>
+          </div>
+
+          <div class="card-block p-0">
+            <!-- Datagrid Table with Horizontal Scroll -->
+            <div class="table-responsive billing-table-scroll" *ngIf="displayRowList">
+              <table class="table table-compact table-hover billing-datagrid">
+                <thead>
+                  <tr>
+                    <th class="action-col" *ngIf="allowBillRowDelete">Action</th>
+                    <th class="item-col">Item Description</th>
+                    <th class="qty-col">Qty</th>
+                    <th class="num-col">Cost</th>
+                    <th class="num-col">Discount</th>
+                    <th class="num-col">Tax Amount</th>
+                    <th class="num-col">Total Amount</th>
+                  </tr>
+                </thead>
+                <tbody formArrayName="medicalBillingDetails">
+                  <tr *ngFor="let item of medicalBillingDetails.controls; let pointIndex = index" [formGroupName]="pointIndex">
+                    <td class="action-col" *ngIf="allowBillRowDelete">
+                      <button
+                        type="button"
+                        title="Remove Line Item"
+                        class="btn btn-sm btn-icon btn-link danger-icon"
+                        (click)="deleteRowItem(pointIndex)"
+                      >
+                        <clr-icon shape="trash"></clr-icon>
+                      </button>
+                    </td>
+
+                    <td class="item-col font-weight-bold">
+                      {{ getMedicineNameById(item) }}
+                    </td>
+
+                    <td class="qty-col">
+                      <input
+                        class="clr-input qty-input"
+                        placeholder="Qty"
+                        type="number"
+                        (input)="calculatePrice(pointIndex)"
+                        formControlName="quantity"
+                      />
+                    </td>
+
+                    <td class="num-col">
+                      ₹{{ (item?.value['itemCost'] - item?.value['discountAmount']) | number: '1.2-2' }}
+                    </td>
+
+                    <td class="num-col text-muted">
+                      ₹{{ item?.value['discountAmount'] | number: '1.2-2' }}
+                    </td>
+
+                    <td class="num-col text-muted">
+                      ₹{{ item?.value['taxAmount'] | number: '1.2-2' }}
+                    </td>
+
+                    <td class="num-col font-weight-bold color-primary">
+                      ₹{{ getTotalAmount(item) | number: '1.2-2' }}
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="summary-row" *ngIf="billTotal > 0">
+                    <td [attr.colspan]="allowBillRowDelete ? 6 : 5" class="text-right font-weight-bold">
+                      Grand Invoice Total:
+                    </td>
+                    <td class="num-col font-weight-bold total-highlight">
+                      ₹{{ billTotal | number: '1.2-2' }}
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-bill-state" *ngIf="!displayRowList">
+              <clr-icon shape="shopping-cart" class="empty-icon"></clr-icon>
+              <p class="empty-text">No items added to this invoice yet.</p>
+              <span class="empty-subtext">Use the item selection bar above to add items or medicines.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- No Data Fallback -->
+<div class="clr-row" *ngIf="!hasData">
+  <div class="clr-col-12">
+    <div class="alert alert-warning" role="alert">
+      <div class="alert-items">
+        <div class="alert-item static">
+          <div class="alert-icon-wrapper">
+            <clr-icon class="alert-icon" shape="exclamation-triangle"></clr-icon>
+          </div>
+          <span class="alert-text">No invoice or drug master data found.</span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

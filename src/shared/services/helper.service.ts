@@ -15,7 +15,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
 export class HelperService {
-  private _userName: string;
+  private _userName!: string;
 
   private topBarHiddenRoutes = ['login', 'termsAndCondition', 'privacyPolicy'];
   constructor(

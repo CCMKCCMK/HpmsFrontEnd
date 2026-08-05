@@ -1,3 +1,43 @@
-.balance-txt-color {
-  color: green;
+.modal-form-container {
+  padding: 0.5rem;
+
+  .width-100 {
+    width: 100% !important;
+  }
+
+  .form-actions-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.75rem;
+  }
+
+  .field-label {
+    font-size: 0.8rem;
+    color: #475569;
+    min-height: 1.25rem;
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+
+  .clr-input {
+    height: 1.8rem;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+  }
+
+  .balance-badge-box {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    color: #1e40af;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
 }

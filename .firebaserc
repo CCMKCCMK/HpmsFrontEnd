@@ -1,9 +1,9 @@
 {
   "projects": {
-    "default": "vpchpms",
+    "default": "app-demo-health",
     "vinayaga": "vinayahapolyclinic",
     "shyamhospital": "shyam-hospital",
-    "ushanurshinghome": "usha-nursing-home",
+    "app-demo": "app-demo-health",
     "sumeraka": "sumerakadental",
     "vpchpms": "vpchpms"
   },
