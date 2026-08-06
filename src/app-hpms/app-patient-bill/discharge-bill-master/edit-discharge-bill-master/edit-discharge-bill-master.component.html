@@ -1,112 +1,131 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save and Go Details</button>
-      <br />
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" class="po-form-container">
+  <div class="form-card mb-3">
+    <div class="form-card-header">
+      <clr-icon shape="calculator" class="header-icon"></clr-icon>
+      <span class="header-title">1. Discharge Bill Information & Insurance</span>
+    </div>
+    <div class="form-card-body">
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Bill Date</label>
+        </div>
+        <div class="clr-col-md-9">
+          <hpms-custom-date-picker
+            [isRequired]="true"
+            [alloWTimeStamp]="false"
+            formControlName="billDate"
+            [placeholder]="'Select Bill Date'"
+            [selectedDate]="this.data.billDate"
+            (dateChange)="billDateChange($event)"
+          >
+          </hpms-custom-date-picker>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Insurance Provider</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="TPA / Insurance Company Name" type="text" class="form-control" formControlName="insuranceProvider" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-start mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Provider Contact Info</label>
+        </div>
+        <div class="clr-col-md-9">
+          <textarea placeholder="Phone, Email, TPA Desk details" rows="2" class="form-control" formControlName="insuranceProviderContact"></textarea>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Policy / Claim Ref No</label>
+        </div>
+        <div class="clr-col-md-3">
+          <input placeholder="Ref #" type="text" class="form-control" formControlName="insuranceRefNumber" />
+        </div>
+        <div class="clr-col-md-3">
+          <label class="form-label">Transaction ID</label>
+        </div>
+        <div class="clr-col-md-3">
+          <input placeholder="Transaction #" type="text" class="form-control" formControlName="insuranceTransactionId" />
+        </div>
+      </div>
     </div>
   </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Bill Date</label>
+
+  <div class="form-card mb-3" *ngIf="hasBillAmount">
+    <div class="form-card-header">
+      <clr-icon shape="bank" class="header-icon"></clr-icon>
+      <span class="header-title">2. Financial Calculation Breakdown</span>
     </div>
-    <div class="clr-col-md-8">
-      <hpms-custom-date-picker
-        [isRequired]="true"
-        [alloWTimeStamp]="false"
-        formControlName="billDate"
-        [placeholder]="'Bill Date'"
-        [selectedDate]="this.data.billDate"
-        (dateChange)="billDateChange($event)"
-      >
-      </hpms-custom-date-picker>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Insurance Provider</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Insurance Provider" type="text" formControlName="insuranceProvider" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Insurance Provider Contact</label>
-    </div>
-    <div class="clr-col-md-8">
-      <textarea placeholder="Insurance Provider Contact" formControlName="insuranceProviderContact"></textarea>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Insurance Ref Number</label>
-    </div>
-    <div class="clr-col-md-8">
-      <textarea placeholder="Insurance Ref Number" formControlName="insuranceRefNumber"></textarea>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Insurance Transaction Id</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Insurance Transaction Id" type="text" formControlName="insuranceTransactionId" />
-    </div>
-  </div>
-  <div class="clr-row" *ngIf="hasBillAmount">
-    <div class="clr-col-md-4">
-      <label>Bill Amount</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Bill Amount" readonly type="number" formControlName="billAmount" />
-    </div>
-  </div>
-  <div class="clr-row" *ngIf="hasBillAmount">
-    <div class="clr-col-md-4">
-      <label>Discount %</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Discount %" type="number" formControlName="discountPercent" />
-    </div>
-  </div>
-  <div class="clr-row" *ngIf="hasBillAmount">
-    <div class="clr-col-md-4">
-      <label>Discount Amount</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Discount Amount" type="number" formControlName="discountAmount" />
+    <div class="form-card-body">
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Gross Bill Amount (₹)</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Bill Amount" readonly type="number" class="form-control readonly-input" formControlName="billAmount" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Discount (%)</label>
+        </div>
+        <div class="clr-col-md-3">
+          <input placeholder="Discount %" type="number" class="form-control" formControlName="discountPercent" />
+        </div>
+        <div class="clr-col-md-3">
+          <label class="form-label">Discount Amount (₹)</label>
+        </div>
+        <div class="clr-col-md-3">
+          <input placeholder="Discount ₹" type="number" class="form-control" formControlName="discountAmount" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Insurance Covered (₹)</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Insurance claim amount" type="number" class="form-control" formControlName="insuranceAmount" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Patient Paid Amount (₹)</label>
+        </div>
+        <div class="clr-col-md-3">
+          <input placeholder="Paid Amount" type="number" class="form-control" formControlName="paidAmount" />
+        </div>
+        <div class="clr-col-md-3">
+          <label class="form-label">Payment Ref / Receipt #</label>
+        </div>
+        <div class="clr-col-md-3">
+          <input placeholder="Transaction Ref" type="text" class="form-control" formControlName="transactionRef" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-start mb-2">
+        <div class="clr-col-md-3">
+          <label class="form-label">Billing Comments</label>
+        </div>
+        <div class="clr-col-md-9">
+          <textarea placeholder="Special discharge billing notes or concessions..." rows="2" class="form-control" formControlName="comments"></textarea>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="clr-row" *ngIf="hasBillAmount">
-    <div class="clr-col-md-4">
-      <label>Insurance Amount</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Insurance Amount" type="number" formControlName="insuranceAmount" />
-    </div>
-  </div>
-  <div class="clr-row" *ngIf="hasBillAmount">
-    <div class="clr-col-md-4">
-      <label>Paid Amount</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Paid Amount" type="number" formControlName="paidAmount" />
-    </div>
-  </div>
-  <div class="clr-row" *ngIf="hasBillAmount">
-    <div class="clr-col-md-4">
-      <label>Transaction Ref</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Transaction Ref" type="text" formControlName="transactionRef" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Comments</label>
-    </div>
-    <div class="clr-col-md-8">
-      <textarea placeholder="Comments" formControlName="comments"></textarea>
-    </div>
+
+  <div class="form-footer-actions">
+    <button type="submit" class="btn btn-primary">
+      <clr-icon shape="floppy"></clr-icon> Save & Edit Bill Details
+    </button>
   </div>
 </form>
+

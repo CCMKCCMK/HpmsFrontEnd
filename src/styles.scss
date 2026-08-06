@@ -204,7 +204,37 @@ body > div > div > div.formio-dialog-content > div.component-edit-container > di
   text-shadow: 0 13.36px 8.896px #0072a3, 0 -2px 1px #aeffb4;
   color: #0072a3;
 }
-clr-modal {
+clr-modal, .clr-modal {
+  .modal-dialog {
+    .modal-content {
+      .modal-header {
+        padding: 0 !important;
+        margin: 0 !important;
+        border-bottom: none !important;
+        background: transparent !important;
+        width: 100% !important;
+
+        .modal-title-wrapper {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          flex: 1 1 100% !important;
+          display: block !important;
+        }
+
+        .modal-title {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-sizing: border-box !important;
+        }
+      }
+    }
+  }
+
+
   .modal-body {
     > .modal-body-content {
       height: calc(54vh);
@@ -243,6 +273,8 @@ clr-modal {
     }
   }
 }
+
+
 @mixin hideHamburgerOnMobileView {
   cds-internal-close-button {
     display: none;
@@ -537,4 +569,107 @@ $white-two: #aaa;
 }
 .verticle-line-border-right {
   border-right: 2px solid #ccc;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   GLOBAL CLARITY TABS DESIGN SYSTEM
+   Applies modern glassmorphic segmented pill design to all clr-tabs across HPMS
+   ═════════════════════════════════════════════════════════════════════════════ */
+clr-tabs,
+.clr-tabs {
+  display: block;
+  width: 100%;
+
+  .nav,
+  ul.nav-tabs {
+    display: flex !important;
+    align-items: center !important;
+    background: #f1f5f9 !important;
+    padding: 4px !important;
+    border-radius: 14px !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03) !important;
+    gap: 6px !important;
+    margin-bottom: 1rem !important;
+    list-style: none !important;
+
+    &::after {
+      display: none !important;
+    }
+
+    .nav-item,
+    li.nav-item {
+      border: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+
+      .nav-link,
+      button[clrTabLink] {
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 0.45rem 0.95rem !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        color: #64748b !important;
+        background: transparent !important;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.45rem !important;
+        height: auto !important;
+        min-height: 2.1rem !important;
+
+        clr-icon {
+          width: 15px !important;
+          height: 15px !important;
+          fill: currentColor !important;
+          transition: transform 0.2s ease !important;
+        }
+
+        &:hover {
+          color: #0f4c81 !important;
+          background: rgba(255, 255, 255, 0.8) !important;
+
+          clr-icon {
+            transform: scale(1.1);
+          }
+        }
+
+        &.active {
+          background: linear-gradient(135deg, #0f4c81 0%, #1e73be 100%) !important;
+          color: #ffffff !important;
+          box-shadow: 0 4px 12px rgba(15, 76, 129, 0.22) !important;
+
+          clr-icon {
+            fill: #ffffff !important;
+          }
+
+          &::before,
+          &::after {
+            display: none !important;
+          }
+        }
+      }
+    }
+  }
+
+  .tab-content,
+  .clr-tab-content {
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    animation: fadeInGlobalTab 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@keyframes fadeInGlobalTab {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

@@ -1,18 +1,28 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Name</label>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" class="po-form-container">
+  <div class="form-card">
+    <div class="form-card-header">
+      <clr-icon shape="box" class="header-icon"></clr-icon>
+      <span class="header-title">Inventory Category Details</span>
     </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Name" type="text" formControlName="name" />
-      <span class="required-validation" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
-        {{ getErrorMessage() }}
-      </span>
+    <div class="form-card-body">
+      <div class="clr-row align-items-center mb-2">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Category Name</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Enter inventory category name" type="text" class="form-control" formControlName="name" />
+          <div class="form-validation-msg" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+            <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-    </div>
+
+  <div class="form-footer-actions">
+    <button type="submit" class="btn btn-primary">
+      <clr-icon shape="floppy"></clr-icon> Save Category
+    </button>
   </div>
 </form>
+

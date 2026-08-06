@@ -1,111 +1,384 @@
-:host::ng-deep {
-  .header {
-    height: 2.5rem;
-    cursor: pointer !important;
+.hpms-custom-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3rem;
+  background: linear-gradient(135deg, #0f4c81 0%, #1e73be 100%);
+  box-shadow: 0 4px 14px rgba(15, 76, 129, 0.2);
+  padding: 0 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 9999 !important;
+  position: relative;
+  overflow: visible;
+
+
+  /* Left Side: Hamburger, Branding & Modules Dropdown */
+  .header-left-group {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    overflow: visible;
+    gap: 0.75rem;
+    flex-shrink: 0;
 
-    .header-nav {
+    .header-hamburger-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      padding: 0.35rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+
+      clr-icon {
+        width: 18px;
+        height: 18px;
+        fill: #ffffff;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+    }
+
+    .header-branding {
       display: flex;
       align-items: center;
-      flex-shrink: 1;
-      overflow-x: auto;
-      overflow-y: hidden;
-      max-width: 100%;
+      gap: 0.45rem;
+      cursor: pointer;
+      user-select: none;
 
-      .nav-link {
-        height: 2.5rem;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-        font-size: 0.56rem;
+      .brand-logo-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+
+        clr-icon {
+          width: 16px;
+          height: 16px;
+          fill: #ffffff;
+        }
+      }
+
+      .brand-text {
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        color: #ffffff;
         white-space: nowrap;
-        &:hover {
-          background-color: rgba(255, 255, 255, 0.15);
+
+        @media (max-width: 640px) {
+          display: none;
         }
       }
     }
-    .branding,
-    .header-actions {
-      height: 2.5rem;
+
+    .all-modules-dropdown {
+      .modules-trigger-btn {
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+        border-radius: 6px;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        clr-icon {
+          width: 14px;
+          height: 14px;
+          fill: #ffffff;
+        }
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.3);
+          transform: translateY(-1px);
+        }
+      }
+    }
+
+    /* Selected Module Breadcrumb Display Bar */
+    .header-breadcrumb-bar {
       display: flex;
       align-items: center;
-      flex-shrink: 0;
-    }
-
-    .app-autocomplete {
-      flex: 0 1 240px;
-      margin: 0 0.5rem;
-      min-width: 100px;
-    }
-  }
-
-  .branding {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-    .title {
-      font-size: 0.56rem;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 0.2rem 0.65rem;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
       white-space: nowrap;
-    }
-  }
+      margin-left: 0.35rem;
 
-  /* Responsive Breakpoints */
-  @media screen and (max-width: 992px) {
-    .header {
-      .branding .title {
-        font-size: 0.52rem;
-      }
-      .header-nav .nav-link {
-        font-size: 0.5rem;
-        padding-left: 0.3rem;
-        padding-right: 0.3rem;
-      }
-      .app-autocomplete {
-        flex: 0 1 160px;
-      }
-    }
-  }
+      .breadcrumb-item-group {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
 
-  @media screen and (max-width: 768px) {
-    .header {
-      .branding {
-        padding-left: 0.2rem;
-        padding-right: 0.2rem;
-        .title {
-          max-width: 140px;
-          overflow: hidden;
-          text-overflow: ellipsis;
+        .breadcrumb-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+          color: rgba(255, 255, 255, 0.88);
+          cursor: pointer;
+          transition: all 0.2s ease;
+          border-radius: 12px;
+          padding: 0.1rem 0.45rem;
+
+          &:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.22);
+          }
+
+          &.active-crumb {
+            color: #ffffff;
+            font-weight: 700;
+            cursor: default;
+            background: rgba(255, 255, 255, 0.25);
+          }
+
+          .crumb-icon {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+          }
+
+          .crumb-label {
+            font-size: 0.75rem;
+          }
+        }
+
+        .breadcrumb-slash {
+          color: rgba(255, 255, 255, 0.55);
+          font-weight: 400;
+          font-size: 0.72rem;
         }
       }
-      .app-autocomplete {
-        flex: 0 1 120px;
-        margin: 0 0.2rem;
-      }
-    }
-  }
 
-  @media screen and (max-width: 576px) {
-    .header {
-      .branding .title {
+      @media (max-width: 840px) {
         display: none;
       }
-      .app-autocomplete {
-        flex: 1 1 auto;
-        min-width: 80px;
+    }
+  }
+
+  /* Center Search Autocomplete Bar */
+  .header-center-search {
+    flex: 0 1 380px;
+    margin: 0 1rem;
+
+    input {
+      border-bottom: none !important;
+      border-bottom-width: 0 !important;
+      background-image: none !important;
+      box-shadow: none !important;
+    }
+
+    @media (max-width: 768px) {
+      flex: 1 1 auto;
+      margin: 0 0.5rem;
+    }
+  }
+
+
+  /* Right Side: User Profile */
+  .header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+
+    .header-user-actions {
+      .user-avatar-btn {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 20px;
+        padding: 0.25rem 0.6rem 0.25rem 0.3rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        .avatar-badge {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 26px;
+          height: 26px;
+          background: #ffffff;
+          border-radius: 50%;
+
+          clr-icon {
+            width: 15px;
+            height: 15px;
+            fill: #0f4c81;
+          }
+        }
+
+        .user-display-name {
+          font-size: 0.82rem;
+          font-weight: 600;
+          color: #ffffff;
+          max-width: 120px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+
+          @media (max-width: 640px) {
+            display: none;
+          }
+        }
+
+        .dropdown-chevron {
+          width: 12px;
+          height: 12px;
+          fill: rgba(255, 255, 255, 0.8);
+        }
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.28);
+        }
       }
     }
   }
 }
-.header-icon-color {
-  color: #666 !important;
+
+
+/* Modules Dropdown Custom Styling */
+::ng-deep .custom-modules-menu {
+  z-index: 10005 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 30px rgba(15, 76, 129, 0.25) !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 0.5rem 0 !important;
+  min-width: 240px !important;
+  max-height: 400px !important;
+  overflow-y: auto !important;
+  position: absolute !important;
+
+  .modules-menu-title {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0f4c81;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #f8fafc;
+  }
+
+  .module-menu-item {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.85rem !important;
+    color: #334155 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+
+    clr-icon {
+      width: 14px;
+      height: 14px;
+      fill: #94a3b8;
+    }
+
+    &:hover {
+      background-color: #f0f7ff !important;
+      color: #0f4c81 !important;
+
+      clr-icon {
+        fill: #0f4c81;
+      }
+    }
+
+    &.active {
+      font-weight: 700 !important;
+      color: #0f4c81 !important;
+      background-color: #e0f2fe !important;
+
+      clr-icon {
+        fill: #0f4c81;
+      }
+    }
+  }
 }
-.header-nav-link-mrgn {
-  margin-left: 0.2rem;
+
+
+/* User Profile Dropdown Styling */
+::ng-deep .custom-user-dropdown {
+  z-index: 10005 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(15, 76, 129, 0.22) !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 0.5rem 0 !important;
+  min-width: 210px !important;
+  position: absolute !important;
+
+  .dropdown-user-info {
+    padding: 0.65rem 1rem;
+    background: #f8fafc;
+
+    .name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0f4c81;
+    }
+
+    .role {
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+  }
+
+  .dropdown-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 0.35rem 0;
+  }
+
+  [clrDropdownItem] {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.85rem !important;
+    color: #334155 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+
+    clr-icon {
+      width: 16px;
+      height: 16px;
+      fill: #0f4c81;
+    }
+
+    &:hover {
+      background-color: #f0f7ff !important;
+      color: #0f4c81 !important;
+    }
+
+    &.logout-link {
+      color: #e11d48 !important;
+
+      clr-icon {
+        fill: #e11d48 !important;
+      }
+
+      &:hover {
+        background-color: #fef2f2 !important;
+      }
+    }
+  }
 }
-.notification-badge {
-  margin-left: 0.8rem;
-}
+
+
 
 /* 
 * =========================== 

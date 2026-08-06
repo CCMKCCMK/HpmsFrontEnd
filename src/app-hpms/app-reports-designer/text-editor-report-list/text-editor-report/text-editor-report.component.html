@@ -1,92 +1,119 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" class="po-form-container">
+  <div class="form-card mb-3">
+    <div class="form-card-header">
+      <clr-icon shape="file-settings" class="header-icon"></clr-icon>
+      <span class="header-title">1. Report Document Metadata</span>
+    </div>
+    <div class="form-card-body">
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Report Name / Title</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Enter report document title" type="text" class="form-control" formControlName="reportname" />
+          <div class="form-validation-msg" *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
+            <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Patient Contact Mobile</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="10-digit mobile number" type="text" class="form-control" formControlName="contact" />
+          <div class="form-validation-msg" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+            <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-2" *ngIf="!isEdit">
+        <div class="clr-col-md-3">
+          <label class="form-label">Select Report Template</label>
+        </div>
+        <div class="clr-col-md-9">
+          <hpms-app-select-search
+            [dataSource]="allTemplates"
+            [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
+            [placeHolder]="'Select Predefined Template'"
+            (OnSelectedItemChange)="OnSelectedTemplateChange($event)"
+          >
+          </hpms-app-select-search>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Name</label>
+
+  <div class="form-card mb-3" *ngIf="displayEditor">
+    <div class="form-card-header">
+      <clr-icon shape="note" class="header-icon"></clr-icon>
+      <span class="header-title">2. Document Content & Rich Text Editor</span>
     </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Name" type="text" formControlName="reportname" />
-      <span class="required-validation" *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
-        {{ getErrorMessage() }}
-      </span>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Contact</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Please enter valid 10 digit mobile number" type="text" formControlName="contact" />
-      <span class="required-validation" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
-        {{ getErrorMessage() }}
-      </span>
-    </div>
-  </div>
-  <div class="clr-row" *ngIf="!isEdit">
-    <div class="clr-col-md-4">
-      <label>Select Template</label>
-    </div>
-    <div class="clr-col-md-8">
-      <hpms-app-select-search
-        [dataSource]="allTemplates"
-        [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
-        [placeHolder]="'Select Template'"
-        (OnSelectedItemChange)="OnSelectedTemplateChange($event)"
-      >
-      </hpms-app-select-search>
-    </div>
-  </div>
-  <div class="clr-row" *ngIf="displayEditor">
-    <div class="clr-col-md-12">
-      <br />
-      <br />
+    <div class="form-card-body p-2">
       <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
     </div>
   </div>
+
+  <div class="form-card mb-3">
+    <div class="form-card-header">
+      <clr-icon shape="pencil" class="header-icon"></clr-icon>
+      <span class="header-title">3. Digital Signatures & Approvals</span>
+    </div>
+    <div class="form-card-body">
+      <div class="clr-row">
+        <div class="clr-col-md-6 border-end pr-3">
+          <clr-toggle-wrapper class="custom-toggle-wrapper mb-2">
+            <input
+              type="checkbox"
+              clrToggle
+              id="usePatientSignature"
+              name="usePatientSignature"
+              #usePatientSignature
+              [(ngModel)]="usePatientSign"
+              (change)="onUsePatientSignature($event)"
+            />
+            <label>Attach Patient Digital Signature</label>
+          </clr-toggle-wrapper>
+          <div class="signature-box border rounded p-2 mt-2 bg-light" *ngIf="usePatientSign">
+            <hpms-signature-pad
+              #patientSignature
+              [defaultSign]="patientSignatureUrl"
+              (signatureClick)="onPatienSignatureClick($event)"
+            ></hpms-signature-pad>
+          </div>
+        </div>
+
+        <div class="clr-col-md-6 pl-3">
+          <clr-toggle-wrapper class="custom-toggle-wrapper mb-2">
+            <input
+              type="checkbox"
+              clrToggle
+              id="useDoctorSignature"
+              name="useDoctorSignature"
+              #useDoctorSignature
+              [(ngModel)]="useDoctorSign"
+              (change)="onUseDoctorSignature($event)"
+            />
+            <label>Attach Doctor Digital Signature</label>
+          </clr-toggle-wrapper>
+          <div class="signature-box border rounded p-2 mt-2 bg-light" *ngIf="useDoctorSign">
+            <hpms-signature-pad
+              #doctorSignature
+              [defaultSign]="doctorSignatureUrl"
+              (signatureClick)="onDoctorSignatureClick($event)"
+            ></hpms-signature-pad>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer-actions">
+    <button type="submit" class="btn btn-primary">
+      <clr-icon shape="floppy"></clr-icon> Save Medical Report Document
+    </button>
+  </div>
 </form>
-<div class="clr-row">
-  <div class="clr-col-6">
-    <clr-toggle-wrapper class="cs-checkbox">
-      <input
-        type="checkbox"
-        clrToggle
-        id="usePatientSignature"
-        name="usePatientSignature"
-        #usePatientSignature
-        [(ngModel)]="usePatientSign"
-        (change)="onUsePatientSignature($event)"
-      />
-      <label>Use Patient Signature</label>
-    </clr-toggle-wrapper>
-    <hpms-signature-pad
-      #patientSignature
-      [defaultSign]="patientSignatureUrl"
-      (signatureClick)="onPatienSignatureClick($event)"
-      *ngIf="usePatientSign"
-    ></hpms-signature-pad>
-  </div>
-  <div class="clr-col-6">
-    <clr-toggle-wrapper class="cs-checkbox">
-      <input
-        type="checkbox"
-        clrToggle
-        id="useDoctorSignature"
-        name="useDoctorSignature"
-        #useDoctorSignature
-        [(ngModel)]="useDoctorSign"
-        (change)="onUseDoctorSignature($event)"
-      />
-      <label>Use Doctor Signature</label>
-    </clr-toggle-wrapper>
-    <hpms-signature-pad
-      #doctorSignature
-      [defaultSign]="doctorSignatureUrl"
-      (signatureClick)="onDoctorSignatureClick($event)"
-      *ngIf="useDoctorSign"
-    ></hpms-signature-pad>
-  </div>
-</div>
+

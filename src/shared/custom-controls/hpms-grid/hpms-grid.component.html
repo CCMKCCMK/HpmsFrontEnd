@@ -1,55 +1,207 @@
 <div class="modern-grid-container" [class.dark-mode]="isDarkMode">
   <!-- Header section -->
   <div class="grid-header">
-    <div class="grid-controls">
-      <div class="clr-row">
-        <div class="clr-col-md-4">
-          <input type="text" placeholder="Search" class="form-control grid-srch-txt" (keyup)="filterGrid($event)" />
+    <div class="grid-controls-row clr-row clr-align-items-center">
+      <!-- Search Input -->
+      <div class="clr-col-12 clr-col-md-4 mb-2 mb-md-0">
+        <div class="search-input-wrapper">
+          <clr-icon shape="search" class="search-icon"></clr-icon>
+          <input type="text" placeholder="Search records..." class="form-control grid-srch-txt"
+            (keyup)="filterGrid($event)" />
         </div>
-        <div class="clr-col-md-6" id="btn-place-holder"><ng-container *ngTemplateOutlet="content"></ng-container></div>
-        <div class="clr-col-md-2" id="btn-place-holder">
-          <button class="btn btn-sm btn-link" (click)="toggleDarkMode()">
+      </div>
+
+      <!-- Projection Slot -->
+      <div class="clr-col-12 clr-col-md-5 mb-2 mb-md-0 text-md-center">
+        <ng-container *ngTemplateOutlet="content"></ng-container>
+      </div>
+
+      <!-- View Switcher & Theme Controls -->
+      <div class="clr-col-12 clr-col-md-3 text-md-right grid-action-buttons">
+        <div class="btn-group btn-sm view-mode-toggle">
+          <button type="button" class="btn" [class.btn-primary]="currentViewMode === 'grid'"
+            [class.btn-outline]="currentViewMode !== 'grid'" (click)="setViewMode('grid')" title="Table View">
+            <clr-icon shape="table"></clr-icon> Table
+          </button>
+          <button type="button" class="btn" [class.btn-primary]="currentViewMode === 'card'"
+            [class.btn-outline]="currentViewMode !== 'card'" (click)="setViewMode('card')" title="Mobile Cards View">
+            <clr-icon shape="view-cards"></clr-icon> Cards
+          </button>
+          <button type="button" class="btn btn-outline theme-toggle-btn" (click)="toggleDarkMode()"
+            [title]="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
             <clr-icon shape="moon" *ngIf="!isDarkMode"></clr-icon>
             <clr-icon shape="sun" *ngIf="isDarkMode"></clr-icon>
-            {{ isDarkMode ? 'Light' : 'Dark' }}
+            <span>{{ isDarkMode ? 'Light' : 'Dark' }}</span>
           </button>
         </div>
       </div>
     </div>
   </div>
-  <clr-datagrid class="modern-grid">
-    <ng-container *ngIf="hasGridData">
-      <clr-dg-column *ngFor="let column of columns" [clrDgField]="column.name"> {{ column.displayName }}</clr-dg-column>
-      <clr-dg-column *ngIf="hasContextMenus" class="grid-action-column"> Actions </clr-dg-column>
 
-      <clr-dg-row *clrDgItems="let data of dataSource">
-        <clr-dg-cell *ngFor="let column of columns" title="{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}"
-          >{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}
-        </clr-dg-cell>
-        <clr-dg-cell *ngIf="hasContextMenus">
-          <clr-button-group class="btn-sm btn-primary-outline btn-link">
-            <clr-button
-              [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-sm btn-primary-outline'"
-              *ngFor="let menuItem of defaultContextMenus"
-              title="{{ menuItem.text }}"
-              [clrInMenu]="true"
-              (click)="rowActionClick(menuItem.id, data)"
-            >
-              <clr-icon [attr.shape]="menuItem.icon"></clr-icon> {{ menuItem.text }}
-            </clr-button>
-          </clr-button-group>
-        </clr-dg-cell>
-      </clr-dg-row>
-    </ng-container>
+  <!-- 1. TANSTACK HEADLESS TABLE (Table View) -->
+  <div class="tanstack-table-wrapper" *ngIf="currentViewMode === 'grid'">
+    <table class="tanstack-table">
+      <thead>
+        <tr>
+          <th *ngFor="let column of columns" class="sortable-header" (click)="toggleSort(column.name)"
+            title="Click to sort">
+            <div class="header-cell-content">
+              <span>{{ column.displayName }}</span>
+              <span class="sort-indicator" *ngIf="getSortIcon(column.name)">{{ getSortIcon(column.name) }}</span>
+            </div>
+          </th>
+          <th *ngIf="hasContextMenus" class="grid-action-column">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of pagedDataSource" class="table-data-row">
+          <td *ngFor="let column of columns"
+            title="{{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}">
+            {{ getColumnValue(data, column.name) | hpmsGridColumnFilter : column.type }}
+          </td>
+          <td *ngIf="hasContextMenus" class="actions-cell">
+            <div class="actions-btn-group">
+              <button type="button" class="btn btn-sm action-btn"
+                [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-outline-primary'"
+                *ngFor="let menuItem of defaultContextMenus" (click)="rowActionClick(menuItem.id, data)"
+                title="{{ menuItem.text }}">
+                <clr-icon [attr.shape]="menuItem.icon"></clr-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="!hasGridData" class="empty-table-row">
+          <td [attr.colspan]="columns?.length + (hasContextMenus ? 1 : 0)" class="text-center p-4">
+            <div class="empty-placeholder">No records found</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
-    <clr-dg-footer>
-      <clr-dg-pagination #pagination [clrDgPageSize]="10">
-        <clr-dg-page-size [clrPageSizeOptions]="[10, 20, 50, 100]">records per page</clr-dg-page-size>
-        {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of {{ pagination.totalItems }} records
-      </clr-dg-pagination>
-    </clr-dg-footer>
-  </clr-datagrid>
+    <!-- TanStack Table Pagination Footer -->
+    <div class="tanstack-pagination-footer" *ngIf="hasGridData">
+      <div class="pagination-summary">
+        Showing <strong>{{ firstItemIndex }}</strong> - <strong>{{ lastItemIndex }}</strong> of {{ dataSource.length }}
+        records
+      </div>
+
+      <div class="pagination-controls">
+        <div class="page-size-selector mr-3">
+          <label class="mr-2 small font-weight-bold">Rows:</label>
+          <select class="form-control select-sm custom-page-size-select" [ngModel]="pageSize"
+            (ngModelChange)="onPageSizeChange($event)">
+            <option *ngFor="let option of pageSizeOptions" [value]="option">{{ option }}</option>
+          </select>
+        </div>
+
+        <div class="pagination-buttons-group">
+          <button type="button" class="btn btn-sm action-btn page-nav-btn" [disabled]="currentPage === 1"
+            (click)="prevPage()" title="Previous Page">
+            <clr-icon shape="angle" dir="left"></clr-icon>
+          </button>
+
+          <span class="page-badge font-weight-bold">
+            Page {{ currentPage }} of {{ totalPages }}
+          </span>
+
+          <button type="button" class="btn btn-sm action-btn page-nav-btn" [disabled]="currentPage === totalPages"
+            (click)="nextPage()" title="Next Page">
+            <clr-icon shape="angle" dir="right"></clr-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MODERN MOBILE CARD GRID VIEW -->
+  <div class="mobile-card-grid-wrapper" *ngIf="currentViewMode === 'card'">
+    <div class="mobile-card-container" *ngIf="hasGridData">
+      <div class="mobile-grid-card" *ngFor="let item of pagedDataSource; let cardIdx = index">
+        <!-- Card Header Accent Bar & Title Section -->
+        <div class="card-header-row">
+          <div class="card-title-group">
+            <div class="title-avatar">
+              <clr-icon shape="file" class="avatar-icon"></clr-icon>
+            </div>
+            <div class="title-content-wrapper">
+              <span class="card-item-counter">Record #{{ (currentPage - 1) * pageSize + cardIdx + 1 }}</span>
+              <h4 class="card-primary-title" *ngIf="columns && columns.length > 0">
+                {{ getColumnValue(item, columns[0].name) | hpmsGridColumnFilter : columns[0].type || '-' }}
+              </h4>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="card-actions-toolbar" *ngIf="hasContextMenus">
+            <button type="button" class="btn btn-sm action-chip-btn"
+              [ngClass]="menuItem.menuCss ? menuItem.menuCss : 'btn-outline-primary'"
+              *ngFor="let menuItem of defaultContextMenus" (click)="rowActionClick(menuItem.id, item)"
+              title="{{ menuItem.text }}">
+              <clr-icon [attr.shape]="menuItem.icon" class="chip-icon"></clr-icon>
+
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Body: Structured Grid Rows -->
+        <div class="card-body-container">
+          <div class="card-fields-grid">
+            <ng-container *ngFor="let col of columns; let first = first">
+              <div class="field-item" *ngIf="!first">
+                <span class="field-label">{{ col.displayName }}</span>
+                <span class="field-value">
+                  {{ getColumnValue(item, col.name) | hpmsGridColumnFilter : col.type || '-' }}
+                </span>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State for Cards -->
+    <div class="mobile-empty-state text-center p-5" *ngIf="!hasGridData">
+      <div class="empty-icon-wrapper mb-3">
+        <clr-icon shape="file-group" class="empty-icon"></clr-icon>
+      </div>
+      <h5 class="empty-title">No Records Found</h5>
+      <p class="text-muted small mb-0">Try adjusting your search filter or adding new records.</p>
+    </div>
+
+    <!-- Mobile Card Pagination Footer -->
+    <div class="mobile-pagination-footer" *ngIf="hasGridData">
+      <div class="pagination-summary">
+        {{ firstItemIndex }}-{{ lastItemIndex }} of {{ dataSource.length }}
+      </div>
+
+      <div class="pagination-action-controls">
+        <div class="page-size-selector">
+          <select class="form-control select-sm custom-page-size-select" [ngModel]="pageSize"
+            (ngModelChange)="onPageSizeChange($event)">
+            <option *ngFor="let option of pageSizeOptions" [value]="option">{{ option }}/pg</option>
+          </select>
+        </div>
+
+        <div class="pagination-buttons-group">
+          <button type="button" class="btn action-btn page-nav-btn" [disabled]="currentPage === 1" (click)="prevPage()"
+            title="Previous Page">
+            <clr-icon shape="angle" dir="left"></clr-icon>
+          </button>
+
+          <span class="page-badge font-weight-bold">
+            {{ currentPage }}/{{ totalPages }}
+          </span>
+
+          <button type="button" class="btn action-btn page-nav-btn" [disabled]="currentPage === totalPages"
+            (click)="nextPage()" title="Next Page">
+            <clr-icon shape="angle" dir="right"></clr-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
+
 <ng-template #content>
   <ng-content></ng-content>
 </ng-template>

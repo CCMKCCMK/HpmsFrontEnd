@@ -1,4 +1,128 @@
-@import url('../dashboard-view/dashboard-view.component.scss');
-.icon-color {
-  color: #000;
+:host {
+  display: block;
+}
+
+.hpms-widget-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  box-sizing: border-box;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #0f4c81 0%, #1e73be 100%);
+    border-radius: 4px 0 0 4px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 76, 129, 0.12);
+    border-color: #cbd5e1;
+
+    &::before {
+      opacity: 1;
+    }
+
+    .widget-icon-box {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .action-btn {
+      color: #0f4c81;
+
+      clr-icon {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  .widget-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.75rem;
+
+    .widget-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(15, 76, 129, 0.08) 0%, rgba(30, 115, 190, 0.14) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+
+      .widget-icon {
+        width: 22px;
+        height: 22px;
+        fill: #0f4c81;
+      }
+    }
+
+    .widget-title-group {
+      display: flex;
+      flex-direction: column;
+
+      .widget-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #1e293b;
+        line-height: 1.25;
+      }
+
+      .widget-subtitle {
+        font-size: 0.73rem;
+        color: #64748b;
+        margin-top: 2px;
+      }
+    }
+  }
+
+  .widget-card-body {
+    .widget-count {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0f4c81;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+  }
+
+  .widget-card-footer {
+    margin-top: 0.85rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid #f1f5f9;
+
+    .action-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s ease;
+
+      clr-icon {
+        width: 12px;
+        height: 12px;
+        fill: currentColor;
+        transition: transform 0.2s ease;
+      }
+    }
+  }
 }

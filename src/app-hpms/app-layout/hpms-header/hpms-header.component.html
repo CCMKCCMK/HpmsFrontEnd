@@ -1,33 +1,64 @@
-<clr-header class="header header-6">
-  <button type="button" class="header-hamburger-trigger" aria-label="Open side navigation" (click)="toggleHamburgerMenu()">
-    <span></span>
-  </button>
-  <div class="branding">
-    <div class="nav-link">
-      <span class="title" title="Modern Hospital & Patient Management">Modern Hospital & Patient Management</span>
+<header class="hpms-custom-header-bar">
+  <!-- Left Side: Hamburger, Branding & Modules Button -->
+  <div class="header-left-group">
+    <button type="button" class="header-hamburger-btn" aria-label="Toggle Side Navigation" (click)="toggleHamburgerMenu()">
+      <clr-icon shape="bars"></clr-icon>
+    </button>
+    
+    <div class="header-branding" (click)="loadDashboard()">
+      <div class="brand-logo-icon">
+        <clr-icon shape="building"></clr-icon>
+      </div>
+      <span class="brand-text" title="POIGAI Hospital & Patient Management System">POIGAI HPMS</span>
     </div>
-  </div>
-  <div class="header-nav" [clr-nav-level]="1">
-    <div
-      *ngFor="let menuItem of menuItems"
-      class="nav-link nav-text url-identity"
-      [class.active]="menuItem.path === activeMenuPath"
-      (click)="onMenuClick(menuItem.path)"
-      title="{{ menuItem.title }}"
-    >
-      {{ menuItem.title }}
+
+    <!-- All Modules Dropdown Menu -->
+    <clr-dropdown class="all-modules-dropdown">
+      <button class="btn btn-sm btn-outline-flat modules-trigger-btn" clrDropdownTrigger title="All Hospital Modules">
+        <clr-icon shape="grid-view"></clr-icon>
+        <span>Modules</span>
+        <clr-icon shape="angle" dir="down"></clr-icon>
+      </button>
+      <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left" class="custom-modules-menu">
+        <div class="modules-menu-title">Hospital Feature Modules</div>
+        <div class="dropdown-divider"></div>
+        <span
+          *ngFor="let menuItem of menuItems"
+          clrDropdownItem
+          class="module-menu-item"
+          [class.active]="menuItem.path === activeMenuPath"
+          (click)="onMenuClick(menuItem.path)"
+        >
+          <clr-icon shape="angle-double" dir="right"></clr-icon>
+          {{ menuItem.title }}
+        </span>
+      </clr-dropdown-menu>
+    </clr-dropdown>
+
+    <!-- Selected Module Breadcrumb Display Bar -->
+    <div class="header-breadcrumb-bar" *ngIf="currentBreadcrumbs && currentBreadcrumbs.length > 0">
+      <div class="breadcrumb-item-group" *ngFor="let crumb of currentBreadcrumbs; let isLast = last; let isFirst = first">
+        <span class="breadcrumb-slash" *ngIf="!isFirst">/</span>
+        <span
+          class="breadcrumb-link"
+          [class.active-crumb]="isLast"
+          (click)="onBreadcrumbClick(crumb)"
+          [title]="crumb.label"
+        >
+          <clr-icon [attr.shape]="crumb.icon" *ngIf="crumb.icon" class="crumb-icon"></clr-icon>
+          <span class="crumb-label">{{ crumb.label }}</span>
+        </span>
+      </div>
     </div>
   </div>
 
-  <button type="button" class="header-overflow-trigger" aria-label="Open overflow menu" (click)="toggleOverflowMenu()">
-    <span></span>
-  </button>
-  <div class="app-autocomplete" [clr-nav-level]="2">
+  <!-- Center: Patient Search Autocomplete Bar -->
+  <div class="header-center-search">
     <hpms-autocomplete
       [autoCompletePosition]="'fixed'"
       [data]="patientDdl"
       [searchKeyword]="keyword"
-      placeHolder="Search Patient with 3 characters"
+      placeHolder="Search Patient by name, IP, or phone..."
       (selected)="selectEvent($event)"
       (inputChanged)="onChangeSearch($event)"
       (inputFocused)="onFocused($event)"
@@ -45,46 +76,64 @@
       <div [innerHTML]="notFound"></div>
     </ng-template>
   </div>
-  <div class="header-actions">
-    <clr-dropdown>
-      <button class="nav-icon" clrDropdownTrigger aria-label="toggle settings menu">
-        <clr-icon shape="cog"></clr-icon>
-      </button>
 
-      <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
-        <span clrDropdownItem title="{{ userName }}">{{ userName }}</span>
-        <span clrDropdownItem (click)="changePassword()" title="Change Password">
-          <clr-icon shape="lock" class="header-icon-color"></clr-icon> Change Password
-        </span>
-        <span clrDropdownItem (click)="loadDashboard()" title="My Dashboard">
-          <clr-icon shape="applications" class="header-icon-color"></clr-icon> My Dashboard
-        </span>
-        <span
-          addItemByPermission
-          *ngIf="hasPatientBookingAccess"
-          clrDropdownItem
-          (click)="OpenScanner('PatientBooking')"
-          title="Patient Booking"
-        >
-          <clr-icon shape="video-camera" class="header-icon-color"></clr-icon> New Patient Booking
-        </span>
-        <span
-          addItemByPermission
-          *ngIf="hasPatientBookingAccess"
-          clrDropdownItem
-          (click)="OpenScanner('PatientHistory')"
-          title="Patient History"
-        >
-          <clr-icon shape="video-camera" class="header-icon-color"></clr-icon> View Patient History
-        </span>
-        <span clrDropdownItem (click)="about()" title="About"> <clr-icon shape="tablet" class="header-icon-color"></clr-icon> About </span>
-        <span clrDropdownItem (click)="logout()" title="Sign Out">
-          <clr-icon shape="logout" class="header-icon-color"></clr-icon> Log out
-        </span>
-      </clr-dropdown-menu>
-    </clr-dropdown>
+  <!-- Right Side: User Profile Dropdown -->
+  <div class="header-right-group">
+    <div class="header-user-actions">
+      <clr-dropdown>
+        <button class="user-avatar-btn" clrDropdownTrigger aria-label="User Profile Settings">
+          <div class="avatar-badge">
+            <clr-icon shape="user"></clr-icon>
+          </div>
+          <span class="user-display-name d-none-sm">{{ userName }}</span>
+          <clr-icon shape="angle" dir="down" class="dropdown-chevron"></clr-icon>
+        </button>
+
+
+        <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right" class="custom-user-dropdown">
+          <div class="dropdown-user-info">
+            <div class="name">{{ userName }}</div>
+            <div class="role">Hospital Staff</div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <span clrDropdownItem (click)="loadDashboard()" title="My Dashboard">
+            <clr-icon shape="applications"></clr-icon> My Dashboard
+          </span>
+          <span clrDropdownItem (click)="changePassword()" title="Change Password">
+            <clr-icon shape="lock"></clr-icon> Change Password
+          </span>
+          <span
+            addItemByPermission
+            *ngIf="hasPatientBookingAccess"
+            clrDropdownItem
+            (click)="OpenScanner('PatientBooking')"
+            title="New Patient Booking"
+          >
+            <clr-icon shape="video-camera"></clr-icon> New Patient Booking
+          </span>
+          <span
+            addItemByPermission
+            *ngIf="hasPatientBookingAccess"
+            clrDropdownItem
+            (click)="OpenScanner('PatientHistory')"
+            title="View Patient History"
+          >
+            <clr-icon shape="film"></clr-icon> View Patient History
+          </span>
+          <span clrDropdownItem (click)="about()" title="About System">
+            <clr-icon shape="info-circle"></clr-icon> About System
+          </span>
+          <div class="dropdown-divider"></div>
+          <span clrDropdownItem (click)="logout()" class="logout-link" title="Sign Out">
+            <clr-icon shape="logout"></clr-icon> Log Out
+          </span>
+        </clr-dropdown-menu>
+      </clr-dropdown>
+    </div>
   </div>
-</clr-header>
+</header>
+
+
 <hpms-about [showAbout]="showAbout"></hpms-about>
 <hpms-data-validator *ngIf="!hasMasterRoute"></hpms-data-validator>
 <hpms-change-password></hpms-change-password>

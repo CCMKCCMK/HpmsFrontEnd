@@ -63,13 +63,34 @@ export class VerticalNavBarComponent {
       }
     } else {
       this.validateMenuAndSet(value);
-      //Redirect to default on menu click
-      this.redirectToDefaultRouteOn(this._toolBarItems[0]?.node[0]);
     }
-    if (this._toolBarItems && this._toolBarItems.length > 0) {
-      this.setSelecteMenu(this._toolBarItems[0]?.node[0]);
+    this.syncActiveSelectedTab();
+  }
+
+  private syncActiveSelectedTab() {
+    if (!this._toolBarItems || !this._toolBarItems.length) return;
+    const currentUrl = this.router?.url || window.location?.hash || '';
+    let matchedItem: RouteData = null;
+
+    this._toolBarItems.forEach(item => {
+      if (item?.node?.length > 0) {
+        const subMatch = item.node.find(n => n?.path && currentUrl.includes(n.path));
+        if (subMatch && !matchedItem) {
+          matchedItem = subMatch;
+        }
+      }
+      if (item?.path && currentUrl.includes(item.path) && !matchedItem) {
+        matchedItem = item;
+      }
+    });
+
+    if (matchedItem) {
+      this.setSelecteMenu(matchedItem);
+    } else if (this._toolBarItems[0]?.node?.[0]) {
+      this.setSelecteMenu(this._toolBarItems[0].node[0]);
     }
   }
+
   private validateMenuAndSet(toolBarItems: RouteData[]) {
     toolBarItems = toolBarItems?.filter(x => x?.node?.length > 0);
     this._toolBarItems = toolBarItems;

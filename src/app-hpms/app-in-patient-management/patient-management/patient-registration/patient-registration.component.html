@@ -1,293 +1,321 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink><clr-icon shape="details" title="Patient Details"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="details" class="tab-icon"></clr-icon>
+      <span class="tab-label">Patient Details</span>
+    </button>
     <clr-tab-content *clrIfActive="true">
-      <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Personal Details</legend>
-          <div class="clr-row">
-            <div class="clr-col-md-2">
-              <label required>Name</label>
-            </div>
-            <div class="clr-col-md-4">
-              <input placeholder="Name" type="text" formControlName="patientname" />
-              <span
-                class="required-validation"
-                *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched"
-              >
-                {{ getErrorMessage() }}
-              </span>
-            </div>
-            <div class="clr-col-md-2">
-              <label required>Select a Gender</label>
-            </div>
-            <div class="clr-col-md-4">
-              <select name="options" [(ngModel)]="selectedGender" formControlName="gender">
-                <option value="-1">None</option>
-                <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
-              </select>
-              <span class="required-validation" *ngIf="!formGroup.controls['gender'].valid && formGroup.controls['gender'].touched">
-                {{ getErrorMessage() }}
-              </span>
-            </div>
+      <form clrForm clrLayout="vertical" [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" class="po-form-container">
+        <div class="form-card mb-3">
+          <div class="form-card-header">
+            <clr-icon shape="user" class="header-icon"></clr-icon>
+            <span class="header-title">1. Patient Personal Information</span>
           </div>
-          <div class="clr-row">
-            <div class="clr-col-md-2">
-              <label required>Date of Birth</label>
+          <div class="form-card-body">
+            <div class="clr-row align-items-center mb-3">
+              <div class="clr-col-md-2">
+                <label class="form-label required-field">Full Name</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input placeholder="Enter patient full name" type="text" class="form-control" formControlName="patientname" />
+                <div class="form-validation-msg" *ngIf="!formGroup.controls['patientname'].valid && formGroup.controls['patientname'].touched">
+                  <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+                </div>
+              </div>
+              <div class="clr-col-md-2">
+                <label class="form-label required-field">Gender</label>
+              </div>
+              <div class="clr-col-md-4">
+                <select name="options" class="form-control" [(ngModel)]="selectedGender" formControlName="gender">
+                  <option value="-1">Select Gender</option>
+                  <option *ngFor="let item of genderList" [ngValue]="item">{{ item }}</option>
+                </select>
+                <div class="form-validation-msg" *ngIf="!formGroup.controls['gender'].valid && formGroup.controls['gender'].touched">
+                  <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+                </div>
+              </div>
             </div>
-            <div class="clr-col-md-4">
-              <hpms-custom-date-picker
-                [alloWTimeStamp]="false"
-                [isRequired]="true"
-                formControlName="dob"
-                [placeholder]="'Date of Birth'"
-                [selectedDate]="selectedDob"
-                (dateChange)="dobChange($event)"
-              >
-              </hpms-custom-date-picker>
-            </div>
-            <div class="clr-col-md-2">
-              <label required>Age</label>
-            </div>
-            <div class="clr-col-md-4">
-              <input placeholder="Age" type="text" formControlName="age" />
-            </div>
-          </div>
-        </fieldset>
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Contact Details</legend>
-          <div class="clr-row">
-            <div class="clr-col-md-2">
-              <label required>Patient Address</label>
-            </div>
-            <div class="clr-col-md-4">
-              <textarea placeholder="Patient Address" formControlName="patientaddress"></textarea>
-              <span
-                class="required-validation"
-                *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched"
-              >
-                {{ getErrorMessage() }}
-              </span>
-            </div>
-            <div class="clr-col-md-2">
-              <label required>Contact</label>
-            </div>
-            <div class="clr-col-md-4">
-              <input placeholder="Please enter valid 10 digit mobile number" type="text" formControlName="contact" />
-              <span class="required-validation" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
-                {{ getErrorMessage() }}
-              </span>
-            </div>
-          </div>
-          <div class="clr-row" *ngIf="isEditPatient">
-            <div class="clr-col-md-2">
-              <label>Login Email Id</label>
-            </div>
-            <div class="clr-col-md-4">
-              <input placeholder="Email" type="text" formControlName="patientemailid" />
-              <span
-                class="required-validation"
-                *ngIf="!formGroup.controls['patientemailid'].valid && formGroup.controls['patientemailid'].touched"
-              >
-                {{ getErrorMessage() }}
-              </span>
-            </div>
-            <div class="clr-col-md-2">
-              <label>Password</label>
-            </div>
-            <div class="clr-col-md-4">
-              <input type="password" name="patientpassword" readonly placeholder="Password" formControlName="patientPassword" />
-            </div>
-          </div>
-        </fieldset>
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Id Proof & Other Details</legend>
 
-          <div class="clr-row">
-            <div class="clr-col-md-2">
-              <label>Profession</label>
+            <div class="clr-row align-items-center mb-2">
+              <div class="clr-col-md-2">
+                <label class="form-label required-field">Date of Birth</label>
+              </div>
+              <div class="clr-col-md-4">
+                <hpms-custom-date-picker
+                  [alloWTimeStamp]="false"
+                  [isRequired]="true"
+                  formControlName="dob"
+                  [placeholder]="'Select Date of Birth'"
+                  [selectedDate]="selectedDob"
+                  (dateChange)="dobChange($event)"
+                >
+                </hpms-custom-date-picker>
+              </div>
+              <div class="clr-col-md-2">
+                <label class="form-label required-field">Age</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input placeholder="Age" type="text" class="form-control" formControlName="age" />
+              </div>
             </div>
-            <div class="clr-col-md-4">
-              <input type="text" name="Profession" placeholder="Profession" formControlName="profession" />
-            </div>
-            <div class="clr-col-md-2">
-              <label>Refered By</label>
-            </div>
-            <div class="clr-col-md-4">
-              <input type="text" name="RreferedBy" placeholder="Refered By" formControlName="referedBy" />
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-2">
-              <label>Pregnant</label>
-            </div>
-            <div class="clr-col-md-4">
-              <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="pregnant" [(ngModel)]="data.pregnant" formControlName="pregnant" />
-              </clr-toggle-wrapper>
-            </div>
-            <div class="clr-col-md-2">
-              <label>Nursing a Child</label>
-            </div>
-            <div class="clr-col-md-4">
-              <clr-toggle-wrapper>
-                <input type="checkbox" clrToggle name="pregnant" [(ngModel)]="data.nursingChild" formControlName="nursingChild" />
-              </clr-toggle-wrapper>
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-2">
-              <label>Family Physician</label>
-            </div>
-            <div class="clr-col-md-4">
-              <input type="text" name="familyPhysician" placeholder="Family Physician" formControlName="familyPhysician" />
-            </div>
-            <div class="clr-col-md-2">
-              <label>Family Physician Contact</label>
-            </div>
-            <div class="clr-col-md-4">
-              <input
-                type="text"
-                name="familyPhysicianPhone"
-                placeholder="Family Physician Contact"
-                formControlName="familyPhysicianPhone"
-              />
-            </div>
-          </div>
-
-          <div class="clr-row">
-            <div class="clr-col-md-2">
-              <label>ID Proof Type</label>
-            </div>
-            <div class="clr-col-md-4">
-              <select name="idType" [(ngModel)]="selectedIdType" formControlName="idType">
-                <option *ngFor="let item of idTypes" [ngValue]="item">{{ item }}</option>
-              </select>
-            </div>
-            <div class="clr-col-md-2">
-              <label>ID Proof</label>
-            </div>
-            <div class="clr-col-md-4">
-              <input type="text" name="idType" placeholder="ID Proof" formControlName="idProof" />
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Scanned ID Proof </label>
-            </div>
-            <div class="clr-col-md-8">
-              <br />
-              <button type="button" class="btn btn-primary-outline" (click)="fileInput.click()">
-                <clr-icon shape="upload"></clr-icon>
-              </button>
-              <input hidden accept="image/*" (change)="preview(fileInput.files)" #fileInput type="file" id="file" />
-              <img class="logo-preview logo-margin" [src]="imgURL" *ngIf="imgURL" />
-              <br />
-            </div>
-          </div>
-        </fieldset>
-        <hpms-patient-allergic-and-past-history [patientId]="patientId"></hpms-patient-allergic-and-past-history>
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Are you allergic to any medicines (Specify if any):</legend>
-          <div class="clr-row">
-            <div class="clr-col-md-12">
-              <textarea placeholder="Allergic Medicines" formControlName="allergicMedicines"></textarea>
-            </div>
-          </div>
-        </fieldset>
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Your Main Complaint:</legend>
-          <div class="clr-row" *ngIf="isNewPatientRegistration">
-            <div class="clr-col-md-12">
-              <hpms-app-select-search
-                [dataSource]="allDiagnostics"
-                [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
-                [defaultSelectedItem]="selectedDisease.diseaseId"
-                [placeHolder]="'Select Diagnosis'"
-                (OnSelectedItemChange)="OnSelectedDiseaseChange($event)"
-              >
-              </hpms-app-select-search>
-            </div>
-          </div>
-          <div class="clr-row">
-            <div class="clr-col-md-12">
-              <textarea placeholder="Main Complaints" formControlName="mainComplaints"></textarea>
-            </div>
-          </div>
-        </fieldset>
-        <hpms-dental-teeth-structure *ngIf="isDental"></hpms-dental-teeth-structure>
-        <fieldset class="form-fs-border">
-          <legend class="form-fs-border">Other Details</legend>
-          <div class="clr-row">
-            <div class="clr-col-md-4">
-              <label>Custom Id</label>
-            </div>
-            <div class="clr-col-md-8">
-              <input placeholder="Custom Id" type="text" formControlName="customid" />
-            </div>
-          </div>
-          <div class="clr-row" *ngIf="isEditPatient">
-            <div class="clr-col-md-4">Download Qr Code</div>
-            <div class="clr-col-md-4">
-              <p>
-                <span class="btn btn-primary-outline" title="Download Qr Code" (click)="downloadQrCode()">
-                  <clr-icon shape="download"></clr-icon>
-                </span>
-                <br />
-                <hpms-qr-code-generator [size]="150" [text]="qrCodeContent"></hpms-qr-code-generator>
-              </p>
-            </div>
-          </div>
-        </fieldset>
-        <div class="clr-row">
-          <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-            <button type="button" class="btn btn-primary pull-right" (click)="backToPatients()">
-              <clr-icon shape="step-forward" style="transform: scale(-1, 1)"></clr-icon> Back
-            </button>
           </div>
         </div>
+
+        <div class="form-card mb-3">
+          <div class="form-card-header">
+            <clr-icon shape="phone" class="header-icon"></clr-icon>
+            <span class="header-title">2. Contact & Credentials</span>
+          </div>
+          <div class="form-card-body">
+            <div class="clr-row align-items-start mb-3">
+              <div class="clr-col-md-2">
+                <label class="form-label required-field">Address</label>
+              </div>
+              <div class="clr-col-md-4">
+                <textarea placeholder="Full address details" rows="2" class="form-control" formControlName="patientaddress"></textarea>
+                <div class="form-validation-msg" *ngIf="!formGroup.controls['patientaddress'].valid && formGroup.controls['patientaddress'].touched">
+                  <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+                </div>
+              </div>
+              <div class="clr-col-md-2">
+                <label class="form-label required-field">Mobile Contact</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input placeholder="10-digit mobile number" type="text" class="form-control" formControlName="contact" />
+                <div class="form-validation-msg" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+                  <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+                </div>
+              </div>
+            </div>
+
+            <div class="clr-row align-items-center mb-2" *ngIf="isEditPatient">
+              <div class="clr-col-md-2">
+                <label class="form-label">Login Email ID</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input placeholder="Email address" type="text" class="form-control" formControlName="patientemailid" />
+              </div>
+              <div class="clr-col-md-2">
+                <label class="form-label">Password</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input type="password" name="patientpassword" readonly placeholder="Password" class="form-control readonly-input" formControlName="patientPassword" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card mb-3">
+          <div class="form-card-header">
+            <clr-icon shape="id-badge" class="header-icon"></clr-icon>
+            <span class="header-title">3. ID Proof & Medical History</span>
+          </div>
+          <div class="form-card-body">
+            <div class="clr-row align-items-center mb-3">
+              <div class="clr-col-md-2">
+                <label class="form-label">Profession</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input type="text" name="Profession" placeholder="Profession" class="form-control" formControlName="profession" />
+              </div>
+              <div class="clr-col-md-2">
+                <label class="form-label">Referred By</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input type="text" name="RreferedBy" placeholder="Referring Doctor / Source" class="form-control" formControlName="referedBy" />
+              </div>
+            </div>
+
+            <div class="clr-row align-items-center mb-3">
+              <div class="clr-col-md-2">
+                <label class="form-label">Maternal Status</label>
+              </div>
+              <div class="clr-col-md-4 d-flex gap-4">
+                <clr-toggle-wrapper class="custom-toggle-wrapper">
+                  <input type="checkbox" clrToggle name="pregnant" [(ngModel)]="data.pregnant" formControlName="pregnant" />
+                  <label>Pregnant</label>
+                </clr-toggle-wrapper>
+                <clr-toggle-wrapper class="custom-toggle-wrapper">
+                  <input type="checkbox" clrToggle name="nursingChild" [(ngModel)]="data.nursingChild" formControlName="nursingChild" />
+                  <label>Nursing Child</label>
+                </clr-toggle-wrapper>
+              </div>
+              <div class="clr-col-md-2">
+                <label class="form-label">Family Physician</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input type="text" name="familyPhysician" placeholder="Physician Name" class="form-control" formControlName="familyPhysician" />
+              </div>
+            </div>
+
+            <div class="clr-row align-items-center mb-3">
+              <div class="clr-col-md-2">
+                <label class="form-label">ID Proof Type</label>
+              </div>
+              <div class="clr-col-md-4">
+                <select name="idType" class="form-control" [(ngModel)]="selectedIdType" formControlName="idType">
+                  <option *ngFor="let item of idTypes" [ngValue]="item">{{ item }}</option>
+                </select>
+              </div>
+              <div class="clr-col-md-2">
+                <label class="form-label">ID Proof Number</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input type="text" name="idProof" placeholder="ID Number / Aadhaar" class="form-control" formControlName="idProof" />
+              </div>
+            </div>
+
+            <div class="clr-row align-items-center mb-2">
+              <div class="clr-col-md-2">
+                <label class="form-label">Scanned ID Document</label>
+              </div>
+              <div class="clr-col-md-10">
+                <button type="button" class="btn btn-outline-primary btn-sm" (click)="fileInput.click()">
+                  <clr-icon shape="upload"></clr-icon> Upload Scanned ID
+                </button>
+                <input hidden accept="image/*" (change)="preview(fileInput.files)" #fileInput type="file" id="file" />
+                <img class="logo-preview logo-margin ms-3 border rounded" [src]="imgURL" *ngIf="imgURL" style="max-height: 80px;" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hpms-patient-allergic-and-past-history [patientId]="patientId"></hpms-patient-allergic-and-past-history>
+
+        <div class="form-card mb-3">
+          <div class="form-card-header">
+            <clr-icon shape="shield" class="header-icon"></clr-icon>
+            <span class="header-title">4. Allergies & Medical Complaints</span>
+          </div>
+          <div class="form-card-body">
+            <div class="clr-row mb-3">
+              <div class="clr-col-md-12">
+                <label class="form-label">Medicine Allergies (Specify if any)</label>
+                <textarea placeholder="List known drug allergies..." rows="2" class="form-control" formControlName="allergicMedicines"></textarea>
+              </div>
+            </div>
+
+            <div class="clr-row mb-3" *ngIf="isNewPatientRegistration">
+              <div class="clr-col-md-12">
+                <label class="form-label">Select Initial Diagnosis</label>
+                <hpms-app-select-search
+                  [dataSource]="allDiagnostics"
+                  [optionKeys]="{ textField: 'diseaseName', valueField: 'diseaseId' }"
+                  [defaultSelectedItem]="selectedDisease.diseaseId"
+                  [placeHolder]="'Select Diagnosis'"
+                  (OnSelectedItemChange)="OnSelectedDiseaseChange($event)"
+                >
+                </hpms-app-select-search>
+              </div>
+            </div>
+
+            <div class="clr-row mb-2">
+              <div class="clr-col-md-12">
+                <label class="form-label">Main Symptoms & Complaints</label>
+                <textarea placeholder="Describe patient symptoms and chief complaints..." rows="3" class="form-control" formControlName="mainComplaints"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hpms-dental-teeth-structure *ngIf="isDental"></hpms-dental-teeth-structure>
+
+        <div class="form-card mb-3">
+          <div class="form-card-header">
+            <clr-icon shape="cog" class="header-icon"></clr-icon>
+            <span class="header-title">5. Additional Registration Details</span>
+          </div>
+          <div class="form-card-body">
+            <div class="clr-row align-items-center mb-2">
+              <div class="clr-col-md-2">
+                <label class="form-label">Custom Patient ID</label>
+              </div>
+              <div class="clr-col-md-4">
+                <input placeholder="Custom Hospital Patient ID" type="text" class="form-control" formControlName="customid" />
+              </div>
+              <div class="clr-col-md-6" *ngIf="isEditPatient">
+                <button type="button" class="btn btn-outline-secondary btn-sm" (click)="downloadQrCode()">
+                  <clr-icon shape="download"></clr-icon> Download QR Code
+                </button>
+                <div class="mt-2">
+                  <hpms-qr-code-generator [size]="120" [text]="qrCodeContent"></hpms-qr-code-generator>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer-actions gap-2">
+          <button type="button" class="btn btn-outline-secondary" (click)="backToPatients()">
+            <clr-icon shape="step-forward" style="transform: scale(-1, 1)"></clr-icon> Back to List
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <clr-icon shape="floppy"></clr-icon> Save Patient Registration
+          </button>
+        </div>
       </form>
+
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0">
-    <button clrTabLink title="Patient Bills"><clr-icon shape="view-columns"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="view-columns" class="tab-icon"></clr-icon>
+      <span class="tab-label">Patient Bills</span>
+    </button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bill-edit [patientId]="patientId"> </hpms-patient-bill-edit>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0">
-    <button clrTabLink><clr-icon shape="users" title="Out Patient Schedule"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="users" class="tab-icon"></clr-icon>
+      <span class="tab-label">Out Patient Schedule</span>
+    </button>
     <clr-tab-content *clrIfActive>
       <hpms-out-patient-schedule [bookingId]="0" [patientId]="patientId"></hpms-out-patient-schedule>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="!opOnlyFeature && patientId > 0">
-    <button clrTabLink><clr-icon shape="building" title="In Patient Schedule"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="building" class="tab-icon"></clr-icon>
+      <span class="tab-label">In Patient Schedule</span>
+    </button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-schedule [bookingId]="0" [patientId]="patientId"></hpms-in-patient-schedule>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0 && hasPharmacy">
-    <button clrTabLink title="Medical Bills"><clr-icon shape="view-list"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="view-list" class="tab-icon"></clr-icon>
+      <span class="tab-label">Medical Bills</span>
+    </button>
     <clr-tab-content *clrIfActive>
       <hpms-view-medical-bills [patientId]="patientId" [patientName]="patientName"> </hpms-view-medical-bills>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0 && hasLaboratory">
-    <button clrTabLink><clr-icon shape="copy-to-clipboard" title="Laboratory Bills"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="copy-to-clipboard" class="tab-icon"></clr-icon>
+      <span class="tab-label">Laboratory Bills</span>
+    </button>
     <clr-tab-content *clrIfActive>
       <hpms-view-laboratory-bills [patientId]="patientId" [patientName]="patientName"> </hpms-view-laboratory-bills>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="patientId > 0 && hasRadiology">
-    <button clrTabLink><clr-icon shape="view-cards" title="Radiology Reports"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="view-cards" class="tab-icon"></clr-icon>
+      <span class="tab-label">Radiology Reports</span>
+    </button>
     <clr-tab-content *clrIfActive>
       <hpms-in-patient-radiology [patientId]="patientId"></hpms-in-patient-radiology>
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="!opOnlyFeature && patientId > 0">
-    <button clrTabLink><clr-icon shape="list" title="Admission(Ward & Bed)"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="list" class="tab-icon"></clr-icon>
+      <span class="tab-label">Admission (Ward & Bed)</span>
+    </button>
     <clr-tab-content *clrIfActive>
       <hpms-patient-bed-map [patientId]="patientId" [loadByPatientId]="true"></hpms-patient-bed-map>
     </clr-tab-content>

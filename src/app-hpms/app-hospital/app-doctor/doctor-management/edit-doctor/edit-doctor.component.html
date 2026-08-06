@@ -1,94 +1,103 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Name</label>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" class="po-form-container">
+  <div class="form-card">
+    <div class="form-card-header">
+      <clr-icon shape="user" class="header-icon"></clr-icon>
+      <span class="header-title">Doctor Profile & Credentials</span>
     </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Name" type="text" formControlName="name" />
-      <span class="required-validation" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
-        {{ getErrorMessage() }}
-      </span>
+    <div class="form-card-body">
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Doctor Name</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Dr. Full Name" type="text" class="form-control" formControlName="name" />
+          <div class="form-validation-msg" *ngIf="!formGroup.controls['name'].valid && formGroup.controls['name'].touched">
+            <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Specialization</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="e.g. Cardiology, Orthopedics" type="text" class="form-control" formControlName="specilization" />
+          <div class="form-validation-msg" *ngIf="!formGroup.controls['specilization'].valid && formGroup.controls['specilization'].touched">
+            <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Qualification</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="e.g. MBBS, MD, MS" type="text" class="form-control" formControlName="qualification" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Medical Reg No</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="State Council Reg #" type="text" class="form-control" formControlName="regno" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Contact Phone</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Phone number" type="text" class="form-control" formControlName="contact" />
+          <div class="form-validation-msg" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
+            <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Login Email ID</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="doctor@hospital.com" type="email" class="form-control" formControlName="loginEmailId" />
+          <div class="form-validation-msg" *ngIf="!formGroup.controls['loginEmailId'].valid && formGroup.controls['loginEmailId'].touched">
+            <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Consultation Fee (₹)</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="OPD consultation fee" type="text" class="form-control" formControlName="fee" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-2">
+        <div class="clr-col-md-3">
+          <label class="form-label">Account Status</label>
+        </div>
+        <div class="clr-col-md-9">
+          <clr-toggle-wrapper class="custom-toggle-wrapper">
+            <input type="checkbox" clrToggle name="isactive" formControlName="isactive" required [(ngModel)]="isActive" />
+            <label>{{ isActive ? 'Active Doctor' : 'Inactive Account' }}</label>
+          </clr-toggle-wrapper>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Qualification</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Qualification" type="text" formControlName="qualification" />
-      <span class="required-validation" *ngIf="!formGroup.controls['qualification'].valid && formGroup.controls['qualification'].touched">
-        {{ getErrorMessage() }}
-      </span>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Login Email Id</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Login Email Id" type="email" formControlName="loginEmailId" />
-      <span class="required-validation" *ngIf="!formGroup.controls['loginEmailId'].valid && formGroup.controls['loginEmailId'].touched">
-        {{ getErrorMessage() }}
-      </span>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Contact</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Contact" type="text" formControlName="contact" />
-      <span class="required-validation" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
-        {{ getErrorMessage() }}
-      </span>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Specilization</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Specilization" type="text" formControlName="specilization" />
-      <span class="required-validation" *ngIf="!formGroup.controls['specilization'].valid && formGroup.controls['specilization'].touched">
-        {{ getErrorMessage() }}
-      </span>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Reg No</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Reg No" type="text" formControlName="regno" />
-      <span class="required-validation" *ngIf="!formGroup.controls['regno'].valid && formGroup.controls['regno'].touched">
-        {{ getErrorMessage() }}
-      </span>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Fee</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Fee" type="text" formControlName="fee" />
-      <span class="required-validation" *ngIf="!formGroup.controls['fee'].valid && formGroup.controls['fee'].touched">
-        {{ getErrorMessage() }}
-      </span>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Is Active</label>
-    </div>
-    <div class="clr-col-md-8">
-      <clr-toggle-wrapper>
-        <input type="checkbox" clrToggle name="isactive" formControlName="isactive" required [(ngModel)]="isActive" />
-      </clr-toggle-wrapper>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-    </div>
+
+  <div class="form-footer-actions">
+    <button type="submit" class="btn btn-primary">
+      <clr-icon shape="floppy"></clr-icon> Save Doctor Profile
+    </button>
   </div>
 </form>
+

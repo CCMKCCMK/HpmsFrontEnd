@@ -1,6 +1,9 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink id="link2" title="Scheduled"><clr-icon shape="calendar"></clr-icon></button>
+    <button clrTabLink id="link2" class="custom-tab-link">
+      <clr-icon shape="calendar" class="tab-icon"></clr-icon>
+      <span class="tab-label">Scheduled</span>
+    </button>
     <clr-tab-content id="content2">
       <div class="clr-row">
         <div class="clr-col-md-12">
@@ -15,7 +18,10 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink (click)="tabClick(0)" title="Out Patient "><clr-icon shape="users"></clr-icon></button>
+    <button clrTabLink (click)="tabClick(0)" class="custom-tab-link">
+      <clr-icon shape="users" class="tab-icon"></clr-icon>
+      <span class="tab-label">Out Patient</span>
+    </button>
     <clr-tab-content>
       <hpms-filter-items
         [filterList]="searchList"
@@ -38,7 +44,10 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="!opOnlyFeature">
-    <button clrTabLink id="InPatient" (click)="tabClick(1)" title="In Patient"><clr-icon shape="building"></clr-icon></button>
+    <button clrTabLink id="InPatient" (click)="tabClick(1)" class="custom-tab-link">
+      <clr-icon shape="building" class="tab-icon"></clr-icon>
+      <span class="tab-label">In Patient</span>
+    </button>
     <clr-tab-content id="InPatientContent">
       <hpms-filter-items
         [filterList]="searchList"

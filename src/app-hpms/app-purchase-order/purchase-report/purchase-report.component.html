@@ -1,24 +1,34 @@
-<div class="clr-row">
-  <div class="clr-col-md-4">
-    <hpms-custom-date-picker
-      [alloWTimeStamp]="false"
-      [placeholder]="'From Date'"
-      [selectedDate]="selectedDate"
-      (dateChange)="onSelectedDateChange($event)"
-    ></hpms-custom-date-picker>
+<div class="report-filter-card mb-3">
+  <div class="filter-card-header">
+    <clr-icon shape="calendar" class="header-icon"></clr-icon>
+    <span class="header-title">Filter Purchase Reports</span>
   </div>
-  <div class="clr-col-md-4">
-    <hpms-custom-date-picker
-      [alloWTimeStamp]="false"
-      [placeholder]="'To Date'"
-      [selectedDate]="selectedToDate"
-      (dateChange)="onSelectedToDateChange($event)"
-    ></hpms-custom-date-picker>
-  </div>
-  <div class="clr-col-md-4">
-    <button class="btn btn-primary-outline search-button-margin" (click)="searchClick()">
-      <clr-icon shape="search"></clr-icon> Search
-    </button>
+  <div class="filter-card-body">
+    <div class="clr-row align-items-center">
+      <div class="clr-col-md-4">
+        <label class="filter-label">From Date</label>
+        <hpms-custom-date-picker
+          [alloWTimeStamp]="false"
+          [placeholder]="'From Date'"
+          [selectedDate]="selectedDate"
+          (dateChange)="onSelectedDateChange($event)"
+        ></hpms-custom-date-picker>
+      </div>
+      <div class="clr-col-md-4">
+        <label class="filter-label">To Date</label>
+        <hpms-custom-date-picker
+          [alloWTimeStamp]="false"
+          [placeholder]="'To Date'"
+          [selectedDate]="selectedToDate"
+          (dateChange)="onSelectedToDateChange($event)"
+        ></hpms-custom-date-picker>
+      </div>
+      <div class="clr-col-md-4 d-flex align-items-end pt-3">
+        <button class="btn btn-primary search-btn" (click)="searchClick()">
+          <clr-icon shape="search"></clr-icon> Filter Results
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -27,9 +37,9 @@
     (click)="exportToExcel()"
     title="Export Report to Excel"
     *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
-    class="btn btn-primary btn-icon pull-right"
-    title="Add"
+    class="btn btn-success btn-icon pull-right"
   >
-    <clr-icon shape="export"></clr-icon>
+    <clr-icon shape="export"></clr-icon> Export to Excel
   </button>
 </hpms-grid>
+

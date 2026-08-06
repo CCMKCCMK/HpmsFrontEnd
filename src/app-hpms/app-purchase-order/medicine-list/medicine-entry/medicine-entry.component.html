@@ -1,36 +1,48 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Name</label>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" class="po-form-container">
+  <div class="form-card">
+    <div class="form-card-header">
+      <clr-icon shape="flask" class="header-icon"></clr-icon>
+      <span class="header-title">Item & Medicine Information</span>
     </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Name" type="text" formControlName="medicinename" />
-      <span class="required-validation" *ngIf="!formGroup.controls['medicinename'].valid && formGroup.controls['medicinename'].touched">
-        {{ getErrorMessage() }}
-      </span>
+    <div class="form-card-body">
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Medicine Name</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Enter medicine / item name" type="text" class="form-control" formControlName="medicinename" />
+          <div class="form-validation-msg" *ngIf="!formGroup.controls['medicinename'].valid && formGroup.controls['medicinename'].touched">
+            <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-start mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label">Comments & Notes</label>
+        </div>
+        <div class="clr-col-md-9">
+          <textarea placeholder="Enter item description or remarks (optional)" rows="3" class="form-control" formControlName="comments"></textarea>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-2">
+        <div class="clr-col-md-3">
+          <label class="form-label">Status</label>
+        </div>
+        <div class="clr-col-md-9">
+          <clr-toggle-wrapper class="custom-toggle-wrapper">
+            <input type="checkbox" clrToggle name="isactive" formControlName="isactive" />
+          </clr-toggle-wrapper>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Comments</label>
-    </div>
-    <div class="clr-col-md-8">
-      <textarea placeholder="Comments" formControlName="comments"></textarea>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Is Active</label>
-    </div>
-    <div class="clr-col-md-8">
-      <clr-toggle-wrapper>
-        <input type="checkbox" clrToggle name="isactive" formControlName="isactive" />
-      </clr-toggle-wrapper>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-    </div>
+
+  <div class="form-footer-actions">
+    <button type="submit" class="btn btn-primary">
+      <clr-icon shape="floppy"></clr-icon> Save Medicine Details
+    </button>
   </div>
 </form>
+

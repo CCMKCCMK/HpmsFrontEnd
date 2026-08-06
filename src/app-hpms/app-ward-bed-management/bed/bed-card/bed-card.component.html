@@ -1,69 +1,71 @@
-<span class="card clickable {{ data.bedCss }}" (click)="selectBed()">
-  <div class="card-block">
-    <div class="clr-row">
-      <div class="clr-col-md-12">
+<div class="card bed-card-container clickable {{ data.bedCss }}" (click)="selectBed()">
+  <div class="bed-card-header">
+    <div class="bed-icon-badge">
+      <clr-icon shape="host"></clr-icon>
+    </div>
+    <span class="bed-status-chip">{{ isActive ? 'Active' : 'Inactive' }}</span>
+  </div>
+  <div class="card-block bed-card-body">
+    <div class="form-group mb-2">
+      <label class="bed-label">Bed No</label>
+      <input
+        title="{{ data.bedno }}"
+        [attr.disabled]="!editBeds ? true : null"
+        class="form-control bed-input"
+        placeholder="Bed No"
+        type="text"
+        [(ngModel)]="data.bedno"
+        (change)="setBedNo($event)"
+      />
+    </div>
+
+    <div class="form-group mb-2">
+      <label class="bed-label">Daily Charge (₹)</label>
+      <input
+        title="{{ data.chargeperday }}"
+        [attr.disabled]="!editBeds ? true : null"
+        class="form-control bed-input"
+        placeholder="Price per day"
+        type="number"
+        min="1"
+        [(ngModel)]="data.chargeperday"
+        (change)="setCustomPrice($event)"
+      />
+    </div>
+
+    <div class="form-group mb-2">
+      <label class="bed-label">Bed Category</label>
+      <select
+        title="selectedBedType"
+        [attr.disabled]="!editBeds ? true : null"
+        class="form-control bed-select"
+        name="bedType"
+        [(ngModel)]="selectedBedType"
+        (change)="bedTypeChange($event.target)"
+      >
+        <option *ngFor="let item of enumKeys" [ngValue]="item">{{ bedTypes[item] }}</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-0">
+      <clr-toggle-wrapper class="custom-toggle-wrapper">
         <input
-          title="{{ data.bedno }}"
+          type="checkbox"
           [attr.disabled]="!editBeds ? true : null"
-          class="hpms-ward-conrtol-width"
-          placeholder="Bed No"
-          type="text"
-          [(ngModel)]="data.bedno"
-          (change)="setBedNo($event)"
+          clrToggle
+          name="isActive"
+          [(ngModel)]="isActive"
+          (change)="setStatus($event)"
         />
-      </div>
-    </div>
-    <div class="clr-row">
-      <div class="clr-col-md-12">
-        <input
-          title="{{ data.chargeperday }}"
-          [attr.disabled]="!editBeds ? true : null"
-          class="hpms-ward-conrtol-width"
-          placeholder="Custom Price"
-          type="number"
-          min="1"
-          [(ngModel)]="data.chargeperday"
-          (change)="setCustomPrice($event)"
-        />
-      </div>
-    </div>
-    <div class="clr-row">
-      <div class="clr-col-md-12">
-        <label>Bed Type</label>
-        <select
-          title="selectedBedType"
-          [attr.disabled]="!editBeds ? true : null"
-          class="hpms-ward-conrtol-width"
-          name="bedType"
-          [(ngModel)]="selectedBedType"
-          (change)="bedTypeChange($event.target)"
-        >
-          <option *ngFor="let item of enumKeys" [ngValue]="item">{{ bedTypes[item] }}</option>
-        </select>
-      </div>
-    </div>
-    <div class="clr-row">
-      <div class="clr-col-md-12">
-        <clr-toggle-wrapper>
-          <input
-            type="checkbox"
-            [attr.disabled]="!editBeds ? true : null"
-            clrToggle
-            name="isActive"
-            [(ngModel)]="isActive"
-            (change)="setStatus($event)"
-          />
-          <label>Is Active</label>
-        </clr-toggle-wrapper>
-      </div>
+        <label>Active Bed</label>
+      </clr-toggle-wrapper>
     </div>
   </div>
-  <div class="card-img">
-    <img src="assets/img/icons/bed.png" alt="bed" />
-  </div>
-  <div class="card-footer" *ngIf="editBeds">
-    <button class="btn btn-icon btn-danger" title="Delete Bed" (click)="delete()">
-      <clr-icon shape="trash"></clr-icon>
+
+  <div class="card-footer bed-card-footer" *ngIf="editBeds">
+    <button class="btn btn-sm btn-outline-danger" title="Delete Bed" (click)="delete()">
+      <clr-icon shape="trash"></clr-icon> Delete Bed
     </button>
   </div>
-</span>
+</div>
+

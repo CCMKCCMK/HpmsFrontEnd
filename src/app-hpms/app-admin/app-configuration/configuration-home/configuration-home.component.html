@@ -2,20 +2,30 @@
   <div class="clr-col-md-12">
     <clr-tabs>
       <clr-tab>
-        <button clrTabLink><clr-icon shape="cog" title=" Scheduler Config"></clr-icon></button>
+        <button clrTabLink class="custom-tab-link">
+          <clr-icon shape="cog" class="tab-icon"></clr-icon>
+          <span class="tab-label">Scheduler Config</span>
+        </button>
         <clr-tab-content *clrIfActive>
           <hpms-scheduler-config></hpms-scheduler-config>
         </clr-tab-content>
       </clr-tab>
 
       <clr-tab>
-        <button clrTabLink><clr-icon shape="bell" title=" Notification"></clr-icon></button>
+        <button clrTabLink class="custom-tab-link">
+          <clr-icon shape="bell" class="tab-icon"></clr-icon>
+          <span class="tab-label">Notification Config</span>
+        </button>
         <clr-tab-content *clrIfActive>
           <hpms-notification-config></hpms-notification-config>
         </clr-tab-content>
       </clr-tab>
+
       <clr-tab>
-        <button clrTabLink><clr-icon shape="bell-curve" title=" User Notification Map"></clr-icon></button>
+        <button clrTabLink class="custom-tab-link">
+          <clr-icon shape="users" class="tab-icon"></clr-icon>
+          <span class="tab-label">User Notification Map</span>
+        </button>
         <clr-tab-content *clrIfActive>
           <hpms-user-notification-map></hpms-user-notification-map>
         </clr-tab-content>

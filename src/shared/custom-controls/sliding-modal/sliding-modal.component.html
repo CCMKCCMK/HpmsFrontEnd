@@ -1,24 +1,47 @@
-<div [class]="modalSize">
-  <clr-modal
-    [(clrModalOpen)]="displayModal"
-    [clrModalClosable]="false"
-    [clrModalSize]="modalSize === 'xl' ? 'lg' : modalSize"
-    [clrModalStaticBackdrop]="true"
-    class="sliding-modal"
-  >
-    <h4 class="modal-title modal-title-border">
-      <button aria-label="Close" class="close close-button" type="button" (click)="close()">
-        <clr-icon aria-hidden="true" shape="close"></clr-icon>
-      </button>
-      {{ modalTitle }}
+<div [ngClass]="[modalSize, 'modal-variant-' + variant, isMaximized ? 'modal-maximized' : '']">
+  <clr-modal [(clrModalOpen)]="displayModal" [clrModalClosable]="false"
+    [clrModalSize]="isMaximized ? 'xl' : (modalSize === 'xl' ? 'lg' : modalSize)" [clrModalStaticBackdrop]="true"
+    [ngClass]="{'sliding-modal': true, 'is-maximized': isMaximized}">
+    <h4 class="modal-title modal-header-custom">
+      <div class="header-left">
+        <div class="header-icon-badge" *ngIf="icon">
+          <clr-icon [attr.shape]="icon"></clr-icon>
+        </div>
+        <div class="header-text-group">
+          <span class="modal-header-title-text">{{ modalTitle }}</span>
+          <span class="modal-header-subtitle" *ngIf="subtitle">{{ subtitle }}</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button *ngIf="showMaximize" type="button" class="modal-control-btn maximize-btn"
+          [title]="isMaximized ? 'Restore window size' : 'Maximize window'" (click)="toggleMaximize()">
+          <svg *ngIf="!isMaximized" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+          </svg>
+          <svg *ngIf="isMaximized" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="4" width="12" height="12" rx="2"></rect>
+            <path d="M4 8v11a1 1 0 0 0 1 1h11"></path>
+          </svg>
+        </button>
+        <button aria-label="Close" class="modal-control-btn close-btn" type="button" title="Close dialog (Esc)"
+          (click)="close()">
+          <clr-icon aria-hidden="true" shape="close"></clr-icon>
+        </button>
+      </div>
     </h4>
 
     <div class="modal-body position-relative overflow-y-auto" *ngIf="displayModal">
       <ng-content></ng-content>
     </div>
-    <div class="modal-footer">
-      <!-- <button type="button" class="btn btn-secondary" (click)="close()">{{ cancelText }}</button> -->
-      <button type="button" class="btn btn-outline" *ngIf="okText">{{ okText }}</button>
+
+    <div class="modal-footer modal-footer-custom">
+      <ng-content select="[modal-footer]"></ng-content>
+
+      <button type="button" class="btn btn-primary" (click)="onOkClick()" *ngIf="okText">
+        <clr-icon shape="check"></clr-icon> {{ okText }}
+      </button>
     </div>
   </clr-modal>
 </div>

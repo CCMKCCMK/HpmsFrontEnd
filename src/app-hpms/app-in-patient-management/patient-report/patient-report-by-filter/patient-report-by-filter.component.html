@@ -1,31 +1,47 @@
-<clr-tabs>
-  <clr-tab>
-    <button clrTabLink><clr-icon shape="filter-grid" title="Patient Report By Filter"></clr-icon></button>
-    <clr-tab-content *clrIfActive="true">
-      <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search'" (searchClick)="searchItems($event)"> </hpms-filter-items>
-      <hpms-grid [enableEditContextMenu]="false" [dataSource]="gridData" [columns]="columnDefinition">
-        <button
-          (click)="exportToExcel()"
-          title="Export Report to Excel"
-          *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
-          class="btn btn-primary btn-icon pull-right"
-          title="Add"
-        >
-          <clr-icon shape="export"></clr-icon>
-        </button>
-      </hpms-grid>
-    </clr-tab-content>
-  </clr-tab>
-  <clr-tab>
-    <button clrTabLink><clr-icon shape="details" title="Patient Bill Report"></clr-icon></button>
-    <clr-tab-content *clrIfActive>
-      <hpms-patient-bill-report [showAddBill]="false"></hpms-patient-bill-report>
-    </clr-tab-content>
-  </clr-tab>
-  <clr-tab>
-    <button clrTabLink><clr-icon shape="calender" title="By Appointment Date"></clr-icon></button>
-    <clr-tab-content *clrIfActive>
-      <hpms-patient-periodic-report></hpms-patient-periodic-report>
-    </clr-tab-content>
-  </clr-tab>
-</clr-tabs>
+<div class="custom-reports-tab-container">
+  <clr-tabs class="custom-modern-tabs">
+    <clr-tab>
+      <button clrTabLink class="custom-tab-link">
+        <clr-icon shape="filter-grid" class="tab-icon"></clr-icon>
+        <span class="tab-label">Filter Report</span>
+      </button>
+      <clr-tab-content *clrIfActive="true">
+        <div class="tab-content-wrapper">
+          <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search'" (searchClick)="searchItems($event)">
+          </hpms-filter-items>
+          <hpms-grid [enableEditContextMenu]="false" [dataSource]="gridData" [columns]="columnDefinition">
+            <button (click)="exportToExcel()" title="Export Report to Excel"
+              *ngIf="columnDefinition.length > 0 && gridData && gridData.length > 0"
+              class="btn btn-primary btn-icon pull-right" title="Export">
+              <clr-icon shape="export"></clr-icon> Export to Excel
+            </button>
+          </hpms-grid>
+        </div>
+      </clr-tab-content>
+    </clr-tab>
+
+    <clr-tab>
+      <button clrTabLink class="custom-tab-link">
+        <clr-icon shape="details" class="tab-icon"></clr-icon>
+        <span class="tab-label">Patient Bill Report</span>
+      </button>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <hpms-patient-bill-report [showAddBill]="false"></hpms-patient-bill-report>
+        </div>
+      </clr-tab-content>
+    </clr-tab>
+
+    <clr-tab>
+      <button clrTabLink class="custom-tab-link">
+        <clr-icon shape="event" class="tab-icon"></clr-icon>
+        <span class="tab-label">Appointment Date Report</span>
+      </button>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <hpms-patient-periodic-report></hpms-patient-periodic-report>
+        </div>
+      </clr-tab-content>
+    </clr-tab>
+  </clr-tabs>
+</div>

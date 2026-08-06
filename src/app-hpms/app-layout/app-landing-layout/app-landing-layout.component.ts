@@ -30,6 +30,7 @@ export class AppLandingLayoutComponent implements OnInit, OnDestroy {
   ) {}
   ngOnInit(): void {
     this.convertMenus();
+    this.initParentPathFromUrl();
     this.listenRouting();
     this.chatService?.initChatAdapter()?.subscribe();
   }
@@ -69,19 +70,34 @@ export class AppLandingLayoutComponent implements OnInit, OnDestroy {
     }
   }
 
+  private initParentPathFromUrl() {
+    const currentUrl = this._router.url || window.location.hash || '';
+    this.syncStateWithUrl(currentUrl);
+  }
+
   private listenRouting() {
-    let routerUrl: string, routerList: Array<any>, target: any;
-    this._router.events.subscribe((router: any) => {
-      routerUrl = router.urlAfterRedirects;
-      if (routerUrl && typeof routerUrl === 'string') {
+    this._router.events.subscribe((event: any) => {
+      const url = event?.urlAfterRedirects || event?.url || this._router.url;
+      if (url && typeof url === 'string') {
+        this.syncStateWithUrl(url);
         const layOut = '/layout';
-        const fullUrlWithoutLayout = routerUrl?.substring(layOut.length + 1);
+        const fullUrlWithoutLayout = url?.substring(layOut.length + 1);
         const currentPath = this.menuService?.flatRouteItems?.find(x => x?.path === fullUrlWithoutLayout);
         this.breadcrumbList = [];
         this.upateParentPathBreadCrumb(currentPath);
         this.breadcrumbList = this.breadcrumbList.reverse();
       }
     });
+  }
+
+  private syncStateWithUrl(url: string) {
+    if (!url) return;
+    const userMenus = this.menuService.menus || this.helperService.userMenus || [];
+    const matchedRoot = userMenus.find(menu => url.includes(menu.path) || (menu.path && url.indexOf(menu.path) > -1));
+    if (matchedRoot) {
+      this.parentPath = matchedRoot.path;
+      this.toolBarItems = this.menuService.getModuleMenus(matchedRoot.path);
+    }
   }
   private upateParentPathBreadCrumb(currentPath: any) {
     if (currentPath) {

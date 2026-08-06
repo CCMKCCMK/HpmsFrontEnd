@@ -1,70 +1,96 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label required>Name</label>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" class="po-form-container">
+  <div class="form-card mb-3">
+    <div class="form-card-header">
+      <clr-icon shape="certificate" class="header-icon"></clr-icon>
+      <span class="header-title">1. License & Regulatory Authority</span>
     </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Name" type="text" formControlName="licensename" />
-      <span class="required-validation" *ngIf="!formGroup.controls['licensename'].valid && formGroup.controls['licensename'].touched">
-        {{ getErrorMessage() }}
-      </span>
+    <div class="form-card-body">
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">License Name</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Enter license / registration title" type="text" class="form-control" formControlName="licensename" />
+          <div class="form-validation-msg" *ngIf="!formGroup.controls['licensename'].valid && formGroup.controls['licensename'].touched">
+            <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+          </div>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Issuing Authority</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Government / Licensing body name" type="text" class="form-control" formControlName="issuingauthority" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Renewal Date</label>
+        </div>
+        <div class="clr-col-md-9">
+          <hpms-custom-date-picker
+            [alloWTimeStamp]="false"
+            [isRequired]="true"
+            formControlName="renewaldate"
+            [placeholder]="'Select renewal date'"
+            [selectedDate]="renewalDate"
+            (dateChange)="renewalDateChange($event)"
+          >
+          </hpms-custom-date-picker>
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-3">
+        <div class="clr-col-md-3">
+          <label class="form-label required-field">Reminder Days (Alert)</label>
+        </div>
+        <div class="clr-col-md-9">
+          <input placeholder="Days before expiry to trigger alert" type="number" class="form-control" formControlName="remainderdays" />
+        </div>
+      </div>
+
+      <div class="clr-row align-items-center mb-2">
+        <div class="clr-col-md-3">
+          <label class="form-label">Renewal Status</label>
+        </div>
+        <div class="clr-col-md-9">
+          <clr-toggle-wrapper class="custom-toggle-wrapper">
+            <input type="checkbox" clrToggle name="isrenewed" formControlName="isrenewed" [(ngModel)]="isRenewed" />
+            <label>{{ isRenewed ? 'License Renewed' : 'Pending Renewal' }}</label>
+          </clr-toggle-wrapper>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label required>Issuing Authority</label>
+
+  <div class="form-card mb-3">
+    <div class="form-card-header">
+      <clr-icon shape="cloud" class="header-icon"></clr-icon>
+      <span class="header-title">2. Scanned License Document</span>
     </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Issuing Authority" type="text" formControlName="issuingauthority" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label required>Remainder Days</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input placeholder="Remainder Days" type="number" formControlName="remainderdays" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label required>Renewal Date</label>
-    </div>
-    <div class="clr-col-md-8">
-      <hpms-custom-date-picker
-        [alloWTimeStamp]="false"
-        [isRequired]="true"
-        formControlName="renewaldate"
-        [placeholder]="'Renewal Date'"
-        [selectedDate]="renewalDate"
-        (dateChange)="renewalDateChange($event)"
-      >
-      </hpms-custom-date-picker>
+    <div class="form-card-body">
+      <div class="clr-row align-items-center mb-2">
+        <div class="clr-col-md-3">
+          <label class="form-label">Scanned Copy</label>
+        </div>
+        <div class="clr-col-md-9">
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="fileInput.click()">
+            <clr-icon shape="cloud-upload"></clr-icon> Upload License Document
+          </button>
+          <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
+          <img class="logo-preview logo-margin ms-3 border rounded" [src]="urlData" *ngIf="urlData" style="max-height: 80px;" />
+        </div>
+      </div>
     </div>
   </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Is Renewed</label>
-    </div>
-    <div class="clr-col-md-8">
-      <clr-toggle-wrapper class="lr-checkbox">
-        <input type="checkbox" clrToggle name="isrenewed" formControlName="isrenewed" [(ngModel)]="isRenewed" />
-      </clr-toggle-wrapper>
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">Choose Scanned File</div>
-    <div class="clr-col-md-8">
-      <button type="button" class="btn btn-primary-outline file-upload-margin" (click)="fileInput.click()">
-        <clr-icon shape="cloud"></clr-icon>
-      </button>
-      <input hidden accept="image/*" (change)="chooseFile(fileInput.files)" #fileInput type="file" id="file" />
-      <img class="logo-preview logo-margin" [src]="urlData" *ngIf="urlData" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save</button>
-    </div>
+
+  <div class="form-footer-actions">
+    <button type="submit" class="btn btn-primary">
+      <clr-icon shape="floppy"></clr-icon> Save License Registration
+    </button>
   </div>
 </form>
+

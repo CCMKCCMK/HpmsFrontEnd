@@ -1,6 +1,9 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink id="link1"><clr-icon shape="calendar" title="Calendar View"></clr-icon></button>
+    <button clrTabLink id="link1" class="custom-tab-link">
+      <clr-icon shape="calendar" class="tab-icon"></clr-icon>
+      <span class="tab-label">Calendar View</span>
+    </button>
     <clr-tab-content id="content1" *clrIfActive>
       <div class="clr-row">
         <div class="clr-col-md-12">
@@ -15,7 +18,10 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab>
-    <button clrTabLink><clr-icon shape="clipboard" title="Booking Details"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="clipboard" class="tab-icon"></clr-icon>
+      <span class="tab-label">Booking Details</span>
+    </button>
     <clr-tab-content *clrIfActive="true">
       <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Laboratory Appointments'" (searchClick)="searchClick($event)">
       </hpms-filter-items>

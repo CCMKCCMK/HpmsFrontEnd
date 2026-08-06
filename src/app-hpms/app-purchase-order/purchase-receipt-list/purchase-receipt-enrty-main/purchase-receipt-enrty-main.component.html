@@ -1,6 +1,9 @@
 <clr-tabs>
   <clr-tab>
-    <button clrTabLink><clr-icon shape="list" title="Purchase Receipts"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="list" class="tab-icon"></clr-icon>
+      <span class="tab-label">Purchase Receipts</span>
+    </button>
     <clr-tab-content *clrIfActive>
       <div class="clr-row">
         <div class="clr-col-md-12">
@@ -506,7 +509,10 @@
     </clr-tab-content>
   </clr-tab>
   <clr-tab *ngIf="enablePayment">
-    <button clrTabLink><clr-icon shape="rupee" title="Payments"></clr-icon></button>
+    <button clrTabLink class="custom-tab-link">
+      <clr-icon shape="rupee" class="tab-icon"></clr-icon>
+      <span class="tab-label">Payments</span>
+    </button>
     <clr-tab-content *clrIfActive>
       <hpms-po-payment
         [vendorDetails]="vendorDetails"

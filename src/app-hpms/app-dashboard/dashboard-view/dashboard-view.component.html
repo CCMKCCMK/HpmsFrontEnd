@@ -1,8 +1,16 @@
-<div class="clr-row">
-  <div class="clr-col-md-2"><strong>My Dashboard</strong></div>
-  <div class="clr-col-md-10">
+<div class="db-header-banner mb-3">
+  <div class="banner-title-block">
+    <div class="title-icon-badge">
+      <clr-icon shape="dashboard"></clr-icon>
+    </div>
+    <div class="title-text-group">
+      <h3 class="banner-title">Hospital Executive Dashboard</h3>
+      <span class="banner-subtitle">Real-time metrics, patient admissions, and inventory status</span>
+    </div>
+  </div>
+  <div class="banner-filter-block">
     <hpms-custom-date-picker
-      class="pull-right"
+      class="custom-db-date-picker"
       [isRequired]="true"
       [placeholder]="'Filter By Date'"
       [selectedDate]="filterDate"
@@ -11,6 +19,7 @@
     </hpms-custom-date-picker>
   </div>
 </div>
+
 <ng-container *ngIf="loadDashBoard">
   <div class="db-view">
     <ng-container *ngIf="isAdmin || isSpecialUser">

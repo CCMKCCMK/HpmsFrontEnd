@@ -1,3 +1,70 @@
-.balance-txt-color {
-  color: green;
+.po-payment-header-card {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+
+  .payment-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+
+      .payment-icon-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        background: #059669;
+        border-radius: 10px;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+
+        clr-icon {
+          width: 22px;
+          height: 22px;
+          fill: #ffffff;
+        }
+      }
+
+      .payment-banner-text {
+        .banner-label {
+          font-size: 0.78rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.4px;
+          color: #047857;
+          display: block;
+        }
+
+        .banner-balance-amount {
+          font-size: 1.15rem;
+          font-weight: 700;
+          color: #064e3b;
+          margin: 0;
+        }
+      }
+    }
+
+    .banner-right-actions {
+      .btn {
+        border-radius: 6px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+    }
+  }
 }
+
+.balance-txt-color {
+  color: #047857;
+}
+

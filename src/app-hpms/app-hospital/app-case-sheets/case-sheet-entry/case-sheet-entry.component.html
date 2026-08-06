@@ -2,7 +2,10 @@
   <div class="clr-col-md-12">
     <clr-tabs>
       <clr-tab>
-        <button clrTabLink><clr-icon shape="add-text" title="Single Entry"></clr-icon></button>
+        <button clrTabLink class="custom-tab-link">
+          <clr-icon shape="add-text" class="tab-icon"></clr-icon>
+          <span class="tab-label">Single Entry</span>
+        </button>
         <clr-tab-content *clrIfActive>
           <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
             <div class="clr-row">
@@ -209,13 +212,19 @@
       </clr-tab>
 
       <clr-tab>
-        <button clrTabLink><clr-icon shape="book" title="Excel Entry"></clr-icon></button>
+        <button clrTabLink class="custom-tab-link">
+          <clr-icon shape="book" class="tab-icon"></clr-icon>
+          <span class="tab-label">Excel Entry</span>
+        </button>
         <clr-tab-content *clrIfActive>
           <hpms-case-sheet-multiple-entry></hpms-case-sheet-multiple-entry>
         </clr-tab-content>
       </clr-tab>
       <clr-tab>
-        <button clrTabLink><clr-icon shape="circle-arrow" title="Upload Case Sheets"></clr-icon></button>
+        <button clrTabLink class="custom-tab-link">
+          <clr-icon shape="circle-arrow" dir="up" class="tab-icon"></clr-icon>
+          <span class="tab-label">Upload Case Sheets</span>
+        </button>
         <clr-tab-content *clrIfActive>
           <hpms-case-sheet-upload></hpms-case-sheet-upload>
         </clr-tab-content>

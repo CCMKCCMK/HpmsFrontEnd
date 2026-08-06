@@ -339,6 +339,9 @@ export class AutoCompleteComponent implements OnInit, OnChanges, AfterViewInit, 
    * Scroll items
    */
   public handleScroll() {
+    if (!this.filteredListElement || !this.filteredListElement.nativeElement) {
+      return;
+    }
     this.renderer.listen(this.filteredListElement.nativeElement, 'scroll', () => {
       this.scrollToEnd();
     });
@@ -454,10 +457,6 @@ export class AutoCompleteComponent implements OnInit, OnChanges, AfterViewInit, 
   }
 
   handleClose() {
-    if (!this.isOpen) {
-      this.isFocused = false;
-      return;
-    }
     this.isOpen = false;
     this.overlay = false;
     this.filteredList = [];
@@ -467,6 +466,7 @@ export class AutoCompleteComponent implements OnInit, OnChanges, AfterViewInit, 
     this.isFocused = false;
     this.closed.emit();
   }
+
 
   handleFocus(e) {
     this.searchInput.nativeElement.focus();
@@ -482,7 +482,7 @@ export class AutoCompleteComponent implements OnInit, OnChanges, AfterViewInit, 
   }
 
   scrollToEnd(): void {
-    if (this.isScrollToEnd) {
+    if (this.isScrollToEnd || !this.filteredListElement || !this.filteredListElement.nativeElement) {
       return;
     }
 
@@ -631,10 +631,14 @@ export class AutoCompleteComponent implements OnInit, OnChanges, AfterViewInit, 
     // Define list element
     if (!this.historyList.length || !this.isHistoryListVisible) {
       // filteredList element
-      listElement = this.filteredListElement.nativeElement;
+      listElement = this.filteredListElement?.nativeElement;
     } else {
       // historyList element
-      listElement = this.historyListElement.nativeElement;
+      listElement = this.historyListElement?.nativeElement;
+    }
+
+    if (!listElement || !listElement.childNodes) {
+      return;
     }
 
     const items = Array.prototype.slice.call(listElement.childNodes).filter((node: any) => {

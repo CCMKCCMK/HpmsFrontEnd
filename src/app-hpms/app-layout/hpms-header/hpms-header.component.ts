@@ -1,4 +1,7 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, OnDestroy } from '@angular/core';
+import { Router, NavigationEnd } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
 import { MenuService } from 'app-hpms/services/menu.service';
 import { HelperService } from '@shared/services/helper.service';
 import { GlobalConstant } from 'app-hpms/constants/App.Constants';
@@ -10,12 +13,19 @@ import { ScreenPermissionValidatorService } from 'app-hpms/commons/services/scre
 import { GlobalPatientSearchService } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/services/global-patient-search.service';
 import { PatientDropdown } from 'app-hpms/commons/model/patient-drop-down.model';
 import { PatientManagementActions } from 'app-hpms/app-in-patient-management/patient-management/patient-registration/constant/patient-registration.constant';
+
+export interface BreadcrumbItem {
+  label: string;
+  path?: string;
+  icon?: string;
+}
+
 @Component({
   selector: 'hpms-header',
   templateUrl: './hpms-header.component.html',
   styleUrls: ['./hpms-header.component.scss']
 })
-export class HpmsHeaderComponent implements OnInit {
+export class HpmsHeaderComponent implements OnInit, OnDestroy {
   @Output() headerNavClick = new EventEmitter<string>();
   _menuItems: any[];
   _activeChildMenuPath = '';
@@ -23,13 +33,18 @@ export class HpmsHeaderComponent implements OnInit {
   _showAbout = false;
   searchKey: any;
   keyword = 'text';
+  currentBreadcrumbs: BreadcrumbItem[] = [];
+
   private masterDataRoute = RootROUTES[1]?.path;
   private _patientDdl: PatientDropdown[] = [];
   private selectedPatient: PatientDropdown;
   private _displayPatientModal: boolean;
+  private routerSub: Subscription;
+
   constructor(
     private menuService: MenuService,
     private helperService: HelperService,
+    private router: Router,
     private qrScannerService: QrScannerService,
     private permissionService: PermissionService,
     private changePasswordService: ChangePasswordService,
@@ -38,9 +53,24 @@ export class HpmsHeaderComponent implements OnInit {
   ) {
     this.subscribeActiveMenu();
   }
+
   ngOnInit(): void {
     this._menuItems = this.helperService.userMenus;
+    this.updateBreadcrumbsFromUrl(this.router.url);
+
+    this.routerSub = this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this.updateBreadcrumbsFromUrl(event.urlAfterRedirects || event.url);
+      });
   }
+
+  ngOnDestroy(): void {
+    if (this.routerSub) {
+      this.routerSub.unsubscribe();
+    }
+  }
+
   toggleHamburgerMenu() {
     const container = document.querySelector('.main-container, clr-main-container');
     if (container) {
@@ -57,6 +87,74 @@ export class HpmsHeaderComponent implements OnInit {
     const childRoute = this.menuService.getDefaultChildRoute(path);
     this.headerNavClick.emit(path);
     this._activeChildMenuPath = childRoute;
+    if (childRoute) {
+      const targetRoute = childRoute.includes(GlobalConstant.hpmsLayout)
+        ? childRoute
+        : GlobalConstant.hpmsLayout + '/' + childRoute;
+      this.helperService.redirectToURL(targetRoute);
+    }
+  }
+
+  onBreadcrumbClick(crumb: BreadcrumbItem) {
+    if (crumb.path) {
+      this.helperService.redirectToURL(crumb.path);
+    }
+  }
+
+  private updateBreadcrumbsFromUrl(url: string) {
+    if (!url) return;
+    const userMenus = this.helperService.userMenus || [];
+    const breadcrumbs: BreadcrumbItem[] = [];
+
+    const rootMenu = userMenus.find(menu => url.indexOf(menu.path) > -1 || (menu.path && url.includes(menu.path)));
+
+    if (rootMenu) {
+      this._activeChildMenuPath = rootMenu.path;
+      breadcrumbs.push({
+        label: rootMenu.title || (rootMenu as any).name || 'Module',
+        icon: 'folder',
+        path: rootMenu.path
+      });
+
+      const moduleNodes = this.menuService.getModuleMenus(rootMenu.path) || rootMenu.node || [];
+      const childMenu = moduleNodes.find(node => url.indexOf(node.path) > -1 || (node.path && url.includes(node.path)));
+
+      if (childMenu) {
+        breadcrumbs.push({
+          label: childMenu.title || (childMenu as any).name,
+          icon: 'file',
+          path: childMenu.path
+        });
+      } else {
+        const segments = url.split('?')[0].split('#')[0].split('/').filter(Boolean);
+        const lastSegment = segments[segments.length - 1];
+        if (lastSegment && lastSegment !== rootMenu.path && lastSegment !== 'hpmsLayout') {
+          const friendlyName = this.formatSegmentName(lastSegment);
+          breadcrumbs.push({
+            label: friendlyName,
+            icon: 'file'
+          });
+        }
+      }
+    } else {
+      const segments = url.split('?')[0].split('#')[0].split('/').filter(Boolean);
+      const lastSegment = segments[segments.length - 1] || 'Dashboard';
+      breadcrumbs.push({
+        label: this.formatSegmentName(lastSegment),
+        icon: 'applications'
+      });
+    }
+
+    this.currentBreadcrumbs = breadcrumbs;
+  }
+
+  private formatSegmentName(segment: string): string {
+    if (!segment) return '';
+    const result = segment
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/[-_]/g, ' ')
+      .trim();
+    return result.charAt(0).toUpperCase() + result.slice(1);
   }
   logout() {
     this.helperService.clearLocalStorage();

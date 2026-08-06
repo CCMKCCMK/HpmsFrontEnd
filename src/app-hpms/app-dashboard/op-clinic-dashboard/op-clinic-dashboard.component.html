@@ -1,18 +1,25 @@
-<div *ngIf="tileList.length > 0">
-  <ng-container *ngFor="let tile of tileList; let i = index">
-    <div class="clr-row" *ngIf="i % 4 === 0">
-      <div class="clr-col-md-4" *ngFor="let tile of tileList.slice(i, i + 4)">
-        <div class="info-tile tile-midnightblue">
-          <div class="tile-heading" (click)="openPatientDetails(tile)" title="Click View Patient Details">
-            <div class="pull-left">{{ tile.patientName }}</div>
-          </div>
-          <div class="tile-body" (click)="openBookingDetails(tile)" title="Click View Booking Details">
-            <div class="pull-left"><i class="fa fa-group mrgn-right-fa"></i></div>
-            <div class="pull-right"></div>
-            {{ getFormattedDate(tile) }}
-          </div>
+<div class="op-clinic-dashboard-container" *ngIf="tileList && tileList.length > 0">
+  <div class="op-tiles-grid">
+    <div
+      class="op-patient-card"
+      *ngFor="let tile of tileList"
+    >
+      <div class="op-card-header" (click)="openPatientDetails(tile)" title="Click View Patient Details">
+        <div class="patient-avatar">
+          <clr-icon shape="user"></clr-icon>
+        </div>
+        <div class="patient-name" title="{{ tile.patientName }}">{{ tile.patientName }}</div>
+      </div>
+      <div class="op-card-body" (click)="openBookingDetails(tile)" title="Click View Booking Details">
+        <div class="op-booking-info">
+          <clr-icon shape="event" class="info-icon"></clr-icon>
+          <span class="booking-date">{{ getFormattedDate(tile) }}</span>
+        </div>
+        <div class="op-action-tag">
+          <span>View Booking</span>
+          <clr-icon shape="angle" dir="right"></clr-icon>
         </div>
       </div>
     </div>
-  </ng-container>
+  </div>
 </div>

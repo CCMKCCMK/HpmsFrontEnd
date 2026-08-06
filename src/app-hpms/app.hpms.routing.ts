@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule, HashLocationStrategy, LocationStrategy } from '@angular/common';
-import { Routes, RouterModule } from '@angular/router';
+import { Routes, RouterModule, PreloadAllModules } from '@angular/router';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { AuthGuard } from './services/auth.guard';
 import { GlobalConstant } from './constants/App.Constants';
@@ -97,7 +97,15 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [CommonModule, RouterModule.forRoot(routes, { useHash: true, relativeLinkResolution: 'legacy' })],
+  imports: [
+    CommonModule,
+    RouterModule.forRoot(routes, {
+      useHash: true,
+      relativeLinkResolution: 'legacy',
+      preloadingStrategy: PreloadAllModules
+    })
+  ],
   providers: [{ provide: LocationStrategy, useClass: HashLocationStrategy }]
 })
 export class AppHpmsRoutingModule {}
+

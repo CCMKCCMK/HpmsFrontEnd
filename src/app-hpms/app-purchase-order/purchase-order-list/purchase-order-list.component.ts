@@ -26,7 +26,7 @@ import { GlobalConstant } from 'app-hpms/constants/App.Constants';
 export class PurchaseOrderListComponent extends BaseFields implements OnInit {
   allGridData: PurchaseOrderMaster[] = [];
   editData: PurchaseOrderMaster = <PurchaseOrderMaster>{};
-  displayModal = false;
+  private _displayModal = false;
   selectedVendor: number = -1;
   contextMenuItems: GridContextMenu[] = [];
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;
@@ -104,14 +104,20 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
     }
     setTimeout(() => {
       this.displayModal = true;
-    }, 300);
+    }, 150);
   }
   onModalClose($event) {
-    this._displayPoPayments = true;
-    if ($event) {
-      this.displayModal = false;
+    this.displayModal = false;
+    this._displayPoPayments = false;
+    if ($event && ($event === true || $event.refresh)) {
       this.loadGrid();
     }
+  }
+  get displayModal(): boolean {
+    return this._displayModal;
+  }
+  set displayModal(value: boolean) {
+    this._displayModal = value;
   }
   OnSelectedVendorChange($event: SelectModel) {
     if ($event) {

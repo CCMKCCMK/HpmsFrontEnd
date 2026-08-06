@@ -1,27 +1,33 @@
-<div class="clr-row">
-  <div class="clr-col-md-12">
-    <i class="balance-txt-color"
-      ><strong> {{ balanceAmountText }}</strong></i
-    >
+<div class="po-payment-header-card mb-3">
+  <div class="payment-banner-content">
+    <div class="banner-left">
+      <div class="payment-icon-badge">
+        <clr-icon shape="wallet"></clr-icon>
+      </div>
+      <div class="payment-banner-text">
+        <span class="banner-label">Payment Balance Status</span>
+        <h4 class="banner-balance-amount">{{ balanceAmountText }}</h4>
+      </div>
+    </div>
+    <div class="banner-right-actions" *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
+      <button class="btn btn-outline-primary" (click)="downloadInvoice()">
+        <clr-icon shape="printer"></clr-icon> Print Payment Invoice
+      </button>
+    </div>
   </div>
 </div>
+
 <hpms-grid
   [dataSource]="allGridData"
   (gridRowSelect)="onGridRowSelect($event)"
   [columns]="columnDefinition"
   [contextMenuItems]="contextMenuItems"
 >
-  <button class="btn btn-primary btn-icon pull-right" (click)="openDialog(false)" title="Add">
-    <clr-icon shape="plus"></clr-icon>
-  </button>
-  <button
-    class="btn btn-primary btn-icon pull-right"
-    *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0"
-    (click)="downloadInvoice()"
-  >
-    <clr-icon shape="printer"></clr-icon> Print Invoice
+  <button class="btn btn-primary btn-icon pull-right" (click)="openDialog(false)" title="Add New Payment">
+    <clr-icon shape="plus"></clr-icon> New Payment
   </button>
 </hpms-grid>
+
 <hpms-sliding-modal
   [displayModal]="displayModal"
   [modalId]="'blockModal'"

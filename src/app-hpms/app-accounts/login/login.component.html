@@ -1,68 +1,95 @@
-<div class="clr-row">
-  <div class="clr-col-12">
-    <div class="wrapper login">
-      <div class="container">
-        <div class="col-left">
-          <div class="login-text">
-            <h2>POIGAI HPMS</h2>
-            <p>A digital solution to solve real world problem in managing <br />hospital and patient details.</p>
+<div class="login-page-wrapper">
+  <div class="login-card-container">
+    <!-- Left Hero Banner -->
+    <div class="login-hero-side">
+      <div class="hero-content">
+        <div class="brand-badge mb-3">
+          <clr-icon shape="building" class="brand-icon"></clr-icon>
+        </div>
+        <h1 class="brand-title">POIGAI HPMS</h1>
+        <p class="brand-subtitle">
+          Next-generation Hospital & Patient Management System powering modern healthcare operations.
+        </p>
+
+        <div class="feature-pills">
+          <div class="pill-item">
+            <clr-icon shape="success-standard"></clr-icon> IPD & OPD Management
+          </div>
+          <div class="pill-item">
+            <clr-icon shape="success-standard"></clr-icon> Smart Billing & Accounting
+          </div>
+          <div class="pill-item">
+            <clr-icon shape="success-standard"></clr-icon> Pharmacy & Inventory Control
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footer-branding">
+        <span>Powered by <strong>ViGo Analytics</strong></span>
+      </div>
+    </div>
+
+    <!-- Right Login Form Side -->
+    <div class="login-form-side">
+      <div class="form-header text-center">
+        <h2>Welcome Back</h2>
+        <p class="text-muted">Sign in to your hospital management portal</p>
+      </div>
+
+      <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" class="login-form">
+        <div class="form-group mb-3">
+          <label class="form-label">Email / User Name <span class="text-danger">*</span></label>
+          <div class="input-icon-group">
+            <clr-icon shape="user" class="input-icon"></clr-icon>
+            <input type="text" class="form-control login-input" placeholder="Enter your user name or email" name="email"
+              formControlName="username" required />
           </div>
         </div>
 
-        <div class="col-right">
-          <div class="login-form">
-            <h2>Login</h2>
-            <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-              <p>
-                <label>Email address<span>*</span> </label>
-                <input type="text" placeholder="User Name" name="email" formControlName="username" required />
-              </p>
-              <p>
-                <label>Password<span>*</span></label>
-                <input type="password" placeholder="password" formControlName="password" required />
-              </p>
-              <p>
-                <input type="submit" value="Sign In" id="btn1" [disabled]="isValidForm ? null : true" />
-              </p>
-              <p>
-                <a href="https://vigoanalytics.com/" target="_blank" id="vigo"> Powered By ViGo Analytics</a>
-              </p>
-            </form>
+        <div class="form-group mb-4">
+          <label class="form-label">Password <span class="text-danger">*</span></label>
+          <div class="input-icon-group">
+            <clr-icon shape="lock" class="input-icon"></clr-icon>
+            <input type="password" class="form-control login-input" placeholder="••••••••" formControlName="password"
+              required />
           </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg login-submit-btn"
+          [disabled]="isValidForm ? null : true">
+          <clr-icon shape="login"></clr-icon> Sign In
+        </button>
+
+        <div class="vigo-link-container text-center mt-3">
+          <a href="https://vigoanalytics.com/" target="_blank" class="vigo-brand-link">
+            Powered By ViGo Analytics
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Demo User Credentials Section -->
+  <div class="demo-credentials-card mt-4" *ngIf="displayDemoUserCredentials">
+    <div class="demo-card-header">
+      <clr-icon shape="info-standard"></clr-icon>
+      <span>Demo System Credentials</span>
+    </div>
+    <div class="demo-card-body">
+      <div class="demo-user-grid">
+        <div class="demo-user-badge" *ngFor="let item of demoUserCredentials">
+          <div class="demo-role-title">Role Credentials</div>
+          <div class="demo-detail"><strong>User:</strong> {{ item.userName }}</div>
+          <div class="demo-detail"><strong>Pass:</strong> {{ item.password }}</div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Footer -->
+  <footer class="login-footer text-center mt-4">
+    <a href="#/hpmsTermsConditions/privacyPolicy" target="_blank" class="footer-link">Privacy Policy</a>
+    <span class="divider">•</span>
+    <a href="#/hpmsTermsConditions/termsAndCondition" target="_blank" class="footer-link">Terms & Conditions</a>
+  </footer>
 </div>
-<div *ngIf="displayDemoUserCredentials">
-  <div class="clr-row">
-    <div class="clr-col-md-12" style="text-align: center">
-      <i>Please use below demo details to play around HPMS system</i>
-    </div>
-  </div>
-  <table id="demoTbl" class="table table-compact">
-    <thead>
-      <tr>
-        <th>Admin User Credentials</th>
-        <th>Reception Credentials</th>
-        <th>Sales Credentials</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td *ngFor="let item of demoUserCredentials">
-          <span><strong>User Name :</strong>{{ item.userName }}</span
-          >,<span><strong>Password :</strong>{{ item.password }}</span>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<footer class="footer-position">
-  <div class="clr-row">
-    <div class="clr-col-md-12 pc-terms-footer">
-      <a href="#/hpmsTermsConditions/privacyPolicy" target="_blank">Privacy Policy</a>
-      <a href="#/hpmsTermsConditions/termsAndCondition" target="_blank">Terms and Conditions</a>
-    </div>
-  </div>
-</footer>

@@ -1,14 +1,19 @@
-<fieldset class="form-fs-border">
-  <div class="clr-row">
-    <div class="clr-col-md-5">
-      <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-        <div class="clr-row">
+<div class="po-form-container">
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+    <div class="form-card">
+      <div class="form-card-header">
+        <clr-icon shape="building" class="header-icon"></clr-icon>
+        <span class="header-title">Ward Configuration & Location</span>
+      </div>
+      <div class="form-card-body">
+        <div class="clr-row align-items-center mb-3">
           <div class="clr-col-md-4">
-            <label>Select Block</label>
+            <label class="form-label">Select Hospital Block</label>
           </div>
           <div class="clr-col-md-8">
             <select
               name="blockid"
+              class="form-control"
               (change)="hospitalBlockChange($event.target)"
               [ngModelOptions]="{ standalone: true }"
               [(ngModel)]="selectedBlock"
@@ -18,13 +23,15 @@
             </select>
           </div>
         </div>
-        <div class="clr-row">
+
+        <div class="clr-row align-items-center mb-3">
           <div class="clr-col-md-4">
-            <label>Select Floor</label>
+            <label class="form-label">Select Floor</label>
           </div>
           <div class="clr-col-md-8">
             <select
               name="floorid"
+              class="form-control"
               (change)="hospitalFloorChange($event.target)"
               [ngModelOptions]="{ standalone: true }"
               [(ngModel)]="selectedFloor"
@@ -34,69 +41,73 @@
             </select>
           </div>
         </div>
-        <div class="clr-row">
+
+        <div class="clr-row align-items-center mb-3">
           <div class="clr-col-md-4">
-            <label>Ward Name/No</label>
+            <label class="form-label required-field">Ward Name / No</label>
           </div>
           <div class="clr-col-md-8">
-            <input placeholder="Ward Name/No" type="text" formControlName="wardname" />
-            <span class="required-validation" *ngIf="!formGroup.controls['wardname'].valid && formGroup.controls['wardname'].touched">
-              {{ getErrorMessage() }}
-            </span>
+            <input placeholder="Enter Ward name or number" type="text" class="form-control" formControlName="wardname" />
+            <div class="form-validation-msg" *ngIf="!formGroup.controls['wardname'].valid && formGroup.controls['wardname'].touched">
+              <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+            </div>
           </div>
         </div>
-        <div class="clr-row">
+
+        <div class="clr-row align-items-center mb-3">
           <div class="clr-col-md-4">
-            <label>Ward Type</label>
+            <label class="form-label">Ward Type</label>
           </div>
           <div class="clr-col-md-8">
-            <select clrSelect name="wardtype" formControlName="wardtype" [(ngModel)]="selectedWardType">
+            <select clrSelect name="wardtype" class="form-control" formControlName="wardtype" [(ngModel)]="selectedWardType">
               <option *ngFor="let item of enumKeys" [ngValue]="item">{{ wardTypes[item] }}</option>
             </select>
           </div>
         </div>
-        <div class="clr-row">
+
+        <div class="clr-row align-items-center mb-3">
           <div class="clr-col-md-4">
-            <label>Max Beds</label>
+            <label class="form-label required-field">Max Capacity (Beds)</label>
           </div>
           <div class="clr-col-md-8">
-            <input placeholder="Maximum Beds" type="number" formControlName="maxbeds" />
-            <span class="required-validation" *ngIf="!formGroup.controls['maxbeds'].valid && formGroup.controls['maxbeds'].touched">
-              {{ getErrorMessage() }}
-            </span>
-          </div>
-        </div>
-        <div class="clr-row">
-          <div class="clr-col-md-4">
-            <label>Charge Per Day</label>
-          </div>
-          <div class="clr-col-md-8">
-            <input placeholder="Charge Per Day" type="number" formControlName="chargeperday" />
-            <span
-              class="required-validation"
-              *ngIf="!formGroup.controls['chargeperday'].valid && formGroup.controls['chargeperday'].touched"
-            >
-              {{ getErrorMessage() }}
-            </span>
-          </div>
-        </div>
-        <div class="clr-row">
-          <div class="clr-col-md-4">
-            <label>Is Active</label>
-          </div>
-          <div class="clr-col-md-8">
-            <clr-toggle-wrapper>
-              <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required [(ngModel)]="isActive" />
-            </clr-toggle-wrapper>
+            <input placeholder="Maximum beds capacity" type="number" class="form-control" formControlName="maxbeds" />
+            <div class="form-validation-msg" *ngIf="!formGroup.controls['maxbeds'].valid && formGroup.controls['maxbeds'].touched">
+              <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+            </div>
           </div>
         </div>
 
-        <div class="clr-row">
-          <div class="clr-col-md-12">
-            <button type="submit" class="btn btn-primary-outline pull-right"><clr-icon shape="floppy"></clr-icon> Save & View Beds</button>
+        <div class="clr-row align-items-center mb-3">
+          <div class="clr-col-md-4">
+            <label class="form-label required-field">Charge Per Day (₹)</label>
+          </div>
+          <div class="clr-col-md-8">
+            <input placeholder="Daily ward charge" type="number" class="form-control" formControlName="chargeperday" />
+            <div class="form-validation-msg" *ngIf="!formGroup.controls['chargeperday'].valid && formGroup.controls['chargeperday'].touched">
+              <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
+            </div>
           </div>
         </div>
-      </form>
+
+        <div class="clr-row align-items-center mb-2">
+          <div class="clr-col-md-4">
+            <label class="form-label">Status</label>
+          </div>
+          <div class="clr-col-md-8">
+            <clr-toggle-wrapper class="custom-toggle-wrapper">
+              <input type="checkbox" clrToggle name="isActive" formControlName="isActive" required [(ngModel)]="isActive" />
+              <label>{{ isActive ? 'Active Ward' : 'Inactive Ward' }}</label>
+            </clr-toggle-wrapper>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</fieldset>
+
+    <div class="form-footer-actions">
+      <button type="submit" class="btn btn-primary">
+        <clr-icon shape="floppy"></clr-icon> Save & Manage Ward Beds
+      </button>
+    </div>
+  </form>
+</div>
+

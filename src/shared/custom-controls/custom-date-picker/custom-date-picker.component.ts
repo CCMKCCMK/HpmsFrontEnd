@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
-import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef, forwardRef } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { AppSettingsService } from 'app-hpms/services/app-settings.service';
 
 @Component({
@@ -9,12 +9,12 @@ import { AppSettingsService } from 'app-hpms/services/app-settings.service';
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: CustomDatePickerComponent,
+      useExisting: forwardRef(() => CustomDatePickerComponent),
       multi: true
     }
   ]
 })
-export class CustomDatePickerComponent implements OnInit {
+export class CustomDatePickerComponent implements OnInit, ControlValueAccessor {
   @Input() isRequired: boolean = false;
   @Input() rowIndex!: number;
 
@@ -36,8 +36,11 @@ export class CustomDatePickerComponent implements OnInit {
 
   _internalDate: Date | null = null;
   displayIstDate: string = '';
+  isDisabled: boolean = false;
 
   private _lastEmittedEst: string = '';
+  private onChange: (val: any) => void = () => {};
+  private onTouched: () => void = () => {};
 
   constructor(private appSettingsService: AppSettingsService) {}
 
@@ -45,11 +48,29 @@ export class CustomDatePickerComponent implements OnInit {
     this.initDefaultConfig();
   }
 
+  // ─── ControlValueAccessor Implementation ──────────────────────────────────────
+
+  writeValue(value: any): void {
+    if (value !== undefined && value !== null) {
+      this._internalDate = this.toNativeDate(value);
+    }
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.isDisabled = isDisabled;
+  }
+
   // ─── Reposition popup to align below the visible input ───────────────────────
 
   repositionPicker(): void {
-    // owl-date-time renders the popup as the last child of <body>
-    // Wait one tick for the overlay to be inserted into the DOM
     setTimeout(() => {
       const anchor = this.visibleInputRef?.nativeElement;
       const popup = document.querySelector('owl-date-time-container') as HTMLElement;
@@ -57,7 +78,7 @@ export class CustomDatePickerComponent implements OnInit {
 
       const rect = anchor.getBoundingClientRect();
       popup.style.position = 'fixed';
-      popup.style.top = `${rect.bottom + 4}px`; // 4px gap below input
+      popup.style.top = `${rect.bottom + 4}px`;
       popup.style.left = `${rect.left}px`;
     });
   }
@@ -72,6 +93,8 @@ export class CustomDatePickerComponent implements OnInit {
     this._lastEmittedEst = estString;
     this.displayIstDate = this.toIstString(this._internalDate);
 
+    this.onChange(estString);
+    this.onTouched();
     this.dateChange.emit(estString);
     this.rowIndexDateChange.emit({ rowIndex: this.rowIndex, value: estString });
   }
