@@ -33,6 +33,7 @@ export const HospitalRouting: Routes = [
     path: 'patientHistory/:patientId',
     component: ViewPatientHistoryComponent
   },
+  { path: 'patientBookingQueue', component: PatientBookingQueueComponent },
   { path: 'patinetBookingQueue', component: PatientBookingQueueComponent },
   { path: 'prescription', component: ViewPrescriptionsComponent },
   {

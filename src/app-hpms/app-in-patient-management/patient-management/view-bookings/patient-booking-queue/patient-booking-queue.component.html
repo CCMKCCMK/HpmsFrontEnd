@@ -1,32 +1,234 @@
 <div id="bookingQueue" *ngIf="openModal">
   <clr-modal [clrModalOpen]="openModal" [clrModalClosable]="false" [clrModalStaticBackdrop]="true" [clrModalSize]="'xl'">
-    <h2 class="modal-title text-underline">TODAY'S APPOINTMENT</h2>
-    <div class="modal-body">
-      <div *ngIf="allPatientDetails && allPatientDetails.length > 0">
-        <div class="clr-row">
-          <div class="clr-col-md-3 animate-charcter"><strong>Name</strong></div>
-          <div class="clr-col-md-3 animate-charcter"><strong>Consulting Doctor</strong></div>
-          <div class="clr-col-md-2 animate-charcter"><strong>Consulting Room</strong></div>
-          <div class="clr-col-md-2 animate-charcter"><strong>Token</strong></div>
-          <div class="clr-col-md-2 animate-charcter"><strong>Status</strong></div>
-          <hr class="booking-hr" />
+    <div class="modal-title-wrapper">
+      <div class="queue-header-bar">
+        <div class="queue-title-group">
+          <div class="live-pulse-badge">
+            <span class="pulse-dot"></span>
+            <span class="live-text">LIVE QUEUE</span>
+          </div>
+          <h3 class="queue-main-heading">Today's Appointment Queue</h3>
+          <span class="queue-date-badge">{{ selectedAppointmentDate }}</span>
         </div>
-        <div class="clr-row title" *ngFor="let item of allPatientDetails">
-          <div class="clr-col-md-3 title-word title-word-1">{{ item.patientName }}</div>
-          <div class="clr-col-md-3 title-word title-word-2">{{ item.doctortoconsult }}</div>
-          <div class="clr-col-md-2 title-word title-word-3">{{ item.consultingroom }}</div>
-          <div class="clr-col-md-2 title-word title-word-4">{{ item.patientToken }}</div>
-          <div class="clr-col-md-2 title-word title-word-1">{{ item.bookingstatus }}</div>
+
+        <!-- Metrics Counters -->
+        <div class="queue-stats-group">
+          <div class="stat-pill stat-total">
+            <span class="stat-num">{{ totalCount }}</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-pill stat-inprogress">
+            <span class="stat-num">{{ inProgressCount }}</span>
+            <span class="stat-label">In-Progress</span>
+          </div>
+          <div class="stat-pill stat-confirmed">
+            <span class="stat-num">{{ confirmedCount }}</span>
+            <span class="stat-label">Confirmed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Search Bar & Grouping Toggle inside Modal Header -->
+      <div class="queue-search-row">
+        <div class="search-input-wrapper">
+          <clr-icon shape="search" class="search-icon"></clr-icon>
+          <input
+            type="text"
+            class="form-control queue-search-input"
+            placeholder="Search by Patient Name, Doctor, Room, or Token..."
+            [(ngModel)]="searchTerm"
+          />
+          <button *ngIf="searchTerm" type="button" class="clear-search-btn" (click)="searchTerm = ''">
+            <clr-icon shape="close"></clr-icon>
+          </button>
+        </div>
+
+        <!-- Group By Doctor View Toggle Buttons -->
+        <div class="view-toggle-group">
+          <button
+            type="button"
+            class="btn btn-sm view-toggle-btn"
+            [class.active]="!groupByDoctor"
+            (click)="toggleGroupByDoctor(false)"
+          >
+            <clr-icon shape="grid-view"></clr-icon> All Tiles
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm view-toggle-btn"
+            [class.active]="groupByDoctor"
+            (click)="toggleGroupByDoctor(true)"
+          >
+            <clr-icon shape="user"></clr-icon> Group by Doctor
+          </button>
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-primary-outline" (click)="openCloseModal(false)">Close</button>
+
+    <div class="modal-body queue-modal-body">
+      <!-- 1. All Patients Ungrouped Grid View -->
+      <div class="patient-tiles-grid" *ngIf="!groupByDoctor && filteredPatients && filteredPatients.length > 0">
+        <div
+          class="patient-tile-card"
+          *ngFor="let item of filteredPatients; trackBy: trackByBookingId"
+          [class.tile-inprogress]="isInProgress(item.bookingstatus)"
+          [class.tile-confirmed]="isConfirmed(item.bookingstatus)"
+        >
+          <!-- Tile Header (Avatar + Token Badge) -->
+          <div class="tile-card-header">
+            <div class="patient-avatar">
+              {{ getInitials(item.patientName) }}
+            </div>
+            <div class="token-badge">
+              <span class="token-prefix">TOKEN</span>
+              <span class="token-value">#{{ item.patientToken || '--' }}</span>
+            </div>
+          </div>
+
+          <!-- Tile Body (Patient Info) -->
+          <div class="tile-card-body">
+            <h4 class="patient-name" [title]="item.patientName">{{ item.patientName }}</h4>
+
+            <div class="tile-info-row">
+              <clr-icon shape="user" class="info-icon doctor-icon"></clr-icon>
+              <span class="info-text font-weight-600">{{ item.doctortoconsult || 'Doctor Unassigned' }}</span>
+            </div>
+
+            <div class="tile-info-row" *ngIf="item.consultingroom">
+              <clr-icon shape="map-marker" class="info-icon room-icon"></clr-icon>
+              <span class="info-text">Room: <strong>{{ item.consultingroom }}</strong></span>
+            </div>
+
+            <div class="tile-info-row" *ngIf="item.diseasename">
+              <clr-icon shape="bundle" class="info-icon disease-icon"></clr-icon>
+              <span class="info-text text-muted">{{ item.diseasename }}</span>
+            </div>
+
+            <!-- Vitals Preview Pill if present -->
+            <div class="vitals-strip" *ngIf="item.bp || item.spo2 || item.temprature">
+              <span class="vital-item" *ngIf="item.bp">BP: <strong>{{ item.bp }}</strong></span>
+              <span class="vital-item" *ngIf="item.spo2">SpO2: <strong>{{ item.spo2 }}%</strong></span>
+              <span class="vital-item" *ngIf="item.temprature">Temp: <strong>{{ item.temprature }}°F</strong></span>
+            </div>
+          </div>
+
+          <!-- Tile Footer (Status Chip) -->
+          <div class="tile-card-footer">
+            <div
+              class="status-chip"
+              [class.chip-inprogress]="isInProgress(item.bookingstatus)"
+              [class.chip-confirmed]="isConfirmed(item.bookingstatus)"
+            >
+              <clr-icon [shape]="isInProgress(item.bookingstatus) ? 'clock' : 'check-circle'" class="status-icon"></clr-icon>
+              <span>{{ item.bookingstatus | uppercase }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Grouped by Doctor View -->
+      <div class="doctor-groups-container" *ngIf="groupByDoctor && doctorGroups && doctorGroups.length > 0">
+        <div class="doctor-group-card" *ngFor="let group of doctorGroups; trackBy: trackByDoctorGroup">
+          <div class="doctor-group-header">
+            <div class="doctor-group-title">
+              <div class="doctor-icon-circle">
+                <clr-icon shape="user"></clr-icon>
+              </div>
+              <div>
+                <h4 class="doctor-name-heading">{{ group.doctorName }}</h4>
+                <span class="doctor-room-sub" *ngIf="group.room">
+                  <clr-icon shape="map-marker"></clr-icon> Room: <strong>{{ group.room }}</strong>
+                </span>
+              </div>
+            </div>
+            <div class="doctor-group-metrics">
+              <span class="doc-metric-pill total-pill">{{ group.totalCount }} Patient{{ group.totalCount === 1 ? '' : 's' }}</span>
+              <span class="doc-metric-pill active-pill" *ngIf="group.inProgressCount > 0">{{ group.inProgressCount }} In Progress</span>
+            </div>
+          </div>
+
+          <!-- Doctor's Patient Tiles Grid -->
+          <div class="patient-tiles-grid">
+            <div
+              class="patient-tile-card"
+              *ngFor="let item of group.patients; trackBy: trackByBookingId"
+              [class.tile-inprogress]="isInProgress(item.bookingstatus)"
+              [class.tile-confirmed]="isConfirmed(item.bookingstatus)"
+            >
+              <!-- Tile Header (Avatar + Token Badge) -->
+              <div class="tile-card-header">
+                <div class="patient-avatar">
+                  {{ getInitials(item.patientName) }}
+                </div>
+                <div class="token-badge">
+                  <span class="token-prefix">TOKEN</span>
+                  <span class="token-value">#{{ item.patientToken || '--' }}</span>
+                </div>
+              </div>
+
+              <!-- Tile Body -->
+              <div class="tile-card-body">
+                <h4 class="patient-name" [title]="item.patientName">{{ item.patientName }}</h4>
+
+                <div class="tile-info-row" *ngIf="item.diseasename">
+                  <clr-icon shape="bundle" class="info-icon disease-icon"></clr-icon>
+                  <span class="info-text text-muted">{{ item.diseasename }}</span>
+                </div>
+
+                <div class="vitals-strip" *ngIf="item.bp || item.spo2 || item.temprature">
+                  <span class="vital-item" *ngIf="item.bp">BP: <strong>{{ item.bp }}</strong></span>
+                  <span class="vital-item" *ngIf="item.spo2">SpO2: <strong>{{ item.spo2 }}%</strong></span>
+                  <span class="vital-item" *ngIf="item.temprature">Temp: <strong>{{ item.temprature }}°F</strong></span>
+                </div>
+              </div>
+
+              <!-- Tile Footer -->
+              <div class="tile-card-footer">
+                <div
+                  class="status-chip"
+                  [class.chip-inprogress]="isInProgress(item.bookingstatus)"
+                  [class.chip-confirmed]="isConfirmed(item.bookingstatus)"
+                >
+                  <clr-icon [shape]="isInProgress(item.bookingstatus) ? 'clock' : 'check-circle'" class="status-icon"></clr-icon>
+                  <span>{{ item.bookingstatus | uppercase }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State View -->
+      <div class="queue-empty-state" *ngIf="!filteredPatients || filteredPatients.length === 0">
+        <div class="empty-icon-wrapper">
+          <clr-icon shape="calendar" class="empty-icon"></clr-icon>
+        </div>
+        <h4>No Patient Appointments Found</h4>
+        <p *ngIf="searchTerm">No matches found for "{{ searchTerm }}". Try clearing your search.</p>
+        <p *ngIf="!searchTerm">There are currently no active appointments in the queue for today.</p>
+      </div>
+    </div>
+
+    <div class="modal-footer queue-modal-footer">
+      <button type="button" class="btn btn-outline filter-close-btn" (click)="openCloseModal(false)">
+        <clr-icon shape="times"></clr-icon> Close Queue
+      </button>
     </div>
   </clr-modal>
 </div>
-<div class="clr-row" *ngIf="!openModal">
-  <div class="clr-col-md-12">
-    <button type="button" class="btn btn-primary-outline" (click)="openCloseModal(true)">Open Queue</button>
+
+<!-- Launch Queue Banner / Card when closed -->
+<div class="queue-launch-container" *ngIf="!openModal">
+  <div class="queue-launch-card">
+    <div class="launch-icon-badge">
+      <clr-icon shape="display"></clr-icon>
+    </div>
+    <h3 class="launch-title">Today's Patient Queue</h3>
+    <p class="launch-subtitle">View and monitor live patient queues, token numbers, and doctor consultation progress.</p>
+    <button type="button" class="btn btn-primary queue-launch-btn" (click)="openCloseModal(true)">
+      <clr-icon shape="display" class="btn-icon"></clr-icon> Open Today's Patient Queue
+    </button>
   </div>
 </div>
+
+

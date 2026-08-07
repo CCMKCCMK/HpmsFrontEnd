@@ -31,12 +31,8 @@ const modules = [
 ];
 @NgModule({
   declarations: [
-    VendorManagementComponent,
-    VendorDetailsComponent,
     PurchaseOrderListComponent,
     PurchaseOrderEntryComponent,
-    MedicineListComponent,
-    MedicineEntryComponent,
     PurchaseOrderDetailListComponent,
     PurchaseEnrtyMainComponent,
     PurchaseOrderDetailsEntryComponent,

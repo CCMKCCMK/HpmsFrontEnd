@@ -15,9 +15,28 @@ import { AppConfigurationModule } from './app-configuration/app-configuration.mo
 import { DiseaseComponent } from './view-disease/disease/disease.component';
 import { ViewDiseaseComponent } from './view-disease/view-disease.component';
 
+import { ClarityModule } from '@clr/angular';
+import { PrescriptionDataComponent } from './prescription-data/prescription-data.component';
+import { PurchaseDataComponent } from './purchase-data/purchase-data.component';
+
+// Imported prescription and billing components
+import { ViewDrugDosageComponent } from 'app-hpms/app-billing/view-drug-dosage/view-drug-dosage.component';
+import { DrugDosageComponent } from 'app-hpms/app-billing/view-drug-dosage/drug-dosage/drug-dosage.component';
+import { ViewDrugFrequencyComponent } from 'app-hpms/app-billing/view-drug-frequency/view-drug-frequency.component';
+import { DrugFrequencyComponent } from 'app-hpms/app-billing/view-drug-frequency/drug-frequency/drug-frequency.component';
+import { ViewBillEntityTypeConfigComponent } from 'app-hpms/app-billing/view-bill-entity-type-config/view-bill-entity-type-config.component';
+import { BillEntityTypeConfigComponent } from 'app-hpms/app-billing/view-bill-entity-type-config/bill-entity-type-config/bill-entity-type-config.component';
+
+// Imported purchase components
+import { MedicineListComponent } from 'app-hpms/app-purchase-order/medicine-list/medicine-list.component';
+import { MedicineEntryComponent } from 'app-hpms/app-purchase-order/medicine-list/medicine-entry/medicine-entry.component';
+import { VendorManagementComponent } from 'app-hpms/app-purchase-order/vendor-management/vendor-management.component';
+import { VendorDetailsComponent } from 'app-hpms/app-purchase-order/vendor-management/vendor-details/vendor-details.component';
+
 const modules = [
   CommonModule,
   FormsModule,
+  ClarityModule,
   ReactiveFormsModule,
   CustomControlsModule,
   AppConfigurationModule,
@@ -33,7 +52,19 @@ const components = [
   LaboratoryManagementComponent,
   SupportedServicesComponent,
   EditSupportedServicesComponent,
-  ViewDiseaseComponent
+  ViewDiseaseComponent,
+  PrescriptionDataComponent,
+  PurchaseDataComponent,
+  ViewDrugDosageComponent,
+  DrugDosageComponent,
+  ViewDrugFrequencyComponent,
+  DrugFrequencyComponent,
+  ViewBillEntityTypeConfigComponent,
+  BillEntityTypeConfigComponent,
+  MedicineListComponent,
+  MedicineEntryComponent,
+  VendorManagementComponent,
+  VendorDetailsComponent
 ];
 @NgModule({
   imports: modules,

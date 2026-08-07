@@ -5,584 +5,236 @@
       <span class="tab-label">Purchase Receipts</span>
     </button>
     <clr-tab-content *clrIfActive>
-      <div class="clr-row">
-        <div class="clr-col-md-12">
-          <div class="card">
-            <h3 class="card-header">Purcase Order Id</h3>
-            <div class="card-block">
-              <div class="clr-row">
-                <div class="clr-col-md-4">
-                  <h6>Vendor Information :</h6>
-                  <h6 class="m-0">{{ vendorDetails.vendorname }}</h6>
-                  <p class="m-0 m-t-10">{{ vendorDetails.vendoraddress }}</p>
-                  <p class="m-0">{{ vendorDetails.vendorphone }}</p>
-                  <p><a class="text-secondary" href="mailto:" target="_top"></a></p>
-                </div>
-                <div class="clr-col-md-4">
-                  <table class="table table-compact">
-                    <tbody>
-                      <tr>
-                        <th>Date :</th>
-                        <td>{{ poMaster.orderdate | date : 'fullDate' }}</td>
-                      </tr>
-                      <tr>
-                        <th>Status :</th>
-                        <td>
-                          <span class="label" [ngClass]="allItemsMoved ? 'label-info' : 'label-warning'">{{ receiptStatus }}</span>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="clr-col-md-4">
-                  <h6 class="m-b-20">
-                    Order Number <span>#/ {{ poMaster.poid }} /PO</span>
-                  </h6>
-                  <h6 class="text-uppercase text-primary">
-                    Total :
-                    <span
-                      >RUPEE <label id="lblTotalTop">{{ poMaster.grandTotal }}</label></span
-                    >
-                  </h6>
-                </div>
-              </div>
-              <div class="clr-row">
-                <div class="clr-col-12">
-                  <i>* Un-editable, only Draft document is editable.</i>
-                </div>
-              </div>
-              <div class="clr-row">
-                <div class="clr-col-sm-6 text-left">
-                  <a type="button" href="/#/layout/hpmsPurchase/purchaseReceipt" class="btn btn-secondary">Purchase Receipt</a>
-                  <button type="button" class="btn btn-secondary" (click)="approveAllItems()">Approve All Purchase Orders</button>
-                </div>
+      <div class="receipt-entry-container">
+        <!-- Top Navigation & Action Bar -->
+        <div class="entry-nav-bar">
+          <div class="nav-left">
+            <a href="/#/layout/hpmsPurchase/purchaseReceipt" class="btn btn-outline-secondary back-btn">
+              <clr-icon shape="arrow" dir="left"></clr-icon> Back to Receipts List
+            </a>
+            <div class="page-title-group">
+              <h3 class="entry-main-title">
+                Purchase Receipt Entry <span class="po-badge">#PO-{{ poMaster.poid || id }}</span>
+              </h3>
+              <div class="status-badge-wrapper">
+                <span class="status-chip" [class.chip-approved]="allItemsMoved" [class.chip-draft]="!allItemsMoved">
+                  <clr-icon [shape]="allItemsMoved ? 'check-circle' : 'clock'" class="chip-icon"></clr-icon>
+                  {{ receiptStatus | uppercase }}
+                </span>
               </div>
             </div>
-            <div class="clr-row">
-              <div class="clr-col-md-12">
-                <div class="detail-scroll-rows">
-                  <table class="table table-compact" role="grid">
-                    <thead>
-                      <tr role="row">
-                        <th class="sorting_disabled" rowspan="1" colspan="1" style="width: 2rem" aria-label="Actions">Actions</th>
-                        <th
-                          class="sorting_asc"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 53.3px"
-                          aria-sort="ascending"
-                          aria-label="Product: activate to sort column descending"
-                        >
-                          Product
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 66.975px"
-                          aria-label="Price: activate to sort column ascending"
-                        >
-                          Price
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 59.4px"
-                          aria-label="Quantity: activate to sort column ascending"
-                        >
-                          Quantity (Includes Free Count)
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 65.725px"
-                          aria-label="Batch No.: activate to sort column ascending"
-                        >
-                          Batch No.
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 135.6px"
-                          aria-label="Manufacturing Date: activate to sort column ascending"
-                        >
-                          Manufacturing Date
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 118.15px"
-                          aria-label="Expiry Date: activate to sort column ascending"
-                        >
-                          Expiry Date
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 122.35px"
-                          aria-label="Conversion Factor: activate to sort column ascending"
-                        >
-                          Package/Conversion Factor
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 59.025px"
-                          aria-label="Rack No.: activate to sort column ascending"
-                        >
-                          Rack No.
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 41.5px"
-                          aria-label="GST %: activate to sort column ascending"
-                        >
-                          CSGST %
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 67.1125px"
-                          aria-label="GST Value: activate to sort column ascending"
-                        >
-                          SGST %
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 32.3px"
-                          aria-label="freeCount: activate to sort column ascending"
-                        >
-                          Free Count
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 32.3px"
-                          aria-label="Old: activate to sort column ascending"
-                        >
-                          Last Free Count
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 62.9625px"
-                          aria-label="Sub Total: activate to sort column ascending"
-                        >
-                          Sub Total
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 59.725px"
-                          aria-label="Disc Amt: activate to sort column ascending"
-                        >
-                          Disc Amt
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 55.5375px"
-                          aria-label="Tax Amt: activate to sort column ascending"
-                        >
-                          Tax Amt
-                        </th>
-                        <th
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 34.025px"
-                          aria-label="Total: activate to sort column ascending"
-                        >
-                          Total
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody *ngIf="loadGridData">
-                      <tr *ngFor="let item of purchaseReceiptDetails" [ngClass]="item.isMovedToReceipt ? 'approved-bg' : 'draft-bg'">
-                        <td rowspan="1" colspan="1" aria-label="Actions" style="width: 2rem">
-                          <div class="btn-group btn-primary-outline">
-                            <button
-                              class="btn btn-sm btn-primary-outline"
-                              [attr.disabled]="item.isMovedToReceipt ? true : null"
-                              title="Approve"
-                              type="button"
-                              (click)="approveItem(item)"
-                            >
-                              <i class="fa fa-check"></i>
-                            </button>
-                            <button
-                              class="btn btn-sm btn-primary-outline"
-                              title="Edit"
-                              type="button"
-                              (click)="editItem(item)"
-                              [attr.disabled]="item.isMovedToReceipt ? true : null"
-                            >
-                              <i class="fa fa-pencil"></i>
-                            </button>
-                            <button
-                              class="btn btn-sm btn-danger-outline"
-                              [attr.disabled]="item.isMovedToReceipt && item.quantity > 0 ? null : true"
-                              title="Delete if quantity is avaialable"
-                              type="button"
-                              (click)="deleteDetails(item)"
-                            >
-                              <i class="fa fa fa-trash"></i>
-                            </button>
-                            <button
-                              class="btn btn-sm btn-primary-outline"
-                              [attr.disabled]="item.isMovedToReceipt && item.quantity > 0 ? null : true"
-                              title="Move Item to pharmacy if quantity is avaialable"
-                              type="button"
-                              (click)="openMoveMedicine(item)"
-                            >
-                              <i class="fa fa fa-forward"></i>
-                            </button>
-                          </div>
-                        </td>
-                        <td
-                          class="sorting_asc"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 53.3px"
-                          aria-sort="ascending"
-                          aria-label="Product: activate to sort column descending"
-                        >
-                          {{ item.drugname }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 66.975px"
-                          aria-label="Price: activate to sort column ascending"
-                        >
-                          {{ item.unitprice }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 59.4px"
-                          aria-label="Quantity: activate to sort column ascending"
-                        >
-                          {{ item.quantity }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 65.725px"
-                          aria-label="Batch No.: activate to sort column ascending"
-                        >
-                          {{ item.batchno }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 135.6px"
-                          aria-label="Manufacturing Date: activate to sort column ascending"
-                        >
-                          {{ item.manufacturedate | date : 'mediumDate' }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 118.15px"
-                          aria-label="Expiry Date: activate to sort column ascending"
-                        >
-                          {{ item.expirydate | date : 'mediumDate' }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 122.35px"
-                          aria-label="Conversion Factor: activate to sort column ascending"
-                        >
-                          {{ item.conversionfactor }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 59.025px"
-                          aria-label="Rack No.: activate to sort column ascending"
-                        >
-                          {{ item.rackNumber }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 41.5px"
-                          aria-label="GST %: activate to sort column ascending"
-                        >
-                          {{ item.gstPercent }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 67.1125px"
-                          aria-label="GST Value: activate to sort column ascending"
-                        >
-                          {{ item.gstValue | number : '1.2' }}
-                        </td>
-                        <td
-                          [ngClass]="item.freecount !== item.oldFreeCount ? 'free-count-bg' : ''"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 32.3px"
-                          aria-label="Uom: activate to sort column ascending"
-                        >
-                          {{ item.freecount }}
-                        </td>
-                        <th
-                          [ngClass]="item.freecount !== item.oldFreeCount ? 'free-count-bg' : ''"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 32.3px"
-                          aria-label="Old: activate to sort column ascending"
-                        >
-                          {{ item.oldFreeCount | number : '1.2' }}
-                        </th>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 62.9625px"
-                          aria-label="Sub Total: activate to sort column ascending"
-                        >
-                          {{ item.amount | number : '1.2' }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 59.725px"
-                          aria-label="Disc Amt: activate to sort column ascending"
-                        >
-                          {{ item.discountvalue | number : '1.2' }}
-                        </td>
-                        <!-- <td class="sorting" tabindex="0" aria-controls="PurchaseDetailsTable"
-                                                rowspan="1" colspan="1" style="width: 72.4px;"
-                                                aria-label="Before Tax: activate to sort column ascending">Before Tax</td> -->
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 55.5375px"
-                          aria-label="Tax Amt: activate to sort column ascending"
-                        >
-                          {{ item.gstValue | number : '1.2' }}
-                        </td>
-                        <td
-                          class="sorting"
-                          tabindex="0"
-                          aria-controls="PurchaseDetailsTable"
-                          rowspan="1"
-                          colspan="1"
-                          style="width: 34.025px"
-                          aria-label="Total: activate to sort column ascending"
-                        >
-                          {{ item.totalPrice | number : '1.2' }}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+          </div>
+          <div class="nav-right">
+            <button type="button" class="btn btn-success approve-all-btn" (click)="approveAllItems()" [disabled]="allItemsMoved">
+              <clr-icon shape="check-circle"></clr-icon> Approve All Purchase Items
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary KPI Cards Row -->
+        <div class="kpi-cards-grid">
+          <!-- Vendor Info Card -->
+          <div class="kpi-card vendor-kpi-card">
+            <div class="kpi-icon-badge vendor-badge">
+              <clr-icon shape="store"></clr-icon>
+            </div>
+            <div class="kpi-content">
+              <span class="kpi-label">Vendor Information</span>
+              <h4 class="kpi-title">{{ vendorDetails.vendorname || 'Vendor Details' }}</h4>
+              <p class="kpi-detail" *ngIf="vendorDetails.vendoraddress">
+                <clr-icon shape="map-marker"></clr-icon> {{ vendorDetails.vendoraddress }}
+              </p>
+              <p class="kpi-detail" *ngIf="vendorDetails.vendorphone">
+                <clr-icon shape="phone"></clr-icon> {{ vendorDetails.vendorphone }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Order Summary Card -->
+          <div class="kpi-card order-kpi-card">
+            <div class="kpi-icon-badge order-badge">
+              <clr-icon shape="calendar"></clr-icon>
+            </div>
+            <div class="kpi-content">
+              <span class="kpi-label">Order Details</span>
+              <h4 class="kpi-title">{{ (poMaster.orderdate | hpmsDatePipe) || 'Today' }}</h4>
+              <div class="kpi-meta-row">
+                <span class="meta-item">Items: <strong>{{ purchaseReceiptDetails.length || 0 }}</strong></span>
+                <span class="meta-item" *ngIf="poMaster.totalquantity">Total Qty: <strong>{{ poMaster.totalquantity }}</strong></span>
               </div>
             </div>
-            <div class="col-sm-12">
-              <table class="table table-responsive invoice-table invoice-total">
-                <tbody>
-                  <tr *ngIf="poMaster.grandTotal > 0">
-                    <th>SubTotal :</th>
-                    <td>
-                      RUPEE <label id="lblSubTotalBottom">{{ poMaster.grandTotal | number : '1.2' }}</label>
-                    </td>
-                  </tr>
-                  <tr *ngIf="poMaster.discountvalue > 0">
-                    <th>Discount Amount :</th>
-                    <td>
-                      RUPEE <label id="lblDiscAmtBottom">{{ poMaster.discountvalue | number : '1.2' }}</label>
-                    </td>
-                  </tr>
-                  <tr *ngIf="poMaster.subtotal > 0">
-                    <th>Before Tax :</th>
-                    <td>
-                      RUPEE <label id="lblBeforeTaxBottom">{{ poMaster.subtotal | number : '1.2' }}</label>
-                    </td>
-                  </tr>
-                  <tr *ngIf="poMaster.tax > 0">
-                    <th>Tax Amount :</th>
-                    <td>
-                      RUPEE <label id="lblTaxAmountBottom">{{ poMaster.tax | number : '1.2' }}</label>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+          </div>
+
+          <!-- Financial Summary Card -->
+          <div class="kpi-card total-kpi-card">
+            <div class="kpi-icon-badge financial-badge">
+              <clr-icon shape="calculator"></clr-icon>
+            </div>
+            <div class="kpi-content">
+              <span class="kpi-label">Grand Total Amount</span>
+              <h3 class="kpi-grand-total">₹ {{ (poMaster.grandTotal || 0) | number : '1.2-2' }}</h3>
+              <div class="kpi-meta-row text-muted" *ngIf="poMaster.subtotal">
+                <span>Subtotal: ₹ {{ poMaster.subtotal | number : '1.2-2' }}</span>
+              </div>
             </div>
           </div>
         </div>
-        <hr />
+
+        <!-- Main Table Section Card -->
+        <div class="receipt-table-card">
+          <div class="table-header-toolbar">
+            <div class="toolbar-left">
+              <h4 class="toolbar-title"><clr-icon shape="list"></clr-icon> Receipt Line Items</h4>
+              <span class="toolbar-hint">* Only Draft items can be edited. Approved items are locked into stock.</span>
+            </div>
+          </div>
+
+          <div class="detail-scroll-rows" *ngIf="loadGridData">
+            <table class="table receipt-items-table">
+              <thead>
+                <tr>
+                  <th class="col-actions">Actions</th>
+                  <th>Product Name</th>
+                  <th>Unit Price</th>
+                  <th>Qty (Inc. Free)</th>
+                  <th>Batch No.</th>
+                  <th>Mfg. Date</th>
+                  <th>Expiry Date</th>
+                  <th>Conv. Factor</th>
+                  <th>Rack No.</th>
+                  <th>CGST %</th>
+                  <th>SGST %</th>
+                  <th>Free Count</th>
+                  <th>Sub Total</th>
+                  <th>Discount</th>
+                  <th>Tax Value</th>
+                  <th>Line Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of purchaseReceiptDetails" [class.approved-row]="item.isMovedToReceipt" [class.draft-row]="!item.isMovedToReceipt">
+                  <td class="col-actions">
+                    <div class="btn-group btn-sm">
+                      <button type="button" class="btn btn-sm btn-icon-text action-btn-edit" (click)="editItem(item)" [disabled]="item.isMovedToReceipt" title="Edit Item">
+                        <clr-icon shape="pencil"></clr-icon>
+                      </button>
+                      <button type="button" class="btn btn-sm btn-success action-btn-approve" (click)="approveItem(item)" *ngIf="!item.isMovedToReceipt" title="Approve Line Item">
+                        <clr-icon shape="check"></clr-icon>
+                      </button>
+                      <button type="button" class="btn btn-sm btn-info action-btn-move" (click)="openMoveMedicine(item)" *ngIf="item.isMovedToReceipt" title="Move to Stock/Pharmacy">
+                        <clr-icon shape="export"></clr-icon>
+                      </button>
+                      <button type="button" class="btn btn-sm btn-danger action-btn-delete" (click)="deleteDetails(item)" [disabled]="item.isMovedToReceipt" title="Delete Item">
+                        <clr-icon shape="trash"></clr-icon>
+                      </button>
+                    </div>
+                  </td>
+                  <td class="font-weight-600 cell-product-name">{{ item.drugname || '--' }}</td>
+                  <td>₹ {{ (item.unitprice || 0) | number : '1.2-2' }}</td>
+                  <td class="font-weight-600">{{ item.quantity || 0 }}</td>
+                  <td><span class="batch-chip">{{ item.batchno || '--' }}</span></td>
+                  <td>{{ item.manufacturedate | hpmsDatePipe }}</td>
+                  <td>{{ item.expirydate | hpmsDatePipe }}</td>
+                  <td>{{ item.conversionfactor || 1 }}</td>
+                  <td><span class="rack-badge">{{ item.rackNumber || '--' }}</span></td>
+                  <td>{{ item.gstPercent || 0 }}%</td>
+                  <td>{{ item.gstValue || 0 }}%</td>
+                  <td>{{ item.freecount || 0 }}</td>
+                  <td>₹ {{ (item.subtotal || 0) | number : '1.2-2' }}</td>
+                  <td>₹ {{ (item.discountvalue || 0) | number : '1.2-2' }}</td>
+                  <td>₹ {{ (item.gstValue || 0) | number : '1.2-2' }}</td>
+                  <td class="font-weight-700 text-primary">₹ {{ (item.amount || 0) | number : '1.2-2' }}</td>
+                  <td>
+                    <span class="row-status-chip" [class.chip-approved]="item.isMovedToReceipt" [class.chip-draft]="!item.isMovedToReceipt">
+                      {{ item.isMovedToReceipt ? 'Approved' : 'Draft' }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty Table State -->
+          <div class="empty-table-view" *ngIf="!loadGridData">
+            <clr-icon shape="file-group" class="empty-table-icon"></clr-icon>
+            <h5>No Items Found for this Purchase Receipt</h5>
+            <p>There are no items associated with Purchase Order #{{ poMaster.poid }}.</p>
+          </div>
+
+          <!-- Sticky Summary Footer Strip -->
+          <div class="table-summary-footer" *ngIf="loadGridData && poMaster">
+            <div class="summary-item">
+              <span class="summary-label">Total Line Items:</span>
+              <span class="summary-value">{{ purchaseReceiptDetails.length }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Sub Total:</span>
+              <span class="summary-value">₹ {{ (poMaster.subtotal || 0) | number : '1.2-2' }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Total Tax:</span>
+              <span class="summary-value">₹ {{ (poMaster.tax || 0) | number : '1.2-2' }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Total Discount:</span>
+              <span class="summary-value">₹ {{ (poMaster.discountvalue || 0) | number : '1.2-2' }}</span>
+            </div>
+            <div class="summary-item grand-total-item">
+              <span class="summary-label">Grand Total:</span>
+              <span class="summary-value grand-val">₹ {{ (poMaster.grandTotal || 0) | number : '1.2-2' }}</span>
+            </div>
+          </div>
+        </div>
       </div>
     </clr-tab-content>
   </clr-tab>
+
   <clr-tab *ngIf="enablePayment">
     <button clrTabLink class="custom-tab-link">
-      <clr-icon shape="rupee" class="tab-icon"></clr-icon>
+      <clr-icon shape="wallet" class="tab-icon"></clr-icon>
       <span class="tab-label">Payments</span>
     </button>
     <clr-tab-content *clrIfActive>
-      <hpms-po-payment
-        [vendorDetails]="vendorDetails"
-        [purchaseOrderMaster]="poMaster"
-        [poId]="poMaster.poid"
-        [poAmount]="poMaster.grandTotal"
-      ></hpms-po-payment>
+      <div class="receipt-entry-container">
+        <hpms-po-payment
+          [vendorDetails]="vendorDetails"
+          [purchaseOrderMaster]="poMaster"
+          [poId]="poMaster.poid"
+          [poAmount]="poMaster.grandTotal"
+        ></hpms-po-payment>
+      </div>
     </clr-tab-content>
   </clr-tab>
 </clr-tabs>
 
+<!-- Edit Item Modal -->
 <hpms-sliding-modal
   *ngIf="displayModal"
-  [modalId]="'poDetails'"
+  [modalId]="'purchaseReceipt'"
   [displayModal]="displayModal"
-  [modalTitle]="'Purchase Receipt Details'"
+  [modalTitle]="'Edit Purchase Receipt Item'"
   [cancelText]="'Close'"
-  [modalSize]="'xl'"
+  [modalSize]="'lg'"
 >
-  <hpms-purchase-order-details-entry [dataSource]="dataSource" (closeEdit)="onModalClose($event)"></hpms-purchase-order-details-entry>
+  <hpms-po-receipt-detail-layout
+    [dataSource]="dataSource"
+    [purchaseOrderId]="id"
+    (onModalClose)="onModalClose($event)"
+  ></hpms-po-receipt-detail-layout>
 </hpms-sliding-modal>
+
+<!-- Move Medicine to Pharmacy Modal -->
 <hpms-sliding-modal
   *ngIf="displayMoveMedicineModal"
   [modalId]="'moveMedicine'"
   [displayModal]="displayMoveMedicineModal"
   [modalTitle]="moveMedicineModalTitle"
   [cancelText]="'Close'"
-  [modalSize]="'lg'"
+  [saveText]="'Move to Pharmacy'"
+  [modalSize]="'md'"
+  (onSubmit)="moveMedicine()"
   (onModalClose)="onModalMoveMedicineClose($event)"
 >
-  <div class="clr-row">
-    <br />
-    <br />
-    <br />
-    <div class="clr-col-md-4">
-      <label>Quantity</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input [(ngModel)]="medicineToMove.movedMedicine" [ngModelOptions]="{ standalone: true }" placeholder="Quantity" type="number" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Selling Price (MRP)</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input
-        [(ngModel)]="medicineToMove.sellingPrice"
-        readonly
-        [ngModelOptions]="{ standalone: true }"
-        placeholder="Selling Price (MRP)"
-        type="number"
-      />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-4">
-      <label>Rack Number</label>
-    </div>
-    <div class="clr-col-md-8">
-      <input [(ngModel)]="medicineToMove.rackNumber" [ngModelOptions]="{ standalone: true }" placeholder="Rack Number" type="text" />
-    </div>
-  </div>
-  <div class="clr-row">
-    <div class="clr-col-md-12">
-      <button type="button" class="btn btn-primary-outline pull-right" (click)="moveMedicine()">
-        <clr-icon shape="switch"></clr-icon> Move
-      </button>
-    </div>
-    <br />
-    <br />
-  </div>
+  <hpms-move-medicine [data]="medicineToMove"></hpms-move-medicine>
 </hpms-sliding-modal>

@@ -1,5 +1,5 @@
 {
-  "apiBaseUrl": "https://vpchpms3api.vigoanalytics.in/api/",
+  "apiBaseUrl": "https://demoapi.vigoanalytics.in/api/",
   "notificationHub": "hpmsHub",
   "supportedLanguages": [
     "en",

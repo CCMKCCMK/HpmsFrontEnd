@@ -1,10 +1,11 @@
 <header class="hpms-custom-header-bar">
   <!-- Left Side: Hamburger, Branding & Modules Button -->
   <div class="header-left-group">
-    <button type="button" class="header-hamburger-btn" aria-label="Toggle Side Navigation" (click)="toggleHamburgerMenu()">
+    <button type="button" class="header-hamburger-btn" aria-label="Toggle Side Navigation"
+      (click)="toggleHamburgerMenu()">
       <clr-icon shape="bars"></clr-icon>
     </button>
-    
+
     <div class="header-branding" (click)="loadDashboard()">
       <div class="brand-logo-icon">
         <clr-icon shape="building"></clr-icon>
@@ -22,13 +23,8 @@
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left" class="custom-modules-menu">
         <div class="modules-menu-title">Hospital Feature Modules</div>
         <div class="dropdown-divider"></div>
-        <span
-          *ngFor="let menuItem of menuItems"
-          clrDropdownItem
-          class="module-menu-item"
-          [class.active]="menuItem.path === activeMenuPath"
-          (click)="onMenuClick(menuItem.path)"
-        >
+        <span *ngFor="let menuItem of menuItems" clrDropdownItem class="module-menu-item"
+          [class.active]="menuItem.path === activeMenuPath" (click)="onMenuClick(menuItem.path)">
           <clr-icon shape="angle-double" dir="right"></clr-icon>
           {{ menuItem.title }}
         </span>
@@ -37,14 +33,11 @@
 
     <!-- Selected Module Breadcrumb Display Bar -->
     <div class="header-breadcrumb-bar" *ngIf="currentBreadcrumbs && currentBreadcrumbs.length > 0">
-      <div class="breadcrumb-item-group" *ngFor="let crumb of currentBreadcrumbs; let isLast = last; let isFirst = first">
+      <div class="breadcrumb-item-group"
+        *ngFor="let crumb of currentBreadcrumbs; let isLast = last; let isFirst = first">
         <span class="breadcrumb-slash" *ngIf="!isFirst">/</span>
-        <span
-          class="breadcrumb-link"
-          [class.active-crumb]="isLast"
-          (click)="onBreadcrumbClick(crumb)"
-          [title]="crumb.label"
-        >
+        <span class="breadcrumb-link" [class.active-crumb]="isLast" (click)="onBreadcrumbClick(crumb)"
+          [title]="crumb.label">
           <clr-icon [attr.shape]="crumb.icon" *ngIf="crumb.icon" class="crumb-icon"></clr-icon>
           <span class="crumb-label">{{ crumb.label }}</span>
         </span>
@@ -54,18 +47,10 @@
 
   <!-- Center: Patient Search Autocomplete Bar -->
   <div class="header-center-search">
-    <hpms-autocomplete
-      [autoCompletePosition]="'fixed'"
-      [data]="patientDdl"
-      [searchKeyword]="keyword"
-      placeHolder="Search Patient by name, IP, or phone..."
-      (selected)="selectEvent($event)"
-      (inputChanged)="onChangeSearch($event)"
-      (inputFocused)="onFocused($event)"
-      historyIdentifier="patientDdl"
-      [itemTemplate]="itemTemplate"
-      [notFoundTemplate]="notFoundTemplate"
-    >
+    <hpms-autocomplete [autoCompletePosition]="'fixed'" [data]="patientDdl" [searchKeyword]="keyword"
+      placeHolder="Search Patient by name, IP, or phone..." (selected)="selectEvent($event)"
+      (inputChanged)="onChangeSearch($event)" (inputFocused)="onFocused($event)" historyIdentifier="patientDdl"
+      [itemTemplate]="itemTemplate" [notFoundTemplate]="notFoundTemplate">
     </hpms-autocomplete>
 
     <ng-template #itemTemplate let-item>
@@ -102,26 +87,16 @@
           <span clrDropdownItem (click)="changePassword()" title="Change Password">
             <clr-icon shape="lock"></clr-icon> Change Password
           </span>
-          <span
-            addItemByPermission
-            *ngIf="hasPatientBookingAccess"
-            clrDropdownItem
-            (click)="OpenScanner('PatientBooking')"
-            title="New Patient Booking"
-          >
+          <span addItemByPermission *ngIf="hasPatientBookingAccess" clrDropdownItem
+            (click)="OpenScanner('PatientBooking')" title="New Patient Booking">
             <clr-icon shape="video-camera"></clr-icon> New Patient Booking
           </span>
-          <span
-            addItemByPermission
-            *ngIf="hasPatientBookingAccess"
-            clrDropdownItem
-            (click)="OpenScanner('PatientHistory')"
-            title="View Patient History"
-          >
-            <clr-icon shape="film"></clr-icon> View Patient History
+          <span addItemByPermission *ngIf="hasPatientBookingAccess" clrDropdownItem
+            (click)="OpenScanner('PatientHistory')" title="View Patient History">
+            <clr-icon shape="history"></clr-icon> View Patient History
           </span>
           <span clrDropdownItem (click)="about()" title="About System">
-            <clr-icon shape="info-circle"></clr-icon> About System
+            <clr-icon shape="help-info"></clr-icon> About System
           </span>
           <div class="dropdown-divider"></div>
           <span clrDropdownItem (click)="logout()" class="logout-link" title="Sign Out">
@@ -171,19 +146,14 @@
 
 <!-- ========== END COPYING HERE ========== -->
 
-<hpms-sliding-modal
-  [displayModal]="displayPatientModal"
-  [modalId]="'patientRegister'"
-  [modalTitle]="patientModalTitle"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (onModalClose)="onModalClose($event)"
->
+<hpms-sliding-modal [displayModal]="displayPatientModal" [modalId]="'patientRegister'" [modalTitle]="patientModalTitle"
+  [cancelText]="'Close'" [modalSize]="'lg'" (onModalClose)="onModalClose($event)">
   <table class="table">
     <thead>
       <tr>
         <th><button type="button" class="btn btn-primary-outline" (click)="onActionClick(0)">View Details</button></th>
-        <th><button type="button" class="btn btn-primary-outline" (click)="onActionClick(1)">New Appointment Booking</button></th>
+        <th><button type="button" class="btn btn-primary-outline" (click)="onActionClick(1)">New Appointment
+            Booking</button></th>
         <th><button type="button" class="btn btn-primary-outline" (click)="onActionClick(2)">View History</button></th>
       </tr>
     </thead>

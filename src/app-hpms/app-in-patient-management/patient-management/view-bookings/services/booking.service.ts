@@ -50,9 +50,12 @@ export class BookingService {
       })
     );
   }
-  getPatinetToken(appointmentDate: any): Observable<number> {
+  getPatientToken(appointmentDate: any): Observable<number> {
     const postData = { appointmentDate: appointmentDate };
     return this.baseService.post(ApiUrl.PatientManagement.Booking.getPatientToken, postData);
+  }
+  getPatinetToken(appointmentDate: any): Observable<number> {
+    return this.getPatientToken(appointmentDate);
   }
   getBooking(bookingId): Observable<PatientBooking> {
     const url = ApiUrl.PatientManagement.Booking.get.replace('{id}', bookingId);

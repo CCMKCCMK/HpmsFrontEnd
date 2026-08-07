@@ -1,0 +1,19 @@
+.purchase-data-container {
+  padding: 1.25rem;
+  background-color: #f8fafc;
+  min-height: 100vh;
+
+  .tab-icon {
+    margin-right: 0.4rem;
+  }
+
+  .tab-label {
+    font-weight: 600;
+  }
+
+  .tab-content-wrapper {
+    padding-top: 1rem;
+    background: #ffffff;
+    border-radius: 0 0 12px 12px;
+  }
+}

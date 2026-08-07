@@ -3,11 +3,9 @@ import { Routes, RouterModule } from '@angular/router';
 import { PurchaseEnrtyMainComponent } from './purchase-order-list/purchase-enrty-main/purchase-enrty-main.component';
 import { PageNotFoundComponent } from 'app-hpms/page-not-found/page-not-found.component';
 import { PurchaseReportComponent } from './purchase-report/purchase-report.component';
-import { MedicineListComponent } from './medicine-list/medicine-list.component';
 import { PurchaseOrderListComponent } from './purchase-order-list/purchase-order-list.component';
 import { PurchaseReceiptEnrtyMainComponent } from './purchase-receipt-list/purchase-receipt-enrty-main/purchase-receipt-enrty-main.component';
 import { PurchaseReceiptListComponent } from './purchase-receipt-list/purchase-receipt-list.component';
-import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 export const HospitalRouting: Routes = [
   {
     path: '',
@@ -15,11 +13,7 @@ export const HospitalRouting: Routes = [
     pathMatch: 'full'
   },
 
-  { path: 'vendorManagement', component: VendorManagementComponent },
-  {
-    path: 'medicines',
-    component: MedicineListComponent
-  },
+
   {
     path: 'purchaseReport',
     component: PurchaseReportComponent
@@ -47,4 +41,4 @@ export const HospitalRouting: Routes = [
   imports: [RouterModule.forChild(HospitalRouting)],
   exports: [RouterModule]
 })
-export class AppPurchaseRoutingModule {}
+export class AppPurchaseRoutingModule { }

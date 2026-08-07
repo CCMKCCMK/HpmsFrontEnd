@@ -1,55 +1,97 @@
-<br />
-<br />
-<div class="clr-row">
-  <div class="clr-col-md-8">
-    <hpms-custom-date-picker
-      [placeholder]="'Order Date'"
-      [selectedDate]="selectedFilterDate"
-      (dateChange)="filterDateChange($event)"
-    ></hpms-custom-date-picker>
+<div class="receipt-list-container">
+  <!-- Page Header Banner -->
+  <div class="receipt-header-card">
+    <div class="header-left">
+      <div class="header-icon-badge">
+        <clr-icon shape="file-group"></clr-icon>
+      </div>
+      <div>
+        <h3 class="header-title">Purchase Order Receipts</h3>
+        <p class="header-subtitle">Search, inspect, and approve incoming vendor goods against purchase orders.</p>
+      </div>
+    </div>
+    <div class="header-right" *ngIf="allGridData && allGridData.length > 0">
+      <div class="count-pill">
+        <span class="count-num">{{ allGridData.length }}</span>
+        <span class="count-label">Receipts Found</span>
+      </div>
+    </div>
   </div>
-  <div class="clr-col-md-4">
-    <button (click)="searchItems()" class="btn btn-outline pull-right">
-      <clr-icon shape="search"></clr-icon>
-    </button>
+
+  <!-- Filter & Action Bar Card -->
+  <div class="receipt-filter-card">
+    <div class="filter-controls">
+      <div class="date-picker-wrapper">
+        <label class="filter-label"><clr-icon shape="calendar"></clr-icon> Filter by Order Date:</label>
+        <hpms-custom-date-picker
+          [placeholder]="'Select Order Date'"
+          [selectedDate]="selectedFilterDate"
+          (dateChange)="filterDateChange($event)"
+        ></hpms-custom-date-picker>
+      </div>
+      <div class="filter-actions">
+        <button type="button" (click)="searchItems()" class="btn btn-primary search-btn">
+          <clr-icon shape="search"></clr-icon> Search Receipts
+        </button>
+        <button type="button" *ngIf="selectedFilterDate" (click)="selectedFilterDate = null; searchItems()" class="btn btn-outline-secondary reset-btn">
+          <clr-icon shape="times"></clr-icon> Clear
+        </button>
+      </div>
+    </div>
   </div>
-</div>
-<div *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
-  <hpms-grid
-    (gridRowSelect)="onGridRowSelect($event)"
-    [dataSource]="allGridData"
-    [enableEditContextMenu]="false"
-    [contextMenuItems]="contextMenuItems"
-    [columns]="columnDefinition"
+
+  <!-- Data Grid Container -->
+  <div class="grid-card-container" *ngIf="columnDefinition.length > 0 && allGridData && allGridData.length > 0">
+    <hpms-grid
+      (gridRowSelect)="onGridRowSelect($event)"
+      [dataSource]="allGridData"
+      [enableEditContextMenu]="false"
+      [contextMenuItems]="contextMenuItems"
+      [columns]="columnDefinition"
+    >
+    </hpms-grid>
+  </div>
+
+  <!-- Empty State View -->
+  <div class="empty-receipt-card" *ngIf="!allGridData || allGridData.length === 0">
+    <div class="empty-icon-wrapper">
+      <clr-icon shape="file-group" class="empty-icon"></clr-icon>
+    </div>
+    <h4 class="empty-title">No Purchase Receipts Found</h4>
+    <p class="empty-sub" *ngIf="selectedFilterDate">No receipts were found for order date: <strong>{{ selectedFilterDate }}</strong>.</p>
+    <p class="empty-sub" *ngIf="!selectedFilterDate">Please select an Order Date above to search for purchase receipts.</p>
+  </div>
+
+  <!-- Modals -->
+  <hpms-sliding-modal
+    *ngIf="displayModal"
+    [modalId]="'purchaseOrder'"
+    [displayModal]="displayModal"
+    [modalTitle]="'Purchase Order Details'"
+    [cancelText]="'Close'"
+    [modalSize]="'md'"
+    (onModalClose)="onModalClose($event)"
   >
-  </hpms-grid>
-</div>
-<hpms-sliding-modal
-  *ngIf="displayModal"
-  [modalId]="'purchaseOrder'"
-  [displayModal]="displayModal"
-  [modalTitle]="'Purchase Order'"
-  [cancelText]="'Close'"
-  [modalSize]="'md'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-po-receipt-layout [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-po-receipt-layout>
-</hpms-sliding-modal>
-<hpms-sliding-modal
-  *ngIf="displayPoPayments"
-  [modalId]="'purchaseOrder'"
-  [displayModal]="displayPoPayments"
-  [modalTitle]="'Purchase Order Payment Details'"
-  [cancelText]="'Close'"
-  [modalSize]="'lg'"
-  (closeEdit)="onModalClose($event)"
->
-  <hpms-po-payment
+    <hpms-po-receipt-layout [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-po-receipt-layout>
+  </hpms-sliding-modal>
+
+  <hpms-sliding-modal
     *ngIf="displayPoPayments"
-    [poId]="editData.poid"
-    [vendorDetails]="vendorDetails"
-    [purchaseOrderMaster]="editData"
-    [discountAmount]="editData.discountvalue"
-    [poAmount]="editData.subtotal"
-  ></hpms-po-payment>
-</hpms-sliding-modal>
+    [modalId]="'purchaseOrder'"
+    [displayModal]="displayPoPayments"
+    [modalTitle]="'Purchase Order Payment Summary'"
+    [cancelText]="'Close'"
+    [modalSize]="'lg'"
+    (closeEdit)="onModalClose($event)"
+  >
+    <hpms-po-payment
+      *ngIf="displayPoPayments"
+      [poId]="editData.poid"
+      [vendorDetails]="vendorDetails"
+      [purchaseOrderMaster]="editData"
+      [discountAmount]="editData.discountvalue"
+      [poAmount]="editData.subtotal"
+    ></hpms-po-payment>
+  </hpms-sliding-modal>
+</div>
+

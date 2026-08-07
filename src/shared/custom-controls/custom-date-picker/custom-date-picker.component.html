@@ -1,32 +1,35 @@
-<ng-container class="clr-row">
-  <ng-container class="clr-col-md-12">
-    <!-- Visible IST display input — clicking opens the calendar -->
+<div class="custom-date-picker-wrapper">
+  <div class="input-icon-group">
+    <!-- Visible IST display input — styled matching standard form-control text boxes -->
     <input
       #visibleInput
+      class="form-control custom-date-input"
       [value]="displayIstDate"
       [placeholder]="placeholder || 'DD/MM/YYYY'"
-      [disabled]="disableDate"
+      [disabled]="disableDate || isDisabled"
       [owlDateTimeTrigger]="customDatePicker"
       readonly
     />
+    <clr-icon shape="calendar" class="calendar-icon" [owlDateTimeTrigger]="customDatePicker"></clr-icon>
+  </div>
 
-    <!-- Hidden picker input — owns ngModel and dateTimeChange -->
-    <input
-      #hiddenInput
-      [ngModel]="_internalDate"
-      [owlDateTime]="customDatePicker"
-      [min]="min"
-      [max]="max"
-      [disabled]="disableDate"
-      (dateTimeChange)="onDateTimeChange($event)"
-      style="width: 0; height: 0; opacity: 0; position: absolute; pointer-events: none"
-    />
+  <!-- Hidden picker input covering full input geometry for instant accurate popup alignment -->
+  <input
+    #hiddenInput
+    class="hidden-picker-input"
+    [ngModel]="_internalDate"
+    [owlDateTime]="customDatePicker"
+    [min]="min"
+    [max]="max"
+    [disabled]="disableDate || isDisabled"
+    (dateTimeChange)="onDateTimeChange($event)"
+  />
 
-    <owl-date-time
-      #customDatePicker
-      [pickerType]="'calendar'"
-      [pickerMode]="'popup'"
-      (afterPickerOpen)="repositionPicker()"
-    ></owl-date-time>
-  </ng-container>
-</ng-container>
+  <owl-date-time
+    #customDatePicker
+    [pickerType]="'calendar'"
+    [pickerMode]="'popup'"
+  ></owl-date-time>
+</div>
+
+

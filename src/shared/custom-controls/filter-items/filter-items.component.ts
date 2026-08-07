@@ -1,6 +1,7 @@
 import { Component, Input, EventEmitter, Output } from '@angular/core';
 import { QueryFilterAttribute } from 'app-hpms/constants/App.Enums';
 import { DateFieldHelperService } from '@shared/services/date-field-helper.service';
+import { index } from 'handsontable/helpers/dom';
 
 @Component({
   selector: 'hpms-filter-items',
@@ -27,7 +28,7 @@ export class FilterItemsComponent {
     QueryFilterAttribute.orderDate
   ];
 
-  constructor(private dateFieldHelperService: DateFieldHelperService) {}
+  constructor(private dateFieldHelperService: DateFieldHelperService) { }
   selectChange() {
     this.isDateFilter = this.hasDateAttribute();
   }
@@ -74,5 +75,8 @@ export class FilterItemsComponent {
     if (this.selectedFilterDate) {
       this.filterValue = this.dateFieldHelperService.formatDateValue(this.selectedFilterDate);
     }
+  }
+  trackByFilterItem(index: number, item: any): any {
+    return item?.id || index;
   }
 }

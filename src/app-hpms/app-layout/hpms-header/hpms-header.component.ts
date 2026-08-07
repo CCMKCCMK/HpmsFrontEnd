@@ -40,6 +40,18 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   private selectedPatient: PatientDropdown;
   private _displayPatientModal: boolean;
   private routerSub: Subscription;
+  private globalRoutes = [GlobalConstant.hpmsAdmin,
+  GlobalConstant.hpmsHospitalHome,
+  GlobalConstant.hpmsPatient,
+  GlobalConstant.hpmsBilling,
+  GlobalConstant.hpmsInventory,
+  GlobalConstant.hpmsPurchase,
+  GlobalConstant.hpmsPermission,
+  GlobalConstant.hpmsReportDesigner,
+  GlobalConstant.hpmsWard,
+  GlobalConstant.hpmsScheduler
+
+  ]
 
   constructor(
     private menuService: MenuService,
@@ -96,7 +108,8 @@ export class HpmsHeaderComponent implements OnInit, OnDestroy {
   }
 
   onBreadcrumbClick(crumb: BreadcrumbItem) {
-    if (crumb.path) {
+    const isGlobalRoute = this.globalRoutes?.find(x => crumb.path === x);
+    if (crumb.path && !isGlobalRoute) {
       this.helperService.redirectToURL(crumb.path);
     }
   }

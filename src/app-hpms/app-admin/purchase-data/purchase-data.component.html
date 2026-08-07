@@ -1,0 +1,27 @@
+<div class="purchase-data-container">
+  <clr-tabs>
+    <clr-tab>
+      <button clrTabLink id="tab-medicines">
+        <clr-icon shape="flask" class="tab-icon"></clr-icon>
+        <span class="tab-label">Medicine Master List</span>
+      </button>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <hpms-medicine-list></hpms-medicine-list>
+        </div>
+      </clr-tab-content>
+    </clr-tab>
+
+    <clr-tab>
+      <button clrTabLink id="tab-vendors">
+        <clr-icon shape="store" class="tab-icon"></clr-icon>
+        <span class="tab-label">Vendor Management</span>
+      </button>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <hpms-vendor-management></hpms-vendor-management>
+        </div>
+      </clr-tab-content>
+    </clr-tab>
+  </clr-tabs>
+</div>

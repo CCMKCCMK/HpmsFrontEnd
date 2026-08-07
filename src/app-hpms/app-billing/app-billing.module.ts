@@ -25,24 +25,12 @@ import { ViewLaboratoryBillTemplateComponent } from './view-laboratory-bill-temp
 import { MedicalBillTemplateComponent } from './view-medical-bill-template/medical-bill-template/medical-bill-template.component';
 import { ViewMedicalBillTemplateComponent } from './view-medical-bill-template/view-medical-bill-template.component';
 import { MedicalSalesDetailService } from './view-medical-bills/services/medical-sales-detail.service';
-import { ViewDrugDosageComponent } from './view-drug-dosage/view-drug-dosage.component';
-import { ViewDrugFrequencyComponent } from './view-drug-frequency/view-drug-frequency.component';
-import { ViewBillEntityTypeConfigComponent } from './view-bill-entity-type-config/view-bill-entity-type-config.component';
-import { DrugDosageComponent } from './view-drug-dosage/drug-dosage/drug-dosage.component';
-import { DrugFrequencyComponent } from './view-drug-frequency/drug-frequency/drug-frequency.component';
-import { BillEntityTypeConfigComponent } from './view-bill-entity-type-config/bill-entity-type-config/bill-entity-type-config.component';
 import { TaxMasterComponent } from './tax-master/tax-master.component';
 import { EditTaxComponent } from './tax-master/edit-tax/edit-tax.component';
 import { ReturnMedicalBillComponent } from './return-medical-bill/return-medical-bill.component';
 import { HpmsDatePipe } from '@reusables/custompipes/hpms-date.pipe';
 import { ReportGroupbyItemComponent } from './report-groupby-item/report-groupby-item.component';
 const componentDec = [
-  ViewDrugDosageComponent,
-  ViewDrugFrequencyComponent,
-  ViewBillEntityTypeConfigComponent,
-  BillEntityTypeConfigComponent,
-  DrugDosageComponent,
-  DrugFrequencyComponent,
   DrugsComponent,
   MedicalTestComponent,
   LaboratoryBillComponent,

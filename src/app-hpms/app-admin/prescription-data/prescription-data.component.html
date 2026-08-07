@@ -1,0 +1,27 @@
+<div class="prescription-data-container">
+  <clr-tabs>
+    <clr-tab>
+      <button clrTabLink id="tab-dosage">
+        <clr-icon shape="bundle" class="tab-icon"></clr-icon>
+        <span class="tab-label">Drug Dosage</span>
+      </button>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <hpms-view-drug-dosage></hpms-view-drug-dosage>
+        </div>
+      </clr-tab-content>
+    </clr-tab>
+
+    <clr-tab>
+      <button clrTabLink id="tab-frequency">
+        <clr-icon shape="clock" class="tab-icon"></clr-icon>
+        <span class="tab-label">Drug Frequency</span>
+      </button>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <hpms-view-drug-frequency></hpms-view-drug-frequency>
+        </div>
+      </clr-tab-content>
+    </clr-tab>
+  </clr-tabs>
+</div>

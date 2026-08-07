@@ -12,9 +12,6 @@ import { MedicineStockReportComponent } from './medicine-stock-report/medicine-s
 import { PharmacyPeriodicReportComponent } from './pharmacy-periodic-report/pharmacy-periodic-report.component';
 import { PharmacyRackReportComponent } from './pharmacy-rack-report/pharmacy-rack-report.component';
 import { LaboratortPeriodicReportComponent } from './laboratort-periodic-report/laboratort-periodic-report.component';
-import { ViewDrugDosageComponent } from './view-drug-dosage/view-drug-dosage.component';
-import { ViewDrugFrequencyComponent } from './view-drug-frequency/view-drug-frequency.component';
-import { ViewBillEntityTypeConfigComponent } from './view-bill-entity-type-config/view-bill-entity-type-config.component';
 import { TaxMasterComponent } from './tax-master/tax-master.component';
 import { ReturnMedicalBillComponent } from './return-medical-bill/return-medical-bill.component';
 import { ViewDrugsComponent } from './view-drugs/view-drugs.component';
@@ -25,10 +22,7 @@ export const BillingRouting: Routes = [
     redirectTo: 'medicalBilling',
     pathMatch: 'full'
   },
-  { path: 'drugDosage', component: ViewDrugDosageComponent },
   { path: 'tax', component: TaxMasterComponent },
-  { path: 'drugFrequency', component: ViewDrugFrequencyComponent },
-  { path: 'billEntity', component: ViewBillEntityTypeConfigComponent },
   { path: 'medicalBilling', component: ViewMedicalBillsComponent },
   { path: 'medicalBilling/:id', component: MedicalBillComponent },
   { path: 'returnBill', component: ReturnMedicalBillComponent },
@@ -51,4 +45,4 @@ export const BillingRouting: Routes = [
   imports: [RouterModule.forChild(BillingRouting)],
   exports: [RouterModule]
 })
-export class AppBillingRoutingModule {}
+export class AppBillingRoutingModule { }

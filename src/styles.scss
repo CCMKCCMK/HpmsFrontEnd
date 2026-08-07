@@ -673,3 +673,9 @@ clr-tabs,
     transform: translateY(0);
   }
 }
+
+/* Ensure Owl Date Time popup stays elevated above modals and controls */
+owl-date-time-container {
+  z-index: 10005 !important;
+}
+

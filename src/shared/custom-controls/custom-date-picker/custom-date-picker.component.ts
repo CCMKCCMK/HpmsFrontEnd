@@ -51,8 +51,11 @@ export class CustomDatePickerComponent implements OnInit, ControlValueAccessor {
   // ─── ControlValueAccessor Implementation ──────────────────────────────────────
 
   writeValue(value: any): void {
-    if (value !== undefined && value !== null) {
+    if (value !== undefined && value !== null && value !== '') {
       this._internalDate = this.toNativeDate(value);
+    } else {
+      this._internalDate = null;
+      this.displayIstDate = '';
     }
   }
 
@@ -66,21 +69,6 @@ export class CustomDatePickerComponent implements OnInit, ControlValueAccessor {
 
   setDisabledState(isDisabled: boolean): void {
     this.isDisabled = isDisabled;
-  }
-
-  // ─── Reposition popup to align below the visible input ───────────────────────
-
-  repositionPicker(): void {
-    setTimeout(() => {
-      const anchor = this.visibleInputRef?.nativeElement;
-      const popup = document.querySelector('owl-date-time-container') as HTMLElement;
-      if (!anchor || !popup) return;
-
-      const rect = anchor.getBoundingClientRect();
-      popup.style.position = 'fixed';
-      popup.style.top = `${rect.bottom + 4}px`;
-      popup.style.left = `${rect.left}px`;
-    });
   }
 
   // ─── Date change from picker ──────────────────────────────────────────────────
