@@ -27,6 +27,11 @@ export class DischargeBillMasterComponent extends BaseFields implements OnInit {
   queryFilterAttribute: QueryFilterAttribute = QueryFilterAttribute.none;
   private _patientId: number;
   private _bookingId: number;
+  showAiSalesModal = false;
+
+  toggleAiSalesModal() {
+    this.showAiSalesModal = !this.showAiSalesModal;
+  }
   constructor(
     private route: ActivatedRoute,
     private dischargeBillMasterService: DischargeBillMasterService,

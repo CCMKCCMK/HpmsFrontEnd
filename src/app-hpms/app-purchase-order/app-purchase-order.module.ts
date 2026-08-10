@@ -20,6 +20,8 @@ import { VendorDetailsComponent } from './vendor-management/vendor-details/vendo
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 import { PoPaymentComponent } from './po-payment/po-payment.component';
 import { EditPoPaymentComponent } from './po-payment/edit-po-payment/edit-po-payment.component';
+import { AiSupplyChainIntelligenceComponent } from './ai-supply-chain-intelligence/ai-supply-chain-intelligence.component';
+
 const modules = [
   CommonModule,
   FormsModule,
@@ -29,6 +31,7 @@ const modules = [
   AppPurchaseRoutingModule,
   AppRichTextEditorModule
 ];
+
 @NgModule({
   declarations: [
     PurchaseOrderListComponent,
@@ -39,8 +42,10 @@ const modules = [
     PurchaseReceiptListComponent,
     PurchaseReceiptEnrtyMainComponent,
     PoPaymentComponent,
-    EditPoPaymentComponent
+    EditPoPaymentComponent,
+    AiSupplyChainIntelligenceComponent
   ],
+  exports: [AiSupplyChainIntelligenceComponent],
   imports: modules,
   providers: [PurchaseOrderService, PurchaseReceiptService]
 })

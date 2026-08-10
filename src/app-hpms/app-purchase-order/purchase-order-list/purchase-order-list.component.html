@@ -6,10 +6,25 @@
   [contextMenuItems]="contextMenuItems"
   [columns]="columnDefinition"
 >
-  <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
-    <clr-icon shape="plus"></clr-icon>
+  <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right ml-2" title="Add Purchase Order">
+    <clr-icon shape="plus"></clr-icon> New PO
+  </button>
+  <button (click)="toggleAiSupplyChainModal()" class="btn btn-success-outline pull-right" title="AI Supply Chain & Purchasing Intelligence">
+    <clr-icon shape="bolt"></clr-icon> AI Supply Chain Intelligence
   </button>
 </hpms-grid>
+
+<hpms-sliding-modal
+  *ngIf="showAiSupplyChainModal"
+  [modalId]="'aiSupplyChain'"
+  [displayModal]="showAiSupplyChainModal"
+  [modalTitle]="'AI Supply Chain & Purchasing Intelligence Hub'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="toggleAiSupplyChainModal()"
+>
+  <hpms-ai-supply-chain-intelligence></hpms-ai-supply-chain-intelligence>
+</hpms-sliding-modal>
 <hpms-sliding-modal
   *ngIf="displayModal"
   [modalId]="'purchaseOrder'"

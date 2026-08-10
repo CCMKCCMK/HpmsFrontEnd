@@ -1,0 +1,278 @@
+<div class="ai-supply-chain-container">
+  <!-- Header Banner -->
+  <div class="card header-card mb-3">
+    <div class="card-block">
+      <div class="clr-row align-items-center">
+        <div class="clr-col-md-7">
+          <h2 class="title-heading m-0">
+            <clr-icon shape="bolt" class="title-icon"></clr-icon>
+            AI Supply Chain & Purchasing Intelligence Hub
+          </h2>
+          <p class="subtitle-text m-0 text-muted">
+            Predict seasonal demand spikes, select optimal suppliers, automate low-stock reorders & track drug expiration risks.
+          </p>
+        </div>
+        <div class="clr-col-md-5 text-right">
+          <div class="summary-kpis">
+            <span class="badge badge-warning mr-2" *ngIf="pendingReorderCount > 0">
+              <clr-icon shape="warning-standard"></clr-icon> {{ pendingReorderCount }} Consumables Need Reorder
+            </span>
+            <span class="badge badge-danger" *ngIf="highRiskCount > 0">
+              <clr-icon shape="exclamation-triangle"></clr-icon> {{ highRiskCount }} Batches Near Expiry (₹{{ totalValueAtRisk | number:'1.0-0' }})
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'demand'" (click)="setTab('demand')">
+        <clr-icon shape="trending-up"></clr-icon> 1. Demand Forecasting
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'vendors'" (click)="setTab('vendors')">
+        <clr-icon shape="award"></clr-icon> 2. Smart Supplier Selection
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'reorder'" (click)="setTab('reorder')">
+        <clr-icon shape="refresh"></clr-icon> 3. Automated Reordering
+        <span class="badge badge-danger ml-1" *ngIf="pendingReorderCount > 0">{{ pendingReorderCount }}</span>
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'expiry'" (click)="setTab('expiry')">
+        <clr-icon shape="trash"></clr-icon> 4. Waste & Expiry FEFO Audit
+      </button>
+    </li>
+  </ul>
+
+  <!-- TAB 1: Demand Forecasting -->
+  <div *ngIf="activeTab === 'demand'" class="tab-content">
+    <div class="card p-3 mb-3 bg-light border">
+      <div class="clr-row align-items-center">
+        <div class="clr-col-md-4">
+          <label><strong>Seasonal Illness Spike Model:</strong></label>
+          <select class="form-control" [(ngModel)]="selectedSeason" (change)="onSeasonChange()">
+            <option value="monsoon">Monsoon Season (Fever, Dengue, Viral Surge)</option>
+            <option value="winter">Winter Season (Respiratory & Flu Surge)</option>
+            <option value="summer">Summer Season (Gastroenteritis & Dehydration)</option>
+          </select>
+        </div>
+        <div class="clr-col-md-4">
+          <label><strong>Category Filter:</strong></label>
+          <select class="form-control" [(ngModel)]="selectedCategory" (change)="applyForecastFilter()">
+            <option value="all">All Categories</option>
+            <option value="medicines">Medicines</option>
+            <option value="consumables">Consumables</option>
+          </select>
+        </div>
+        <div class="clr-col-md-4">
+          <label><strong>Search Item:</strong></label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="filterQuery"
+            (keyup)="applyForecastFilter()"
+            placeholder="Search drug or consumable name..."
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Demand Forecast Table -->
+    <div class="card p-0">
+      <div class="table-responsive">
+        <table class="table table-compact table-hover">
+          <thead>
+            <tr class="bg-primary text-white">
+              <th>Item Name</th>
+              <th>Category</th>
+              <th>Current Stock</th>
+              <th>Avg Monthly Usage</th>
+              <th>Seasonal Surge Multiplier</th>
+              <th>AI Predicted Demand</th>
+              <th>Recommended Order Qty</th>
+              <th>Estimated PO Cost</th>
+              <th>Surge Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredForecastItems">
+              <td><strong>{{ item.itemName }}</strong></td>
+              <td><span class="badge badge-light-blue">{{ item.category }}</span></td>
+              <td>{{ item.currentStock }}</td>
+              <td>{{ item.avgMonthlyUsage }}</td>
+              <td>
+                <span class="badge badge-warning">+{{ ((item.seasonalSurgeFactor - 1) * 100) | number:'1.0-0' }}% Spike</span>
+              </td>
+              <td class="font-weight-bold text-primary">{{ item.predictedDemand }}</td>
+              <td class="font-weight-bold text-success">{{ item.recommendedOrderQty }}</td>
+              <td class="font-weight-bold">₹{{ item.estimatedCost | number:'1.2-2' }}</td>
+              <td><small class="text-muted">{{ item.surgeReason }}</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Smart Supplier Selection -->
+  <div *ngIf="activeTab === 'vendors'" class="tab-content">
+    <div class="clr-row mb-3">
+      <div class="clr-col-md-6" *ngFor="let vendor of vendorItems">
+        <div class="card vendor-card p-3 border shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h4 class="m-0 text-primary">
+              <span class="badge badge-info mr-2">Rank #{{ vendor.aiRank }}</span>
+              {{ vendor.vendorName }}
+            </h4>
+            <span class="badge badge-success font-size-md">{{ vendor.reliabilityScore }}% On-Time Delivery</span>
+          </div>
+
+          <div class="clr-row font-size-sm text-dark mb-2">
+            <div class="clr-col-6">
+              <div><strong>Avg Lead Time:</strong> {{ vendor.avgLeadTimeDays }} Days</div>
+              <div><strong>Pricing Rating:</strong> {{ vendor.priceRating }}</div>
+            </div>
+            <div class="clr-col-6">
+              <div><strong>Quality Score:</strong> ⭐ {{ vendor.qualityScore }} / 5.0</div>
+              <div><strong>Contact:</strong> {{ vendor.contactPerson }} ({{ vendor.phone }})</div>
+            </div>
+          </div>
+
+          <div class="bg-light p-2 rounded border">
+            <small class="text-info"><strong>AI Recommended Procurement Domain: </strong> {{ vendor.recommendedFor }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: Automated Reordering -->
+  <div *ngIf="activeTab === 'reorder'" class="tab-content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="m-0 text-primary">
+        <clr-icon shape="refresh"></clr-icon> Low-Stock Consumable Auto-Reorder Queue
+      </h4>
+      <button type="button" class="btn btn-success" (click)="triggerAllAutoReorders()" [disabled]="pendingReorderCount === 0">
+        <clr-icon shape="bolt"></clr-icon> 1-Click Auto-Draft All Reorder POs
+      </button>
+    </div>
+
+    <div class="card p-0">
+      <div class="table-responsive">
+        <table class="table table-compact table-hover">
+          <thead>
+            <tr class="bg-primary text-white">
+              <th>Consumable Item</th>
+              <th>Current Stock</th>
+              <th>Safety Threshold</th>
+              <th>Suggested Reorder Qty</th>
+              <th>AI Recommended Vendor</th>
+              <th>Estimated Total</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of reorderAlerts">
+              <td><strong>{{ item.itemName }}</strong></td>
+              <td><span class="text-danger font-weight-bold">{{ item.currentStock }}</span></td>
+              <td>{{ item.minThreshold }}</td>
+              <td class="font-weight-bold text-success">{{ item.suggestedReorderQty }}</td>
+              <td>{{ item.suggestedVendor }}</td>
+              <td class="font-weight-bold">₹{{ item.estimatedTotal | number:'1.2-2' }}</td>
+              <td>
+                <span class="badge badge-warning" *ngIf="item.autoReorderStatus === 'PENDING'">PENDING REORDER</span>
+                <span class="badge badge-success" *ngIf="item.autoReorderStatus === 'REORDERED'">PO DRAFT GENERATED</span>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-primary"
+                  *ngIf="item.autoReorderStatus === 'PENDING'"
+                  (click)="triggerAutoReorder(item)"
+                >
+                  Draft PO
+                </button>
+                <span class="text-success font-weight-bold" *ngIf="item.autoReorderStatus === 'REORDERED'">
+                  <clr-icon shape="check"></clr-icon> PO Created
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Waste Reduction & Expiry FEFO Audit -->
+  <div *ngIf="activeTab === 'expiry'" class="tab-content">
+    <div class="card p-3 mb-3 bg-light border">
+      <div class="clr-row align-items-center">
+        <div class="clr-col-md-6">
+          <h4 class="m-0 text-danger">
+            <clr-icon shape="trash"></clr-icon> Total Financial Value at Expiry Risk: ₹{{ totalValueAtRisk | number:'1.2-2' }}
+          </h4>
+          <small class="text-muted">FEFO Protocol: First-Expired-First-Out priority usage & inter-department re-allocation</small>
+        </div>
+        <div class="clr-col-md-6 text-right">
+          <button type="button" class="btn btn-sm btn-outline-danger mr-1" (click)="filterExpiryRisk('HIGH')">High Risk (<30 days)</button>
+          <button type="button" class="btn btn-sm btn-outline-warning mr-1" (click)="filterExpiryRisk('MEDIUM')">Medium Risk (30-90 days)</button>
+          <button type="button" class="btn btn-sm btn-outline-success mr-1" (click)="filterExpiryRisk('SAFE')">Safe (>90 days)</button>
+          <button type="button" class="btn btn-sm btn-outline-primary" (click)="filterExpiryRisk('ALL')">All Stock</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-0">
+      <div class="table-responsive">
+        <table class="table table-compact table-hover">
+          <thead>
+            <tr class="bg-primary text-white">
+              <th>Risk Tier</th>
+              <th>Batch ID</th>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th>Stock Qty</th>
+              <th>Expiry Date</th>
+              <th>Days Remaining</th>
+              <th>Value at Risk</th>
+              <th>FEFO AI Action Recommendation</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredExpiryItems">
+              <td>
+                <span class="badge badge-danger" *ngIf="item.riskLevel === 'HIGH'">HIGH RISK</span>
+                <span class="badge badge-warning" *ngIf="item.riskLevel === 'MEDIUM'">MEDIUM RISK</span>
+                <span class="badge badge-success" *ngIf="item.riskLevel === 'SAFE'">SAFE</span>
+              </td>
+              <td><code>{{ item.batchId }}</code></td>
+              <td><strong>{{ item.itemName }}</strong></td>
+              <td>{{ item.category }}</td>
+              <td>{{ item.stockQty }}</td>
+              <td>{{ item.expiryDate | date:'mediumDate' }}</td>
+              <td class="font-weight-bold" [ngClass]="item.daysRemaining < 30 ? 'text-danger' : 'text-dark'">
+                {{ item.daysRemaining }} Days
+              </td>
+              <td class="font-weight-bold text-danger">₹{{ item.totalValueAtRisk | number:'1.2-2' }}</td>
+              <td><small class="text-dark">{{ item.actionRecommendation }}</small></td>
+              <td>
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="markFefoAction(item)">
+                  Dispatch FEFO Alert
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

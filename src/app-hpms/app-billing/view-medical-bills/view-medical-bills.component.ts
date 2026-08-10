@@ -49,6 +49,11 @@ export class ViewMedicalBillsComponent extends BaseFields implements OnInit {
   private _showThermalPrint = false;
   private _patientId: number;
   private _thermalPrintData: ThermalPrintData;
+  showAiSalesModal = false;
+
+  toggleAiSalesModal() {
+    this.showAiSalesModal = !this.showAiSalesModal;
+  }
   constructor(
     private medicalBillService: MedicalBillService,
     private dateFieldHelperService: DateFieldHelperService,

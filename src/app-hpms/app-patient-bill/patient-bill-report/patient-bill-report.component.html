@@ -25,7 +25,15 @@
 </div>
 <hr *ngIf="hasGridData" />
 <hpms-grid [dataSource]="patientIntrimBillReport" [enableEditContextMenu]="false" [columns]="columnDefinition">
-  <button class="btn btn-primary btn-icon pull-right" *ngIf="showAddBill" (click)="addNewIntrimBill()">Add New Bill</button>
+  <button class="btn btn-primary btn-icon pull-right ml-2" *ngIf="showAddBill" (click)="addNewIntrimBill()">Add New Bill</button>
+
+  <button
+    class="btn btn-success-outline pull-right mr-2"
+    (click)="toggleAiSalesModal()"
+    title="AI Sales & Revenue Intelligence"
+  >
+    <clr-icon shape="dollar"></clr-icon> AI Sales Intelligence
+  </button>
 
   <button
     class="btn btn-primary btn-iocn pull-right"
@@ -35,6 +43,18 @@
     <clr-icon shape="export" title="Export Report to Excel"></clr-icon>
   </button>
 </hpms-grid>
+
+<hpms-sliding-modal
+  *ngIf="showAiSalesModal"
+  [modalId]="'aiSalesModal'"
+  [displayModal]="showAiSalesModal"
+  [modalTitle]="'AI Sales & Revenue Intelligence Hub'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="toggleAiSalesModal()"
+>
+  <hpms-ai-sales-revenue-intelligence></hpms-ai-sales-revenue-intelligence>
+</hpms-sliding-modal>
 
 <div class="clr-row" *ngIf="!hasGridData">
   <hr />

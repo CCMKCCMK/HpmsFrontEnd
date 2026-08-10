@@ -12,13 +12,16 @@ import { EditDischargeBillMasterComponent } from './discharge-bill-master/edit-d
 import { AppPatientBillRoutingModule } from './app-patient-bill-routing.module';
 import { PatientBillEntryComponent } from './patient-bill-edit/patient-bill-entry/patient-bill-entry.component';
 
+import { AppBillingModule } from '../app-billing/app-billing.module';
+
 const modules = [
   CommonModule,
   FormsModule,
   ReactiveFormsModule,
   AppPatientBillRoutingModule,
   CustomControlsModule,
-  AppRichTextEditorModule
+  AppRichTextEditorModule,
+  AppBillingModule
 ];
 const declarations = [
   PatientBillEditComponent,

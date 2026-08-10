@@ -32,6 +32,11 @@ export class PurchaseOrderListComponent extends BaseFields implements OnInit {
   queryFilter: QueryFilterAttribute = QueryFilterAttribute.none;
   vendorDetails: VendorDetails = <VendorDetails>{};
   private _displayPoPayments = false;
+  showAiSupplyChainModal = false;
+
+  toggleAiSupplyChainModal() {
+    this.showAiSupplyChainModal = !this.showAiSupplyChainModal;
+  }
   constructor(
     private purchaseOrderService: PurchaseOrderService,
     private confirmDialogService: ConfirmDialogService,

@@ -10,5 +10,15 @@
   "manageStockInStore": true,
   "enableChat": true,
   "onlyDotMatrixPrinting": false,
-  "dotMatrixPrinterName": "Epson-LQ-310"
+  "dotMatrixPrinterName": "Epson-LQ-310",
+  "patientCategoryChartConfig": {
+    "labels": ["General Medicine", "Cardiology", "Orthopedics", "Pediatrics", "Obstetrics"],
+    "series": [45, 25, 18, 15, 12]
+  },
+  "registerPatientChartConfig": {
+    "categories": ["2022", "2023", "2024", "2025", "2026"],
+    "data": [1200, 1850, 2400, 3100, 4200],
+    "name": "RegisteredPatient",
+    "titleText": "Registered Patients Growth Trend"
+  }
 }

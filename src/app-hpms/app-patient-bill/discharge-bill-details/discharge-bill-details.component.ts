@@ -56,6 +56,11 @@ export class DischargeBillDetailsComponent implements OnInit {
   isAiGeneratingBill = false;
   aiComparisonItems: AiBillComparisonItem[] = [];
   comparisonTotals = { actualTotal: 0, aiExpectedTotal: 0, difference: 0, matchedCount: 0, varianceCount: 0 };
+  showAiSalesModal = false;
+
+  toggleAiSalesModal() {
+    this.showAiSalesModal = !this.showAiSalesModal;
+  }
 
   private _dcBillMaster: DischargeBillMaster = <DischargeBillMaster>{};
   private _displayModal = false;

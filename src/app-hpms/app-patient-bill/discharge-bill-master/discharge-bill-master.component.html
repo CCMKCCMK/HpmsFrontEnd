@@ -9,11 +9,26 @@
   [contextMenuItems]="contextMenuItems"
   [columns]="columnDefinition"
 >
-  <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right">
+  <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right ml-2">
     New Discharge Bill
     <clr-icon shape="plus"></clr-icon>
   </button>
+  <button (click)="toggleAiSalesModal()" class="btn btn-success-outline pull-right" title="AI Sales & Revenue Intelligence">
+    <clr-icon shape="dollar"></clr-icon> AI Sales Intelligence
+  </button>
 </hpms-grid>
+
+<hpms-sliding-modal
+  *ngIf="showAiSalesModal"
+  [modalId]="'aiSalesModal'"
+  [displayModal]="showAiSalesModal"
+  [modalTitle]="'AI Sales & Revenue Intelligence Hub'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="toggleAiSalesModal()"
+>
+  <hpms-ai-sales-revenue-intelligence></hpms-ai-sales-revenue-intelligence>
+</hpms-sliding-modal>
 <hpms-sliding-modal
   *ngIf="displayModal"
   [modalId]="'dischargeBills'"

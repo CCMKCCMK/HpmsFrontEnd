@@ -26,6 +26,11 @@ export class PatientBillReportComponent extends BaseFields implements OnInit {
   @Input() showAddBill: boolean = true;
   private _showNewBill = false;
   private _displayIntrimBillItems = false;
+  showAiSalesModal = false;
+
+  toggleAiSalesModal() {
+    this.showAiSalesModal = !this.showAiSalesModal;
+  }
   constructor(
     private dateFieldHelperService: DateFieldHelperService,
     private excelService: ExcelService,

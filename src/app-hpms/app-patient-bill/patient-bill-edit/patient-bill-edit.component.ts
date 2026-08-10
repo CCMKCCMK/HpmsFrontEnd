@@ -38,6 +38,11 @@ export class PatientBillEditComponent implements OnInit {
   private _bookingId: number;
   private _appointmentDate: any;
   private _displayModal = false;
+  showAiSalesModal = false;
+
+  toggleAiSalesModal() {
+    this.showAiSalesModal = !this.showAiSalesModal;
+  }
   constructor(
     private patientIntrimBillService: PatientIntrimBillService,
     private dateFieldHelperService: DateFieldHelperService,

@@ -1,3 +1,6 @@
+import { PieChartConfig } from '@shared/app-chart/model/pie-chart-config.model';
+import { ColumnChartConfig } from '@shared/app-chart/model/column-chart-config.model';
+
 export interface AppCustomSettings {
   medicalBillPrefix: string;
   labBillPrefix: string;
@@ -11,5 +14,6 @@ export interface AppCustomSettings {
   enableChat: boolean;
   onlyDotMatrixPrinting: boolean;
   dotMatrixPrinterName: string;
-
+  patientCategoryChartConfig?: PieChartConfig;
+  registerPatientChartConfig?: ColumnChartConfig;
 }

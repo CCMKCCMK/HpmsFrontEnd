@@ -16,10 +16,25 @@
   [enableEditContextMenu]="enableEditContextMenu"
   [contextMenuItems]="contextMenuItems"
 >
-  <button class="btn btn-icon btn-primary pull-right" (click)="openDialog(true)" title="Add" addItemByPermission>
-    <clr-icon shape="plus"></clr-icon>
+  <button class="btn btn-icon btn-primary pull-right ml-2" (click)="openDialog(true)" title="Add" addItemByPermission>
+    <clr-icon shape="plus"></clr-icon> New Lab Bill
+  </button>
+  <button class="btn btn-success-outline pull-right" (click)="toggleAiSalesModal()" title="AI Sales & Revenue Intelligence">
+    <clr-icon shape="dollar"></clr-icon> AI Sales & Revenue Intelligence
   </button>
 </hpms-grid>
+
+<hpms-sliding-modal
+  *ngIf="showAiSalesModal"
+  [modalId]="'aiSalesModal'"
+  [displayModal]="showAiSalesModal"
+  [modalTitle]="'AI Sales & Revenue Intelligence Hub'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="toggleAiSalesModal()"
+>
+  <hpms-ai-sales-revenue-intelligence></hpms-ai-sales-revenue-intelligence>
+</hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showBill"
   [modalId]="'billModel'"

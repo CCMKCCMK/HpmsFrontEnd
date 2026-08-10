@@ -398,9 +398,43 @@ Provide a clinical rationale and patient lifestyle advice.
 
     this.aiRecommendations = recommendations;
     this.checkDrugSafety(recommendations);
-    this.aiClinicalRationale = `Clinical prompt evaluated: "${text}". Identified ${recommendations.length} medicine target(s).`;
-    this.aiPatientAdvice = `Patient Care Advice:\n- Maintain proper hydration (2.5L - 3L fluid daily).\n- Follow prescribed dosage timing.\n- Seek immediate care if high fever or allergic rash develops.`;
+
+    // Format rich text editor summary for aIPrescriptionSummary
+    const timestamp = new Date().toLocaleString();
+    let summaryText = `====================================================\n`;
+    summaryText += `AI MEDICAL PRESCRIPTION & TREATMENT SUMMARY\n`;
+    summaryText += `====================================================\n`;
+    summaryText += `Date & Time: ${timestamp}\n`;
+    summaryText += `Clinical Prompt / Symptoms: "${text}"\n\n`;
+    summaryText += `PRESCRIBED MEDICINES, DOSAGE & FREQUENCY:\n`;
+    summaryText += `----------------------------------------------------\n`;
+
+    recommendations.forEach((rec, idx) => {
+      summaryText += `${idx + 1}. ${rec.drugName}\n`;
+      summaryText += `   - Dose & Frequency: ${rec.frequency}\n`;
+      summaryText += `   - Quantity: ${rec.quantity} (Duration: 5-7 Days)\n`;
+      summaryText += `   - Instructions: ${rec.instructions}\n`;
+      summaryText += `   - Clinical Rationale: ${rec.reasoning}\n\n`;
+    });
+
+    summaryText += `PATIENT CARE & LIFESTYLE ADVICE:\n`;
+    summaryText += `----------------------------------------------------\n`;
+    summaryText += `- Maintain proper hydration (2.5L to 3L warm fluids daily).\n`;
+    summaryText += `- Rest adequately and avoid cold, oily, or spicy foods.\n`;
+    summaryText += `- Seek immediate medical care if high fever or allergic rash develops.\n\n`;
+
+    summaryText += `CLINICAL SAFETY AUDIT:\n`;
+    summaryText += `----------------------------------------------------\n`;
+    if (this.aiSafetyWarnings.length > 0) {
+      this.aiSafetyWarnings.forEach(w => summaryText += `⚠️ ${w}\n`);
+    } else {
+      summaryText += `✔ Verified Clean — No duplicate paracetamol or toxic drug interactions.\n`;
+    }
+    summaryText += `====================================================\n`;
+
+    this.formGroup.controls['aIPrescriptionSummary']?.setValue(summaryText);
     this.showAiPreview = true;
+    this.snackBarService.successNotification('AI Prescription', 'AI Prescription Summary generated in Text Editor!');
   }
 
   // --- AI Clinical Safety Audit ---
@@ -428,61 +462,20 @@ Provide a clinical rationale and patient lifestyle advice.
     }
   }
 
-  toggleAiRecommendation(rec: AiMedicineRecommendation) {
-    rec.selected = !rec.selected;
-  }
-
-  applySelectedAiRecommendations() {
-    const selectedRecs = this.aiRecommendations.filter(r => r.selected);
-    if (selectedRecs.length === 0) {
-      this.snackBarService.infoNotification('AI Prescription', 'Please select at least one recommended medicine to add.');
+  saveAndSubmitPrescription() {
+    if (!this.formGroup.valid || !this.validateDropDown()) {
+      this.snackBarService.errorNotification('Prescription', 'Please select Doctor and required patient details before saving.');
       return;
     }
-
-    let addedCount = 0;
-    const addedList: string[] = [];
-
-    for (const rec of selectedRecs) {
-      const exists = this.doctorsPrescriptionDetails.controls.some(
-        ctrl => parseInt(ctrl.get('drugId')?.value) === rec.drugId
-      );
-
-      if (!exists) {
-        this.doctorsPrescriptionDetails.push(
-          this.formBuilder.group({
-            drugId: [rec.drugId, [Validators.required]],
-            medicineCount: [rec.quantity, [Validators.required, Validators.min(1)]],
-            frequency: [rec.frequency, [Validators.required]],
-            instructions: [rec.instructions]
-          })
-        );
-        addedList.push(`${rec.drugName} (${rec.frequency}, Qty: ${rec.quantity})`);
-        addedCount++;
-      }
+    const prescriptionData = this.formGroup.value;
+    this.setPatientInfo(prescriptionData);
+    if (this.editPrescription && this.editPrescription.prescId > 0) {
+      prescriptionData.prescId = this.editPrescription.prescId;
     }
-
-    // Synthesize structured AIPrescriptionSummary
-    const timestamp = new Date().toLocaleString();
-    let summaryText = `=== AI PRESCRIPTION CLINICAL SUMMARY ===\n`;
-    summaryText += `Date: ${timestamp}\n`;
-    summaryText += `Input Prompt: "${this.aiPromptText || this.voiceText}"\n\n`;
-    summaryText += `RECOMMENDED MEDICINES:\n`;
-    addedList.forEach(m => summaryText += `- ${m}\n`);
-    summaryText += `\nCLINICAL RATIONALE:\n${this.aiClinicalRationale}\n\n`;
-    summaryText += `PATIENT ADVICE & LIFESTYLE:\n${this.aiPatientAdvice}\n`;
-
-    if (this.aiSafetyWarnings.length > 0) {
-      summaryText += `\nSAFETY AUDIT WARNINGS:\n`;
-      this.aiSafetyWarnings.forEach(w => summaryText += `⚠️ ${w}\n`);
-    }
-
-    this.formGroup.controls['aIPrescriptionSummary']?.setValue(summaryText);
-    this.showAiPreview = false;
-
-    this.snackBarService.successNotification(
-      'AI Prescription',
-      `Successfully populated ${addedCount} selected medicine(s) into prescription!`
-    );
+    this.prescriptionService.save(prescriptionData).subscribe(() => {
+      this.snackBarService.successNotification('Prescription Saved', 'Prescription with AI Summary successfully created/updated in database!');
+      this.closeEdit.emit(true);
+    });
   }
 
   cancelAiPreview() {

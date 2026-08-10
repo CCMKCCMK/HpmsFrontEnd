@@ -49,6 +49,11 @@ export class ViewLaboratoryBillsComponent extends BaseFields implements OnInit {
   private _patientId: number;
   private _showThermalPrint = false;
   private _thermalPrintData: ThermalPrintData;
+  showAiSalesModal = false;
+
+  toggleAiSalesModal() {
+    this.showAiSalesModal = !this.showAiSalesModal;
+  }
   constructor(
     private laboratoryBillsService: LaboratoryBillsService,
     private dateFieldHelperService: DateFieldHelperService,

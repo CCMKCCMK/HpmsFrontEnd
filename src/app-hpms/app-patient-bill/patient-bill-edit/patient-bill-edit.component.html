@@ -9,6 +9,15 @@
       <div class="header-actions" *ngIf="enableEdit">
         <button
           type="button"
+          class="btn btn-success-outline m-0 mr-2"
+          (click)="toggleAiSalesModal()"
+          title="AI Sales & Revenue Intelligence"
+        >
+          <clr-icon shape="dollar"></clr-icon> AI Sales Intelligence
+        </button>
+
+        <button
+          type="button"
           *ngIf="hasItemsforDownload"
           class="btn btn-outline m-0"
           (click)="download()"
@@ -120,4 +129,16 @@
     [dataSource]="patientIntrimBill"
     (closeOnEdit)="closeOnEdit($event)"
   ></hpms-patient-bill-entry>
+</hpms-sliding-modal>
+
+<hpms-sliding-modal
+  *ngIf="showAiSalesModal"
+  [modalId]="'aiSalesModal'"
+  [displayModal]="showAiSalesModal"
+  [modalTitle]="'AI Sales & Revenue Intelligence Hub'"
+  [cancelText]="'Close'"
+  [modalSize]="'xl'"
+  (onModalClose)="toggleAiSalesModal()"
+>
+  <hpms-ai-sales-revenue-intelligence></hpms-ai-sales-revenue-intelligence>
 </hpms-sliding-modal>

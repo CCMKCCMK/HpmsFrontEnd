@@ -16,12 +16,15 @@ import { TaxMasterComponent } from './tax-master/tax-master.component';
 import { ReturnMedicalBillComponent } from './return-medical-bill/return-medical-bill.component';
 import { ViewDrugsComponent } from './view-drugs/view-drugs.component';
 import { DrugsComponent } from './view-drugs/drugs/drugs.component';
+import { AiSalesRevenueIntelligenceComponent } from './ai-sales-revenue-intelligence/ai-sales-revenue-intelligence.component';
+
 export const BillingRouting: Routes = [
   {
     path: '',
     redirectTo: 'medicalBilling',
     pathMatch: 'full'
   },
+  { path: 'salesRevenueIntelligence', component: AiSalesRevenueIntelligenceComponent },
   { path: 'tax', component: TaxMasterComponent },
   { path: 'medicalBilling', component: ViewMedicalBillsComponent },
   { path: 'medicalBilling/:id', component: MedicalBillComponent },
