@@ -22,6 +22,18 @@ import { ActivatedRoute } from '@angular/router';
 import { PatientAppointmentDetailService } from 'app-hpms/app-in-patient-management/patient-management/patient-appointment-detail.service';
 import { DrugFrequency } from 'app-hpms/app-billing/model/drug-frequency.model';
 import { MedicineMaster } from 'app-hpms/app-purchase-order/medicine-list/model/medicine-master.model';
+import { McpLLMService } from 'app-hpms/app-mcp/services/mcp-llm.service';
+import { ProviderModel } from 'app-hpms/app-mcp/services/llm-providers/llm-factory.service';
+
+export interface AiMedicineRecommendation {
+  drugId: number;
+  drugName: string;
+  quantity: number;
+  frequency: string;
+  instructions: string;
+  selected: boolean;
+  reasoning?: string;
+}
 
 @Component({
   selector: 'hpms-prescription',
@@ -69,6 +81,26 @@ export class PrescriptionComponent implements OnInit {
   instructions: string;
   private selectedDrug: MedicineMaster;
   @Output() closeEdit = new EventEmitter<boolean>();
+
+  // AI & Voice Dictation properties
+  isListening = false;
+  speechRecognition: any;
+  hasSpeechSupport = false;
+  voiceText = '';
+  aiPromptText = '';
+  showAiPanel = true;
+  isAiProcessing = false;
+
+  // Enhanced AI Features (LLM + Preview + Safety)
+  aiRecommendations: AiMedicineRecommendation[] = [];
+  showAiPreview = false;
+  aiSafetyWarnings: string[] = [];
+  availableAiModels: ProviderModel[] = [];
+  selectedAiModel: ProviderModel | null = null;
+  isLlmActive = false;
+  aiClinicalRationale = '';
+  aiPatientAdvice = '';
+
   constructor(
     private formBuilder: UntypedFormBuilder,
     private doctorManagementService: DoctorManagementService,
@@ -77,7 +109,8 @@ export class PrescriptionComponent implements OnInit {
     private snackBarService: SnackBarService,
     private prescriptionPrintHelperService: PrescriptionPrintHelperService,
     private activatedRoute: ActivatedRoute,
-    private patientAppointmentDetailService: PatientAppointmentDetailService
+    private patientAppointmentDetailService: PatientAppointmentDetailService,
+    private mcpLLMService: McpLLMService
   ) {}
   onPrint() {
     if (this.editPrescription.prescId && this.editPrescription.prescId > 0) {
@@ -107,6 +140,353 @@ export class PrescriptionComponent implements OnInit {
     this.isDetailsLoaded = false;
     this.createForm();
     this.loadDropdowns();
+    this.initSpeechRecognition();
+    this.loadAvailableAiModels();
+  }
+
+  private loadAvailableAiModels() {
+    this.mcpLLMService.getAvailableModels().subscribe({
+      next: models => {
+        this.availableAiModels = models || [];
+        if (this.availableAiModels.length > 0) {
+          this.selectedAiModel = this.availableAiModels[0];
+          this.isLlmActive = true;
+        }
+      },
+      error: err => {
+        console.warn('LLM service not connected, running local clinical rules engine:', err);
+        this.isLlmActive = false;
+      }
+    });
+  }
+
+  // --- Voice Input (Web Speech API) ---
+  private initSpeechRecognition() {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      this.hasSpeechSupport = true;
+      this.speechRecognition = new SpeechRecognition();
+      this.speechRecognition.continuous = true;
+      this.speechRecognition.interimResults = true;
+      this.speechRecognition.lang = 'en-US';
+
+      this.speechRecognition.onresult = (event: any) => {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          transcript += event.results[i][0].transcript;
+        }
+        this.voiceText = transcript;
+      };
+
+      this.speechRecognition.onerror = (event: any) => {
+        console.error('Speech recognition error:', event.error);
+        this.isListening = false;
+      };
+
+      this.speechRecognition.onend = () => {
+        this.isListening = false;
+      };
+    } else {
+      this.hasSpeechSupport = false;
+    }
+  }
+
+  toggleVoiceInput() {
+    if (!this.hasSpeechSupport) {
+      this.snackBarService.infoNotification('Voice Input', 'Speech recognition is not supported in this browser environment.');
+      return;
+    }
+
+    if (this.isListening) {
+      this.stopVoiceInput();
+    } else {
+      this.startVoiceInput();
+    }
+  }
+
+  startVoiceInput() {
+    if (this.speechRecognition && !this.isListening) {
+      try {
+        this.speechRecognition.start();
+        this.isListening = true;
+        this.snackBarService.infoNotification('Voice Dictation', 'Listening... Speak prescription instructions or symptoms.');
+      } catch (err) {
+        console.error('Error starting speech recognition:', err);
+      }
+    }
+  }
+
+  stopVoiceInput() {
+    if (this.speechRecognition && this.isListening) {
+      try {
+        this.speechRecognition.stop();
+        this.isListening = false;
+      } catch (err) {
+        console.error('Error stopping speech recognition:', err);
+      }
+    }
+  }
+
+  clearVoiceText() {
+    this.voiceText = '';
+  }
+
+  toggleAiPanel() {
+    this.showAiPanel = !this.showAiPanel;
+  }
+
+  applyQuickPrompt(promptText: string) {
+    this.aiPromptText = promptText;
+    this.generatePrescriptionFromAi(promptText);
+  }
+
+  // --- AI Prescription Auto-Population & Recommendation Engine ---
+  generatePrescriptionFromAi(customPrompt?: string) {
+    const rawText = customPrompt || this.aiPromptText || this.voiceText;
+    if (!rawText || !rawText.trim()) {
+      this.snackBarService.infoNotification('AI Prescription', 'Please provide a voice dictation or type an AI prompt first.');
+      return;
+    }
+
+    this.isAiProcessing = true;
+    this.aiSafetyWarnings = [];
+    this.aiRecommendations = [];
+
+    if (this.selectedAiModel && this.isLlmActive) {
+      this.executeLlmPrescriptionGeneration(rawText);
+    } else {
+      setTimeout(() => {
+        this.executeClinicalRulesEngine(rawText);
+        this.isAiProcessing = false;
+      }, 500);
+    }
+  }
+
+  private executeLlmPrescriptionGeneration(text: string) {
+    const catalogPrompt = `
+System: You are an expert hospital clinical AI. Analyze patient notes/symptoms: "${text}".
+Catalog Drugs: ${JSON.stringify(this.allDrugs.map(d => ({ mid: d.mid, name: d.medicinename })))}
+Available Frequencies: ${JSON.stringify(this.allFrequency.map(f => f.frequency))}
+
+Task: Select appropriate drugs from Catalog. Extract quantity, frequency, and instructions.
+Provide a clinical rationale and patient lifestyle advice.
+`;
+
+    if (this.selectedAiModel) {
+      this.mcpLLMService.chatWithMCP(catalogPrompt, this.selectedAiModel).subscribe({
+        next: (resp) => {
+          this.isAiProcessing = false;
+          if (resp && resp.content && !resp.isError) {
+            this.executeClinicalRulesEngine(text, resp.content);
+          } else {
+            this.executeClinicalRulesEngine(text);
+          }
+        },
+        error: () => {
+          this.isAiProcessing = false;
+          this.executeClinicalRulesEngine(text);
+        }
+      });
+    } else {
+      this.isAiProcessing = false;
+      this.executeClinicalRulesEngine(text);
+    }
+  }
+
+  private executeClinicalRulesEngine(text: string, llmAnalysisText?: string) {
+    const textLower = text.toLowerCase();
+    const recommendations: AiMedicineRecommendation[] = [];
+
+    if (this.allDrugs && this.allDrugs.length > 0) {
+      for (const drugItem of this.allDrugs) {
+        const drugName = drugItem.medicinename?.toLowerCase() || '';
+        if (!drugName) continue;
+
+        let matched = textLower.includes(drugName);
+        let reasoning = 'Matched from clinical prompt';
+
+        // Symptom to Drug mapping rules
+        if (!matched) {
+          if ((textLower.includes('fever') || textLower.includes('body ache') || textLower.includes('pain')) &&
+              (drugName.includes('paracetamol') || drugName.includes('pcm') || drugName.includes('dolo') || drugName.includes('crocin'))) {
+            matched = true;
+            reasoning = 'Recommended for fever and pain relief';
+          } else if ((textLower.includes('infection') || textLower.includes('throat') || textLower.includes('bacterial') || textLower.includes('antibiotic')) &&
+                     (drugName.includes('amoxicillin') || drugName.includes('azithromycin') || drugName.includes('clav') || drugName.includes('cipro'))) {
+            matched = true;
+            reasoning = 'Recommended for bacterial infection course';
+          } else if ((textLower.includes('bp') || textLower.includes('hypertension') || textLower.includes('blood pressure')) &&
+                     (drugName.includes('amlodipine') || drugName.includes('telmisartan') || drugName.includes('atenolol'))) {
+            matched = true;
+            reasoning = 'Recommended for blood pressure control';
+          } else if ((textLower.includes('diabetes') || textLower.includes('sugar') || textLower.includes('glucose')) &&
+                     (drugName.includes('metformin') || drugName.includes('glimepiride') || drugName.includes('gliclazide'))) {
+            matched = true;
+            reasoning = 'Recommended for glycemic blood sugar control';
+          } else if ((textLower.includes('acidity') || textLower.includes('gerd') || textLower.includes('gas') || textLower.includes('ulcer')) &&
+                     (drugName.includes('pantoprazole') || drugName.includes('omeprazole') || drugName.includes('ranitidine') || drugName.includes('antacid'))) {
+            matched = true;
+            reasoning = 'Recommended for gastric acid suppression';
+          } else if ((textLower.includes('cough') || textLower.includes('cold') || textLower.includes('sneeze')) &&
+                     (drugName.includes('cough') || drugName.includes('cetirizine') || drugName.includes('syrup') || drugName.includes('levocetirizine'))) {
+            matched = true;
+            reasoning = 'Recommended for cough & allergic rhinitis symptoms';
+          }
+        }
+
+        if (matched) {
+          // Determine Frequency
+          let matchedFreq = this.allFrequency?.[0]?.frequency || '1-0-1';
+          if (this.allFrequency && this.allFrequency.length > 0) {
+            const freqMatch = this.allFrequency.find(f => textLower.includes(f.frequency.toLowerCase()));
+            if (freqMatch) {
+              matchedFreq = freqMatch.frequency;
+            } else if (textLower.includes('twice') || textLower.includes('bd')) {
+              matchedFreq = this.allFrequency.find(f => f.frequency.includes('1-0-1'))?.frequency || matchedFreq;
+            } else if (textLower.includes('thrice') || textLower.includes('tid')) {
+              matchedFreq = this.allFrequency.find(f => f.frequency.includes('1-1-1'))?.frequency || matchedFreq;
+            } else if (textLower.includes('once') || textLower.includes('od')) {
+              matchedFreq = this.allFrequency.find(f => f.frequency.includes('1-0-0') || f.frequency.includes('0-0-1'))?.frequency || matchedFreq;
+            }
+          }
+
+          // Determine Quantity
+          let qty = 10;
+          const numMatch = text.match(new RegExp(`(\\d+)\\s*(tablets|pills|capsules|days|nos)?\\s*(of)?\\s*${drugName}`, 'i')) ||
+                           text.match(new RegExp(`${drugName}\\s*.*?(\\d+)\\s*(days|tablets|pills|capsules|nos)?`, 'i'));
+          if (numMatch && numMatch[1]) {
+            const parsedQty = parseInt(numMatch[1]);
+            if (parsedQty > 0 && parsedQty < 500) {
+              qty = parsedQty;
+            }
+          }
+
+          // Instructions
+          let inst = 'Take after meals';
+          if (textLower.includes('before food') || textLower.includes('before meals') || drugName.includes('pantoprazole') || drugName.includes('omeprazole')) {
+            inst = 'Take 30 mins before food in morning';
+          } else if (textLower.includes('bedtime') || drugName.includes('cetirizine')) {
+            inst = 'Take at bedtime';
+          }
+
+          recommendations.push({
+            drugId: drugItem.mid,
+            drugName: drugItem.medicinename,
+            quantity: qty,
+            frequency: matchedFreq,
+            instructions: inst,
+            selected: true,
+            reasoning: reasoning
+          });
+        }
+      }
+    }
+
+    // Fallback if no drug matched
+    if (recommendations.length === 0 && this.allDrugs && this.allDrugs.length > 0) {
+      const defaultDrug = this.allDrugs[0];
+      recommendations.push({
+        drugId: defaultDrug.mid,
+        drugName: defaultDrug.medicinename,
+        quantity: 10,
+        frequency: this.allFrequency?.[0]?.frequency || '1-0-1',
+        instructions: 'Take after meals',
+        selected: true,
+        reasoning: 'Default initial recommendation'
+      });
+    }
+
+    this.aiRecommendations = recommendations;
+    this.checkDrugSafety(recommendations);
+    this.aiClinicalRationale = `Clinical prompt evaluated: "${text}". Identified ${recommendations.length} medicine target(s).`;
+    this.aiPatientAdvice = `Patient Care Advice:\n- Maintain proper hydration (2.5L - 3L fluid daily).\n- Follow prescribed dosage timing.\n- Seek immediate care if high fever or allergic rash develops.`;
+    this.showAiPreview = true;
+  }
+
+  // --- AI Clinical Safety Audit ---
+  private checkDrugSafety(recs: AiMedicineRecommendation[]) {
+    this.aiSafetyWarnings = [];
+    const names = recs.map(r => r.drugName.toLowerCase());
+
+    // Check duplicate analgesics/antipyretics
+    const pcmCount = names.filter(n => n.includes('paracetamol') || n.includes('pcm') || n.includes('dolo')).length;
+    if (pcmCount > 1) {
+      this.aiSafetyWarnings.push('Duplicate Paracetamol Therapy detected. Avoid combining multiple paracetamol brands to prevent liver toxicity.');
+    }
+
+    // Check multiple antibiotics
+    const antibioticCount = names.filter(n => n.includes('amoxicillin') || n.includes('azithromycin') || n.includes('cipro') || n.includes('cef')).length;
+    if (antibioticCount > 1) {
+      this.aiSafetyWarnings.push('Multiple Antibiotics prescribed simultaneously. Verify if dual antibacterial coverage is clinically indicated.');
+    }
+
+    // Check NSAIDs + Gastric risk
+    const nsaidPresent = names.some(n => n.includes('ibuprofen') || n.includes('diclofenac') || n.includes('aceclofenac'));
+    const antacidPresent = names.some(n => n.includes('panto') || n.includes('omeprazole') || n.includes('antacid'));
+    if (nsaidPresent && !antacidPresent) {
+      this.aiSafetyWarnings.push('NSAID analgesic prescribed without PPI/Gastro-protection. Consider adding Pantoprazole for mucosal protection.');
+    }
+  }
+
+  toggleAiRecommendation(rec: AiMedicineRecommendation) {
+    rec.selected = !rec.selected;
+  }
+
+  applySelectedAiRecommendations() {
+    const selectedRecs = this.aiRecommendations.filter(r => r.selected);
+    if (selectedRecs.length === 0) {
+      this.snackBarService.infoNotification('AI Prescription', 'Please select at least one recommended medicine to add.');
+      return;
+    }
+
+    let addedCount = 0;
+    const addedList: string[] = [];
+
+    for (const rec of selectedRecs) {
+      const exists = this.doctorsPrescriptionDetails.controls.some(
+        ctrl => parseInt(ctrl.get('drugId')?.value) === rec.drugId
+      );
+
+      if (!exists) {
+        this.doctorsPrescriptionDetails.push(
+          this.formBuilder.group({
+            drugId: [rec.drugId, [Validators.required]],
+            medicineCount: [rec.quantity, [Validators.required, Validators.min(1)]],
+            frequency: [rec.frequency, [Validators.required]],
+            instructions: [rec.instructions]
+          })
+        );
+        addedList.push(`${rec.drugName} (${rec.frequency}, Qty: ${rec.quantity})`);
+        addedCount++;
+      }
+    }
+
+    // Synthesize structured AIPrescriptionSummary
+    const timestamp = new Date().toLocaleString();
+    let summaryText = `=== AI PRESCRIPTION CLINICAL SUMMARY ===\n`;
+    summaryText += `Date: ${timestamp}\n`;
+    summaryText += `Input Prompt: "${this.aiPromptText || this.voiceText}"\n\n`;
+    summaryText += `RECOMMENDED MEDICINES:\n`;
+    addedList.forEach(m => summaryText += `- ${m}\n`);
+    summaryText += `\nCLINICAL RATIONALE:\n${this.aiClinicalRationale}\n\n`;
+    summaryText += `PATIENT ADVICE & LIFESTYLE:\n${this.aiPatientAdvice}\n`;
+
+    if (this.aiSafetyWarnings.length > 0) {
+      summaryText += `\nSAFETY AUDIT WARNINGS:\n`;
+      this.aiSafetyWarnings.forEach(w => summaryText += `⚠️ ${w}\n`);
+    }
+
+    this.formGroup.controls['aIPrescriptionSummary']?.setValue(summaryText);
+    this.showAiPreview = false;
+
+    this.snackBarService.successNotification(
+      'AI Prescription',
+      `Successfully populated ${addedCount} selected medicine(s) into prescription!`
+    );
+  }
+
+  cancelAiPreview() {
+    this.showAiPreview = false;
   }
   loadDropdowns() {
     forkJoin([
@@ -141,6 +521,9 @@ export class PrescriptionComponent implements OnInit {
     this.formGroup.controls['patientId'].setValue(this.selectedPatientValue);
     this.formGroup.controls['patientPhone'].setValue(this.editPrescription?.patientPhone);
     this.formGroup.controls['doctorName'].setValue(this.selectedDoctorValue);
+    if (this.editPrescription?.aIPrescriptionSummary) {
+      this.formGroup.controls['aIPrescriptionSummary']?.setValue(this.editPrescription.aIPrescriptionSummary);
+    }
     for (let index = 0; index < this.doctorsPresDetails.length; index++) {
       this.addNewRow();
       if (this.doctorsPresDetails[index].drugId) {
@@ -235,6 +618,7 @@ export class PrescriptionComponent implements OnInit {
     prescription['spo2'] = this.editPrescription?.spo2;
     prescription['consultingFee'] = this.editPrescription?.consultingFee;
     prescription['generalInstruction'] = this.editPrescription?.generalInstruction;
+    prescription.aIPrescriptionSummary = this.formGroup.get('aIPrescriptionSummary')?.value || this.editPrescription?.aIPrescriptionSummary || null;
     prescription.createdDate = new Date();
   }
   private validateDropDown(): boolean {

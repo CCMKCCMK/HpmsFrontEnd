@@ -1,8 +1,148 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" class="po-form-container">
+  <!-- Document Action Header Card -->
+  <div class="card doc-action-card mb-3">
+    <div class="card-block">
+      <div class="clr-row align-items-center">
+        <div class="clr-col-md-5">
+          <h3 class="doc-title">
+            <clr-icon shape="file-settings" class="header-icon"></clr-icon>
+            Medical Report Document Studio
+          </h3>
+          <span class="label label-info" *ngIf="isEdit">Editing Report #{{ data?.rtid }}</span>
+          <span class="label label-success" *ngIf="!isEdit">Creating New Report Document</span>
+        </div>
+        <div class="clr-col-md-7 text-right action-buttons">
+          <button
+            type="button"
+            class="btn btn-outline-primary mr-2"
+            (click)="toggleAiReportChat()"
+          >
+            <clr-icon shape="wand"></clr-icon>
+            {{ showAiReportChat ? 'Hide AI Assistant' : 'Show AI Assistant' }}
+          </button>
+          <button
+            type="button"
+            *ngIf="enableReportPrint"
+            (click)="downloadWordReport()"
+            class="btn btn-success-outline mr-2"
+            title="Download Report as Word File (.docx)"
+          >
+            <clr-icon shape="download"></clr-icon> Download Word (.docx)
+          </button>
+          <button
+            type="button"
+            *ngIf="enableReportPrint"
+            (click)="print()"
+            class="btn btn-info-outline mr-2"
+            title="Print PDF Document"
+          >
+            <clr-icon shape="printer"></clr-icon> Print PDF
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="!formGroup.valid">
+            <clr-icon shape="floppy"></clr-icon> Save Document
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conversational AI Medical Report Assistant Drawer / Card -->
+  <div class="card ai-chat-card mb-3" *ngIf="showAiReportChat">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <clr-icon shape="wand"></clr-icon>
+        <strong>Conversational AI Medical Report Assistant (Step-by-Step Interactive Generator)</strong>
+      </div>
+      <span class="badge badge-info" *ngIf="aiInterviewStep !== 'idle'">
+        Interview Status: {{ aiInterviewStep | uppercase }}
+      </span>
+    </div>
+    <div class="card-block">
+      <!-- Quick Report Type Presets -->
+      <div class="quick-report-presets mb-3">
+        <span class="preset-label"><strong>Quick Medical Report Presets: </strong></span>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-primary"
+          (click)="startReportInterview('Ultrasound Abdomen Report')"
+        >
+          <clr-icon shape="bolt"></clr-icon> Ultrasound Abdomen Report
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-primary"
+          (click)="startReportInterview('Chest X-Ray Diagnostic Report')"
+        >
+          <clr-icon shape="bolt"></clr-icon> Chest X-Ray Report
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-primary"
+          (click)="startReportInterview('Echocardiogram (ECHO) Report')"
+        >
+          <clr-icon shape="bolt"></clr-icon> ECHO Cardiology Report
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-primary"
+          (click)="startReportInterview('MRI Brain Scan Report')"
+        >
+          <clr-icon shape="bolt"></clr-icon> MRI Brain Scan Report
+        </button>
+      </div>
+
+      <!-- Chat Thread Container -->
+      <div class="chat-thread-box mb-3">
+        <div
+          *ngFor="let msg of chatMessages"
+          class="chat-bubble-container"
+          [ngClass]="msg.sender === 'ai' ? 'ai-bubble-container' : 'user-bubble-container'"
+        >
+          <div class="chat-bubble" [ngClass]="msg.sender === 'ai' ? 'ai-bubble' : 'user-bubble'">
+            <div class="bubble-header" *ngIf="msg.step">
+              <span class="badge badge-light-blue">{{ msg.step }}</span>
+            </div>
+            <div class="bubble-text">{{ msg.text }}</div>
+            <div class="bubble-time">{{ msg.timestamp | date: 'shortTime' }}</div>
+          </div>
+        </div>
+        <div class="chat-bubble-container ai-bubble-container" *ngIf="isAiTyping">
+          <div class="chat-bubble ai-bubble typing-bubble">
+            <span class="spinner spinner-inline spinner-sm"></span> AI Assistant is processing findings...
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input Controls -->
+      <div class="chat-input-row">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="chatInputText"
+            [ngModelOptions]="{ standalone: true }"
+            placeholder="Type your response to AI (e.g., 'Liver normal size 13.5cm, gallbladder no stones...')"
+            (keyup.enter)="sendAiChatMessage()"
+          />
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="isAiTyping || !chatInputText.trim()"
+            (click)="sendAiChatMessage()"
+          >
+            <clr-icon shape="paper-plane"></clr-icon> Reply to AI
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1: Metadata Card -->
   <div class="form-card mb-3">
     <div class="form-card-header">
+      <span class="step-badge">1</span>
       <clr-icon shape="file-settings" class="header-icon"></clr-icon>
-      <span class="header-title">1. Report Document Metadata</span>
+      <span class="header-title">Report Document Metadata</span>
     </div>
     <div class="form-card-body">
       <div class="clr-row align-items-center mb-3">
@@ -10,7 +150,7 @@
           <label class="form-label required-field">Report Name / Title</label>
         </div>
         <div class="clr-col-md-9">
-          <input placeholder="Enter report document title" type="text" class="form-control" formControlName="reportname" />
+          <input placeholder="e.g. Discharge Summary / Pathological Diagnosis Report" type="text" class="form-control" formControlName="reportname" />
           <div class="form-validation-msg" *ngIf="!formGroup.controls['reportname'].valid && formGroup.controls['reportname'].touched">
             <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
           </div>
@@ -22,7 +162,7 @@
           <label class="form-label required-field">Patient Contact Mobile</label>
         </div>
         <div class="clr-col-md-9">
-          <input placeholder="10-digit mobile number" type="text" class="form-control" formControlName="contact" />
+          <input placeholder="10-digit patient contact number" type="text" class="form-control" formControlName="contact" />
           <div class="form-validation-msg" *ngIf="!formGroup.controls['contact'].valid && formGroup.controls['contact'].touched">
             <clr-icon shape="exclamation-circle"></clr-icon> {{ getErrorMessage() }}
           </div>
@@ -31,13 +171,13 @@
 
       <div class="clr-row align-items-center mb-2" *ngIf="!isEdit">
         <div class="clr-col-md-3">
-          <label class="form-label">Select Report Template</label>
+          <label class="form-label">Load Report Template</label>
         </div>
-        <div class="clr-col-md-9">
+        <div class="clr-col-md-9 report-select">
           <hpms-app-select-search
             [dataSource]="allTemplates"
             [optionKeys]="{ textField: 'templatename', valueField: 'rtid' }"
-            [placeHolder]="'Select Predefined Template'"
+            [placeHolder]="'Select Predefined Template to Auto-fill Content'"
             (OnSelectedItemChange)="OnSelectedTemplateChange($event)"
           >
           </hpms-app-select-search>
@@ -46,72 +186,109 @@
     </div>
   </div>
 
+  <!-- Step 2: Content & Editor Card -->
   <div class="form-card mb-3" *ngIf="displayEditor">
     <div class="form-card-header">
+      <span class="step-badge">2</span>
       <clr-icon shape="note" class="header-icon"></clr-icon>
-      <span class="header-title">2. Document Content & Rich Text Editor</span>
+      <span class="header-title">Document Content & Rich Text Editor</span>
     </div>
-    <div class="form-card-body p-2">
-      <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
+    <div class="form-card-body p-3">
+      <div class="document-page-canvas">
+        <hpms-rich-texteditor [htmlContent]="htmlString" (htmlOutput)="onHtmlOutput($event)"></hpms-rich-texteditor>
+      </div>
     </div>
   </div>
 
+  <!-- Step 3: Digital Signatures & Approvals Card -->
   <div class="form-card mb-3">
     <div class="form-card-header">
+      <span class="step-badge">3</span>
       <clr-icon shape="pencil" class="header-icon"></clr-icon>
-      <span class="header-title">3. Digital Signatures & Approvals</span>
+      <span class="header-title">Digital Signatures & Approval Authorizations</span>
     </div>
     <div class="form-card-body">
       <div class="clr-row">
-        <div class="clr-col-md-6 border-end pr-3">
-          <clr-toggle-wrapper class="custom-toggle-wrapper mb-2">
-            <input
-              type="checkbox"
-              clrToggle
-              id="usePatientSignature"
-              name="usePatientSignature"
-              #usePatientSignature
-              [(ngModel)]="usePatientSign"
-              (change)="onUsePatientSignature($event)"
-            />
-            <label>Attach Patient Digital Signature</label>
-          </clr-toggle-wrapper>
-          <div class="signature-box border rounded p-2 mt-2 bg-light" *ngIf="usePatientSign">
-            <hpms-signature-pad
-              #patientSignature
-              [defaultSign]="patientSignatureUrl"
-              (signatureClick)="onPatienSignatureClick($event)"
-            ></hpms-signature-pad>
+        <!-- Patient Signature Card -->
+        <div class="clr-col-md-6 pr-3">
+          <div class="signature-card p-3 border rounded bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <clr-toggle-wrapper class="custom-toggle-wrapper">
+                <input
+                  type="checkbox"
+                  clrToggle
+                  id="usePatientSignature"
+                  name="usePatientSignature"
+                  #usePatientSignature
+                  [(ngModel)]="usePatientSign"
+                  (change)="onUsePatientSignature($event)"
+                />
+                <label><strong>Attach Patient Digital Signature</strong></label>
+              </clr-toggle-wrapper>
+              <span class="badge badge-success" *ngIf="patientSignatureUrl && usePatientSign">Signed</span>
+            </div>
+            <div class="signature-box border rounded p-2 mt-2" *ngIf="usePatientSign">
+              <hpms-signature-pad
+                #patientSignature
+                [defaultSign]="patientSignatureUrl"
+                (signatureClick)="onPatienSignatureClick($event)"
+              ></hpms-signature-pad>
+            </div>
           </div>
         </div>
 
+        <!-- Doctor Signature Card -->
         <div class="clr-col-md-6 pl-3">
-          <clr-toggle-wrapper class="custom-toggle-wrapper mb-2">
-            <input
-              type="checkbox"
-              clrToggle
-              id="useDoctorSignature"
-              name="useDoctorSignature"
-              #useDoctorSignature
-              [(ngModel)]="useDoctorSign"
-              (change)="onUseDoctorSignature($event)"
-            />
-            <label>Attach Doctor Digital Signature</label>
-          </clr-toggle-wrapper>
-          <div class="signature-box border rounded p-2 mt-2 bg-light" *ngIf="useDoctorSign">
-            <hpms-signature-pad
-              #doctorSignature
-              [defaultSign]="doctorSignatureUrl"
-              (signatureClick)="onDoctorSignatureClick($event)"
-            ></hpms-signature-pad>
+          <div class="signature-card p-3 border rounded bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <clr-toggle-wrapper class="custom-toggle-wrapper">
+                <input
+                  type="checkbox"
+                  clrToggle
+                  id="useDoctorSignature"
+                  name="useDoctorSignature"
+                  #useDoctorSignature
+                  [(ngModel)]="useDoctorSign"
+                  (change)="onUseDoctorSignature($event)"
+                />
+                <label><strong>Attach Doctor Digital Signature</strong></label>
+              </clr-toggle-wrapper>
+              <span class="badge badge-info" *ngIf="doctorSignatureUrl && useDoctorSign">Signed</span>
+            </div>
+            <div class="signature-box border rounded p-2 mt-2" *ngIf="useDoctorSign">
+              <hpms-signature-pad
+                #doctorSignature
+                [defaultSign]="doctorSignatureUrl"
+                (signatureClick)="onDoctorSignatureClick($event)"
+              ></hpms-signature-pad>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Footer Actions -->
   <div class="form-footer-actions">
-    <button type="submit" class="btn btn-primary">
+    <button
+      type="button"
+      *ngIf="enableReportPrint"
+      (click)="downloadWordReport()"
+      class="btn btn-success-outline mr-2"
+      title="Download Report as Word File (.docx)"
+    >
+      <clr-icon shape="download"></clr-icon> Download Word (.docx)
+    </button>
+    <button
+      type="button"
+      *ngIf="enableReportPrint"
+      (click)="print()"
+      class="btn btn-info-outline mr-2"
+      title="Print PDF Document"
+    >
+      <clr-icon shape="printer"></clr-icon> Print PDF Document
+    </button>
+    <button type="submit" class="btn btn-primary" [disabled]="!formGroup.valid">
       <clr-icon shape="floppy"></clr-icon> Save Medical Report Document
     </button>
   </div>

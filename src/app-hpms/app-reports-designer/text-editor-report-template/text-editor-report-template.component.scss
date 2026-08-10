@@ -1,0 +1,125 @@
+.template-studio-container {
+  padding: 0.5rem 0.25rem;
+
+  .studio-header-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0f4c81;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+
+    .studio-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0f4c81;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .header-icon {
+        width: 22px;
+        height: 22px;
+        fill: #0f4c81;
+      }
+    }
+
+    .studio-subtitle {
+      margin: 0.25rem 0 0 0;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .action-buttons-group {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+  }
+
+  .selector-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    .toolbar-label {
+      font-size: 0.88rem;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+  }
+
+  .editor-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .form-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #334155;
+
+    &.required-field::after {
+      content: ' *';
+      color: #e11d48;
+    }
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.88rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px !important;
+
+    &:focus {
+      border-color: #0f4c81;
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+      outline: none;
+    }
+  }
+
+  .form-validation-msg {
+    color: #e11d48;
+    font-size: 0.78rem;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .document-editor-canvas {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+
+    .canvas-header {
+      background: #f1f5f9;
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0f4c81;
+
+      .canvas-hint {
+        font-weight: normal;
+        font-size: 0.78rem;
+        color: #64748b;
+      }
+    }
+
+    .canvas-body {
+      padding: 0.75rem;
+      min-height: 420px;
+    }
+  }
+}

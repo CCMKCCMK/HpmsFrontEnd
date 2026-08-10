@@ -1,18 +1,54 @@
-<hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Report'" (searchClick)="searchItems($event)"></hpms-filter-items>
+<div class="report-list-container">
+  <!-- Header Banner Card -->
+  <div class="card list-header-card mb-3">
+    <div class="card-block">
+      <div class="clr-row align-items-center">
+        <div class="clr-col-md-8">
+          <h3 class="list-title">
+            <clr-icon shape="library" class="header-icon"></clr-icon>
+            Medical Text Editor Reports
+          </h3>
+          <p class="list-subtitle">
+            Manage, search, edit, and digitally approve patient rich text medical report documents.
+          </p>
+        </div>
+        <div class="clr-col-md-4 text-right">
+          <button (click)="openDialog(true)" class="btn btn-primary">
+            <clr-icon shape="plus-circle"></clr-icon> Create New Report
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition">
-  <button (click)="openDialog(true)" class="btn btn-primary btn-icon pull-right" title="Add">
-    <clr-icon shape="plus"></clr-icon>
-  </button>
-</hpms-grid>
-<hpms-sliding-modal
-  *ngIf="displayModal"
-  [modalId]="'richTextEditorReport'"
-  [displayModal]="displayModal"
-  [modalTitle]="'Text Editor Report'"
-  [cancelText]="'Close'"
-  [modalSize]="'xl'"
-  (onModalClose)="onModalClose($event)"
->
-  <hpms-text-editor-report [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-text-editor-report>
-</hpms-sliding-modal>
+  <!-- Search & Filter Card Container -->
+  <div class="card filter-card mb-3">
+    <div class="card-block p-2">
+      <hpms-filter-items [filterList]="searchList" [filterTitle]="'Search Medical Reports'" (searchClick)="searchItems($event)"></hpms-filter-items>
+    </div>
+  </div>
+
+  <!-- Datagrid Card Container -->
+  <div class="card grid-card mb-3">
+    <div class="card-block p-0">
+      <hpms-grid (gridRowSelect)="onGridRowSelect($event)" [dataSource]="allGridData" [columns]="columnDefinition">
+        <button (click)="openDialog(true)" class="btn btn-primary-outline pull-right" title="Add New Medical Report">
+          <clr-icon shape="plus"></clr-icon> Add Report
+        </button>
+      </hpms-grid>
+    </div>
+  </div>
+
+  <!-- Sliding Modal for Report Editor -->
+  <hpms-sliding-modal
+    *ngIf="displayModal"
+    [modalId]="'richTextEditorReport'"
+    [displayModal]="displayModal"
+    [modalTitle]="'Medical Text Editor Report Studio'"
+    [cancelText]="'Close'"
+    [modalSize]="'xl'"
+    (onModalClose)="onModalClose($event)"
+  >
+    <hpms-text-editor-report [dataSource]="editData" (closeEdit)="onModalClose($event)"></hpms-text-editor-report>
+  </hpms-sliding-modal>
+</div>

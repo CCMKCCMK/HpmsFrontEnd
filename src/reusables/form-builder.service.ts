@@ -81,6 +81,7 @@ export class HpmsFormBuilderService {
       patientId: ['', [Validators.required]],
       doctorName: [''],
       patientPhone: [''],
+      aIPrescriptionSummary: [''],
       doctorsPrescriptionDetails: this.formBuilder.array([])
     });
     return formGroup;

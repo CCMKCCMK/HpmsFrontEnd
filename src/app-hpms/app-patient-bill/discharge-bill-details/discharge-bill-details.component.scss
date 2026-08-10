@@ -45,6 +45,71 @@
     }
   }
 
+  .action-toolbar-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .bg-warning-light {
+    background-color: #fffbebf5;
+  }
+  .bg-danger-light {
+    background-color: #fff1f2f5;
+  }
+  .bg-info-light {
+    background-color: #f0f9fff5;
+  }
+
+  .border-warning {
+    border-color: #fde68a !important;
+  }
+  .border-danger {
+    border-color: #fecdd3 !important;
+  }
+  .border-info {
+    border-color: #bae6fd !important;
+  }
+
+  .issue-card {
+    font-size: 0.84rem;
+    color: #1e293b;
+  }
+
+  .metric-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    .font-size-sm {
+      font-size: 0.78rem;
+    }
+    .font-size-lg {
+      font-size: 1.1rem;
+    }
+  }
+
+  .comparison-table {
+    margin: 0;
+
+    th {
+      background-color: #f1f5f9;
+      color: #0f4c81;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    td {
+      font-size: 0.83rem;
+      vertical-align: middle;
+    }
+
+    .font-size-xs {
+      font-size: 0.72rem;
+    }
+  }
+
   .billing-datagrid {
     margin: 0;
 

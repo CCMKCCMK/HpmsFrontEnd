@@ -1,7 +1,7 @@
 <div class="interactive-billing-container">
-  <div class="card panel-card">
+  <div class="card panel-card mb-3">
     <div class="card-header flex-between">
-      <span><clr-icon shape="file-group"></clr-icon> Discharge Bill Breakups</span>
+      <span><clr-icon shape="file-group"></clr-icon> Discharge Bill Breakups & AI Audits</span>
       <span class="badge badge-info" *ngIf="hasMasterDetails"># {{ dcBillMaster.billNumber }} / DCB</span>
     </div>
     <div class="card-block">
@@ -21,16 +21,34 @@
       </div>
 
       <div class="clr-row align-items-center">
-        <div class="clr-col-12 clr-col-sm-6 text-left">
+        <div class="clr-col-12 clr-col-md-4 text-left">
           <a type="button" href="/#/layout/hpmsPatientBill/patientDischargeBill/{{ patientId }}/{{ bookingId }}" class="btn btn-outline"
             ><clr-icon shape="arrow left"></clr-icon> Discharge Bill
           </a>
         </div>
-        <div class="clr-col-12 clr-col-sm-6 text-right">
+        <div class="clr-col-12 clr-col-md-8 text-right action-toolbar-buttons">
+          <button
+            type="button"
+            class="btn btn-outline-primary mr-2"
+            (click)="runAiCrossVerification()"
+            [disabled]="isAiAuditing"
+          >
+            <clr-icon shape="shield-check"></clr-icon>
+            <span>{{ isAiAuditing ? 'Auditing Bill...' : 'AI Cross-Verify Bill' }}</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-success-outline mr-2"
+            (click)="generateAiDischargeBillAndCompare()"
+            [disabled]="isAiGeneratingBill"
+          >
+            <clr-icon shape="wand"></clr-icon>
+            <span>{{ isAiGeneratingBill ? 'Generating...' : 'Generate & Compare AI Bill' }}</span>
+          </button>
           <button
             *ngIf="dcBillDetails.length > 0"
             id="printBillDetailButton"
-            class="btn btn-outline"
+            class="btn btn-outline mr-2"
             type="button"
             (click)="print()"
           >
@@ -47,6 +65,144 @@
             <span>New Particular</span>
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- AI Cross-Verification Audit Results Panel -->
+    <div class="card-block border-top bg-light p-3" *ngIf="showAiAuditPanel">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h4 class="m-0 d-flex align-items-center gap-2 text-primary">
+          <clr-icon shape="shield-check" class="is-solid"></clr-icon>
+          AI Discharge Bill Audit Verification Report
+        </h4>
+        <div>
+          <span class="badge badge-success" *ngIf="aiAuditStatus === 'VERIFIED_CLEAN'">VERIFIED CLEAN</span>
+          <span class="badge badge-warning" *ngIf="aiAuditStatus === 'WARNINGS_FOUND'">AUDIT WARNINGS DETECTED</span>
+          <span class="badge badge-danger" *ngIf="aiAuditStatus === 'ERRORS_FOUND'">CALCULATION ERRORS FOUND</span>
+          <button type="button" class="btn btn-sm btn-link ml-2" (click)="closeAiAuditPanel()">Close</button>
+        </div>
+      </div>
+
+      <div class="alert alert-info" *ngIf="aiAuditSummary">
+        <div class="alert-items">
+          <div class="alert-item">
+            <span class="alert-text">{{ aiAuditSummary }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-issues-list mt-2" *ngIf="aiAuditIssues?.length > 0">
+        <div
+          *ngFor="let issue of aiAuditIssues"
+          class="issue-card p-2 mb-2 rounded border"
+          [ngClass]="{
+            'bg-warning-light border-warning': issue.type === 'warning',
+            'bg-danger-light border-danger': issue.type === 'error',
+            'bg-info-light border-info': issue.type === 'info'
+          }"
+        >
+          <div class="d-flex align-items-center gap-2">
+            <clr-icon shape="exclamation-triangle" *ngIf="issue.type === 'warning'" class="text-warning"></clr-icon>
+            <clr-icon shape="error-standard" *ngIf="issue.type === 'error'" class="text-danger"></clr-icon>
+            <clr-icon shape="info-circle" *ngIf="issue.type === 'info'" class="text-info"></clr-icon>
+            <div>
+              <strong *ngIf="issue.particulars">[{{ issue.particulars }}]: </strong>
+              <span>{{ issue.message }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Discharge Bill Side-by-Side Comparison Panel -->
+    <div class="card-block border-top p-3 bg-white" *ngIf="showBillComparison">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="m-0 d-flex align-items-center gap-2 text-success">
+          <clr-icon shape="wand"></clr-icon>
+          AI Discharge Bill Generation vs Actual Bill Comparison
+        </h4>
+        <button type="button" class="btn btn-sm btn-link" (click)="closeBillComparison()">Close Comparison</button>
+      </div>
+
+      <!-- Summary KPI Metrics -->
+      <div class="clr-row mb-3">
+        <div class="clr-col-12 clr-col-md-3">
+          <div class="metric-card p-2 border rounded text-center bg-light">
+            <div class="text-muted font-size-sm">Actual Billed Total</div>
+            <div class="font-weight-bold text-primary font-size-lg">₹{{ comparisonTotals.actualTotal | number : '1.2-2' }}</div>
+          </div>
+        </div>
+        <div class="clr-col-12 clr-col-md-3">
+          <div class="metric-card p-2 border rounded text-center bg-light">
+            <div class="text-muted font-size-sm">AI Expected Standard Bill</div>
+            <div class="font-weight-bold text-success font-size-lg">₹{{ comparisonTotals.aiExpectedTotal | number : '1.2-2' }}</div>
+          </div>
+        </div>
+        <div class="clr-col-12 clr-col-md-3">
+          <div class="metric-card p-2 border rounded text-center bg-light">
+            <div class="text-muted font-size-sm">Net Cost Variance</div>
+            <div
+              class="font-weight-bold font-size-lg"
+              [ngClass]="comparisonTotals.difference >= 0 ? 'text-danger' : 'text-success'"
+            >
+              {{ comparisonTotals.difference >= 0 ? '+' : '' }}₹{{ comparisonTotals.difference | number : '1.2-2' }}
+            </div>
+          </div>
+        </div>
+        <div class="clr-col-12 clr-col-md-3">
+          <div class="metric-card p-2 border rounded text-center bg-light">
+            <div class="text-muted font-size-sm">Matches / Variances</div>
+            <div class="font-weight-bold text-info font-size-lg">
+              {{ comparisonTotals.matchedCount }} Matched / {{ comparisonTotals.varianceCount }} Variances
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Comparison Table -->
+      <div class="table-responsive">
+        <table class="table table-compact table-bordered comparison-table">
+          <thead class="thead-light">
+            <tr>
+              <th style="width: 15%;">Match Status</th>
+              <th style="width: 30%;">AI Expected Particulars</th>
+              <th style="width: 15%;">AI Expected Rate</th>
+              <th style="width: 15%;">AI Expected SubTotal</th>
+              <th style="width: 15%;">Actual Billed SubTotal</th>
+              <th style="width: 10%;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of aiComparisonItems">
+              <td>
+                <span class="badge badge-success" *ngIf="item.status === 'MATCHED'">MATCHED</span>
+                <span class="badge badge-warning" *ngIf="item.status === 'PRICE_VARIANCE'">PRICE VARIANCE</span>
+                <span class="badge badge-danger" *ngIf="item.status === 'MISSING_IN_ACTUAL'">MISSING IN ACTUAL</span>
+                <span class="badge badge-info" *ngIf="item.status === 'EXTRA_IN_ACTUAL'">EXTRA IN ACTUAL</span>
+              </td>
+              <td>
+                <strong>{{ item.particulars }}</strong>
+                <div class="text-muted font-size-xs" *ngIf="item.notes">{{ item.notes }}</div>
+              </td>
+              <td>Qty {{ item.quantity }} × ₹{{ item.rate }}</td>
+              <td class="font-weight-bold text-success">₹{{ item.subTotal | number : '1.2-2' }}</td>
+              <td class="font-weight-bold text-primary">
+                {{ item.actualSubTotal ? ('₹' + (item.actualSubTotal | number : '1.2-2')) : 'Not Billed' }}
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-success"
+                  *ngIf="item.status === 'MISSING_IN_ACTUAL'"
+                  (click)="applyAiMissingItem(item)"
+                  title="Add this expected item to actual discharge bill"
+                >
+                  + Sync Item
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 

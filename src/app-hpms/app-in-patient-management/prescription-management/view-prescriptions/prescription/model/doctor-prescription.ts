@@ -17,6 +17,7 @@ export interface DoctorsPrescription {
   qualification?: string;
   regNo?: string;
   prescriptioName?: string;
+  aIPrescriptionSummary?: string;
   doctorsPrescriptionDetails: DoctorsPrescriptionDetail[];
   allDrugs?: any[];
   allFrequency?: any[];

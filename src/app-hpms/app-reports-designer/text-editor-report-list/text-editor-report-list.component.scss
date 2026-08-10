@@ -1,0 +1,47 @@
+.report-list-container {
+  padding: 0.5rem 0.25rem;
+
+  .list-header-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0f4c81;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+
+    .list-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0f4c81;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .header-icon {
+        width: 22px;
+        height: 22px;
+        fill: #0f4c81;
+      }
+    }
+
+    .list-subtitle {
+      margin: 0.25rem 0 0 0;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  }
+
+  .filter-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+  }
+
+  .grid-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+  }
+}

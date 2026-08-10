@@ -2,24 +2,226 @@
   <div class="clr-row">
     <div class="clr-col-md-12">
       <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
-        <div class="clr-row">
-          <div class="clr-col-md-12">
+        <!-- Header Actions & Save / Print Buttons -->
+        <div class="clr-row mb-3">
+          <div class="clr-col-md-6">
+            <h4 class="ai-header-title">
+              <clr-icon shape="wand" class="is-highlighted"></clr-icon> AI Smart Prescription Assistant
+            </h4>
+          </div>
+          <div class="clr-col-md-6 text-right">
             <button
               type="button"
               *ngIf="editPrescription && editPrescription.prescId > 0"
-              class="btn btn-info-outline pull-right"
+              class="btn btn-info-outline"
               (click)="onPrint()"
             >
-              <clr-icon shape="printer"></clr-icon>
-              Print
+              <clr-icon shape="printer"></clr-icon> Print
             </button>
-            <button type="submit" class="btn btn-primary-outline pull-right" [disabled]="allowSave">
-              <clr-icon shape="floppy"></clr-icon> Save
+            <button type="submit" class="btn btn-primary" [disabled]="allowSave">
+              <clr-icon shape="floppy"></clr-icon> Save Prescription
             </button>
           </div>
         </div>
 
-        <div class="clr-row">
+        <!-- AI Voice Dictation & Chat Assist Control Toolbar -->
+        <div class="card ai-toolbar-card">
+          <div class="card-block">
+            <div class="clr-row clr-align-items-center">
+              <div class="clr-col-md-6">
+                <!-- Voice Input Toggle Button -->
+                <button
+                  type="button"
+                  class="btn"
+                  [ngClass]="isListening ? 'btn-danger pulse-anim' : 'btn-outline-primary'"
+                  (click)="toggleVoiceInput()"
+                  [title]="hasSpeechSupport ? 'Toggle Voice Input' : 'Speech recognition not supported in this browser'"
+                >
+                  <clr-icon shape="microphone"></clr-icon>
+                  {{ isListening ? 'Listening (Click to Stop)...' : 'Start Voice Dictation' }}
+                </button>
+
+                <!-- AI Panel Toggle Button -->
+                <button type="button" class="btn btn-sm btn-link" (click)="toggleAiPanel()">
+                  <clr-icon shape="chat-bubble"></clr-icon>
+                  {{ showAiPanel ? 'Hide AI Assistant' : 'Show AI Assistant' }}
+                </button>
+              </div>
+
+              <div class="clr-col-md-6 text-right">
+                <span class="label label-info" *ngIf="isLlmActive">
+                  <clr-icon shape="bolt"></clr-icon> LLM Engine Active ({{ selectedAiModel?.providerName || 'MCP AI' }})
+                </span>
+                <span class="label label-warning" *ngIf="!isLlmActive">
+                  <clr-icon shape="cog"></clr-icon> Clinical Rules Engine
+                </span>
+                <span class="label label-success" *ngIf="isListening">Mic Active</span>
+              </div>
+            </div>
+
+            <!-- AI Assist Panel (Voice & Text Prompts) -->
+            <div *ngIf="showAiPanel" class="ai-assistant-container mt-2">
+              <!-- Voice Transcript Display Box -->
+              <div *ngIf="voiceText || isListening" class="voice-transcript-box">
+                <div class="voice-header">
+                  <strong><clr-icon shape="microphone"></clr-icon> Live Voice Dictation:</strong>
+                  <button type="button" class="btn btn-sm btn-icon btn-link" (click)="clearVoiceText()" title="Clear Voice Text">
+                    <clr-icon shape="trash"></clr-icon>
+                  </button>
+                </div>
+                <div class="transcript-content">
+                  {{ voiceText || 'Speak medicine names, dosages, symptoms, and instructions...' }}
+                </div>
+              </div>
+
+              <!-- AI Prompt Input & Presets -->
+              <div class="ai-prompt-box">
+                <label><strong>Ask AI / Type Clinical Dictation or Symptoms:</strong></label>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="aiPromptText"
+                    [ngModelOptions]="{ standalone: true }"
+                    placeholder="e.g. Patient has high fever, throat infection and body ache. Prescribe antibiotics and pain relief..."
+                    (keyup.enter)="generatePrescriptionFromAi()"
+                  />
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    [disabled]="isAiProcessing"
+                    (click)="generatePrescriptionFromAi()"
+                  >
+                    <clr-icon shape="wand" *ngIf="!isAiProcessing"></clr-icon>
+                    <span class="spinner spinner-inline" *ngIf="isAiProcessing"></span>
+                    {{ isAiProcessing ? 'Analyzing...' : 'Generate with AI' }}
+                  </button>
+                </div>
+
+                <!-- Quick AI Presets -->
+                <div class="quick-prompts mt-2">
+                  <span class="quick-title">Symptom & Diagnosis Presets: </span>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline"
+                    (click)="applyQuickPrompt('High fever 102F, throat pain, body ache for 3 days')"
+                  >
+                    Fever & Infection
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline"
+                    (click)="applyQuickPrompt('Acute gastroenteritis, vomiting, watery diarrhea, dehydration')"
+                  >
+                    Gastroenteritis
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline"
+                    (click)="applyQuickPrompt('Essential Hypertension BP 150/95 mmHg, morning headaches')"
+                  >
+                    Hypertension & BP
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline"
+                    (click)="applyQuickPrompt('Type 2 Diabetes mellitus, fasting sugar 180 mg/dL')"
+                  >
+                    Type-2 Diabetes
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline"
+                    (click)="applyQuickPrompt('GERD, acid reflux, epigastric burning pain')"
+                  >
+                    GERD & Gastritis
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline"
+                    (click)="applyQuickPrompt('Productive cough, chest congestion, mild fever')"
+                  >
+                    Cough & Bronchitis
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive AI Prescription Recommendation Preview Card -->
+        <div class="card ai-preview-card mb-3" *ngIf="showAiPreview">
+          <div class="card-header bg-primary text-white">
+            <clr-icon shape="wand"></clr-icon>
+            <strong>AI Recommended Prescription Items — Review & Confirm</strong>
+            <button type="button" class="close pull-right text-white" (click)="cancelAiPreview()">&times;</button>
+          </div>
+          <div class="card-block">
+            <!-- Safety Warnings Callout -->
+            <div class="alert alert-warning mb-3" *ngIf="aiSafetyWarnings.length > 0">
+              <div class="alert-item">
+                <clr-icon shape="warning-standard" class="alert-icon"></clr-icon>
+                <span class="alert-text">
+                  <strong>AI Drug Safety Audit Alert:</strong>
+                  <ul>
+                    <li *ngFor="let warn of aiSafetyWarnings">{{ warn }}</li>
+                  </ul>
+                </span>
+              </div>
+            </div>
+
+            <p class="preview-subtitle">
+              Review and select the recommended medicines below. Uncheck any item you do not wish to include.
+            </p>
+
+            <table class="table table-compact">
+              <thead>
+                <tr>
+                  <th style="width: 40px">Include</th>
+                  <th>Medicine Name</th>
+                  <th style="width: 100px">Qty</th>
+                  <th style="width: 120px">Frequency</th>
+                  <th>Instructions</th>
+                  <th>AI Rationale</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let rec of aiRecommendations">
+                  <td class="text-center">
+                    <input type="checkbox" [checked]="rec.selected" (change)="toggleAiRecommendation(rec)" />
+                  </td>
+                  <td>
+                    <strong>{{ rec.drugName }}</strong>
+                  </td>
+                  <td>
+                    <input type="number" class="form-control form-control-sm" [(ngModel)]="rec.quantity" [ngModelOptions]="{ standalone: true }" min="1" />
+                  </td>
+                  <td>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="rec.frequency" [ngModelOptions]="{ standalone: true }" />
+                  </td>
+                  <td>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="rec.instructions" [ngModelOptions]="{ standalone: true }" />
+                  </td>
+                  <td>
+                    <span class="label label-light-blue">{{ rec.reasoning }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="clr-row mt-3">
+              <div class="clr-col-md-12 text-right">
+                <button type="button" class="btn btn-outline" (click)="cancelAiPreview()">Cancel</button>
+                <button type="button" class="btn btn-success" (click)="applySelectedAiRecommendations()">
+                  <clr-icon shape="check"></clr-icon> Apply Selected to Prescription
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor & Patient Selection -->
+        <div class="clr-row mt-2">
           <div class="clr-col-md-4">
             <label>Select a Doctor</label>
           </div>
@@ -47,6 +249,8 @@
             </hpms-app-select-search>
           </div>
         </div>
+
+        <!-- Medicine Entry Row -->
         <div class="clr-row" *ngIf="isDetailsLoaded">
           <br />
           <div class="clr-col-md-12">
@@ -112,6 +316,8 @@
           </div>
         </div>
         <br />
+
+        <!-- Selected Prescription Details Table -->
         <div class="clr-row" *ngIf="displayRowList" id="billHeader">
           <div class="clr-col-md-12">
             <table class="table table-noborder" id="detailsTable">
@@ -148,6 +354,27 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+        <br />
+
+        <!-- AI Prescription Summary Container (Stored in DB) -->
+        <div class="clr-row mt-3">
+          <div class="clr-col-md-12">
+            <div class="card ai-summary-card">
+              <div class="card-header">
+                <clr-icon shape="note" class="is-info"></clr-icon>
+                <strong>AI Prescription Summary / Clinical Notes (Saved to DB)</strong>
+              </div>
+              <div class="card-block">
+                <textarea
+                  class="form-control ai-summary-textarea"
+                  formControlName="aIPrescriptionSummary"
+                  rows="4"
+                  placeholder="AI generated prescription summary and doctor clinical notes will be stored here and saved into database..."
+                ></textarea>
+              </div>
+            </div>
           </div>
         </div>
         <br />
