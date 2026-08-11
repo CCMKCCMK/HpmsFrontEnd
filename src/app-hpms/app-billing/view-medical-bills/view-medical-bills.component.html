@@ -23,12 +23,12 @@
   *ngIf="showAiSalesModal"
   [modalId]="'aiSalesModal'"
   [displayModal]="showAiSalesModal"
-  [modalTitle]="'AI Sales & Revenue Intelligence Hub'"
+  [modalTitle]="'AI Pharmacy Sales & Revenue Intelligence Hub'"
   [cancelText]="'Close'"
   [modalSize]="'xl'"
   (onModalClose)="toggleAiSalesModal()"
 >
-  <hpms-ai-sales-revenue-intelligence></hpms-ai-sales-revenue-intelligence>
+  <hpms-ai-sales-revenue-intelligence [medicalBills]="allGridData"></hpms-ai-sales-revenue-intelligence>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   [displayModal]="showBill"

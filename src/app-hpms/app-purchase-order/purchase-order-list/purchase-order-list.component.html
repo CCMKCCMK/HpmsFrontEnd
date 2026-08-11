@@ -18,12 +18,12 @@
   *ngIf="showAiSupplyChainModal"
   [modalId]="'aiSupplyChain'"
   [displayModal]="showAiSupplyChainModal"
-  [modalTitle]="'AI Supply Chain & Purchasing Intelligence Hub'"
+  [modalTitle]="'AI Pharmacy Supply Chain & Purchasing Intelligence Hub'"
   [cancelText]="'Close'"
   [modalSize]="'xl'"
   (onModalClose)="toggleAiSupplyChainModal()"
 >
-  <hpms-ai-supply-chain-intelligence></hpms-ai-supply-chain-intelligence>
+  <hpms-ai-supply-chain-intelligence [purchaseOrders]="allGridData"></hpms-ai-supply-chain-intelligence>
 </hpms-sliding-modal>
 <hpms-sliding-modal
   *ngIf="displayModal"

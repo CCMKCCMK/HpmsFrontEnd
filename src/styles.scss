@@ -32,9 +32,11 @@ $fa-font-path: '../node_modules/font-awesome/fonts';
 html {
   overflow: hidden;
 }
+
 .required-validation {
   color: red;
 }
+
 clr-main-container {
   .content-container {
     .content-area {
@@ -43,10 +45,12 @@ clr-main-container {
     }
   }
 }
+
 @mixin quantity-price-input {
   width: 4rem;
   margin-top: -0.4rem !important;
 }
+
 ::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
   border-radius: 10px;
@@ -85,11 +89,13 @@ clr-main-container {
 .new-item-margin {
   margin-top: 0 !important;
 }
+
 .short-cut-font {
   font-size: 0.66rem !important;
   // font-family: 'Metropolis', 'Avenir Next', 'Helvetica Neue', 'Arial', 'sans-serif' !important;
   cursor: pointer;
 }
+
 .form-bg {
   background-color: white !important;
   margin-top: 0rem !important;
@@ -116,36 +122,46 @@ legend.form-fs-border {
 .hpms-txt-underline {
   text-decoration: underline;
 }
+
 .bill-row-margin {
   margin-bottom: 0.2rem;
   //margin-top: 1rem;
   border-bottom: 1px solid #ecf0f1;
 }
+
 .bill-margin-left-right {
   margin-left: 2rem;
   margin-right: 2rem;
 }
+
 .hpms-text-weight {
   font-weight: bold !important;
 }
+
 .pull-right {
   float: right;
 }
+
 .pull-left {
   float: left;
 }
+
 .text-right {
   text-align: right;
 }
+
 .text-left {
   text-align: left;
 }
+
 .text-center {
   text-align: center;
 }
+
 .card-block {
   min-height: 3rem !important;
 }
+
 #detailsTable {
   tbody {
     td {
@@ -154,16 +170,20 @@ legend.form-fs-border {
     }
   }
 }
+
 .item-column {
   width: 50%;
 }
+
 .item-Select-column {
   width: 90%;
   display: inline-block;
 }
+
 .details-input-value-one {
   @include quantity-price-input();
 }
+
 .details-input-value-two {
   width: 3rem;
 }
@@ -171,12 +191,15 @@ legend.form-fs-border {
 .details-input-column-one {
   width: 1%;
 }
+
 .details-input-column-two {
   width: 2%;
 }
+
 .details-input-column-three {
   width: 3%;
 }
+
 .btn-remove-column {
   width: 1%;
 }
@@ -184,19 +207,24 @@ legend.form-fs-border {
 .mrgn-bill-item-select {
   margin-top: 1rem !important;
 }
+
 .mrgn-bill-item-input {
   margin-top: 1rem !important;
 }
+
 .mrgn-bill-item-btn {
   margin-top: 1rem !important;
 }
+
 .split-panel-margin {
   margin-left: 0.5rem;
   margin-top: 0.5rem;
 }
-body > div > div > div.formio-dialog-content > div.component-edit-container > div:nth-child(1) > div:nth-child(2) > div > a {
+
+body>div>div>div.formio-dialog-content>div.component-edit-container>div:nth-child(1)>div:nth-child(2)>div>a {
   display: none !important;
 }
+
 // .btn {
 //   box-shadow: 0 19px 38px rgba(0, 0, 0, 0.3), 0 15px 12px rgba(0, 0, 0, 0.22);
 // }
@@ -204,7 +232,9 @@ body > div > div > div.formio-dialog-content > div.component-edit-container > di
   text-shadow: 0 13.36px 8.896px #0072a3, 0 -2px 1px #aeffb4;
   color: #0072a3;
 }
-clr-modal, .clr-modal {
+
+clr-modal,
+.clr-modal {
   .modal-dialog {
     .modal-content {
       .modal-header {
@@ -236,7 +266,7 @@ clr-modal, .clr-modal {
 
 
   .modal-body {
-    > .modal-body-content {
+    >.modal-body-content {
       height: calc(54vh);
 
       &.apply-border {
@@ -267,7 +297,7 @@ clr-modal, .clr-modal {
 
   &.modal-expanded {
     .modal-body {
-      > .modal-body-content {
+      >.modal-body-content {
         height: calc(100%) !important;
       }
     }
@@ -279,9 +309,11 @@ clr-modal, .clr-modal {
   cds-internal-close-button {
     display: none;
   }
+
   .main-container.open-overflow-menu .header-overflow-trigger {
     display: none;
   }
+
   .main-container.open-hamburger-menu .header-hamburger-trigger {
     display: none;
   }
@@ -301,6 +333,7 @@ clr-tabs {
     overflow-y: hidden !important;
   }
 }
+
 //Fix for date picker to display in modal pop window
 .cdk-overlay-container {
   z-index: 10001 !important;
@@ -311,6 +344,7 @@ label[required]:after {
   content: ' *';
   display: inline;
 }
+
 //Custom Cards
 .order-card {
   color: #fff;
@@ -319,6 +353,7 @@ label[required]:after {
 .bg-c-light-blue {
   background: linear-gradient(to right, #5b7cfa, #3659db);
 }
+
 .bg-c-blue {
   background: linear-gradient(45deg, #00364d, #73b4ff);
 }
@@ -345,6 +380,7 @@ label[required]:after {
   transition: all 0.3s ease-in-out;
   min-height: 12rem;
   color: white !important;
+
   h2,
   h3,
   h4,
@@ -352,6 +388,7 @@ label[required]:after {
   h6 {
     color: white !important;
   }
+
   p {
     color: white !important;
   }
@@ -374,10 +411,12 @@ label[required]:after {
 .f-right {
   float: right;
 }
+
 $color: #555;
 $main-background: #5b9eed;
 $white: #fff;
 $white-two: #aaa;
+
 .list-wrapper {
   max-width: 100%;
   margin: 0.1rem auto;
@@ -390,35 +429,44 @@ $white-two: #aaa;
   list-style: none;
   border: none;
 }
+
 .list-item {
   display: flex;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
   &:last-child {
     border-bottom: none;
   }
+
   &-image {
     border-radius: 50%;
     width: 64px;
   }
+
   &-content {
     margin-left: 20px;
+
     h4,
     p {
       margin: 0;
     }
+
     h4 {
       margin-top: 10px;
       font-size: 18px;
     }
+
     p {
       margin-top: 5px;
       color: $white-two;
     }
   }
 }
+
 .list-strong {
   color: black !important;
 }
+
 //Leader board list view
 .leaderboard {
   max-width: 95%;
@@ -429,13 +477,11 @@ $white-two: #aaa;
     --start: 15%;
 
     height: 5rem;
-    background-image: repeating-radial-gradient(
-        circle at var(--start),
+    background-image: repeating-radial-gradient(circle at var(--start),
         transparent 0%,
         transparent 10%,
         rgba(54, 89, 219, 0.33) 10%,
-        rgba(54, 89, 219, 0.33) 17%
-      ),
+        rgba(54, 89, 219, 0.33) 17%),
       linear-gradient(to right, #5b7cfa, #3659db);
     color: #fff;
     position: relative;
@@ -531,7 +577,7 @@ $white-two: #aaa;
     font-size: 0.6rem;
     text-align: right;
 
-    & > span {
+    &>span {
       opacity: 0.8;
       font-weight: 600;
       font-size: 1rem;
@@ -549,6 +595,7 @@ $white-two: #aaa;
   margin-left: 0.6rem;
   color: white;
 }
+
 .footer-position {
   position: fixed;
   bottom: 0;
@@ -558,6 +605,7 @@ $white-two: #aaa;
   display: flex;
   justify-content: left;
   font-size: 0.56rem;
+
   a {
     margin: 0.5rem;
   }
@@ -567,6 +615,7 @@ $white-two: #aaa;
   position: absolute;
   left: 40%;
 }
+
 .verticle-line-border-right {
   border-right: 2px solid #ccc;
 }
@@ -577,12 +626,18 @@ $white-two: #aaa;
    ═════════════════════════════════════════════════════════════════════════════ */
 clr-tabs,
 .clr-tabs {
-  display: block;
-  width: 100%;
+  display: block !important;
+  width: 100% !important;
+  position: relative !important;
 
+  >.nav,
+  >ul.nav-tabs,
   .nav,
   ul.nav-tabs {
     display: flex !important;
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
     align-items: center !important;
     background: #f1f5f9 !important;
     padding: 4px !important;
@@ -592,6 +647,9 @@ clr-tabs,
     gap: 6px !important;
     margin-bottom: 1rem !important;
     list-style: none !important;
+    position: relative !important;
+    z-index: 2 !important;
+    height: 2.5rem;
 
     &::after {
       display: none !important;
@@ -654,13 +712,54 @@ clr-tabs,
     }
   }
 
+  >.tab-content,
+  >.clr-tab-content,
   .tab-content,
-  .clr-tab-content {
+  .clr-tab-content,
+  clr-tab-content,
+  .clr-tab-content-area,
+  div[role="tabpanel"],
+  section[role="tabpanel"] {
+    display: block !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
     padding: 0 !important;
+    margin-top: 0.5rem !important;
     border: none !important;
     background: transparent !important;
     animation: fadeInGlobalTab 0.28s cubic-bezier(0.4, 0, 0.2, 1);
   }
+}
+
+clr-tabs>div.tab-content,
+clr-tabs>section.tab-content,
+.clr-tabs>div.tab-content,
+.clr-tabs>section.tab-content,
+clr-tabs .tab-content,
+.clr-tabs .tab-content,
+:root .tab-content,
+:root clr-tabs .tab-content,
+:root .clr-tabs .tab-content,
+:root clr-tabs>.tab-content,
+:root .clr-tabs>.tab-content {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  margin-top: 1rem !important;
+  display: block !important;
+  clear: both !important;
+  width: 100% !important;
+  height: auto !important;
 }
 
 @keyframes fadeInGlobalTab {
@@ -668,6 +767,7 @@ clr-tabs,
     opacity: 0;
     transform: translateY(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -678,4 +778,3 @@ clr-tabs,
 owl-date-time-container {
   z-index: 10005 !important;
 }
-

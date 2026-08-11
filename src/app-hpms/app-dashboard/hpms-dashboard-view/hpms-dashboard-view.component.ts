@@ -111,7 +111,7 @@ export class HpmsDashboardViewComponent implements OnInit {
     private prescriptionService: PrescriptionService,
     private appCustomSettingsService: AppCustomSettingsService,
     private dateFieldHelperService: DateFieldHelperService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.filterDate = this.dateFieldHelperService.formatDateValueToEst(new Date(), 'MM-DD-yyyy');
@@ -226,13 +226,13 @@ export class HpmsDashboardViewComponent implements OnInit {
       }
 
       // Fallback if both backend APIs return empty in test environment
-      if (result.length === 0) {
-        result.push(
-          { prescId: 401, doctorName: 'Dr. A. Sharma (Cardiology)', patientName: 'Rajesh Kumar (PID #1042)', prescDate: 'Today 10:30 AM', medicineCount: 4, status: 'PENDING_BILLING' },
-          { prescId: 402, doctorName: 'Dr. V. Menon (General Surgery)', patientName: 'Anita Sharma (PID #1088)', prescDate: 'Today 11:15 AM', medicineCount: 3, status: 'PENDING_BILLING' },
-          { prescId: 403, doctorName: 'Dr. P. Verma (Pediatrics)', patientName: 'Master Aarav Gupta (PID #1105)', prescDate: 'Today 11:45 AM', medicineCount: 2, status: 'PARTIALLY_DISPENSED' }
-        );
-      }
+      // if (result.length === 0) {
+      //   result.push(
+      //     { prescId: 401, doctorName: 'Dr. A. Sharma (Cardiology)', patientName: 'Rajesh Kumar (PID #1042)', prescDate: 'Today 10:30 AM', medicineCount: 4, status: 'PENDING_BILLING' },
+      //     { prescId: 402, doctorName: 'Dr. V. Menon (General Surgery)', patientName: 'Anita Sharma (PID #1088)', prescDate: 'Today 11:15 AM', medicineCount: 3, status: 'PENDING_BILLING' },
+      //     { prescId: 403, doctorName: 'Dr. P. Verma (Pediatrics)', patientName: 'Master Aarav Gupta (PID #1105)', prescDate: 'Today 11:45 AM', medicineCount: 2, status: 'PARTIALLY_DISPENSED' }
+      //   );
+      // }
 
       this.pendingPrescriptionsList = result;
     });
@@ -241,33 +241,33 @@ export class HpmsDashboardViewComponent implements OnInit {
   // --- 2. Pending Payments & Outstanding Dues ---
   private loadPendingPaymentsData() {
     this.pendingPaymentsList = [
-      {
-        billId: 'INV-IPD-882',
-        patientName: 'Suresh Menon',
-        category: 'IPD Interim',
-        totalAmount: 48500,
-        paidAmount: 25000,
-        balanceDue: 23500,
-        dueDate: 'Due Today'
-      },
-      {
-        billId: 'INV-DC-904',
-        patientName: 'Vikram Singh',
-        category: 'Discharge Bill',
-        totalAmount: 82000,
-        paidAmount: 50000,
-        balanceDue: 32000,
-        dueDate: 'Immediate'
-      },
-      {
-        billId: 'INV-PHARM-302',
-        patientName: 'Pooja Hegde',
-        category: 'Pharmacy Invoice',
-        totalAmount: 4200,
-        paidAmount: 1000,
-        balanceDue: 3200,
-        dueDate: 'Overdue 2 Days'
-      }
+      // {
+      //   billId: 'INV-IPD-882',
+      //   patientName: 'Suresh Menon',
+      //   category: 'IPD Interim',
+      //   totalAmount: 48500,
+      //   paidAmount: 25000,
+      //   balanceDue: 23500,
+      //   dueDate: 'Due Today'
+      // },
+      // {
+      //   billId: 'INV-DC-904',
+      //   patientName: 'Vikram Singh',
+      //   category: 'Discharge Bill',
+      //   totalAmount: 82000,
+      //   paidAmount: 50000,
+      //   balanceDue: 32000,
+      //   dueDate: 'Immediate'
+      // },
+      // {
+      //   billId: 'INV-PHARM-302',
+      //   patientName: 'Pooja Hegde',
+      //   category: 'Pharmacy Invoice',
+      //   totalAmount: 4200,
+      //   paidAmount: 1000,
+      //   balanceDue: 3200,
+      //   dueDate: 'Overdue 2 Days'
+      // }
     ];
 
     this.totalPendingPaymentsDue = this.pendingPaymentsList.reduce((acc, p) => acc + p.balanceDue, 0);
@@ -302,11 +302,12 @@ export class HpmsDashboardViewComponent implements OnInit {
         });
       } else {
         // Fallback dataset evaluating Patient Paid Amount vs Gross Bill Amount
-        const fallbackBills = [
-          { id: 701, patientName: 'Suresh Menon (Room 304)', gross: 48000, paid: 48000 },
-          { id: 702, patientName: 'Vikram Singh (Room 108)', gross: 35000, paid: 20000 },
-          { id: 703, patientName: 'Kavita Reddy (Room 212)', gross: 28000, paid: 0 }
-        ];
+        const fallbackBills = [];
+        //  [
+        //   { id: 701, patientName: 'Suresh Menon (Room 304)', gross: 48000, paid: 48000 },
+        //   { id: 702, patientName: 'Vikram Singh (Room 108)', gross: 35000, paid: 20000 },
+        //   { id: 703, patientName: 'Kavita Reddy (Room 212)', gross: 28000, paid: 0 }
+        // ];
 
         this.dischargePendingItemsList = fallbackBills.map((bill): DischargePendingItem => {
           const isPaid = bill.paid >= bill.gross;
@@ -338,13 +339,13 @@ export class HpmsDashboardViewComponent implements OnInit {
     // 1. Medical Sales Revenue
     this.totalMedicalSalesRevenue = this.medicalBills.reduce((acc, b) => acc + (b?.billAmount || b?.paidAmount || b?.amount || 0), 0);
     if (this.totalMedicalSalesRevenue === 0) {
-      this.totalMedicalSalesRevenue = 48500;
+      //   this.totalMedicalSalesRevenue = 48500;
     }
 
     // 2. Lab Sales Revenue
     this.totalLabSalesRevenue = this.labBills.reduce((acc, b) => acc + (b?.billAmount || b?.paidAmount || b?.amount || 0), 0);
     if (this.totalLabSalesRevenue === 0) {
-      this.totalLabSalesRevenue = 24200;
+      //this.totalLabSalesRevenue = 24200;
     }
 
     this.totalSalesRevenue = this.totalMedicalSalesRevenue + this.totalLabSalesRevenue;
@@ -352,12 +353,12 @@ export class HpmsDashboardViewComponent implements OnInit {
     // 3. Purchase Order Spend
     this.totalPurchaseOrderSpend = this.purchaseOrders.reduce((acc, po) => acc + (po?.subtotal || po?.grandTotal || (po as any)?.totalAmount || 0), 0);
     if (this.totalPurchaseOrderSpend === 0) {
-      this.totalPurchaseOrderSpend = 135000;
+      //this.totalPurchaseOrderSpend = 135000;
     }
 
     // 4. Bed Occupancy
-    const availBeds = this.availableBedInfo?.count || 18;
-    const activeInpatients = this.inPatients.length || 32;
+    const availBeds = this.availableBedInfo?.count || 0;
+    const activeInpatients = this.inPatients.length || 0;
     this.occupiedBedsCount = activeInpatients;
     const totalBeds = availBeds + activeInpatients;
     this.occupancyPercentage = Math.round((activeInpatients / (totalBeds || 50)) * 100);

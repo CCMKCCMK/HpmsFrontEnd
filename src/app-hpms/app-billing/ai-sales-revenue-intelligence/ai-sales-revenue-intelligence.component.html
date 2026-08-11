@@ -5,21 +5,41 @@
       <div class="clr-row align-items-center">
         <div class="clr-col-md-7">
           <h2 class="title-heading m-0">
-            <clr-icon shape="dollar" class="title-icon"></clr-icon>
-            AI Sales & Revenue Intelligence Hub
+            ₹ AI Pharmacy Sales & Revenue Intelligence Hub
           </h2>
           <p class="subtitle-text m-0 text-muted">
-            Dynamic pricing optimization, B2B hospital lead scoring, contract risk analysis, and customer reorder insights.
+            Live insights on pharmacy bills, medicine dynamic pricing, patient revenue scoring, payment risk analysis,
+            and refill recommendations.
           </p>
         </div>
         <div class="clr-col-md-5 text-right">
-          <div class="summary-kpis">
+          <div class="summary-kpis mb-1">
             <span class="badge badge-success mr-2">
-              <clr-icon shape="trending-up"></clr-icon> Pipeline: ₹{{ totalOpportunityPipeline | number:'1.0-0' }}
+              <clr-icon shape="trending-up"></clr-icon> Total Sales: ₹{{ totalPharmacyRevenue | number:'1.2-2' }}
             </span>
-            <span class="badge badge-warning" *ngIf="dueReordersCount > 0">
-              <clr-icon shape="refresh"></clr-icon> {{ dueReordersCount }} Reorders Due Now
+            <span class="badge badge-info mr-2">
+              Paid: ₹{{ totalPaidAmount | number:'1.2-2' }}
             </span>
+            <span class="badge badge-danger" *ngIf="totalUnpaidAmount > 0">
+              Unpaid: ₹{{ totalUnpaidAmount | number:'1.2-2' }}
+            </span>
+          </div>
+          <button class="btn btn-sm btn-primary-outline" (click)="generateAiPharmacySummary()"
+            [disabled]="isGeneratingAiSummary">
+            <clr-icon shape="sparkles" *ngIf="!isGeneratingAiSummary"></clr-icon>
+            {{ isGeneratingAiSummary ? 'Analyzing Pharmacy Bills...' : 'Generate AI Executive Insights' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Executive Summary Banner -->
+      <div class="alert alert-info mt-3 mb-0" *ngIf="aiExecutiveSummary">
+        <div class="alert-items">
+          <div class="alert-item static">
+            <div class="alert-icon-wrapper">
+              <clr-icon class="alert-icon" shape="info-circle"></clr-icon>
+            </div>
+            <span class="alert-text">{{ aiExecutiveSummary }}</span>
           </div>
         </div>
       </div>
@@ -27,250 +47,266 @@
   </div>
 
   <!-- Navigation Tabs -->
-  <ul class="nav nav-tabs mb-3">
-    <li class="nav-item">
-      <button class="nav-link" [class.active]="activeTab === 'pricing'" (click)="setTab('pricing')">
-        <clr-icon shape="dollar"></clr-icon> 1. Dynamic Pricing
+  <clr-tabs>
+    <clr-tab>
+      <button clrTabLink id="tab-pricing">
+        ₹ 1. Pharmacy Dynamic Pricing
       </button>
-    </li>
-    <li class="nav-item">
-      <button class="nav-link" [class.active]="activeTab === 'leads'" (click)="setTab('leads')">
-        <clr-icon shape="target"></clr-icon> 2. B2B Lead Scoring
-      </button>
-    </li>
-    <li class="nav-item">
-      <button class="nav-link" [class.active]="activeTab === 'contracts'" (click)="setTab('contracts')">
-        <clr-icon shape="file-group"></clr-icon> 3. Contract Risk Analysis
-      </button>
-    </li>
-    <li class="nav-item">
-      <button class="nav-link" [class.active]="activeTab === 'insights'" (click)="setTab('insights')">
-        <clr-icon shape="user"></clr-icon> 4. Customer Insights & Reorders
-        <span class="badge badge-danger ml-1" *ngIf="dueReordersCount > 0">{{ dueReordersCount }}</span>
-      </button>
-    </li>
-  </ul>
-
-  <!-- TAB 1: Dynamic Pricing -->
-  <div *ngIf="activeTab === 'pricing'" class="tab-content">
-    <div class="card p-0 mb-3">
-      <div class="card-header bg-primary text-white">
-        <strong>Dynamic Price Optimization Matrix (Elective Services & Non-Urgent Medical Devices)</strong>
-      </div>
-      <div class="table-responsive">
-        <table class="table table-compact table-hover">
-          <thead>
-            <tr>
-              <th>Service / Device Name</th>
-              <th>Category</th>
-              <th>Base Rate</th>
-              <th>Market Demand Index</th>
-              <th>Supply Cost Variance</th>
-              <th>AI Recommended Rate</th>
-              <th>Dynamic Adjustment %</th>
-              <th>Pricing Rationale</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let item of pricingItems">
-              <td><strong>{{ item.serviceName }}</strong></td>
-              <td><span class="badge badge-light-blue">{{ item.category }}</span></td>
-              <td>₹{{ item.baseRate | number:'1.2-2' }}</td>
-              <td><span class="badge badge-info">{{ item.marketDemandIndex }}x Demand</span></td>
-              <td>
-                <span [ngClass]="item.supplyCostVariance >= 0 ? 'text-danger' : 'text-success'">
-                  {{ item.supplyCostVariance >= 0 ? '+' : '' }}{{ item.supplyCostVariance }}%
-                </span>
-              </td>
-              <td class="font-weight-bold text-success font-size-md">₹{{ item.recommendedRate | number:'1.2-2' }}</td>
-              <td>
-                <span class="badge badge-success" *ngIf="item.adjustmentPercentage > 0">+{{ item.adjustmentPercentage }}% Surge</span>
-              </td>
-              <td><small class="text-muted">{{ item.pricingRationale }}</small></td>
-              <td>
-                <button
-                  type="button"
-                  class="btn btn-sm btn-primary"
-                  *ngIf="item.status !== 'APPLIED'"
-                  (click)="applyDynamicRate(item)"
-                >
-                  Apply Rate
-                </button>
-                <span class="badge badge-success" *ngIf="item.status === 'APPLIED'">APPLIED</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 2: Lead Scoring -->
-  <div *ngIf="activeTab === 'leads'" class="tab-content">
-    <div class="card p-3 mb-3 bg-light border">
-      <div class="clr-row align-items-center">
-        <div class="clr-col-md-6">
-          <label><strong>Filter Lead Tier:</strong></label>
-          <select class="form-control" [(ngModel)]="selectedLeadTier" (change)="applyLeadFilter()">
-            <option value="all">All Lead Tiers</option>
-            <option value="hot lead">Hot Leads (Score 80+)</option>
-            <option value="warm lead">Warm Leads (Score 60-79)</option>
-            <option value="cold lead">Cold Leads (Score <60)</option>
-          </select>
-        </div>
-        <div class="clr-col-md-6">
-          <label><strong>Search Buyer / Target Equipment:</strong></label>
-          <input
-            type="text"
-            class="form-control"
-            [(ngModel)]="searchQuery"
-            (keyup)="applyLeadFilter()"
-            placeholder="Search hospital name or equipment..."
-          />
-        </div>
-      </div>
-    </div>
-
-    <div class="clr-row">
-      <div class="clr-col-md-6" *ngFor="let lead of filteredLeadItems">
-        <div class="card lead-card p-3 mb-3 border shadow-sm">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h4 class="m-0 text-primary">
-              <span
-                class="badge mr-2"
-                [ngClass]="{
-                  'badge-danger': lead.tier === 'HOT LEAD',
-                  'badge-warning': lead.tier === 'WARM LEAD',
-                  'badge-info': lead.tier === 'COLD LEAD'
-                }"
-              >
-                {{ lead.tier }} (AI Score {{ lead.leadScore }}/100)
-              </span>
-              {{ lead.buyerName }}
-            </h4>
-            <span class="badge badge-success">{{ lead.buyingProbability }}% Buying Probability</span>
-          </div>
-
-          <div class="clr-row font-size-sm text-dark mb-2">
-            <div class="clr-col-6">
-              <div><strong>Buyer Type:</strong> {{ lead.buyerType }}</div>
-              <div><strong>Location:</strong> {{ lead.location }}</div>
-              <div><strong>Bed Capacity:</strong> {{ lead.bedCapacity > 0 ? (lead.bedCapacity + ' Beds') : 'N/A' }}</div>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <!-- TAB 1: Dynamic Pricing -->
+          <div class="card p-0 mb-3 mt-2">
+            <div class="card-header bg-primary text-white">
+              <strong>Pharmacy Bill Margin & Dynamic Pricing Optimization Matrix</strong>
             </div>
-            <div class="clr-col-6">
-              <div><strong>Target Equipment:</strong> <span class="text-primary font-weight-bold">{{ lead.targetEquipment }}</span></div>
-              <div><strong>Est. Deal Value:</strong> <span class="text-success font-weight-bold">₹{{ lead.estimatedDealValue | number:'1.0-0' }}</span></div>
+            <div class="table-responsive">
+              <table class="table table-compact table-hover">
+                <thead>
+                  <tr>
+                    <th>Bill / Patient Reference</th>
+                    <th>Prescription Category</th>
+                    <th>Base Bill Rate</th>
+                    <th>Demand Factor</th>
+                    <th>Supply Variance</th>
+                    <th>AI Recommended Rate</th>
+                    <th>Adjustment %</th>
+                    <th>Pricing Rationale</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of pricingItems">
+                    <td><strong>{{ item.serviceName }}</strong></td>
+                    <td><span class="badge badge-light-blue">{{ item.category }}</span></td>
+                    <td>₹{{ item.baseRate | number:'1.2-2' }}</td>
+                    <td><span class="badge badge-info">{{ item.marketDemandIndex }}x Demand</span></td>
+                    <td>
+                      <span [ngClass]="item.supplyCostVariance >= 0 ? 'text-danger' : 'text-success'">
+                        {{ item.supplyCostVariance >= 0 ? '+' : '' }}{{ item.supplyCostVariance }}%
+                      </span>
+                    </td>
+                    <td class="font-weight-bold text-success font-size-md">₹{{ item.recommendedRate | number:'1.2-2' }}
+                    </td>
+                    <td>
+                      <span class="badge badge-success" *ngIf="item.adjustmentPercentage > 0">+{{
+                        item.adjustmentPercentage }}% Margin</span>
+                      <span class="badge badge-secondary" *ngIf="item.adjustmentPercentage === 0">0% (Optimal)</span>
+                    </td>
+                    <td><small class="text-muted">{{ item.pricingRationale }}</small></td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-primary" *ngIf="item.status !== 'APPLIED'"
+                        (click)="applyDynamicRate(item)">
+                        Apply Rate
+                      </button>
+                      <span class="badge badge-success" *ngIf="item.status === 'APPLIED'">APPLIED</span>
+                    </td>
+                  </tr>
+                  <tr *ngIf="pricingItems.length === 0">
+                    <td colspan="9" class="text-center text-muted p-3">No active pharmacy bills available for pricing
+                      analysis.</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
-
-          <div class="bg-light p-2 rounded border">
-            <small class="text-info"><strong>AI Pitch Strategy:</strong> {{ lead.pitchStrategy }}</small>
-          </div>
         </div>
-      </div>
-    </div>
-  </div>
+      </clr-tab-content>
+    </clr-tab>
 
-  <!-- TAB 3: Contract Risk Analysis -->
-  <div *ngIf="activeTab === 'contracts'" class="tab-content">
-    <div class="clr-row">
-      <div class="clr-col-md-12" *ngFor="let contract of contractItems">
-        <div class="card contract-card p-3 mb-3 border">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <div>
-              <h4 class="m-0 text-primary">
-                <code>{{ contract.contractId }}</code> — {{ contract.partyName }}
-              </h4>
-              <span class="badge badge-light-blue mr-2">{{ contract.type }}</span>
-              <span class="text-muted font-size-sm">Annual Value: ₹{{ contract.annualValue | number:'1.0-0' }}</span>
+    <clr-tab>
+      <button clrTabLink id="tab-leads">
+        <clr-icon shape="target"></clr-icon> 2. Patient Revenue Scoring
+      </button>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <!-- TAB 2: Patient / Customer Revenue Lead Scoring -->
+          <div class="card p-3 mb-3 bg-light border mt-2">
+            <div class="clr-row align-items-center">
+              <div class="clr-col-md-6">
+                <label><strong>Filter Patient Tier:</strong></label>
+                <select class="form-control" [(ngModel)]="selectedLeadTier" (change)="applyLeadFilter()">
+                  <option value="all">All Tiers</option>
+                  <option value="hot lead">Hot Leads (High Volume / Repeat Patients)</option>
+                  <option value="warm lead">Warm Leads (Regular Patients)</option>
+                  <option value="cold lead">Cold Leads (Single Walk-in)</option>
+                </select>
+              </div>
+              <div class="clr-col-md-6">
+                <label><strong>Search Patient / Doctor Name:</strong></label>
+                <input type="text" class="form-control" [(ngModel)]="searchQuery" (keyup)="applyLeadFilter()"
+                  placeholder="Search patient name or prescribing doctor..." />
+              </div>
             </div>
-            <span class="badge badge-danger font-size-md" *ngIf="contract.riskLevel === 'HIGH RISK'">
-              HIGH RISK (Score {{ contract.riskScore }}/100)
-            </span>
-            <span class="badge badge-warning font-size-md" *ngIf="contract.riskLevel === 'MODERATE RISK'">
-              MODERATE RISK (Score {{ contract.riskScore }}/100)
-            </span>
-          </div>
-
-          <div class="alert alert-warning p-2 mb-2">
-            <strong>Risky Terms Flagged by AI Scanner:</strong>
-            <ul class="m-0 pl-3">
-              <li *ngFor="let term of contract.riskyTermsFlagged">{{ term }}</li>
-            </ul>
           </div>
 
           <div class="clr-row">
-            <div class="clr-col-md-6">
-              <div class="bg-light p-2 rounded border">
-                <strong class="text-success">AI Suggested Pricing Model:</strong>
-                <div>{{ contract.suggestedPricingModel }}</div>
+            <div class="clr-col-md-6" *ngFor="let lead of filteredLeadItems">
+              <div class="card lead-card p-3 mb-3 border shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h4 class="m-0 text-primary">
+                    <span class="badge mr-2" [ngClass]="{
+                        'badge-danger': lead.tier === 'HOT LEAD',
+                        'badge-warning': lead.tier === 'WARM LEAD',
+                        'badge-info': lead.tier === 'COLD LEAD'
+                      }">
+                      {{ lead.tier }} (AI Score {{ lead.leadScore }}/100)
+                    </span>
+                    {{ lead.buyerName }}
+                  </h4>
+                  <span class="badge badge-success">{{ lead.buyingProbability }}% Conversion Probability</span>
+                </div>
+
+                <div class="clr-row font-size-sm text-dark mb-2">
+                  <div class="clr-col-6">
+                    <div><strong>Patient Type:</strong> {{ lead.buyerType }}</div>
+                    <div><strong>Zone:</strong> {{ lead.location }}</div>
+                    <div><strong>Bills Count:</strong> <span class="badge badge-secondary">{{ lead.billCount }}
+                        Bills</span></div>
+                  </div>
+                  <div class="clr-col-6">
+                    <div><strong>Prescription Info:</strong> <span class="text-primary font-weight-bold">{{
+                        lead.targetEquipment }}</span></div>
+                    <div><strong>Total Pharmacy Spend:</strong> <span class="text-success font-weight-bold">₹{{
+                        lead.estimatedDealValue | number:'1.2-2' }}</span></div>
+                  </div>
+                </div>
+
+                <div class="bg-light p-2 rounded border">
+                  <small class="text-info"><strong>AI Retention Strategy:</strong> {{ lead.pitchStrategy }}</small>
+                </div>
               </div>
             </div>
-            <div class="clr-col-md-6">
-              <div class="bg-light p-2 rounded border">
-                <strong class="text-info">Optimization Strategy Notes:</strong>
-                <div>{{ contract.optimizationNotes }}</div>
-              </div>
+            <div class="clr-col-12 text-center text-muted p-3" *ngIf="filteredLeadItems.length === 0">
+              No patient revenue records found matching current filters.
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
+      </clr-tab-content>
+    </clr-tab>
 
-  <!-- TAB 4: Customer Insights & Reorders -->
-  <div *ngIf="activeTab === 'insights'" class="tab-content">
-    <div class="card p-0">
-      <div class="card-header bg-primary text-white">
-        <strong>Personalized Reorder Recommendations & Cross-Sell Insights</strong>
-      </div>
-      <div class="table-responsive">
-        <table class="table table-compact table-hover">
-          <thead>
-            <tr>
-              <th>Customer / Patient Name</th>
-              <th>Customer Type</th>
-              <th>Last Order Date</th>
-              <th>Order Frequency</th>
-              <th>Recommended Reorder Item</th>
-              <th>Personalized Cross-Sell Suggestion</th>
-              <th>Est. Reorder Value</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let item of insightItems">
-              <td><strong>{{ item.customerName }}</strong></td>
-              <td><span class="badge badge-light-blue">{{ item.type }}</span></td>
-              <td>{{ item.lastOrderDate | date:'mediumDate' }}</td>
-              <td>Every {{ item.buyingFrequencyDays }} Days</td>
-              <td><strong class="text-primary">{{ item.recommendedReorderItem }}</strong></td>
-              <td><span class="text-success">{{ item.crossSellProduct }}</span></td>
-              <td class="font-weight-bold">₹{{ item.estimatedReorderValue | number:'1.2-2' }}</td>
-              <td>
-                <span class="badge badge-danger" *ngIf="item.reorderStatus === 'DUE NOW'">DUE NOW</span>
-                <span class="badge badge-info" *ngIf="item.reorderStatus === 'UPCOMING'">UPCOMING</span>
-                <span class="badge badge-success" *ngIf="item.reorderStatus === 'DISPATCHED'">PROMPT SENT</span>
-              </td>
-              <td>
-                <button
-                  type="button"
-                  class="btn btn-sm btn-success"
-                  *ngIf="item.reorderStatus === 'DUE NOW'"
-                  (click)="dispatchReorderPrompt(item)"
-                >
-                  Send Reorder Prompt
-                </button>
-                <span class="text-success font-weight-bold" *ngIf="item.reorderStatus === 'DISPATCHED'">
-                  <clr-icon shape="check"></clr-icon> Sent
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+    <clr-tab>
+      <button clrTabLink id="tab-contracts">
+        <clr-icon shape="file-group"></clr-icon> 3. Payment Risk Analysis
+        <span class="badge badge-danger ml-1" *ngIf="highRiskBillsCount > 0">{{ highRiskBillsCount }}</span>
+      </button>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <!-- TAB 3: Pharmacy Bill Payment Risk Analysis -->
+          <div class="clr-row mt-2">
+            <div class="clr-col-md-12" *ngFor="let contract of contractItems">
+              <div class="card contract-card p-3 mb-3 border">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <div>
+                    <h4 class="m-0 text-primary">
+                      <code>{{ contract.contractId }}</code> — {{ contract.partyName }}
+                    </h4>
+                    <span class="badge badge-light-blue mr-2">{{ contract.type }}</span>
+                    <span class="text-muted font-size-sm">Bill Total: ₹{{ contract.annualValue | number:'1.2-2'
+                      }}</span>
+                  </div>
+                  <span class="badge badge-danger font-size-md" *ngIf="contract.riskLevel === 'HIGH RISK'">
+                    HIGH RISK (Score {{ contract.riskScore }}/100)
+                  </span>
+                  <span class="badge badge-warning font-size-md" *ngIf="contract.riskLevel === 'MODERATE RISK'">
+                    MODERATE RISK (Score {{ contract.riskScore }}/100)
+                  </span>
+                  <span class="badge badge-success font-size-md" *ngIf="contract.riskLevel === 'LOW RISK'">
+                    PAID & SETTLED (Score {{ contract.riskScore }}/100)
+                  </span>
+                </div>
+
+                <div class="alert p-2 mb-2"
+                  [ngClass]="contract.riskLevel === 'HIGH RISK' ? 'alert-danger' : (contract.riskLevel === 'MODERATE RISK' ? 'alert-warning' : 'alert-success')">
+                  <strong>Payment Terms & Risk Observations:</strong>
+                  <ul class="m-0 pl-3">
+                    <li *ngFor="let term of contract.riskyTermsFlagged">{{ term }}</li>
+                  </ul>
+                </div>
+
+                <div class="clr-row">
+                  <div class="clr-col-md-6">
+                    <div class="bg-light p-2 rounded border">
+                      <strong class="text-success">AI Recommended Payment Terms:</strong>
+                      <div>{{ contract.suggestedPricingModel }}</div>
+                    </div>
+                  </div>
+                  <div class="clr-col-md-6">
+                    <div class="bg-light p-2 rounded border">
+                      <strong class="text-info">Collection Strategy Notes:</strong>
+                      <div>{{ contract.optimizationNotes }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="clr-col-12 text-center text-muted p-3" *ngIf="contractItems.length === 0">
+              No pharmacy bills available for payment risk analysis.
+            </div>
+          </div>
+        </div>
+      </clr-tab-content>
+    </clr-tab>
+
+    <clr-tab>
+      <button clrTabLink id="tab-insights">
+        <clr-icon shape="user"></clr-icon> 4. Patient Medicine Reorders
+        <span class="badge badge-warning ml-1" *ngIf="dueReordersCount > 0">{{ dueReordersCount }}</span>
+      </button>
+      <clr-tab-content *clrIfActive>
+        <div class="tab-content-wrapper">
+          <!-- TAB 4: Patient Reorder & Cross-Sell Insights -->
+          <div class="card p-0 mt-2">
+            <div class="card-header bg-primary text-white">
+              <strong>Personalized Patient Medicine Refill & Healthcare Cross-Sell Recommendations</strong>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-compact table-hover">
+                <thead>
+                  <tr>
+                    <th>Patient Name</th>
+                    <th>Care Category</th>
+                    <th>Last Dispense Date</th>
+                    <th>Refill Frequency</th>
+                    <th>Recommended Medicine Refill</th>
+                    <th>Healthcare Cross-Sell Suggestion</th>
+                    <th>Est. Refill Value</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of insightItems">
+                    <td><strong>{{ item.customerName }}</strong></td>
+                    <td><span class="badge badge-light-blue">{{ item.type }}</span></td>
+                    <td>{{ item.lastOrderDate | date:'mediumDate' }}</td>
+                    <td>Every {{ item.buyingFrequencyDays }} Days</td>
+                    <td><strong class="text-primary">{{ item.recommendedReorderItem }}</strong></td>
+                    <td><span class="text-success">{{ item.crossSellProduct }}</span></td>
+                    <td class="font-weight-bold">₹{{ item.estimatedReorderValue | number:'1.2-2' }}</td>
+                    <td>
+                      <span class="badge badge-danger" *ngIf="item.reorderStatus === 'DUE NOW'">REFILL DUE NOW</span>
+                      <span class="badge badge-info" *ngIf="item.reorderStatus === 'UPCOMING'">UPCOMING</span>
+                      <span class="badge badge-success" *ngIf="item.reorderStatus === 'DISPATCHED'">PROMPT SENT</span>
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-success" *ngIf="item.reorderStatus === 'DUE NOW'"
+                        (click)="dispatchReorderPrompt(item)">
+                        Send Refill Prompt
+                      </button>
+                      <span class="text-success font-weight-bold" *ngIf="item.reorderStatus === 'DISPATCHED'">
+                        <clr-icon shape="check"></clr-icon> Sent
+                      </span>
+                    </td>
+                  </tr>
+                  <tr *ngIf="insightItems.length === 0">
+                    <td colspan="9" class="text-center text-muted p-3">No patient reorder insights available.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </clr-tab-content>
+    </clr-tab>
+  </clr-tabs>
 </div>

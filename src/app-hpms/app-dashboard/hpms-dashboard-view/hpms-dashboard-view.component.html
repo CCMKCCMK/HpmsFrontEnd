@@ -9,17 +9,14 @@
             Admin Hospital Command & Executive Dashboard
           </h2>
           <p class="subtitle-text text-muted m-0">
-            Real-time sales revenue, pending payments, discharge bill audits, pending prescriptions, and patient queue analytics.
+            Real-time sales revenue, pending payments, discharge bill audits, pending prescriptions, and patient queue
+            analytics.
           </p>
         </div>
         <div class="clr-col-md-5 text-right">
           <div class="date-picker-wrapper">
-            <hpms-custom-date-picker
-              [isRequired]="true"
-              [placeholder]="'Filter Date'"
-              [selectedDate]="filterDate"
-              (dateChange)="dateFilterChange($event)"
-            >
+            <hpms-custom-date-picker [isRequired]="true" [placeholder]="'Filter Date'" [selectedDate]="filterDate"
+              (dateChange)="dateFilterChange($event)">
             </hpms-custom-date-picker>
           </div>
         </div>
@@ -43,7 +40,6 @@
       <div class="card kpi-card bg-gradient-blue text-white p-3">
         <div class="kpi-header d-flex justify-content-between">
           <span class="kpi-title">Medical Sales</span>
-          <clr-icon shape="dollar" class="kpi-icon"></clr-icon>
         </div>
         <div class="kpi-value font-weight-bold">₹{{ totalMedicalSalesRevenue | number:'1.0-0' }}</div>
         <div class="kpi-footer text-light"><small>Today's Pharmacy Billing</small></div>
@@ -83,7 +79,7 @@
         </div>
         <div class="kpi-value font-weight-bold">{{ occupancyPercentage }}% Occupied</div>
         <div class="kpi-footer text-light">
-          <small>{{ availableBedInfo.count || 18 }} Available / {{ occupiedBedsCount }} Inpatients</small>
+          <small>{{ availableBedInfo.count }} Available / {{ occupiedBedsCount }} Inpatients</small>
         </div>
       </div>
     </div>
@@ -96,7 +92,8 @@
           <clr-icon shape="user" class="kpi-icon"></clr-icon>
         </div>
         <div class="kpi-value font-weight-bold">{{ inPatients.length + outPatients.length }} Patients</div>
-        <div class="kpi-footer text-light"><small>{{ inPatients.length }} IPD | {{ outPatients.length }} OPD</small></div>
+        <div class="kpi-footer text-light"><small>{{ inPatients.length }} IPD | {{ outPatients.length }} OPD</small>
+        </div>
       </div>
     </div>
   </div>
@@ -107,7 +104,8 @@
     <div class="clr-col-md-4">
       <div class="card widget-card p-0 shadow-sm h-100 border-left-blue">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-          <span class="font-weight-bold"><clr-icon shape="file" class="mr-1"></clr-icon> Pending Prescriptions for Billing</span>
+          <span class="font-weight-bold"><clr-icon shape="file" class="mr-1"></clr-icon> Pending Prescriptions for
+            Billing</span>
           <span class="badge badge-light text-primary">{{ pendingPrescriptionsList.length }} Pending</span>
         </div>
         <div class="table-responsive max-height-widget">
@@ -140,7 +138,8 @@
     <div class="clr-col-md-4">
       <div class="card widget-card p-0 shadow-sm h-100 border-left-danger">
         <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
-          <span class="font-weight-bold"><clr-icon shape="warning-standard" class="mr-1"></clr-icon> Outstanding Dues & Pending Payments</span>
+          <span class="font-weight-bold"><clr-icon shape="warning-standard" class="mr-1"></clr-icon> Outstanding Dues &
+            Pending Payments</span>
           <span class="badge badge-light text-danger">₹{{ totalPendingPaymentsDue | number:'1.0-0' }}</span>
         </div>
         <div class="table-responsive max-height-widget">
@@ -170,7 +169,8 @@
     <div class="clr-col-md-4">
       <div class="card widget-card p-0 shadow-sm h-100 border-left-warning">
         <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
-          <span class="font-weight-bold"><clr-icon shape="exclamation-circle" class="mr-1"></clr-icon> Discharge Bill Unbilled Items</span>
+          <span class="font-weight-bold"><clr-icon shape="exclamation-circle" class="mr-1"></clr-icon> Discharge Bill
+            Unbilled Items</span>
           <span class="badge badge-dark">₹{{ totalDischargePendingAmount | number:'1.0-0' }}</span>
         </div>
         <div class="table-responsive max-height-widget">
@@ -188,8 +188,10 @@
               <tr *ngFor="let item of dischargePendingItemsList">
                 <td><small><strong>{{ item.patientName }}</strong></small></td>
                 <td><small>₹{{ item.grossBillAmount | number:'1.0-0' }}</small></td>
-                <td><small class="text-success font-weight-bold">₹{{ item.patientPaidAmount | number:'1.0-0' }}</small></td>
-                <td class="font-weight-bold" [ngClass]="item.pendingUnbilledAmount > 0 ? 'text-danger' : 'text-success'">
+                <td><small class="text-success font-weight-bold">₹{{ item.patientPaidAmount | number:'1.0-0' }}</small>
+                </td>
+                <td class="font-weight-bold"
+                  [ngClass]="item.pendingUnbilledAmount > 0 ? 'text-danger' : 'text-success'">
                   ₹{{ item.pendingUnbilledAmount | number:'1.0-0' }}
                 </td>
                 <td>
@@ -258,26 +260,13 @@
             </thead>
             <tbody>
               <tr *ngFor="let po of (purchaseOrders.slice(0, 5))">
-                <td><code>PO-{{ po.poid || '104' }}</code></td>
-                <td><strong>{{ po.vendorname || 'Apex Pharma Ltd' }}</strong></td>
+                <td><code>PO-{{ po.poid  }}</code></td>
+                <td><strong>{{ po.vendorname }}</strong></td>
                 <td>{{ (po.createddate || po.podate) | date:'shortDate' }}</td>
-                <td class="font-weight-bold">₹{{ (po.subtotal || po.totalAmount || 18500) | number:'1.0-0' }}</td>
-                <td><span class="badge badge-success">APPROVED</span></td>
+                <td class="font-weight-bold">₹{{ (po.subtotal || po.totalAmount ) | number:'1.0-0' }}</td>
+                <!-- <td><span class="badge badge-success">APPROVED</span></td> -->
               </tr>
-              <tr *ngIf="purchaseOrders.length === 0">
-                <td><code>PO-201</code></td>
-                <td><strong>Apex Healthcare & Pharmaceuticals</strong></td>
-                <td>Today</td>
-                <td class="font-weight-bold">₹42,500</td>
-                <td><span class="badge badge-success">APPROVED</span></td>
-              </tr>
-              <tr *ngIf="purchaseOrders.length === 0">
-                <td><code>PO-202</code></td>
-                <td><strong>MedLife Medical Supplies Ltd</strong></td>
-                <td>Yesterday</td>
-                <td class="font-weight-bold">₹28,000</td>
-                <td><span class="badge badge-warning">PENDING DISPATCH</span></td>
-              </tr>
+
             </tbody>
           </table>
         </div>
@@ -305,12 +294,13 @@
             <tbody>
               <tr *ngFor="let bill of (medicalBills.slice(0, 5))">
                 <td><code>INV-{{ bill.billId || '801' }}</code></td>
-                <td><strong>{{ bill.patientName || 'Rajesh Kumar' }}</strong></td>
+                <td><strong>{{ bill.patientName }}</strong></td>
                 <td><span class="badge badge-info">Medical Pharmacy</span></td>
-                <td class="font-weight-bold text-success">₹{{ (bill.billAmount || bill.paidAmount || 1450) | number:'1.0-0' }}</td>
+                <td class="font-weight-bold text-success">₹{{ (bill.billAmount || bill.paidAmount || 1450) |
+                  number:'1.0-0' }}</td>
                 <td><span class="badge badge-success">PAID</span></td>
               </tr>
-              <tr *ngIf="medicalBills.length === 0">
+              <!-- <tr *ngIf="medicalBills.length === 0">
                 <td><code>INV-901</code></td>
                 <td><strong>Anita Sharma</strong></td>
                 <td><span class="badge badge-info">Pharmacy Sales</span></td>
@@ -323,7 +313,7 @@
                 <td><span class="badge badge-purple">Lab Diagnostics</span></td>
                 <td class="font-weight-bold text-success">₹1,800</td>
                 <td><span class="badge badge-success">PAID</span></td>
-              </tr>
+              </tr> -->
             </tbody>
           </table>
         </div>
@@ -375,7 +365,7 @@
                   Token #{{ item.patientToken }} | Consulting: {{ item.doctortoconsult }}
                 </div>
               </div>
-              <span class="badge badge-success">{{ item.consultingroom || 'Room 102' }}</span>
+              <span class="badge badge-success">{{ item.consultingroom }}</span>
             </div>
           </div>
           <div *ngIf="outPatients.length === 0" class="text-muted p-3 text-center">No active OPD queue today</div>

@@ -49,18 +49,24 @@
       letter-spacing: 0.5px;
       opacity: 0.9;
       font-weight: 600;
+      color: #ffffff;
     }
 
     .kpi-icon {
       width: 20px;
       height: 20px;
-      fill: currentColor;
+      color: #ffffff;
     }
 
     .kpi-value {
       font-size: 1.45rem;
       margin: 0.4rem 0;
       letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .kpi-footer {
+      color: #ffffff;
     }
   }
 
